@@ -100,6 +100,10 @@ public static class LactationPhysiologyHelper
         m *= LactationPhysiologyMath.ParityFlowMult(milk.lactationParity);
         m *= milk.lactationMultiplexYieldMult;
         m *= ApparelFluidHelper.GetLactationStimFlowMult(pawn);
+        float metScale = RjwOrificeMath.ComputeMetabolismScale(RJWSexPartExtensions.GetMetabolismLevel(pawn));
+        m *= Mathf.Lerp(1f, metScale, 0.5f);
+        if (MilkCumSettings.enableCumMilkPhysiologyLoop && RJWSexPartExtensions.IsDemonPawn(pawn))
+            m *= Mathf.Lerp(1f, RjwOrificeMath.ComputeRaceSexDriveMult(RJWSexPartExtensions.GetRaceSexDrive(pawn)), 0.4f);
         float latexBreastMult = LatexAssimilationSystem.GetBreastYieldMultiplier(pawn);
         m *= latexBreastMult;
         m = Mathf.Clamp(m, 0.05f, Mathf.Max(1.8f, 1.8f * latexBreastMult));
@@ -222,7 +226,13 @@ public static class LactationPhysiologyHelper
         if (MilkCumSettings.enableCumMilkPhysiologyLoop && pawn != null)
             m *= CumflationLetdownMult(pawn);
         if (pawn != null)
+        {
             m *= ApparelFluidHelper.GetLactationStimLetdownMult(pawn);
+            m *= Mathf.Lerp(1f, RjwOrificeMath.ComputeRaceSexDriveMult(RJWSexPartExtensions.GetRaceSexDrive(pawn)), 0.5f);
+            float sexLevel = RJWSexPartExtensions.GetNeedSexLevel(pawn);
+            if (sexLevel >= 0f && sexLevel < 0.25f)
+                m *= 1.15f;
+        }
         return Mathf.Clamp(m, 0.25f, 1.75f);
     }
 
@@ -243,6 +253,11 @@ public static class LactationPhysiologyHelper
             o += 0.05f;
         if (HasDepressantEffect(pawn))
             o -= 0.12f;
+        if (RJWSexPartExtensions.HasGlowingBreast(pawn)
+            && pawn.Spawned && pawn.Map?.glowGrid != null
+            && pawn.Position.InBounds(pawn.Map)
+            && pawn.Map.glowGrid.GroundGlowAt(pawn.Position) < 0.30f)
+            o += 0.04f;
         return o;
     }
 

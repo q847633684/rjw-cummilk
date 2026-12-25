@@ -64,20 +64,21 @@ public static class FluidInfusionUtility
         CatalystMlAccum[id] = cur;
     }
 
-    /// <summary>Batch 4A：三腔室统一 XML mL 容量上限（膀胱 1000 / 直肠 500 / 子宫 100~5000 孕期曲线）。</summary>
+    /// <summary>动态三腔室 mL 容量上限：膀胱按体型缩放，子宫/直肠按 RJW 原生静息尺寸与弹性标签动态计算。</summary>
     public static float GetChamberCapacityMl(Pawn pawn, FluidInfusionChamber chamber)
     {
+        float bodySize = pawn?.BodySize ?? 1f;
         switch (chamber)
         {
             case FluidInfusionChamber.Bladder:
-                return MilkCum.Milk.Data.AnatomyRoutingMath.BladderMaxMl;
+                return MilkCum.Milk.Data.RjwOrificeMath.ComputeBladderCapacityMl(bodySize)
+                    * MilkCum.Milk.Data.RjwOrificeMath.ComputeSlimeChamberCapacityMult(RJWSexPartExtensions.IsSlimePawn(pawn));
             case FluidInfusionChamber.Anus:
-                return MilkCum.Milk.Data.AnatomyRoutingMath.RectumMaxMl;
+                return RJWSexPartExtensions.GetDynamicRectumCapacityMl(pawn);
             case FluidInfusionChamber.Womb:
-                float pregProgress = GetPregnancyProgress01(pawn);
-                return MilkCum.Milk.Data.AnatomyRoutingMath.ComputeUterusCapacityMl(pregProgress);
+                return RJWSexPartExtensions.GetDynamicWombCapacityMl(pawn, GetPregnancyProgress01(pawn));
             default:
-                return MilkCum.Milk.Data.AnatomyRoutingMath.BladderMaxMl;
+                return MilkCum.Milk.Data.RjwOrificeMath.ComputeBladderCapacityMl(bodySize);
         }
     }
 
@@ -93,6 +94,11 @@ public static class FluidInfusionUtility
                 max = hp.Severity;
             else if (h is Hediff_BasePregnancy rjwPreg && rjwPreg.Severity > max)
                 max = rjwPreg.Severity;
+            else if (h is Hediff_InsectEgg egg)
+            {
+                float eggProg = Mathf.Clamp01(egg.GestationProgress * Mathf.Max(0.4f, egg.eggssize * 2f));
+                if (eggProg > max) max = eggProg;
+            }
         }
         return Mathf.Clamp01(max);
     }
@@ -276,8 +282,16 @@ public static class FluidInfusionUtility
         var comp = Ensure(pawn, chamber);
         if (comp == null) return 0f;
         float added = comp.AddFluid(kind, amount, source);
-        if (added > 0f && kind == InfusedFluidKind.LivingLatex)
-            RefreshLatexInfusionBuffs(pawn, source);
+        if (added > 0f)
+        {
+            if (kind == InfusedFluidKind.LivingLatex)
+                RefreshLatexInfusionBuffs(pawn, source);
+            if (chamber == FluidInfusionChamber.Womb)
+                RJWSexPartExtensions.DiscoverGenitals(pawn);
+            else if (chamber == FluidInfusionChamber.Anus)
+                RJWSexPartExtensions.DiscoverAnus(pawn);
+            RJWOrificeVisualSync.Sync(pawn);
+        }
         return added;
     }
 
@@ -302,6 +316,8 @@ public static class FluidInfusionUtility
             if (cumf.Severity > 1.01f)
                 CumflationUtility.TryQueueOverflowingCumflation(recipient);
             MilkCum.Compat.RjwGenesCompat.NotifyExternalInflation(recipient);
+            RJWSexPartExtensions.DiscoverGenitals(recipient);
+            RJWOrificeVisualSync.Sync(recipient);
             return add;
         }
         catch (Exception ex) { Log.WarningOnce($"[MilkCum] RouteCumToWomb failed: {ex.Message}", 0x5A1C01); return 0f; }
@@ -323,6 +339,8 @@ public static class FluidInfusionUtility
             if (source != null)
                 FluidUtility.StoreFluidSource(hed, source, cumDef, add * 25f);
             MilkCum.Compat.RjwGenesCompat.NotifyExternalInflation(recipient);
+            RJWSexPartExtensions.DiscoverAnus(recipient);
+            RJWOrificeVisualSync.Sync(recipient);
             return add;
         }
         catch (Exception ex) { Log.WarningOnce($"[MilkCum] RouteCumToAnus failed: {ex.Message}", 0x5A1C02); return 0f; }
@@ -496,17 +514,22 @@ public static class FluidInfusionUtility
             if (e.sourceProducer == pawn) continue;
             if (isMutual && e.sourceProducer != mutualPartner) continue;
 
-            // 血肉状态：非本人且非互绑伴侣的他人体液（活体乳胶除外）不吸收，仅保留占位与负面效果
+            // 血肉状态：非本人且非互绑伴侣的他人体液（活体乳胶及可经任意腔室吸收的特殊体液除外）不吸收
+            bool anyOrifice = RJWSexPartExtensions.CanIngestThroughAnyOrifice(e.sourceProducer, e.kind);
             if (!fully
                 && !isMutual
                 && e.kind != InfusedFluidKind.LivingLatex
+                && !anyOrifice
                 && !CatheterLinkUtility.IsMutualPartnerSemen(pawn, e.sourceProducer))
             {
                 continue;
             }
             float rate = AbsorptionRatePerDay(comp.Chamber, e.kind, fully, partProgress);
+            if (rate <= 0f && anyOrifice)
+                rate = 0.25f;
             if (rate <= 0f) continue;
-            float abs = Mathf.Min(e.amount, rate * dayFrac);
+            float metScale = MilkCum.Milk.Data.RjwOrificeMath.ComputeMetabolismScale(RJWSexPartExtensions.GetMetabolismLevel(pawn));
+            float abs = Mathf.Min(e.amount, rate * metScale * dayFrac);
             if (abs <= 0f) continue;
             e.amount -= abs;
             ApplyAbsorptionEffects(pawn, comp.Chamber, e.kind, abs, e.sourceProducer, fully);
@@ -564,6 +587,12 @@ public static class FluidInfusionUtility
             LatexAssimilationSystem.AddAssimilationHp(pawn, nutrition, FindPart(pawn, chamber)?.def?.defName);
         }
 
+        if (absorbedMl > 0f && RJWSexPartExtensions.DoesFluidQuenchThirst(source, kind))
+            MilkCum.Compat.DubsBadHygieneCompat.RestoreThirstForReabsorb(pawn, (absorbedMl / 500f) * 0.4f);
+
+        if (absorbedMl > 0f)
+            RJWSexPartExtensions.TryTriggerSexFluidIngestionDoers(pawn, kind, absorbedMl, source);
+
         if (kind == InfusedFluidKind.LivingLatex && source != null)
             RefreshLatexInfusionBuffs(pawn, source);
     }
@@ -584,7 +613,7 @@ public static class FluidInfusionUtility
         }
 
         float dayFrac = delta / 60000f;
-        float leak = LeakPerDayExtreme * dayFrac;
+        float leak = LeakPerDayExtreme * dayFrac * RJWSexPartExtensions.GetChamberLeakRateMult(pawn, comp.Chamber);
         if (severity >= 0.999f)
             leak *= sealedNow ? 1.6f : 1.25f; // 失控渗漏略加重
         if (leak <= 0f) return;
@@ -592,22 +621,17 @@ public static class FluidInfusionUtility
         float left = leak;
         while (left > 0.0001f && comp.TotalAmount > 0f)
         {
-            float took = comp.TakeFluid(InfusedFluidKind.None, left, out var kind, out _);
+            float took = comp.TakeFluid(InfusedFluidKind.None, left, out var kind, out Pawn src);
             if (took <= 0f) break;
             left -= took;
-            SpawnLeakFilth(pawn, kind);
+            SpawnLeakFilth(pawn, kind, src);
         }
     }
 
-    static void SpawnLeakFilth(Pawn pawn, InfusedFluidKind kind)
+    static void SpawnLeakFilth(Pawn pawn, InfusedFluidKind kind, Pawn source = null)
     {
         if (pawn?.Map == null) return;
-        ThingDef filth = kind switch
-        {
-            InfusedFluidKind.Milk => MilkCumDefOf.MilkCum_HumanMilkFilth ?? ThingDefOf.Filth_Dirt,
-            InfusedFluidKind.Urine => ThingDefOf.Filth_Dirt,
-            _ => ThingDefOf.Filth_Dirt,
-        };
+        ThingDef filth = RJWSexPartExtensions.ResolveLeakFilthDef(pawn, kind, source);
         try { FilthMaker.TryMakeFilth(pawn.Position, pawn.Map, filth, 1); }
         catch { /* ignore */ }
     }

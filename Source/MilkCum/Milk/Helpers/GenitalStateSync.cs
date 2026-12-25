@@ -68,6 +68,7 @@ public static class GenitalStateSync
         }
 
         anatomy?.SyncFromRjwParts();
+        RJWOrificeVisualSync.Sync(pawn);
 
         BodyPartRecord genitalBpr = Genital_Helper.get_genitalsBPR(pawn);
         if (genitalBpr == null)
@@ -424,9 +425,10 @@ public static class GenitalStateSync
             Hediff h = parts[i];
             if (!Genital_Helper.is_penis(h)) continue;
             penisCount++;
+            if (!RJWSexPartExtensions.CanRjwPenisProduceFluid(h)) continue;
             if (h is not ISexPartHediff isp) continue;
             HediffComp_SexPart comp = isp.GetPartComp();
-            float amt = Mathf.Max(0f, comp?.FluidAmount ?? 0f);
+            float amt = RJWSexPartExtensions.GetEffectiveGenitalFluidAmount(h);
             totalAmount += amt;
             if (amt > best && comp?.Fluid != null)
             {
@@ -449,8 +451,9 @@ public static class GenitalStateSync
         {
             Hediff h = parts[i];
             if (h is not ISexPartHediff isp || !Genital_Helper.is_vagina(h)) continue;
+            if (!RJWSexPartExtensions.CanRjwVaginaProduceFluid(h)) continue;
             HediffComp_SexPart comp = isp.GetPartComp();
-            float amt = Mathf.Max(0f, comp?.FluidAmount ?? 0f);
+            float amt = RJWSexPartExtensions.GetEffectiveGenitalFluidAmount(h);
             totalAmount += amt;
             if (amt > best && comp?.Fluid != null)
             {

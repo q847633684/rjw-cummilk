@@ -43,7 +43,7 @@ public static class FluidPhysiologyUtility
             return;
         }
 
-        float riskMult = InfectionRiskMultiplier(partProgress);
+        float riskMult = InfectionRiskMultiplier(partProgress) * MilkCum.RJW.RJWSexPartExtensions.GetChamberInfectionRiskMult(pawn, comp.Chamber);
         float painMoodMult = PainMoodMultiplier(partProgress);
 
         TryInfectionRolls(pawn, comp, dayFrac, riskMult);
@@ -123,7 +123,7 @@ public static class FluidPhysiologyUtility
         if (pawn == null || comp?.entries == null || comp.entries.Count == 0) return 0f;
         float partProgress = FluidInfusionUtility.GetChamberAssimilation(pawn, comp.Chamber);
         if (FluidInfusionUtility.IsFullyAssimilated(pawn) || partProgress >= 0.999f) return 0f;
-        float riskMult = InfectionRiskMultiplier(partProgress);
+        float riskMult = InfectionRiskMultiplier(partProgress) * MilkCum.RJW.RJWSexPartExtensions.GetChamberInfectionRiskMult(pawn, comp.Chamber);
         if (riskMult <= 0.001f) return 0f;
         float chance = 0f;
         for (int i = 0; i < comp.entries.Count; i++)
@@ -185,7 +185,10 @@ public static class FluidPhysiologyUtility
         if (pawn?.needs?.mood?.thoughts?.memories == null) return;
         if (severity < FluidInfusionUtility.FullMin) return;
 
-        bool likes = FluidUtility.LikesCumflation(pawn);
+        bool likes = FluidUtility.LikesCumflation(pawn) || MilkCum.RJW.RJWSexPartExtensions.IsDemonPawn(pawn);
+        painMoodMult *= MilkCum.Milk.Data.RjwOrificeMath.ComputeFeelingBrokenResistMult(MilkCum.RJW.RJWSexPartExtensions.GetFeelingBrokenSeverity(pawn));
+        if (MilkCum.RJW.RJWSexPartExtensions.IsDesignatedComfortOrBreeding(pawn))
+            painMoodMult *= 0.75f;
         TraitDef masochistTrait = DefDatabase<TraitDef>.GetNamedSilentFail("Masochist");
         bool masochist = masochistTrait != null && pawn.story?.traits?.HasTrait(masochistTrait) == true;
         bool germaphobe = HasCleanlinessObsession(pawn);

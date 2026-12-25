@@ -134,6 +134,13 @@ public sealed class FluidAccessSnapshot
     public string BreastDeviceBlock;
     public string BreastPhysicalSummary;
     public bool HasNanoBreastSupport;
+    public string GenitalSemenPhysicalSummary;
+    public string GenitalVaginaPhysicalSummary;
+    public string AnusPhysicalSummary;
+    public bool HasFertilityToggle;
+    public int FertilityToggleState;
+    public float NeedSexCurLevel = -1f;
+    public string RjwDesignationBadge;
 
     public string GenitalHealthPermanent;
     public string GenitalHealthTemp;
@@ -1365,7 +1372,19 @@ public sealed class FluidAccessSnapshot
             s.BreastPhysicalSummary = BuildBreastPhysicalSummary(pawn, null);
         }
 
-        // 2. Batch 4A：三腔室 mL 容量与多液种分段液位
+        // 2. Batch 4A：三腔室 mL 容量与多液种分段液位 + 阴茎/阴道/肛门 RJW 物理摘要 + RJW 生育开关/性欲/指定
+        s.HasFertilityToggle = RJWSexPartExtensions.HasAnyFertilityTogglePart(pawn);
+        s.FertilityToggleState = s.HasFertilityToggle ? RJWSexPartExtensions.GetFertilityToggleState(pawn) : 0;
+        s.NeedSexCurLevel = RJWSexPartExtensions.GetNeedSexLevel(pawn);
+        s.RjwDesignationBadge = RJWSexPartExtensions.BuildRjwDesignationBadge(pawn);
+        string sexNote = s.NeedSexCurLevel >= 0f
+            ? (s.NeedSexCurLevel < 0.25f
+                ? "MilkCum.UiNeedSexHorny".Translate(s.NeedSexCurLevel.ToStringPercent()).ToString()
+                : "MilkCum.UiNeedSexLabel".Translate(s.NeedSexCurLevel.ToStringPercent()).ToString())
+            : null;
+        s.GenitalSemenPhysicalSummary = JoinSummary(RJWSexPartExtensions.BuildPenisPhysicalSummary(pawn), sexNote);
+        s.GenitalVaginaPhysicalSummary = JoinSummary(RJWSexPartExtensions.BuildVaginaPhysicalSummary(pawn), sexNote);
+        s.AnusPhysicalSummary = RJWSexPartExtensions.BuildAnusPhysicalSummary(pawn);
         FillChamberVm(pawn, FluidInfusionChamber.Bladder, s.BladderChamber);
         FillChamberVm(pawn, FluidInfusionChamber.Womb, s.WombChamber);
         FillChamberVm(pawn, FluidInfusionChamber.Anus, s.RectumChamber);
@@ -1535,7 +1554,7 @@ public sealed class FluidAccessSnapshot
                 vm.Segments.Add(new FluidSegmentVm
                 {
                     Fraction = Mathf.Clamp01(e.amount),
-                    Color = FluidColor(e.kind)
+                    Color = FluidColor(e.kind, e.sourceProducer)
                 });
             }
         }
@@ -1635,13 +1654,24 @@ public sealed class FluidAccessSnapshot
     static string FormatGramsOrKg(float grams)
         => grams >= 1000f ? $"{grams / 1000f:F2} kg" : $"{grams:0} g";
 
-    static Color FluidColor(InfusedFluidKind kind) => kind switch
+    static string JoinSummary(string a, string b)
     {
-        InfusedFluidKind.Milk => UiFlowLayout.FluidMilkColor,
-        InfusedFluidKind.Cum => UiFlowLayout.FluidCumColor,
-        InfusedFluidKind.GirlCum => UiFlowLayout.FluidGirlCumColor,
-        InfusedFluidKind.Urine => UiFlowLayout.FluidUrineColor,
-        InfusedFluidKind.LivingLatex => UiFlowLayout.FluidLatexColor,
-        _ => UiFlowLayout.DetailBlue
-    };
+        if (b.NullOrEmpty()) return a;
+        if (a.NullOrEmpty()) return b;
+        return a + " · " + b;
+    }
+
+    static Color FluidColor(InfusedFluidKind kind, Pawn source = null)
+    {
+        Color fallback = kind switch
+        {
+            InfusedFluidKind.Milk => UiFlowLayout.FluidMilkColor,
+            InfusedFluidKind.Cum => UiFlowLayout.FluidCumColor,
+            InfusedFluidKind.GirlCum => UiFlowLayout.FluidGirlCumColor,
+            InfusedFluidKind.Urine => UiFlowLayout.FluidUrineColor,
+            InfusedFluidKind.LivingLatex => UiFlowLayout.FluidLatexColor,
+            _ => UiFlowLayout.DetailBlue
+        };
+        return RJWSexPartExtensions.ResolveFluidColorOverride(source, kind, fallback);
+    }
 }

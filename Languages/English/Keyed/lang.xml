@@ -1325,5 +1325,36 @@
   <MilkCum.UiBreastTransplantAdapting>(adapting {0})</MilkCum.UiBreastTransplantAdapting>
   <MilkCum.UiBreastTransplantFrom>Transplant · {0} (prev: {1})</MilkCum.UiBreastTransplantFrom>
   <MilkCum.UiBreastTransplantRaceOnly>Transplant · {0}</MilkCum.UiBreastTransplantRaceOnly>
+  <MilkCum.UiPartPrivacyHidden>Dimensions undiscovered (RJW privacy setting)</MilkCum.UiPartPrivacyHidden>
+  <MilkCum.UiPenisMetrics>Len {0} cm · Girth {1} cm · {2} g</MilkCum.UiPenisMetrics>
+  <MilkCum.UiVaginaMetrics>Depth {0} cm · Girth {1} cm</MilkCum.UiVaginaMetrics>
+  <MilkCum.UiVaginaMetricsStretched>Depth {0} cm · Girth {1} → {2} cm</MilkCum.UiVaginaMetricsStretched>
+  <MilkCum.UiAnusMetrics>Girth {0} cm</MilkCum.UiAnusMetrics>
+  <MilkCum.UiAnusMetricsStretched>Girth {0} → {1} cm</MilkCum.UiAnusMetricsStretched>
+  <MilkCum.UiSemenTalentWeak>Fluid talent: low ({0}×)</MilkCum.UiSemenTalentWeak>
+  <MilkCum.UiSemenTalentNormal>Fluid talent: normal ({0}×)</MilkCum.UiSemenTalentNormal>
+  <MilkCum.UiSemenTalentHigh>Fluid talent: prolific ({0}×)</MilkCum.UiSemenTalentHigh>
+  <MilkCum.UiVaginaTalentWeak>Fluid talent: low ({0}×)</MilkCum.UiVaginaTalentWeak>
+  <MilkCum.UiVaginaTalentNormal>Fluid talent: normal ({0}×)</MilkCum.UiVaginaTalentNormal>
+  <MilkCum.UiVaginaTalentHigh>Fluid talent: prolific ({0}×)</MilkCum.UiVaginaTalentHigh>
+  <MilkCum.UiPartTagKnotted>Knotted</MilkCum.UiPartTagKnotted>
+  <MilkCum.UiPartTagBarbed>Barbed</MilkCum.UiPartTagBarbed>
+  <MilkCum.UiPartTagResizable>Resizable</MilkCum.UiPartTagResizable>
+  <MilkCum.UiPartTagDeep>Deep</MilkCum.UiPartTagDeep>
+  <MilkCum.UiPartTagTight>Tight</MilkCum.UiPartTagTight>
+  <MilkCum.UiPartTagStdImmune>Infection-resistant</MilkCum.UiPartTagStdImmune>
+  <MilkCum.UiPartTagLoose>Loose</MilkCum.UiPartTagLoose>
+  <MilkCum.UiPartTagMultiple>Multiple</MilkCum.UiPartTagMultiple>
+  <MilkCum.UiPartTagPrehensile>Prehensile</MilkCum.UiPartTagPrehensile>
+  <MilkCum.UiPartTagGlowing>Glowing</MilkCum.UiPartTagGlowing>
+  <MilkCum.UiFertilityToggleBlocked>Fertility: blocked</MilkCum.UiFertilityToggleBlocked>
+  <MilkCum.UiFertilityToggleNormal>Fertility: normal</MilkCum.UiFertilityToggleNormal>
+  <MilkCum.UiFertilityToggleEnhanced>Fertility: enhanced</MilkCum.UiFertilityToggleEnhanced>
+  <MilkCum.UiFertilityToggleTip>Uses RJW's high-tech fertility toggle to cycle: Blocked (ImpregnationBlocker) → Normal → Enhanced (FertilityEnhancer).</MilkCum.UiFertilityToggleTip>
+  <MilkCum.UiNeedSexHorny>Sex need: {0} (horny)</MilkCum.UiNeedSexHorny>
+  <MilkCum.UiNeedSexLabel>Sex need: {0}</MilkCum.UiNeedSexLabel>
+  <MilkCum.UiRjwDesigComfort>Comfort</MilkCum.UiRjwDesigComfort>
+  <MilkCum.UiRjwDesigService>Service</MilkCum.UiRjwDesigService>
+  <MilkCum.UiRjwDesigBreeding>Breeding</MilkCum.UiRjwDesigBreeding>
 </LanguageData>
 

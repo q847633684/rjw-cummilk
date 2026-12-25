@@ -148,6 +148,7 @@ public static class RJWSexAndFertility
 
     static bool HasDemonBreasts(Pawn pawn)
     {
+        if (RJWSexPartExtensions.IsDemonPawn(pawn)) return true;
         List<BreastPoolEntry> entries = null;
         if (pawn != null)
         {

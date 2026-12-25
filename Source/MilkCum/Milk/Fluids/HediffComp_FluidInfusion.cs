@@ -71,15 +71,18 @@ public class HediffComp_FluidInfusion : HediffComp
 
     public void SyncSeverityFromEntries()
     {
+        Pawn p = parent?.pawn;
         float total = Mathf.Clamp01(TotalAmount);
         if (parent != null)
             parent.Severity = Mathf.Max(0.001f, total);
         if (total <= 0.0001f)
         {
             ClearEmptyEntries();
-            if (parent?.pawn?.health != null && parent.Severity <= 0.0015f && TotalAmount <= 0.0001f)
-                parent.pawn.health.RemoveHediff(parent);
+            if (p?.health != null && parent.Severity <= 0.0015f && TotalAmount <= 0.0001f)
+                p.health.RemoveHediff(parent);
         }
+        if (p != null)
+            MilkCum.RJW.RJWOrificeVisualSync.Sync(p);
     }
 
     void ClearEmptyEntries()

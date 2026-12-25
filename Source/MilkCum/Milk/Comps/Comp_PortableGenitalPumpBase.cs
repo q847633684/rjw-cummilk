@@ -64,6 +64,8 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
         if (IsLockedPump && !byKeyholder) return;
         if (autoPump == on) return;
         autoPump = on;
+        if (on && parent is Apparel apOn && apOn.Wearer != null)
+            RJWSexPartExtensions.DiscoverGenitals(apOn.Wearer);
         MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged((parent as Apparel)?.Wearer);
     }
 
@@ -334,7 +336,11 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
             return;
 
         float intervalHours = Mathf.Max(0.1f, forcedActive ? BaseProps.forcedOrgasmIntervalHours : BaseProps.normalOrgasmIntervalHours);
-        stimProgress += (hours * health * bedVacuumMult) / intervalHours;
+        float rjwStimMult = MilkCum.Milk.Data.RjwOrificeMath.ComputeGenitalPumpStimMult(
+            RJWSexPartExtensions.GetRaceSexDrive(wearer),
+            RJWSexPartExtensions.HasMultipleOrPrehensileGenital(wearer),
+            RJWSexPartExtensions.GetNeedSexLevel(wearer));
+        stimProgress += (hours * health * bedVacuumMult * rjwStimMult) / intervalHours;
 
         while (stimProgress >= 1f)
         {
@@ -397,6 +403,15 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
                 wearer.needs.rest.CurLevel = Mathf.Max(0f, wearer.needs.rest.CurLevel - 0.015f);
             if (wearer.needs?.food != null)
                 wearer.needs.food.CurLevel = Mathf.Max(0f, wearer.needs.food.CurLevel - 0.01f * MilkCum.Compat.RjwGenesCompat.HungerCostFactor(wearer));
+            if (wearer.IsPrisonerOfColony || wearer.IsSlaveOfColony || RjwBondageHelper.IsOtherGenitalChastityBlocking(wearer))
+            {
+                TraitDef maso = DefDatabase<TraitDef>.GetNamedSilentFail("Masochist");
+                bool resists = (maso == null || wearer.story?.traits?.HasTrait(maso) != true)
+                    && !Cumpilation.Common.FluidUtility.LikesCumflation(wearer)
+                    && !RJWSexPartExtensions.IsDemonPawn(wearer);
+                if (resists)
+                    RJWSexPartExtensions.TryAddFeelingBroken(wearer, 0.015f);
+            }
         }
         MilkCum.Compat.IdeoCompat.NotifyGenitalPumpOrgasm(wearer, forcedActive);
         MilkCum.Milk.Helpers.LatexDualResonanceHelper.NotifyDualSympatheticOrgasm(wearer);

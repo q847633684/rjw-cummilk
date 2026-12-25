@@ -55,10 +55,11 @@ public class Comp_PortableCumPump : Comp_PortableGenitalPumpBase
         {
             Hediff h = parts[i];
             if (h is not ISexPartHediff isp || !Genital_Helper.is_penis(h)) continue;
+            if (!MilkCum.RJW.RJWSexPartExtensions.CanRjwPenisProduceFluid(h)) continue;
             HediffComp_SexPart comp = isp.GetPartComp();
             SexFluidDef fluid = comp?.Fluid ?? DefOfs.Cum;
             if (fluid == null || !GatheringUtility.TryGetItemStep(fluid, out _, out _)) continue;
-            float amt = Mathf.Max(0f, comp?.FluidAmount ?? 0f);
+            float amt = MilkCum.RJW.RJWSexPartExtensions.GetEffectiveGenitalFluidAmount(h);
             if (amt <= 0f) continue;
             sum += amt;
             if (amt > bestAmt)

@@ -71,6 +71,9 @@ public partial class Window_ProducerRestrictions
             flow.Pill("MilkCum.UiAlertPiercingPause".Translate(), UiFlowLayout.DetailGold);
         if (focus == FluidAccessPartFocus.Breasts && s.HasNanoBreastSupport)
             flow.Pill("MilkCum.UiNanoBreastSupportBadge".Translate(), UiFlowLayout.DetailGreen, tooltip: "MilkCum.UiNanoBreastSupportTip".Translate());
+        if ((focus == FluidAccessPartFocus.Breasts || focus == FluidAccessPartFocus.GenitalsSemen || focus == FluidAccessPartFocus.GenitalsVagina)
+            && !s.RjwDesignationBadge.NullOrEmpty())
+            flow.Pill(s.RjwDesignationBadge, UiFlowLayout.DetailGold);
         if (s.HasCatalystBuff)
             flow.Pill("⚡ +15%", UiFlowLayout.DetailGold, tooltip: "MilkCum.UiCatalystTip".Translate());
 
@@ -144,12 +147,14 @@ public partial class Window_ProducerRestrictions
             string lab = $"{s.WombChamber.OccupiedMl:0} / {s.WombChamber.CapacityMl:0} mL{preg}";
             UiFlowLayout.DrawSegmentedBar(new Rect(inner.x, y, inner.width, 22f), s.WombChamber.Segments, lab);
             y += 26f;
+            y = DrawPhysicalSummaryLine(inner, y, s.GenitalVaginaPhysicalSummary);
         }
         else if (focus == FluidAccessPartFocus.Anus)
         {
             string lab = $"{s.RectumChamber.OccupiedMl:0} / {s.RectumChamber.CapacityMl:0} mL";
             UiFlowLayout.DrawSegmentedBar(new Rect(inner.x, y, inner.width, 22f), s.RectumChamber.Segments, lab);
             y += 26f;
+            y = DrawPhysicalSummaryLine(inner, y, s.AnusPhysicalSummary);
         }
         else if (focus == FluidAccessPartFocus.GenitalsSemen)
         {
@@ -157,8 +162,21 @@ public partial class Window_ProducerRestrictions
             UiFlowLayout.DrawMiniBar(new Rect(inner.x, y, inner.width, 18f), s.TestisVitalityScale,
                 s.TestisVitalityScale > 0.1f ? UiFlowLayout.FluidCumColor : UiFlowLayout.DetailRed, lab, "");
             y += 22f;
+            y = DrawPhysicalSummaryLine(inner, y, s.GenitalSemenPhysicalSummary);
         }
         return y + 2f;
+    }
+
+    static float DrawPhysicalSummaryLine(Rect inner, float y, string summary)
+    {
+        if (summary.NullOrEmpty()) return y;
+        Text.Font = GameFont.Tiny;
+        GUI.color = UiFlowLayout.DetailKey;
+        float sumH = Mathf.Max(16f, Text.CalcHeight(summary, inner.width));
+        Widgets.Label(new Rect(inner.x, y, inner.width, sumH), summary);
+        GUI.color = Color.white;
+        Text.Font = GameFont.Small;
+        return y + sumH + 4f;
     }
 
     float DrawFlowActionBar(Rect inner, float y, FluidAccessSnapshot s)
@@ -426,6 +444,27 @@ public partial class Window_ProducerRestrictions
         }
 
         DrawAbsorbSwapFlowButton(ref flow, genital: true);
+        if (s.HasFertilityToggle)
+        {
+            string fLab = s.FertilityToggleState switch
+            {
+                -1 => "MilkCum.UiFertilityToggleBlocked".Translate(),
+                1 => "MilkCum.UiFertilityToggleEnhanced".Translate(),
+                _ => "MilkCum.UiFertilityToggleNormal".Translate(),
+            };
+            UiBtnTone fTone = s.FertilityToggleState switch
+            {
+                -1 => UiBtnTone.LockOn,
+                1 => UiBtnTone.Active,
+                _ => UiBtnTone.Base,
+            };
+            if (flow.Button(fLab, fTone, tooltip: "MilkCum.UiFertilityToggleTip".Translate()))
+            {
+                RJWSexPartExtensions.CycleFertilityToggle(producer);
+                InvalidateSnapshot();
+                NotifyStateChanged(producer);
+            }
+        }
         if (isPenisSide && s.HasPenis)
             DrawCageSizeFlowButton(ref flow);
     }

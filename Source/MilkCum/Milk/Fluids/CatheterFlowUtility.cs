@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using MilkCum.Compat;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Data;
 using MilkCum.Milk.Helpers;
+using MilkCum.RJW;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -74,9 +76,10 @@ public static class CatheterFlowUtility
             var (ch, chComp) = drainChambers[c];
             while (left > 0.0001f && chComp.TotalAmount > 0f)
             {
-                float took = chComp.TakeFluid(InfusedFluidKind.None, left, out var kind, out var src);
+                float chSpeed = RJWSexPartExtensions.GetChamberFlowSpeedMult(pawn, ch);
+                float took = chComp.TakeFluid(InfusedFluidKind.None, left * chSpeed, out var kind, out var src);
                 if (took <= 0f) break;
-                left -= took;
+                left -= took / chSpeed;
                 if (bag != null)
                 {
                     float stored = bag.Add(kind, took, src); // 保留液体原本的产主
@@ -91,7 +94,7 @@ public static class CatheterFlowUtility
                     try
                     {
                         if (pawn.Map != null)
-                            FilthMaker.TryMakeFilth(pawn.Position, pawn.Map, ThingDefOf.Filth_Dirt, 1);
+                            FilthMaker.TryMakeFilth(pawn.Position, pawn.Map, RJWSexPartExtensions.ResolveLeakFilthDef(pawn, kind, src), 1);
                     }
                     catch { }
                 }
@@ -100,9 +103,11 @@ public static class CatheterFlowUtility
 
         if (left <= 0.0001f) return;
 
-        // 原生尿：仅 DBH 且膀胱未空时才产尿；无 DBH 或空膀胱不凭空产尿。
+        // 原生尿：仅 DBH 且膀胱未空时才产尿；速度随原版肾脏过滤（BloodFiltration）缩放。
         if (!DubsBadHygieneCompat.HasDrainableUrine(pawn)) return;
-        float urine = left;
+        float filtScale = RjwOrificeMath.ComputeBloodFiltrationScale(
+            pawn.health?.capacities?.GetLevel(PawnCapacityDefOf.BloodFiltration) ?? 1f);
+        float urine = left * filtScale;
         if (bag != null)
         {
             float stored = bag.Add(InfusedFluidKind.Urine, urine, pawn);
@@ -186,7 +191,8 @@ public static class CatheterFlowUtility
             if (bag.IsEmpty) break;
             var kindChamber = targetChambers[t];
             float room = targetRooms[t];
-            float want = Mathf.Min(perChamber, room);
+            float chSpeed = RJWSexPartExtensions.GetChamberFlowSpeedMult(pawn, kindChamber);
+            float want = Mathf.Min(perChamber * chSpeed, room);
             if (want <= 0.0001f) continue;
 
             var batch = bag.TakeProportional(want);

@@ -517,6 +517,8 @@ public static partial class LatexAssimilationSystem
         if (MilkCumDefOf.MilkCum_FluidCatalystBuff != null
             && pawn.health?.hediffSet?.HasHediff(MilkCumDefOf.MilkCum_FluidCatalystBuff) == true)
             accelMult *= 1f + MilkCum.Milk.Data.AnatomyRoutingMath.CatalystRateBonus;
+        accelMult *= MilkCum.Milk.Data.RjwOrificeMath.ComputeFeelingBrokenAssimMult(
+            MilkCum.RJW.RJWSexPartExtensions.GetFeelingBrokenSeverity(pawn));
 
         if (!insideTube)
         {

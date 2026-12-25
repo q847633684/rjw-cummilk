@@ -404,6 +404,10 @@ public class Comp_NanoBodysuit : ThingComp
                 if (ai) genitals = null;
                 else return false;
             }
+            else if (Suit?.Wearer != null)
+            {
+                MilkCum.RJW.RJWSexPartExtensions.DiscoverGenitals(Suit.Wearer);
+            }
         }
         if (anus.HasValue && openAnus != anus.Value)
         {
@@ -411,6 +415,10 @@ public class Comp_NanoBodysuit : ThingComp
             {
                 if (ai) anus = null;
                 else return false;
+            }
+            else if (Suit?.Wearer != null)
+            {
+                MilkCum.RJW.RJWSexPartExtensions.DiscoverAnus(Suit.Wearer);
             }
         }
         if (urethra.HasValue && openUrethra != urethra.Value)
@@ -546,6 +554,8 @@ public class Comp_NanoBodysuit : ThingComp
             mode = NanoPumpMode.Basic;
         if (genitalPumpMode == mode) return true;
         genitalPumpMode = mode;
+        if (mode != NanoPumpMode.Off && Suit?.Wearer != null)
+            MilkCum.RJW.RJWSexPartExtensions.DiscoverGenitals(Suit.Wearer);
         SyncEffects(Suit?.Wearer);
         MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged(Suit?.Wearer);
         return true;
@@ -558,6 +568,8 @@ public class Comp_NanoBodysuit : ThingComp
         if (plugWorn == worn) return true;
         plugWorn = worn;
         Pawn pawn = Suit?.Wearer;
+        if (worn && pawn != null)
+            MilkCum.RJW.RJWSexPartExtensions.DiscoverAnus(pawn);
         SyncEffects(pawn);
         Dirty(pawn);
         return true;

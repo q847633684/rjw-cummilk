@@ -289,6 +289,10 @@ public partial class CompMilkCumMilkable : CompMilkable
     internal HashSet<int> visualForcedBreastIds;
     /// <summary>上次施加的视觉 Severity 增量（运行态防抖，不必入档）。</summary>
     internal Dictionary<int, float> visualLastAppliedDelta;
+    /// <summary>本模 ForceSize 过的阴道/肛门 loadID（入档；仅存正 loadID）。</summary>
+    internal HashSet<int> visualForcedOrificeIds;
+    /// <summary>上次施加的阴道/肛门视觉 Severity 增量（运行态防抖，不必入档）。</summary>
+    internal Dictionary<int, float> visualLastOrificeDelta;
     /// <summary>当前乳腺炎绑定的池侧 key（可多对）；无炎 hediff 时清空。</summary>
     internal HashSet<string> mastitisInflamedSides;
     /// <summary>护理热敷：侧 key → 堵塞缓释结束 tick。</summary>
@@ -311,6 +315,8 @@ public partial class CompMilkCumMilkable : CompMilkable
     {
         visualForcedBreastIds ??= new HashSet<int>();
         visualLastAppliedDelta ??= new Dictionary<int, float>();
+        visualForcedOrificeIds ??= new HashSet<int>();
+        visualLastOrificeDelta ??= new Dictionary<int, float>();
     }
 
     internal void EnsureMastitisSideSet()
@@ -565,6 +571,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         Scribe_Collections.Look(ref lastGatheredTickBySide, "MilkCum.LastGatheredTickBySide", LookMode.Value, LookMode.Value);
         Scribe_Collections.Look(ref lastWorkGatherTickBySide, "MilkCum.LastWorkGatherTickBySide", LookMode.Value, LookMode.Value);
         Scribe_Collections.Look(ref visualForcedBreastIds, "MilkCum.VisualForcedBreastLoadIds", LookMode.Value);
+        Scribe_Collections.Look(ref visualForcedOrificeIds, "MilkCum.VisualForcedOrificeLoadIds", LookMode.Value);
         Scribe_Collections.Look(ref mastitisInflamedSides, "MilkCum.MastitisInflamedSides", LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
@@ -577,10 +584,13 @@ public partial class CompMilkCumMilkable : CompMilkable
             lastTickOverflowLeakBySide ??= new Dictionary<string, float>();
             visualForcedBreastIds ??= new HashSet<int>();
             visualLastAppliedDelta ??= new Dictionary<int, float>();
+            visualForcedOrificeIds ??= new HashSet<int>();
+            visualLastOrificeDelta ??= new Dictionary<int, float>();
             mastitisInflamedSides ??= new HashSet<string>();
             SyncShirtWetLeftRight();
             // RISK-03：负临时 ID 是运行期位置编号，跨档无效，读档即剔除（视觉涨乳拥有标记只认正 loadID）。
             visualForcedBreastIds.RemoveWhere(id => id < 0);
+            visualForcedOrificeIds.RemoveWhere(id => id < 0);
             // 胸部 Hediff 读档顺序不保证：有字典水位时再汇总；条目暂空则保留已 scribe 的 left/right
             SyncLeftRightFromBreastFullness();
         }

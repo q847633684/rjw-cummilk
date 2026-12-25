@@ -176,6 +176,7 @@ public static class BioTaijiResonanceSystem
                 int healed = CountPiercings(pawn, out bool hasUnhealed);
                 float mult = DualCultivationMath.ComputeResonanceRateMult(
                     zone, contract == DualContractKind.TwinOrigin, IsInNursingSuite(pawn), healed, hasUnhealed);
+                mult *= RjwOrificeMath.ComputeRaceSexDriveMult(MilkCum.RJW.RJWSexPartExtensions.GetRaceSexDrive(pawn));
                 AwardXp(pawn, rec, Mathf.Clamp(absorbedMl * 0.4f, 0.5f, 18f) * mult);
             }
         }

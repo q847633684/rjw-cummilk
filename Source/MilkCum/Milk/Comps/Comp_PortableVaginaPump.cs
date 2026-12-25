@@ -38,23 +38,32 @@ public class Comp_PortableVaginaPump : Comp_PortableGenitalPumpBase
         Scribe_Values.Look(ref lastCumflationWearerId, "MilkCum.PortableVaginaPumpCumWearerId", -1);
     }
 
-    protected override float SampleFluid(Pawn wearer, out SexFluidDef fluid)
+    protected override float SampleFluid(Pawn wearer, out SexFluidDef primaryFluid)
     {
-        fluid = GirlCumFluid;
-        if (fluid == null) return 0f;
+        primaryFluid = null;
         BodyPartRecord genitalBpr = Genital_Helper.get_genitalsBPR(wearer);
         if (genitalBpr == null) return 0f;
         List<Hediff> parts = Genital_Helper.get_PartsHediffList(wearer, genitalBpr);
         if (parts == null) return 0f;
 
+        float bestAmt = -1f;
         float sum = 0f;
         for (int i = 0; i < parts.Count; i++)
         {
             Hediff h = parts[i];
             if (h is not ISexPartHediff isp || !Genital_Helper.is_vagina(h)) continue;
+            if (!MilkCum.RJW.RJWSexPartExtensions.CanRjwVaginaProduceFluid(h)) continue;
             HediffComp_SexPart comp = isp.GetPartComp();
-            if (comp?.Fluid != fluid) continue;
-            sum += Mathf.Max(0f, comp.FluidAmount);
+            SexFluidDef fluid = comp?.Fluid ?? GirlCumFluid;
+            if (fluid == null || !GatheringUtility.TryGetItemStep(fluid, out _, out _)) continue;
+            float amt = MilkCum.RJW.RJWSexPartExtensions.GetEffectiveGenitalFluidAmount(h);
+            if (amt <= 0f) continue;
+            sum += amt;
+            if (amt > bestAmt)
+            {
+                bestAmt = amt;
+                primaryFluid = fluid;
+            }
         }
         return sum;
     }
