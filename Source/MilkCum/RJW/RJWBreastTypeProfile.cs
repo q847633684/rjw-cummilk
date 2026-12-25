@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using MilkCum.Milk.Data;
 using MilkCum.Milk.Helpers;
+using rjw;
 using UnityEngine;
 using Verse;
 
@@ -20,11 +21,7 @@ public static class RJWBreastTypeProfile
         ["UdderBreasts"] = new BreastTraitProfile(
             clogGainMult: 0.55f,
             gatherSpeedMult: 1.2f),
-        ["HydraulicBreasts"] = new BreastTraitProfile(
-            immuneToMastitis: true,
-            allowEngorgedHediff: false,
-            overflowSensitivity: 1.6f,
-            maxQualityCap: 0.55f),
+        ["HydraulicBreasts"] = BreastTraitProfile.Excluded,
         ["BionicBreasts"] = new BreastTraitProfile(
             immuneToMastitis: true,
             allowEngorgedHediff: false,
@@ -45,12 +42,7 @@ public static class RJWBreastTypeProfile
             stretchCapFactor: 1.5f),
         ["DemonBreasts"] = new BreastTraitProfile(
             lustCatalystMult: 1.6f),
-        ["MechBreasts"] = new BreastTraitProfile(
-            immuneToMastitis: true,
-            allowEngorgedHediff: false,
-            autoStopWithoutOverflow: true,
-            minQualityFloor: 0.70f,
-            maxQualityCap: 0.90f),
+        ["MechBreasts"] = BreastTraitProfile.Excluded,
         ["ResinBreasts"] = new BreastTraitProfile(
             stretchCapFactor: 1.35f,
             clogGainMult: 0.75f),
@@ -59,17 +51,95 @@ public static class RJWBreastTypeProfile
     static readonly Dictionary<HediffDef, BreastTraitProfile> ByDef = new();
     static readonly Dictionary<string, BreastTraitProfile> ByName = new(StringComparer.Ordinal);
 
+    /// <summary>严格继承 RJW 原版产奶资格判定。</summary>
+    public static bool CanRjwBreastLactate(Hediff breastHediff)
+    {
+        if (breastHediff?.def is not HediffDef_SexPart sexDef) return false;
+        if (sexDef.genitalFamily != GenitalFamily.Breasts && sexDef.genitalFamily != GenitalFamily.Udders) return false;
+        if (sexDef.genitalTags == null || !sexDef.genitalTags.Contains(GenitalTag.CanLactate)) return false;
+        if (sexDef.fluidMultiplier <= 0f) return false;
+        SexFluidDef fluid = (breastHediff is ISexPartHediff isp ? isp.GetPartComp()?.Fluid : null) ?? sexDef.fluid;
+        return fluid != null;
+    }
+
     public static BreastTraitProfile Get(HediffDef def)
     {
         if (def == null) return BreastTraitProfile.Natural;
         if (ByDef.TryGetValue(def, out var cached)) return cached;
-        // OPT-07：扩展按字段可空覆盖内建/关键字结果（未写字段继承）。
         BreastTraitProfile profile = GetByDefName(def.defName);
+        if (def is HediffDef_SexPart sexDef)
+            profile = ApplyNativeRjwProperties(profile, sexDef);
+        // OPT-07：扩展按字段可空覆盖内建/关键字结果（未写字段继承）。
         var ext = def.GetModExtension<MilkCumBreastTraitExtension>();
         if (ext != null)
             profile = ext.ApplyTo(profile);
         ByDef[def] = profile;
         return profile;
+    }
+
+    static BreastTraitProfile ApplyNativeRjwProperties(BreastTraitProfile profile, HediffDef_SexPart sexDef)
+    {
+        if (sexDef.addedPartProps is { solid: true })
+        {
+            if (!sexDef.addedPartProps.betterThanNatural)
+                return BreastTraitProfile.Excluded;
+
+            if (!profile.ExcludeFromMilkPool
+                && !profile.ImmuneToMastitis
+                && profile.AllowEngorgedHediff
+                && !profile.AutoStopWithoutOverflow)
+            {
+                profile = new BreastTraitProfile(
+                    excludeFromMilkPool: false,
+                    immuneToMastitis: true,
+                    immuneToClog: profile.ImmuneToClog,
+                    allowEngorgedHediff: false,
+                    autoStopWithoutOverflow: true,
+                    stretchCapFactor: profile.StretchCapFactor,
+                    clogGainMult: profile.ClogGainMult,
+                    gatherSpeedMult: profile.GatherSpeedMult,
+                    overflowSensitivity: profile.OverflowSensitivity,
+                    reabsorbEfficiencyOverride: profile.ReabsorbEfficiencyOverride,
+                    minQualityFloor: profile.MinQualityFloor,
+                    maxQualityCap: profile.MaxQualityCap,
+                    lustCatalystMult: profile.LustCatalystMult,
+                    mastitisRiskMult: profile.MastitisRiskMult);
+            }
+        }
+
+        if (profile.ExcludeFromMilkPool || sexDef.partTags == null || sexDef.partTags.Count == 0)
+            return profile;
+
+        bool resizable = false;
+        bool stdImmune = false;
+        for (int i = 0; i < sexDef.partTags.Count; i++)
+        {
+            string tag = sexDef.partTags[i];
+            if (string.Equals(tag, "Resizable", StringComparison.OrdinalIgnoreCase))
+                resizable = true;
+            else if (string.Equals(tag, "STDImmune", StringComparison.OrdinalIgnoreCase))
+                stdImmune = true;
+        }
+        if (!resizable && !stdImmune)
+            return profile;
+
+        return new BreastTraitProfile(
+            excludeFromMilkPool: false,
+            immuneToMastitis: profile.ImmuneToMastitis,
+            immuneToClog: profile.ImmuneToClog,
+            allowEngorgedHediff: profile.AllowEngorgedHediff,
+            autoStopWithoutOverflow: profile.AutoStopWithoutOverflow,
+            stretchCapFactor: resizable ? Mathf.Max(profile.StretchCapFactor, 1.5f) : profile.StretchCapFactor,
+            clogGainMult: resizable ? Mathf.Min(profile.ClogGainMult, 0.75f) : profile.ClogGainMult,
+            gatherSpeedMult: profile.GatherSpeedMult,
+            overflowSensitivity: profile.OverflowSensitivity,
+            reabsorbEfficiencyOverride: profile.ReabsorbEfficiencyOverride,
+            minQualityFloor: profile.MinQualityFloor,
+            maxQualityCap: profile.MaxQualityCap,
+            lustCatalystMult: profile.LustCatalystMult,
+            mastitisRiskMult: stdImmune
+                ? Mathf.Min(profile.MastitisRiskMult, BreastVolumeMath.StdImmuneMastitisRiskMult)
+                : profile.MastitisRiskMult);
     }
 
     public static BreastTraitProfile Get(Hediff hediff) => Get(hediff?.def);
@@ -198,6 +268,10 @@ public static class RJWBreastTypeProfile
     public static float AggregateMaxQualityCap(IReadOnlyList<BreastPoolEntry> entries)
         => CapacityWeightedNoAlloc(entries, e => e.MaxQualityCap, 1f);
 
+    /// <summary>容量加权乳腺炎风险倍率（如 STDImmune = 0.70）。</summary>
+    public static float AggregateMastitisRiskMult(IReadOnlyList<BreastPoolEntry> entries)
+        => CapacityWeightedNoAlloc(entries, e => e.MastitisRiskMult, 1f);
+
     static float CapacityWeightedNoAlloc(IReadOnlyList<BreastPoolEntry> entries, System.Func<BreastPoolEntry, float> pick, float fallback)
     {
         if (entries == null || entries.Count == 0) return fallback;
@@ -220,6 +294,7 @@ public static class RJWBreastTypeProfile
         if (p.ReabsorbEfficiencyOverride >= 0f) return true;
         if (p.MinQualityFloor > 0.01f || p.MaxQualityCap < 0.99f) return true;
         if (Mathf.Abs(p.LustCatalystMult - 1f) >= 0.01f) return true;
+        if (p.MastitisRiskMult < 0.99f) return true;
         return false;
     }
 
@@ -229,6 +304,8 @@ public static class RJWBreastTypeProfile
         if (!HasNonDefaultTraits(p)) return null;
         var parts = new System.Collections.Generic.List<string>(6);
         if (p.ImmuneToMastitis) parts.Add("MilkCum.BreastTrait.ImmuneMastitis".Translate());
+        else if (p.MastitisRiskMult < 0.99f)
+            parts.Add("MilkCum.BreastTrait.StdImmune".Translate(p.MastitisRiskMult.ToStringPercent()));
         if (p.ImmuneToClog) parts.Add("MilkCum.BreastTrait.ImmuneClog".Translate());
         else if (Mathf.Abs(p.ClogGainMult - 1f) >= 0.01f)
             parts.Add("MilkCum.BreastTrait.ClogMult".Translate(p.ClogGainMult.ToStringPercent()));
@@ -266,7 +343,8 @@ public static class RJWBreastTypeProfile
             reabsorbEfficiencyOverride: e.ReabsorbEfficiencyOverride,
             minQualityFloor: e.MinQualityFloor,
             maxQualityCap: e.MaxQualityCap,
-            lustCatalystMult: e.LustCatalystMult);
+            lustCatalystMult: e.LustCatalystMult,
+            mastitisRiskMult: e.MastitisRiskMult);
         return BuildTraitSummaryLine(p);
     }
 }

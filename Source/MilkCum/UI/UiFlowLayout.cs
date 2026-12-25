@@ -41,6 +41,9 @@ public sealed class BreastSideVm
     public float Fullness;
     public float BaseCap;
     public float StretchCap;
+    public float FullnessMl;
+    public float BaseCapMl;
+    public float StretchCapMl;
 }
 
 /// <summary>三腔室共享 mL 液位 ViewModel（Batch 4A）。</summary>

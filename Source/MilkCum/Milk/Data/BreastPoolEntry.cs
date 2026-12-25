@@ -29,6 +29,7 @@ public readonly struct BreastPoolEntry
     public float MaxQualityCap { get; }
     public float GatherSpeedMult { get; }
     public float LustCatalystMult { get; }
+    public float MastitisRiskMult { get; }
 
     public float EffectiveClogGainMult => ImmuneToClog ? 0f : ClogGainMult;
 
@@ -71,5 +72,6 @@ public readonly struct BreastPoolEntry
         MaxQualityCap = trait.MaxQualityCap;
         GatherSpeedMult = trait.GatherSpeedMult > 0f ? trait.GatherSpeedMult : 1f;
         LustCatalystMult = trait.LustCatalystMult > 0f ? trait.LustCatalystMult : 1f;
+        MastitisRiskMult = trait.MastitisRiskMult > 0f ? trait.MastitisRiskMult : 1f;
     }
 }

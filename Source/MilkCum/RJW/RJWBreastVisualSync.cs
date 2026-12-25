@@ -70,7 +70,7 @@ public static class RJWBreastVisualSync
             if (h?.def == null) continue;
 
             var trait = RJWBreastTypeProfile.Get(h.def);
-            if (trait.ExcludeFromMilkPool)
+            if (trait.ExcludeFromMilkPool || !BreastPoolExtensions.CanBreastHediffLactate(h))
             {
                 // 排除胸型不占 PairIndex（与 FillBreastPoolEntries 同序）；仅已注册 loadID 才清理本模 Force。
                 if (h.loadID >= 0 && h is ISexPartHediff ispEx)
@@ -104,12 +104,19 @@ public static class RJWBreastVisualSync
             ScratchSeenIds.Add(id);
             milk.visualLastAppliedDelta.TryGetValue(id, out float lastDelta);
 
-            float stretchCap = trait.StretchCapFactor > 0.01f ? trait.StretchCapFactor : PoolModelConstants.StretchCapFactor;
-            float fill = ResolvePairFill(milk, entries, pairIndex, adaptMult);
-            float peakSide = ResolvePairPeakSideFill(milk, entries, pairIndex, adaptMult);
-            float asymBoost = Mathf.Clamp01((peakSide - fill) * 1.8f);
-            float targetDelta = LactationPhysiologyMath.BreastVisualSeverityDelta(fill, stretchCap)
-                + LactationPhysiologyMath.BreastVisualSeverityDelta(peakSide, stretchCap) * asymBoost * 0.45f;
+            float avgSideMilkMl = ResolvePairAverageSideMilkMl(milk, entries, pairIndex);
+            float body = Mathf.Max(0.01f, pawn.BodySize);
+            float targetDelta = 0f;
+            if (avgSideMilkMl > 1f)
+            {
+                BreastPoolExtensions.TryGetSingleBreastRestingVolumeMl(pawn, h, i, out float restingVolMl, out _);
+                float targetVolLiters = (restingVolMl + avgSideMilkMl) / 1000f;
+                if (PartSizeCalculator.Inversion.TryInvertBreastVolume(h.def, targetVolLiters, body, out float targetSev, out _))
+                {
+                    float restingSev = Mathf.Max(0f, comp.baseSize / body);
+                    targetDelta = Mathf.Max(0f, targetSev - restingSev);
+                }
+            }
 
             if (targetDelta <= 1e-4f)
             {
@@ -129,7 +136,6 @@ public static class RJWBreastVisualSync
                 && comp.HasForcedSize)
                 continue;
 
-            float body = Mathf.Max(0.01f, pawn.BodySize);
             comp.ForceSize(comp.baseSize + targetDelta * body);
             milk.visualForcedBreastIds.Add(id);
             milk.visualLastAppliedDelta[id] = targetDelta;
@@ -158,38 +164,21 @@ public static class RJWBreastVisualSync
             DirtyGraphics(pawn);
     }
 
-    /// <summary>该对相对适应后基础容量的满度（1=满基础；可至 StretchCap）。</summary>
-    static float ResolvePairFill(CompMilkCumMilkable milk, IReadOnlyList<BreastPoolEntry> entries, int pairIndex, float adaptMult)
-    {
-        if (milk == null || entries == null || entries.Count == 0)
-            return milk != null ? milk.Fullness / Mathf.Max(0.01f, milk.maxFullness) : 0f;
-        float full = 0f, baseCap = 0f;
-        for (int i = 0; i < entries.Count; i++)
-        {
-            var e = entries[i];
-            if (e.PairIndex != pairIndex) continue;
-            full += milk.GetFullnessForKey(e.Key);
-            baseCap += e.Capacity * adaptMult;
-        }
-        if (baseCap < 1e-4f)
-            return 0f;
-        return full / baseCap;
-    }
-
-    /// <summary>该对内更满侧相对基础容量的满度（用于在一侧先顶满时叠视觉）。</summary>
-    static float ResolvePairPeakSideFill(CompMilkCumMilkable milk, IReadOnlyList<BreastPoolEntry> entries, int pairIndex, float adaptMult)
+    /// <summary>该对乳房的平均单侧池奶量（mL）。</summary>
+    static float ResolvePairAverageSideMilkMl(CompMilkCumMilkable milk, IReadOnlyList<BreastPoolEntry> entries, int pairIndex)
     {
         if (milk == null || entries == null || entries.Count == 0) return 0f;
-        float peak = 0f;
+        float sumUnits = 0f;
+        int sides = 0;
         for (int i = 0; i < entries.Count; i++)
         {
             var e = entries[i];
             if (e.PairIndex != pairIndex) continue;
-            float baseCap = e.Capacity * adaptMult;
-            if (baseCap < 1e-4f) continue;
-            peak = Mathf.Max(peak, milk.GetFullnessForKey(e.Key) / baseCap);
+            sumUnits += Mathf.Max(0f, milk.GetFullnessForKey(e.Key));
+            sides++;
         }
-        return peak;
+        if (sides <= 0) return 0f;
+        return BreastVolumeMath.PoolUnitsToMl(sumUnits / sides);
     }
 
     /// <summary>断奶 / 关开关：还原本模 Force。</summary>

@@ -189,8 +189,8 @@
     <MilkCum.BreastFlowSizeMode_SoftSqrtDesc>Closer to biology: larger breasts store more, but daily fill rate rises only gently. Does not use RJW Comp.FluidMultiplier (which already includes size). Default.</MilkCum.BreastFlowSizeMode_SoftSqrtDesc>
     <MilkCum.BreastFlowSizeMode_FullFluidMultiplier>Gameplay (full FluidMultiplier): flow = Comp.FluidMultiplier; no extra √</MilkCum.BreastFlowSizeMode_FullFluidMultiplier>
     <MilkCum.BreastFlowSizeMode_FullFluidMultiplierDesc>Follows RJW's fluid formula (already includes Severity, body size, age, partFluid). Larger breasts fill faster on a steeper curve. Do not also apply √ — that would double-count size.</MilkCum.BreastFlowSizeMode_FullFluidMultiplierDesc>
-    <MilkCum.RjwBreastCapacityCoefficient>Breast capacity coefficient: {0}</MilkCum.RjwBreastCapacityCoefficient>
-    <MilkCum.RjwBreastCapacityCoefficientDescLong>Left/right pool capacity = RJW breast Severity × this value; total capacity = left + right. Higher = larger pool, longer to fill; default 1.5 with Severity 0.50+0.15 ≈ 0.975 bottles per side (~1.95 total).</MilkCum.RjwBreastCapacityCoefficientDescLong>
+    <MilkCum.RjwBreastStorageRatio>Single-side milk storage ratio: {0}</MilkCum.RjwBreastStorageRatio>
+    <MilkCum.RjwBreastStorageRatioDescLong>Single-side pool capacity = native RJW single breast volume (mL) × this ratio (soft-capped above 2500 mL, max 5000 mL); total capacity = left + right. 1 bottle = 500 mL.</MilkCum.RjwBreastStorageRatioDescLong>
     <MilkCum.DefaultFlowMultiplierForHumanlikeDescLong>Global multiplier for milk flow (pool units/day). With capacity and baseline days, determines fill time. Default 1 ≈ BaseDrive 0.5 → about 1 bottle/day for both sides.</MilkCum.DefaultFlowMultiplierForHumanlikeDescLong>
     <MilkCum.BaselineMilkDurationDays>Drug-induced baseline days: {0}</MilkCum.BaselineMilkDurationDays>
     <MilkCum.BaselineMilkDurationDaysDesc>Weaning reserve written by one ordinary prolactin dose when there is no effective emptying. Default 7. Regular emptying keeps lactation going and does not spend this reserve.</MilkCum.BaselineMilkDurationDaysDesc>
@@ -349,9 +349,9 @@
     <MilkCum.PoolRightBreast>Right</MilkCum.PoolRightBreast>
     <MilkCum.PoolBreastSideLabel>{0}{1}</MilkCum.PoolBreastSideLabel>
     <MilkCum.PoolEfficiencyFactorsBracket>({0})</MilkCum.PoolEfficiencyFactorsBracket>
-    <MilkCum.PoolBreastCompactMilk>Pool: {0} / {1} ({2}) · cap {3}</MilkCum.PoolBreastCompactMilk>
-    <MilkCum.PoolBreastCompactFlow>Flow: {0} / day</MilkCum.PoolBreastCompactFlow>
-    <MilkCum.PoolBreastCompactSide>{0}: {1} / {2} ({3}) · {4}/day</MilkCum.PoolBreastCompactSide>
+    <MilkCum.PoolBreastCompactMilk>Pool: {0} / {1} mL ({2}) · cap {3} mL</MilkCum.PoolBreastCompactMilk>
+    <MilkCum.PoolBreastCompactFlow>Flow: {0} mL / day</MilkCum.PoolBreastCompactFlow>
+    <MilkCum.PoolBreastCompactSide>{0}: {1} / {2} mL ({3}) · {4} mL/day</MilkCum.PoolBreastCompactSide>
     <MilkCum.BreastTraitSummary>Breast traits: {0}</MilkCum.BreastTraitSummary>
     <MilkCum.BreastTrait.ImmuneMastitis>mastitis immune</MilkCum.BreastTrait.ImmuneMastitis>
     <MilkCum.BreastTrait.ImmuneClog>clog immune</MilkCum.BreastTrait.ImmuneClog>
@@ -957,8 +957,8 @@
   <MilkCum.FluidAccessPartGenitalsVagina>Genitals (squirt)</MilkCum.FluidAccessPartGenitalsVagina>
   <MilkCum.FluidAccessGenitalStateCumHigh>Semen high</MilkCum.FluidAccessGenitalStateCumHigh>
   <MilkCum.FluidAccessGenitalStateCumFull>Semen overflowing</MilkCum.FluidAccessGenitalStateCumFull>
-  <MilkCum.FluidAccessBreastDetailStatus>Status: {0} · {1} / {2} ({3}) · hard cap {4} · nutrition {5}</MilkCum.FluidAccessBreastDetailStatus>
-  <MilkCum.FluidAccessBreastDetailFlow>Flow: {0} / day · ~{1} days to fill</MilkCum.FluidAccessBreastDetailFlow>
+  <MilkCum.FluidAccessBreastDetailStatus>Status: {0} · {1} / {2} mL ({3}) · hard cap {4} mL · nutrition {5}</MilkCum.FluidAccessBreastDetailStatus>
+  <MilkCum.FluidAccessBreastDetailFlow>Flow: {0} mL / day · ~{1} days to fill</MilkCum.FluidAccessBreastDetailFlow>
   <MilkCum.FluidAccessBreastDetailNutrition>Food: −{0} / day</MilkCum.FluidAccessBreastDetailNutrition>
   <MilkCum.FluidAccessBreastDetailProduct>Product: milk · quality {0}</MilkCum.FluidAccessBreastDetailProduct>
   <MilkCum.FluidAccessBreastDetailMods>Mods: {0}</MilkCum.FluidAccessBreastDetailMods>
@@ -1113,7 +1113,7 @@
   <MilkCum.FluidAccessOpenIndependent>Closed (catheter independent)</MilkCum.FluidAccessOpenIndependent>
   <MilkCum.FluidAccessBuiltinCatheter>Built-in catheter</MilkCum.FluidAccessBuiltinCatheter>
   <MilkCum.FluidAccessBreastTempEngorged>Engorged / breast fullness high</MilkCum.FluidAccessBreastTempEngorged>
-  <MilkCum.FluidAccessHealthLeftRight>Left / right: L {0} · R {1}</MilkCum.FluidAccessHealthLeftRight>
+  <MilkCum.FluidAccessHealthLeftRight>Left / right milk: L {0} mL · R {1} mL</MilkCum.FluidAccessHealthLeftRight>
   <MilkCum.FluidAccessHealthPumpStim>Abnormal / stim: pump stimulation active</MilkCum.FluidAccessHealthPumpStim>
   <MilkCum.FluidAccessHealthWombInfuse>Womb infusion: {0} · {1}</MilkCum.FluidAccessHealthWombInfuse>
   <MilkCum.FluidAccessHealthAnusState>Anus state: {0}</MilkCum.FluidAccessHealthAnusState>
@@ -1311,5 +1311,19 @@
   <MilkCum.FluidAccessUnknownKeyholder>unknown</MilkCum.FluidAccessUnknownKeyholder>
   <MilkCum.AskUnlockAccepted>{1} unlocked {0}'s breast pump upon request.</MilkCum.AskUnlockAccepted>
   <MilkCum.AskUnlockRejectedMsg>{1} refused {0}'s request to unlock the breast pump.</MilkCum.AskUnlockRejectedMsg>
+  <MilkCum.BreastTrait.StdImmune>Mastitis risk {0}</MilkCum.BreastTrait.StdImmune>
+  <MilkCum.UiNanoBreastSupportBadge>Nano support</MilkCum.UiNanoBreastSupportBadge>
+  <MilkCum.UiNanoBreastSupportTip>A sealed active nano bodysuit supports the chest: heavy engorgement movement penalty is greatly reduced (removed at full assimilation) and discomfort threshold rises to 108%.</MilkCum.UiNanoBreastSupportTip>
+  <MilkCum.UiBreastPrivacyHidden>Cup &amp; weight undiscovered (RJW privacy setting)</MilkCum.UiBreastPrivacyHidden>
+  <MilkCum.UiBreastCupSingle>Cup {0}</MilkCum.UiBreastCupSingle>
+  <MilkCum.UiBreastCupRange>Cup {0} → {1}</MilkCum.UiBreastCupRange>
+  <MilkCum.UiBreastWeightSingle>Total {0}</MilkCum.UiBreastWeightSingle>
+  <MilkCum.UiBreastWeightRange>Total {0} → {1}</MilkCum.UiBreastWeightRange>
+  <MilkCum.UiBreastTalentWeak>Gland talent: low ({0}×)</MilkCum.UiBreastTalentWeak>
+  <MilkCum.UiBreastTalentNormal>Gland talent: normal ({0}×)</MilkCum.UiBreastTalentNormal>
+  <MilkCum.UiBreastTalentHigh>Gland talent: prolific ({0}×)</MilkCum.UiBreastTalentHigh>
+  <MilkCum.UiBreastTransplantAdapting>(adapting {0})</MilkCum.UiBreastTransplantAdapting>
+  <MilkCum.UiBreastTransplantFrom>Transplant · {0} (prev: {1})</MilkCum.UiBreastTransplantFrom>
+  <MilkCum.UiBreastTransplantRaceOnly>Transplant · {0}</MilkCum.UiBreastTransplantRaceOnly>
 </LanguageData>
 

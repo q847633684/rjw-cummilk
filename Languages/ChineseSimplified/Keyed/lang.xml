@@ -189,8 +189,8 @@
     <MilkCum.BreastFlowSizeMode_SoftSqrtDesc>更贴近生理：大胸多存奶，日涨速只略快。不使用已含尺寸的 RJW Comp.FluidMultiplier。默认。</MilkCum.BreastFlowSizeMode_SoftSqrtDesc>
     <MilkCum.BreastFlowSizeMode_FullFluidMultiplier>玩法（完整 FluidMultiplier）：流速 = Comp.FluidMultiplier，不再乘 √</MilkCum.BreastFlowSizeMode_FullFluidMultiplier>
     <MilkCum.BreastFlowSizeMode_FullFluidMultiplierDesc>跟随 RJW 流体公式（已含 Severity、体型、年龄、partFluid）。大胸涨得更陡。不要再乘 √，否则尺寸会算两遍。</MilkCum.BreastFlowSizeMode_FullFluidMultiplierDesc>
-    <MilkCum.RjwBreastCapacityCoefficient>乳房容量系数：{0}</MilkCum.RjwBreastCapacityCoefficient>
-    <MilkCum.RjwBreastCapacityCoefficientDescLong>左/右池容量 = RJW 乳房 Severity × 本系数；总容量 = 左+右。系数越大池越大，灌满需时越长；默认 1.5 时 Severity 0.50+0.15 ≈ 单侧 0.975 瓶（双侧约 1.95）。详见记忆库/逻辑.md。</MilkCum.RjwBreastCapacityCoefficientDescLong>
+    <MilkCum.RjwBreastStorageRatio>单侧储奶率：{0}</MilkCum.RjwBreastStorageRatio>
+    <MilkCum.RjwBreastStorageRatioDescLong>单侧奶池容量 = RJW 原生单侧乳房体积 (mL) × 本比例（超过 2500 mL 柔和软收敛，上限 5000 mL）；双侧总容量 = 左单侧 + 右单侧。1 瓶 = 500 mL。</MilkCum.RjwBreastStorageRatioDescLong>
     <MilkCum.DefaultFlowMultiplierForHumanlikeDescLong>产奶流速（池单位/天）的全局倍率；与容量系数、基准天数一起决定灌满时间。默认 1 ≈ BaseDrive 0.5 → 双侧约 1 瓶/天。</MilkCum.DefaultFlowMultiplierForHumanlikeDescLong>
     <MilkCum.BaselineMilkDurationDays>药物泌乳基准天数：{0} 日</MilkCum.BaselineMilkDurationDays>
     <MilkCum.BaselineMilkDurationDaysDesc>没有有效排空时，单次普通催乳素写入的回乳储备天数。默认 7。规律排空会维持泌乳，不消耗这份储备。</MilkCum.BaselineMilkDurationDaysDesc>
@@ -349,9 +349,9 @@
     <MilkCum.PoolRightBreast>右乳</MilkCum.PoolRightBreast>
     <MilkCum.PoolBreastSideLabel>{0}{1}</MilkCum.PoolBreastSideLabel>
     <MilkCum.PoolEfficiencyFactorsBracket>（{0}）</MilkCum.PoolEfficiencyFactorsBracket>
-    <MilkCum.PoolBreastCompactMilk>奶池：{0} / {1}（{2}）· 上限 {3}</MilkCum.PoolBreastCompactMilk>
-    <MilkCum.PoolBreastCompactFlow>流速：{0} / 天</MilkCum.PoolBreastCompactFlow>
-    <MilkCum.PoolBreastCompactSide>{0}：{1} / {2}（{3}）· {4}/天</MilkCum.PoolBreastCompactSide>
+    <MilkCum.PoolBreastCompactMilk>奶池：{0} / {1} mL（{2}）· 上限 {3} mL</MilkCum.PoolBreastCompactMilk>
+    <MilkCum.PoolBreastCompactFlow>流速：{0} mL / 天</MilkCum.PoolBreastCompactFlow>
+    <MilkCum.PoolBreastCompactSide>{0}：{1} / {2} mL（{3}）· {4} mL/天</MilkCum.PoolBreastCompactSide>
     <MilkCum.BreastTraitSummary>胸型特性：{0}</MilkCum.BreastTraitSummary>
     <MilkCum.BreastTrait.ImmuneMastitis>免疫乳腺炎</MilkCum.BreastTrait.ImmuneMastitis>
     <MilkCum.BreastTrait.ImmuneClog>免疫堵塞</MilkCum.BreastTrait.ImmuneClog>
@@ -957,8 +957,8 @@
   <MilkCum.FluidAccessPartGenitalsVagina>生殖器（潮吹液）</MilkCum.FluidAccessPartGenitalsVagina>
   <MilkCum.FluidAccessGenitalStateCumHigh>精液充足</MilkCum.FluidAccessGenitalStateCumHigh>
   <MilkCum.FluidAccessGenitalStateCumFull>溢精</MilkCum.FluidAccessGenitalStateCumFull>
-  <MilkCum.FluidAccessBreastDetailStatus>状态：{0} · {1} / {2}（{3}）· 硬顶 {4} · 营养 {5}</MilkCum.FluidAccessBreastDetailStatus>
-  <MilkCum.FluidAccessBreastDetailFlow>流速：{0} / 天 · 约 {1} 天满池</MilkCum.FluidAccessBreastDetailFlow>
+  <MilkCum.FluidAccessBreastDetailStatus>状态：{0} · {1} / {2} mL（{3}）· 硬顶 {4} mL · 营养 {5}</MilkCum.FluidAccessBreastDetailStatus>
+  <MilkCum.FluidAccessBreastDetailFlow>流速：{0} mL / 天 · 约 {1} 天满池</MilkCum.FluidAccessBreastDetailFlow>
   <MilkCum.FluidAccessBreastDetailNutrition>耗粮：−{0} / 天</MilkCum.FluidAccessBreastDetailNutrition>
   <MilkCum.FluidAccessBreastDetailProduct>产物：人奶 · 质量 {0}</MilkCum.FluidAccessBreastDetailProduct>
   <MilkCum.FluidAccessBreastDetailMods>修正：{0}</MilkCum.FluidAccessBreastDetailMods>
@@ -1113,7 +1113,7 @@
   <MilkCum.FluidAccessOpenIndependent>未开口（管路独立）</MilkCum.FluidAccessOpenIndependent>
   <MilkCum.FluidAccessBuiltinCatheter>内置导尿管</MilkCum.FluidAccessBuiltinCatheter>
   <MilkCum.FluidAccessBreastTempEngorged>涨奶 / 乳腺充盈中</MilkCum.FluidAccessBreastTempEngorged>
-  <MilkCum.FluidAccessHealthLeftRight>左右乳状态：左 {0} · 右 {1}</MilkCum.FluidAccessHealthLeftRight>
+  <MilkCum.FluidAccessHealthLeftRight>左右乳存奶：左 {0} mL · 右 {1} mL</MilkCum.FluidAccessHealthLeftRight>
   <MilkCum.FluidAccessHealthPumpStim>异常 / 兴奋：泵刺激兴奋中</MilkCum.FluidAccessHealthPumpStim>
   <MilkCum.FluidAccessHealthWombInfuse>子宫灌入：{0} · {1}</MilkCum.FluidAccessHealthWombInfuse>
   <MilkCum.FluidAccessHealthAnusState>后庭状态：{0}</MilkCum.FluidAccessHealthAnusState>
@@ -1311,5 +1311,19 @@
   <MilkCum.FluidAccessUnknownKeyholder>未知</MilkCum.FluidAccessUnknownKeyholder>
   <MilkCum.AskUnlockAccepted>{1} 同意为 {0} 开启带锁吸奶泵。</MilkCum.AskUnlockAccepted>
   <MilkCum.AskUnlockRejectedMsg>{1} 拒绝了 {0} 的开泵请求。</MilkCum.AskUnlockRejectedMsg>
+  <MilkCum.BreastTrait.StdImmune>抗炎风险 {0}</MilkCum.BreastTrait.StdImmune>
+  <MilkCum.UiNanoBreastSupportBadge>纳米托护</MilkCum.UiNanoBreastSupportBadge>
+  <MilkCum.UiNanoBreastSupportTip>闭合的活性纳米紧身衣为胸部提供物理托护：涨奶行动负担大幅降低（完全同化后清零），胀满不适阈值抬升至 108%。</MilkCum.UiNanoBreastSupportTip>
+  <MilkCum.UiBreastPrivacyHidden>罩杯与重量暂未探明（RJW 隐私模式）</MilkCum.UiBreastPrivacyHidden>
+  <MilkCum.UiBreastCupSingle>罩杯 {0}</MilkCum.UiBreastCupSingle>
+  <MilkCum.UiBreastCupRange>罩杯 {0} → {1}</MilkCum.UiBreastCupRange>
+  <MilkCum.UiBreastWeightSingle>双侧 {0}</MilkCum.UiBreastWeightSingle>
+  <MilkCum.UiBreastWeightRange>双侧 {0} → {1}</MilkCum.UiBreastWeightRange>
+  <MilkCum.UiBreastTalentWeak>乳腺天赋：偏弱（{0}×）</MilkCum.UiBreastTalentWeak>
+  <MilkCum.UiBreastTalentNormal>乳腺天赋：常规（{0}×）</MilkCum.UiBreastTalentNormal>
+  <MilkCum.UiBreastTalentHigh>乳腺天赋：高产（{0}×）</MilkCum.UiBreastTalentHigh>
+  <MilkCum.UiBreastTransplantAdapting>（磨合 {0}）</MilkCum.UiBreastTransplantAdapting>
+  <MilkCum.UiBreastTransplantFrom>移植 · {0}（原主：{1}）</MilkCum.UiBreastTransplantFrom>
+  <MilkCum.UiBreastTransplantRaceOnly>移植 · {0}</MilkCum.UiBreastTransplantRaceOnly>
 </LanguageData>
 

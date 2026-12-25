@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using MilkCum.Core;
+using MilkCum.Milk.Data;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
 using RimWorld;
@@ -486,10 +487,11 @@ public class Widget_AdvancedSettings
         SettingsUi.Checkbox(list, "MilkCum.HideNativeBreastHediff", ref MilkCumSettings.hideNativeBreastHediff, "MilkCum.HideNativeBreastHediffDesc");
         SettingsUi.Checkbox(list, "MilkCum.HideNativeGenitalHediff", ref MilkCumSettings.hideNativeGenitalHediff, "MilkCum.HideNativeGenitalHediffDesc");
         SettingsUi.Checkbox(list, "MilkCum.EnableBreastAsymmetry", ref MilkCumSettings.enableBreastAsymmetry, "MilkCum.EnableBreastAsymmetryDesc");
-        float capCoeff = MilkCumSettings.rjwBreastCapacityCoefficient;
-        SettingsUi.Slider(list, "MilkCum.RjwBreastCapacityCoefficient", ref capCoeff, new FloatRange(0.25f, 4f), 0.05f,
-            "MilkCum.RjwBreastCapacityCoefficientDescLong", v => "MilkCum.RjwBreastCapacityCoefficient".Translate(v.ToString("F2")));
-        MilkCumSettings.rjwBreastCapacityCoefficient = capCoeff;
+        float storageRatio = MilkCumSettings.rjwBreastStorageRatio;
+        SettingsUi.Slider(list, "MilkCum.RjwBreastStorageRatio", ref storageRatio,
+            new FloatRange(BreastVolumeMath.MinMilkStorageRatio, BreastVolumeMath.MaxMilkStorageRatio), 0.05f,
+            "MilkCum.RjwBreastStorageRatioDescLong", v => "MilkCum.RjwBreastStorageRatio".Translate(v.ToStringPercent()));
+        MilkCumSettings.rjwBreastStorageRatio = storageRatio;
         DrawBreastFlowSizeModeRadios(list);
         float defaultFlowMultiplierForHumanlike = MilkCumSettings.defaultFlowMultiplierForHumanlike;
         SettingsUi.Slider(list, "MilkCum.DefaultFlowMultiplierForHumanlike", ref defaultFlowMultiplierForHumanlike, new FloatRange(0.25f, 2f), 0.05f,

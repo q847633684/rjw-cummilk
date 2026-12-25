@@ -51,6 +51,8 @@ public partial class CompMilkCumMilkable : CompMilkable
         if (want <= DualMilkStoreMath.Epsilon || Pawn == null) return 0f;
         if (!ignoreBreastLock && MilkCum.RJW.RjwBondageHelper.IsBreastChastityLocked(Pawn))
             return 0f;
+        if (!ignoreBreastLock)
+            BreastPoolExtensions.DiscoverBreasts(Pawn);
 
         var lact = Pawn.LactatingHediffComp();
         float charge = lact?.Charge ?? 0f;
@@ -666,6 +668,7 @@ public partial class CompMilkCumMilkable : CompMilkable
             return; // BUG-09：报错后早退，不再继续扣池与结算。
         }
         Pawn pawn = parent as Pawn;
+        BreastPoolExtensions.DiscoverBreasts(pawn);
         float available = Mathf.Min(fResourceAmount, TotalPoolEquivalent());
         float amountToTake;
         if (maxFullness >= 1f)

@@ -66,7 +66,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         sideOverrides?.Remove(sideKey);
     }
 
-    /// <summary>按侧解析实际出奶 ThingDef（有单侧奶种覆盖优先用覆盖，否则回退组件默认 ResourceDef）。</summary>
+    /// <summary>按侧解析实际出奶 ThingDef（单侧覆写 → RJW 原生特殊体液/异种移植原主奶种 → 组件默认）。</summary>
     public ThingDef ResolveMilkDefForSide(string sideKey)
     {
         BreastSideOverride ov = GetSideOverride(sideKey);
@@ -74,6 +74,11 @@ public partial class CompMilkCumMilkable : CompMilkable
         {
             ThingDef ovDef = DefDatabase<ThingDef>.GetNamedSilentFail(ov.milkDefNameOverride);
             if (ovDef != null) return ovDef;
+        }
+        if (Pawn != null && !string.IsNullOrEmpty(sideKey))
+        {
+            ThingDef rjwDef = BreastPoolExtensions.ResolveRjwDefaultMilkDef(Pawn, Pawn.FindBreastHediffBySideKey(sideKey));
+            if (rjwDef != null) return rjwDef;
         }
         return ResourceDef;
     }
@@ -408,6 +413,13 @@ public partial class CompMilkCumMilkable : CompMilkable
         {
             if (!Rand.Chance(latexRiskMult)) return;
             severityGain *= Mathf.Max(0.5f, latexRiskMult);
+        }
+        Hediff sideBreast = Pawn.FindBreastHediffBySideKey(sideKey);
+        float sideRiskMult = sideBreast?.def != null ? MilkCum.RJW.RJWBreastTypeProfile.Get(sideBreast.def).MastitisRiskMult : 1f;
+        if (sideRiskMult < 0.999f)
+        {
+            if (!Rand.Chance(sideRiskMult)) return;
+            severityGain *= Mathf.Max(0.5f, sideRiskMult);
         }
         Hediff existing = null;
         var hediffs = Pawn.health.hediffSet.hediffs;

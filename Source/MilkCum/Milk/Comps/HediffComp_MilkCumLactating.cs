@@ -179,7 +179,8 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
                 clogPressure *= 1.35f; // 停药大池：满池压力更易推堵塞
             pressureTerm = alpha * clogPressure;
         }
-        float dI = (pressureTerm + beta * injury + gamma * badHygiene - rho * currentInflammation) * deltaTHours;
+        float mastitisRiskMult = MilkCum.RJW.RJWBreastTypeProfile.AggregateMastitisRiskMult(poolEntries);
+        float dI = ((pressureTerm + gamma * badHygiene) * mastitisRiskMult + beta * injury - rho * currentInflammation) * deltaTHours;
         currentInflammation = Mathf.Max(0f, currentInflammation + dI);
     }
 

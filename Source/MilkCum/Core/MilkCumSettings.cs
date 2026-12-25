@@ -57,7 +57,8 @@ internal partial class MilkCumSettings : ModSettings
     // RJW 联动（仅当 rim.job.world 激活时生效）
     public static bool rjwBreastSizeEnabled = true;
     /// <summary>乳房容量系数：左右乳容量 = RJW Severity × 本系数；默认 1.5（标准 0.50+0.15 → 单侧约 0.975 瓶）。</summary>
-    public static float rjwBreastCapacityCoefficient = 1.5f;
+    /// <summary>单侧储奶率（相对 RJW 原生单侧乳房体积 mL）。默认 0.55，滑条 0.25～1.20。</summary>
+    public static float rjwBreastStorageRatio = BreastVolumeMath.DefaultMilkStorageRatio;
     /// <summary>尺寸→流速：默认 SoftSqrt（写实）；FullFluidMultiplier 跟 RJW 全量 FM。</summary>
     public static BreastFlowSizeMode breastFlowSizeMode = BreastFlowSizeMode.SoftSqrt;
     public static bool rjwLustFromNursingEnabled = true;
@@ -284,7 +285,7 @@ internal partial class MilkCumSettings : ModSettings
         Scribe_Values.Look(ref lactatingGainEnabled, "MilkCum.LactatingGainEnabled", true);
         Scribe_Values.Look(ref lactatingGainCapModPercent, "MilkCum.LactatingGainCapModPercent", 0.10f);
         Scribe_Values.Look(ref rjwBreastSizeEnabled, "MilkCum.RjwBreastSizeEnabled", true);
-        Scribe_Values.Look(ref rjwBreastCapacityCoefficient, "MilkCum.RjwBreastCapacityCoefficient", 1.5f);
+        Scribe_Values.Look(ref rjwBreastStorageRatio, "MilkCum.RjwBreastStorageRatio", BreastVolumeMath.DefaultMilkStorageRatio);
         Scribe_Values.Look(ref breastFlowSizeMode, "MilkCum.BreastFlowSizeMode", BreastFlowSizeMode.SoftSqrt);
         Scribe_Values.Look(ref rjwLustFromNursingEnabled, "MilkCum.RjwLustFromNursingEnabled", true);
         Scribe_Values.Look(ref rjwSexNeedLactatingBonusEnabled, "MilkCum.RjwSexNeedLactatingBonusEnabled", true);
@@ -472,7 +473,7 @@ internal partial class MilkCumSettings : ModSettings
         lactatingGainEnabled = true;
         lactatingGainCapModPercent = 0.10f;
         rjwBreastSizeEnabled = true;
-        rjwBreastCapacityCoefficient = 1.5f;
+        rjwBreastStorageRatio = BreastVolumeMath.DefaultMilkStorageRatio;
         breastFlowSizeMode = BreastFlowSizeMode.SoftSqrt;
         defaultFlowMultiplierForHumanlike = 1f;
         baselineMilkDurationDays = 7f;

@@ -392,6 +392,10 @@ public class Comp_NanoBodysuit : ThingComp
                 if (ai) breasts = null;
                 else return false;
             }
+            else if (Suit?.Wearer != null)
+            {
+                BreastPoolExtensions.DiscoverBreasts(Suit.Wearer);
+            }
         }
         if (genitals.HasValue && openGenitals != genitals.Value)
         {
@@ -527,6 +531,8 @@ public class Comp_NanoBodysuit : ThingComp
             mode = NanoPumpMode.Basic;
         if (breastPumpMode == mode) return true;
         breastPumpMode = mode;
+        if (mode != NanoPumpMode.Off && Suit?.Wearer != null)
+            BreastPoolExtensions.DiscoverBreasts(Suit.Wearer);
         SyncEffects(Suit?.Wearer);
         MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged(Suit?.Wearer);
         return true;

@@ -27,6 +27,7 @@
     <Compile Include="..\MilkCum\Milk\Data\ForemilkHindmilkMath.cs" Link="ForemilkHindmilkMath.cs" />
     <Compile Include="..\MilkCum\Milk\Data\FluidRecipeMath.cs" Link="FluidRecipeMath.cs" />
     <Compile Include="..\MilkCum\Milk\Data\AnatomyRoutingMath.cs" Link="AnatomyRoutingMath.cs" />
+    <Compile Include="..\MilkCum\Milk\Data\BreastVolumeMath.cs" Link="BreastVolumeMath.cs" />
     <Compile Include="..\MilkCum\Milk\Data\NanoSuitCapabilities.cs" Link="NanoSuitCapabilities.cs" />
     <Compile Include="..\MilkCum\Milk\Data\AccessPolicyCore.cs" Link="AccessPolicyCore.cs" />
     <Compile Include="..\MilkCum\Milk\Data\DualCultivationMath.cs" Link="DualCultivationMath.cs" />

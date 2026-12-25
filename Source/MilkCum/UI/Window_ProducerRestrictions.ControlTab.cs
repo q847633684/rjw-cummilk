@@ -69,6 +69,8 @@ public partial class Window_ProducerRestrictions
             flow.Pill("MilkCum.UiPowerPumpingBadge".Translate(), UiFlowLayout.DetailOrange);
         if (focus == FluidAccessPartFocus.Breasts && s.HasUnhealedBreastPiercing)
             flow.Pill("MilkCum.UiAlertPiercingPause".Translate(), UiFlowLayout.DetailGold);
+        if (focus == FluidAccessPartFocus.Breasts && s.HasNanoBreastSupport)
+            flow.Pill("MilkCum.UiNanoBreastSupportBadge".Translate(), UiFlowLayout.DetailGreen, tooltip: "MilkCum.UiNanoBreastSupportTip".Translate());
         if (s.HasCatalystBuff)
             flow.Pill("⚡ +15%", UiFlowLayout.DetailGold, tooltip: "MilkCum.UiCatalystTip".Translate());
 
@@ -96,7 +98,7 @@ public partial class Window_ProducerRestrictions
                     Color col = bs.HasMastitis ? UiFlowLayout.DetailRed
                         : (bs.Fullness > bs.BaseCap ? UiFlowLayout.DetailGold : UiFlowLayout.FluidMilkColor);
                     string left = bs.Label + (bs.HasMastitis ? " ⚠" : "") + (bs.MilkLabel.NullOrEmpty() ? "" : " · " + bs.MilkLabel);
-                    string right = $"{bs.Fullness:0.##}/{bs.BaseCap:0.##} ({f01:P0})";
+                    string right = $"{bs.FullnessMl:0}/{bs.BaseCapMl:0} mL ({f01:P0})";
                     UiFlowLayout.DrawMiniBar(new Rect(bx, rowY, bw, 20f), f01, col, left, right);
                     bx += bw + gap;
                 }
@@ -106,8 +108,18 @@ public partial class Window_ProducerRestrictions
             {
                 float d01 = s.DeepReservePoolEq / s.DeepReserveCapPoolEq;
                 UiFlowLayout.DrawMiniBar(new Rect(inner.x, y, inner.width, 16f), d01, UiFlowLayout.DetailBlue,
-                    "MilkCum.UiDeepReserveLabel".Translate(), $"{s.DeepReservePoolEq:0.##}/{s.DeepReserveCapPoolEq:0.##}");
+                    "MilkCum.UiDeepReserveLabel".Translate(), $"{s.DeepReservePoolEq * AnatomyRoutingMath.MilkBottleMl:0}/{s.DeepReserveCapPoolEq * AnatomyRoutingMath.MilkBottleMl:0} mL");
                 y += 22f;
+            }
+            if (!s.BreastPhysicalSummary.NullOrEmpty())
+            {
+                Text.Font = GameFont.Tiny;
+                GUI.color = UiFlowLayout.DetailKey;
+                float sumH = Mathf.Max(16f, Text.CalcHeight(s.BreastPhysicalSummary, inner.width));
+                Widgets.Label(new Rect(inner.x, y, inner.width, sumH), s.BreastPhysicalSummary);
+                GUI.color = Color.white;
+                Text.Font = GameFont.Small;
+                y += sumH + 4f;
             }
         }
         else if (focus == FluidAccessPartFocus.Bladder)

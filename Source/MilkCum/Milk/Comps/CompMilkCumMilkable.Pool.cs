@@ -1117,8 +1117,10 @@ public partial class CompMilkCumMilkable : CompMilkable
             RemoveAllBreastsEngorged(Pawn);
             return;
         }
-        float fullRatioLine = MilkBreastContainmentHelper.BlocksExternalMilkSpill(Pawn) ? 0.88f : 0.95f;
-        const float lowRatioLine = 0.9f;
+        bool containment = MilkBreastContainmentHelper.BlocksExternalMilkSpill(Pawn);
+        bool nanoSupport = !containment && BreastPoolExtensions.HasNanoBreastSupport(Pawn);
+        float fullRatioLine = containment ? 0.88f : (nanoSupport ? 1.08f : 0.95f);
+        float lowRatioLine = nanoSupport ? 1.02f : 0.9f;
         float baseMax = SumEntryCapacity(entries, 0f);
         float adaptMult = GetAdaptationCapacityMultiplier(baseMax);
 

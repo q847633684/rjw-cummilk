@@ -4,6 +4,7 @@ using Cumpilation.Leaking;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Data;
+using MilkCum.Milk.Fluids;
 using RimWorld;
 using rjw;
 using UnityEngine;
@@ -124,7 +125,160 @@ public static class BreastPoolExtensions
         return Mathf.Max(0f, breastHediff.Severity);
     }
 
-    /// <summary>读容量用的虚拟 Severity：静息基准 + 泌乳期 +0.15（不写回 Hediff；不钳到 1，允许 Enormous+）。见 RJWLactatingBreastSize。</summary>
+    /// <summary>严格继承 RJW 原版产奶资格判定。</summary>
+    public static bool CanBreastHediffLactate(Hediff breastHediff)
+        => MilkCum.RJW.RJWBreastTypeProfile.CanRjwBreastLactate(breastHediff);
+
+    /// <summary>读 RJW 原生单侧静息乳房体积（mL）。不微调平胸曲线，仅防负数。</summary>
+    public static bool TryGetSingleBreastRestingVolumeMl(
+        Pawn pawn,
+        Hediff breastHediff,
+        int breastIndex,
+        out float volumeMl,
+        out BreastSize restingBreastSize)
+    {
+        volumeMl = 0f;
+        restingBreastSize = new BreastSize(0f, 0f, 1f);
+        if (pawn == null || breastHediff?.def == null) return false;
+        float restingSev = GetRestingBreastSeverity(breastHediff, breastIndex);
+        float body = Mathf.Max(0.01f, pawn.BodySize);
+        if (PartSizeCalculator.Internal.TryGetBreastSize(breastHediff.def, restingSev, body, out restingBreastSize))
+        {
+            volumeMl = Mathf.Max(0f, restingBreastSize.volume * 1000f);
+            return true;
+        }
+        volumeMl = Mathf.Max(0f, restingSev * BreastVolumeMath.ReferenceSingleBreastVolumeMl * body);
+        return false;
+    }
+
+    /// <summary>读单侧静息/涨奶后的体积、重量（g）与 RJW 罩杯。</summary>
+    public static bool TryGetSingleBreastCurrentMetrics(
+        Pawn pawn,
+        Hediff breastHediff,
+        int breastIndex,
+        float milkInSideMl,
+        out float restingVolMl,
+        out float restingWeightG,
+        out float currentWeightG,
+        out BreastSize restingBs,
+        out BreastSize currentBs)
+    {
+        restingVolMl = 0f;
+        restingWeightG = 0f;
+        currentWeightG = 0f;
+        restingBs = new BreastSize(0f, 0f, 1f);
+        currentBs = restingBs;
+        if (pawn == null || breastHediff?.def == null) return false;
+
+        bool ok = TryGetSingleBreastRestingVolumeMl(pawn, breastHediff, breastIndex, out restingVolMl, out restingBs);
+        bool lactating = pawn.IsLactating();
+        float clampedMilk = Mathf.Max(0f, milkInSideMl);
+        restingWeightG = BreastVolumeMath.ComputeSingleSideWeightGrams(restingVolMl, 0f, lactating);
+        currentWeightG = BreastVolumeMath.ComputeSingleSideWeightGrams(restingVolMl, clampedMilk, lactating);
+        currentBs = restingBs;
+
+        if (ok && clampedMilk > 1f)
+        {
+            float body = Mathf.Max(0.01f, pawn.BodySize);
+            float targetLiters = (restingVolMl + clampedMilk) / 1000f;
+            if (PartSizeCalculator.Inversion.TryInvertBreastVolume(breastHediff.def, targetLiters, body, out _, out BreastSize inverted))
+                currentBs = inverted;
+        }
+        return ok;
+    }
+
+    /// <summary>解析 RJW 原生默认奶种：非 Milk 特殊体液优先，其次异种移植原主种族奶种。</summary>
+    public static ThingDef ResolveRjwDefaultMilkDef(Pawn pawn, Hediff breastHediff)
+    {
+        if (breastHediff is not ISexPartHediff isp) return null;
+        var comp = isp.GetPartComp();
+        if (comp == null) return null;
+
+        if (comp.Fluid != null && comp.Fluid.defName != "Milk" && comp.Fluid.consumable != null)
+            return comp.Fluid.consumable;
+
+        if (comp.isTransplant
+            && !string.IsNullOrEmpty(comp.originalOwnerRace)
+            && comp.originalOwnerRace != pawn?.def?.defName)
+        {
+            ThingDef donorRace = DefDatabase<ThingDef>.GetNamedSilentFail(comp.originalOwnerRace);
+            if (donorRace != null)
+            {
+                ThingDef donorMilk = donorRace.GetCompProperties<CompProperties_Milkable>()?.milkDef;
+                if (donorMilk != null)
+                    return donorMilk;
+                if (donorRace.race?.Humanlike == true)
+                {
+                    var prod = MilkCumSettings.GetDefaultMilkProduct(donorRace);
+                    if (!string.IsNullOrEmpty(prod?.milkTypeDefName))
+                    {
+                        ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(prod.milkTypeDefName);
+                        if (def != null) return def;
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
+    /// <summary>是否免疫 RJW 年龄产奶衰减（高科技义体胸 / Ageless 基因 / 胸部乳胶同化 ≥ 80%）。</summary>
+    public static bool IsBreastAgingImmune(Pawn pawn, BreastTraitProfile trait)
+    {
+        if (trait.ImmuneToMastitis) return true;
+        if (pawn == null) return false;
+        if (pawn.genes != null)
+        {
+            GeneDef ageless = DefDatabase<GeneDef>.GetNamedSilentFail("Ageless");
+            if (ageless != null && pawn.genes.HasActiveGene(ageless))
+                return true;
+        }
+        if (FluidInfusionUtility.GetPartAssimilation(pawn, AccessGatePart.Breasts) >= 0.80f)
+            return true;
+        return false;
+    }
+
+    /// <summary>触发 RJW 隐私“已发现”标记（挤奶/吸奶/穿戴或操作泵/纳米衣）。</summary>
+    public static void DiscoverBreasts(Pawn pawn)
+    {
+        var list = pawn?.GetBreastList();
+        if (list == null || list.Count == 0) return;
+        for (int i = 0; i < list.Count; i++)
+        {
+            if (list[i] is ISexPartHediff isp && isp.GetPartComp() is { discovered: false } comp)
+                comp.discovered = true;
+        }
+    }
+
+    /// <summary>RJW 隐私设置下乳房是否尚未被发现。</summary>
+    public static bool AreBreastsHiddenByRjwPrivacy(Pawn pawn)
+    {
+        if (pawn == null) return false;
+        if (RJWSettings.ShowRjwParts == RJWSettings.ShowParts.Hide) return true;
+        if (RJWSettings.ShowRjwParts != RJWSettings.ShowParts.Known) return false;
+        if (pawn.IsDesignatedHero() && pawn.IsHeroOwner()) return false;
+        var list = pawn.GetBreastList();
+        if (list == null || list.Count == 0) return false;
+        bool anyPart = false;
+        for (int i = 0; i < list.Count; i++)
+        {
+            if (list[i] is not ISexPartHediff isp) continue;
+            var comp = isp.GetPartComp();
+            if (comp == null) continue;
+            anyPart = true;
+            if (comp.discovered) return false;
+        }
+        return anyPart;
+    }
+
+    /// <summary>是否穿着闭合的活性纳米紧身衣为胸部提供物理托护。</summary>
+    public static bool HasNanoBreastSupport(Pawn pawn)
+    {
+        if (pawn == null) return false;
+        var nano = NanoBodysuitUtility.GetWornCompForPart(pawn, NanoBodysuitQueryPart.Breasts);
+        return nano != null && nano.BodyForm != NanoBodyForm.None && !nano.OpenBreasts;
+    }
+
+    /// <summary>读容量用的虚拟 Severity：纯静息基准（旧版泌乳期虚拟 +0.15 已停用）。</summary>
     public static float GetLactatingBreastSeverityVirtual(Pawn pawn, Hediff breastHediff)
         => GetLactatingBreastSeverityVirtual(pawn, breastHediff, -1);
 
@@ -132,10 +286,7 @@ public static class BreastPoolExtensions
     public static float GetLactatingBreastSeverityVirtual(Pawn pawn, Hediff breastHediff, int breastIndex)
     {
         if (breastHediff == null) return 0f;
-        float sev = GetRestingBreastSeverity(breastHediff, breastIndex);
-        if (MilkCum.RJW.RJWLactatingBreastSizeGameComponent.ShouldApplyVirtualBonus(pawn))
-            sev += MilkCum.RJW.RJWLactatingBreastSizeGameComponent.LactatingSeverityBonus;
-        return sev;
+        return GetRestingBreastSeverity(breastHediff, breastIndex);
     }
 
     /// <summary>虚拟左右池容量（仅计算层，不修改任何 Hediff）。每个 hediff 表示一对乳房：左/右各为该 hediff 的 Severity×系数；多 hediff 时左右均为所有 hediff 容量之和（总容量=2×和）。容量允许 0（乳退化）。</summary>
@@ -221,23 +372,29 @@ public static class BreastPoolExtensions
             var milk = pawn.CompMilkCumMilkable();
             bool missingLeft = pawn.IsBreastSideMissing(isLeft: true);
             bool missingRight = pawn.IsBreastSideMissing(isLeft: false);
-            float coeff = MilkCumSettings.rjwBreastCapacityCoefficient;
+            float storageRatio = MilkCumSettings.rjwBreastStorageRatio;
             bool useRjwSize = MilkCumSettings.rjwBreastSizeEnabled;
             float geneCap = pawn.GetBreastCapacityMultiplierFromGenes();
-            float refCap = Mathf.Max(0.01f, PoolModelConstants.ReferenceBreastSeverityForFlow * (useRjwSize ? coeff : 1f));
+            float refSingleMilkMl = BreastVolumeMath.ComputeSingleSideStorageMl(BreastVolumeMath.ReferenceSingleBreastVolumeMl, storageRatio);
+            float refCap = Mathf.Max(0.01f, BreastVolumeMath.MlToPoolUnits(refSingleMilkMl));
             int currentPair = 0;
             for (int i = 0; i < list.Count; i++)
             {
                 var h = list[i];
                 if (h?.def == null) continue;
+                if (!CanBreastHediffLactate(h)) continue;
                 var parentTrait = MilkCum.RJW.RJWBreastTypeProfile.Get(h.def);
+                if (parentTrait.ExcludeFromMilkPool) continue;
                 string poolKey = BuildStablePoolKey(h, i);
+                var sexComp = (h as ISexPartHediff)?.GetPartComp();
+                var sexDef = h.def as HediffDef_SexPart;
                 float cap;
                 float fluid;
                 if (useRjwSize)
                 {
-                    float sev = GetLactatingBreastSeverityVirtual(pawn, h, i);
-                    cap = Mathf.Clamp(sev * coeff, 0f, 10f);
+                    TryGetSingleBreastRestingVolumeMl(pawn, h, i, out float singleVolMl, out _);
+                    float singleMilkMl = BreastVolumeMath.ComputeSingleSideStorageMl(singleVolMl, storageRatio);
+                    cap = BreastVolumeMath.MlToPoolUnits(singleMilkMl);
                     fluid = GetBreastFlowFluidComponent(h);
                 }
                 else
@@ -246,14 +403,46 @@ public static class BreastPoolExtensions
                     cap = 0.5f;
                     fluid = 1f;
                 }
-                // SoftSqrt：尺寸只经 √ 弱同比；FullFluidMultiplier：FM 已含尺寸，不再乘 √
+                // SoftSqrt：尺寸只经 √ 弱同比 + RJW 年龄衰减；FullFluidMultiplier：FM 已含尺寸与年龄
                 float mult = fluid;
                 if (useRjwSize && MilkCumSettings.breastFlowSizeMode == BreastFlowSizeMode.SoftSqrt)
                 {
                     float ratio = Mathf.Max(0f, cap / refCap);
                     float sizeScale = Mathf.Clamp(Mathf.Sqrt(ratio), PoolModelConstants.BreastSizeFlowScaleMin, PoolModelConstants.BreastSizeFlowScaleMax);
-                    mult = fluid * sizeScale;
+                    float ageFactor = BreastVolumeMath.ComputeRjwAgeFactor(
+                        SexUtility.ScaleToHumanAge(pawn),
+                        IsBreastAgingImmune(pawn, parentTrait));
+                    mult = fluid * sizeScale * ageFactor;
                 }
+                // 原版义体效率加成（partEfficiency）
+                if (sexDef?.addedPartProps != null)
+                    mult *= BreastVolumeMath.ComputePartEfficiencyFlowMult(sexDef.addedPartProps.partEfficiency);
+                // 异体移植磨合期（前 3 天流速 60%→100%，堵塞风险 1.35×→1.0×）
+                BreastTraitProfile effectiveTrait = parentTrait;
+                if (sexComp != null && sexComp.isTransplant)
+                {
+                    mult *= BreastVolumeMath.ComputeTransplantFlowMult(true, h.ageTicks);
+                    float clogMult = BreastVolumeMath.ComputeTransplantClogMult(true, h.ageTicks);
+                    if (Mathf.Abs(clogMult - 1f) > 0.001f)
+                    {
+                        effectiveTrait = new BreastTraitProfile(
+                            excludeFromMilkPool: parentTrait.ExcludeFromMilkPool,
+                            immuneToMastitis: parentTrait.ImmuneToMastitis,
+                            immuneToClog: parentTrait.ImmuneToClog,
+                            allowEngorgedHediff: parentTrait.AllowEngorgedHediff,
+                            autoStopWithoutOverflow: parentTrait.AutoStopWithoutOverflow,
+                            stretchCapFactor: parentTrait.StretchCapFactor,
+                            clogGainMult: parentTrait.ClogGainMult * clogMult,
+                            gatherSpeedMult: parentTrait.GatherSpeedMult,
+                            overflowSensitivity: parentTrait.OverflowSensitivity,
+                            reabsorbEfficiencyOverride: parentTrait.ReabsorbEfficiencyOverride,
+                            minQualityFloor: parentTrait.MinQualityFloor,
+                            maxQualityCap: parentTrait.MaxQualityCap,
+                            lustCatalystMult: parentTrait.LustCatalystMult,
+                            mastitisRiskMult: parentTrait.MastitisRiskMult);
+                    }
+                }
+                ThingDef defaultRjwMilkDef = ResolveRjwDefaultMilkDef(pawn, h);
                 cap *= geneCap;
                 float leftW = 1f;
                 if (useRjwSize && MilkCumSettings.enableBreastAsymmetry)
@@ -265,9 +454,9 @@ public static class BreastPoolExtensions
 
                 bool addedAny = false;
                 if (!missingLeft)
-                    addedAny |= TryAddSideEntry(result, milk, poolKey + "_L", true, currentPair, h.loadID, capL, mult, coeff, geneCap, parentTrait);
+                    addedAny |= TryAddSideEntry(result, pawn, h, milk, poolKey + "_L", true, currentPair, h.loadID, capL, mult, storageRatio, geneCap, effectiveTrait, defaultRjwMilkDef);
                 if (!missingRight)
-                    addedAny |= TryAddSideEntry(result, milk, poolKey + "_R", false, currentPair, h.loadID, capR, mult, coeff, geneCap, parentTrait);
+                    addedAny |= TryAddSideEntry(result, pawn, h, milk, poolKey + "_R", false, currentPair, h.loadID, capR, mult, storageRatio, geneCap, effectiveTrait, defaultRjwMilkDef);
                 if (addedAny)
                     currentPair++;
             }
@@ -281,6 +470,8 @@ public static class BreastPoolExtensions
 
     static bool TryAddSideEntry(
         List<BreastPoolEntry> result,
+        Pawn pawn,
+        Hediff parentHediff,
         CompMilkCumMilkable milk,
         string sideKey,
         bool isLeft,
@@ -288,9 +479,10 @@ public static class BreastPoolExtensions
         int parentLoadId,
         float defaultCap,
         float defaultMult,
-        float coeff,
+        float storageRatio,
         float geneCap,
-        BreastTraitProfile parentTrait)
+        BreastTraitProfile parentTrait,
+        ThingDef defaultRjwMilkDef)
     {
         BreastSideOverride ov = milk?.GetSideOverride(sideKey);
         BreastTraitProfile sideTrait = parentTrait;
@@ -304,8 +496,16 @@ public static class BreastPoolExtensions
             return false;
 
         float sideCap = defaultCap;
-        if (ov != null && ov.sizeOverride >= 0f)
-            sideCap = Mathf.Clamp(ov.sizeOverride * coeff, 0f, 10f) * 0.5f * geneCap;
+        if (ov != null && ov.sizeOverride >= 0f && pawn != null && parentHediff?.def != null)
+        {
+            float body = Mathf.Max(0.01f, pawn.BodySize);
+            float ovVolMl;
+            if (PartSizeCalculator.Internal.TryGetBreastSize(parentHediff.def, ov.sizeOverride, body, out BreastSize ovBs))
+                ovVolMl = Mathf.Max(0f, ovBs.volume * 1000f);
+            else
+                ovVolMl = Mathf.Max(0f, ov.sizeOverride * BreastVolumeMath.ReferenceSingleBreastVolumeMl * body);
+            sideCap = BreastVolumeMath.MlToPoolUnits(BreastVolumeMath.ComputeSingleSideStorageMl(ovVolMl, storageRatio)) * geneCap;
+        }
 
         float sideMult = defaultMult;
         if (ov != null && ov.fluidMultOverride >= 0f)
@@ -313,7 +513,7 @@ public static class BreastPoolExtensions
 
         ThingDef milkDefOverride = !string.IsNullOrEmpty(ov?.milkDefNameOverride)
             ? DefDatabase<ThingDef>.GetNamedSilentFail(ov.milkDefNameOverride)
-            : null;
+            : defaultRjwMilkDef;
 
         result.Add(new BreastPoolEntry(sideKey, sideCap, sideMult, isLeft, pairIndex, sideTrait, parentLoadId, milkDefOverride));
         return true;

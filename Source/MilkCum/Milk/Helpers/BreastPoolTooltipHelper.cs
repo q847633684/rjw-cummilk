@@ -6,6 +6,7 @@ using MilkCum.Milk.Comps;
 using MilkCum.Milk.Data;
 using MilkCum.Milk.Helpers;
 using RimWorld;
+using rjw;
 using UnityEngine;
 using Verse;
 
@@ -88,12 +89,13 @@ public static class BreastPoolTooltipHelper
 
         var sb = new System.Text.StringBuilder();
         sb.AppendLine("MilkCum.PoolBreastCompactMilk".Translate(
-            full.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute),
-            cap.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute),
+            BreastVolumeMath.PoolUnitsToMl(full).ToString("0"),
+            BreastVolumeMath.PoolUnitsToMl(cap).ToString("0"),
             percent,
-            stretchCap.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
+            BreastVolumeMath.PoolUnitsToMl(stretchCap).ToString("0")));
         sb.AppendLine("MilkCum.PoolBreastCompactFlow".Translate(
-            flow.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
+            BreastVolumeMath.PoolUnitsToMl(flow).ToString("0")));
+        AppendPhysicalTipLines(sb, pawn, poolKey, BreastVolumeMath.PoolUnitsToMl(full));
         float weaning = MilkWeaningRatio(pawn, side.sideKey);
         string note = BuildSideModNote(letdown, pressure, conditions, weaning);
         if (!string.IsNullOrEmpty(note))
@@ -180,12 +182,13 @@ public static class BreastPoolTooltipHelper
         if (!string.IsNullOrEmpty(sectionLabel))
             sb.AppendLine(sectionLabel);
         sb.AppendLine("MilkCum.PoolBreastCompactMilk".Translate(
-            totalMilk.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute),
-            totalBaseCap.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute),
+            BreastVolumeMath.PoolUnitsToMl(totalMilk).ToString("0"),
+            BreastVolumeMath.PoolUnitsToMl(totalBaseCap).ToString("0"),
             totalPercent,
-            totalStretchCap.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
+            BreastVolumeMath.PoolUnitsToMl(totalStretchCap).ToString("0")));
         sb.AppendLine("MilkCum.PoolBreastCompactFlow".Translate(
-            flowPair.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
+            BreastVolumeMath.PoolUnitsToMl(flowPair).ToString("0")));
+        AppendPhysicalTipLines(sb, pawn, poolKey, BreastVolumeMath.PoolUnitsToMl(totalMilk) * 0.5f);
         sb.AppendLine(Tab + BuildSideLine(
             "MilkCum.PoolLeftBreast".Translate(),
             leftFull, leftCap, leftPercent, flowL,
@@ -279,15 +282,59 @@ public static class BreastPoolTooltipHelper
     {
         string line = "MilkCum.PoolBreastCompactSide".Translate(
             sideLabel,
-            full.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute),
-            cap.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute),
+            BreastVolumeMath.PoolUnitsToMl(full).ToString("0"),
+            BreastVolumeMath.PoolUnitsToMl(cap).ToString("0"),
             percent,
-            flow.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute));
+            BreastVolumeMath.PoolUnitsToMl(flow).ToString("0"));
         string note = BuildSideModNote(letdown, pressure, conditions, weaning);
         if (!string.IsNullOrEmpty(note))
             line += "MilkCum.PoolEfficiencyFactorsBracket".Translate(note);
         return line;
     }
+
+    static void AppendPhysicalTipLines(System.Text.StringBuilder sb, Pawn pawn, string poolKey, float avgSideMilkMl)
+    {
+        if (sb == null || pawn == null || string.IsNullOrEmpty(poolKey)) return;
+        if (BreastPoolExtensions.AreBreastsHiddenByRjwPrivacy(pawn))
+        {
+            sb.AppendLine("MilkCum.UiBreastPrivacyHidden".Translate());
+            return;
+        }
+        Hediff breast = pawn.FindBreastHediffBySideKey(poolKey + "_L");
+        if (breast == null) return;
+        var list = pawn.GetBreastList();
+        int idx = list != null ? list.IndexOf(breast) : -1;
+        if (!BreastPoolExtensions.TryGetSingleBreastCurrentMetrics(pawn, breast, idx, avgSideMilkMl, out _, out float restG, out float curG, out var restBs, out var curBs))
+            return;
+        string rCup = restBs.ToString();
+        string cCup = curBs.ToString();
+        string cupText = rCup == cCup
+            ? "MilkCum.UiBreastCupSingle".Translate(rCup)
+            : "MilkCum.UiBreastCupRange".Translate(rCup, cCup);
+        string rWt = FormatWeight(restG * 2f);
+        string cWt = FormatWeight(curG * 2f);
+        string wtText = Mathf.Abs(curG - restG) < 5f
+            ? "MilkCum.UiBreastWeightSingle".Translate(rWt)
+            : "MilkCum.UiBreastWeightRange".Translate(rWt, cWt);
+        sb.AppendLine($"{cupText} · {wtText}");
+
+        if (breast is rjw.ISexPartHediff isp && isp.GetPartComp() is { } sc && sc.isTransplant)
+        {
+            string raceLab = !string.IsNullOrEmpty(sc.originalOwnerRace)
+                ? (DefDatabase<ThingDef>.GetNamedSilentFail(sc.originalOwnerRace)?.LabelCap.ToString() ?? sc.originalOwnerRace)
+                : "MilkCum.FluidAccessUnknownKeyholder".Translate().ToString();
+            string origin = !string.IsNullOrEmpty(sc.previousOwner)
+                ? "MilkCum.UiBreastTransplantFrom".Translate(raceLab, sc.previousOwner)
+                : "MilkCum.UiBreastTransplantRaceOnly".Translate(raceLab);
+            float prog = BreastVolumeMath.ComputeTransplantProgress01(true, breast.ageTicks);
+            if (prog < 0.999f)
+                origin += " " + "MilkCum.UiBreastTransplantAdapting".Translate(prog.ToStringPercent());
+            sb.AppendLine(origin);
+        }
+    }
+
+    static string FormatWeight(float grams)
+        => grams >= 1000f ? $"{grams / 1000f:F2} kg" : $"{grams:0} g";
 
     /// <summary>侧向非 1.0 短注：喷乳 / 压迫 / 状态 / 断奶（|x-1|≥0.02）。</summary>
     private static string BuildSideModNote(float letdown, float pressure, float conditions, float weaning)

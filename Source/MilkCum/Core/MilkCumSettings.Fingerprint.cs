@@ -78,7 +78,7 @@ internal partial class MilkCumSettings
         B(lactatingGainEnabled);
         F(lactatingGainCapModPercent);
         B(rjwBreastSizeEnabled);
-        F(rjwBreastCapacityCoefficient);
+        F(rjwBreastStorageRatio);
         I((int)breastFlowSizeMode);
         F(defaultFlowMultiplierForHumanlike);
         F(baselineMilkDurationDays);

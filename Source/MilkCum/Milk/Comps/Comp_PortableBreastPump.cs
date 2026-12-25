@@ -92,6 +92,8 @@ public class Comp_PortableBreastPump : ThingComp
         if (IsLockedPump && !byKeyholder) return;
         if (autoPump == on) return;
         autoPump = on;
+        if (on && parent is Apparel apOn && apOn.Wearer != null)
+            BreastPoolExtensions.DiscoverBreasts(apOn.Wearer);
         if (!on && parent is Apparel apparel)
         {
             ClearPumpStim(apparel.Wearer);

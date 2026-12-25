@@ -4,6 +4,7 @@ using System.Text;
 using MilkCum.ACI.Core.Utilities;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Data;
 using MilkCum.Milk.Helpers;
 using MilkCum.Milk.Fluids;
 using MilkCum.RJW;
@@ -131,6 +132,8 @@ public sealed class FluidAccessSnapshot
     public string BreastHealthTemp;
     public string BreastLockBlock;
     public string BreastDeviceBlock;
+    public string BreastPhysicalSummary;
+    public bool HasNanoBreastSupport;
 
     public string GenitalHealthPermanent;
     public string GenitalHealthTemp;
@@ -426,12 +429,13 @@ public sealed class FluidAccessSnapshot
             if (kcdOnly.Count > 0)
                 s.BreastHealthPermanent = string.Join("\n", kcdOnly);
         }
-        // 临时状态：左右乳实时充盈、涨奶、泵刺激兴奋（全部取自真实字段）
+        // 临时状态：左右乳实时充盈（mL）、涨奶、泵刺激兴奋（全部取自真实字段）
         var bTemp = new List<string>(3);
         if (lactating && comp != null)
         {
             bTemp.Add("MilkCum.FluidAccessHealthLeftRight".Translate(
-                comp.LeftFullness.ToStringPercent(), comp.RightFullness.ToStringPercent()));
+                BreastVolumeMath.PoolUnitsToMl(comp.LeftFullness).ToString("0"),
+                BreastVolumeMath.PoolUnitsToMl(comp.RightFullness).ToString("0")));
             if (comp.Fullness >= Mathf.Max(0.01f, comp.maxFullness) * 0.85f || comp.hardEngorgeDayAccum > 0.01f)
                 bTemp.Add("MilkCum.FluidAccessBreastTempEngorged".Translate());
             if (comp.PortablePumpStimActive)
@@ -447,17 +451,22 @@ public sealed class FluidAccessSnapshot
         var lines = new List<string>(8);
         string status = BuildBreastStatusLabel(pawn, comp);
         float pct = Mathf.Clamp01(comp.maxFullness > 0.01f ? comp.Fullness / comp.maxFullness : 0f);
-        float hardCap = comp.maxFullness * 2f;
+        float stretchCapMl = BreastVolumeMath.PoolUnitsToMl(comp.GetStretchTotalCapacity());
         float nutrition = pawn.needs?.food?.CurLevel ?? 0f;
         lines.Add("MilkCum.FluidAccessBreastDetailStatus".Translate(
-            status, comp.Fullness.ToString("F2"), comp.maxFullness.ToString("F2"), pct.ToStringPercent(),
-            hardCap.ToString("F2"), nutrition.ToString("F2")));
+            status,
+            BreastVolumeMath.PoolUnitsToMl(comp.Fullness).ToString("0"),
+            BreastVolumeMath.PoolUnitsToMl(comp.maxFullness).ToString("0"),
+            pct.ToStringPercent(),
+            stretchCapMl.ToString("0"),
+            nutrition.ToString("F2")));
         if (lact != null)
         {
             try
             {
                 var fb = lact.GetFlowPerDayBreakdown();
-                string flowVal = fb.TotalFlow >= 0f ? "+" + fb.TotalFlow.ToString("F2") : fb.TotalFlow.ToString("F2");
+                float flowMl = BreastVolumeMath.PoolUnitsToMl(fb.TotalFlow);
+                string flowVal = flowMl >= 0f ? "+" + flowMl.ToString("0") : flowMl.ToString("0");
                 float daysToFull = fb.TotalFlow > 0.001f
                     ? (comp.maxFullness - comp.Fullness) / fb.TotalFlow
                     : -1f;
@@ -1316,6 +1325,7 @@ public sealed class FluidAccessSnapshot
                     bool inf = comp.MastitisInflamedSides != null && comp.MastitisInflamedSides.Contains(e.Key);
                     if (inf) hasMastitisAny = true;
                     if (breastForced && full / sideCap < 0.15f) anyLowForced = true;
+                    float stretchCap = Mathf.Max(sideCap, sideCap * e.StretchCapFactor);
                     s.BreastSides.Add(new BreastSideVm
                     {
                         Key = e.Key,
@@ -1325,12 +1335,17 @@ public sealed class FluidAccessSnapshot
                         HasMastitis = inf,
                         Fullness = full,
                         BaseCap = sideCap,
-                        StretchCap = Mathf.Max(sideCap, sideCap * e.StretchCapFactor),
+                        StretchCap = stretchCap,
+                        FullnessMl = BreastVolumeMath.PoolUnitsToMl(full),
+                        BaseCapMl = BreastVolumeMath.PoolUnitsToMl(sideCap),
+                        StretchCapMl = BreastVolumeMath.PoolUnitsToMl(stretchCap),
                     });
                 }
             }
             s.IsPowerPumping = anyLowForced;
             s.HasUnhealedBreastPiercing = KcdPiercingFluidAccessHelper.HasUnhealedBreastPiercing(pawn);
+            s.HasNanoBreastSupport = BreastPoolExtensions.HasNanoBreastSupport(pawn);
+            s.BreastPhysicalSummary = BuildBreastPhysicalSummary(pawn, comp);
 
             var lact = pawn.LactatingHediffComp();
             float per = MilkNutrition.PerPoolUnit(pawn);
@@ -1343,6 +1358,11 @@ public sealed class FluidAccessSnapshot
             if (hasMastitisAny) { s.BreastAlertLevel = PartAlertLevel.Critical; s.BreastAlertTag = "MilkCum.UiAlertMastitis".Translate(); }
             else if (s.HasUnhealedBreastPiercing && breastForced) { s.BreastAlertLevel = PartAlertLevel.Warn; s.BreastAlertTag = "MilkCum.UiAlertPiercingPause".Translate(); }
             else if (comp.maxFullness > 0.01f && comp.Fullness >= comp.maxFullness * 0.95f) { s.BreastAlertLevel = PartAlertLevel.Warn; s.BreastAlertTag = "MilkCum.UiAlertEngorged".Translate(); }
+        }
+        else
+        {
+            s.HasNanoBreastSupport = BreastPoolExtensions.HasNanoBreastSupport(pawn);
+            s.BreastPhysicalSummary = BuildBreastPhysicalSummary(pawn, null);
         }
 
         // 2. Batch 4A：三腔室 mL 容量与多液种分段液位
@@ -1542,6 +1562,78 @@ public sealed class FluidAccessSnapshot
         }
         vm.OccupiedMl = Mathf.Clamp01(totalFrac) * vm.CapacityMl;
     }
+
+    static string BuildBreastPhysicalSummary(Pawn pawn, CompMilkCumMilkable comp)
+    {
+        if (pawn == null) return null;
+        if (BreastPoolExtensions.AreBreastsHiddenByRjwPrivacy(pawn))
+            return "MilkCum.UiBreastPrivacyHidden".Translate();
+
+        var list = pawn.GetBreastList();
+        if (list == null || list.Count == 0) return null;
+
+        Hediff primary = null;
+        int primaryIdx = -1;
+        for (int i = 0; i < list.Count; i++)
+        {
+            var h = list[i];
+            if (h?.def == null) continue;
+            if (BreastPoolExtensions.CanBreastHediffLactate(h))
+            {
+                primary = h;
+                primaryIdx = i;
+                break;
+            }
+        }
+        primary ??= list[0];
+        if (primaryIdx < 0) primaryIdx = 0;
+
+        float avgSideMilkMl = comp != null ? BreastVolumeMath.PoolUnitsToMl(comp.Fullness) * 0.5f : 0f;
+        var parts = new List<string>(4);
+        if (BreastPoolExtensions.TryGetSingleBreastCurrentMetrics(
+                pawn, primary, primaryIdx, avgSideMilkMl,
+                out _, out float restG, out float curG, out var restBs, out var curBs))
+        {
+            string rCup = restBs.ToString();
+            string cCup = curBs.ToString();
+            parts.Add(rCup == cCup
+                ? "MilkCum.UiBreastCupSingle".Translate(rCup).ToString()
+                : "MilkCum.UiBreastCupRange".Translate(rCup, cCup).ToString());
+            string rWt = FormatGramsOrKg(restG * 2f);
+            string cWt = FormatGramsOrKg(curG * 2f);
+            parts.Add(Mathf.Abs(curG - restG) < 5f
+                ? "MilkCum.UiBreastWeightSingle".Translate(rWt).ToString()
+                : "MilkCum.UiBreastWeightRange".Translate(rWt, cWt).ToString());
+        }
+
+        if (primary is ISexPartHediff isp && isp.GetPartComp() is { } sc)
+        {
+            if (sc.partFluidMultiplier >= 0f)
+            {
+                int tier = BreastVolumeMath.ClassifyFluidTalentTier(sc.partFluidMultiplier);
+                string key = tier < 0 ? "MilkCum.UiBreastTalentWeak"
+                    : (tier > 0 ? "MilkCum.UiBreastTalentHigh" : "MilkCum.UiBreastTalentNormal");
+                parts.Add(key.Translate(sc.partFluidMultiplier.ToString("F2")).ToString());
+            }
+            if (sc.isTransplant)
+            {
+                string raceLab = !string.IsNullOrEmpty(sc.originalOwnerRace)
+                    ? (DefDatabase<ThingDef>.GetNamedSilentFail(sc.originalOwnerRace)?.LabelCap.ToString() ?? sc.originalOwnerRace)
+                    : "MilkCum.FluidAccessUnknownKeyholder".Translate().ToString();
+                string origin = !string.IsNullOrEmpty(sc.previousOwner)
+                    ? "MilkCum.UiBreastTransplantFrom".Translate(raceLab, sc.previousOwner).ToString()
+                    : "MilkCum.UiBreastTransplantRaceOnly".Translate(raceLab).ToString();
+                float prog = BreastVolumeMath.ComputeTransplantProgress01(true, primary.ageTicks);
+                if (prog < 0.999f)
+                    origin += " " + "MilkCum.UiBreastTransplantAdapting".Translate(prog.ToStringPercent()).ToString();
+                parts.Add(origin);
+            }
+        }
+        return parts.Count > 0 ? string.Join(" · ", parts) : null;
+    }
+
+    static string FormatGramsOrKg(float grams)
+        => grams >= 1000f ? $"{grams / 1000f:F2} kg" : $"{grams:0} g";
 
     static Color FluidColor(InfusedFluidKind kind) => kind switch
     {

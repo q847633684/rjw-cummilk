@@ -28,6 +28,8 @@ public readonly struct BreastTraitProfile
     public readonly float MaxQualityCap;
     /// <summary>默认 1；Demon 1.6。</summary>
     public readonly float LustCatalystMult;
+    /// <summary>默认 1；RJW STDImmune 0.70。</summary>
+    public readonly float MastitisRiskMult;
 
     public BreastTraitProfile(
         bool excludeFromMilkPool = false,
@@ -42,7 +44,8 @@ public readonly struct BreastTraitProfile
         float reabsorbEfficiencyOverride = -1f,
         float minQualityFloor = 0f,
         float maxQualityCap = 1f,
-        float lustCatalystMult = 1f)
+        float lustCatalystMult = 1f,
+        float mastitisRiskMult = 1f)
     {
         ExcludeFromMilkPool = excludeFromMilkPool;
         ImmuneToMastitis = immuneToMastitis;
@@ -57,6 +60,7 @@ public readonly struct BreastTraitProfile
         MinQualityFloor = minQualityFloor;
         MaxQualityCap = maxQualityCap;
         LustCatalystMult = lustCatalystMult;
+        MastitisRiskMult = mastitisRiskMult > 0f ? mastitisRiskMult : 1f;
     }
 
     /// <summary>自然胸 / 未命中胸型的全 1.0× 基准。</summary>
