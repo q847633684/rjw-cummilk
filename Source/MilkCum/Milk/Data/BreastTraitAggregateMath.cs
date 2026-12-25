@@ -70,8 +70,4 @@ public static class BreastTraitAggregateMath
         if (sumW <= 1e-5f) return true;
         return allowW / sumW >= 0.5f;
     }
-
-    /// <summary>视觉曲线在 stretchCap 硬顶处应达到蓄奶+撑大峰值（默认 0.28）。</summary>
-    public static float ExpectedVisualDeltaAtStretchCap(float stretchCapFactor)
-        => LactationPhysiologyMath.BreastVisualSeverityDelta(stretchCapFactor, stretchCapFactor);
 }

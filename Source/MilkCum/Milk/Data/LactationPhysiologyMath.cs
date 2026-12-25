@@ -145,21 +145,6 @@ public static class LactationPhysiologyMath
         return next > 1f ? 1f : next;
     }
 
-    /// <summary>
-    /// 视觉涨乳 Severity 增量（相对基础满度 fill = Fullness/maxFullness）。
-    /// 蓄奶 0.30→1.00：0→+0.10；撑大 1.00→stretchCap：再叠到约 +0.28（默认 stretchCap=1.2）。
-    /// </summary>
-    public static float BreastVisualSeverityDelta(float fillVsBase, float stretchCapFactor = 1.2f)
-    {
-        if (fillVsBase < 0.30f) return 0f;
-        if (fillVsBase < 1f)
-            return Lerp(0f, 0.10f, InverseLerp(0.30f, 1f, fillVsBase));
-        // 撑大上限不超过基础容量时停在蓄奶段，不把上限改写成 1.2。
-        if (stretchCapFactor <= 1f) return 0.10f;
-        float stretchT = InverseLerp(1f, stretchCapFactor, fillVsBase);
-        return 0.10f + Lerp(0f, 0.18f, stretchT);
-    }
-
     /// <summary>胀满发情：相对撑大顶的 P∈[0.5,1] 映射为每日 Need_Sex 降幅（正值表示应减去的量）。</summary>
     public static float HighPressureLustDecayPerDay(float pressureVsStretch)
     {

@@ -278,17 +278,6 @@ public static class BreastPoolExtensions
         return nano != null && nano.BodyForm != NanoBodyForm.None && !nano.OpenBreasts;
     }
 
-    /// <summary>读容量用的虚拟 Severity：纯静息基准（旧版泌乳期虚拟 +0.15 已停用）。</summary>
-    public static float GetLactatingBreastSeverityVirtual(Pawn pawn, Hediff breastHediff)
-        => GetLactatingBreastSeverityVirtual(pawn, breastHediff, -1);
-
-    /// <summary>带乳房序号重载，供池枚举实时传入序号。</summary>
-    public static float GetLactatingBreastSeverityVirtual(Pawn pawn, Hediff breastHediff, int breastIndex)
-    {
-        if (breastHediff == null) return 0f;
-        return GetRestingBreastSeverity(breastHediff, breastIndex);
-    }
-
     /// <summary>虚拟左右池容量（仅计算层，不修改任何 Hediff）。每个 hediff 表示一对乳房：左/右各为该 hediff 的 Severity×系数；多 hediff 时左右均为所有 hediff 容量之和（总容量=2×和）。容量允许 0（乳退化）。</summary>
     public static (float leftCapacity, float rightCapacity) GetVirtualBreastPools(this Pawn pawn)
     {
