@@ -61,9 +61,10 @@ public class BloodlineTracker : WorldComponent
         {
             return 0;
         }
-        int parentGeneration = GetParentGeneration(mother);
-        int parentGeneration2 = GetParentGeneration(father);
-        return Math.Min(Math.Max(parentGeneration, parentGeneration2) + 1, 3);
+        return BloodlineGenerationMath.NextGeneration(
+            true,
+            GetParentGeneration(mother),
+            GetParentGeneration(father));
     }
 
     private int GetParentGeneration(Pawn parent, int depth = 0)
@@ -90,7 +91,10 @@ public class BloodlineTracker : WorldComponent
             return 0;
         }
         // BUG-14：父系祖先世代一并计入（与 CalculateGenerationOptimized 取父母最大值口径一致），封顶 3。
-        int num = Math.Min(Math.Max(GetParentGeneration(mother, depth + 1), GetParentGeneration(father, depth + 1)) + 1, 3);
+        int num = BloodlineGenerationMath.NextGeneration(
+            true,
+            GetParentGeneration(mother, depth + 1),
+            GetParentGeneration(father, depth + 1));
         _generationCache.Set(parent.thingIDNumber, num);
         return num;
     }

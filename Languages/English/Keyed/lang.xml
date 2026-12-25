@@ -790,6 +790,7 @@
     <MilkCum.FM.ReceiveInjectBoth>Receive cum from tank into both</MilkCum.FM.ReceiveInjectBoth>
     <MilkCum.Holokey.PickUp>Pick up into inventory (keep as keyholder)</MilkCum.Holokey.PickUp>
     <MilkCum.Holokey.TakeOff>Take off Holokey</MilkCum.Holokey.TakeOff>
+    <MilkCum.FailArmbinderHolokey>Hands are bound; cannot handle the holokey.</MilkCum.FailArmbinderHolokey>
     <MilkCum.MarketValueQualityPart>milk quality: ×{0}</MilkCum.MarketValueQualityPart>
     <MilkCum.MarketValueAlienPart>alien flavor: ×1.15</MilkCum.MarketValueAlienPart>
     <MilkCum.MarketValueCelebrityPart>celebrity producer: ×{0}</MilkCum.MarketValueCelebrityPart>

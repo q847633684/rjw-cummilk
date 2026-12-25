@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
 using MilkCum.Milk.Comps;
@@ -8,6 +9,7 @@ using MilkCum.RJW;
 using RimWorld;
 using rjw;
 using Verse;
+using Verse.AI;
 
 namespace MilkCum.Milk.HarmonyPatches;
 
@@ -46,11 +48,12 @@ public static class Patch_Pawn_ApparelTracker_IsLocked_Lockable
     }
 }
 
-/// <summary>合并原 Patch_NanoBodysuitHolokey：实体 Holokey 解锁任何匹配的 Comp_LockableApparel，销毁钥匙并退还 1 枚干净 Hololock。</summary>
+/// <summary>合并原 Patch_NanoBodysuitHolokey：实体 Holokey 解锁任何匹配的 Comp_LockableApparel，销毁钥匙并退还 1 枚干净 Hololock。束臂与双生互锁会拒绝开锁。</summary>
 [HarmonyPatch]
 public static class Patch_CompUnlockBondageGear_DoEffect_Lockable
 {
     static MethodBase _target;
+    static JobDef unlockJobDef;
 
     public static bool Prepare()
     {
@@ -58,6 +61,7 @@ public static class Patch_CompUnlockBondageGear_DoEffect_Lockable
         Type t = AccessTools.TypeByName("rjw.Modules.Bondage.CompUnlockBondageGear")
                  ?? AccessTools.TypeByName("rjw.CompUnlockBondageGear");
         _target = t != null ? AccessTools.Method(t, "DoEffect", new[] { typeof(Pawn) }) : null;
+        unlockJobDef = DefDatabase<JobDef>.GetNamedSilentFail("UnlockBondageGear");
         return _target != null;
     }
 
@@ -66,6 +70,17 @@ public static class Patch_CompUnlockBondageGear_DoEffect_Lockable
     public static bool Prefix(CompUnlockBondageGear __instance, Pawn p)
     {
         if (p?.apparel?.WornApparel == null || __instance?.parent == null) return true;
+        Pawn actor = ResolveUnlockActor(p, __instance.parent);
+        if (BodyPortResolver.IsWearingArmbinder(actor))
+        {
+            Messages.Message("MilkCum.FailArmbinderHolokey".Translate(), actor, MessageTypeDefOf.RejectInput, false);
+            return false;
+        }
+        if (BodyPortResolver.IsBlockedBySiblingMutualLock(actor, p, isEmergency: false))
+        {
+            Messages.Message("MilkCum.SiblingBond.RejectUnlockOnlyYou".Translate(), p, MessageTypeDefOf.RejectInput, false);
+            return false;
+        }
         if (!RjwBondageHelper.TryReadPhysicalHolokey(__instance.parent, out _, out string key))
             return true;
 
@@ -99,6 +114,38 @@ public static class Patch_CompUnlockBondageGear_DoEffect_Lockable
             return false;
         }
         return true;
+    }
+
+    /// <summary>DoEffect 的 pawn 是被解锁者。代开时从 UnlockBondageGear 任务找出持钥人。</summary>
+    static Pawn ResolveUnlockActor(Pawn wearer, Thing key)
+    {
+        if (wearer == null) return null;
+        if (IsUnlockJob(wearer.CurJob, key, wearer, wearer))
+            return wearer;
+
+        Map map = wearer.MapHeld;
+        if (map?.mapPawns == null) return wearer;
+        IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
+        for (int i = 0; i < pawns.Count; i++)
+        {
+            Pawn candidate = pawns[i];
+            if (candidate == null || candidate == wearer) continue;
+            if (IsUnlockJob(candidate.CurJob, key, wearer, candidate))
+                return candidate;
+        }
+        return wearer;
+    }
+
+    static bool IsUnlockJob(Job job, Thing key, Pawn wearer, Pawn actor)
+    {
+        if (job == null || wearer == null || actor == null) return false;
+        if (unlockJobDef != null && job.def != unlockJobDef) return false;
+        if (unlockJobDef == null && job.def?.defName != "UnlockBondageGear") return false;
+        if (key != null && job.targetA.Thing != null && job.targetA.Thing != key) return false;
+        Thing target = job.targetB.Thing;
+        if (target == null) return actor == wearer;
+        if (target == wearer) return true;
+        return target is Corpse corpse && corpse.InnerPawn == wearer;
     }
 }
 

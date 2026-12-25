@@ -318,6 +318,17 @@ public static class BloodlineUtility
         return GetTracker()?.GetGeneration(pawn) ?? 0;
     }
 
+    /// <summary>孩子出生时的血统世代。父母缺失或非血亲为 0。</summary>
+    public static int CalculateBabyGeneration(Pawn mother, Pawn father)
+    {
+        if (mother == null || father == null) return 0;
+        bool related = FamilyUtility.AreRelatedByBlood(mother, father);
+        return BloodlineGenerationMath.NextGeneration(
+            related,
+            GetBloodlineGeneration(mother),
+            GetBloodlineGeneration(father));
+    }
+
     public static void SetBloodlineGeneration(Pawn pawn, int generation)
     {
         if (PawnHelper.IsValidForGenetics(pawn))

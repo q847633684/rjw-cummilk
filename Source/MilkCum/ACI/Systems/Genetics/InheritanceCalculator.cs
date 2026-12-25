@@ -33,7 +33,7 @@ public class InheritanceCalculator
                 }
             case GeneInheritanceMode.Generational:
                 {
-                    int generation = CalculateBabyGeneration(mother, father);
+                    int generation = BloodlineUtility.CalculateBabyGeneration(mother, father);
                     inbredChance = CalculateGenerationalInbredChance(generation, inbredEnabled, inbredChance);
                     strongBloodChance = CalculateGenerationalStrongBloodChance(generation, strongBloodEnabled, strongBloodChance);
                     inbredGeneDef = GetInbredGeneByGeneration(generation, inbredEnabled);
@@ -43,21 +43,6 @@ public class InheritanceCalculator
         }
 
         return PerformGeneRoll(inbredChance, strongBloodChance, inbredGeneDef, strongBloodGeneDef, inbredEnabled, strongBloodEnabled);
-    }
-
-    /// <summary>
-    /// Calculates what generation of inbreeding there is for the baby
-    /// </summary>
-    private int CalculateBabyGeneration(Pawn mother, Pawn father)
-    {
-        if (!FamilyUtility.AreRelatedByBlood(mother, father))
-        {
-            return 1;
-        }
-        int bloodlineGeneration = BloodlineUtility.GetBloodlineGeneration(mother);
-        int bloodlineGeneration2 = BloodlineUtility.GetBloodlineGeneration(father);
-        int num = Math.Max(bloodlineGeneration, bloodlineGeneration2);
-        return Math.Max(1, Math.Min(num + 1, 3));
     }
 
     /// <summary>

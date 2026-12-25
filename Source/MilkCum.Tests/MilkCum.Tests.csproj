@@ -29,6 +29,7 @@
     <Compile Include="..\MilkCum\Milk\Data\AnatomyRoutingMath.cs" Link="AnatomyRoutingMath.cs" />
     <Compile Include="..\MilkCum\Milk\Data\NanoSuitCapabilities.cs" Link="NanoSuitCapabilities.cs" />
     <Compile Include="..\MilkCum\Milk\Data\AccessPolicyCore.cs" Link="AccessPolicyCore.cs" />
+    <Compile Include="..\MilkCum\ACI\Core\Utilities\BloodlineGenerationMath.cs" Link="BloodlineGenerationMath.cs" />
   </ItemGroup>
 
   <ItemGroup>

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MilkCum.Milk.Permissions;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -41,12 +42,19 @@ public class FloatMenuOptionProvider_Holokey : FloatMenuOptionProvider
         ThingDef keyDef = MilkCum.RJW.RjwBondageHelper.HolokeyDef;
         if (keyDef == null) yield break;
 
+        bool armbound = BodyPortResolver.IsWearingArmbinder(selPawn);
+
         // 地面 Holokey：收进随身物品栏（与原补丁行为一致，征召与否均可）。
         if (clickedThing?.def == keyDef && clickedThing.Spawned)
         {
             if (selPawn.Faction != Faction.OfPlayer || selPawn.inventory == null) yield break;
             if (!selPawn.CanReach(clickedThing, PathEndMode.ClosestTouch, Danger.Deadly)) yield break;
             if (!selPawn.CanReserve(clickedThing)) yield break;
+            if (armbound)
+            {
+                yield return new FloatMenuOption("MilkCum.Holokey.PickUp".Translate() + " (" + "MilkCum.FailArmbinderHolokey".Translate() + ")", null);
+                yield break;
+            }
             yield return new FloatMenuOption("MilkCum.Holokey.PickUp".Translate(), () =>
             {
                 Job job = JobMaker.MakeJob(JobDefOf.TakeInventory, clickedThing);
@@ -69,6 +77,11 @@ public class FloatMenuOptionProvider_Holokey : FloatMenuOptionProvider
                 }
             }
             if (holokey == null) yield break;
+            if (armbound)
+            {
+                yield return new FloatMenuOption("MilkCum.Holokey.TakeOff".Translate() + " (" + "MilkCum.FailArmbinderHolokey".Translate() + ")", null);
+                yield break;
+            }
             yield return new FloatMenuOption("MilkCum.Holokey.TakeOff".Translate(), () =>
             {
                 if (wearer.Destroyed || wearer.apparel == null || !wearer.apparel.WornApparel.Contains(holokey)) return;

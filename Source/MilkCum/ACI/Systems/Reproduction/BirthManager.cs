@@ -32,7 +32,7 @@ public class BirthManager
         }
         try
         {
-            int generation = CalculateBabyGeneration(mother, father);
+            int generation = BloodlineUtility.CalculateBabyGeneration(mother, father);
             BloodlineUtility.SetBloodlineGeneration(baby, generation);
             MilkCum.Compat.SiblingGenesCompat.TryPurifyAndPromoteGenes(baby, mother, father);
             MilkCum.Compat.SiblingGenesCompat.TrySpawnSiblingTwin(baby, mother, father);
@@ -77,16 +77,5 @@ public class BirthManager
             }
         }
         return (mother: pawn, father: pawn2);
-    }
-
-    private int CalculateBabyGeneration(Pawn mother, Pawn father)
-    {
-        if (!FamilyUtility.AreRelatedByBlood(mother, father))
-        {
-            return 0;
-        }
-        int bloodlineGeneration = BloodlineUtility.GetBloodlineGeneration(mother);
-        int bloodlineGeneration2 = BloodlineUtility.GetBloodlineGeneration(father);
-        return Math.Max(bloodlineGeneration, bloodlineGeneration2) + 1;
     }
 }

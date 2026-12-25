@@ -1,4 +1,4 @@
-HEAD: 5e660114 | 更新时间: 2026-12-25 15:08
+HEAD: 2c8cf7e4 | 更新时间: 2026-12-25 15:27
 
 # 给 Gemini
 
@@ -6,21 +6,14 @@ HEAD: 5e660114 | 更新时间: 2026-12-25 15:08
 
 当前仓库状态（HEAD、已落地、待办、明确不做）请以 **`STATUS.md`** 与 **`01-总待办与执行顺序.md`** 为准。读法见 **`00-怎么读.md`**。改代码前读 **`00-改代码规范.md`**。
 
-## 本轮（2026-12-25 15:08 北京时间）
+## 本轮（2026-12-25 15:27 北京时间）
 
-- **HEAD**：`main` = `origin/main` = `5e660114`。本轮把全栈审计项写入 `01` 的 `15.1`–`15.11`，并已在工作区逐条修复。未提交、未推送、未做游戏内验证。
-- **编译**：`dotnet build Source/MilkCum.sln -c 1.7 -m:1` 零警告零错误。RJW 仍回退 1.6 程序集。
-- **15.1**：EN/ZH Keyed 补 `MilkCum.FluidAccessLockNameHood`。
-- **15.2**：读档仅在 `ReserveInitialized` 为 false 时把缺 U 写成基准储备。已初始化的 0 保持 0。`逻辑.md` 已同步。
-- **15.3**：删除 `capacityAdaptationBySide` 旧标量回填。
-- **15.4**：`drugLactationApplyBurden` 字段初值改为 `true`。
-- **15.5 / 15.8**：导尿管索引与 FamilyDaily 查找改为地图 `AllPawns` 加存活世界 pawn。
-- **15.6**：补审计列出的 pawn / `Find.Maps` 空判断。
-- **15.7**：便携泵 Rare tick 复用 scratch 列表。
-- **15.9**：核心本模 Def 改走 `MilkCumDefOf`。VRE / GirlCum / Pipe / Biosculpter / ACI 可选 Def 仍 SilentFail。
-- **15.10**：删除空的 `Versions/Release` 与 `Versions/Integrations`。`LoadFolders.xml` 补注释。About 未写回 `rim.job.world.onahole`。
-- **15.11**：泌乳 Hediff 类归入 `MilkCum.Milk.Comps`；`LactatingPatch.xml` Comp Class 写全名。
-- **`01`**：`15.1`–`15.11` 标 `[~]`。仍开口：`13.9`、`14.3`、`05` 的 `3.2` / `6.2` / `7.1`，以及实机验收。
+- **HEAD**：`main` = `origin/main` = `2c8cf7e4`。本轮落地 `14.3` 世代公式统一，以及 `15.12` / `15.13` 开锁权限补口。未提交、未推送、未做游戏内验证。
+- **编译**：`dotnet build Source/MilkCum.sln -c 1.7 -m:1` 零警告零错误。`dotnet test Source/MilkCum.Tests/MilkCum.Tests.csproj -c 1.7` 80 通过。RJW 仍回退 1.6 程序集。
+- **14.3**：非血亲父母世代为 0；血亲为 clamp(max(母, 父) + 1, 1, 3)。出生、遗传、Tracker 重算走同一公式。同胞判断两处重复暂不合并。
+- **15.12**：`CompUnlockBondageGear.DoEffect` 按持钥人判定。互锁期间穿戴者不能自解，同胞伴侣代开仍放行。束臂持钥人不能用钥匙开锁。
+- **15.13**：Holokey 右键收起/取下在束臂时改为禁用项。Keyed 补 `MilkCum.FailArmbinderHolokey`。
+- **`01`**：`14.3`、`15.12`、`15.13` 标 `[~]`。仍开口：`13.9`、`05` 的 `3.2` / `6.2` / `7.1`，以及实机验收。
 - **请 Gemini 核验**：待本轮提交推送后，按 `01` 的 `[~]` 逐条改 `[x]` 或补问题。
 - `来自Gemini.md` 未改。未提交。
 
