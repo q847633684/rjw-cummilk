@@ -17,6 +17,8 @@ public class MapComponent_CatheterHose : MapComponent
     static readonly Color LatexHoseTint = new(0.84f, 0.74f, 0.94f, 0.48f);
     static readonly Color TwinBondHoseTint = new(1f, 0.88f, 0.92f, 0.52f);
     static readonly Color TwinBondPulseTint = new(1f, 0.97f, 0.98f, 0.64f);
+    static readonly Color TaijiGoldTint = new(0.98f, 0.85f, 0.42f, 0.78f);
+    static readonly Color TaijiPurpleTint = new(0.76f, 0.56f, 0.98f, 0.78f);
     static readonly Color StretchWarnTint = new(0.98f, 0.45f, 0.25f, 0.72f);
     static readonly Vector3 WaistOffset = new(0f, 0f, -0.18f);
 
@@ -50,10 +52,17 @@ public class MapComponent_CatheterHose : MapComponent
             if (stretch01 > 0f)
                 sag *= Mathf.Lerp(1f, 0.35f, stretch01);
 
+            bool isRetreating = MilkCum.Milk.Cultivation.BioTaijiResonanceSystem.IsRetreatingOnBed(a, b);
             bool isTwin = SiblingBondUtility.IsAdultSiblingRomancePair(a, b);
             Color tint;
             float width;
-            if (isTwin)
+            if (isRetreating)
+            {
+                float pulse01 = 0.5f + 0.5f * Mathf.Sin(ticks * 0.06f + a.thingIDNumber);
+                tint = Color.Lerp(TaijiGoldTint, TaijiPurpleTint, pulse01);
+                width = 0.068f + 0.018f * pulse01;
+            }
+            else if (isTwin)
             {
                 float pulse01 = 0.5f + 0.5f * Mathf.Sin(ticks * 0.045f + a.thingIDNumber);
                 tint = Color.Lerp(TwinBondHoseTint, TwinBondPulseTint, pulse01);

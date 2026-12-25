@@ -20,7 +20,7 @@ public partial class Window_ProducerRestrictions
     {
         UiFlowLayout.DrawBox(r, UiFlowLayout.ColPanelBg, UiFlowLayout.ColCardBorder);
         Rect inner = r.ContractedBy(10f);
-        Rect viewRect = new(0f, 0f, inner.width - 16f, Mathf.Max(inner.height, 440f));
+        Rect viewRect = new(0f, 0f, inner.width - 16f, Mathf.Max(inner.height, wearContentHeight));
         Widgets.BeginScrollView(inner, ref wearScroll, viewRect);
         float w = viewRect.width;
         float y = 0f;
@@ -169,9 +169,140 @@ public partial class Window_ProducerRestrictions
         Rect bc = new(0f, y, w, 92f);
         UiFlowLayout.DrawBox(bc, UiFlowLayout.ColCardBg, UiFlowLayout.ColCardBorder);
         DrawSterileBagCard(bc, s);
+        y = bc.yMax + 8f;
 
+        // 5. 生物太极 · 活体谐振卡（路线 A）
+        if (MilkCum.Milk.Cultivation.BioTaijiResonanceSystem.IsEnabled && s.BioContract != DualContractKind.None)
+            y = DrawBioTaijiCard(w, y, s) + 8f;
+
+        // 6. 兄妹合流 #2：同源双生羁绊与档案馆卡片
+        if (s.SiblingPartner != null)
+            y = DrawSiblingBondCard(w, y, s) + 8f;
+
+        wearContentHeight = Mathf.Max(inner.height, y + 6f);
         Widgets.EndScrollView();
         Text.Font = GameFont.Small;
+    }
+
+    float DrawBioTaijiCard(float w, float y, FluidAccessSnapshot s)
+    {
+        float h = 114f;
+        Rect card = new(0f, y, w, h);
+        UiFlowLayout.DrawBox(card, UiFlowLayout.ColCardBg, UiFlowLayout.ColCardBorder);
+        float x = card.x + 8f;
+        float iw = card.width - 16f;
+        float cy = card.y + 6f;
+
+        bool isTwin = s.BioContract == DualContractKind.TwinOrigin;
+        var hdrFlow = UiFlowLayout.FlowCursor.Init(new Rect(x, cy, iw, 20f), itemH: 18f, gapX: 6f, gapY: 2f);
+        hdrFlow.Label("MilkCum.BioTaiji.CardTitle".Translate(), UiFlowLayout.DetailPurple);
+        hdrFlow.Pill(MilkCum.Milk.Cultivation.BioTaijiResonanceSystem.ContractLabel(s.BioContract),
+            isTwin ? UiFlowLayout.DetailGold : UiFlowLayout.DetailPurple);
+        hdrFlow.Pill(MilkCum.Milk.Cultivation.BioTaijiResonanceSystem.TierLabel(s.BioTier, isTwin), UiFlowLayout.DetailBlue);
+        if (s.BioTransitionReady)
+            hdrFlow.Pill("MilkCum.BioTaiji.TransitionReady".Translate(), UiFlowLayout.DetailGold);
+        cy += 22f;
+
+        // 阶位经验条
+        UiFlowLayout.DrawMiniBar(new Rect(x, cy, iw, 18f), s.BioTierXp01, UiFlowLayout.DetailPurple,
+            "MilkCum.BioTaiji.XpLabel".Translate(), s.BioTier >= ResonanceTier.FullUnion ? "MAX" : s.BioTierXp01.ToStringPercent());
+        cy += 22f;
+
+        // 阴阳平衡条（-100 .. 0 .. +100）
+        Rect bar = new(x, cy, iw, 18f);
+        UiFlowLayout.DrawBox(bar, new Color(0.11f, 0.12f, 0.15f), UiFlowLayout.ColCardBorder);
+        // 黄金谐振区 [-25, +25]
+        Rect eqZone = new(bar.x + bar.width * 0.375f, bar.y + 1f, bar.width * 0.25f, bar.height - 2f);
+        Widgets.DrawBoxSolid(eqZone, new Color(0.96f, 0.86f, 0.45f, 0.22f));
+        float norm01 = Mathf.Clamp01((s.BioYinYang + 100f) / 200f);
+        Color markerCol = s.BioZone switch
+        {
+            YinYangZone.Equilibrium => UiFlowLayout.DetailGold,
+            YinYangZone.YangOverload => UiFlowLayout.DetailOrange,
+            YinYangZone.YinStasis => UiFlowLayout.DetailBlue,
+            _ => UiFlowLayout.DetailPurple,
+        };
+        float mx = bar.x + bar.width * norm01;
+        Widgets.DrawBoxSolid(new Rect(mx - 2f, bar.y, 4f, bar.height), markerCol);
+        Text.Font = GameFont.Tiny;
+        Text.Anchor = TextAnchor.MiddleCenter;
+        string yySign = s.BioYinYang >= 0f ? "+" : "";
+        Widgets.Label(bar, "MilkCum.BioTaiji.BalanceLabel".Translate(
+            MilkCum.Milk.Cultivation.BioTaijiResonanceSystem.ZoneLabel(s.BioZone),
+            yySign + Mathf.RoundToInt(s.BioYinYang)));
+        Text.Anchor = TextAnchor.UpperLeft;
+        cy += 22f;
+
+        // 五区完全同化 & 环境/穿孔徽章
+        var f = UiFlowLayout.FlowCursor.Init(new Rect(x, cy, iw, 20f), itemH: 18f, gapX: 5f, gapY: 2f);
+        DrawOrificePill(ref f, "MilkCum.BioTaiji.OrificeBreasts".Translate(), (s.BioOrifices & OrificeMasteryFlags.Breasts) != 0);
+        DrawOrificePill(ref f, "MilkCum.BioTaiji.OrificeGenitals".Translate(), (s.BioOrifices & OrificeMasteryFlags.Genitals) != 0);
+        DrawOrificePill(ref f, "MilkCum.BioTaiji.OrificeUrethra".Translate(), (s.BioOrifices & OrificeMasteryFlags.Urethra) != 0);
+        DrawOrificePill(ref f, "MilkCum.BioTaiji.OrificeMouth".Translate(), (s.BioOrifices & OrificeMasteryFlags.Mouth) != 0);
+        DrawOrificePill(ref f, "MilkCum.BioTaiji.OrificeAnus".Translate(), (s.BioOrifices & OrificeMasteryFlags.Anus) != 0);
+        if (s.BioInSuite)
+            f.Pill("MilkCum.BioTaiji.SuiteBonus".Translate(), UiFlowLayout.DetailGold);
+        if (s.BioHealedPiercings > 0)
+            f.Pill("MilkCum.BioTaiji.PiercingBonus".Translate(s.BioHealedPiercings), UiFlowLayout.DetailGreen);
+        return card.yMax;
+    }
+
+    static void DrawOrificePill(ref UiFlowLayout.FlowCursor flow, string label, bool mastered)
+    {
+        flow.Pill((mastered ? "✓ " : "") + label, mastered ? UiFlowLayout.DetailGreen : UiFlowLayout.DetailKey);
+    }
+
+    float DrawSiblingBondCard(float w, float y, FluidAccessSnapshot s)
+    {
+        int archLines = s.SiblingArchiveLines.Count;
+        float h = 58f + (archLines * 17f);
+        Rect card = new(0f, y, w, h);
+        UiFlowLayout.DrawBox(card, UiFlowLayout.ColCardBg, UiFlowLayout.ColCardBorder);
+        float x = card.x + 8f;
+        float iw = card.width - 16f;
+        float cy = card.y + 6f;
+
+        var flow = UiFlowLayout.FlowCursor.Init(new Rect(x, cy, iw, 22f), itemH: 20f, gapX: 6f, gapY: 2f);
+        flow.Label("MilkCum.SiblingBond.CardTitle".Translate(s.SiblingPartner.LabelShort), UiFlowLayout.DetailGold);
+        flow.Pill(s.SiblingStage.ToString(), UiFlowLayout.DetailPurple);
+        if (!s.SiblingTwinContract && MilkCum.Milk.SiblingBond.SiblingBondRitualUtility.CanPerformTwinContract(producer, out string failKey))
+        {
+            if (flow.Button("MilkCum.SiblingBond.FormContractBtn".Translate(), UiBtnTone.Active))
+            {
+                MilkCum.Milk.SiblingBond.SiblingBondRitualUtility.TryPerformTwinContract(producer);
+                InvalidateSnapshot();
+                NotifyStateChanged(producer);
+            }
+        }
+        else if (s.SiblingTwinContract)
+        {
+            flow.Pill("MilkCum.SiblingBond.ContractSigned".Translate(), UiFlowLayout.DetailGreen);
+        }
+        string empLab = (s.SiblingDeepEmpathy ? "MilkCum.SiblingBond.EmpathyOn" : "MilkCum.SiblingBond.EmpathyOff").Translate();
+        if (flow.Button(empLab, s.SiblingDeepEmpathy ? UiBtnTone.Purple : UiBtnTone.Base))
+        {
+            MilkCum.Milk.SiblingBond.SiblingBondRitualUtility.TrySetDeepEmpathy(producer, !s.SiblingDeepEmpathy);
+            InvalidateSnapshot();
+            NotifyStateChanged(producer);
+        }
+        cy += 28f;
+
+        Text.Font = GameFont.Tiny;
+        GUI.color = UiFlowLayout.DetailKey;
+        if (archLines == 0)
+        {
+            Widgets.Label(new Rect(x, cy, iw, 18f), "MilkCum.SiblingBond.ArchiveEmpty".Translate());
+        }
+        else
+        {
+            for (int i = 0; i < archLines; i++)
+            {
+                Widgets.Label(new Rect(x, cy, iw, 17f), s.SiblingArchiveLines[i]);
+                cy += 17f;
+            }
+        }
+        GUI.color = Color.white;
+        return card.yMax;
     }
 
     void DrawSterileBagCard(Rect card, FluidAccessSnapshot s)

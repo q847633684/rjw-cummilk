@@ -169,6 +169,7 @@ internal partial class MilkCumSettings : ModSettings
     public static float pressureFactorMin = 0.02f;
     // 四层模型（阶段1）：喷乳反射 R。启用时流速乘 R；R 每 60 tick 指数衰减，挤奶/吸奶时升高。
     public static bool enableLetdownReflex = false;
+    public static bool enableBioTaijiResonance = true;
     /// <summary>喷乳反射衰减率 λ（每分钟）；R_new = R × exp(-λ×Δt)。</summary>
     public static float letdownReflexDecayLambda = 0.03f;
     /// <summary>挤奶/吸奶时 R 的增量 ΔR，Clamp 后 R≤1。</summary>
@@ -344,6 +345,7 @@ internal partial class MilkCumSettings : ModSettings
         Scribe_Values.Look(ref pressureFactorB, "MilkCum.PressureFactorB", 6f);
         Scribe_Values.Look(ref pressureFactorMin, "MilkCum.PressureFactorMin", 0.02f);
         Scribe_Values.Look(ref enableLetdownReflex, "MilkCum.EnableLetdownReflex", false);
+        Scribe_Values.Look(ref enableBioTaijiResonance, "MilkCum.EnableBioTaijiResonance", true);
         Scribe_Values.Look(ref letdownReflexDecayLambda, "MilkCum.LetdownReflexDecayLambda", 0.03f);
         Scribe_Values.Look(ref letdownReflexStimulusDeltaR, "MilkCum.LetdownReflexStimulusDeltaR", 0.45f);
         Scribe_Values.Look(ref letdownReflexMin, "MilkCum.LetdownReflexMin", 0.25f);
@@ -517,6 +519,7 @@ internal partial class MilkCumSettings : ModSettings
         pressureFactorB = 6f;
         pressureFactorMin = 0.02f;
         enableLetdownReflex = false;
+        enableBioTaijiResonance = true;
         letdownReflexDecayLambda = 0.03f;
         letdownReflexStimulusDeltaR = 0.45f;
         letdownReflexMin = 0.25f;

@@ -55,6 +55,7 @@ public partial class Window_ProducerRestrictions : Window
     Vector2 rightDetailScroll;
     Vector2 wearScroll;
     bool anatomyDrawerExpanded;
+    float wearContentHeight = 440f;
 
     int filterChipIndex;
     List<Pawn> cachedRows;
@@ -280,6 +281,19 @@ public partial class Window_ProducerRestrictions : Window
         if (s.HasCatalystBuff)
             flow.Pill("⚡ +15% " + s.CatalystRemainingHours.ToString("0.0") + "h", UiFlowLayout.DetailGold,
                 tooltip: "MilkCum.UiCatalystTip".Translate());
+        if (MilkCum.Milk.Cultivation.BioTaijiResonanceSystem.IsEnabled && s.BioContract != DualContractKind.None)
+        {
+            Color zCol = s.BioZone switch
+            {
+                YinYangZone.Equilibrium => UiFlowLayout.DetailGold,
+                YinYangZone.YangOverload => UiFlowLayout.DetailOrange,
+                YinYangZone.YinStasis => UiFlowLayout.DetailBlue,
+                _ => UiFlowLayout.DetailPurple,
+            };
+            string yySign = s.BioYinYang >= 0f ? "+" : "";
+            string yyTxt = "☯ " + MilkCum.Milk.Cultivation.BioTaijiResonanceSystem.ZoneLabel(s.BioZone) + " " + yySign + Mathf.RoundToInt(s.BioYinYang);
+            flow.Pill(yyTxt, zCol);
+        }
         if (!s.SiblingCatchupLabel.NullOrEmpty())
             flow.Pill(s.SiblingCatchupLabel, UiFlowLayout.DetailPurple);
         if (actor != null)

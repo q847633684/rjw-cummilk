@@ -27,9 +27,6 @@ public static class CatheterLinkUtility
     public const float ExchangeSeverityPerRare = 0.10f; // 一小时约 100%（rare=250tick，每小时10次）
     public const int ScanIntervalTicks = 45;
     public const float LatexBedBonus = 1.25f;
-    public const float MilestoneDays7 = 7f;
-    public const float MilestoneDays15 = 15f;
-    public const float CompatibleAbsorbBonus = 0.10f;
 
     static readonly Dictionary<int, int> ActiveLinks = new();
     static readonly Dictionary<long, CatheterLinkFlowMode> PairFlowModes = new();
@@ -146,14 +143,6 @@ public static class CatheterLinkUtility
         return "MilkCum.CatheterLinkActive".Translate(partner.LabelShort);
     }
 
-    public static float GetCompatibleAbsorbMult(Pawn pawn)
-    {
-        float days = GetLinkDays(pawn);
-        if (days >= MilestoneDays7)
-            return 1f + CompatibleAbsorbBonus;
-        return 1f;
-    }
-
     public static float GetLinkDays(Pawn pawn)
     {
         if (pawn == null || !LinkTicksAccum.TryGetValue(pawn.thingIDNumber, out int ticks))
@@ -209,8 +198,15 @@ public static class CatheterLinkUtility
         }
         else
         {
-            ExchangeBladders(pawn, partner, rate);
-            ExchangeBladders(partner, pawn, rate);
+            int bias = 0;
+            if (MilkCum.Milk.Cultivation.BioTaijiResonanceSystem.IsEnabled
+                && MilkCum.Milk.Cultivation.BioTaijiResonanceSystem.TryGetRecord(pawn, out var rp)
+                && MilkCum.Milk.Cultivation.BioTaijiResonanceSystem.TryGetRecord(partner, out var rpt))
+            {
+                bias = MilkCum.Milk.Data.DualCultivationMath.ComputeAutoHarmonizeBias(rp.yinYang, rpt.yinYang);
+            }
+            ExchangeBladders(pawn, partner, bias > 0 ? rate * 1.25f : rate);
+            ExchangeBladders(partner, pawn, bias < 0 ? rate * 1.25f : rate);
         }
 
         // 日常粘性：清醒靠近（≤4 格）且任一方在进食/娱乐时给予轻微伴随愉悦
@@ -517,7 +513,7 @@ public static class CatheterLinkUtility
         bool sameBed = activeLink && BothOnLatexBed(pawn, partner);
         MilkCum.Milk.Data.AnatomyRoutingMath.ResolveHourlyRates(activeLink, sameBed, out _, out float absorbMlPerH);
         float capMl = FluidInfusionUtility.GetChamberCapacityMl(pawn, FluidInfusionChamber.Bladder);
-        float rate = capMl > 0.01f ? ((absorbMlPerH * hours) / capMl) * GetCompatibleAbsorbMult(pawn) : 0f;
+        float rate = capMl > 0.01f ? ((absorbMlPerH * hours) / capMl) * MilkCum.Milk.Cultivation.BioTaijiResonanceSystem.GetAssimilationRateMult(pawn) : 0f;
 
         for (int i = bladder.entries.Count - 1; i >= 0; i--)
         {
@@ -541,6 +537,7 @@ public static class CatheterLinkUtility
             float hpGain = ComputeFluidAssimilationHp(e.kind, absorbedMl);
             LatexAssimilationSystem.AddAssimilationHp(pawn, hpGain, MilkCum.Milk.Fluids.RjwBodyPartLookup.Bladder?.defName);
             FluidInfusionUtility.RecordFluidCatalystAbsorption(pawn, e.kind, absorbedMl);
+            MilkCum.Milk.Cultivation.BioTaijiResonanceSystem.NotifyFluidAbsorbed(pawn, e.kind, absorbedMl, e.sourceProducer);
             TryQualityFluidBuff(pawn, e.kind, e.sourceProducer);
             if (e.amount <= 0.0001f) bladder.entries.RemoveAt(i);
         }
@@ -709,8 +706,13 @@ public static class CatheterLinkUtility
             Pawn p = FindPawnById(kv.Key);
             Pawn o = FindPawnById(kv.Value);
             bool sameBed = p != null && o != null && p.CurrentBed() != null && p.CurrentBed() == o.CurrentBed();
+            bool urethraMastered = p != null && o != null
+                && (((MilkCum.Milk.Cultivation.BioTaijiResonanceSystem.GetOrificeMastery(p)
+                    | MilkCum.Milk.Cultivation.BioTaijiResonanceSystem.GetOrificeMastery(o))
+                    & MilkCum.Milk.Data.OrificeMasteryFlags.Urethra) != 0);
+            int maxDistSq = urethraMastered ? 324 : 100; // 18 格（尿道完满）或 10 格
             bool stretchedOut = p != null && o != null && p.Map == o.Map && !sameBed
-                && p.Position.DistanceToSquared(o.Position) > 100; // >10格
+                && p.Position.DistanceToSquared(o.Position) > maxDistSq;
             bool roomLost = p == null || o == null || p.Map != o.Map || !CanRoomLink(p, o) || stretchedOut;
             bool stillMutual = p != null && o != null && CanLinkTier(p, o, out _);
             bool bad = roomLost

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<MilkCum_YinYang_Equilibrium.label>阴阳谐振</MilkCum_YinYang_Equilibrium.label>
+	<MilkCum_YinYang_Equilibrium.description>通过互补体液交换达成神经内分泌平衡，灵台清明、工作效率、免疫与同化速率提升。</MilkCum_YinYang_Equilibrium.description>
+
+	<MilkCum_YinYang_YangOverload.label>阳极过载</MilkCum_YinYang_YangOverload.label>
+	<MilkCum_YinYang_YangOverload.description>阳极体液积聚过盛，导致燥热易怒与疲劳加快，需补充阴极体液（乳汁或潮吹液）调和。</MilkCum_YinYang_YangOverload.description>
+
+	<MilkCum_YinYang_YinStasis.label>阴极郁滞</MilkCum_YinYang_YinStasis.label>
+	<MilkCum_YinYang_YinStasis.description>阴极体液郁滞偏盛，导致倦怠嗜睡与移速下降，需补充阳极体液（精液）温阳调和。</MilkCum_YinYang_YinStasis.description>
+
+	<MilkCum_YinYang_ResonanceOverload.label>谐振过载</MilkCum_YinYang_ResonanceOverload.label>
+	<MilkCum_YinYang_ResonanceOverload.description>极端阴阳失衡触发了保护性停机与短时神经高热，强榨泵已自动降停。</MilkCum_YinYang_ResonanceOverload.description>
+
+	<MilkCum_BioTaiji_Tier.label>活体谐振阶位</MilkCum_BioTaiji_Tier.label>
+	<MilkCum_BioTaiji_Tier.description>通过活体衣互锁、互补体液循环与双人乳胶床深度跃迁积累的生物太极谐振阶位。</MilkCum_BioTaiji_Tier.description>
+	<MilkCum_BioTaiji_Tier.stages.0.label>谐振 Ⅰ 阶 · 初契</MilkCum_BioTaiji_Tier.stages.0.label>
+	<MilkCum_BioTaiji_Tier.stages.1.label>谐振 Ⅱ 阶 · 通脉</MilkCum_BioTaiji_Tier.stages.1.label>
+	<MilkCum_BioTaiji_Tier.stages.2.label>谐振 Ⅲ 阶 · 调和</MilkCum_BioTaiji_Tier.stages.2.label>
+	<MilkCum_BioTaiji_Tier.stages.3.label>谐振 Ⅳ 阶 · 同构</MilkCum_BioTaiji_Tier.stages.3.label>
+	<MilkCum_BioTaiji_Tier.stages.4.label>谐振 Ⅴ 阶 · 合璧</MilkCum_BioTaiji_Tier.stages.4.label>
+</LanguageData>

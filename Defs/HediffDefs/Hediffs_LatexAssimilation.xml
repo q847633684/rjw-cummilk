@@ -1367,25 +1367,6 @@
 		</stages>
 	</HediffDef>
 
-	<!-- Strong Producer Resonance Work Speed Buff (>= 70% + resonant) -->
-	<HediffDef>
-		<defName>MilkCum_LatexResonanceWorkBuff</defName>
-		<label>producer resonance</label>
-		<description>Close proximity to the bonded living latex producer harmonizes neural and muscular responsiveness while halting natural decay on matching living latex garments.</description>
-		<hediffClass>HediffWithComps</hediffClass>
-		<isBad>false</isBad>
-		<everCurableByItem>false</everCurableByItem>
-		<scenarioCanAdd>false</scenarioCanAdd>
-		<defaultLabelColor>(0.96, 0.88, 0.98)</defaultLabelColor>
-		<stages>
-			<li>
-				<statOffsets>
-					<WorkSpeedGlobal>0.08</WorkSpeedGlobal>
-					<MoveSpeed>0.15</MoveSpeed>
-				</statOffsets>
-			</li>
-		</stages>
-	</HediffDef>
 	<!-- Consumable 2.5-Day Lineage Infusion Buffs (mutually exclusive) -->
 	<HediffDef>
 		<defName>MilkCum_LatexInfusion_HumanMilk</defName>

@@ -503,15 +503,9 @@ public static partial class LatexAssimilationSystem
             && HasActiveMatchingSuit(pawn, ctrl.producer, ActiveSuitHpThreshold, out _);
 
         LatexResonanceStatus res = LatexDualResonanceHelper.GetResonanceStatus(pawn);
-        float accelMult = 1.00f;
-        if (res.IsMutual && res.InRange)
-        {
-            accelMult = LatexDualResonanceHelper.MutualAccelMult;
-            if (MilkCum.Milk.Fluids.CatheterLinkUtility.BothHangingPartnerLatexBags(pawn))
-                accelMult = LatexDualResonanceHelper.MutualBagResonanceMult;
-        }
-        else if (res.HasDirect && res.InRange)
-            accelMult = LatexDualResonanceHelper.DirectAccelMult;
+        float accelMult = MilkCum.Milk.Cultivation.BioTaijiResonanceSystem.GetAssimilationRateMult(pawn);
+        if (res.IsMutual && res.InRange && MilkCum.Milk.Fluids.CatheterLinkUtility.BothHangingPartnerLatexBags(pawn))
+            accelMult = Mathf.Max(accelMult, LatexDualResonanceHelper.MutualBagResonanceMult);
 
         if (MilkCumDefOf.MilkCum_LatexStageResonance != null
             && pawn.health?.hediffSet?.HasHediff(MilkCumDefOf.MilkCum_LatexStageResonance) == true)
@@ -761,7 +755,6 @@ public static partial class LatexAssimilationSystem
         ctrl.cachedHasResonanceStrong = resonant && ctrl.cachedOverallProgress >= ResonanceStrongThreshold;
 
         bool entityChanged = SyncMarkerHediff(pawn, MilkCumDefOf.MilkCum_LivingLatexEntity, ctrl.cachedIsFullyAssimilated);
-        SyncMarkerHediff(pawn, MilkCumDefOf.MilkCum_LatexResonanceWorkBuff, ctrl.cachedHasResonanceStrong);
         if (entityChanged)
             pawn.Drawer?.renderer?.SetAllGraphicsDirty();
 
@@ -1763,7 +1756,6 @@ public static partial class LatexAssimilationSystem
     static void RemoveEntityAndResonanceBuff(Pawn pawn)
     {
         SyncMarkerHediff(pawn, MilkCumDefOf.MilkCum_LivingLatexEntity, false);
-        SyncMarkerHediff(pawn, MilkCumDefOf.MilkCum_LatexResonanceWorkBuff, false);
     }
 
     // Active query helpers wired into lactation, mastitis, portable pumps, and fluid feeder.

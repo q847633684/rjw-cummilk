@@ -39,10 +39,15 @@ public static class FluidInfusionUtility
     {
         if (pawn?.health?.hediffSet == null || absorbedMl <= 0f) return;
         if (kind != InfusedFluidKind.Cum && kind != InfusedFluidKind.GirlCum) return;
+        // 五区完全同化：私处完满 → 催化效率 ×2
+        float creditMl = absorbedMl;
+        if ((MilkCum.Milk.Cultivation.BioTaijiResonanceSystem.GetOrificeMastery(pawn)
+                & MilkCum.Milk.Data.OrificeMasteryFlags.Genitals) != 0)
+            creditMl *= 2f;
         int id = pawn.thingIDNumber;
         if (id == 0) return;
         CatalystMlAccum.TryGetValue(id, out float cur);
-        cur += absorbedMl;
+        cur += creditMl;
         if (cur >= MilkCum.Milk.Data.AnatomyRoutingMath.CatalystThresholdMl)
         {
             cur -= MilkCum.Milk.Data.AnatomyRoutingMath.CatalystThresholdMl;

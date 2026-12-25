@@ -92,6 +92,23 @@ public sealed class FluidAccessSnapshot
     public float CatalystRemainingHours;
     public string SiblingCatchupLabel;
 
+    // === 路线 A：生物太极 · 活体谐振 + 兄妹合流 ===
+    public MilkCum.Milk.Data.DualContractKind BioContract;
+    public MilkCum.Milk.Data.ResonanceTier BioTier;
+    public float BioYinYang;
+    public MilkCum.Milk.Data.YinYangZone BioZone = MilkCum.Milk.Data.YinYangZone.Equilibrium;
+    public float BioTierXp01;
+    public bool BioTransitionReady;
+    public MilkCum.Milk.Data.OrificeMasteryFlags BioOrifices;
+    public bool BioInSuite;
+    public int BioHealedPiercings;
+
+    public Pawn SiblingPartner;
+    public MilkCum.Milk.SiblingBond.SiblingBondStage SiblingStage;
+    public bool SiblingTwinContract;
+    public bool SiblingDeepEmpathy;
+    public readonly List<string> SiblingArchiveLines = new();
+
     public PartAlertLevel BreastAlertLevel;
     public string BreastAlertTag;
     public PartAlertLevel GenitalSemenAlertLevel;
@@ -1060,7 +1077,7 @@ public sealed class FluidAccessSnapshot
                 if (partner != null)
                 {
                     float days = CatheterLinkUtility.GetLinkDays(pawn);
-                    float mult = CatheterLinkUtility.GetCompatibleAbsorbMult(pawn);
+                    float mult = MilkCum.Milk.Cultivation.BioTaijiResonanceSystem.GetAssimilationRateMult(pawn);
                     sb.Append("\n").Append("MilkCum.FluidAccessExtLinkPartner".Translate(partner.LabelShort));
                     if (days > 0.01f)
                         sb.Append($" · {days:F1}d (×{mult:F2})");
@@ -1425,6 +1442,59 @@ public sealed class FluidAccessSnapshot
         {
             s.HeadAlertLevel = PartAlertLevel.Warn;
             s.HeadAlertTag = "MilkCum.FluidAccessLockedShort".Translate();
+        }
+
+        // 6. 路线 A：生物太极 · 活体谐振
+        s.BioContract = MilkCum.Milk.Cultivation.BioTaijiResonanceSystem.ResolveContract(pawn, out _);
+        if (MilkCum.Milk.Cultivation.BioTaijiResonanceSystem.TryGetRecord(pawn, out var bioRec) && bioRec != null)
+        {
+            s.BioTier = bioRec.tier;
+            s.BioYinYang = bioRec.yinYang;
+            s.BioZone = MilkCum.Milk.Data.DualCultivationMath.ClassifyZone(bioRec.yinYang);
+            float req = MilkCum.Milk.Data.DualCultivationMath.NextTierXpRequired(bioRec.tier);
+            s.BioTierXp01 = req > 0f ? Mathf.Clamp01(bioRec.tierXp / req) : 1f;
+            s.BioTransitionReady = bioRec.transitionReady;
+        }
+        else
+        {
+            s.BioTier = MilkCum.Milk.Data.ResonanceTier.InitialLink;
+            s.BioYinYang = 0f;
+            s.BioZone = MilkCum.Milk.Data.YinYangZone.Equilibrium;
+            s.BioTierXp01 = 0f;
+            s.BioTransitionReady = false;
+        }
+        s.BioOrifices = MilkCum.Milk.Cultivation.BioTaijiResonanceSystem.GetOrificeMastery(pawn);
+        s.BioInSuite = MilkCum.Milk.Cultivation.BioTaijiResonanceSystem.IsInNursingSuite(pawn);
+        s.BioHealedPiercings = MilkCum.Milk.Cultivation.BioTaijiResonanceSystem.CountPiercings(pawn, out _);
+
+        // 7. 兄妹合流 #2：把已有 SiblingBond 契约/共鸣/档案馆直接亮在 UI
+        s.SiblingArchiveLines.Clear();
+        if (MilkCum.Milk.SiblingBond.SiblingBondUtility.TryGetAdultSiblingPartner(pawn, out Pawn sibP) && sibP != null)
+        {
+            s.SiblingPartner = sibP;
+            s.SiblingStage = MilkCum.Milk.SiblingBond.SiblingBondState.GetStage(pawn, sibP);
+            var sgc = MilkCum.Milk.SiblingBond.GameComponent_SiblingBond.Instance;
+            if (sgc != null && sgc.TryGet(pawn, sibP, out var sRec) && sRec != null)
+            {
+                s.SiblingTwinContract = sRec.twinContract;
+                s.SiblingDeepEmpathy = sRec.deepEmpathy;
+            }
+            if (sgc != null)
+            {
+                int added = 0;
+                foreach (string line in sgc.ArchiveLinesFor(pawn, sibP, 2))
+                {
+                    if (!line.NullOrEmpty())
+                    {
+                        s.SiblingArchiveLines.Add(line);
+                        if (++added >= 2) break;
+                    }
+                }
+            }
+        }
+        else
+        {
+            s.SiblingPartner = null;
         }
     }
 

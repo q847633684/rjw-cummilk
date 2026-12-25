@@ -55,7 +55,6 @@ public static class MilkCumDefOf
     public static HediffDef MilkCum_LatexPart_MinorBone;
     public static HediffDef MilkCum_LatexPart_Brain;
     public static HediffDef MilkCum_LivingLatexEntity;
-    public static HediffDef MilkCum_LatexResonanceWorkBuff;
     public static HediffDef MilkCum_LatexInfusion_HumanMilk;
     public static HediffDef MilkCum_LatexInfusion_Cum;
     public static HediffDef MilkCum_LatexInfusion_GirlCum;
@@ -310,6 +309,13 @@ public static class MilkCumDefOf
     public static HediffDef MilkCum_SiblingRescueDrive;
     public static ThoughtDef MilkCum_SiblingNightTalk;
     public static ThoughtDef MilkCum_SiblingGuardJealousy;
+    public static HediffDef MilkCum_YinYang_Equilibrium;
+    public static HediffDef MilkCum_YinYang_YangOverload;
+    public static HediffDef MilkCum_YinYang_YinStasis;
+    public static HediffDef MilkCum_YinYang_ResonanceOverload;
+    public static HediffDef MilkCum_BioTaiji_Tier;
+    public static ThoughtDef MilkCum_SiblingPartnerFluidComfort;
+    public static ThoughtDef MilkCum_SiblingOutsiderFluidAversion;
     public static MentalStateDef MilkCum_LactationDistress;
     public static MentalStateDef MilkCum_UncontrolledVent;
     public static MentalStateDef MilkCum_RefuseMilking;

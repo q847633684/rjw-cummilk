@@ -290,6 +290,7 @@ public class Widget_AdvancedSettings
     private static void DrawModulesBlock(Listing_Standard list)
     {
         SettingsUi.SectionHeader(list, "MilkCum.SectionModules", "MilkCum.SectionModulesDesc");
+        SettingsUi.Checkbox(list, "MilkCum.Settings.EnableBioTaiji", ref MilkCumSettings.enableBioTaijiResonance, "MilkCum.Settings.EnableBioTaijiDesc");
         SettingsUi.Checkbox(list, "MilkCum.EnablePressureFactor", ref MilkCumSettings.enablePressureFactor, "MilkCum.EnablePressureFactorDesc");
         if (MilkCumSettings.enablePressureFactor)
         {

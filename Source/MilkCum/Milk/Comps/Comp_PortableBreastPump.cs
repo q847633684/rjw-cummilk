@@ -328,11 +328,6 @@ public class Comp_PortableBreastPump : ThingComp
 
         ThingDef milkDef = wearer.MilkDef();
         float unitNutrition = milkDef?.GetStatValueAbstract(StatDefOf.Nutrition) ?? 0f;
-        if (unitNutrition > 0f && LatexDualResonanceHelper.TryDivertMutualFeeding(wearer, unitNutrition * buf))
-        {
-            buf = 0f;
-            return true;
-        }
         const float perItem = PortablePumpBedDrainHelper.FluidPerBottledItem;
         float amount = buf * perItem;
         if (!PumpExternalConnectionUtility.TryRouteFluid(wearer, InfusedFluidKind.Milk, amount, wearer, null, out float unrouted))

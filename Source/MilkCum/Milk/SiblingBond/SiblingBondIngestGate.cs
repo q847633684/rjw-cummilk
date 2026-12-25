@@ -24,5 +24,6 @@ public static class SiblingBondIngestGate
         SiblingBondSocialHelper.OnPartnerFlavorIngest(ingester, producer);
         if (SiblingBondEnvironmentHelper.SameRoom(ingester, producer))
             SiblingBondSocialHelper.OnSharedSealDrink(ingester, producer);
+        MilkCum.Milk.Cultivation.BioTaijiResonanceSystem.NotifyIngestedFluid(ingester, food, producer);
     }
 }

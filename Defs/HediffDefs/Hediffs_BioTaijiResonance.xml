@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<HediffDef>
+		<defName>MilkCum_YinYang_Equilibrium</defName>
+		<label>yin-yang equilibrium</label>
+		<description>Neuroendocrine balance achieved through complementary bio-fluid resonance. Mental clarity, work speed, immunity, and assimilation efficiency are elevated.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<defaultLabelColor>(0.96, 0.86, 0.45)</defaultLabelColor>
+		<stages>
+			<li>
+				<statOffsets>
+					<GlobalLearningFactor>0.10</GlobalLearningFactor>
+					<WorkSpeedGlobal>0.08</WorkSpeedGlobal>
+					<ImmunityGainSpeed>0.10</ImmunityGainSpeed>
+					<MeditationFocusGain>0.15</MeditationFocusGain>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<HediffDef>
+		<defName>MilkCum_YinYang_YangOverload</defName>
+		<label>yang overload</label>
+		<description>Excessive yang-pole bio-fluid buildup causes restlessness, irritability, and elevated fatigue. Complementary yin fluids (milk or girl cum) restore equilibrium.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>true</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<defaultLabelColor>(0.98, 0.56, 0.34)</defaultLabelColor>
+		<stages>
+			<li>
+				<restFallFactorOffset>0.15</restFallFactorOffset>
+				<painFactor>0.95</painFactor>
+				<statOffsets>
+					<MentalBreakThreshold>0.04</MentalBreakThreshold>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<HediffDef>
+		<defName>MilkCum_YinYang_YinStasis</defName>
+		<label>yin stasis</label>
+		<description>Excessive yin-pole bio-fluid accumulation causes sluggishness and drowsiness. Complementary yang fluids (semen) restore equilibrium.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>true</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<defaultLabelColor>(0.55, 0.80, 0.98)</defaultLabelColor>
+		<stages>
+			<li>
+				<restFallFactorOffset>0.10</restFallFactorOffset>
+				<statOffsets>
+					<MoveSpeed>-0.15</MoveSpeed>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<HediffDef>
+		<defName>MilkCum_YinYang_ResonanceOverload</defName>
+		<label>resonance overload</label>
+		<description>Extreme bio-taiji imbalance triggered a protective shutdown and brief neuro-thermal shock. Forced pumps have been stepped down automatically.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>true</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<defaultLabelColor>(0.95, 0.38, 0.42)</defaultLabelColor>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>15000</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>-0.12</offset>
+					</li>
+				</capMods>
+				<statOffsets>
+					<MoveSpeed>-0.25</MoveSpeed>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<HediffDef>
+		<defName>MilkCum_BioTaiji_Tier</defName>
+		<label>living resonance tier</label>
+		<description>Cumulative bio-taiji resonance tier developed through locked living latex pairing, balanced fluid exchange, and deep bed transitions.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<initialSeverity>0.1</initialSeverity>
+		<maxSeverity>1.0</maxSeverity>
+		<defaultLabelColor>(0.84, 0.72, 0.98)</defaultLabelColor>
+		<stages>
+			<li>
+				<minSeverity>0.01</minSeverity>
+				<label>tier I · initial link</label>
+			</li>
+			<li>
+				<minSeverity>0.25</minSeverity>
+				<label>tier II · meridian sync</label>
+				<statOffsets>
+					<WorkSpeedGlobal>0.04</WorkSpeedGlobal>
+					<ImmunityGainSpeed>0.05</ImmunityGainSpeed>
+				</statOffsets>
+			</li>
+			<li>
+				<minSeverity>0.45</minSeverity>
+				<label>tier III · equilibrium</label>
+				<statOffsets>
+					<WorkSpeedGlobal>0.08</WorkSpeedGlobal>
+					<ImmunityGainSpeed>0.10</ImmunityGainSpeed>
+					<MeditationFocusGain>0.10</MeditationFocusGain>
+				</statOffsets>
+			</li>
+			<li>
+				<minSeverity>0.65</minSeverity>
+				<label>tier IV · bio-unity</label>
+				<statOffsets>
+					<WorkSpeedGlobal>0.12</WorkSpeedGlobal>
+					<ImmunityGainSpeed>0.15</ImmunityGainSpeed>
+					<MeditationFocusGain>0.20</MeditationFocusGain>
+					<PsychicSensitivity>0.15</PsychicSensitivity>
+				</statOffsets>
+			</li>
+			<li>
+				<minSeverity>0.85</minSeverity>
+				<label>tier V · full union</label>
+				<statOffsets>
+					<WorkSpeedGlobal>0.15</WorkSpeedGlobal>
+					<ImmunityGainSpeed>0.20</ImmunityGainSpeed>
+					<MeditationFocusGain>0.30</MeditationFocusGain>
+					<PsychicSensitivity>0.25</PsychicSensitivity>
+				</statOffsets>
+				<statFactors>
+					<LifespanFactor>1.25</LifespanFactor>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+</Defs>

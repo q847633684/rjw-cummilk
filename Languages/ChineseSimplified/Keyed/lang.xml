@@ -1201,8 +1201,6 @@
   <MilkCum.FluidAccessBagDetachShort>卸下</MilkCum.FluidAccessBagDetachShort>
   <MilkCum.FluidAccessHangUnset>挂法：未设</MilkCum.FluidAccessHangUnset>
   <MilkCum.FluidAccessDestLink>对连中 → {0}</MilkCum.FluidAccessDestLink>
-  <MilkCum.CatheterLinkWorkSpeed>导尿管对连</MilkCum.CatheterLinkWorkSpeed>
-  <MilkCum.CatheterLinkWorkSpeed.Stat>导尿管对连：×108%</MilkCum.CatheterLinkWorkSpeed.Stat>
   <MilkCum.FluidAccessBagSwapEmpty>换空袋</MilkCum.FluidAccessBagSwapEmpty>
   <MilkCum.SiblingBond.GeneResonance>血脉共鸣：{0} 个同源基因（触发 +{1}%）</MilkCum.SiblingBond.GeneResonance>
   <MilkCum.HideNativeBreastHediff>隐藏 RJW 原生乳房标签</MilkCum.HideNativeBreastHediff>
@@ -1257,7 +1255,42 @@
   <MilkCum.CatheterFlowReceive>流向：接收 ← {0}</MilkCum.CatheterFlowReceive>
   <MilkCum.CatheterFlowModeTip>切换对连软管的液体流向：双向均衡 / 单向主供（1.5x）/ 单向接收（1.5x）</MilkCum.CatheterFlowModeTip>
   <MilkCum.CatheterLinkStretchDetach>{0} 与 {1} 距离拉远，对连软管已自动脱扣。</MilkCum.CatheterLinkStretchDetach>
-  <MilkCum.CatheterLinkWorkSpeed.StatDynamic>导尿管对连：×{0}%</MilkCum.CatheterLinkWorkSpeed.StatDynamic>
   <MilkCum.UiSwitchPartnerTip>一键镜像切换至互绑伴侣 {0}，并自动将操作者设为 {1}</MilkCum.UiSwitchPartnerTip>
+  <MilkCum.Settings.EnableBioTaiji>启用生物太极 · 活体谐振</MilkCum.Settings.EnableBioTaiji>
+  <MilkCum.Settings.EnableBioTaijiDesc>启用阴阳稳态平衡、五区完全同化解锁、双人乳胶床深度同化跃迁与同胞同源共鸣。</MilkCum.Settings.EnableBioTaijiDesc>
+  <MilkCum.BioTaiji.CardTitle>生物太极 · 活体谐振</MilkCum.BioTaiji.CardTitle>
+  <MilkCum.BioTaiji.ContractTwin>同源双生契</MilkCum.BioTaiji.ContractTwin>
+  <MilkCum.BioTaiji.ContractMutual>活体谐振契</MilkCum.BioTaiji.ContractMutual>
+  <MilkCum.BioTaiji.ContractUnilateral>单向采提取</MilkCum.BioTaiji.ContractUnilateral>
+  <MilkCum.BioTaiji.Tier1>Ⅰ阶 · 初契</MilkCum.BioTaiji.Tier1>
+  <MilkCum.BioTaiji.Tier2>Ⅱ阶 · 通脉</MilkCum.BioTaiji.Tier2>
+  <MilkCum.BioTaiji.Tier3>Ⅲ阶 · 调和</MilkCum.BioTaiji.Tier3>
+  <MilkCum.BioTaiji.Tier4>Ⅳ阶 · 同构</MilkCum.BioTaiji.Tier4>
+  <MilkCum.BioTaiji.Tier5>Ⅴ阶 · 合璧</MilkCum.BioTaiji.Tier5>
+  <MilkCum.BioTaiji.Tier5Twin>Ⅴ阶 · 同源合璧</MilkCum.BioTaiji.Tier5Twin>
+  <MilkCum.BioTaiji.ZoneEquilibrium>阴阳谐振</MilkCum.BioTaiji.ZoneEquilibrium>
+  <MilkCum.BioTaiji.ZoneYangOverload>阳极过载</MilkCum.BioTaiji.ZoneYangOverload>
+  <MilkCum.BioTaiji.ZoneYinStasis>阴极郁滞</MilkCum.BioTaiji.ZoneYinStasis>
+  <MilkCum.BioTaiji.ZoneMildYang>微阳</MilkCum.BioTaiji.ZoneMildYang>
+  <MilkCum.BioTaiji.ZoneMildYin>微阴</MilkCum.BioTaiji.ZoneMildYin>
+  <MilkCum.BioTaiji.XpLabel>谐振积累</MilkCum.BioTaiji.XpLabel>
+  <MilkCum.BioTaiji.BalanceLabel>{0} ({1})</MilkCum.BioTaiji.BalanceLabel>
+  <MilkCum.BioTaiji.TransitionReady>待同床跃迁</MilkCum.BioTaiji.TransitionReady>
+  <MilkCum.BioTaiji.TransitionTitle>{0} 谐振阶位跃迁</MilkCum.BioTaiji.TransitionTitle>
+  <MilkCum.BioTaiji.TransitionDesc>{0} 与 {1} 在双人乳胶床的深度谐振中达成突破，晋升至【{2}】。</MilkCum.BioTaiji.TransitionDesc>
+  <MilkCum.BioTaiji.OverloadMsg>{0} 发生谐振过载，强榨泵已自动降停。</MilkCum.BioTaiji.OverloadMsg>
+  <MilkCum.BioTaiji.OrificeBreasts>乳区</MilkCum.BioTaiji.OrificeBreasts>
+  <MilkCum.BioTaiji.OrificeGenitals>私处</MilkCum.BioTaiji.OrificeGenitals>
+  <MilkCum.BioTaiji.OrificeUrethra>尿道</MilkCum.BioTaiji.OrificeUrethra>
+  <MilkCum.BioTaiji.OrificeMouth>口区</MilkCum.BioTaiji.OrificeMouth>
+  <MilkCum.BioTaiji.OrificeAnus>后庭</MilkCum.BioTaiji.OrificeAnus>
+  <MilkCum.BioTaiji.SuiteBonus>闭环护理室 +20%</MilkCum.BioTaiji.SuiteBonus>
+  <MilkCum.BioTaiji.PiercingBonus>导流穿孔 ×{0}</MilkCum.BioTaiji.PiercingBonus>
+  <MilkCum.SiblingBond.CardTitle>同源双生羁绊 · {0}</MilkCum.SiblingBond.CardTitle>
+  <MilkCum.SiblingBond.FormContractBtn>立双生契约</MilkCum.SiblingBond.FormContractBtn>
+  <MilkCum.SiblingBond.ContractSigned>已结双生契</MilkCum.SiblingBond.ContractSigned>
+  <MilkCum.SiblingBond.EmpathyOn>深度共鸣：开</MilkCum.SiblingBond.EmpathyOn>
+  <MilkCum.SiblingBond.EmpathyOff>深度共鸣：关</MilkCum.SiblingBond.EmpathyOff>
+  <MilkCum.SiblingBond.ArchiveEmpty>暂无羁绊里程碑记录</MilkCum.SiblingBond.ArchiveEmpty>
 </LanguageData>
 

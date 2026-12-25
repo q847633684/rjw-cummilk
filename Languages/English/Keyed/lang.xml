@@ -1201,8 +1201,6 @@
   <MilkCum.FluidAccessBagDetachShort>Remove</MilkCum.FluidAccessBagDetachShort>
   <MilkCum.FluidAccessHangUnset>Hang: unset</MilkCum.FluidAccessHangUnset>
   <MilkCum.FluidAccessDestLink>Linked → {0}</MilkCum.FluidAccessDestLink>
-  <MilkCum.CatheterLinkWorkSpeed>Catheter link</MilkCum.CatheterLinkWorkSpeed>
-  <MilkCum.CatheterLinkWorkSpeed.Stat>Catheter link: x108%</MilkCum.CatheterLinkWorkSpeed.Stat>
   <MilkCum.FluidAccessBagSwapEmpty>Swap empty</MilkCum.FluidAccessBagSwapEmpty>
   <MilkCum.SiblingBond.GeneResonance>Bloodline resonance: {0} shared gene(s) (+{1}% stimulus)</MilkCum.SiblingBond.GeneResonance>
   <MilkCum.HideNativeBreastHediff>Hide native RJW breast label</MilkCum.HideNativeBreastHediff>
@@ -1257,7 +1255,42 @@
   <MilkCum.CatheterFlowReceive>Flow: Receive ← {0}</MilkCum.CatheterFlowReceive>
   <MilkCum.CatheterFlowModeTip>Toggle catheter link flow direction: Balanced / Push (1.5x) / Receive (1.5x)</MilkCum.CatheterFlowModeTip>
   <MilkCum.CatheterLinkStretchDetach>{0} and {1} moved too far apart; the catheter link detached.</MilkCum.CatheterLinkStretchDetach>
-  <MilkCum.CatheterLinkWorkSpeed.StatDynamic>Catheter link: x{0}%</MilkCum.CatheterLinkWorkSpeed.StatDynamic>
   <MilkCum.UiSwitchPartnerTip>Switch directly to mutual partner {0} with {1} as operator</MilkCum.UiSwitchPartnerTip>
+  <MilkCum.Settings.EnableBioTaiji>Enable Bio-Taiji Resonance</MilkCum.Settings.EnableBioTaiji>
+  <MilkCum.Settings.EnableBioTaijiDesc>Enable Yin-Yang fluid equilibrium, five-zone assimilation mastery, dual latex bed transitions, and sibling origin resonance.</MilkCum.Settings.EnableBioTaijiDesc>
+  <MilkCum.BioTaiji.CardTitle>Bio-Taiji Living Resonance</MilkCum.BioTaiji.CardTitle>
+  <MilkCum.BioTaiji.ContractTwin>Twin Origin Bond</MilkCum.BioTaiji.ContractTwin>
+  <MilkCum.BioTaiji.ContractMutual>Mutual Resonance</MilkCum.BioTaiji.ContractMutual>
+  <MilkCum.BioTaiji.ContractUnilateral>Unilateral Extract</MilkCum.BioTaiji.ContractUnilateral>
+  <MilkCum.BioTaiji.Tier1>Tier I · Link</MilkCum.BioTaiji.Tier1>
+  <MilkCum.BioTaiji.Tier2>Tier II · Sync</MilkCum.BioTaiji.Tier2>
+  <MilkCum.BioTaiji.Tier3>Tier III · Balance</MilkCum.BioTaiji.Tier3>
+  <MilkCum.BioTaiji.Tier4>Tier IV · Unity</MilkCum.BioTaiji.Tier4>
+  <MilkCum.BioTaiji.Tier5>Tier V · Union</MilkCum.BioTaiji.Tier5>
+  <MilkCum.BioTaiji.Tier5Twin>Tier V · Origin Union</MilkCum.BioTaiji.Tier5Twin>
+  <MilkCum.BioTaiji.ZoneEquilibrium>Equilibrium</MilkCum.BioTaiji.ZoneEquilibrium>
+  <MilkCum.BioTaiji.ZoneYangOverload>Yang overload</MilkCum.BioTaiji.ZoneYangOverload>
+  <MilkCum.BioTaiji.ZoneYinStasis>Yin stasis</MilkCum.BioTaiji.ZoneYinStasis>
+  <MilkCum.BioTaiji.ZoneMildYang>Mild yang</MilkCum.BioTaiji.ZoneMildYang>
+  <MilkCum.BioTaiji.ZoneMildYin>Mild yin</MilkCum.BioTaiji.ZoneMildYin>
+  <MilkCum.BioTaiji.XpLabel>Resonance XP</MilkCum.BioTaiji.XpLabel>
+  <MilkCum.BioTaiji.BalanceLabel>{0} ({1})</MilkCum.BioTaiji.BalanceLabel>
+  <MilkCum.BioTaiji.TransitionReady>Bed transition ready</MilkCum.BioTaiji.TransitionReady>
+  <MilkCum.BioTaiji.TransitionTitle>{0} Resonance Transition</MilkCum.BioTaiji.TransitionTitle>
+  <MilkCum.BioTaiji.TransitionDesc>{0} and {1} completed a deep latex bed resonance transition and advanced to [{2}].</MilkCum.BioTaiji.TransitionDesc>
+  <MilkCum.BioTaiji.OverloadMsg>{0} suffered resonance overload; forced pumps stepped down.</MilkCum.BioTaiji.OverloadMsg>
+  <MilkCum.BioTaiji.OrificeBreasts>Breasts</MilkCum.BioTaiji.OrificeBreasts>
+  <MilkCum.BioTaiji.OrificeGenitals>Genitals</MilkCum.BioTaiji.OrificeGenitals>
+  <MilkCum.BioTaiji.OrificeUrethra>Urethra</MilkCum.BioTaiji.OrificeUrethra>
+  <MilkCum.BioTaiji.OrificeMouth>Mouth</MilkCum.BioTaiji.OrificeMouth>
+  <MilkCum.BioTaiji.OrificeAnus>Anus</MilkCum.BioTaiji.OrificeAnus>
+  <MilkCum.BioTaiji.SuiteBonus>Nursing suite +20%</MilkCum.BioTaiji.SuiteBonus>
+  <MilkCum.BioTaiji.PiercingBonus>Conductive piercings ×{0}</MilkCum.BioTaiji.PiercingBonus>
+  <MilkCum.SiblingBond.CardTitle>Twin Origin Bond · {0}</MilkCum.SiblingBond.CardTitle>
+  <MilkCum.SiblingBond.FormContractBtn>Form Twin Contract</MilkCum.SiblingBond.FormContractBtn>
+  <MilkCum.SiblingBond.ContractSigned>Twin Contract active</MilkCum.SiblingBond.ContractSigned>
+  <MilkCum.SiblingBond.EmpathyOn>Deep empathy: On</MilkCum.SiblingBond.EmpathyOn>
+  <MilkCum.SiblingBond.EmpathyOff>Deep empathy: Off</MilkCum.SiblingBond.EmpathyOff>
+  <MilkCum.SiblingBond.ArchiveEmpty>No bond milestones recorded yet</MilkCum.SiblingBond.ArchiveEmpty>
 </LanguageData>
 

@@ -89,8 +89,6 @@ public static class LatexDualResonanceHelper
 {
     public const int MaxResonanceRangeCells = 12;
     const int MaxResonanceRangeSq = MaxResonanceRangeCells * MaxResonanceRangeCells;
-    public const float DirectAccelMult = 1.20f;
-    public const float MutualAccelMult = 1.30f;
     public const float MutualBagResonanceMult = 2.00f;
     public const float StageResonanceAccelMult = 1.15f;
     public const float MutualBedEssencePerDay = 0.85f;
@@ -190,12 +188,6 @@ public static class LatexDualResonanceHelper
             return "MilkCum.DualResonance.InspectDirectActive".Translate(name, status.DistCells);
         return "MilkCum.DualResonance.InspectDirectOutOfRange".Translate(name);
     }
-
-    /// <summary>
-    /// 13.4 已废除直接转饱食度的「互哺导流」，所有液体一律走物理路线（导管/无菌袋灌入对方腔室 → 腔室吸收加饱食度）。
-    /// 保留方法签名以便外部调用点平滑退场。
-    /// </summary>
-    public static bool TryDivertMutualFeeding(Pawn donor, float rawNutrition) => false;
 
     public static void OnIntimateInteraction(Pawn a, Pawn b)
     {
