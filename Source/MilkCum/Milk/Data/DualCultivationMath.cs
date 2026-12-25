@@ -89,9 +89,9 @@ public static class DualCultivationMath
         float q = Math.Clamp(qualityFactor, 0.5f, 2.0f);
         float delta = fluidKindCode switch
         {
-            1 => 0.80f * absorbedMl * q,   // Cum -> +Yang
-            2 => -0.12f * absorbedMl * q,  // Milk -> -Yin
-            3 => -0.45f * absorbedMl * q,  // GirlCum -> -Yin
+            1 => 0.80f * absorbedMl * q,    // Cum -> +Yang (10 mL = +8)
+            2 => -0.048f * absorbedMl * q,  // Milk -> -Yin (500 mL = -24)
+            3 => -0.45f * absorbedMl * q,   // GirlCum -> -Yin (5 mL = -2.25)
             _ => 0f,
         };
         if (delta == 0f) return 0f;

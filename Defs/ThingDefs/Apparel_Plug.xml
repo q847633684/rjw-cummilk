@@ -44,7 +44,7 @@
         <apparel>
             <countsAsClothingForNudity>false</countsAsClothingForNudity>
             <bodyPartGroups>
-                <li>AnusBPG</li>
+                <li>GenitalsBPG</li>
             </bodyPartGroups>
             <layers>
                 <li>AnalInsertableBondage</li>

@@ -514,14 +514,18 @@ public static partial class LatexAssimilationSystem
         if (MilkCumDefOf.MilkCum_LatexStageResonance != null
             && pawn.health?.hediffSet?.HasHediff(MilkCumDefOf.MilkCum_LatexStageResonance) == true)
             accelMult *= LatexDualResonanceHelper.StageResonanceAccelMult;
+        if (MilkCumDefOf.MilkCum_FluidCatalystBuff != null
+            && pawn.health?.hediffSet?.HasHediff(MilkCumDefOf.MilkCum_FluidCatalystBuff) == true)
+            accelMult *= 1f + MilkCum.Milk.Data.AnatomyRoutingMath.CatalystRateBonus;
 
         if (!insideTube)
         {
             if (res.IsMutual && res.SameBed)
             {
-                float budget = LatexDualResonanceHelper.MutualBedEssencePerDay * accelMult * dtDays;
-                budget += GameComponent_LatexResonancePool.Current?.TakeHalfShare(pawn, res.Partner, 0.25f) ?? 0f;
-                AdvanceActiveLayer(pawn, ctrl, budget, consumeFluid: null);
+                // 移除纯时间白嫖精华：同床仅消费双修共享精华池
+                float budget = GameComponent_LatexResonancePool.Current?.TakeHalfShare(pawn, res.Partner, 0.25f) ?? 0f;
+                if (budget > 0f)
+                    AdvanceActiveLayer(pawn, ctrl, budget, consumeFluid: null);
                 if (ctrl.cachedIsFullyAssimilated)
                     LatexCommonUtil.ApplyTimedHediff(pawn, MilkCumDefOf.MilkCum_LatexMutualAfterglow, 15000);
             }
@@ -1085,12 +1089,7 @@ public static partial class LatexAssimilationSystem
             float cur = ctrl.dynamicPartHp.TryGetValue(targetPartKey, out float v) ? v : 0f;
             ctrl.dynamicPartHp[targetPartKey] = Mathf.Clamp(cur + hp, 0f, maxHp);
         }
-        else if (MilkCumDefOf.MilkCum_LatexPart_Genitals != null)
-        {
-            var g = pawn.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_LatexPart_Genitals);
-            if (g != null)
-                g.Severity = Mathf.Clamp01(g.Severity + hp * 0.02f);
-        }
+        AdvanceActiveLayer(pawn, ctrl, hp, consumeFluid: null);
         RefreshControllerState(pawn, ctrl);
     }
 

@@ -499,12 +499,12 @@ public static class CatheterLinkUtility
 
     public static void TickPartnerAbsorption(Pawn pawn, HediffComp_FluidInfusion bladder, int delta)
     {
-        if (bladder?.entries == null) return;
+        if (bladder?.entries == null || bladder.Chamber != FluidInfusionChamber.Bladder) return;
         Pawn partner = null;
         bool activeLink = TryGetActiveLink(pawn, out partner) && partner != null;
         if (!activeLink)
         {
-            if (!LatexDualResonanceHelper.TryGetMutualPartner(pawn, out Pawn mutual, out _, out _) || mutual == null)
+            if (LatexDualResonanceHelper.GetMutualTier(pawn, out Pawn mutual, out _) == LatexMutualTier.None || mutual == null)
                 return;
             if (!IsHighHangingMutualPartnerBag(pawn, mutual)) return;
             partner = mutual;
@@ -519,23 +519,24 @@ public static class CatheterLinkUtility
         {
             var e = bladder.entries[i];
             if (e == null || e.amount <= 0f) continue;
-            if (e.kind == InfusedFluidKind.Urine && (e.sourceProducer == null || e.sourceProducer == pawn))
-                continue;
-            if (e.sourceProducer != partner && e.kind != InfusedFluidKind.LivingLatex)
+            // 规则 3：互绑状态下严格只吸收伴侣的液体，绝不吸收本人或他人液体
+            if (e.sourceProducer == null || e.sourceProducer == pawn || e.sourceProducer != partner)
                 continue;
 
             float abs = Mathf.Min(e.amount, rate);
             if (abs <= 0f) continue;
             e.amount -= abs;
             float absorbedMl = abs * capMl;
-            if (pawn.needs?.food != null)
-                pawn.needs.food.CurLevel = Mathf.Min(pawn.needs.food.MaxLevel, pawn.needs.food.CurLevel + abs * 0.4f);
+            float nutri = FluidInfusionUtility.ComputeFluidNutrition(e.kind, absorbedMl, e.sourceProducer);
+            if (nutri > 0f && pawn.needs?.food != null)
+                pawn.needs.food.CurLevel = Mathf.Min(pawn.needs.food.MaxLevel, pawn.needs.food.CurLevel + nutri);
             TryAddThirstSafe(pawn, abs * 0.25f);
             if (e.kind == InfusedFluidKind.LivingLatex)
                 FluidInfusionUtility.RefreshLatexInfusionBuffs(pawn, e.sourceProducer);
-            // 1:1:1 同化推进 + 10 mL 精液/潮吹液活性催化剂
-            float hpGain = ComputeFluidAssimilationHp(e.kind, absorbedMl);
-            LatexAssimilationSystem.AddAssimilationHp(pawn, hpGain, MilkCum.Milk.Fluids.RjwBodyPartLookup.Bladder?.defName);
+            // 1:1:1 同化推进（严格按真实 ThingDef 营养）+ 10 mL 精液/潮吹液活性催化剂
+            float hpGain = FluidInfusionUtility.ComputeFluidAssimilationHp(e.kind, absorbedMl, e.sourceProducer);
+            if (hpGain > 0f)
+                LatexAssimilationSystem.AddAssimilationHp(pawn, hpGain, MilkCum.Milk.Fluids.RjwBodyPartLookup.Bladder?.defName);
             FluidInfusionUtility.RecordFluidCatalystAbsorption(pawn, e.kind, absorbedMl);
             MilkCum.Milk.Cultivation.BioTaijiResonanceSystem.NotifyFluidAbsorbed(pawn, e.kind, absorbedMl, e.sourceProducer);
             TryQualityFluidBuff(pawn, e.kind, e.sourceProducer);
@@ -595,21 +596,6 @@ public static class CatheterLinkUtility
         {
             Log.WarningOnce("[MilkCum] CatheterLink thirst add failed: " + ex.Message, 0x4D434C54);
         }
-    }
-
-    static float ComputeFluidAssimilationHp(InfusedFluidKind kind, float absorbedMl)
-    {
-        return kind switch
-        {
-            InfusedFluidKind.Milk => MilkCum.Milk.Data.AnatomyRoutingMath.FluidMlToAssimilationHp(
-                absorbedMl, MilkCum.Milk.Data.AnatomyRoutingMath.MilkBottleMl, 0.85f),
-            InfusedFluidKind.Cum => MilkCum.Milk.Data.AnatomyRoutingMath.FluidMlToAssimilationHp(
-                absorbedMl, MilkCum.Milk.Data.AnatomyRoutingMath.CumUnitMl, 0.002f),
-            InfusedFluidKind.GirlCum => MilkCum.Milk.Data.AnatomyRoutingMath.FluidMlToAssimilationHp(
-                absorbedMl, MilkCum.Milk.Data.AnatomyRoutingMath.GirlCumUnitMl, 0.002f),
-            InfusedFluidKind.LivingLatex => absorbedMl * 0.05f,
-            _ => 0f
-        };
     }
 
     public static bool TryDepositFromPump(Pawn wearer, Pawn partner, InfusedFluidKind kind, float amount, Pawn source)

@@ -11,9 +11,9 @@ namespace MilkCum.Milk.Fluids;
 /// <summary>导尿管开阀后的高低挂流动（重力引流 / 重力灌入）。</summary>
 public static class CatheterFlowUtility
 {
-    // Rare tick = 250；约每小时游戏内推一次可见量
+    // Rare tick = 250；按 1000 mL 膀胱对齐 DefaultTransferMlPerHour = 100 mL/h（每小时 10 个 Rare tick）
     const float DrainPerRare = 0.04f;
-    const float InfusePerRare = 0.035f;
+    const float InfusePerRare = 0.01f;
     static readonly Dictionary<int, int> LastFlowTick = new();
 
     public static void TickCatheter(Pawn pawn, int rareTicks)

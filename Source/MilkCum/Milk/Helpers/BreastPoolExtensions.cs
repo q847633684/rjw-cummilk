@@ -457,7 +457,7 @@ public static class BreastPoolExtensions
                 float penalty = h.Severity * 0.5f;
                 float cond = Mathf.Clamp(1f - penalty, 0.5f, 1f);
                 float boost = milk.GetClogReliefBoost(sideKey);
-                return Mathf.Clamp(cond * boost, 0.5f, 1f);
+                return Mathf.Clamp(cond * boost, 0.5f, 1.25f);
             }
         }
         BodyPartRecord part = pawn.GetPartForSideKey(sideKey);

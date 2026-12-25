@@ -641,7 +641,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         if (!lactatingComp.IsPermanentLactation && lactatingComp.RemainingDays <= 0f) { ClearNutritionSettleCache(); return; }
         float severity = lactatingComp.Parent?.Severity ?? lactatingComp.CurrentLactationAmount;
         if (severity <= 0f && !lactatingComp.IsPermanentLactation) { ClearNutritionSettleCache(); return; }
-        float hungerFactor = 1f;
+        float hungerFactor = Pawn != null ? PawnUtility.BodyResourceGrowthSpeed(Pawn) : 1f;
         float drive = MilkCum.Milk.Data.LactationHormoneMath.Drive(severity);
         // Conditions 仅按侧乘算（GetConditionsForSide），勿再乘全局 GetMilkFlowMultiplierFromConditions，否则乳腺炎惩罚会平方且拖累健康侧
         // OPT-02：透传本步已取的乳池条目，60-tick 链不再重复分配。

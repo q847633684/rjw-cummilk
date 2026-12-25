@@ -195,7 +195,7 @@ public static class BioTaijiResonanceSystem
 
         if (kind == InfusedFluidKind.None) return;
 
-        float ml = kind == InfusedFluidKind.Milk ? 200f : 10f;
+        float ml = kind == InfusedFluidKind.Milk ? 500f : (kind == InfusedFluidKind.GirlCum ? 5f : 10f);
         NotifyFluidAbsorbed(ingester, kind, ml, producer);
 
         // 兄妹合流 #3：深阶同胞伴侣体液安心 + 外人体液轻排斥

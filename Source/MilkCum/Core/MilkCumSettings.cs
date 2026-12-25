@@ -621,6 +621,11 @@ internal partial class MilkCumSettings : ModSettings
     {
         ApplyCommonPlaystyleDefaults();
         SetFourLayerEnabled(fourLayer);
+        if (preset == PlaystylePreset.Simple)
+        {
+            enableLetdownReflex = true;
+            enableMilkQuality = true;
+        }
         enableToleranceDynamic = toleranceDynamic;
         rjwSexBoostLetdown = sexBoostLetdown;
         rjwSexAddsLactationBoost = sexAddsBoost;

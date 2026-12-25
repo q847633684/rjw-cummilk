@@ -8,11 +8,31 @@ public static class AnatomyRoutingMath
     public const float MilkBottleMl = 500f;
     public const float CumUnitMl = 10f;
     public const float GirlCumUnitMl = 5f;
+    public const float LivingLatexBottleMl = 250f;
+    public const float UrineUnitMl = 250f;
     public const float RjwFluidPerUnit = 20f;
     /// <summary>1 单位精液(20 fluid) = 10 mL → 0.5 mL / fluid。</summary>
     public const float RjwFluidToCumMlFactor = CumUnitMl / RjwFluidPerUnit;
     /// <summary>1 单位高潮液(20 fluid) = 5 mL → 0.25 mL / fluid。</summary>
     public const float RjwFluidToGirlCumMlFactor = GirlCumUnitMl / RjwFluidPerUnit;
+
+    /// <summary>每瓶/每单位真实毫升（1=Cum 10 / 2=Milk 500 / 3=GirlCum 5 / 4=LivingLatex 250 / 5=Urine 250）。</summary>
+    public static float MlPerBottledItem(int fluidKindCode) => fluidKindCode switch
+    {
+        1 => CumUnitMl,
+        2 => MilkBottleMl,
+        3 => GirlCumUnitMl,
+        4 => LivingLatexBottleMl,
+        5 => UrineUnitMl,
+        _ => MilkBottleMl,
+    };
+
+    /// <summary>按真实 mL 与单瓶营养严格 1:1 计算吸收营养 / 同化 HP。</summary>
+    public static float ComputeNutritionForMl(float absorbedMl, float mlPerBottle, float nutritionPerBottle)
+    {
+        if (absorbedMl <= 0f || mlPerBottle <= 0.001f || nutritionPerBottle <= 0f) return 0f;
+        return (absorbedMl / mlPerBottle) * nutritionPerBottle;
+    }
 
     // Batch 4A：三腔室共享 XML mL 上限、1:1:1 同化、活性催化剂与 13.4/13.7 每小时流速常数
     public const float BladderMaxMl = 1000f;

@@ -79,4 +79,16 @@ public class DualCultivationMathTests
         Assert.Equal(1, DualCultivationMath.ComputeAutoHarmonizeBias(40f, -10f));
         Assert.Equal(-1, DualCultivationMath.ComputeAutoHarmonizeBias(-30f, 10f));
     }
+
+    [Fact]
+    public void RealMlAndNutrition_StrictOneToOne()
+    {
+        Assert.Equal(500f, AnatomyRoutingMath.MlPerBottledItem(2));
+        Assert.Equal(10f, AnatomyRoutingMath.MlPerBottledItem(1));
+        Assert.Equal(5f, AnatomyRoutingMath.MlPerBottledItem(3));
+        Assert.Equal(0.85f, AnatomyRoutingMath.ComputeNutritionForMl(500f, 500f, 0.85f), precision: 5);
+        Assert.Equal(0.002f, AnatomyRoutingMath.ComputeNutritionForMl(10f, 10f, 0.002f), precision: 5);
+        Assert.Equal(0.002f, AnatomyRoutingMath.ComputeNutritionForMl(5f, 5f, 0.002f), precision: 5);
+        Assert.Equal(-24f, DualCultivationMath.ComputeFluidYinYangDelta(0f, 2, 500f), precision: 4);
+    }
 }

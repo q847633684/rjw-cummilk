@@ -307,7 +307,7 @@ public static class LactationSocialHelper
         if (MilkCumSettings.enableInflammationModel)
             lactating.LactatingHediffComp()?.ReduceInflammation(0.06f);
 
-        float nutri = drained * MilkNutrition.PerPoolUnit(lactating) * 0.35f;
+        float nutri = drained * MilkNutrition.PerPoolUnit(lactating);
         if (nutri > 0.02f && helper.needs?.food != null)
             helper.needs.food.CurLevel = Mathf.Min(helper.needs.food.MaxLevel, helper.needs.food.CurLevel + nutri);
 

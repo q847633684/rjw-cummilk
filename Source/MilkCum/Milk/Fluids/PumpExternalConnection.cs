@@ -139,23 +139,36 @@ public static class PumpExternalConnectionUtility
                 if (partner != null)
                 {
                     bool onSameLatexBed = CatheterLinkUtility.BothOnLatexBed(wearer, partner);
+                    Pawn fluidSrc = source ?? wearer;
                     if (onSameLatexBed)
                     {
                         if (kind == InfusedFluidKind.Milk && partner.needs?.food != null && partner.needs.food.CurLevelPercentage < 0.85f)
                         {
-                            float feed = Mathf.Min(left * 0.5f, partner.needs.food.MaxLevel - partner.needs.food.CurLevel);
-                            if (feed > 0f) partner.needs.food.CurLevel += feed;
+                            float milkNut = FluidInfusionUtility.GetNutritionPerBottle(InfusedFluidKind.Milk, fluidSrc);
+                            if (milkNut > 0.001f)
+                            {
+                                float bottles = left / PortablePumpBedDrainHelper.FluidPerBottledItem;
+                                float availNut = bottles * milkNut;
+                                float needNut = partner.needs.food.MaxLevel * 0.85f - partner.needs.food.CurLevel;
+                                float fed = Mathf.Min(availNut, Mathf.Max(0f, needNut));
+                                if (fed > 0f)
+                                {
+                                    partner.needs.food.CurLevel += fed;
+                                    float usedBottled = (fed / milkNut) * PortablePumpBedDrainHelper.FluidPerBottledItem;
+                                    left = Mathf.Max(0f, left - usedBottled);
+                                }
+                            }
                         }
                         if ((kind == InfusedFluidKind.Cum || kind == InfusedFluidKind.GirlCum) && left > 0.0001f)
                         {
                             bool hasVag = false;
                             try { hasVag = rjw.Genital_Helper.has_vagina(partner); } catch { }
                             if (hasVag)
-                                left -= FluidInfusionUtility.AddFluid(partner, FluidInfusionChamber.Womb, kind, left, source);
+                                RouteBottledIntoChamber(partner, FluidInfusionChamber.Womb, kind, fluidSrc, ref left);
                         }
                     }
                     if (left > 0.0001f)
-                        left -= FluidInfusionUtility.AddFluid(partner, FluidInfusionChamber.Bladder, kind, left, source);
+                        RouteBottledIntoChamber(partner, FluidInfusionChamber.Bladder, kind, fluidSrc, ref left);
                     if (onSameLatexBed && left > 0.0001f)
                     {
                         if (kind == InfusedFluidKind.LivingLatex)
@@ -163,10 +176,10 @@ public static class PumpExternalConnectionUtility
                             bool hasVag = false;
                             try { hasVag = rjw.Genital_Helper.has_vagina(partner); } catch { }
                             if (hasVag)
-                                left -= FluidInfusionUtility.AddFluid(partner, FluidInfusionChamber.Womb, kind, left, source);
+                                RouteBottledIntoChamber(partner, FluidInfusionChamber.Womb, kind, fluidSrc, ref left);
                         }
                         if (left > 0.0001f)
-                            left -= FluidInfusionUtility.AddFluid(partner, FluidInfusionChamber.Anus, kind, left, source);
+                            RouteBottledIntoChamber(partner, FluidInfusionChamber.Anus, kind, fluidSrc, ref left);
                     }
                 }
                 if (left > 0.0001f)
@@ -219,5 +232,16 @@ public static class PumpExternalConnectionUtility
             default:
                 return false;
         }
+    }
+
+    static void RouteBottledIntoChamber(Pawn partner, FluidInfusionChamber chamber, InfusedFluidKind kind, Pawn source, ref float leftBottled)
+    {
+        if (partner == null || leftBottled <= 0.0001f) return;
+        float wantFrac = FluidInfusionUtility.BottledAmountToChamberFraction(partner, chamber, kind, leftBottled);
+        if (wantFrac <= 0.0001f) return;
+        float addedFrac = FluidInfusionUtility.AddFluid(partner, chamber, kind, wantFrac, source);
+        if (addedFrac <= 0.0001f) return;
+        float usedRatio = Mathf.Clamp01(addedFrac / wantFrac);
+        leftBottled = Mathf.Max(0f, leftBottled * (1f - usedRatio));
     }
 }

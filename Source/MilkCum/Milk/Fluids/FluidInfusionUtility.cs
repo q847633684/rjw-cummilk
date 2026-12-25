@@ -413,22 +413,93 @@ public static class FluidInfusionUtility
         return false;
     }
 
+    public static float GetNutritionPerBottle(InfusedFluidKind kind, Pawn source)
+    {
+        if (kind == InfusedFluidKind.Milk)
+        {
+            ThingDef md = source?.MilkDef() ?? MilkCumDefOf.MilkCum_HumanMilk;
+            return md?.ingestible?.CachedNutrition ?? 0.85f;
+        }
+        if (kind == InfusedFluidKind.Cum)
+        {
+            ThingDef cd = DefDatabase<ThingDef>.GetNamedSilentFail("Cumpilation_Cum");
+            return cd?.ingestible?.CachedNutrition ?? 0.002f;
+        }
+        if (kind == InfusedFluidKind.GirlCum)
+        {
+            ThingDef gd = DefDatabase<ThingDef>.GetNamedSilentFail("MilkCum_GirlCum");
+            return gd?.ingestible?.CachedNutrition ?? 0.002f;
+        }
+        if (kind == InfusedFluidKind.LivingLatex)
+            return MilkCumDefOf.MilkCum_LivingLatex?.ingestible?.CachedNutrition ?? 0.85f;
+        return 0f;
+    }
+
+    public static float ComputeFluidNutrition(InfusedFluidKind kind, float absorbedMl, Pawn source)
+    {
+        int code = kind switch
+        {
+            InfusedFluidKind.Cum => 1,
+            InfusedFluidKind.Milk => 2,
+            InfusedFluidKind.GirlCum => 3,
+            InfusedFluidKind.LivingLatex => 4,
+            InfusedFluidKind.Urine => 5,
+            _ => 0,
+        };
+        if (code == 0 || code == 5) return 0f;
+        float mlPerBottle = MilkCum.Milk.Data.AnatomyRoutingMath.MlPerBottledItem(code);
+        return MilkCum.Milk.Data.AnatomyRoutingMath.ComputeNutritionForMl(
+            absorbedMl, mlPerBottle, GetNutritionPerBottle(kind, source));
+    }
+
+    /// <summary>1:1:1 同化换算：1 真实营养 = 1 同化 HP。</summary>
+    public static float ComputeFluidAssimilationHp(InfusedFluidKind kind, float absorbedMl, Pawn source)
+        => ComputeFluidNutrition(kind, absorbedMl, source);
+
+    /// <summary>把「瓶装份额 (0.2/瓶)」按真实 500/10/5/250 mL 换算为目标腔室的填充比例。</summary>
+    public static float BottledAmountToChamberFraction(Pawn target, FluidInfusionChamber chamber, InfusedFluidKind kind, float bottledFraction)
+    {
+        if (target == null || bottledFraction <= 0f) return 0f;
+        float capMl = GetChamberCapacityMl(target, chamber);
+        if (capMl <= 0.01f) return 0f;
+        int code = kind switch
+        {
+            InfusedFluidKind.Cum => 1,
+            InfusedFluidKind.Milk => 2,
+            InfusedFluidKind.GirlCum => 3,
+            InfusedFluidKind.LivingLatex => 4,
+            InfusedFluidKind.Urine => 5,
+            _ => 2,
+        };
+        float bottles = bottledFraction / PortablePumpBedDrainHelper.FluidPerBottledItem;
+        float ml = bottles * MilkCum.Milk.Data.AnatomyRoutingMath.MlPerBottledItem(code);
+        return ml / capMl;
+    }
+
     public static void TickAbsorption(Pawn pawn, HediffComp_FluidInfusion comp, int delta)
     {
         if (comp?.entries == null || comp.entries.Count == 0) return;
         float dayFrac = delta / 60000f;
         bool fully = IsFullyAssimilated(pawn);
         float partProgress = GetChamberAssimilation(pawn, comp.Chamber);
+        bool isMutual = LatexDualResonanceHelper.GetMutualTier(pawn, out Pawn mutualPartner, out _) != LatexMutualTier.None
+            && mutualPartner != null;
+        // 互绑时膀胱由 CatheterLinkUtility.TickPartnerAbsorption 独占处理，避免双重吸收
+        if (isMutual && comp.Chamber == FluidInfusionChamber.Bladder) return;
 
         for (int i = comp.entries.Count - 1; i >= 0; i--)
         {
             var e = comp.entries[i];
             if (e == null || e.amount <= 0f) continue;
 
+            // 规则：绝不吸收自身产出的液体；互绑状态下仅吸收伴侣的液体
+            if (e.sourceProducer == pawn) continue;
+            if (isMutual && e.sourceProducer != mutualPartner) continue;
+
             // 血肉状态：非本人且非互绑伴侣的他人体液（活体乳胶除外）不吸收，仅保留占位与负面效果
             if (!fully
+                && !isMutual
                 && e.kind != InfusedFluidKind.LivingLatex
-                && e.sourceProducer != pawn
                 && !CatheterLinkUtility.IsMutualPartnerSemen(pawn, e.sourceProducer))
             {
                 continue;
@@ -481,32 +552,17 @@ public static class FluidInfusionUtility
     static void ApplyAbsorptionEffects(Pawn pawn, FluidInfusionChamber chamber, InfusedFluidKind kind, float abs, Pawn source, bool fully)
     {
         if (abs <= 0f || pawn?.needs?.food == null) return;
-        bool feed = false;
-        float nutrition = 0f;
-        if (kind == InfusedFluidKind.LivingLatex)
-        {
-            feed = true;
-            nutrition = abs * 0.55f;
-        }
-        else if (fully && kind is InfusedFluidKind.Milk or InfusedFluidKind.Cum or InfusedFluidKind.GirlCum)
-        {
-            feed = true;
-            nutrition = abs * 0.40f;
-        }
-        else if (chamber == FluidInfusionChamber.Anus && kind == InfusedFluidKind.Milk)
-        {
-            feed = true;
-            nutrition = abs * 0.45f;
-        }
-        else if (chamber == FluidInfusionChamber.Anus && kind == InfusedFluidKind.GirlCum)
-        {
-            // 少量水分：尽量走 DBH；无 DBH 时微量食物
-            nutrition = abs * 0.05f;
-            feed = true;
-        }
+        float absorbedMl = abs * GetChamberCapacityMl(pawn, chamber);
+        bool feed = kind == InfusedFluidKind.LivingLatex
+            || (fully && kind is InfusedFluidKind.Milk or InfusedFluidKind.Cum or InfusedFluidKind.GirlCum)
+            || (chamber == FluidInfusionChamber.Anus && kind is InfusedFluidKind.Milk or InfusedFluidKind.GirlCum);
 
+        float nutrition = feed ? ComputeFluidNutrition(kind, absorbedMl, source) : 0f;
         if (feed && nutrition > 0f)
+        {
             pawn.needs.food.CurLevel = Mathf.Min(pawn.needs.food.MaxLevel, pawn.needs.food.CurLevel + nutrition);
+            LatexAssimilationSystem.AddAssimilationHp(pawn, nutrition, FindPart(pawn, chamber)?.def?.defName);
+        }
 
         if (kind == InfusedFluidKind.LivingLatex && source != null)
             RefreshLatexInfusionBuffs(pawn, source);
