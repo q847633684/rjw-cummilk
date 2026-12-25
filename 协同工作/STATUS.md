@@ -1,46 +1,63 @@
+HEAD: 2acfe5da | 更新时间: 2026-12-25 13:50
+
 # rjw-cummilk 巡检状态（STATUS）
 
-- **基准 Commit（`origin/main`）**: `5667dca9`（`更新文档`，2026-12-24 23:07:38 +0800）
-- **上次 STATUS 基准**: `80351017`（`origin/temp/local-20261221` 已合入 `main` 并删除）
-- **巡检区间**: `80351017..5667dca9`（45 个新提交）
+- **基准 Commit（`origin/main`）**: `2acfe5da`（两档互绑清晰化，2026-12-25）
+- **上次 STATUS 基准**: `5667dca9`（`更新文档`）
+- **巡检区间**: `5667dca9..2acfe5da`（7 个新提交）
+- **工作区**: `main` 与 `origin/main` 对齐。本轮只同步进度文档，未改代码、未编译、未跑测试、未做游戏内验证。
 - **目标版本**: RimWorld 1.7（`net10.0` / Waylith），不做旧存档迁移，不引入重型框架
 - **RJW 引用策略**: 日常构建与实机测试继续用本机 **RJW 1.6 程序集回退** 编译；待附属模组普遍支持 RJW 1.7 后，再单独放入 RJW 1.7 DLL 并跑一次 `-p:RequireRjw17=true` 探路。
-- **验证状态**: 静态代码推断，未经游戏内验证。沙盒无 `dotnet` SDK，未执行编译与测试；未编造 FPS/TPS/GC 数据。
-- **静态脚本核查结果（`5667dca9`，仅扫实际加载路径）**:
-  - XML 格式错误：0
-  - UTF-8 / `U+FFFD` 异常：0
-  - 重复 `defName`：0
-  - `MilkCumDefOf` 非 `MayRequire` 缺失：0（注：`MilkCum_BottleHumanMilkToVanillaMilk` 由 `Patches/MilkRecipe.xml:8` 注入，非缺失）
-  - 非测试 C# 文件数：`582`
-  - `LoadFolders.xml` `IfModActive` 未列于 `About.xml` `<loadAfter>`：仅 `rim.job.world.onahole`（已知 Won't-Do，豁免）
-  - `Versions/1.7/` DLL 产物：`MilkCum.dll`（1.5M）、`MilkCum_PipeSystem.dll`（17K）、`MilkCum_Onahole.dll`（4.5K）
+- **验证状态**: 静态代码对照 `01` / `03` / `04` / `05` 与施工单 `07` / `08` / `09`。`[~]` 表示代码已推到 `main`、尚未经 Gemini 核验。
 
-## 本轮已落地 / 已修复（`80351017..5667dca9`）
+## 本轮已落地（`5667dca9..2acfe5da`）
 
-- **上轮 3 项 P3 风格问题全部已修复**：
-  - `Source/MilkCum/Milk/Helpers/VibratorPhysiologyMaintainHelper.cs`：已清理未缓存 `GetNamedSilentFail`。
-  - `Source/MilkCum/Milk/Helpers/S16FoodIngestHelper.cs`：已清理未缓存 `GetNamedSilentFail`。
-  - `Source/MilkCum/Milk/Helpers/KcdPiercingFluidAccessHelper.cs`：已清理未缓存 `GetNamedSilentFail`。
-- **主要功能与重构合并入 `main`**：
-  - `0e4a3332` / `de2f74fd` / `d2674339` / `0a0373b4` / `70001eac` / `f1847dc8` / `2a1f814d`：流体组件与缓存收口、`Dialog_GeneConfig` UI、双池充能快照、ACI 出生队列去重与瞬时失败重试、KCD 穿孔部位饰品扩展。
-  - `0b5c28a3`–`a5437fc9`：成年同胞伴侣（`SiblingBond`）与 `FamilyDaily` 落地（18 岁门槛、配对 Tick、情绪/死亡同步、隐私/餐饮/排他规则、同图重逢）。
-  - `9d03ae76` / `12232cdc` / `6196c49b` / `27a56f80`：消除无参 `GetBreastPoolEntries` 分配、Harmony 1.7 目标与启动扫描整合、缓存管道加载标志、RJW rjw7 双编译命名空间适配。
-  - `134aa85b` / `9160f8e6` / `5667dca9`：新增「真实的乳房」相关待办文档。
+- `7a6835bf`：Batch 1 / Batch 2 主体。6 个通用真实 `BodyPartDef`（`MilkCum_LeftBreast` / `RightBreast` / `LeftNipple` / `RightNipple` / `Bladder` / `Rectum`）+ XML `AnatomyNodeDef` + `Comp_PawnAnatomy`；`BodyPortResolver` / `AccessPolicy` / `AccessExecutor` / `DefModExtension_SurgeryAccess`；删除旧权限 5 文件（`BreastAccess.cs`、`GenitalAccess.cs`、`PartAccessUtility.cs`、`CatheterControlDispatch.cs`、`BondageMilkingToils.cs`）。
+- `a7e3d11d`：`12.5` / `12.11` / `12.12` / `12.13 #6` / S16 服装 XML 收口。仓内已无 `MilkCum_NeckAccessory`。
+- `eedcb7e3`：文档更新。
+- `3ab88912`：Batch 3 UI 与收口、Batch 4 下游联动与 SiblingBond、Batch 5 双池路线 A + 5 大玩法。
+- `3359bbf8`：`Window_ProducerRestrictions` 模块化 UI 重做。
+- `6a98fa24`：删除无用内容。
+- `2acfe5da`：两档互绑（`LatexMutualTier`：实体互持锁钥 / 活体衣+神经钥匙环）、互锁死锁应急维生、导尿管三态流向、乳胶床多端口闭环、双人交感共鸣、指定窗伴侣互切。
 
-## 当前活跃问题（`5667dca9`，静态代码推断，未经游戏内验证）
+`01` 中已标 `[~]`、待 Gemini 核验的主项：`10.1`–`10.8`、`10.10`、`10.11`、`11.3`、`11.4`、`12.0`–`12.7`、`12.11`–`12.13`、`13.1`–`13.8`、`14.2`、`14.5`。
+
+## 当前活跃问题（`2acfe5da`，静态代码推断，未经游戏内验证）
 
 ### 真 bug
 
-无（0 项）。
+- `Source/MilkCum/Milk/HarmonyPatches/Patch_NanoSuitExclusiveGear.cs:136-158` | 严重度（P1） | 证据：`ResolveWearActor` 在 `Wear` 任务判断后无条件 `return null`，后面的 `ForceTargetWear` 扫描成为死代码。本人穿衣与他人强制穿衣都拿不到 actor，剥离冲突锁具时 `actor != null` 恒失败。 | 最优修复：`Wear` 且 `targetA` 是这件衣服时返回 `wearer`；未知来源继续返回 `null`；保留 `ForceTargetWear` 扫描。
+- `Source/MilkCum/Milk/Helpers/AccessGate.cs:154-181` | 严重度（P1） | 证据：`IsKeyholderForPart` 在目标穿着已上锁纳米衣时直接 `return HoldsLockedGearKey(actor, nano.Suit)`，同时穿着的独立锁具被忽略。`Window_ProducerRestrictions.cs:519-520` 与 `WorkGiver_MilkCumMilk.cs:73` 仍走这条旧接口。 | 最优修复：纳米衣总锁与该部位独立锁具同时校验；指定部位时只认该部位钥匙或总锁钥匙。对应 `01` 的 `11.1` / `14.4`。
+
+### 仍开口的 `01` 项
+
+- `10.9`：`"再生："` 已收口 Keyed；`Milk_ProducerRestrictions` 列宽仍是 `110`；弹窗滚动仍是窗口实例字段 `scrollPos`，未见按小人隔离。
+- `10.12`：`Comp_PortableBreastPump.SetForcedMode` / `SetAutoPump` 与生殖器泵同名方法仍无 `byKeyholder` 兜底。
+- `11.2`：未知来源不再回退本人，但当前实现把本人 `Wear` 也收成 `null`（见上条真 bug）。
+- `12.8`：KCD 饰品装卸与关口校验开口未在 `CompJewelryInstall` 看到 `AccessPolicy`；S16 乳环补丁仍写 `ChestBPG`。手术总闸 `Patch_SurgeryAccessGate` 已在。
+- `12.9`：`JobGiver_PumpAutonomy` 未读 `AccessPolicy` / 开口状态。
+- `12.10`：喂食机已去掉软管穿透豁免，改查 `BodyPortResolver.IsMouthBlocked`；炮机注入走 `AccessPolicy.CanUsePort`；`FuckMachineOrifice.VaginaBlocked` 仍保留。乳胶床 / 真空床 / 贞操笼已改走 `BodyPortResolver`。
+- `13.9`：`HediffComp_TwinBond` 已有全同胞 / 半同胞系数与免疫相似；共同基因共鸣与可选设置开关未见。
+- `14.1`：`SiblingBondUtility.GetPairKey` 已统一；`LatexDualResonanceHelper` 与 `CatheterLinkUtility` 仍各有一份同算法 `PairKey`。
+- `14.3`：`BloodlineTracker.GetGeneration` 仍独立；世代合并未在本轮逐条核完。
+- `14.4`：`AccessGate.IsKeyholderFor` / `IsKeyholderForPart` 仍被 UI 与工单调用，未并入 `BodyPortResolver.HoldsAllRequiredKeys`。
+
+### 文档与验收未收口
+
+- `03` 步骤 4（实机多场景 + `要点.md` 旧口径）仍未做。`协同工作/记忆库/要点.md` 仍写「不拆 BodyPart、不替换 RJW SexPart」。
+- `03` 第四节 9 项按侧细账未逐条核验，清单仍为 `[ ]`。
+- `04` 步骤 5 的人形/动物/双性实机回归未做。
+- `01` 文末 4 项实机验收仍未勾。
+- 本轮未跑 `dotnet build` / `dotnet test`。
 
 ### 风格问题
 
-- `Source/MilkCum/Milk/SiblingBond/HediffComp_TwinBond.cs:9-12` | 严重度（P3） | 证据（IL/调用链）：`CompPostTick(ref float severityAdjustment)` 仅调用 `base.CompPostTick(ref severityAdjustment);` 无任何实际逻辑，保留空覆写会在每个携带该 Hediff 的小人上产生多余的每 tick 虚调用。 | 最优修复：移除空 `CompPostTick` 覆写（或在实现同房情绪/痛感分担时改用 RimWorld 1.7 的 `CompPostTickInterval(ref float, int delta)`）。
+无新报。上轮 `HediffComp_TwinBond` 空 `CompPostTick` 已改为 `CompPostTickInterval`。
 
 ### 值得但非必需
 
-- `其他模组/`（提交 `ebed01f3`） | 严重度（P3） | 证据（IL/调用链）：仓库根目录 `RFD 1.0.7 A` 与 `rjw-shiny-expansion-main`（15,000+ 参考文件）未接入 `LoadFolders.xml`，不影响运行但拖慢 Git 拉取与 Diff。 | 最优修复：确认参考完毕后移出主仓或加入 `.gitignore`。
-- `origin/cursor/fix-patch-replace-value-wrappers-a361`（`6db58401`） | 严重度（P3） | 证据（IL/调用链）：存在未删除的旧功能分支（`main` 已有 `0e4a3332 Fix: patch Replace wrappers and plug/S16 xpath (#0)`）。 | 最优修复：确认已完全合入 `main` 后删除该远端临时分支。
+- `其他模组/` 参考目录仍未接入 `LoadFolders.xml`。
+- `origin/cursor/fix-patch-replace-value-wrappers-a361` 旧功能分支是否删除，本轮未核。
 
 ## 明确不做（Won't-Do）
 
