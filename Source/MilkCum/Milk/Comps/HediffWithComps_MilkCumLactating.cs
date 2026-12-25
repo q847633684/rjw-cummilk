@@ -127,6 +127,7 @@ public partial class HediffWithComps_MilkCumLactating : HediffWithComps
                 }
             }
         }
+        MilkCum.Milk.Helpers.LatexDualResonanceHelper.NotifyDualSympatheticLetdown(pawn, stimulusMult);
     }
     public override bool Visible => pawn.IsMilkable() || pawn.RaceProps.Humanlike;
 }

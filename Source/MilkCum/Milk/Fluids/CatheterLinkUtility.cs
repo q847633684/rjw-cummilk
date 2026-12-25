@@ -15,6 +15,13 @@ namespace MilkCum.Milk.Fluids;
 /// 方案 B：互绑专属导尿管对连。仅 IsMutual 触发；同床或同室内房间；
 /// 交换尿液/精液/乳液；优先推出自己的液体；伴侣体液可在膀胱例外吸收。
 /// </summary>
+public enum CatheterLinkFlowMode : byte
+{
+    Balanced = 0,
+    LoToHi = 1,
+    HiToLo = 2,
+}
+
 public static class CatheterLinkUtility
 {
     public const float ExchangeSeverityPerRare = 0.10f; // 一小时约 100%（rare=250tick，每小时10次）
@@ -25,6 +32,54 @@ public static class CatheterLinkUtility
     public const float CompatibleAbsorbBonus = 0.10f;
 
     static readonly Dictionary<int, int> ActiveLinks = new();
+    static readonly Dictionary<long, CatheterLinkFlowMode> PairFlowModes = new();
+    static readonly Dictionary<int, int> LastStretchMsgTick = new();
+
+    static long PairKey(Pawn a, Pawn b)
+    {
+        int idA = a.thingIDNumber;
+        int idB = b.thingIDNumber;
+        int lo = idA < idB ? idA : idB;
+        int hi = idA < idB ? idB : idA;
+        return ((long)lo << 32) | (uint)hi;
+    }
+
+    /// <summary>返回相对 pawn 的流向：0=双向均衡，1=输出给伴侣，2=接收自伴侣。</summary>
+    public static int GetFlowModeFor(Pawn pawn, Pawn partner)
+    {
+        if (pawn == null || partner == null) return 0;
+        if (!PairFlowModes.TryGetValue(PairKey(pawn, partner), out var m)) return 0;
+        if (m == CatheterLinkFlowMode.Balanced) return 0;
+        bool isLo = pawn.thingIDNumber < partner.thingIDNumber;
+        if (m == CatheterLinkFlowMode.LoToHi) return isLo ? 1 : 2;
+        return isLo ? 2 : 1;
+    }
+
+    public static void CycleFlowMode(Pawn pawn, Pawn partner)
+    {
+        if (pawn == null || partner == null) return;
+        int cur = GetFlowModeFor(pawn, partner);
+        int next = (cur + 1) % 3;
+        long key = PairKey(pawn, partner);
+        bool isLo = pawn.thingIDNumber < partner.thingIDNumber;
+        if (next == 0)
+            PairFlowModes.Remove(key);
+        else if (next == 1)
+            PairFlowModes[key] = isLo ? CatheterLinkFlowMode.LoToHi : CatheterLinkFlowMode.HiToLo;
+        else
+            PairFlowModes[key] = isLo ? CatheterLinkFlowMode.HiToLo : CatheterLinkFlowMode.LoToHi;
+    }
+
+    public static string FlowModeLabel(Pawn pawn, Pawn partner)
+    {
+        int m = GetFlowModeFor(pawn, partner);
+        return m switch
+        {
+            1 => "MilkCum.CatheterFlowPush".Translate(partner?.LabelShort ?? "?"),
+            2 => "MilkCum.CatheterFlowReceive".Translate(partner?.LabelShort ?? "?"),
+            _ => "MilkCum.CatheterFlowBalanced".Translate(),
+        };
+    }
 
     public static bool HasAnyActiveLinks => ActiveLinks.Count > 0;
 
@@ -149,8 +204,34 @@ public static class CatheterLinkUtility
         float rate = capMl > 0.01f ? (transferMlPerH * hours) / capMl : 0f;
 
         // 13.7：移除旧纯时间互绑/导管白嫖同化，一切同化推进改走物理液体吸收 1:1:1
-        ExchangeBladders(pawn, partner, rate);
-        ExchangeBladders(partner, pawn, rate);
+        int flowMode = GetFlowModeFor(pawn, partner);
+        if (flowMode == 1)
+        {
+            ExchangeBladders(pawn, partner, rate * 1.5f);
+        }
+        else if (flowMode == 2)
+        {
+            ExchangeBladders(partner, pawn, rate * 1.5f);
+        }
+        else
+        {
+            ExchangeBladders(pawn, partner, rate);
+            ExchangeBladders(partner, pawn, rate);
+        }
+
+        // 日常粘性：清醒靠近（≤4 格）且任一方在进食/娱乐时给予轻微伴随愉悦
+        if (pawn.Awake() && partner.Awake() && pawn.Map == partner.Map
+            && pawn.Position.DistanceToSquared(partner.Position) <= 16)
+        {
+            bool coActivity = IsEatingOrRecreating(pawn) || IsEatingOrRecreating(partner);
+            if (coActivity)
+            {
+                if (pawn.needs?.joy != null)
+                    pawn.needs.joy.CurLevel = Mathf.Min(pawn.needs.joy.MaxLevel, pawn.needs.joy.CurLevel + 0.002f * scale);
+                if (partner.needs?.joy != null)
+                    partner.needs.joy.CurLevel = Mathf.Min(partner.needs.joy.MaxLevel, partner.needs.joy.CurLevel + 0.002f * scale);
+            }
+        }
 
         int add = Mathf.RoundToInt(250f * scale);
         Accrue(pawn, add);
@@ -598,7 +679,7 @@ public static class CatheterLinkUtility
             if (p == null || p.Dead || p.RaceProps?.Humanlike != true) continue;
             if (IsAutoLinkPaused(p)) continue;
             if (!CatheterUtility.TryGetActiveCatheter(p, out _, out _, out _, out _)) continue;
-            if (!LatexDualResonanceHelper.TryGetMutualPartner(p, out Pawn partner, out _, out _) || partner == null)
+            if (LatexDualResonanceHelper.GetMutualTier(p, out Pawn partner, out _) == LatexMutualTier.None || partner == null)
                 continue;
             if (p.Drafted || IsBusyCritical(p)) continue;
             candidates.Add(p);
@@ -609,9 +690,10 @@ public static class CatheterLinkUtility
         {
             Pawn a = candidates[i];
             if (paired.Contains(a.thingIDNumber)) continue;
-            if (!LatexDualResonanceHelper.TryGetMutualPartner(a, out Pawn b, out _, out _) || b == null) continue;
+            if (LatexDualResonanceHelper.GetMutualTier(a, out Pawn b, out _) == LatexMutualTier.None || b == null) continue;
             if (paired.Contains(b.thingIDNumber)) continue;
             if (!candidates.Contains(b)) continue;
+            if (!CanLinkTier(a, b, out _)) continue;
             if (!CanRoomLink(a, b)) continue;
             if (IsBusyCritical(b) || b.Drafted) continue;
 
@@ -627,18 +709,32 @@ public static class CatheterLinkUtility
         }
 
         List<int> drop = null;
+        int nowTick = Find.TickManager?.TicksGame ?? 0;
         foreach (var kv in ActiveLinks)
         {
             Pawn p = FindPawnById(kv.Key);
             Pawn o = FindPawnById(kv.Value);
-            bool bad = p == null || o == null || p.Map != o.Map || !CanRoomLink(p, o)
+            bool sameBed = p != null && o != null && p.CurrentBed() != null && p.CurrentBed() == o.CurrentBed();
+            bool stretchedOut = p != null && o != null && p.Map == o.Map && !sameBed
+                && p.Position.DistanceToSquared(o.Position) > 100; // >10格
+            bool roomLost = p == null || o == null || p.Map != o.Map || !CanRoomLink(p, o) || stretchedOut;
+            bool stillMutual = p != null && o != null && CanLinkTier(p, o, out _);
+            bool bad = roomLost
                 || IsAutoLinkPaused(p) || IsAutoLinkPaused(o)
                 || CatheterUtility.IsBuiltInHiddenByOpenUrethra(p) || CatheterUtility.IsBuiltInHiddenByOpenUrethra(o)
                 || !CatheterUtility.TryGetActiveCatheter(p, out bool v1, out _, out _, out _) || !v1
                 || !CatheterUtility.TryGetActiveCatheter(o, out bool v2, out _, out _, out _) || !v2
-                || !LatexDualResonanceHelper.TryGetMutualPartner(p, out Pawn mp, out _, out _) || mp != o;
+                || !stillMutual;
             if (bad)
             {
+                if (stretchedOut && p != null && o != null && !p.Drafted && !o.Drafted && kv.Key < kv.Value)
+                {
+                    if (!LastStretchMsgTick.TryGetValue(p.thingIDNumber, out int lm) || nowTick - lm >= 5000)
+                    {
+                        LastStretchMsgTick[p.thingIDNumber] = nowTick;
+                        Messages.Message("MilkCum.CatheterLinkStretchDetach".Translate(p.LabelShort, o.LabelShort), p, MessageTypeDefOf.SilentInput, false);
+                    }
+                }
                 drop ??= new List<int>();
                 drop.Add(kv.Key);
             }
@@ -693,12 +789,37 @@ public static class CatheterLinkUtility
         return true;
     }
 
-    static bool BothOnLatexBed(Pawn a, Pawn b)
+    public static bool BothOnLatexBed(Pawn a, Pawn b)
     {
+        if (a == null || b == null) return false;
         Building_Bed bed = a.CurrentBed();
         if (bed == null || bed != b.CurrentBed()) return false;
         return bed is Building_LatexBed
             || (bed.def?.defName != null && bed.def.defName.IndexOf("Latex", System.StringComparison.OrdinalIgnoreCase) >= 0);
+    }
+
+    static bool IsEatingOrRecreating(Pawn p)
+    {
+        JobDef d = p?.CurJobDef;
+        if (d == null) return false;
+        if (d == JobDefOf.Ingest) return true;
+        return d.joyKind != null;
+    }
+
+    static bool CanLinkTier(Pawn a, Pawn b, out bool isNeural)
+    {
+        isNeural = false;
+        if (LatexDualResonanceHelper.TryGetMutualPartner(a, out Pawn mp, out _, out _) && mp == b)
+        {
+            isNeural = true;
+            return true;
+        }
+        // 一档（实体互绑）：仅同床时支持手动/自动对连
+        Building_Bed bedA = a.CurrentBed();
+        if (bedA != null && bedA == b.CurrentBed()
+            && LatexDualResonanceHelper.TryGetPhysicalMutualPartner(a, out Pawn pp) && pp == b)
+            return true;
+        return false;
     }
 
     static void PrepareForLink(Pawn pawn)
@@ -739,6 +860,8 @@ public static class CatheterLinkUtility
     public static void ClearAllLinkState()
     {
         ActiveLinks.Clear();
+        PairFlowModes.Clear();
+        LastStretchMsgTick.Clear();
         AutoLinkPaused.Clear();
         LinkTicksAccum.Clear();
         LastLinkedTick.Clear();
@@ -795,6 +918,21 @@ public static class CatheterLinkUtility
             if (paused != null)
                 for (int i = 0; i < paused.Count; i++)
                     AutoLinkPaused.Add(paused[i]);
+        }
+
+        List<long> flowKeys = PairFlowModes.Keys.ToList();
+        List<int> flowVals = flowKeys.Select(k => (int)PairFlowModes[k]).ToList();
+        Scribe_Collections.Look(ref flowKeys, "MilkCum.CatheterLinkFlowKeys", LookMode.Value);
+        Scribe_Collections.Look(ref flowVals, "MilkCum.CatheterLinkFlowVals", LookMode.Value);
+        if (Scribe.mode == LoadSaveMode.LoadingVars)
+        {
+            PairFlowModes.Clear();
+            if (flowKeys != null && flowVals != null)
+            {
+                int n = Math.Min(flowKeys.Count, flowVals.Count);
+                for (int i = 0; i < n; i++)
+                    PairFlowModes[flowKeys[i]] = (CatheterLinkFlowMode)flowVals[i];
+            }
         }
 
         List<int> dayKeys = LinkTicksAccum.Keys.ToList();

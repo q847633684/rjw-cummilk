@@ -44,6 +44,9 @@ public sealed class FluidAccessSnapshot
     public float AssimProgress; // 0..1
     public bool FullyAssimilated;
     public string MutualPartnerLabel;
+    public LatexMutualTier MutualTier;
+    public Pawn MutualPartner;
+    public string MutualNextStepHint;
     public string ProducerLabel;
     public string KeyholderLabel;
     public string WearAssimDetail;
@@ -277,11 +280,14 @@ public sealed class FluidAccessSnapshot
                 left.Add("MilkCum.FluidAccessHoodSeal".Translate());
             try
             {
-                var res = LatexDualResonanceHelper.GetResonanceStatus(pawn);
-                if (res.IsMutual && res.Partner != null)
+                var tier = LatexDualResonanceHelper.GetMutualTier(pawn, out Pawn mp, out string nextKey);
+                s.MutualTier = tier;
+                s.MutualPartner = mp;
+                s.MutualNextStepHint = nextKey != null ? nextKey.Translate() : null;
+                if (tier != LatexMutualTier.None && mp != null)
                 {
-                    s.MutualPartnerLabel = res.Partner.LabelShort;
-                    left.Add("MilkCum.FluidAccessMutual".Translate(res.Partner.LabelShort));
+                    s.MutualPartnerLabel = mp.LabelShort;
+                    left.Add("MilkCum.FluidAccessMutual".Translate(mp.LabelShort));
                 }
             }
             catch { /* dual helper optional */ }

@@ -1245,5 +1245,17 @@
   <MilkCum.UiNodeMissing>缺损</MilkCum.UiNodeMissing>
   <MilkCum.UiNodeVasectomized>已结扎</MilkCum.UiNodeVasectomized>
   <MilkCum.UiNodeNoRegrow>不可再生</MilkCum.UiNodeNoRegrow>
+  <MilkCum.MutualTierPhysical>实体互绑</MilkCum.MutualTierPhysical>
+  <MilkCum.MutualTierNeural>神经共鸣</MilkCum.MutualTierNeural>
+  <MilkCum.MutualNextTierHint>升级神经共鸣：双方穿戴对方产的活体衣并将钥匙写入神经钥匙环</MilkCum.MutualNextTierHint>
+  <MilkCum.MutualEmergencyPartnerDead>{0} 的互绑伴侣 {1} 已阵亡，活体衣应急协议已自动解除主锁并打开维生通道。</MilkCum.MutualEmergencyPartnerDead>
+  <MilkCum.MutualEmergencyLifeSupport>检测到互绑伴侣 {1} 失能或久离，{0} 的活体衣已启动应急维生（开口防饿、降停强榨）。</MilkCum.MutualEmergencyLifeSupport>
+  <MilkCum.CatheterFlowBalanced>流向：双向均衡</MilkCum.CatheterFlowBalanced>
+  <MilkCum.CatheterFlowPush>流向：输出 → {0}</MilkCum.CatheterFlowPush>
+  <MilkCum.CatheterFlowReceive>流向：接收 ← {0}</MilkCum.CatheterFlowReceive>
+  <MilkCum.CatheterFlowModeTip>切换对连软管的液体流向：双向均衡 / 单向主供（1.5x）/ 单向接收（1.5x）</MilkCum.CatheterFlowModeTip>
+  <MilkCum.CatheterLinkStretchDetach>{0} 与 {1} 距离拉远，对连软管已自动脱扣。</MilkCum.CatheterLinkStretchDetach>
+  <MilkCum.CatheterLinkWorkSpeed.StatDynamic>导尿管对连：×{0}%</MilkCum.CatheterLinkWorkSpeed.StatDynamic>
+  <MilkCum.UiSwitchPartnerTip>一键镜像切换至互绑伴侣 {0}，并自动将操作者设为 {1}</MilkCum.UiSwitchPartnerTip>
 </LanguageData>
 

@@ -1245,5 +1245,17 @@
   <MilkCum.UiNodeMissing>Missing</MilkCum.UiNodeMissing>
   <MilkCum.UiNodeVasectomized>Vasectomized</MilkCum.UiNodeVasectomized>
   <MilkCum.UiNodeNoRegrow>No regrow</MilkCum.UiNodeNoRegrow>
+  <MilkCum.MutualTierPhysical>Physical mutual lock</MilkCum.MutualTierPhysical>
+  <MilkCum.MutualTierNeural>Neural resonance</MilkCum.MutualTierNeural>
+  <MilkCum.MutualNextTierHint>To reach Neural Resonance: wear each other's living latex suit &amp; imprint neural keyring</MilkCum.MutualNextTierHint>
+  <MilkCum.MutualEmergencyPartnerDead>{0}'s mutual partner {1} has died; living latex emergency protocol unlocked the master lock.</MilkCum.MutualEmergencyPartnerDead>
+  <MilkCum.MutualEmergencyLifeSupport>Mutual partner {1} is incapacitated or away; {0}'s living latex engaged emergency life support.</MilkCum.MutualEmergencyLifeSupport>
+  <MilkCum.CatheterFlowBalanced>Flow: Balanced</MilkCum.CatheterFlowBalanced>
+  <MilkCum.CatheterFlowPush>Flow: Push → {0}</MilkCum.CatheterFlowPush>
+  <MilkCum.CatheterFlowReceive>Flow: Receive ← {0}</MilkCum.CatheterFlowReceive>
+  <MilkCum.CatheterFlowModeTip>Toggle catheter link flow direction: Balanced / Push (1.5x) / Receive (1.5x)</MilkCum.CatheterFlowModeTip>
+  <MilkCum.CatheterLinkStretchDetach>{0} and {1} moved too far apart; the catheter link detached.</MilkCum.CatheterLinkStretchDetach>
+  <MilkCum.CatheterLinkWorkSpeed.StatDynamic>Catheter link: x{0}%</MilkCum.CatheterLinkWorkSpeed.StatDynamic>
+  <MilkCum.UiSwitchPartnerTip>Switch directly to mutual partner {0} with {1} as operator</MilkCum.UiSwitchPartnerTip>
 </LanguageData>
 

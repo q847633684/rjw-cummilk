@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using MilkCum.Milk.Helpers;
 using MilkCum.Milk.SiblingBond;
+using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -16,6 +17,7 @@ public class MapComponent_CatheterHose : MapComponent
     static readonly Color LatexHoseTint = new(0.84f, 0.74f, 0.94f, 0.48f);
     static readonly Color TwinBondHoseTint = new(1f, 0.88f, 0.92f, 0.52f);
     static readonly Color TwinBondPulseTint = new(1f, 0.97f, 0.98f, 0.64f);
+    static readonly Color StretchWarnTint = new(0.98f, 0.45f, 0.25f, 0.72f);
     static readonly Vector3 WaistOffset = new(0f, 0f, -0.18f);
 
     readonly List<(Pawn a, Pawn b)> linkedPairsScratch = new(8);
@@ -43,6 +45,10 @@ public class MapComponent_CatheterHose : MapComponent
             Vector3 pb = b.DrawPos + WaistOffset;
             float dist = (pb - pa).MagnitudeHorizontal();
             float sag = Mathf.Clamp(dist * 0.16f, 0.10f, 0.55f);
+            bool sameBed = a.CurrentBed() != null && a.CurrentBed() == b.CurrentBed();
+            float stretch01 = (!sameBed && dist > 6f) ? Mathf.Clamp01((dist - 6f) / 4f) : 0f;
+            if (stretch01 > 0f)
+                sag *= Mathf.Lerp(1f, 0.35f, stretch01);
 
             bool isTwin = SiblingBondUtility.IsAdultSiblingRomancePair(a, b);
             Color tint;
@@ -58,6 +64,8 @@ public class MapComponent_CatheterHose : MapComponent
                 tint = ResolveFluidTint(a, b);
                 width = 0.06f;
             }
+            if (stretch01 > 0f)
+                tint = Color.Lerp(tint, StretchWarnTint, stretch01);
 
             float phase = ticks * 0.05f + a.thingIDNumber * 0.13f;
             MilkCumMapVisualHelper.DrawArcHose(pa, pb, alt, sag, phase, width, tint);

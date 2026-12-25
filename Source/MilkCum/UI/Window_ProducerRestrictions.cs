@@ -40,9 +40,9 @@ public partial class Window_ProducerRestrictions : Window
     const int SnapshotIntervalTicks = 30;
     const int KindCheckedOnly = 4;
 
-    readonly Pawn producer;
+    Pawn producer;
     Pawn actor;
-    readonly CompMilkCumMilkable comp;
+    CompMilkCumMilkable comp;
     readonly QuickSearchWidget searchWidget = new();
     readonly List<string> filterChipLabels = new();
     readonly List<int> filterChipKinds = new();
@@ -243,6 +243,22 @@ public partial class Window_ProducerRestrictions : Window
         {
             OpenOperatorSwitcherMenu();
         }
+        rx -= 6f;
+
+        if (s.MutualPartner != null && !s.MutualPartner.Dead)
+        {
+            string pBtnLab = "⇄ " + s.MutualPartner.LabelShort;
+            GameFont pf = Text.Font;
+            Text.Font = GameFont.Tiny;
+            float pw = Mathf.Max(70f, Text.CalcSize(pBtnLab).x + 16f);
+            Text.Font = pf;
+            rx -= pw;
+            if (UiFlowLayout.DrawButton(new Rect(rx, r.y + 15f, pw, 24f), pBtnLab, UiBtnTone.Purple,
+                    tooltip: "MilkCum.UiSwitchPartnerTip".Translate(s.MutualPartner.LabelShort, producer.LabelShort)))
+            {
+                SwitchToMutualPartner(s.MutualPartner);
+            }
+        }
         rx -= 8f;
 
         // 左侧标题 + 徽章行
@@ -274,6 +290,20 @@ public partial class Window_ProducerRestrictions : Window
             flow.Label(opText, UiFlowLayout.DetailKey);
         }
         Text.Font = GameFont.Small;
+    }
+
+    void SwitchToMutualPartner(Pawn partner)
+    {
+        if (partner == null || partner.Dead || partner.Destroyed) return;
+        actor = producer;
+        producer = partner;
+        comp = producer.CompMilkCumMilkable();
+        comp?.EnsureAllowedLists();
+        wearFocusThingId = -1;
+        RebuildFilterChips();
+        InvalidateSnapshot();
+        InvalidateRows();
+        SoundDefOf.Click.PlayOneShotOnCamera();
     }
 
     void ExecuteQuickAllOpenings(Comp_NanoBodysuit nano, bool open)

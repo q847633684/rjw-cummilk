@@ -423,7 +423,20 @@ public partial class Window_ProducerRestrictions
                     NotifyStateChanged(producer);
                 }, UnifiedBodyPort.Urethra);
             }
-            if (LatexDualResonanceHelper.TryGetMutualPartner(producer, out var lp, out _, out _) && lp != null)
+            if (CatheterLinkUtility.TryGetActiveLink(producer, out Pawn activeLp) && activeLp != null)
+            {
+                string fLab = CatheterLinkUtility.FlowModeLabel(producer, activeLp);
+                if (flow.Button(fLab, UiBtnTone.Purple, tooltip: "MilkCum.CatheterFlowModeTip".Translate()))
+                {
+                    AccessExecutor.TryDispatchPartControl(actor, producer, cathLocked, () =>
+                    {
+                        CatheterLinkUtility.CycleFlowMode(producer, activeLp);
+                        InvalidateSnapshot();
+                        NotifyStateChanged(producer);
+                    }, UnifiedBodyPort.Urethra);
+                }
+            }
+            if (LatexDualResonanceHelper.GetMutualTier(producer, out var lp, out _) != LatexMutualTier.None && lp != null)
             {
                 bool paused = CatheterLinkUtility.IsAutoLinkPaused(producer);
                 string lLab = paused ? "MilkCum.CatheterLinkPaused".Translate() : "MilkCum.CatheterLinkToggle".Translate();

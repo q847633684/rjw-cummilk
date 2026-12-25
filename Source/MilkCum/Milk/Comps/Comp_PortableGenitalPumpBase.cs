@@ -393,6 +393,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
                 wearer.needs.food.CurLevel = Mathf.Max(0f, wearer.needs.food.CurLevel - 0.01f * MilkCum.Compat.RjwGenesCompat.HungerCostFactor(wearer));
         }
         MilkCum.Compat.IdeoCompat.NotifyGenitalPumpOrgasm(wearer, forcedActive);
+        MilkCum.Milk.Helpers.LatexDualResonanceHelper.NotifyDualSympatheticOrgasm(wearer);
     }
 
     /// <summary>泵开着且未被其它贞操挡时，每 Rare 一次；吸阴泵用来抽 Cumflation。</summary>

@@ -9,6 +9,13 @@ using Verse;
 
 namespace MilkCum.Milk.Helpers;
 
+public enum LatexMutualTier : byte
+{
+    None = 0,
+    PhysicalMutual = 1,
+    NeuralResonance = 2,
+}
+
 public struct LatexResonanceStatus
 {
     public bool HasDirect;
@@ -238,5 +245,284 @@ public static class LatexDualResonanceHelper
         if (!TryGetMutualPartner(transitionedPawn, out Pawn partner, out _, out _)) return;
         if (!AreSameMapAlive(transitionedPawn, partner)) return;
         LatexCommonUtil.ApplyTimedHediff(partner, MilkCumDefOf.MilkCum_LatexStageResonance, StageResonanceDurationTicks);
+    }
+
+    // === 两档互绑判定（一档：实体互持锁钥；二档：活体衣 + 神经钥匙环） ===
+
+    public static bool TryGetPhysicalMutualPartner(Pawn a, out Pawn b)
+    {
+        b = null;
+        if (a == null || a.Dead || a.Destroyed || a.RaceProps?.Humanlike != true) return false;
+        if (!AccessGate.HasRelevantLock(a)) return false;
+        var mapPawns = a.Map?.mapPawns?.AllPawnsSpawned;
+        if (mapPawns == null) return false;
+        for (int i = 0; i < mapPawns.Count; i++)
+        {
+            Pawn cand = mapPawns[i];
+            if (cand == null || cand == a || cand.Dead || cand.Destroyed || cand.RaceProps?.Humanlike != true) continue;
+            if (!cand.IsColonist && !cand.IsPrisonerOfColony && !cand.IsSlaveOfColony) continue;
+            if (!AccessGate.HasRelevantLock(cand)) continue;
+            if (AccessGate.IsKeyholderFor(a, cand) && AccessGate.IsKeyholderFor(cand, a))
+            {
+                b = cand;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static LatexMutualTier GetMutualTier(Pawn pawn, out Pawn partner, out string nextStepKey)
+    {
+        partner = null;
+        nextStepKey = null;
+        if (pawn == null || pawn.Dead) return LatexMutualTier.None;
+        if (TryGetMutualPartner(pawn, out partner, out _, out _) && partner != null)
+            return LatexMutualTier.NeuralResonance;
+        if (TryGetPhysicalMutualPartner(pawn, out partner) && partner != null)
+        {
+            nextStepKey = "MilkCum.MutualNextTierHint";
+            return LatexMutualTier.PhysicalMutual;
+        }
+        return LatexMutualTier.None;
+    }
+
+    // === 互锁死锁应急维生协议 ===
+
+    const int EmergencyOffMapTicks = 60000; // 1 游戏日
+    const int EmergencyMsgCooldownTicks = 60000;
+    const int DualSympatheticCooldownTicks = 600;
+
+    static readonly Dictionary<int, int> LastPartnerSeenOnMapTick = new();
+    static readonly Dictionary<int, int> LastEmergencyMsgTick = new();
+    static readonly Dictionary<int, int> LastDualSympatheticTick = new();
+
+    public static void ClearEmergencyState()
+    {
+        LastPartnerSeenOnMapTick.Clear();
+        LastEmergencyMsgTick.Clear();
+        LastDualSympatheticTick.Clear();
+    }
+
+    public static void TickMutualEmergencyLifeSupport()
+    {
+        if (Current.Game == null || Find.TickManager == null || Find.Maps == null) return;
+        int now = Find.TickManager.TicksGame;
+
+        for (int m = 0; m < Find.Maps.Count; m++)
+        {
+            var spawned = Find.Maps[m]?.mapPawns?.AllPawnsSpawned;
+            if (spawned == null) continue;
+            for (int i = 0; i < spawned.Count; i++)
+            {
+                Pawn wearer = spawned[i];
+                if (wearer == null || wearer.Dead || wearer.RaceProps?.Humanlike != true) continue;
+                if (wearer.apparel?.WornApparel == null) continue;
+
+                Pawn partner = null;
+                if (TryGetMutualPartner(wearer, out Pawn mp, out _, out _) && mp != null)
+                    partner = mp;
+                else if (TryGetDirectBinding(wearer, out Pawn dp, out _) && dp != null)
+                    partner = dp;
+                else if (TryGetPhysicalMutualPartner(wearer, out Pawn pp) && pp != null)
+                    partner = pp;
+                if (partner == null) continue;
+
+                if (partner.Dead || partner.Destroyed)
+                {
+                    ApplyEmergencyPartnerDead(wearer, partner, now);
+                    continue;
+                }
+
+                if (partner.Spawned && partner.Map == wearer.Map)
+                {
+                    LastPartnerSeenOnMapTick[wearer.thingIDNumber] = now;
+                    if (!partner.Downed && (partner.health?.capacities?.CapableOf(PawnCapacityDefOf.Consciousness) ?? true))
+                        continue;
+                    ApplyEmergencyLifeSupport(wearer, partner, now);
+                }
+                else
+                {
+                    if (!LastPartnerSeenOnMapTick.TryGetValue(wearer.thingIDNumber, out int seenTick))
+                    {
+                        LastPartnerSeenOnMapTick[wearer.thingIDNumber] = now;
+                        continue;
+                    }
+                    if (now - seenTick >= EmergencyOffMapTicks)
+                        ApplyEmergencyLifeSupport(wearer, partner, now);
+                }
+            }
+        }
+    }
+
+    static void ApplyEmergencyPartnerDead(Pawn wearer, Pawn partner, int now)
+    {
+        bool changed = false;
+        var worn = wearer.apparel?.WornApparel;
+        if (worn != null)
+        {
+            for (int i = 0; i < worn.Count; i++)
+            {
+                Apparel ap = worn[i];
+                if (ap == null) continue;
+                Comp_LockableApparel lc = ap.TryGetComp<Comp_LockableApparel>();
+                if (lc != null && lc.IsLocked && (lc.LockProducer == partner || ap.TryGetComp<CompShowProducer>()?.producer == partner))
+                {
+                    lc.UnlockAndReturnLock(wearer, usedPhysicalKey: null, dropApparel: false, allowNeuralKey: true);
+                    changed = true;
+                }
+            }
+        }
+        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(wearer);
+        if (nano != null)
+        {
+            if (nano.HoodLocked || !nano.OpenMouth)
+            {
+                nano.SetOpenMouth(true, byKeyholder: true);
+                changed = true;
+            }
+            if (nano.BreastPumpMode == NanoPumpMode.Forced)
+            {
+                nano.SetBreastPumpMode(NanoPumpMode.Off, byKeyholder: true);
+                changed = true;
+            }
+            if (nano.GenitalPumpMode == NanoPumpMode.Forced)
+            {
+                nano.SetGenitalPumpMode(NanoPumpMode.Off, byKeyholder: true);
+                changed = true;
+            }
+        }
+        if (changed && CanSendEmergencyMessage(wearer, now))
+            Messages.Message("MilkCum.MutualEmergencyPartnerDead".Translate(wearer.LabelShort, partner.LabelShort), wearer, MessageTypeDefOf.CautionInput, false);
+    }
+
+    static void ApplyEmergencyLifeSupport(Pawn wearer, Pawn partner, int now)
+    {
+        bool changed = false;
+        float food01 = wearer.needs?.food?.CurLevelPercentage ?? 1f;
+        float rest01 = wearer.needs?.rest?.CurLevelPercentage ?? 1f;
+        bool severe = food01 < 0.25f || rest01 < 0.20f;
+
+        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(wearer);
+        if (nano != null)
+        {
+            if (food01 < 0.35f && !nano.OpenMouth && nano.HoodForm != NanoHoodForm.None)
+            {
+                nano.SetOpenMouth(true, byKeyholder: true);
+                changed = true;
+            }
+            if (nano.BreastPumpMode == NanoPumpMode.Forced)
+            {
+                nano.SetBreastPumpMode(severe ? NanoPumpMode.Off : NanoPumpMode.Basic, byKeyholder: true);
+                changed = true;
+            }
+            if (nano.GenitalPumpMode == NanoPumpMode.Forced)
+            {
+                nano.SetGenitalPumpMode(severe ? NanoPumpMode.Off : NanoPumpMode.Basic, byKeyholder: true);
+                changed = true;
+            }
+        }
+
+        if (wearer.apparel?.WornApparel != null)
+        {
+            for (int i = 0; i < wearer.apparel.WornApparel.Count; i++)
+            {
+                Apparel ap = wearer.apparel.WornApparel[i];
+                if (ap == null || NanoBodysuitUtility.IsNanoSuit(ap)) continue;
+                var bp = ap.TryGetComp<Comp_PortableBreastPump>();
+                if (bp != null && bp.AutoPump && bp.ForcedMode)
+                {
+                    bp.SetForcedMode(false);
+                    if (severe) bp.SetAutoPump(false);
+                    changed = true;
+                }
+                var gp = ap.TryGetComp<Comp_PortableGenitalPumpBase>();
+                if (gp != null && gp.AutoPump && gp.ForcedMode)
+                {
+                    gp.SetForcedMode(false);
+                    if (severe) gp.SetAutoPump(false);
+                    changed = true;
+                }
+            }
+        }
+
+        if (changed && CanSendEmergencyMessage(wearer, now))
+            Messages.Message("MilkCum.MutualEmergencyLifeSupport".Translate(wearer.LabelShort, partner.LabelShort), wearer, MessageTypeDefOf.NeutralEvent, false);
+    }
+
+    static bool CanSendEmergencyMessage(Pawn wearer, int now)
+    {
+        if (LastEmergencyMsgTick.TryGetValue(wearer.thingIDNumber, out int last) && now - last < EmergencyMsgCooldownTicks)
+            return false;
+        LastEmergencyMsgTick[wearer.thingIDNumber] = now;
+        return true;
+    }
+
+    // === 双人交感共鸣（喷乳 / 高潮联动） ===
+
+    static bool TryGetSympatheticPartner(Pawn source, out Pawn partner)
+    {
+        partner = null;
+        if (source == null || source.Dead || !source.Spawned || Find.TickManager == null) return false;
+        int now = Find.TickManager.TicksGame;
+        if (LastDualSympatheticTick.TryGetValue(source.thingIDNumber, out int last) && now - last < DualSympatheticCooldownTicks)
+            return false;
+
+        if (GetMutualTier(source, out partner, out _) == LatexMutualTier.None || partner == null)
+            return false;
+        if (!AreSameMapAlive(source, partner)) return false;
+
+        bool linked = MilkCum.Milk.Fluids.CatheterLinkUtility.TryGetActiveLink(source, out Pawn lp) && lp == partner;
+        int distSq = source.Position.DistanceToSquared(partner.Position);
+        if (!linked && distSq > MaxResonanceRangeSq) return false;
+
+        LastDualSympatheticTick[source.thingIDNumber] = now;
+        return true;
+    }
+
+    public static void NotifyDualSympatheticLetdown(Pawn source, float stimulusMult)
+    {
+        if (!TryGetSympatheticPartner(source, out Pawn partner)) return;
+        var pLact = partner.LactatingHediffComp();
+        if (pLact != null)
+        {
+            pLact.NotifySuckStimulus(Mathf.Clamp(stimulusMult * 0.025f, 0.005f, 0.04f));
+            var milk = partner.CompMilkCumMilkable();
+            var entries = milk?.OpBreastPoolEntries();
+            if (entries != null)
+            {
+                for (int i = 0; i < entries.Count; i++)
+                {
+                    if (!string.IsNullOrEmpty(entries[i].Key))
+                        pLact.AddLetdownReflexStimulus(entries[i].Key, stimulusMult * 0.25f);
+                }
+            }
+        }
+        if (partner.needs?.joy != null)
+            partner.needs.joy.CurLevel = Mathf.Min(partner.needs.joy.MaxLevel, partner.needs.joy.CurLevel + 0.02f);
+        try
+        {
+            if (partner.Spawned && partner.Map != null)
+                FleckMaker.ThrowMetaIcon(partner.Position, partner.Map, FleckDefOf.Heart);
+        }
+        catch { }
+    }
+
+    public static void NotifyDualSympatheticOrgasm(Pawn source)
+    {
+        if (!TryGetSympatheticPartner(source, out Pawn partner)) return;
+        if (partner.needs?.joy != null)
+            partner.needs.joy.CurLevel = Mathf.Min(partner.needs.joy.MaxLevel, partner.needs.joy.CurLevel + 0.04f);
+        if (partner.health?.hediffSet != null && MilkCumDefOf.MilkCum_GenitalPenisState != null)
+        {
+            var penisState = partner.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_GenitalPenisState) as Hediff_MilkCumGenitalPenisState;
+            if (penisState != null && penisState.refractoryUntilTick > 0)
+                penisState.refractoryUntilTick = Math.Max(0, penisState.refractoryUntilTick - 600);
+        }
+        try
+        {
+            if (partner.Spawned && partner.Map != null)
+                FleckMaker.ThrowMetaIcon(partner.Position, partner.Map, FleckDefOf.Heart);
+        }
+        catch { }
     }
 }

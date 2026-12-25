@@ -8,6 +8,7 @@ public class GameComponent_CatheterLink : GameComponent
     public GameComponent_CatheterLink(Game game)
     {
         CatheterLinkUtility.ClearAllLinkState();
+        MilkCum.Milk.Helpers.LatexDualResonanceHelper.ClearEmergencyState();
     }
 
     public override void GameComponentTick()
@@ -17,7 +18,10 @@ public class GameComponent_CatheterLink : GameComponent
         if (Find.TickManager != null && Find.TickManager.TicksGame % 250 == 0)
             FluidProducerUtility.CleanupProducerlessItems();
         if (Find.TickManager != null && Find.TickManager.TicksGame % 2500 == 0)
+        {
             CatheterLinkUtility.TickSeparationLonging();
+            MilkCum.Milk.Helpers.LatexDualResonanceHelper.TickMutualEmergencyLifeSupport();
+        }
     }
 
     public override void LoadedGame()
@@ -30,6 +34,7 @@ public class GameComponent_CatheterLink : GameComponent
     {
         base.StartedNewGame();
         CatheterLinkUtility.ClearAllLinkState();
+        MilkCum.Milk.Helpers.LatexDualResonanceHelper.ClearEmergencyState();
         FluidProducerUtility.CleanupAfterLoad();
     }
 

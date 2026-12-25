@@ -135,9 +135,40 @@ public static class PumpExternalConnectionUtility
             {
                 if (CatheterUtility.IsBuiltInHiddenByOpenUrethra(wearer) || CatheterUtility.IsBuiltInHiddenByOpenUrethra(partner))
                     return false;
-                float added = partner == null ? 0f
-                    : FluidInfusionUtility.AddFluid(partner, FluidInfusionChamber.Bladder, kind, amount, source);
-                float left = amount - added;
+                float left = amount;
+                if (partner != null)
+                {
+                    bool onSameLatexBed = CatheterLinkUtility.BothOnLatexBed(wearer, partner);
+                    if (onSameLatexBed)
+                    {
+                        if (kind == InfusedFluidKind.Milk && partner.needs?.food != null && partner.needs.food.CurLevelPercentage < 0.85f)
+                        {
+                            float feed = Mathf.Min(left * 0.5f, partner.needs.food.MaxLevel - partner.needs.food.CurLevel);
+                            if (feed > 0f) partner.needs.food.CurLevel += feed;
+                        }
+                        if ((kind == InfusedFluidKind.Cum || kind == InfusedFluidKind.GirlCum) && left > 0.0001f)
+                        {
+                            bool hasVag = false;
+                            try { hasVag = rjw.Genital_Helper.has_vagina(partner); } catch { }
+                            if (hasVag)
+                                left -= FluidInfusionUtility.AddFluid(partner, FluidInfusionChamber.Womb, kind, left, source);
+                        }
+                    }
+                    if (left > 0.0001f)
+                        left -= FluidInfusionUtility.AddFluid(partner, FluidInfusionChamber.Bladder, kind, left, source);
+                    if (onSameLatexBed && left > 0.0001f)
+                    {
+                        if (kind == InfusedFluidKind.LivingLatex)
+                        {
+                            bool hasVag = false;
+                            try { hasVag = rjw.Genital_Helper.has_vagina(partner); } catch { }
+                            if (hasVag)
+                                left -= FluidInfusionUtility.AddFluid(partner, FluidInfusionChamber.Womb, kind, left, source);
+                        }
+                        if (left > 0.0001f)
+                            left -= FluidInfusionUtility.AddFluid(partner, FluidInfusionChamber.Anus, kind, left, source);
+                    }
+                }
                 if (left > 0.0001f)
                     left -= CatheterLinkUtility.TryStoreOverflowExternal(wearer, partner, kind, left, source);
                 if (left <= 0.0001f)
@@ -145,7 +176,7 @@ public static class PumpExternalConnectionUtility
                     if (bottledFallback != null && !bottledFallback.Destroyed) bottledFallback.Destroy();
                     return true;
                 }
-                // 对方膀胱已满且无处可存：暂停送入，不停泵、不漏地
+                // 对方腔体已满且无处可存：暂停送入，不停泵、不漏地
                 unrouted = left;
                 return true;
             }

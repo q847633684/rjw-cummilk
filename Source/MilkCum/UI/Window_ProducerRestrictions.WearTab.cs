@@ -130,8 +130,11 @@ public partial class Window_ProducerRestrictions
             y = fc.yMax + 8f;
         }
 
-        // 3. 同化进度总卡
-        Rect ac = new(0f, y, w, 68f);
+        // 3. 同化进度总卡（含两档互绑状态与升级提示）
+        bool hasTierBadge = s.MutualTier != LatexMutualTier.None;
+        bool hasNextHint = !s.MutualNextStepHint.NullOrEmpty();
+        float acH = 68f + (hasTierBadge ? 22f : 0f) + (hasNextHint ? 18f : 0f);
+        Rect ac = new(0f, y, w, acH);
         UiFlowLayout.DrawBox(ac, UiFlowLayout.ColCardBg, UiFlowLayout.ColCardBorder);
         UiFlowLayout.DrawMiniBar(new Rect(ac.x + 8f, ac.y + 8f, ac.width - 16f, 20f),
             s.AssimProgress, UiFlowLayout.DetailPurple,
@@ -142,6 +145,24 @@ public partial class Window_ProducerRestrictions
         string assimNote = s.WearAssimDetail.NullOrEmpty() ? (s.WearLeft ?? "-") : s.WearAssimDetail.Split('\n')[0];
         Widgets.Label(new Rect(ac.x + 8f, ac.y + 34f, ac.width - 16f, 28f), assimNote);
         GUI.color = Color.white;
+        float ay = ac.y + 64f;
+        if (hasTierBadge)
+        {
+            string tierLab = s.MutualTier == LatexMutualTier.NeuralResonance
+                ? "MilkCum.MutualTierNeural".Translate()
+                : "MilkCum.MutualTierPhysical".Translate();
+            Color tierCol = s.MutualTier == LatexMutualTier.NeuralResonance ? UiFlowLayout.DetailPurple : UiFlowLayout.DetailGold;
+            string pillText = tierLab + (s.MutualPartnerLabel.NullOrEmpty() ? "" : " · " + s.MutualPartnerLabel);
+            float pw = Mathf.Max(110f, Text.CalcSize(pillText).x + 16f);
+            UiFlowLayout.DrawPill(new Rect(ac.x + 8f, ay, pw, 18f), pillText, tierCol);
+            ay += 22f;
+        }
+        if (hasNextHint)
+        {
+            GUI.color = UiFlowLayout.DetailKey;
+            Widgets.Label(new Rect(ac.x + 8f, ay, ac.width - 16f, 18f), s.MutualNextStepHint);
+            GUI.color = Color.white;
+        }
         y = ac.yMax + 8f;
 
         // 4. 无菌袋管理卡（全弹窗唯一高低挂切换，流式布局防重叠）
