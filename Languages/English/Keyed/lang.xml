@@ -37,9 +37,6 @@
     <MilkCum.SectionDesc_DBH>When Dubs Bad Hygiene is installed, choose whether mastitis/clog hygiene risk uses DBH's Hygiene need (pawn hygiene bar) or vanilla room cleanliness. Checked = DBH; unchecked = room cleanliness.</MilkCum.SectionDesc_DBH>
     <MilkCum.SectionDesc_ToleranceOverflow>Whether tolerance affects milk efficiency and the impact exponent; which filth def spawns when pool overflows; whether milking AI prefers fuller targets. Reference line shows pool model baselines.</MilkCum.SectionDesc_ToleranceOverflow>
     <MilkCum.SectionDesc_IdentityAndMenu>Controls whether right-clicking a pawn of each type shows "Give prolactin", "Breastfeed/suckle", etc. in the float menu. Check by target identity (mechanoid/colonist/slave/prisoner/animal/misc) to reduce clutter.</MilkCum.SectionDesc_IdentityAndMenu>
-    <MilkCum.LifeStageBaby>Bb</MilkCum.LifeStageBaby>
-    <MilkCum.LifeStageChild>Ch</MilkCum.LifeStageChild>
-    <MilkCum.LifeStageAdult>Ad</MilkCum.LifeStageAdult>
     <MilkCum.Milk_CanBeFedTip>Allow this pawn to be auto-fed milk by others when hungry.</MilkCum.Milk_CanBeFedTip>
     <MilkCum.SectionDesc_RJW>Active when rim.job.world (RJW) is enabled. Controls lactation–breast size, sex need, post-nursing satisfaction, fertility, sex description, and post-sex milk pool boost.</MilkCum.SectionDesc_RJW>
     <MilkCum.SectionDesc_BreastPool>The first option "Lactating enlarges RJW breasts" controls left/right pool capacity and flow source (on = RJW breast data; off = if breasts exist, symmetric 0.5+0.5 pools with flow×1). Below: capacity coefficient, flow multiplier, remaining days, lactation efficiency and gain.</MilkCum.SectionDesc_BreastPool>
@@ -67,26 +64,11 @@
     <MilkCum.BreastSideTipNotLactating>Not lactating.</MilkCum.BreastSideTipNotLactating>
     <MilkCum.BreastSideTipMastitisHere>Mastitis is affecting this side.</MilkCum.BreastSideTipMastitisHere>
     <MilkCum.RiskHasMastitisSide>Has mastitis ({0})</MilkCum.RiskHasMastitisSide>
-    <MilkCum.ProducerRestrictionsTitle>{0} — fluid access</MilkCum.ProducerRestrictionsTitle>
     <MilkCum.WhoCanSuckleFromMe>Who may suckle from this producer.</MilkCum.WhoCanSuckleFromMe>
-    <MilkCum.WhoCanSuckleFromMeDefault>First open pre-fills children and partner on suckle only; clearing does not auto-refill. Hand/machine/eat are never pre-filled. Candidates follow Settings → Breastfeed for suckle.</MilkCum.WhoCanSuckleFromMeDefault>
     <MilkCum.PreferBreastfeedSide>Prefer nursing side</MilkCum.PreferBreastfeedSide>
-    <MilkCum.PreferBreastfeedSideTip>When both sides are about equally full, nursing and adult suckling prefer this side. Not a lock. Auto milking still prefers healthy pairs.</MilkCum.PreferBreastfeedSideTip>
     <MilkCum.PreferMilkSide>Prefer milking side</MilkCum.PreferMilkSide>
-    <MilkCum.PreferMilkSideTip>When both sides are about equally full, player-ordered milking prefers this side. Auto milking jobs still prefer healthy pairs first.</MilkCum.PreferMilkSideTip>
-    <MilkCum.SidePrefAuto>Auto</MilkCum.SidePrefAuto>
-    <MilkCum.SidePrefLeft>Left</MilkCum.SidePrefLeft>
-    <MilkCum.SidePrefRight>Right</MilkCum.SidePrefRight>
     <MilkCum.TipFertilityLactating>Fertility while lactating: {0}</MilkCum.TipFertilityLactating>
     <MilkCum.PreferPair>Prefer breast pair</MilkCum.PreferPair>
-    <MilkCum.PreferPairTip>When multiple pairs exist, milking prefers this pair first (not a lock). Auto still prefers healthy pairs.</MilkCum.PreferPairTip>
-    <MilkCum.PreferPairN>Pair {0}</MilkCum.PreferPairN>
-    <MilkCum.GentleSideWean>Gentle side wean</MilkCum.GentleSideWean>
-    <MilkCum.GentleSideWeanTip>Start gentle weaning on one side (flow down for recovery, e.g. inflamed side). Other side keeps producing. Cancel restores that side's flow factor.</MilkCum.GentleSideWeanTip>
-    <MilkCum.GentleSideWeanLeft>Wean left</MilkCum.GentleSideWeanLeft>
-    <MilkCum.GentleSideWeanRight>Wean right</MilkCum.GentleSideWeanRight>
-    <MilkCum.GentleSideWeanCancelLeft>Cancel L ({0})</MilkCum.GentleSideWeanCancelLeft>
-    <MilkCum.GentleSideWeanCancelRight>Cancel R ({0})</MilkCum.GentleSideWeanCancelRight>
     <MilkCum.BreastCareSideRelief>{0} got unilateral relief from breast care.</MilkCum.BreastCareSideRelief>
     <MilkCum.PartnerEmptyAssistMenu>Help empty milk ({0})</MilkCum.PartnerEmptyAssistMenu>
     <MilkCum.PartnerEmptyAssistDone>{0} helped {1} empty their milk.</MilkCum.PartnerEmptyAssistDone>
@@ -100,14 +82,7 @@
     <MilkCum.RestrictSelfMachineLockedTip>Locked breast pump sealed off and no matching Holokey: self machine milking unavailable (whitelist kept).</MilkCum.RestrictSelfMachineLockedTip>
     <MilkCum.RestrictSelfMachineKeyTip>Matching Holokey held: can unlock for self machine milking.</MilkCum.RestrictSelfMachineKeyTip>
     <MilkCum.RestrictOtherNoKeyTip>Target breasts are locked; this pawn has no matching Holokey.</MilkCum.RestrictOtherNoKeyTip>
-    <MilkCum.RestrictOtherHasKeyTip>Holds a matching Holokey.</MilkCum.RestrictOtherHasKeyTip>
     <MilkCum.RestrictLockedKeepWhitelistTip>Locked by gear; underlying whitelist entry is kept.</MilkCum.RestrictLockedKeepWhitelistTip>
-    <MilkCum.RestrictUnifiedHintShort>Suckle / hand / machine / eat (eat empty=self only). Hover for details.</MilkCum.RestrictUnifiedHintShort>
-    <MilkCum.RestrictUnifiedHintCumShort>Who may eat cum products (empty=self only). Hover for details.</MilkCum.RestrictUnifiedHintCumShort>
-    <MilkCum.RestrictUnifiedHintBothShort>Milk columns + who may eat milk/cum products (empty=self only). Hover for details.</MilkCum.RestrictUnifiedHintBothShort>
-    <MilkCum.RestrictUnifiedHint>Columns: suckle (mouth), hand milk, machine milk, eat products. Eat defaults unchecked (empty = self only); milk and cum share that list. Self hand/machine are the two checks above the table.</MilkCum.RestrictUnifiedHint>
-    <MilkCum.RestrictUnifiedHintCum>Cum products: who may eat them. Default unchecked = self only. Same list field as milk products.</MilkCum.RestrictUnifiedHintCum>
-    <MilkCum.RestrictUnifiedHintBoth>Has breasts and orgasm-fluid genitals: milk columns plus one shared eat list for milk and cum products. Empty = self only.</MilkCum.RestrictUnifiedHintBoth>
     <MilkCum.RestrictColRelation>Relation</MilkCum.RestrictColRelation>
     <MilkCum.RestrictColRelationTip>Kinship to this producer. Infants/children are pre-checked on suckle the first time (not hand/machine/eat).</MilkCum.RestrictColRelationTip>
     <MilkCum.RestrictRelNone>None</MilkCum.RestrictRelNone>
@@ -128,9 +103,6 @@
     <MilkCum.RestrictRoleColonist>colonist</MilkCum.RestrictRoleColonist>
     <MilkCum.RestrictRolePrisoner>prisoner</MilkCum.RestrictRolePrisoner>
     <MilkCum.RestrictRoleSlave>slave</MilkCum.RestrictRoleSlave>
-    <MilkCum.RestrictColSelectAll>Select all (filtered)</MilkCum.RestrictColSelectAll>
-    <MilkCum.RestrictColClearAll>Clear column (filtered)</MilkCum.RestrictColClearAll>
-    <MilkCum.RestrictColBulkTip>Click header: select all / clear this column for current filter rows.</MilkCum.RestrictColBulkTip>
     <MilkCum.RestrictEmpty>No matches. Try another chip or clear search; or enable target types under Settings → Breastfeed.</MilkCum.RestrictEmpty>
     <MilkCum.RestrictColSelfHandShort>H</MilkCum.RestrictColSelfHandShort>
     <MilkCum.RestrictColSelfMachineShort>M</MilkCum.RestrictColSelfMachineShort>
@@ -150,11 +122,8 @@
     <MilkCum.FailPoorMilkForBaby>Poor-quality milk cannot be fed to babies or children.</MilkCum.FailPoorMilkForBaby>
     <MilkCum.FailNoMilkingMachine>No reachable milking bench (only machine milking is allowed for this target).</MilkCum.FailNoMilkingMachine>
     <MilkCum.WhoCanUseMyMilkProducts>Who may eat this producer's milk products.</MilkCum.WhoCanUseMyMilkProducts>
-    <MilkCum.WhoCanUseMyMilkProductsDefault>Default unchecked = self only. Checked humanlikes may eat milk or milk-made food. Animals/mechs are not listed.</MilkCum.WhoCanUseMyMilkProductsDefault>
     <MilkCum.WhoCanUseMyCumProducts>Who may eat this producer's cum products.</MilkCum.WhoCanUseMyCumProducts>
-    <MilkCum.WhoCanUseMyCumProductsDefault>Default unchecked = self only. Checked humanlikes may eat cum products. Shares the milk-products list; no animals/mechs.</MilkCum.WhoCanUseMyCumProductsDefault>
     <MilkCum.WhoCanUseMyBothProducts>Who may eat this producer's milk/cum products.</MilkCum.WhoCanUseMyBothProducts>
-    <MilkCum.WhoCanUseMyBothProductsDefault>Default unchecked = self only. One shared list for milk and cum products. Animals/mechs are not listed.</MilkCum.WhoCanUseMyBothProductsDefault>
     <MilkCum.ProducerRestrictionsHint>Specify window: self hand/machine; others suckle / hand / machine / eat products. Open from the Milk table "Specify" column.</MilkCum.ProducerRestrictionsHint>
     <MilkCum.DrugRoleHint>To enter lactation: Prolactin or Lucilactin. To boost milk output when already lactating: Galactogogues.</MilkCum.DrugRoleHint>
     <MilkCum.AnimalAdultFemaleAlwaysLactating>Animals: adult females always lactating</MilkCum.AnimalAdultFemaleAlwaysLactating>
@@ -356,7 +325,6 @@
     <MilkCum.FullPoolLetterText>{0} has been at full milk pool for over a day; consider milking to avoid discomfort or overflow.</MilkCum.FullPoolLetterText>
     <MilkCum.AlertLactatingButFluidZero>Lactating but breast fluid multiplier is 0 (no milk flow/MilkAmount from those parts). Hydraulic/Lotech implants may be intentional; otherwise use Dev Mode → RJW: Edit parts.</MilkCum.AlertLactatingButFluidZero>
     <!-- 水池模型 hediff 悬停 -->
-    <MilkCum.PoolRemainingDays>Remaining days</MilkCum.PoolRemainingDays>
     <MilkCum.ItemProducer>Producer: {0}</MilkCum.ItemProducer>
     <MilkCum.ItemAllowedConsumersOwnerOnly>Allowed: owner only</MilkCum.ItemAllowedConsumersOwnerOnly>
     <MilkCum.ItemAllowedConsumers>Allowed: {0}</MilkCum.ItemAllowedConsumers>
@@ -410,16 +378,9 @@
     <MilkCum.MilkingStyleDefault>Style: New</MilkCum.MilkingStyleDefault>
     <MilkCum.MilkingStyleClassic>Style: Classic</MilkCum.MilkingStyleClassic>
     <MilkCum.MilkingStyleDesc>Switch between the new and classic milking pump textures.</MilkCum.MilkingStyleDesc>
-    <MilkCum.PortablePumpStored>Pending output (not yet sent): {0}</MilkCum.PortablePumpStored>
-    <MilkCum.PortablePumpStoredBySide>By side: {0}</MilkCum.PortablePumpStoredBySide>
-    <MilkCum.PortablePumpSideL>L {0}</MilkCum.PortablePumpSideL>
-    <MilkCum.PortablePumpSideR>R {0}</MilkCum.PortablePumpSideR>
     <MilkCum.PortablePumpOn>Breast pump: On</MilkCum.PortablePumpOn>
     <MilkCum.PortablePumpOff>Breast pump: Off</MilkCum.PortablePumpOff>
-    <MilkCum.PortablePumpToggleDesc>Toggle wearable pump. Wearer controls it freely (no permission gate). While on it keeps sucking — even empty — to stimulate production. Milk goes to a linked partner, bedside station, or sterile bag when connected; otherwise it is bottled on the ground.</MilkCum.PortablePumpToggleDesc>
-    <MilkCum.PortablePumpLockedToggleDesc>Locked pump: matching Holokey to toggle. On → continuous suck / empty-suck boost. Off → seals breasts (blocks all milking/suckling) with engorgement risk.</MilkCum.PortablePumpLockedToggleDesc>
     <MilkCum.PortablePumpNeedKeyOperator>Needs a selected Holokey holder (or the wearer).</MilkCum.PortablePumpNeedKeyOperator>
-    <MilkCum.PortablePumpToggleDenied>Cannot toggle this pump.</MilkCum.PortablePumpToggleDenied>
     <MilkCum.PortablePumpOffConsequence>Pump off: no drawing — engorgement / mastitis / weaning risk rises.</MilkCum.PortablePumpOffConsequence>
     <MilkCum.PortablePumpLockedOffSeal>Locked pump off: breasts sealed — no milking/suckling until key toggle-on or temp unlock.</MilkCum.PortablePumpLockedOffSeal>
     <MilkCum.PortablePumpEmptySuck>Pumping empty: stimulating let-down and milk production.</MilkCum.PortablePumpEmptySuck>
@@ -428,24 +389,14 @@
     <MilkCum.EngorgedSideRight>right</MilkCum.EngorgedSideRight>
     <MilkCum.EngorgedSideTip>Engorgement is worst on the {0} side.</MilkCum.EngorgedSideTip>
     <MilkCum.EngorgedSideTipPair>Engorgement is worst on the {0} side (pair {1}).</MilkCum.EngorgedSideTipPair>
-    <MilkCum.PortableCumPumpStored>Pending output (not yet sent): {0}</MilkCum.PortableCumPumpStored>
     <MilkCum.PortableCumPumpOn>Cum pump: On</MilkCum.PortableCumPumpOn>
     <MilkCum.PortableCumPumpOff>Cum pump: Off</MilkCum.PortableCumPumpOff>
-    <MilkCum.PortableCumPumpToggleDesc>Toggle wearable cum pump. Wearer controls it freely (no permission gate). While on it draws penile cum and routes it to a linked partner, bedside station, or sterile bag when connected; otherwise it spills.</MilkCum.PortableCumPumpToggleDesc>
-    <MilkCum.PortableCumPumpLockedToggleDesc>Locked cum pump: matching Holokey to toggle. On → draws penile cum. Off → sealed like a chastity belt; Holokey can temp-unlock for access without turning the pump on.</MilkCum.PortableCumPumpLockedToggleDesc>
-    <MilkCum.PortableCumPumpNeedKeyOperator>Needs a selected Holokey holder (or the wearer).</MilkCum.PortableCumPumpNeedKeyOperator>
-    <MilkCum.PortableCumPumpToggleDenied>Cannot toggle this cum pump.</MilkCum.PortableCumPumpToggleDenied>
     <MilkCum.PortableCumPumpOffConsequence>Cum pump off: no draw — fluid builds until orgasm.</MilkCum.PortableCumPumpOffConsequence>
     <MilkCum.PortableCumPumpLockedOffSeal>Locked cum pump off: genitals sealed (same as chastity belt) — Holokey can temp-unlock, or toggle pump on.</MilkCum.PortableCumPumpLockedOffSeal>
     <MilkCum.PortableCumPumpEmptySuck>Pumping empty: no penile cum to draw.</MilkCum.PortableCumPumpEmptySuck>
     <MilkCum.PortableCumPumpBlockedByChastity>Blocked by another genital chastity device.</MilkCum.PortableCumPumpBlockedByChastity>
-    <MilkCum.PortableVaginaPumpStored>Pending output (not yet sent): {0}</MilkCum.PortableVaginaPumpStored>
     <MilkCum.PortableVaginaPumpOn>Vagina pump: On</MilkCum.PortableVaginaPumpOn>
     <MilkCum.PortableVaginaPumpOff>Vagina pump: Off</MilkCum.PortableVaginaPumpOff>
-    <MilkCum.PortableVaginaPumpToggleDesc>Toggle wearable vagina pump. Wearer controls it freely (no permission gate). While on it drains vaginal GirlCum and routes it to a linked partner, bedside station, or sterile bag when connected; otherwise it spills.</MilkCum.PortableVaginaPumpToggleDesc>
-    <MilkCum.PortableVaginaPumpLockedToggleDesc>Locked vagina pump: matching Holokey to toggle. On → drains GirlCum. Off → sealed like a chastity belt; Holokey can temp-unlock for access without turning the pump on.</MilkCum.PortableVaginaPumpLockedToggleDesc>
-    <MilkCum.PortableVaginaPumpNeedKeyOperator>Needs a selected Holokey holder (or the wearer).</MilkCum.PortableVaginaPumpNeedKeyOperator>
-    <MilkCum.PortableVaginaPumpToggleDenied>Cannot toggle this vagina pump.</MilkCum.PortableVaginaPumpToggleDenied>
     <MilkCum.PortableVaginaPumpOffConsequence>Vagina pump off: no draw — fluid builds until orgasm or leak.</MilkCum.PortableVaginaPumpOffConsequence>
     <MilkCum.PortableVaginaPumpLockedOffSeal>Locked vagina pump off: genitals sealed (same as chastity belt) — Holokey can temp-unlock, or toggle pump on.</MilkCum.PortableVaginaPumpLockedOffSeal>
     <MilkCum.PortableVaginaPumpEmptySuck>Pumping empty: no GirlCum to drain.</MilkCum.PortableVaginaPumpEmptySuck>
@@ -454,9 +405,6 @@
     <MilkCum.PortableGenitalPumpModeForced>Mode: Forced (0.5h/orgasm, ignores Drained)</MilkCum.PortableGenitalPumpModeForced>
     <MilkCum.PortableGenitalPumpStimProgress>Stimulation: {0}</MilkCum.PortableGenitalPumpStimProgress>
     <MilkCum.PortableGenitalPumpPausedDrained>Paused: Drained ≥ 55% (protects vitality; switch to Forced on locked pump to override).</MilkCum.PortableGenitalPumpPausedDrained>
-    <MilkCum.PortableGenitalPumpForcedOn>Forced milking: On</MilkCum.PortableGenitalPumpForcedOn>
-    <MilkCum.PortableGenitalPumpForcedOff>Forced milking: Off</MilkCum.PortableGenitalPumpForcedOff>
-    <MilkCum.PortableGenitalPumpForcedDesc>Locked pump only (matching Holokey required). Triggers orgasms every 0.5h instead of 1h and ignores the Drained ≥ 55% pause threshold, at the cost of extra rest/food drain and fatigue penalties.</MilkCum.PortableGenitalPumpForcedDesc>
     <!-- Four-part genital states -->
     <MilkCum.GenitalFluidUnknown>unknown</MilkCum.GenitalFluidUnknown>
     <MilkCum.GenitalTestes.Vitality>Sperm vitality: {0}</MilkCum.GenitalTestes.Vitality>
@@ -561,35 +509,15 @@
     <MilkCum.SiblingBond.GuardJealousy>{0} resents {1} meddling with their sibling-partner.</MilkCum.SiblingBond.GuardJealousy>
     <MilkCum.FluidAccessKeyholderKin>{0} ({1} holds keys)</MilkCum.FluidAccessKeyholderKin>
     <!-- Nano Bodysuit &amp; Keyholder Menu -->
-    <MilkCum.NanoWardrobeGizmo>Adjust nano suit</MilkCum.NanoWardrobeGizmo>
-    <MilkCum.NanoWardrobeGizmoDesc>Open the nano suit control menu (only shown while unlocked). When locked, use the fluid permissions window.</MilkCum.NanoWardrobeGizmoDesc>
-    <MilkCum.NanoRightClickControl>Adjust {0}'s nano suit...</MilkCum.NanoRightClickControl>
-    <MilkCum.NanoRightClickRemote>Remote control {0}...</MilkCum.NanoRightClickRemote>
-    <MilkCum.NanoRightClickPump>Adjust {0}'s {1}...</MilkCum.NanoRightClickPump>
-    <MilkCum.NanoRightClickRemotePump>Remote control {0}'s {1}...</MilkCum.NanoRightClickRemotePump>
     <MilkCum.NanoUnreachable>unreachable</MilkCum.NanoUnreachable>
-    <MilkCum.NanoMenuBody>Body morph ({0})...</MilkCum.NanoMenuBody>
-    <MilkCum.NanoMenuHood>Hood morph ({0})...</MilkCum.NanoMenuHood>
-    <MilkCum.NanoMenuBreasts>Breasts...</MilkCum.NanoMenuBreasts>
-    <MilkCum.NanoMenuGenitals>Genitals...</MilkCum.NanoMenuGenitals>
     <MilkCum.NanoStyleBase>base</MilkCum.NanoStyleBase>
     <MilkCum.NanoStyleTransparent>transparent</MilkCum.NanoStyleTransparent>
     <MilkCum.NanoStyleObsidian>obsidian</MilkCum.NanoStyleObsidian>
     <MilkCum.NanoStyleInvisible>invisible</MilkCum.NanoStyleInvisible>
-    <MilkCum.NanoLockToggleToUnlock>{0}: locked → unlock</MilkCum.NanoLockToggleToUnlock>
-    <MilkCum.NanoLockToggleToLock>{0}: unlocked → lock</MilkCum.NanoLockToggleToLock>
     <MilkCum.NanoBreastsLock>Breast lock</MilkCum.NanoBreastsLock>
     <MilkCum.NanoGenitalsLock>Genital lock</MilkCum.NanoGenitalsLock>
-    <MilkCum.NanoOpeningToOpen>Opening: open</MilkCum.NanoOpeningToOpen>
-    <MilkCum.NanoOpeningToClose>Opening: close</MilkCum.NanoOpeningToClose>
     <MilkCum.NanoPumpBasic>basic</MilkCum.NanoPumpBasic>
     <MilkCum.NanoPumpForced>forced</MilkCum.NanoPumpForced>
-    <MilkCum.NanoMenuBreastPump>Breast pump ({0})...</MilkCum.NanoMenuBreastPump>
-    <MilkCum.NanoMenuCumPump>Cum pump ({0})...</MilkCum.NanoMenuCumPump>
-    <MilkCum.NanoMenuVaginaPump>Vagina pump ({0})...</MilkCum.NanoMenuVaginaPump>
-    <MilkCum.NanoMenuGenitalPump>Cum/vagina pump ({0})...</MilkCum.NanoMenuGenitalPump>
-    <MilkCum.NanoPlugWearToRemove>Anal plug: worn → remove</MilkCum.NanoPlugWearToRemove>
-    <MilkCum.NanoPlugRemoveToWear>Anal plug: removed → wear</MilkCum.NanoPlugRemoveToWear>
   <MilkCum.NanoPlugWearBtn>Anal plug: wear</MilkCum.NanoPlugWearBtn>
   <MilkCum.NanoPlugRemoveBtn>Anal plug: remove</MilkCum.NanoPlugRemoveBtn>
     <MilkCum.NanoSlitBreasts>Nipple opening</MilkCum.NanoSlitBreasts>
@@ -597,13 +525,11 @@
     <MilkCum.NanoSlitAnus>Anus</MilkCum.NanoSlitAnus>
   <MilkCum.NanoSlitUrethra>Urethral opening</MilkCum.NanoSlitUrethra>
     <MilkCum.NanoOpeningsInspect>Open slits: {0}</MilkCum.NanoOpeningsInspect>
-    <MilkCum.NanoStateOn>on</MilkCum.NanoStateOn>
     <MilkCum.NanoStateOff>off</MilkCum.NanoStateOff>
     <!-- Compact tips (lactating / food need) -->
     <MilkCum.TipFlow>Flow: {0} / day</MilkCum.TipFlow>
     <MilkCum.TipFlowFull>Flow: 0 (full)</MilkCum.TipFlowFull>
     <MilkCum.TipFlowFullReabsorb>Flow: 0 (full) · reabsorb +{0}/day</MilkCum.TipFlowFullReabsorb>
-    <MilkCum.TipHungerFilling>Hunger: −{0}/day (filling) · ≈{1} nutrition per full cycle</MilkCum.TipHungerFilling>
     <MilkCum.TipHungerFull>Hunger: 0 (both stores full) · ≈{0} nutrition per full cycle</MilkCum.TipHungerFull>
     <MilkCum.TipHungerFillOnly>≈ {0} nutrition per full cycle</MilkCum.TipHungerFillOnly>
     <MilkCum.TipHungerResident>Hunger (resident): −{0}/day</MilkCum.TipHungerResident>
@@ -643,7 +569,6 @@
     <MilkCum.TipModGonadz>Estrogen</MilkCum.TipModGonadz>
     <MilkCum.TipModEnvironment>Environment</MilkCum.TipModEnvironment>
     <MilkCum.TipModItem>{0}×{1}</MilkCum.TipModItem>
-    <MilkCum.FoodTipLactationCompactFilling>Lactation hunger −{0}/day (filling) · ≈{1} nutrition per full cycle</MilkCum.FoodTipLactationCompactFilling>
     <MilkCum.FoodTipLactationCompactFull>Lactation hunger 0 (both stores full) · ≈{0} nutrition per full cycle</MilkCum.FoodTipLactationCompactFull>
     <MilkCum.FoodTipLactationCompactIdle>Lactation · ≈{0} nutrition per full cycle</MilkCum.FoodTipLactationCompactIdle>
     <MilkCum.FoodTipLactationReabsorbShort>reabsorb +{0}/day</MilkCum.FoodTipLactationReabsorbShort>
@@ -698,7 +623,6 @@
     <SomeonesRoom>{PAWN_labelShort}'s {1}</SomeonesRoom>
     <Fluid_Multiplier_Zero>Fluid multiplier is zero</Fluid_Multiplier_Zero>
     <!-- Keyed fallback when HediffDef.description empty (DefInjected usually supplies it) -->
-    <MilkCum_Prolactin_Tolerance.description>Developing tolerance to Prolactin. Reduces drug effect and increases daily lactation severity decay; tolerance recovers after stopping the drug. At high tolerance (≥75%), long-term use may risk kidney damage (~once per 180 days on average).</MilkCum_Prolactin_Tolerance.description>
     <LactatingStoppedBecauseHungry>Stopped producing milk due to malnutrition.</LactatingStoppedBecauseHungry>
     <!-- Chinese kinship labels (values stay Chinese; used when Simplified/Traditional active or force setting on) -->
     <MilkCum.ForceChineseKinshipLabels>Force Chinese kinship labels</MilkCum.ForceChineseKinshipLabels>
@@ -927,32 +851,15 @@
     <MilkCum.NanoLocked>locked</MilkCum.NanoLocked>
     <MilkCum.NanoUnlocked>unlocked</MilkCum.NanoUnlocked>
     <MilkCum.NanoBodyForm>Body: {0}</MilkCum.NanoBodyForm>
-    <MilkCum.NanoBodyFormDesc>Cycle retracted, sealed suit, robe, and harness.</MilkCum.NanoBodyFormDesc>
     <MilkCum.NanoHoodForm>Hood: {0}</MilkCum.NanoHoodForm>
-    <MilkCum.NanoHoodFormDesc>Cycle no hood, hood, cat hood, and open-mouth hood.</MilkCum.NanoHoodFormDesc>
-    <MilkCum.NanoTransparentMode>Transparent mode</MilkCum.NanoTransparentMode>
-    <MilkCum.NanoTransparentModeDesc>Switch between glossy obsidian and optical translucent appearances across all body and hood forms.</MilkCum.NanoTransparentModeDesc>
-    <MilkCum.NanoAppearanceInspect>Appearance: {0}</MilkCum.NanoAppearanceInspect>
-    <MilkCum.NanoAppearanceOpaque>obsidian</MilkCum.NanoAppearanceOpaque>
-    <MilkCum.NanoAppearanceTransparent>optical transparent</MilkCum.NanoAppearanceTransparent>
-    <MilkCum.NanoRemoteToggleTransparent>Appearance: switch to {0}</MilkCum.NanoRemoteToggleTransparent>
-    <MilkCum.NanoBodyLock>Body lock</MilkCum.NanoBodyLock>
     <MilkCum.NanoHoodLock>Hood lock</MilkCum.NanoHoodLock>
-    <MilkCum.NanoLockDesc>Lock or unlock this side. A matching Holokey is required.</MilkCum.NanoLockDesc>
-    <MilkCum.NanoSuitNeedKey>This nano suit side is locked. A matching Holokey is required.</MilkCum.NanoSuitNeedKey>
-    <MilkCum.NanoSuitUnlockFirst>Unlock this nano suit side before changing its form.</MilkCum.NanoSuitUnlockFirst>
-    <MilkCum.NanoSuitUnlockedByKey>{0} hololock opened. The suit stays on.</MilkCum.NanoSuitUnlockedByKey>
     <MilkCum.NanoSuitBodyLocked>The nano suit is sealed and the body form is locked.</MilkCum.NanoSuitBodyLocked>
     <MilkCum.NanoMouthLockedAlert>Nano hood locked and hungry</MilkCum.NanoMouthLockedAlert>
     <MilkCum.NanoMouthLockedAlertDesc>A colonist is hungry while the nano hood covers the mouth and that hood is locked. Unlock the hood or feed them.</MilkCum.NanoMouthLockedAlertDesc>
     <MilkCum.Lock.InspectEngraving>Engraving: {0}</MilkCum.Lock.InspectEngraving>
     <MilkCum.Lock.InspectKey>Crypto key: {0}</MilkCum.Lock.InspectKey>
-    <MilkCum.Lock.InstallLockGizmo>Fit hololock</MilkCum.Lock.InstallLockGizmo>
-    <MilkCum.Lock.InstallLockGizmoDesc>Consume 1 Hololock to lock {0} in place (preserving quality, HP, color, and form) and mint a unique new key.</MilkCum.Lock.InstallLockGizmoDesc>
     <MilkCum.Lock.InstallLockOption>Fit hololock on {0}</MilkCum.Lock.InstallLockOption>
     <MilkCum.Lock.InstallLockTargetOption>Fit hololock on {1}'s {0}</MilkCum.Lock.InstallLockTargetOption>
-    <MilkCum.Lock.UnlockGizmo>Unlock hololock</MilkCum.Lock.UnlockGizmo>
-    <MilkCum.Lock.UnlockGizmoDesc>Use the unique key ("{1}") to unlock {0}, consuming the key and refunding 1 clean Hololock (keeping it worn).</MilkCum.Lock.UnlockGizmoDesc>
     <MilkCum.Lock.UnlockOption>Unlock {0} (keep worn)</MilkCum.Lock.UnlockOption>
     <MilkCum.Lock.UnlockAndRemoveOption>Unlock and remove {0}</MilkCum.Lock.UnlockAndRemoveOption>
     <MilkCum.Lock.LockedWithKey>Locked {0} ("{1}") and spawned 1 matching Holokey.</MilkCum.Lock.LockedWithKey>
@@ -1004,12 +911,6 @@
     <MilkCum.LatexAssim.PartProgress>Layer {1} assimilation progress: {0}</MilkCum.LatexAssim.PartProgress>
     <MilkCum.LatexAssim.CoatingTooltip>Coated over an existing bionic, archotech, or implant part without overwriting its stats.</MilkCum.LatexAssim.CoatingTooltip>
     <MilkCum.LatexAssim.CleanseComplete>Cleansing surgery complete: removed {1} unfinalized living latex part(s) from {0}.</MilkCum.LatexAssim.CleanseComplete>
-    <MilkCum.LatexAssim.RemotePump>Remote pump toggle</MilkCum.LatexAssim.RemotePump>
-    <MilkCum.LatexAssim.RemotePumpDesc>Remotely toggle all portable breast/genital pumps worn by {0} via the producer's neural brain key.</MilkCum.LatexAssim.RemotePumpDesc>
-    <MilkCum.LatexAssim.RemoteNanoForm>Remote nanosuit form</MilkCum.LatexAssim.RemoteNanoForm>
-    <MilkCum.LatexAssim.RemoteNanoFormDesc>Remotely switch {0}'s nano bodysuit body and hood forms via the producer's neural brain key.</MilkCum.LatexAssim.RemoteNanoFormDesc>
-    <MilkCum.LatexAssim.RemoteStandby>Remote standby</MilkCum.LatexAssim.RemoteStandby>
-    <MilkCum.LatexAssim.RemoteStandbyDesc>Remotely toggle {0} into low-metabolism compliant standby hibernation via the producer's neural brain key.</MilkCum.LatexAssim.RemoteStandbyDesc>
     <MilkCum.LatexAssim.TipLayerBreakdown>Layers: L1 Skin {0} · L2 Limbs/Organs/Extremities {1} · L3 Viscera {2} · L4 Bones/Spine {3} · L5 Brain {4}</MilkCum.LatexAssim.TipLayerBreakdown>
     <MilkCum.LatexAssim.TipBoneExtremityCount>Bones &amp; extremities finalized: {0} / {1}</MilkCum.LatexAssim.TipBoneExtremityCount>
     <MilkCum.LatexAssim.TipCoatedOrgans>Coated bionic/implant organs: {0}</MilkCum.LatexAssim.TipCoatedOrgans>
@@ -1044,11 +945,6 @@
   <MilkCum.FluidAccessLockedTip>🔒 Locked or sealed on chest / groin / catheter / anus / hood.</MilkCum.FluidAccessLockedTip>
   <MilkCum.FluidAccessGizmo>Fluid access</MilkCum.FluidAccessGizmo>
   <MilkCum.FluidAccessGizmoTip>Open fluid-access permissions for this mechanoid or contained entity.</MilkCum.FluidAccessGizmoTip>
-  <MilkCum.FluidAccessInfoProduct>Product</MilkCum.FluidAccessInfoProduct>
-  <MilkCum.FluidAccessInfoLactating>Lactating</MilkCum.FluidAccessInfoLactating>
-  <MilkCum.FluidAccessInfoFullness>Fullness</MilkCum.FluidAccessInfoFullness>
-  <MilkCum.FluidAccessInfoDays>Days left</MilkCum.FluidAccessInfoDays>
-  <MilkCum.FluidAccessInfoDose>Eq. dose</MilkCum.FluidAccessInfoDose>
   <MilkCum.FluidAccessSelfCanBeFed>Can be fed</MilkCum.FluidAccessSelfCanBeFed>
   <MilkCum.MilkFullnessColumnTipProduct>Milk type: {0}</MilkCum.MilkFullnessColumnTipProduct>
   <MilkCum.MilkFullnessColumnTipDays>Days left: {0}</MilkCum.MilkFullnessColumnTipDays>
@@ -1082,55 +978,35 @@
   <MilkCum.FluidAccessMutual>⇄ Bound: {0}</MilkCum.FluidAccessMutual>
   <MilkCum.FluidAccessFullyLatex>Living latex entity</MilkCum.FluidAccessFullyLatex>
   <MilkCum.FluidAccessFullyLatexBadge>Living latex · 100%</MilkCum.FluidAccessFullyLatexBadge>
-  <MilkCum.FluidAccessWearStripTip>Click to expand wear &amp; assimilation controls (body/hood form &amp; style).</MilkCum.FluidAccessWearStripTip>
-  <MilkCum.FluidAccessCardTip>Click {0} card to expand details and switch the permission table.</MilkCum.FluidAccessCardTip>
-  <MilkCum.FluidAccessDetailCollapsed>Click a part card or the wear strip above to expand details.</MilkCum.FluidAccessDetailCollapsed>
   <MilkCum.FluidAccessWearPanelTitle>Wear &amp; assimilation</MilkCum.FluidAccessWearPanelTitle>
-  <MilkCum.FluidAccessWearNoPermHint>Wear panel does not show breast permissions. Click the selected part card again to return to the overview.</MilkCum.FluidAccessWearNoPermHint>
-  <MilkCum.FluidAccessWearNoNano>No nano bodysuit worn — form controls unavailable.</MilkCum.FluidAccessWearNoNano>
   <MilkCum.FluidAccessBodyForm>Body form</MilkCum.FluidAccessBodyForm>
   <MilkCum.FluidAccessBodyStyle>Body style</MilkCum.FluidAccessBodyStyle>
   <MilkCum.FluidAccessHoodForm>Hood form</MilkCum.FluidAccessHoodForm>
   <MilkCum.FluidAccessHoodStyle>Hood style</MilkCum.FluidAccessHoodStyle>
-  <MilkCum.FluidAccessShowAllPerms>Show all permissions</MilkCum.FluidAccessShowAllPerms>
   <MilkCum.FluidAccessNotLactating>Not lactating</MilkCum.FluidAccessNotLactating>
   <MilkCum.FluidAccessCapsuleIdle>Idle</MilkCum.FluidAccessCapsuleIdle>
-  <MilkCum.FluidAccessCapsuleLocked>Locked</MilkCum.FluidAccessCapsuleLocked>
   <MilkCum.FluidAccessCapsuleUnlocked>Unlocked</MilkCum.FluidAccessCapsuleUnlocked>
-  <MilkCum.FluidAccessCapsuleOpen>Open</MilkCum.FluidAccessCapsuleOpen>
   <MilkCum.FluidAccessAssimDone>Assimilated</MilkCum.FluidAccessAssimDone>
   <MilkCum.FluidAccessAssimDoing>Assimilating</MilkCum.FluidAccessAssimDoing>
   <MilkCum.FluidAccessAssimDoing.WithProgress>Assimilating {0}</MilkCum.FluidAccessAssimDoing.WithProgress>
   <MilkCum.FluidAccessBladderDeviceDefault.WithRows>{0}{1}</MilkCum.FluidAccessBladderDeviceDefault.WithRows>
   <MilkCum.FluidAccessDeviceNone.WithRows>{0}{1}</MilkCum.FluidAccessDeviceNone.WithRows>
   <MilkCum.FluidAccessLockedTip.WithBody>{0}\n{1}</MilkCum.FluidAccessLockedTip.WithBody>
-  <MilkCum.NanoHoodLock.State>{0}: {1}</MilkCum.NanoHoodLock.State>
   <MilkCum.NanoOpenFluidAccessUnreachable>{0} ({1})</MilkCum.NanoOpenFluidAccessUnreachable>
   <MilkCum.ModName.SettingsLoadError>{0}: {1}</MilkCum.ModName.SettingsLoadError>
   <MilkCum.FluidAccessAssimNone>Not assimilated</MilkCum.FluidAccessAssimNone>
   <MilkCum.FluidAccessLockedShort>Locked</MilkCum.FluidAccessLockedShort>
-  <MilkCum.FluidAccessUnlockedShort>Unlocked</MilkCum.FluidAccessUnlockedShort>
   <MilkCum.FluidAccessBreastPumpOn>Breast pump on ({0})</MilkCum.FluidAccessBreastPumpOn>
   <MilkCum.FluidAccessBreastPumpToOff>Breast pump: off</MilkCum.FluidAccessBreastPumpToOff>
   <MilkCum.FluidAccessGenitalPumpOn>Genital pump on ({0})</MilkCum.FluidAccessGenitalPumpOn>
-  <MilkCum.FluidAccessGenitalPumpToOff>Genital pump: off</MilkCum.FluidAccessGenitalPumpToOff>
   <MilkCum.FluidAccessPumpBasic>Basic</MilkCum.FluidAccessPumpBasic>
   <MilkCum.FluidAccessPumpForced>Forced</MilkCum.FluidAccessPumpForced>
-  <MilkCum.FluidAccessPumpOnBtn>Pump on</MilkCum.FluidAccessPumpOnBtn>
-  <MilkCum.FluidAccessPumpOffBtn>Pump off</MilkCum.FluidAccessPumpOffBtn>
   <MilkCum.FluidAccessCtrlLocked>Locked</MilkCum.FluidAccessCtrlLocked>
   <MilkCum.FluidAccessCtrlUnlocked>Unlocked</MilkCum.FluidAccessCtrlUnlocked>
-  <MilkCum.FluidAccessRemoteReady>Assimilated · remote OK</MilkCum.FluidAccessRemoteReady>
-  <MilkCum.FluidAccessRemoteNeed>Assim {0}% · need 1.5s approach</MilkCum.FluidAccessRemoteNeed>
   <MilkCum.FluidAccessColHealth>Health</MilkCum.FluidAccessColHealth>
   <MilkCum.FluidAccessColLock>Locks &amp; openings</MilkCum.FluidAccessColLock>
   <MilkCum.FluidAccessColDevice>Devices &amp; effects</MilkCum.FluidAccessColDevice>
-  <MilkCum.FluidAccessHealthPermanent>▸ Permanent</MilkCum.FluidAccessHealthPermanent>
-  <MilkCum.FluidAccessHealthTemp>▸ Temporary</MilkCum.FluidAccessHealthTemp>
   <MilkCum.FluidAccessDeviceNone>No device</MilkCum.FluidAccessDeviceNone>
-  <MilkCum.FluidAccessDeviceBreastPump>Breast pump: {0}</MilkCum.FluidAccessDeviceBreastPump>
-  <MilkCum.FluidAccessDeviceGenitalPump>Genital pump: {0}</MilkCum.FluidAccessDeviceGenitalPump>
-  <MilkCum.FluidAccessDeviceAnalPlug>Anal plug / seal</MilkCum.FluidAccessDeviceAnalPlug>
   <MilkCum.FluidAccessLockKeyProducer>Keyholder / producer: {0} / {1}</MilkCum.FluidAccessLockKeyProducer>
   <MilkCum.FluidAccessLockCover>Covering gear: {0}</MilkCum.FluidAccessLockCover>
   <MilkCum.FluidAccessLockFunc>Part function: {0}</MilkCum.FluidAccessLockFunc>
@@ -1144,21 +1020,13 @@
   <MilkCum.FluidAccessOpenNo>Closed</MilkCum.FluidAccessOpenNo>
   <MilkCum.FluidAccessLockYes>Locked</MilkCum.FluidAccessLockYes>
   <MilkCum.FluidAccessLockNo>Unlocked</MilkCum.FluidAccessLockNo>
-  <MilkCum.FluidAccessNoGenitals>No genital data</MilkCum.FluidAccessNoGenitals>
-  <MilkCum.FluidAccessHasVagina>Vagina / girlcum</MilkCum.FluidAccessHasVagina>
-  <MilkCum.FluidAccessHasPenis>Penis / cum</MilkCum.FluidAccessHasPenis>
   <MilkCum.FluidAccessBladderDefault>Normal · no infusion</MilkCum.FluidAccessBladderDefault>
-  <MilkCum.FluidAccessBladderFooterDefault>No catheter</MilkCum.FluidAccessBladderFooterDefault>
   <MilkCum.FluidAccessBladderHealthDefault>No bladder infusion</MilkCum.FluidAccessBladderHealthDefault>
   <MilkCum.FluidAccessBladderDeviceDefault>No catheter / sterile bag</MilkCum.FluidAccessBladderDeviceDefault>
-  <MilkCum.FluidAccessBladderNoPerm>This part has no permission list: catheter valve, bag swap and hang position are controlled by locks and keyholders.</MilkCum.FluidAccessBladderNoPerm>
-  <MilkCum.FluidAccessAnusNoPerm>This part has no permission list: controlled by anus locks and keyholders; fuck-machine cum injection reads donor-side Eat cum.</MilkCum.FluidAccessAnusNoPerm>
-  <MilkCum.FluidAccessGenitalsNoPermFemale>This part has no separate permission list: portable pussy pump is toggled by the wearer (no list gate); locked pussy pumps or chastity gear require the keyholder.</MilkCum.FluidAccessGenitalsNoPermFemale>
   <MilkCum.FluidAccessAnusClear>Clear</MilkCum.FluidAccessAnusClear>
   <MilkCum.FluidAccessAnusOpen>Open</MilkCum.FluidAccessAnusOpen>
   <MilkCum.FluidAccessAnusPlugged>Plugged / sealed</MilkCum.FluidAccessAnusPlugged>
   <MilkCum.FluidAccessAnusEngorge>Plug engorge {0}</MilkCum.FluidAccessAnusEngorge>
-  <MilkCum.FluidAccessMouthSealedNote>(mouth sealed: preference only)</MilkCum.FluidAccessMouthSealedNote>
   <MilkCum.FluidAccessTagKey>key</MilkCum.FluidAccessTagKey>
 <MilkCum.NanoUrethraLock>Urethra lock</MilkCum.NanoUrethraLock>
   <MilkCum.FluidKindMilk>milk</MilkCum.FluidKindMilk>
@@ -1172,14 +1040,11 @@
   <MilkCum.FluidInfusionStageExtreme>Extreme fullness</MilkCum.FluidInfusionStageExtreme>
   <MilkCum.FluidAccessBladderFill>Fill {0} · {1}</MilkCum.FluidAccessBladderFill>
   <MilkCum.FluidAccessBladderDeviceCatheter>Catheter · {0}</MilkCum.FluidAccessBladderDeviceCatheter>
-  <MilkCum.FluidAccessBladderDeviceBag>Sterile bag: hung on body ({0}) · {1}</MilkCum.FluidAccessBladderDeviceBag>
   <MilkCum.CatheterValveOpenLabel>Valve open</MilkCum.CatheterValveOpenLabel>
   <MilkCum.CatheterValveClosedLabel>Valve closed</MilkCum.CatheterValveClosedLabel>
-  <MilkCum.CatheterValveDesc>Open or close the catheter valve. Hang position chooses drain vs infuse.</MilkCum.CatheterValveDesc>
   <MilkCum.CatheterHangNone>No bag hang</MilkCum.CatheterHangNone>
   <MilkCum.CatheterHangLow>Low</MilkCum.CatheterHangLow>
   <MilkCum.CatheterHangHigh>High</MilkCum.CatheterHangHigh>
-  <MilkCum.CatheterHangDesc>Cycle sterile bag hang: none / low drain / high infuse.</MilkCum.CatheterHangDesc>
   <MilkCum.SterileBagEmpty>Empty sterile bag</MilkCum.SterileBagEmpty>
   <MilkCum.SterileBagInspect>{0} · {1}</MilkCum.SterileBagInspect>
   <MilkCum.SterileBagProducer>Producer: {0}</MilkCum.SterileBagProducer>
@@ -1191,58 +1056,30 @@
   <MilkCum.SterileBagHangOnOther>Hang sterile bag on {0}</MilkCum.SterileBagHangOnOther>
   <MilkCum.SterileBagDetach>Detach sterile bag from {0}</MilkCum.SterileBagDetach>
   <MilkCum.SterileBagLatexProducerHint>Living latex from {0} hanging on {1}.</MilkCum.SterileBagLatexProducerHint>
-  <MilkCum.NanoMenuUrethra>Urethra / catheter</MilkCum.NanoMenuUrethra>
   <MilkCum.PumpExtInterconnect>Interconnect hose</MilkCum.PumpExtInterconnect>
   <MilkCum.PumpExtBedside>Bedside station</MilkCum.PumpExtBedside>
   <MilkCum.PumpExtSterileBag>Sterile bag</MilkCum.PumpExtSterileBag>
   <MilkCum.PumpExtNone>Not connected</MilkCum.PumpExtNone>
-  <MilkCum.PumpExternalLabel>External: {0}</MilkCum.PumpExternalLabel>
   <MilkCum.CatheterLinkActive>Linked · {0}</MilkCum.CatheterLinkActive>
   <MilkCum.CatheterLinkPaused>Auto-link paused</MilkCum.CatheterLinkPaused>
   <MilkCum.CatheterLinkToggle>Auto-link</MilkCum.CatheterLinkToggle>
-  <MilkCum.CatheterLinkToggleTip>When on, mutual-bond partners sharing a bed or indoor room auto-link catheters.</MilkCum.CatheterLinkToggleTip>
   <MilkCum.UrethraLocked>Urethra locked</MilkCum.UrethraLocked>
   <MilkCum.AnusBlocked>Anus blocked</MilkCum.AnusBlocked>
-    <MilkCum.NanoExclusiveGearBlocked>Cannot wear {0} together with {1}. The nano bodysuit already includes built-in pumps and a catheter.</MilkCum.NanoExclusiveGearBlocked>
     <MilkCum.SterileBagInfuseWomb>Infuse womb of {0}</MilkCum.SterileBagInfuseWomb>
     <MilkCum.SterileBagInfuseAnus>Infuse anus of {0}</MilkCum.SterileBagInfuseAnus>
     <MilkCum.SterileBagInfuseBlocked>Cannot infuse: target orifice is locked or blocked.</MilkCum.SterileBagInfuseBlocked>
     <MilkCum.SterileBagInfuseNeedKey>Only a keyholder can infuse while genitals are locked.</MilkCum.SterileBagInfuseNeedKey>
     <MilkCum.SterileBagEmptyNeedFluid>The sterile bag is empty.</MilkCum.SterileBagEmptyNeedFluid>
-  <MilkCum.CatheterHangDetach>Detach</MilkCum.CatheterHangDetach>
-  <MilkCum.BagHangBtn>Hang bag</MilkCum.BagHangBtn>
   <MilkCum.FluidAccessBagDetach>Sterile bag: remove</MilkCum.FluidAccessBagDetach>
-  <MilkCum.FluidAccessBagAttach>Sterile bag: hang</MilkCum.FluidAccessBagAttach>
-  <MilkCum.FluidAccessBreastLockBtn>🔒 Breast lock</MilkCum.FluidAccessBreastLockBtn>
-  <MilkCum.FluidAccessBreastLockUnlock>Breast lock: unlock</MilkCum.FluidAccessBreastLockUnlock>
-  <MilkCum.FluidAccessBreastLockLock>Breast lock: lock</MilkCum.FluidAccessBreastLockLock>
-  <MilkCum.FluidAccessGenitalLockBtn>🔒 Genital lock</MilkCum.FluidAccessGenitalLockBtn>
-  <MilkCum.FluidAccessGenitalLockUnlock>Genital lock: unlock</MilkCum.FluidAccessGenitalLockUnlock>
-  <MilkCum.FluidAccessGenitalLockLock>Genital lock: lock</MilkCum.FluidAccessGenitalLockLock>
-  <MilkCum.FluidAccessAnusLockBtn>🔒 Anus lock</MilkCum.FluidAccessAnusLockBtn>
-  <MilkCum.FluidAccessAnusLockUnlock>Anus lock: unlock</MilkCum.FluidAccessAnusLockUnlock>
-  <MilkCum.FluidAccessAnusLockLock>Anus lock: lock</MilkCum.FluidAccessAnusLockLock>
-  <MilkCum.FluidAccessUrethraLockBtn>🔒 Urethra lock</MilkCum.FluidAccessUrethraLockBtn>
-  <MilkCum.FluidAccessUrethraLockUnlock>Urethra lock: unlock</MilkCum.FluidAccessUrethraLockUnlock>
-  <MilkCum.FluidAccessUrethraLockLock>Urethra lock: lock</MilkCum.FluidAccessUrethraLockLock>
   <MilkCum.FluidAccessBreastPumpOff>Breast pump off</MilkCum.FluidAccessBreastPumpOff>
   <MilkCum.FluidAccessBreastPumpToOn>Breast pump: on</MilkCum.FluidAccessBreastPumpToOn>
   <MilkCum.FluidAccessGenitalPumpOff>Genital pump off</MilkCum.FluidAccessGenitalPumpOff>
-  <MilkCum.FluidAccessGenitalPumpToOn>Genital pump: on</MilkCum.FluidAccessGenitalPumpToOn>
   <MilkCum.FluidAccessElectricMilkingJob>Current job: electric milking pump (powered · milk drops beside the pump)</MilkCum.FluidAccessElectricMilkingJob>
   <MilkCum.RestrictRoleProducer>Producer</MilkCum.RestrictRoleProducer>
-  <MilkCum.RestrictFilterCurrent>Current filter</MilkCum.RestrictFilterCurrent>
   <MilkCum.SterileBagNoneAvailable>No sterile bag available nearby</MilkCum.SterileBagNoneAvailable>
   <MilkCum.RestrictKeyholderClosesOthersTip>While a keyholder exists, other whitelist rows are closed (stored checks kept until the key is gone)</MilkCum.RestrictKeyholderClosesOthersTip>
-  <MilkCum.FluidAccessColWear>Wear &amp; locks</MilkCum.FluidAccessColWear>
-  <MilkCum.FluidAccessColAssim>Assimilation</MilkCum.FluidAccessColAssim>
-  <MilkCum.FluidAccessColControl>Control &amp; effects</MilkCum.FluidAccessColControl>
   <MilkCum.RestrictColConsumeMilk>Drink milk</MilkCum.RestrictColConsumeMilk>
   <MilkCum.RestrictSelfNoKeySuffix>(no key)</MilkCum.RestrictSelfNoKeySuffix>
-  <MilkCum.RoleTagKeyholder>Keyholder</MilkCum.RoleTagKeyholder>
-  <MilkCum.RoleTagProducer>Producer</MilkCum.RoleTagProducer>
-  <MilkCum.FluidAccessFilterBarPrefix>Current filter</MilkCum.FluidAccessFilterBarPrefix>
-  <MilkCum.FluidAccessDetailTitle>{0} details</MilkCum.FluidAccessDetailTitle>
   <MilkCum.FluidAccessScopeBreasts>Breast permissions</MilkCum.FluidAccessScopeBreasts>
   <MilkCum.FluidAccessScopeGenitals>Genital permissions</MilkCum.FluidAccessScopeGenitals>
   <MilkCum.FluidAccessScopeGenitalsSemen>Genitals (Semen)</MilkCum.FluidAccessScopeGenitalsSemen>
@@ -1264,7 +1101,6 @@
   <MilkCum.FluidAccessBuiltinBreastPump>Built-in breast pump</MilkCum.FluidAccessBuiltinBreastPump>
   <MilkCum.FluidAccessBuiltinGenitalPump>Built-in genital pump</MilkCum.FluidAccessBuiltinGenitalPump>
   <MilkCum.FluidAccessBuiltinAnalPlug>Built-in anal plug</MilkCum.FluidAccessBuiltinAnalPlug>
-  <MilkCum.PartLockNeedsMasterLock>Turn on the bodysuit master lock first</MilkCum.PartLockNeedsMasterLock>
   <MilkCum.WearProducerOnly>{0} is producer-hololocked; only its producer {1} may wear or dress it</MilkCum.WearProducerOnly>
   <MilkCum.WearBlockedLockedOldGear>{0} is locked and you have no key, so it cannot be removed to change gear</MilkCum.WearBlockedLockedOldGear>
   <MilkCum.FluidAccessExtLinkPartner>Linked partner: {0}</MilkCum.FluidAccessExtLinkPartner>
@@ -1276,10 +1112,6 @@
   <MilkCum.FluidAccessOpenIndependent>Closed (catheter independent)</MilkCum.FluidAccessOpenIndependent>
   <MilkCum.FluidAccessBuiltinCatheter>Built-in catheter</MilkCum.FluidAccessBuiltinCatheter>
   <MilkCum.FluidAccessBreastTempEngorged>Engorged / breast fullness high</MilkCum.FluidAccessBreastTempEngorged>
-  <MilkCum.FluidAccessTagMutualShort>Mutual: {0}</MilkCum.FluidAccessTagMutualShort>
-  <MilkCum.FluidAccessHealthTotalMax>Total milk / cap: {0} / {1}</MilkCum.FluidAccessHealthTotalMax>
-  <MilkCum.FluidAccessHealthQualityParity>Quality / parity: {0} · #{1}</MilkCum.FluidAccessHealthQualityParity>
-  <MilkCum.FluidAccessHealthParityOnly>Parity: #{0}</MilkCum.FluidAccessHealthParityOnly>
   <MilkCum.FluidAccessHealthLeftRight>Left / right: L {0} · R {1}</MilkCum.FluidAccessHealthLeftRight>
   <MilkCum.FluidAccessHealthPumpStim>Abnormal / stim: pump stimulation active</MilkCum.FluidAccessHealthPumpStim>
   <MilkCum.FluidAccessHealthWombInfuse>Womb infusion: {0} · {1}</MilkCum.FluidAccessHealthWombInfuse>
@@ -1289,33 +1121,12 @@
   <MilkCum.FluidAccessResStrong>Strong</MilkCum.FluidAccessResStrong>
   <MilkCum.FluidAccessResMild>Mild</MilkCum.FluidAccessResMild>
   <MilkCum.FluidAccessResLine>Resonance: {0}</MilkCum.FluidAccessResLine>
-  <MilkCum.FluidAccessMilkFlowLine>Milk flow: {0} / day</MilkCum.FluidAccessMilkFlowLine>
-  <MilkCum.FluidAccessMilkFlowFactors>Flow factors: {0}</MilkCum.FluidAccessMilkFlowFactors>
   <MilkCum.FluidAccessOpenShortOn>Open</MilkCum.FluidAccessOpenShortOn>
   <MilkCum.FluidAccessOpenShortOff>Closed</MilkCum.FluidAccessOpenShortOff>
   <MilkCum.FluidAccessPumpOnModeShort>Pump On ({0})</MilkCum.FluidAccessPumpOnModeShort>
   <MilkCum.FluidAccessPumpOffShort>Pump Off</MilkCum.FluidAccessPumpOffShort>
-  <MilkCum.FluidAccessValveOnShort>Valve Open</MilkCum.FluidAccessValveOnShort>
-  <MilkCum.FluidAccessValveOffShort>Valve Closed</MilkCum.FluidAccessValveOffShort>
   <MilkCum.FluidAccessBagNoneShort>No Bag</MilkCum.FluidAccessBagNoneShort>
-  <MilkCum.FluidAccessLockControlledSuffix> (Lock-controlled)</MilkCum.FluidAccessLockControlledSuffix>
-  <MilkCum.FluidAccessPlugShortOn>Auto Plug</MilkCum.FluidAccessPlugShortOn>
-  <MilkCum.FluidAccessClickToCollapse>▾ Click to collapse</MilkCum.FluidAccessClickToCollapse>
-  <MilkCum.FluidAccessWearPillLocked>Master Locked · Removal Blocked</MilkCum.FluidAccessWearPillLocked>
-  <MilkCum.FluidAccessWearPillUnlocked>Unlocked · Removable</MilkCum.FluidAccessWearPillUnlocked>
-  <MilkCum.FluidAccessWearColForm>Appearance &amp; Form</MilkCum.FluidAccessWearColForm>
   <MilkCum.FluidAccessWearColAssim>Assimilation</MilkCum.FluidAccessWearColAssim>
-  <MilkCum.FluidAccessWearColCtrl>Controls &amp; Impact</MilkCum.FluidAccessWearColCtrl>
-  <MilkCum.FluidAccessWearRowMutual>Mutual Link</MilkCum.FluidAccessWearRowMutual>
-  <MilkCum.FluidAccessWearRowRes>Resonance</MilkCum.FluidAccessWearRowRes>
-  <MilkCum.FluidAccessWearRowRemove>Suit Removal</MilkCum.FluidAccessWearRowRemove>
-  <MilkCum.FluidAccessWearStripBlocked>Blocked (Keyholder)</MilkCum.FluidAccessWearStripBlocked>
-  <MilkCum.FluidAccessWearStripFree>Removable</MilkCum.FluidAccessWearStripFree>
-  <MilkCum.FluidAccessCtrlTitleBreasts>Breast Lock &amp; Device Controls</MilkCum.FluidAccessCtrlTitleBreasts>
-  <MilkCum.FluidAccessCtrlTitleGenitals>Genital Lock &amp; Device Controls</MilkCum.FluidAccessCtrlTitleGenitals>
-  <MilkCum.FluidAccessCtrlTitleBladder>Lower urinary tract / catheter controls</MilkCum.FluidAccessCtrlTitleBladder>
-  <MilkCum.FluidAccessCtrlTitleAnus>Anus Lock &amp; Device Controls</MilkCum.FluidAccessCtrlTitleAnus>
-  <MilkCum.FluidAccessCtrlTitleDefault>Part Lock &amp; Device Controls</MilkCum.FluidAccessCtrlTitleDefault>
   <MilkCum.FluidAccessLockNameBreast>Chest Lock</MilkCum.FluidAccessLockNameBreast>
   <MilkCum.FluidAccessLockNameGenital>Groin Lock</MilkCum.FluidAccessLockNameGenital>
   <MilkCum.FluidAccessLockNameAnus>Anal Lock</MilkCum.FluidAccessLockNameAnus>
@@ -1324,10 +1135,7 @@
   <MilkCum.FluidAccessBreastPumpOffShort>Pump Off</MilkCum.FluidAccessBreastPumpOffShort>
   <MilkCum.FluidAccessGenitalPumpOnShort>Pump On</MilkCum.FluidAccessGenitalPumpOnShort>
   <MilkCum.FluidAccessGenitalPumpOffShort>Pump Off</MilkCum.FluidAccessGenitalPumpOffShort>
-  <MilkCum.FluidAccessOpenAiControlledTip>Opening is controlled by the wearer's AI while unlocked.</MilkCum.FluidAccessOpenAiControlledTip>
   <MilkCum.FluidAccessPumpBlockedByOpenTip>Currently open; close it to enable the built-in pump.</MilkCum.FluidAccessPumpBlockedByOpenTip>
-  <MilkCum.FluidAccessHangToggleHigh>Hang: High</MilkCum.FluidAccessHangToggleHigh>
-  <MilkCum.FluidAccessHangToggleLow>Hang: Low</MilkCum.FluidAccessHangToggleLow>
   <MilkCum.FluidAccessQueuedKeyholder>Dispatched {0} to adjust (1.5s)</MilkCum.FluidAccessQueuedKeyholder>
   <MilkCum.FluidAccessLockedNeedKeyholder>Locked — requires the keyholder</MilkCum.FluidAccessLockedNeedKeyholder>
   <MilkCum.NanoOpenFluidAccess>Open {0}'s fluid access</MilkCum.NanoOpenFluidAccess>
@@ -1337,7 +1145,6 @@
   <MilkCum.FluidAccessMasterUnlock>Master lock: Unlock</MilkCum.FluidAccessMasterUnlock>
   <MilkCum.FluidAccessMasterNeural>Master lock: Neural key</MilkCum.FluidAccessMasterNeural>
   <MilkCum.FluidAccessMasterLocked>Master lock: No key</MilkCum.FluidAccessMasterLocked>
-  <MilkCum.FluidAccessMasterNeuralTip>Key is implanted in the brain only and cannot unlock the physical master lock directly; use co-op neural unbind (MilkCum_CoopNeuralUnbind).</MilkCum.FluidAccessMasterNeuralTip>
   <MilkCum.FluidAccessCathHiddenUrethraOpen>Urethral opening open; catheter controls hidden</MilkCum.FluidAccessCathHiddenUrethraOpen>
   <MilkCum.FluidAccessSemiAssimResupply>Needs resupply</MilkCum.FluidAccessSemiAssimResupply>
   <MilkCum.FluidAccessFertilityFactor>Fertility factor: {0}</MilkCum.FluidAccessFertilityFactor>
@@ -1354,14 +1161,6 @@
   <MilkCum.FluidAccessFlowLow>Flow: Three-chamber drain (Bladder/Womb/Anus) + pump output → Sterile bag</MilkCum.FluidAccessFlowLow>
   <MilkCum.FluidAccessOpSelf>Actor: Self</MilkCum.FluidAccessOpSelf>
   <MilkCum.FluidAccessOpActor>Actor: {0}</MilkCum.FluidAccessOpActor>
-  <MilkCum.FluidAccessOpPhysKey>Actor: {0} (Physical key)</MilkCum.FluidAccessOpPhysKey>
-  <MilkCum.FluidAccessOpBrainKey>Actor: {0} (Brain key only)</MilkCum.FluidAccessOpBrainKey>
-  <MilkCum.FluidAccessOpKeyholder>Actor: {0} (Keyholder)</MilkCum.FluidAccessOpKeyholder>
-  <MilkCum.FluidAccessOpRemote>Actor: {0} (Remote producer)</MilkCum.FluidAccessOpRemote>
-  <MilkCum.FluidAccessOpSelfNoKey>Actor: Self (No key)</MilkCum.FluidAccessOpSelfNoKey>
-  <MilkCum.FluidAccessOpNoKey>Actor: {0} (No access)</MilkCum.FluidAccessOpNoKey>
-  <MilkCum.FluidAccessMasterNoKeyTip>Requires a matching physical Holokey to unlock the master lock.</MilkCum.FluidAccessMasterNoKeyTip>
-  <MilkCum.FluidAccessNeedMasterLockTip>Enable the living suit master lock before toggling the hood lock.</MilkCum.FluidAccessNeedMasterLockTip>
   <MilkCum.FluidAccessPumpModeOffTip>Turn on the portable pump before switching basic/forced mode.</MilkCum.FluidAccessPumpModeOffTip>
   <MilkCum.FluidAccessPumpModeUnlockedTip>Forced mode is only available while the portable pump is locked.</MilkCum.FluidAccessPumpModeUnlockedTip>
   <MilkCum.FluidAccessForcedNeedMasterLock>Master hololock must be enabled for forced mode.</MilkCum.FluidAccessForcedNeedMasterLock>
@@ -1392,7 +1191,6 @@
   <MilkCum.FluidAccessChamberAnusCum>Anus (cum)</MilkCum.FluidAccessChamberAnusCum>
   <MilkCum.FluidAccessChamberSealed>Sealed</MilkCum.FluidAccessChamberSealed>
   <MilkCum.FluidAccessChamberLeak>Leaking</MilkCum.FluidAccessChamberLeak>
-  <MilkCum.FluidAccessWearCollapsed>Living latex not worn</MilkCum.FluidAccessWearCollapsed>
   <MilkCum.FluidAccessBagNone>No sterile bag hung</MilkCum.FluidAccessBagNone>
   <MilkCum.FluidAccessBagHangShort>Hang</MilkCum.FluidAccessBagHangShort>
   <MilkCum.FluidAccessBagCapacity>{0} / {1}</MilkCum.FluidAccessBagCapacity>
@@ -1400,16 +1198,9 @@
   <MilkCum.FluidAccessBagNoInput>Currently no input source</MilkCum.FluidAccessBagNoInput>
   <MilkCum.FluidAccessBagDetachShort>Remove</MilkCum.FluidAccessBagDetachShort>
   <MilkCum.FluidAccessHangUnset>Hang: unset</MilkCum.FluidAccessHangUnset>
-  <MilkCum.FluidAccessDestBag>Output → sterile bag</MilkCum.FluidAccessDestBag>
   <MilkCum.FluidAccessDestLink>Linked → {0}</MilkCum.FluidAccessDestLink>
-  <MilkCum.FluidAccessDestLeak>Output → leak</MilkCum.FluidAccessDestLeak>
-  <MilkCum.FluidAccessDestHighInfuse>High hang → infusing</MilkCum.FluidAccessDestHighInfuse>
-  <MilkCum.FluidAccessDeviceBuiltIn>[built into living suit]</MilkCum.FluidAccessDeviceBuiltIn>
-  <MilkCum.FluidAccessDeviceStandalone>[standalone device]</MilkCum.FluidAccessDeviceStandalone>
   <MilkCum.CatheterLinkWorkSpeed>Catheter link</MilkCum.CatheterLinkWorkSpeed>
   <MilkCum.CatheterLinkWorkSpeed.Stat>Catheter link: x108%</MilkCum.CatheterLinkWorkSpeed.Stat>
-  <MilkCum.FluidAccessWearAndBagNone>Living latex not worn · no sterile bag hung</MilkCum.FluidAccessWearAndBagNone>
-  <MilkCum.FluidAccessAdjustGoing>{0} is going to adjust</MilkCum.FluidAccessAdjustGoing>
   <MilkCum.FluidAccessBagSwapEmpty>Swap empty</MilkCum.FluidAccessBagSwapEmpty>
   <MilkCum.SiblingBond.GeneResonance>Bloodline resonance: {0} shared gene(s) (+{1}% stimulus)</MilkCum.SiblingBond.GeneResonance>
   <MilkCum.HideNativeBreastHediff>Hide native RJW breast label</MilkCum.HideNativeBreastHediff>

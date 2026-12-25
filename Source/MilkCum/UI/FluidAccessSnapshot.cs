@@ -37,11 +37,9 @@ enum FluidAccessNanoPartKind : byte
     Bladder,
 }
 
-/// <summary>弹窗 30-Tick 快照：穿戴/同化与四部位展示文案。</summary>
+/// <summary>弹窗 30-Tick 快照：穿戴/同化与各部位展示文案。</summary>
 public sealed class FluidAccessSnapshot
 {
-    public int BuiltTick;
-    public bool ShowWearStrip;
     public string WearLeft;
     public float AssimProgress; // 0..1
     public bool FullyAssimilated;
@@ -49,31 +47,13 @@ public sealed class FluidAccessSnapshot
     public string ProducerLabel;
     public string KeyholderLabel;
     public string WearAssimDetail;
-    public string WearResonanceLabel;
-    public bool HasNano;
 
-    public string BreastPill;
-    public bool BreastPillOk;
-    public string BreastLockSub;
-    public string GenitalPill;
-    public bool GenitalPillOk;
     public string GenitalSemenPill;
-    public bool GenitalSemenPillOk;
-    public string GenitalVaginaPill;
-    public bool GenitalVaginaPillOk;
     public string GenitalSemenAssimBadge;
     public string GenitalVaginaAssimBadge;
-    public string GenitalLockSub;
-    public string BladderPill;
-    public bool BladderPillOk;
-    public string BladderLockSub;
-    public string AnusPill;
-    public bool AnusPillOk;
-    public string AnusLockSub;
     public Comp_NanoBodysuit Nano;
 
     public bool ShowBreasts = true;
-    public bool ShowGenitals = true;
     public bool ShowBladder = true;
     public bool ShowAnus = true;
     public bool ShowHead;
@@ -95,14 +75,11 @@ public sealed class FluidAccessSnapshot
     public readonly List<AnatomyNodeVm> AnalNodes = new();
     public float ActiveUrethraFlowCoeff = 1f;
     public float TestisVitalityScale = 1f;
-    public float OvaryFertilityScale = 1f;
 
     public bool HeadLocked;
-    public bool HeadMouthOpen;
     public bool HeadMouthBlocked;
     public string HeadTitle;
     public string HeadBody;
-    public string HeadFooter;
     public string HeadAssimBadge;
     public string HeadHealthPermanent;
     public string HeadLockBlock;
@@ -129,46 +106,24 @@ public sealed class FluidAccessSnapshot
 
     public string BreastTitle;
     public string BreastBody;
-    public string BreastFooter;
-    public string BreastStatusCapsule;
     public string BreastAssimBadge;
-    public string BreastCardWarn;
     public string BreastHealthPermanent;
     public string BreastHealthTemp;
     public string BreastLockBlock;
     public string BreastDeviceBlock;
 
-    public string GenitalTitle;
-    public string GenitalBody;
-    public string GenitalFooter;
-    public string GenitalStatusCapsule;
-    public string GenitalAssimBadge;
     public string GenitalHealthPermanent;
     public string GenitalHealthTemp;
     public string GenitalLockBlock;
     public string GenitalDeviceBlock;
     public bool HasCumProducer;
-    public bool HasVaginaOnly;
     public bool HasPenis;
     public bool ShowGenitalsSemen;
     public bool ShowGenitalsVagina;
     public string GenitalSemenTitle;
-    public string GenitalSemenBody;
-    public string GenitalSemenFooter;
-    public string GenitalSemenHealthPermanent;
-    public string GenitalSemenHealthTemp;
-    public string GenitalSemenCardWarn;
     public string GenitalVaginaTitle;
-    public string GenitalVaginaBody;
-    public string GenitalVaginaFooter;
-    public string GenitalVaginaHealthPermanent;
-    public string GenitalVaginaHealthTemp;
-    public string GenitalVaginaCardWarn;
 
     public string BladderTitle;
-    public string BladderBody;
-    public string BladderFooter;
-    public string BladderStatusCapsule;
     public string BladderAssimBadge;
     public string BladderHealthPermanent;
     public string BladderHealthTemp;
@@ -176,9 +131,6 @@ public sealed class FluidAccessSnapshot
     public string BladderDeviceBlock;
 
     public string AnusTitle;
-    public string AnusBody;
-    public string AnusFooter;
-    public string AnusStatusCapsule;
     public string AnusAssimBadge;
     public string AnusHealthPermanent;
     public string AnusHealthTemp;
@@ -189,9 +141,7 @@ public sealed class FluidAccessSnapshot
     {
         var s = new FluidAccessSnapshot
         {
-            BuiltTick = Find.TickManager?.TicksGame ?? 0,
             BreastTitle = "MilkCum.FluidAccessPartBreasts".Translate(),
-            GenitalTitle = "MilkCum.FluidAccessPartGenitals".Translate(),
             BladderTitle = "MilkCum.FluidAccessPartBladder".Translate(),
             AnusTitle = "MilkCum.FluidAccessPartAnus".Translate(),
         };
@@ -218,14 +168,12 @@ public sealed class FluidAccessSnapshot
             hasPenis = hasCum && pawn?.gender == Gender.Male;
             hasAnus = !mechLike;
         }
-        s.HasVaginaOnly = hasVagina && !hasPenis && !hasCum;
         s.HasPenis = hasPenis;
 
         // 机械体 / 无器官实体：隐藏空白部位卡
         if (mechLike)
         {
             s.ShowBreasts = showMilk || pawn.IsLactating();
-            s.ShowGenitals = hasCum || hasVagina || hasPenis;
             s.ShowBladder = false;
             s.ShowAnus = hasAnus;
         }
@@ -261,13 +209,13 @@ public sealed class FluidAccessSnapshot
             var wDet = new List<string>(4);
             if (assim.cachedHasResonanceStrong)
             {
-                s.WearResonanceLabel = "MilkCum.FluidAccessResStrong".Translate();
-                wDet.Add("MilkCum.FluidAccessResLine".Translate(s.WearResonanceLabel));
+                string resLabel = "MilkCum.FluidAccessResStrong".Translate();
+                wDet.Add("MilkCum.FluidAccessResLine".Translate(resLabel));
             }
             else if (assim.cachedHasResonanceMild)
             {
-                s.WearResonanceLabel = "MilkCum.FluidAccessResMild".Translate();
-                wDet.Add("MilkCum.FluidAccessResLine".Translate(s.WearResonanceLabel));
+                string resLabel = "MilkCum.FluidAccessResMild".Translate();
+                wDet.Add("MilkCum.FluidAccessResLine".Translate(resLabel));
             }
             if (assim.regrowthProgress > 0.001f && !assim.regrowthTargetLabel.NullOrEmpty())
                 wDet.Add("MilkCum.FluidAccessRegrowthProgress".Translate(assim.regrowthTargetLabel, assim.regrowthProgress.ToStringPercent()));
@@ -282,7 +230,6 @@ public sealed class FluidAccessSnapshot
 
         Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(pawn);
         s.Nano = nano;
-        s.HasNano = nano != null;
 
         Apparel producerApparel = null;
         Pawn lockProducer = null;
@@ -311,7 +258,6 @@ public sealed class FluidAccessSnapshot
         }
 
         bool showStrip = nano != null || producerApparel != null || s.AssimProgress > 0.001f || s.FullyAssimilated;
-        s.ShowWearStrip = showStrip;
         if (showStrip)
         {
             var left = new List<string>(6);
@@ -376,9 +322,9 @@ public sealed class FluidAccessSnapshot
 
         // #29 重点：四张部位卡片改用各部位真实局部同化度，不再共用全身总进度
         s.BreastAssimBadge = PartAssimBadge(pawn, AccessGatePart.Breasts, s.FullyAssimilated);
-        s.GenitalAssimBadge = PartAssimBadge(pawn, AccessGatePart.Genitals, s.FullyAssimilated);
-        s.GenitalSemenAssimBadge = s.GenitalAssimBadge;
-        s.GenitalVaginaAssimBadge = s.GenitalAssimBadge;
+        string genitalAssimBadge = PartAssimBadge(pawn, AccessGatePart.Genitals, s.FullyAssimilated);
+        s.GenitalSemenAssimBadge = genitalAssimBadge;
+        s.GenitalVaginaAssimBadge = genitalAssimBadge;
         s.BladderAssimBadge = PartAssimBadge(pawn, AccessGatePart.Urethra, s.FullyAssimilated);
         s.AnusAssimBadge = PartAssimBadge(pawn, AccessGatePart.Anus, s.FullyAssimilated);
 
@@ -392,19 +338,6 @@ public sealed class FluidAccessSnapshot
         FillAnus(pawn, nano, hasAnus, s);
         FillHeadAndLiveData(pawn, comp, nano, s);
         FillCombinedPills(pawn, nano, s);
-        if (s.ShowGenitalsSemen && s.ShowGenitalsVagina)
-        {
-            string semWarn = s.GenitalSemenCardWarn;
-            if (!semWarn.NullOrEmpty())
-                s.GenitalSemenAssimBadge = string.IsNullOrEmpty(s.GenitalSemenAssimBadge)
-                    ? semWarn
-                    : s.GenitalSemenAssimBadge + " · " + semWarn;
-            string vagWarn = s.GenitalVaginaCardWarn;
-            if (!vagWarn.NullOrEmpty())
-                s.GenitalVaginaAssimBadge = string.IsNullOrEmpty(s.GenitalVaginaAssimBadge)
-                    ? vagWarn
-                    : s.GenitalVaginaAssimBadge + " · " + vagWarn;
-        }
         return s;
     }
 
@@ -444,8 +377,6 @@ public sealed class FluidAccessSnapshot
         if (!lactating)
         {
             s.BreastBody = "MilkCum.FluidAccessNotLactating".Translate();
-            s.BreastFooter = "-";
-            s.BreastStatusCapsule = "MilkCum.FluidAccessCapsuleIdle".Translate();
         }
         else
         {
@@ -453,57 +384,9 @@ public sealed class FluidAccessSnapshot
             s.BreastHealthPermanent = BuildBreastHealthDetail(pawn, comp);
         }
 
-        bool locked = nano != null && nano.BreastsLocked;
-        bool open = nano != null && nano.OpenBreasts;
-        bool pumpOn = false;
-        string pumpMode = null;
-        if (nano != null && nano.BreastPumpMode != NanoPumpMode.Off)
-        {
-            pumpOn = true;
-            pumpMode = nano.BreastPumpMode == NanoPumpMode.Forced
-                ? "MilkCum.FluidAccessPumpForced".Translate()
-                : "MilkCum.FluidAccessPumpBasic".Translate();
-        }
-        else
-        {
-            Apparel pump = Comp_PortableBreastPump.GetWornBreastPump(pawn);
-            var pc = pump?.TryGetComp<Comp_PortableBreastPump>();
-            if (pc != null && pc.AutoPump)
-            {
-                pumpOn = true;
-                pumpMode = pc.ForcedMode
-                    ? "MilkCum.FluidAccessPumpForced".Translate()
-                    : "MilkCum.FluidAccessPumpBasic".Translate();
-            }
-        }
-
-        s.BreastStatusCapsule = locked
-            ? "MilkCum.FluidAccessCapsuleLocked".Translate()
-            : open
-                ? "MilkCum.FluidAccessCapsuleOpen".Translate()
-                : "MilkCum.FluidAccessCapsuleUnlocked".Translate();
-
-        string lockStr = locked ? "MilkCum.FluidAccessCtrlLocked".Translate() : "MilkCum.FluidAccessCtrlUnlocked".Translate();
-        string openStr = open ? "MilkCum.FluidAccessOpenShortOn".Translate() : "MilkCum.FluidAccessOpenShortOff".Translate();
-        string pumpShort = pumpOn
-            ? "MilkCum.FluidAccessPumpOnModeShort".Translate(pumpMode ?? "")
-            : "MilkCum.FluidAccessPumpOffShort".Translate();
-        s.BreastLockSub = nano != null ? $"{lockStr}·{openStr}" : lockStr;
-        s.BreastPill = nano != null
-            ? $"{lockStr} · {openStr} · {pumpShort}"
-            : $"{lockStr} · {pumpShort}";
-        s.BreastPillOk = !locked || open;
-
-        var foot = new List<string>(2);
-        string lockPrefix = locked ? "🔒 " : "";
-        if (pumpOn) foot.Add($"{lockPrefix}{"MilkCum.FluidAccessBreastPumpOn".Translate(pumpMode ?? "")}");
-        else foot.Add(locked ? "🔒 " + "MilkCum.FluidAccessLockedShort".Translate() : "MilkCum.FluidAccessUnlockedShort".Translate());
-        s.BreastFooter = string.Join(" · ", foot);
-
         s.BreastLockBlock = BuildLockBlock(pawn, nano, FluidAccessNanoPartKind.Breasts);
         s.BreastDeviceBlock = BuildDeviceBlock(pawn, nano, FluidAccessNanoPartKind.Breasts);
         string breastWarn = KcdPiercingFluidAccessHelper.BreastCardWarning(pawn);
-        s.BreastCardWarn = breastWarn;
         if (!breastWarn.NullOrEmpty())
             s.BreastBody = breastWarn + "\n" + (s.BreastBody ?? "");
         if (s.BreastHealthPermanent != null)
@@ -611,9 +494,11 @@ public sealed class FluidAccessSnapshot
     {
         nano = NanoBodysuitUtility.GetWornCompForPart(pawn, NanoBodysuitQueryPart.Genitals) ?? nano;
 
+        string genSemHealthPerm = null;
+        string genVagHealthPerm = null;
+        string genVagHealthTemp = null;
         if (s.ShowGenitalsSemen)
         {
-            s.GenitalSemenBody = BuildGenitalSemenStatus(pawn);
             string semPerm = null;
             if (pawn?.health?.hediffSet != null)
             {
@@ -630,17 +515,16 @@ public sealed class FluidAccessSnapshot
             }
             var semLines = semPerm != null ? new List<string> { semPerm } : new List<string>(4);
             KcdPiercingFluidAccessHelper.AppendGenitalSemenDetailLines(pawn, semLines);
-            s.GenitalSemenHealthPermanent = semLines.Count > 0 ? string.Join("\n", semLines) : null;
-            s.GenitalSemenHealthTemp = null;
+            genSemHealthPerm = semLines.Count > 0 ? string.Join("\n", semLines) : null;
             string semWarn = KcdPiercingFluidAccessHelper.GenitalSemenCardWarning(pawn);
-            s.GenitalSemenCardWarn = semWarn;
-            if (!semWarn.NullOrEmpty())
-                s.GenitalSemenBody = semWarn + "\n" + (s.GenitalSemenBody ?? "");
+            if (s.ShowGenitalsSemen && s.ShowGenitalsVagina && !semWarn.NullOrEmpty())
+                s.GenitalSemenAssimBadge = string.IsNullOrEmpty(s.GenitalSemenAssimBadge)
+                    ? semWarn
+                    : s.GenitalSemenAssimBadge + " · " + semWarn;
         }
 
         if (s.ShowGenitalsVagina)
         {
-            s.GenitalVaginaBody = BuildGenitalVaginaStatus(pawn);
             string vagPerm = null;
             string vagTemp = null;
             if (pawn?.health?.hediffSet != null)
@@ -673,55 +557,17 @@ public sealed class FluidAccessSnapshot
                 vagTemp = JoinTips(vagTemp, "MilkCum.FluidAccessLeakWarn".Translate());
             var vagLines = vagPerm != null ? new List<string> { vagPerm } : new List<string>(6);
             KcdPiercingFluidAccessHelper.AppendGenitalVaginaDetailLines(pawn, vagLines);
-            s.GenitalVaginaHealthPermanent = vagLines.Count > 0 ? string.Join("\n", vagLines) : null;
-            s.GenitalVaginaHealthTemp = vagTemp;
+            genVagHealthPerm = vagLines.Count > 0 ? string.Join("\n", vagLines) : null;
+            genVagHealthTemp = vagTemp;
             string vagWarn = KcdPiercingFluidAccessHelper.GenitalVaginaCardWarning(pawn);
-            s.GenitalVaginaCardWarn = vagWarn;
-            if (!vagWarn.NullOrEmpty())
-                s.GenitalVaginaBody = vagWarn + "\n" + (s.GenitalVaginaBody ?? "");
+            if (s.ShowGenitalsSemen && s.ShowGenitalsVagina && !vagWarn.NullOrEmpty())
+                s.GenitalVaginaAssimBadge = string.IsNullOrEmpty(s.GenitalVaginaAssimBadge)
+                    ? vagWarn
+                    : s.GenitalVaginaAssimBadge + " · " + vagWarn;
         }
 
-        s.GenitalBody = s.ShowGenitalsSemen ? s.GenitalSemenBody : s.GenitalVaginaBody;
-        s.GenitalHealthPermanent = s.ShowGenitalsSemen ? s.GenitalSemenHealthPermanent : s.GenitalVaginaHealthPermanent;
-        s.GenitalHealthTemp = s.ShowGenitalsSemen ? s.GenitalSemenHealthTemp : s.GenitalVaginaHealthTemp;
-
-        bool locked = nano != null && nano.GenitalsLocked;
-        bool open = nano != null && nano.OpenGenitals;
-        s.GenitalStatusCapsule = locked
-            ? "MilkCum.FluidAccessCapsuleLocked".Translate()
-            : open
-                ? "MilkCum.FluidAccessCapsuleOpen".Translate()
-                : "MilkCum.FluidAccessCapsuleUnlocked".Translate();
-
-        bool pumpOn = false;
-        string pumpLabel = null;
-        if (nano != null && nano.GenitalPumpMode != NanoPumpMode.Off)
-        {
-            pumpOn = true;
-            pumpLabel = nano.GenitalPumpMode == NanoPumpMode.Forced
-                ? "MilkCum.FluidAccessPumpForced".Translate()
-                : "MilkCum.FluidAccessPumpBasic".Translate();
-        }
-        else
-        {
-            Apparel gp = StandaloneGenitalPumpOf(pawn);
-            var gpc = gp?.TryGetComp<Comp_PortableGenitalPumpBase>();
-            if (gpc != null && gpc.AutoPump)
-            {
-                pumpOn = true;
-                pumpLabel = gpc.ForcedMode
-                    ? "MilkCum.FluidAccessPumpForced".Translate()
-                    : "MilkCum.FluidAccessPumpBasic".Translate();
-            }
-        }
-
-        var foot = new List<string>(2);
-        if (pumpOn) foot.Add("MilkCum.FluidAccessGenitalPumpOn".Translate(pumpLabel ?? ""));
-        else foot.Add(locked ? "🔒 " + "MilkCum.FluidAccessLockedShort".Translate() : "MilkCum.FluidAccessUnlockedShort".Translate());
-        string footStr = string.Join(" · ", foot);
-        s.GenitalFooter = footStr;
-        if (s.ShowGenitalsSemen) s.GenitalSemenFooter = footStr;
-        if (s.ShowGenitalsVagina) s.GenitalVaginaFooter = footStr;
+        s.GenitalHealthPermanent = s.ShowGenitalsSemen ? genSemHealthPerm : genVagHealthPerm;
+        s.GenitalHealthTemp = s.ShowGenitalsSemen ? null : genVagHealthTemp;
         s.GenitalLockBlock = BuildLockBlock(pawn, nano, FluidAccessNanoPartKind.Genitals);
         s.GenitalDeviceBlock = BuildDeviceBlock(pawn, nano, FluidAccessNanoPartKind.Genitals);
     }
@@ -743,12 +589,6 @@ public sealed class FluidAccessSnapshot
 
         if (!hasCatheter && sev < 0.001f)
         {
-            s.BladderBody = "MilkCum.FluidAccessBladderDefault".Translate();
-            s.BladderFooter = (locked ? "🔒 " + "MilkCum.FluidAccessLockedShort".Translate() : "MilkCum.FluidAccessUnlockedShort".Translate())
-                + " · " + "MilkCum.FluidAccessBladderFooterDefault".Translate();
-            s.BladderStatusCapsule = locked
-                ? "MilkCum.FluidAccessCapsuleLocked".Translate()
-                : "MilkCum.FluidAccessCapsuleIdle".Translate();
             s.BladderHealthPermanent = "MilkCum.FluidAccessBladderHealthDefault".Translate();
             s.BladderHealthTemp = null;
             s.BladderLockBlock = BuildLockBlock(pawn, nano, FluidAccessNanoPartKind.Bladder);
@@ -757,24 +597,6 @@ public sealed class FluidAccessSnapshot
         }
 
         string stage = MilkCum.Milk.Fluids.FluidInfusionUtility.StageLabel(sev);
-        s.BladderBody = stage;
-        s.BladderStatusCapsule = locked
-            ? "MilkCum.FluidAccessCapsuleLocked".Translate()
-            : (valveOpen
-                ? "MilkCum.CatheterValveOpenLabel".Translate()
-                : "MilkCum.CatheterValveClosedLabel".Translate());
-
-        var foot = new List<string>(4);
-        if (locked) foot.Add("🔒 " + "MilkCum.FluidAccessLockedShort".Translate());
-        else foot.Add("MilkCum.FluidAccessUnlockedShort".Translate());
-        if (hasCatheter)
-        {
-            foot.Add(valveOpen
-                ? "MilkCum.CatheterValveOpenLabel".Translate()
-                : "MilkCum.CatheterValveClosedLabel".Translate());
-            foot.Add(MilkCum.Milk.Fluids.Comp_Catheter.HangLabel(hang));
-        }
-        s.BladderFooter = string.Join(" · ", foot);
 
         s.BladderHealthPermanent = sev > 0.001f
             ? "MilkCum.FluidAccessBladderFill".Translate(sev.ToStringPercent(), stage)
@@ -826,23 +648,6 @@ public sealed class FluidAccessSnapshot
             state = "MilkCum.FluidAccessAnusOpen".Translate();
         else
             state = "MilkCum.FluidAccessAnusClear".Translate();
-
-        s.AnusBody = state;
-        s.AnusStatusCapsule = locked
-            ? "MilkCum.FluidAccessCapsuleLocked".Translate()
-            : "MilkCum.FluidAccessCapsuleUnlocked".Translate();
-
-        var foot = new List<string>(2);
-        if (locked) foot.Add("🔒 " + "MilkCum.FluidAccessLockedShort".Translate());
-        else foot.Add("MilkCum.FluidAccessUnlockedShort".Translate());
-        foot.Add(state);
-        if (GameComponent_AnalSterileBag.TryGetPort(pawn, out Thing abag, out var ahang) && abag != null)
-        {
-            foot.Add(ahang == BagHangPosition.HighInfuse
-                ? "MilkCum.FluidAccessDestHighInfuse".Translate()
-                : "MilkCum.FluidAccessDestBag".Translate());
-        }
-        s.AnusFooter = string.Join(" · ", foot);
 
         s.AnusHealthPermanent = "MilkCum.FluidAccessHealthAnusState".Translate(state);
         // 临时态：体内塞具、塞胀进度、后庭真实灌入记录（无数据则自动隐藏第二段）
@@ -1448,56 +1253,11 @@ public sealed class FluidAccessSnapshot
             string pShort = gPumpOn
                 ? "MilkCum.FluidAccessPumpOnModeShort".Translate(gPumpMode ?? "")
                 : "MilkCum.FluidAccessPumpOffShort".Translate();
-            s.GenitalLockSub = nano != null ? $"{(gLocked ? lockedTxt : unlockedTxt)}·{(gOpen ? openOn : openOff)}" : (gLocked ? lockedTxt : unlockedTxt);
             string lockOpen = nano != null
                 ? $"{(gLocked ? lockedTxt : unlockedTxt)} · {(gOpen ? openOn : openOff)}"
                 : (gLocked ? lockedTxt : unlockedTxt);
-            s.GenitalPill = nano != null ? $"{lockOpen} · {pShort}" : $"{(gLocked ? lockedTxt : unlockedTxt)} · {pShort}";
-            s.GenitalPillOk = !gLocked || gOpen;
-
             string semStatus = BuildGenitalSemenStatus(pawn);
             s.GenitalSemenPill = $"{lockOpen} · {pShort} · {semStatus}";
-            s.GenitalSemenPillOk = s.GenitalPillOk;
-
-            string vagStatus = BuildGenitalVaginaStatus(pawn);
-            s.GenitalVaginaPill = $"{lockOpen} · {vagStatus}";
-            s.GenitalVaginaPillOk = !gLocked || gOpen;
-        }
-
-        // Bladder
-        {
-            bool bLocked = nano != null && nano.UrethraLocked;
-            bool bOpen = nano != null && nano.OpenUrethra;
-            bool hasCath = CatheterUtility.TryGetActiveCatheter(pawn, out bool valveOpen, out _, out Thing cathBag, out BagHangPosition hang);
-            s.BladderLockSub = nano != null ? $"{(bLocked ? lockedTxt : unlockedTxt)}·{(bOpen ? openOn : openOff)}" : (bLocked ? lockedTxt : unlockedTxt);
-            if (hasCath)
-            {
-                string valveShort = valveOpen ? "MilkCum.FluidAccessValveOnShort".Translate() : "MilkCum.FluidAccessValveOffShort".Translate();
-                string hangShort = cathBag == null
-                    ? "MilkCum.FluidAccessBagNoneShort".Translate()
-                    : Comp_Catheter.HangLabel(hang);
-                s.BladderPill = $"{valveShort} · {hangShort}" + (bLocked ? "MilkCum.FluidAccessLockControlledSuffix".Translate() : "");
-                s.BladderPillOk = valveOpen;
-            }
-            else
-            {
-                s.BladderPill = nano != null ? $"{(bLocked ? lockedTxt : unlockedTxt)} · {(bOpen ? openOn : openOff)}" : (s.BladderStatusCapsule ?? "");
-                s.BladderPillOk = !bLocked || bOpen;
-            }
-        }
-
-        // Anus
-        {
-            bool aLocked = nano != null && nano.AnusLocked;
-            bool aOpen = nano != null && nano.OpenAnus;
-            bool plugged = nano != null && nano.AddedPlug;
-            s.AnusLockSub = nano != null ? $"{(aLocked ? lockedTxt : unlockedTxt)}·{(aOpen ? openOn : openOff)}" : (aLocked ? lockedTxt : unlockedTxt);
-            string plugShort = plugged ? "MilkCum.FluidAccessPlugShortOn".Translate() : "";
-            var parts = new List<string>(3) { aLocked ? lockedTxt : unlockedTxt };
-            if (nano != null) parts.Add(aOpen ? openOn : openOff);
-            if (!plugShort.NullOrEmpty()) parts.Add(plugShort);
-            s.AnusPill = string.Join(" · ", parts);
-            s.AnusPillOk = !aLocked || aOpen;
         }
     }
 
@@ -1506,14 +1266,6 @@ public sealed class FluidAccessSnapshot
         if (b.NullOrEmpty()) return a;
         if (a.NullOrEmpty()) return b;
         return a + "\n" + b;
-    }
-
-    public static string CurrentJobNote(Pawn pawn)
-    {
-        if (pawn == null) return null;
-        if (IsElectricMilkingJobOn(pawn, pawn))
-            return "MilkCum.FluidAccessElectricMilkingJob".Translate();
-        return null;
     }
 
     static void FillHeadAndLiveData(Pawn pawn, CompMilkCumMilkable comp, Comp_NanoBodysuit nano, FluidAccessSnapshot s)
@@ -1597,7 +1349,6 @@ public sealed class FluidAccessSnapshot
             anat.SyncFromRjwParts();
             s.ActiveUrethraFlowCoeff = anat.GetActiveUrethraFlowCoeff();
             s.TestisVitalityScale = anat.GetTestisVitalityScale();
-            s.OvaryFertilityScale = anat.GetOvaryFertilityScale();
             var list = anat.Nodes;
             for (int i = 0; i < list.Count; i++)
             {
@@ -1649,13 +1400,12 @@ public sealed class FluidAccessSnapshot
         bool mouthBlocked = MilkCum.Milk.Permissions.BodyPortResolver.IsMouthBlocked(pawn, out _);
         s.ShowHead = headNano != null || mouthBlocked;
         s.HeadLocked = headNano != null && headNano.HoodLocked;
-        s.HeadMouthOpen = headNano != null && headNano.OpenMouth;
+        bool headMouthOpen = headNano != null && headNano.OpenMouth;
         s.HeadMouthBlocked = mouthBlocked;
         s.HeadTitle = "MilkCum.UiPartHead".Translate();
         s.HeadBody = mouthBlocked
             ? "MilkCum.UiHeadBlocked".Translate()
-            : (s.HeadMouthOpen ? "MilkCum.UiHeadOpen".Translate() : "MilkCum.UiHeadFree".Translate());
-        s.HeadFooter = headNano != null ? Comp_NanoBodysuit.HoodLabel(headNano.HoodForm) : (mouthBlocked ? "MilkCum.FluidAccessLockedShort".Translate() : "-");
+            : (headMouthOpen ? "MilkCum.UiHeadOpen".Translate() : "MilkCum.UiHeadFree".Translate());
         s.HeadAssimBadge = PartAssimBadge(pawn, AccessGatePart.Head, s.FullyAssimilated);
         s.HeadHealthPermanent = s.HeadBody;
         s.HeadLockBlock = s.HeadLocked ? "MilkCum.FluidAccessCtrlLocked".Translate() : "MilkCum.FluidAccessCtrlUnlocked".Translate();
