@@ -126,12 +126,17 @@ public class Building_LatexBed : Building_Bed
             if (nano == null || !nano.IsHololocked)
                 continue;
             Apparel suit = nano.parent as Apparel;
-            bool ok = !AccessGate.IsGearLocked(suit) || AccessGate.IsKeyholderFor(sleeper, sleeper);
+            bool ok = !AccessGate.IsGearLocked(suit)
+                || (MilkCum.Milk.Permissions.BodyPortResolver.HoldsAllRequiredKeys(sleeper, sleeper, MilkCum.Milk.Data.UnifiedBodyPort.All)
+                    && !MilkCum.Milk.Permissions.BodyPortResolver.IsBlockedBySiblingMutualLock(sleeper, sleeper, isEmergency: false));
             if (!ok && selected != null)
             {
                 for (int j = 0; j < selected.Count; j++)
                 {
-                    if (!AccessGate.IsGearLocked(suit) || AccessGate.IsKeyholderFor(selected[j], sleeper))
+                    Pawn sel = selected[j];
+                    if (sel == null) continue;
+                    if (MilkCum.Milk.Permissions.BodyPortResolver.HoldsAllRequiredKeys(sel, sleeper, MilkCum.Milk.Data.UnifiedBodyPort.All)
+                        && !MilkCum.Milk.Permissions.BodyPortResolver.IsBlockedBySiblingMutualLock(sel, sleeper, isEmergency: false))
                     {
                         ok = true;
                         break;

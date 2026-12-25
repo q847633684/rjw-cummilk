@@ -5,6 +5,8 @@ using Cumpilation.Cumflation;
 using HarmonyLib;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Data;
+using MilkCum.Milk.HarmonyPatches;
 using MilkCum.RJW;
 using RimWorld;
 using rjw;
@@ -21,13 +23,15 @@ namespace MilkCum.Milk.Helpers;
 public static class GenitalStateSync
 {
     const float SeverityEps = 0.02f;
-    const float FluidToMlFactor = 0.17f; // 20 fluid ≈ 3.4 mL
-    const float FluidPerUnit = 20f;
+    // 全仓统一体液 mL 基准（见 AnatomyRoutingMath）：1 单位精液(20 fluid)=10 mL，1 单位高潮液(20 fluid)=5 mL
+    const float CumFluidToMlFactor = AnatomyRoutingMath.RjwFluidToCumMlFactor;
+    const float GirlCumFluidToMlFactor = AnatomyRoutingMath.RjwFluidToGirlCumMlFactor;
+    const float FluidPerUnit = AnatomyRoutingMath.RjwFluidPerUnit;
 
     static HediffDef _wetDef;
     static HediffDef WetDef => _wetDef ??= DefDatabase<HediffDef>.GetNamedSilentFail("Cumpilation_Wet");
 
-    /// <summary>遵循 RJW 对应阴茎/阴道部位的可见性（隐藏或未发现时同步隐藏）。</summary>
+    /// <summary>遵循 RJW 对应阴茎/阴道部位的底层可见性（加 SuppressHide 守卫防连坐隐身死锁）。</summary>
     public static bool IsGenitalStateVisible(Pawn pawn, bool isMalePart)
     {
         if (pawn?.health?.hediffSet == null) return false;
@@ -35,23 +39,35 @@ public static class GenitalStateSync
         if (genitalBpr == null) return false;
         List<Hediff> parts = Genital_Helper.get_PartsHediffList(pawn, genitalBpr);
         if (parts == null || parts.Count == 0) return false;
-        for (int i = 0; i < parts.Count; i++)
+        bool prev = Patch_HideNativeSexPartHediff.SuppressHide;
+        Patch_HideNativeSexPartHediff.SuppressHide = true;
+        try
         {
-            Hediff h = parts[i];
-            if (isMalePart ? Genital_Helper.is_penis(h) : Genital_Helper.is_vagina(h))
-                return h.Visible;
+            for (int i = 0; i < parts.Count; i++)
+            {
+                Hediff h = parts[i];
+                if (isMalePart ? Genital_Helper.is_penis(h) : Genital_Helper.is_vagina(h))
+                    return h.Visible;
+            }
+            return false;
         }
-        return false;
+        finally
+        {
+            Patch_HideNativeSexPartHediff.SuppressHide = prev;
+        }
     }
 
     public static void Sync(Pawn pawn)
     {
         if (pawn?.health?.hediffSet == null) return;
+        Comp_PawnAnatomy anatomy = pawn.GetAnatomyComp();
         if (!pawn.RaceProps.Humanlike || !pawn.IsAdult() || pawn.Dead)
         {
             ClearAll(pawn);
             return;
         }
+
+        anatomy?.SyncFromRjwParts();
 
         BodyPartRecord genitalBpr = Genital_Helper.get_genitalsBPR(pawn);
         if (genitalBpr == null)
@@ -67,6 +83,14 @@ public static class GenitalStateSync
             Hediff_MilkCumGenitalTestes testes = EnsureState<Hediff_MilkCumGenitalTestes>(pawn, MilkCumDefOf.MilkCum_GenitalTestes, genitalBpr);
             if (testes != null)
             {
+                if (anatomy != null)
+                {
+                    bool nodeVas = anatomy.IsAnyVasectomized();
+                    if (testes.vasectomized && !nodeVas)
+                        anatomy.SetAllVasectomized(true);
+                    else
+                        testes.vasectomized = nodeVas;
+                }
                 float vitality = ComputeSpermVitality(pawn);
                 float sev = vitality <= 0.001f ? 0.01f : Mathf.Clamp(vitality, 0.05f, 1f);
                 SetSeveritySmooth(testes, sev);
@@ -128,6 +152,7 @@ public static class GenitalStateSync
         RemoveOfDef(pawn, MilkCumDefOf.MilkCum_GenitalPenisState);
         RemoveOfDef(pawn, MilkCumDefOf.MilkCum_GenitalVulva);
         RemoveOfDef(pawn, MilkCumDefOf.MilkCum_GenitalVagina);
+        pawn.GetAnatomyComp()?.SyncFromRjwParts();
     }
 
     public static void OnOrgasm(Pawn pawn, bool forcedPump = false)
@@ -146,6 +171,7 @@ public static class GenitalStateSync
 
     public static bool IsVasectomized(Pawn pawn)
     {
+        if (pawn?.GetAnatomyComp()?.IsAnyVasectomized() == true) return true;
         var testes = pawn?.health?.hediffSet?.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_GenitalTestes) as Hediff_MilkCumGenitalTestes;
         return testes != null && testes.vasectomized;
     }
@@ -186,6 +212,13 @@ public static class GenitalStateSync
         float ageFactor = age > 55 ? Mathf.Clamp(1f - (age - 55) * 0.01f, 0.55f, 1f) : 1f;
 
         float raw = ((0.85f * health * ageFactor) + (0.15f * blueBalls) - (0.50f * drained)) * fertilityFactor;
+        Comp_PawnAnatomy anatomy = pawn.GetAnatomyComp();
+        if (anatomy != null)
+        {
+            float testisScale = anatomy.GetTestisVitalityScale();
+            if (testisScale <= 0.001f) return 0f;
+            raw *= testisScale;
+        }
         return Mathf.Clamp(raw, 0.10f, 1f);
     }
 
@@ -195,7 +228,7 @@ public static class GenitalStateSync
         var sb = new StringBuilder();
         SamplePenisFluid(pawn, out float fluidAmount, out SexFluidDef fluid, out int penisCount);
         float vitality = ComputeSpermVitality(pawn);
-        float ml = fluidAmount * FluidToMlFactor;
+        float ml = fluidAmount * CumFluidToMlFactor;
         float units = fluidAmount / FluidPerUnit;
         string fluidLabel = fluid?.label ?? "MilkCum.GenitalFluidUnknown".Translate().ToString();
 
@@ -256,7 +289,7 @@ public static class GenitalStateSync
         sb.AppendLine("MilkCum.GenitalVulva.Wetness".Translate(wet.ToStringPercent()));
 
         SampleVaginaFluid(pawn, out float fluidAmount, out SexFluidDef fluid);
-        float ml = fluidAmount * FluidToMlFactor;
+        float ml = fluidAmount * GirlCumFluidToMlFactor;
         float units = fluidAmount / FluidPerUnit;
         string fluidLabel = fluid?.label ?? "MilkCum.GenitalFluidUnknown".Translate().ToString();
         sb.AppendLine("MilkCum.GenitalVulva.ExpectedOutput".Translate(fluidLabel, ml.ToString("F1"), units.ToString("F2")));
@@ -283,7 +316,7 @@ public static class GenitalStateSync
                 if (src == null || src.amount <= 0.01f) continue;
                 string who = src.pawn != null ? src.pawn.LabelShort : "MilkCum.GenitalFluidUnknown".Translate().ToString();
                 string fl = src.fluid?.label ?? "MilkCum.GenitalFluidUnknown".Translate().ToString();
-                float ml = src.amount * FluidToMlFactor;
+                float ml = src.amount * CumFluidToMlFactor;
                 sb.AppendLine("MilkCum.GenitalVagina.DonorLine".Translate(who, fl, ml.ToString("F1")));
             }
         }

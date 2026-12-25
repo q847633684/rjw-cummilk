@@ -35,8 +35,8 @@ class JobDriver_DeflateDirty : JobDriver_DeflateClean
                 pawn.health.RemoveHediff(pawn.health.hediffSet.GetFirstHediffOfDef(DefOfs.Deflating));
         });
         yield return Toils_Goto.GotoCell(TargetIndex.A, PathEndMode.OnCell);
-        this.FailOn(() => GenitalAccess.ShouldFail(pawn, pawn));
-        foreach (Toil prep in GenitalAccess.Prepare(pawn, pawn, this))
+        this.FailOn(() => !MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(pawn, pawn, MilkCum.Milk.Data.UnifiedBodyPort.Vagina, out _));
+        foreach (Toil prep in MilkCum.Milk.Permissions.AccessExecutor.PreparePortToils(pawn, pawn, MilkCum.Milk.Data.UnifiedBodyPort.Vagina, this))
             yield return prep;
         cumflationHediff = CumflationUtility.TryGetCumflationHediff(pawn);
         float initialSeverity = Mathf.Max(0.01f, cumflationHediff?.Severity ?? 0.01f);

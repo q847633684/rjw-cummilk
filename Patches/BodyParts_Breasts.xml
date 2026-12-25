@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- 晚于 RJW 加载：在 Chest 下直挂 4 个通用真实叶节点（左/右乳 + 左/右乳头），复用 ChestBPG。
+	     自动覆盖所有含 Chest 的 BodyDef（Human 与 1.6 哺乳动物/鸟类），自动跳过 SnakeBody/TurtleShell/AnimalShell/机械体。 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/BodyDef/corePart/parts/li[def="Chest" and parts]/parts</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/BodyDef/corePart/parts/li[def="Chest" and parts]/parts</xpath>
+			<value>
+				<li>
+					<def>MilkCum_LeftBreast</def>
+					<coverage>0.40</coverage>
+					<height>Top</height>
+					<depth>Outside</depth>
+					<groups>
+						<li>Torso</li>
+						<li>ChestBPG</li>
+					</groups>
+					<parts>
+						<li>
+							<def>MilkCum_LeftNipple</def>
+							<coverage>0.20</coverage>
+							<height>Top</height>
+							<depth>Outside</depth>
+							<groups>
+								<li>Torso</li>
+								<li>ChestBPG</li>
+							</groups>
+						</li>
+					</parts>
+				</li>
+				<li>
+					<def>MilkCum_RightBreast</def>
+					<coverage>0.40</coverage>
+					<height>Top</height>
+					<depth>Outside</depth>
+					<groups>
+						<li>Torso</li>
+						<li>ChestBPG</li>
+					</groups>
+					<parts>
+						<li>
+							<def>MilkCum_RightNipple</def>
+							<coverage>0.20</coverage>
+							<height>Top</height>
+							<depth>Outside</depth>
+							<groups>
+								<li>Torso</li>
+								<li>ChestBPG</li>
+							</groups>
+						</li>
+					</parts>
+				</li>
+			</value>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/BodyDef/corePart/parts/li[def="Chest" and not(parts)]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/BodyDef/corePart/parts/li[def="Chest" and not(parts)]</xpath>
+			<value>
+				<parts>
+					<li>
+						<def>MilkCum_LeftBreast</def>
+						<coverage>0.40</coverage>
+						<height>Top</height>
+						<depth>Outside</depth>
+						<groups>
+							<li>Torso</li>
+							<li>ChestBPG</li>
+						</groups>
+						<parts>
+							<li>
+								<def>MilkCum_LeftNipple</def>
+								<coverage>0.20</coverage>
+								<height>Top</height>
+								<depth>Outside</depth>
+								<groups>
+									<li>Torso</li>
+									<li>ChestBPG</li>
+								</groups>
+							</li>
+						</parts>
+					</li>
+					<li>
+						<def>MilkCum_RightBreast</def>
+						<coverage>0.40</coverage>
+						<height>Top</height>
+						<depth>Outside</depth>
+						<groups>
+							<li>Torso</li>
+							<li>ChestBPG</li>
+						</groups>
+						<parts>
+							<li>
+								<def>MilkCum_RightNipple</def>
+								<coverage>0.20</coverage>
+								<height>Top</height>
+								<depth>Outside</depth>
+								<groups>
+									<li>Torso</li>
+									<li>ChestBPG</li>
+								</groups>
+							</li>
+						</parts>
+					</li>
+				</parts>
+			</value>
+		</match>
+	</Operation>
+</Patch>

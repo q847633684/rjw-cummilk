@@ -165,7 +165,7 @@ public partial class Window_ProducerRestrictions
                 opTag = "MilkCum.FluidAccessOpKeyholder".Translate(actor.LabelShort);
                 opColor = DetailGreen;
             }
-            else if (CatheterControlDispatch.IsRemote(actor, producer))
+            else if (MilkCum.Milk.Permissions.BodyPortResolver.IsRemoteControlAllowed(actor, producer))
             {
                 opTag = "MilkCum.FluidAccessOpRemote".Translate(actor.LabelShort);
                 opColor = DetailBlue;
@@ -547,7 +547,7 @@ public partial class Window_ProducerRestrictions
                 ? "MilkCum.FluidAccessRemoteReady".Translate()
                 : "MilkCum.FluidAccessFullyLatexBadge".Translate();
         bool showApproach = nano != null && nano.IsHololocked && actor != null && actor != producer
-            && !CatheterControlDispatch.IsRemote(actor, producer);
+            && !MilkCum.Milk.Permissions.BodyPortResolver.IsRemoteControlAllowed(actor, producer);
         if (showApproach)
             return "MilkCum.FluidAccessRemoteNeed".Translate(Mathf.RoundToInt(s.AssimProgress * 100f));
         return "MilkCum.FluidAccessAssimDoing.WithProgress".Translate(s.AssimProgress.ToStringPercent());
@@ -597,10 +597,10 @@ public partial class Window_ProducerRestrictions
             bool hoodLocked = nano.HoodLocked;
             y1 = DrawEnumButtons(ix1, y1, iw, true, new[]
             {
-                (Comp_NanoBodysuit.HoodLabel(NanoHoodForm.Hood), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodForm(NanoHoodForm.Hood, false, true)))),
-                (Comp_NanoBodysuit.HoodLabel(NanoHoodForm.Cat), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodForm(NanoHoodForm.Cat, false, true)))),
-                (Comp_NanoBodysuit.HoodLabel(NanoHoodForm.Glory), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodForm(NanoHoodForm.Glory, false, true)))),
-                (Comp_NanoBodysuit.HoodLabel(NanoHoodForm.None), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodForm(NanoHoodForm.None, false, true)))),
+                (Comp_NanoBodysuit.HoodLabel(NanoHoodForm.Hood), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodForm(NanoHoodForm.Hood, false, true), MilkCum.Milk.Data.UnifiedBodyPort.Head))),
+                (Comp_NanoBodysuit.HoodLabel(NanoHoodForm.Cat), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodForm(NanoHoodForm.Cat, false, true), MilkCum.Milk.Data.UnifiedBodyPort.Head))),
+                (Comp_NanoBodysuit.HoodLabel(NanoHoodForm.Glory), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodForm(NanoHoodForm.Glory, false, true), MilkCum.Milk.Data.UnifiedBodyPort.Head))),
+                (Comp_NanoBodysuit.HoodLabel(NanoHoodForm.None), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodForm(NanoHoodForm.None, false, true), MilkCum.Milk.Data.UnifiedBodyPort.Head))),
             }, HoodFormIndex(nano.HoodForm));
             if (nano.HoodForm != NanoHoodForm.None)
             {
@@ -608,10 +608,10 @@ public partial class Window_ProducerRestrictions
                 y1 += 14f;
                 y1 = DrawEnumButtons(ix1, y1, iw, true, new[]
                 {
-                    (Comp_NanoBodysuit.StyleLabel(NanoVisualStyle.Obsidian), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodStyle(NanoVisualStyle.Obsidian, true)))),
-                    (Comp_NanoBodysuit.StyleLabel(NanoVisualStyle.Transparent), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodStyle(NanoVisualStyle.Transparent, true)))),
-                    (Comp_NanoBodysuit.StyleLabel(NanoVisualStyle.Invisible), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodStyle(NanoVisualStyle.Invisible, true)))),
-                    (Comp_NanoBodysuit.StyleLabel(NanoVisualStyle.Base), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodStyle(NanoVisualStyle.Base, true)))),
+                    (Comp_NanoBodysuit.StyleLabel(NanoVisualStyle.Obsidian), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodStyle(NanoVisualStyle.Obsidian, true), MilkCum.Milk.Data.UnifiedBodyPort.Head))),
+                    (Comp_NanoBodysuit.StyleLabel(NanoVisualStyle.Transparent), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodStyle(NanoVisualStyle.Transparent, true), MilkCum.Milk.Data.UnifiedBodyPort.Head))),
+                    (Comp_NanoBodysuit.StyleLabel(NanoVisualStyle.Invisible), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodStyle(NanoVisualStyle.Invisible, true), MilkCum.Milk.Data.UnifiedBodyPort.Head))),
+                    (Comp_NanoBodysuit.StyleLabel(NanoVisualStyle.Base), (Action)(() => ApplyWearChange(hoodLocked, () => nano.SetHoodStyle(NanoVisualStyle.Base, true), MilkCum.Milk.Data.UnifiedBodyPort.Head))),
                 }, StyleIndex(nano.HoodStyle));
             }
         }
@@ -682,7 +682,7 @@ public partial class Window_ProducerRestrictions
                     {
                         var lockComp = nano.Suit.TryGetComp<Comp_LockableApparel>();
                         if (lockComp != null)
-                            CatheterControlDispatch.TryApplyPartControl(op, producer, true, () =>
+                            MilkCum.Milk.Permissions.AccessExecutor.TryDispatchPartControl(op, producer, true, () =>
                             {
                                 lockComp.UnlockAndReturnLock(op, allowNeuralKey: false);
                                 InvalidateSnapshot();
@@ -712,7 +712,7 @@ public partial class Window_ProducerRestrictions
             else if (DrawStyledButton(hoodLockRect, hoodLockLab, nano.HoodLocked ? BtnLockOnBg : BtnBaseBg, nano.HoodLocked ? BtnLockOnBorder : BtnBaseBorder, nano.HoodLocked ? BtnLockOnText : BtnBaseText))
             {
                 bool next = !nano.HoodLocked;
-                ApplyWearChange(nano.HoodLocked, () => nano.SetHoodLocked(next));
+                ApplyWearChange(nano.HoodLocked, () => nano.SetHoodLocked(next), MilkCum.Milk.Data.UnifiedBodyPort.Head);
             }
             y3 += 26f;
         }
@@ -765,7 +765,7 @@ public partial class Window_ProducerRestrictions
             _ => false
         };
         bool showApproach = !partFull && partLockedNow && actor != null && actor != producer
-            && !CatheterControlDispatch.IsRemote(actor, producer, assimPart);
+            && !MilkCum.Milk.Permissions.BodyPortResolver.IsRemoteControlAllowed(actor, producer, MilkCum.Milk.Permissions.BodyPortResolver.FromLegacyPart(assimPart));
         string remoteBadge = partFull
             ? "MilkCum.FluidAccessRemoteReady".Translate()
             : showApproach
@@ -797,12 +797,12 @@ public partial class Window_ProducerRestrictions
                 DrawDisabledMasterLockButton(lockRect, lockLab);
             else if (DrawStyledButton(lockRect, lockLab, partLocked ? BtnLockOnBg : BtnBaseBg, partLocked ? BtnLockOnBorder : BtnBaseBorder, partLocked ? BtnLockOnText : BtnBaseText))
             {
-                CatheterControlDispatch.TryApplyPartControl(actor, producer, partLocked, () =>
+                MilkCum.Milk.Permissions.AccessExecutor.TryDispatchPartControl(actor, producer, partLocked, () =>
                 {
                     nano.SetBreastsLocked(!nano.BreastsLocked);
                     InvalidateSnapshot();
                     NotifyStateChanged(producer);
-                }, AccessGatePart.Breasts);
+                }, MilkCum.Milk.Data.UnifiedBodyPort.Breasts);
             }
             x += 80f;
 
@@ -811,12 +811,12 @@ public partial class Window_ProducerRestrictions
             if (DrawStyledButton(openRect, openLab, open ? BtnOnBg : BtnBaseBg, open ? BtnOnBorder : BtnBaseBorder, open ? Color.white : BtnBaseText))
             {
                 bool nextOpen = !open;
-                CatheterControlDispatch.TryApplyPartControl(actor, producer, partLocked, () =>
+                MilkCum.Milk.Permissions.AccessExecutor.TryDispatchPartControl(actor, producer, partLocked, () =>
                 {
                     nano.SetOpening(breasts: nextOpen, byKeyholder: true);
                     InvalidateSnapshot();
                     NotifyStateChanged(producer);
-                }, AccessGatePart.Breasts);
+                }, MilkCum.Milk.Data.UnifiedBodyPort.Breasts);
             }
             x += 68f;
 
@@ -829,12 +829,12 @@ public partial class Window_ProducerRestrictions
             }
             else if (DrawStyledButton(pumpRect, pumpLab, pumpOn ? BtnOnBg : BtnBaseBg, pumpOn ? BtnOnBorder : BtnBaseBorder, pumpOn ? Color.white : BtnBaseText))
             {
-                CatheterControlDispatch.TryApplyPartControl(actor, producer, partLocked, () =>
+                MilkCum.Milk.Permissions.AccessExecutor.TryDispatchPartControl(actor, producer, partLocked, () =>
                 {
                     nano.SetBreastPumpMode(pumpOn ? NanoPumpMode.Off : NanoPumpMode.Basic, byKeyholder: true);
                     InvalidateSnapshot();
                     NotifyStateChanged(producer);
-                }, AccessGatePart.Breasts);
+                }, MilkCum.Milk.Data.UnifiedBodyPort.Breasts);
             }
             x += 68f;
 
@@ -845,12 +845,12 @@ public partial class Window_ProducerRestrictions
                 DrawStyledButton(modeRect, modeLab, new Color(0.14f, 0.16f, 0.19f, 0.6f), BtnBaseBorder, DetailKeyColor, enabled: false);
             else if (DrawStyledButton(modeRect, modeLab, forced ? BtnPurpleOnBg : BtnOnBg, forced ? BtnPurpleOnBorder : BtnOnBorder, forced ? BtnPurpleOnText : Color.white))
             {
-                CatheterControlDispatch.TryApplyPartControl(actor, producer, partLocked, () =>
+                MilkCum.Milk.Permissions.AccessExecutor.TryDispatchPartControl(actor, producer, partLocked, () =>
                 {
                     nano.SetBreastPumpMode(forced ? NanoPumpMode.Basic : NanoPumpMode.Forced, byKeyholder: true);
                     InvalidateSnapshot();
                     NotifyStateChanged(producer);
-                }, AccessGatePart.Breasts);
+                }, MilkCum.Milk.Data.UnifiedBodyPort.Breasts);
             }
             x += 58f;
             DrawAbsorbSwapButton(x, by, bh, genital: false);
@@ -870,12 +870,12 @@ public partial class Window_ProducerRestrictions
                 DrawDisabledMasterLockButton(lockRect, lockLab);
             else if (DrawStyledButton(lockRect, lockLab, partLocked ? BtnLockOnBg : BtnBaseBg, partLocked ? BtnLockOnBorder : BtnBaseBorder, partLocked ? BtnLockOnText : BtnBaseText))
             {
-                CatheterControlDispatch.TryApplyPartControl(actor, producer, partLocked, () =>
+                MilkCum.Milk.Permissions.AccessExecutor.TryDispatchPartControl(actor, producer, partLocked, () =>
                 {
                     nano.SetGenitalsLocked(!nano.GenitalsLocked);
                     InvalidateSnapshot();
                     NotifyStateChanged(producer);
-                }, AccessGatePart.Genitals);
+                }, MilkCum.Milk.Data.UnifiedBodyPort.Genitals);
             }
             x += 88f;
 
@@ -884,12 +884,12 @@ public partial class Window_ProducerRestrictions
             if (DrawStyledButton(openRect, openLab, open ? BtnOnBg : BtnBaseBg, open ? BtnOnBorder : BtnBaseBorder, open ? Color.white : BtnBaseText))
             {
                 bool nextOpen = !open;
-                CatheterControlDispatch.TryApplyPartControl(actor, producer, partLocked, () =>
+                MilkCum.Milk.Permissions.AccessExecutor.TryDispatchPartControl(actor, producer, partLocked, () =>
                 {
                     nano.SetOpening(genitals: nextOpen, byKeyholder: true);
                     InvalidateSnapshot();
                     NotifyStateChanged(producer);
-                }, AccessGatePart.Genitals);
+                }, MilkCum.Milk.Data.UnifiedBodyPort.Genitals);
             }
             x += 68f;
 
@@ -902,12 +902,12 @@ public partial class Window_ProducerRestrictions
             }
             else if (DrawStyledButton(pumpRect, pumpLab, pumpOn ? BtnOnBg : BtnBaseBg, pumpOn ? BtnOnBorder : BtnBaseBorder, pumpOn ? Color.white : BtnBaseText))
             {
-                CatheterControlDispatch.TryApplyPartControl(actor, producer, partLocked, () =>
+                MilkCum.Milk.Permissions.AccessExecutor.TryDispatchPartControl(actor, producer, partLocked, () =>
                 {
                     nano.SetGenitalPumpMode(pumpOn ? NanoPumpMode.Off : NanoPumpMode.Basic, byKeyholder: true);
                     InvalidateSnapshot();
                     NotifyStateChanged(producer);
-                }, AccessGatePart.Genitals);
+                }, MilkCum.Milk.Data.UnifiedBodyPort.Genitals);
             }
             x += 68f;
 
@@ -918,12 +918,12 @@ public partial class Window_ProducerRestrictions
                 DrawStyledButton(modeRect, modeLab, new Color(0.14f, 0.16f, 0.19f, 0.6f), BtnBaseBorder, DetailKeyColor, enabled: false);
             else if (DrawStyledButton(modeRect, modeLab, forced ? BtnPurpleOnBg : BtnOnBg, forced ? BtnPurpleOnBorder : BtnOnBorder, forced ? BtnPurpleOnText : Color.white))
             {
-                CatheterControlDispatch.TryApplyPartControl(actor, producer, partLocked, () =>
+                MilkCum.Milk.Permissions.AccessExecutor.TryDispatchPartControl(actor, producer, partLocked, () =>
                 {
                     nano.SetGenitalPumpMode(forced ? NanoPumpMode.Basic : NanoPumpMode.Forced, byKeyholder: true);
                     InvalidateSnapshot();
                     NotifyStateChanged(producer);
-                }, AccessGatePart.Genitals);
+                }, MilkCum.Milk.Data.UnifiedBodyPort.Genitals);
             }
             x += 58f;
             x = DrawAbsorbSwapButton(x, by, bh, genital: true);
@@ -941,12 +941,12 @@ public partial class Window_ProducerRestrictions
                 DrawDisabledMasterLockButton(lockRect, lockLab);
             else if (DrawStyledButton(lockRect, lockLab, partLocked ? BtnLockOnBg : BtnBaseBg, partLocked ? BtnLockOnBorder : BtnBaseBorder, partLocked ? BtnLockOnText : BtnBaseText))
             {
-                CatheterControlDispatch.TryApplyPartControl(actor, producer, partLocked, () =>
+                MilkCum.Milk.Permissions.AccessExecutor.TryDispatchPartControl(actor, producer, partLocked, () =>
                 {
                     nano.SetAnusLocked(!nano.AnusLocked);
                     InvalidateSnapshot();
                     NotifyStateChanged(producer);
-                }, AccessGatePart.Anus);
+                }, MilkCum.Milk.Data.UnifiedBodyPort.Anus);
             }
             x += 88f;
 
@@ -955,12 +955,12 @@ public partial class Window_ProducerRestrictions
             if (DrawStyledButton(openRect, openLab, open ? BtnOnBg : BtnBaseBg, open ? BtnOnBorder : BtnBaseBorder, open ? Color.white : BtnBaseText))
             {
                 bool nextOpen = !open;
-                CatheterControlDispatch.TryApplyPartControl(actor, producer, partLocked, () =>
+                MilkCum.Milk.Permissions.AccessExecutor.TryDispatchPartControl(actor, producer, partLocked, () =>
                 {
                     nano.SetOpening(anus: nextOpen, byKeyholder: true);
                     InvalidateSnapshot();
                     NotifyStateChanged(producer);
-                }, AccessGatePart.Anus);
+                }, MilkCum.Milk.Data.UnifiedBodyPort.Anus);
             }
             x += 68f;
 
@@ -970,12 +970,12 @@ public partial class Window_ProducerRestrictions
                 if (DrawStyledButton(new Rect(x, by, 86f, bh), plugLab, nano.PlugWorn ? BtnOnBg : BtnBaseBg, nano.PlugWorn ? BtnOnBorder : BtnBaseBorder, nano.PlugWorn ? Color.white : BtnBaseText))
                 {
                     bool nextWorn = !nano.PlugWorn;
-                    CatheterControlDispatch.TryApplyPartControl(actor, producer, partLocked, () =>
+                    MilkCum.Milk.Permissions.AccessExecutor.TryDispatchPartControl(actor, producer, partLocked, () =>
                     {
                         nano.SetPlugWorn(nextWorn, byKeyholder: true);
                         InvalidateSnapshot();
                         NotifyStateChanged(producer);
-                    }, AccessGatePart.Anus);
+                    }, MilkCum.Milk.Data.UnifiedBodyPort.Anus);
                 }
                 x += 90f;
             }
@@ -1020,12 +1020,12 @@ public partial class Window_ProducerRestrictions
                     DrawDisabledMasterLockButton(lockRect, lockLab);
                 else if (DrawStyledButton(lockRect, lockLab, partLocked ? BtnLockOnBg : BtnBaseBg, partLocked ? BtnLockOnBorder : BtnBaseBorder, partLocked ? BtnLockOnText : BtnBaseText))
                 {
-                    CatheterControlDispatch.TryApplyPartControl(actor, producer, partLocked, () =>
+                    MilkCum.Milk.Permissions.AccessExecutor.TryDispatchPartControl(actor, producer, partLocked, () =>
                     {
                         nano.SetUrethraLocked(!nano.UrethraLocked);
                         InvalidateSnapshot();
                         NotifyStateChanged(producer);
-                    }, AccessGatePart.Urethra);
+                    }, MilkCum.Milk.Data.UnifiedBodyPort.Urethra);
                 }
                 x += 88f;
 
@@ -1034,12 +1034,12 @@ public partial class Window_ProducerRestrictions
                 if (DrawStyledButton(openRect, openLab, urethraOpen ? BtnOnBg : BtnBaseBg, urethraOpen ? BtnOnBorder : BtnBaseBorder, urethraOpen ? Color.white : BtnBaseText))
                 {
                     bool nextOpen = !urethraOpen;
-                    CatheterControlDispatch.TryApplyPartControl(actor, producer, partLocked, () =>
+                    MilkCum.Milk.Permissions.AccessExecutor.TryDispatchPartControl(actor, producer, partLocked, () =>
                     {
                         nano.SetOpening(byKeyholder: true, urethra: nextOpen);
                         InvalidateSnapshot();
                         NotifyStateChanged(producer);
-                    }, AccessGatePart.Urethra);
+                    }, MilkCum.Milk.Data.UnifiedBodyPort.Urethra);
                 }
                 x += 68f;
             }
@@ -1054,18 +1054,18 @@ public partial class Window_ProducerRestrictions
             }
             if (hasCath && !urethraOpen)
             {
-                bool cathLocked = CatheterControlDispatch.IsCatheterLocked(producer);
+                bool cathLocked = MilkCum.Milk.Permissions.BodyPortResolver.IsCatheterLocked(producer);
                 if (DrawStyledButton(new Rect(x, by, 72f, bh),
                         valveOpen ? "MilkCum.CatheterValveOpenLabel".Translate() : "MilkCum.CatheterValveClosedLabel".Translate(),
                         valveOpen ? BtnOnBg : BtnBaseBg, valveOpen ? BtnOnBorder : BtnBaseBorder, valveOpen ? Color.white : BtnBaseText))
                 {
                     bool nextValve = !valveOpen;
-                    CatheterControlDispatch.TryApplyPartControl(actor, producer, cathLocked, () =>
+                    MilkCum.Milk.Permissions.AccessExecutor.TryDispatchPartControl(actor, producer, cathLocked, () =>
                     {
                         CatheterUtility.TrySetValve(producer, nextValve, byKeyholder: true);
                         InvalidateSnapshot();
                         NotifyStateChanged(producer);
-                    }, AccessGatePart.Urethra);
+                    }, MilkCum.Milk.Data.UnifiedBodyPort.Urethra);
                 }
                 x += 76f;
                 if (LatexDualResonanceHelper.TryGetMutualPartner(producer, out var linkPartner, out _, out _) && linkPartner != null)
@@ -1075,11 +1075,11 @@ public partial class Window_ProducerRestrictions
                     string linkBtn = paused ? "MilkCum.CatheterLinkPaused".Translate() : "MilkCum.CatheterLinkToggle".Translate();
                     if (DrawStyledButton(linkRect, linkBtn, paused ? BtnBaseBg : BtnPurpleOnBg, paused ? BtnBaseBorder : BtnPurpleOnBorder, paused ? BtnBaseText : BtnPurpleOnText))
                     {
-                        CatheterControlDispatch.TryApplyPartControl(actor, producer, cathLocked, () =>
+                        MilkCum.Milk.Permissions.AccessExecutor.TryDispatchPartControl(actor, producer, cathLocked, () =>
                         {
                             CatheterLinkUtility.SetAutoLinkPaused(producer, !paused);
                             InvalidateSnapshot();
-                        }, AccessGatePart.Urethra);
+                        }, MilkCum.Milk.Data.UnifiedBodyPort.Urethra);
                     }
                     TooltipHandler.TipRegion(linkRect, "MilkCum.CatheterLinkToggleTip".Translate());
                     x += 100f;
@@ -1205,13 +1205,13 @@ public partial class Window_ProducerRestrictions
             Rect hangBtn = new(card.xMax - 76f, card.y + 3f, 70f, card.height - 6f);
             if (DrawStyledButton(hangBtn, "MilkCum.FluidAccessBagHangShort".Translate(), BtnBaseBg, BtnBaseBorder, BtnBaseText))
             {
-                CatheterControlDispatch.TryApplyPartControl(actor, producer, locked, () =>
+                MilkCum.Milk.Permissions.AccessExecutor.TryDispatchPartControl(actor, producer, locked, () =>
                 {
                     if (!TryHangSterileBagFromUi(out string fail))
                         Messages.Message(fail ?? "MilkCum.SterileBagNeedCatheter".Translate(), producer, MessageTypeDefOf.RejectInput, false);
                     InvalidateSnapshot();
                     NotifyStateChanged(producer);
-                }, bagPart);
+                }, MilkCum.Milk.Permissions.BodyPortResolver.FromLegacyPart(bagPart));
                 return true;
             }
             return Mouse.IsOver(hangBtn) || Mouse.IsOver(new Rect(card.xMax - 168f, card.y, 168f, card.height));
@@ -1256,13 +1256,13 @@ public partial class Window_ProducerRestrictions
                     BagHangPosition.LowDrain => BagHangPosition.HighInfuse,
                     _ => BagHangPosition.LowDrain
                 };
-                CatheterControlDispatch.TryApplyPartControl(actor, producer, locked, () =>
+                MilkCum.Milk.Permissions.AccessExecutor.TryDispatchPartControl(actor, producer, locked, () =>
                 {
                     if (!CatheterUtility.TrySetHang(producer, nextHang, byKeyholder: true))
                         Messages.Message("MilkCum.SterileBagNeedCatheter".Translate(), producer, MessageTypeDefOf.RejectInput, false);
                     InvalidateSnapshot();
                     NotifyStateChanged(producer);
-                }, bagPart);
+                }, MilkCum.Milk.Permissions.BodyPortResolver.FromLegacyPart(bagPart));
             }
         }
         bool canSwap = bagComp != null && bagComp.Fill01 >= 0.80f && FindEmptySterileBag(producer, actor) != null;
@@ -1273,17 +1273,17 @@ public partial class Window_ProducerRestrictions
             swapClicked = DrawStyledButton(swapRect, "MilkCum.FluidAccessBagSwapEmpty".Translate(), BtnOnBg, BtnOnBorder, Color.white);
             if (swapClicked)
             {
-                CatheterControlDispatch.TryApplyPartControl(actor, producer, locked, () =>
+                MilkCum.Milk.Permissions.AccessExecutor.TryDispatchPartControl(actor, producer, locked, () =>
                 {
                     TrySwapEmptySterileBag(s);
-                }, bagPart);
+                }, MilkCum.Milk.Permissions.BodyPortResolver.FromLegacyPart(bagPart));
             }
         }
         Rect detachRect = new(Mathf.Max(card.x + 8f, card.xMax - 80f), card.y + 8f, 76f, 24f);
         bool detachClicked = DrawStyledButton(detachRect, "MilkCum.FluidAccessBagDetachShort".Translate(), BtnPurpleOnBg, BtnPurpleOnBorder, BtnPurpleOnText);
         if (detachClicked)
         {
-            CatheterControlDispatch.TryApplyPartControl(actor, producer, locked, () =>
+            MilkCum.Milk.Permissions.AccessExecutor.TryDispatchPartControl(actor, producer, locked, () =>
             {
                 Thing detached = CatheterUtility.TryDetachBag(producer, byKeyholder: true);
                 Comp_NanoBodysuit nano = s.Nano;
@@ -1307,7 +1307,7 @@ public partial class Window_ProducerRestrictions
                 }
                 InvalidateSnapshot();
                 NotifyStateChanged(producer);
-            }, bagPart);
+            }, MilkCum.Milk.Permissions.BodyPortResolver.FromLegacyPart(bagPart));
         }
 
         DrawBagFillBar(card, bagComp);
@@ -1609,14 +1609,14 @@ public partial class Window_ProducerRestrictions
         TooltipHandler.TipRegion(r, "MilkCum.PartLockNeedsMasterLock".Translate());
     }
 
-    void ApplyWearChange(bool controlLocked, Action change)
+    void ApplyWearChange(bool controlLocked, Action change, MilkCum.Milk.Data.UnifiedBodyPort port = MilkCum.Milk.Data.UnifiedBodyPort.None)
     {
-        CatheterControlDispatch.TryApplyPartControl(actor, producer, controlLocked, () =>
+        MilkCum.Milk.Permissions.AccessExecutor.TryDispatchPartControl(actor, producer, controlLocked, () =>
         {
             change();
             InvalidateSnapshot();
             NotifyStateChanged(producer);
-        });
+        }, port);
     }
 
     static int BodyFormIndex(NanoBodyForm f) => f switch

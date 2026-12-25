@@ -3,6 +3,7 @@ using Cumpilation.Leaking;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
+using MilkCum.Milk.Permissions;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -28,6 +29,7 @@ public class JobGiver_StealMilk : ThinkNode_JobGiver
         if (!LactationSocialHelper.Enabled || !MilkCumSettings.enableMilkTheft) return null;
         if (MilkCumDefOf.MilkCum_StealMilk == null || pawn?.Map == null) return null;
         if (!pawn.IsIdleOrRecreating()) return null;
+        if (BodyPortResolver.IsMouthBlocked(pawn, out _)) return null;
         int now = Find.TickManager.TicksGame;
         if (LastOk.TryGetValue(pawn.thingIDNumber, out int last)
             && now >= last && now - last < CooldownTicks)
@@ -52,6 +54,7 @@ public class JobGiver_StealMilk : ThinkNode_JobGiver
             if (show.producer == pawn) continue;
             // 伴侣/直系血亲/白名单消费者不算「陌生人偷喝」
             if (IsAuthorizedToConsume(pawn, show.producer)) continue;
+            if (!AccessPolicy.EvaluateConsumable(pawn, t, isSteal: true).Allowed) continue;
             if (LeakCum_PrivacyUtil.CanSeeDeflateSpot(ExcludesScratch, t.Position, pawn.Map, out _)) continue;
             if (t.GetRoom() == null) continue;
             if (!pawn.CanReserveAndReach(t, PathEndMode.ClosestTouch, Danger.None)) continue;

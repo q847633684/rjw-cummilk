@@ -44,8 +44,11 @@ public class WorkGiver_MilkCumMilk : WorkGiver_Milk
         if (target == pawn
             || target.IsForbiddenHeld(pawn)
             || target.InAggroMentalState
-            // 拒挤：他人手挤与机挤均走本 WorkGiver，一并拦截
-            || LactationSocialHelper.IsRefusingMilking(target)
+            // 拒挤：仅拦普通自愿挤奶，不拦囚犯/奴隶/倒地/麻醉手术目标
+            || (LactationSocialHelper.IsRefusingMilking(target)
+                && !target.IsPrisonerOfColony
+                && !target.IsSlaveOfColony
+                && !AccessGate.IsDownedOrSurgery(target))
             || target.IsFormingCaravan()
             || (!entityHeld && !target.CanCasuallyInteractNow(false, true))
             || target.CurJob?.GetTarget(TargetIndex.A).Thing is Pawn
@@ -65,7 +68,7 @@ public class WorkGiver_MilkCumMilk : WorkGiver_Milk
         if (!hand && !machine)
         {
             // 持钥强行：右键强制；囚犯/奴隶意愿关已由 AccessGate 绕开。自由殖民者不自动强挤。
-            bool keyForce = BreastAccess.WearerHasAccessGate(target)
+            bool keyForce = MilkCum.Milk.Permissions.BodyPortResolver.HasBreastAccessGate(target)
                 && AccessGate.CanReachBreasts(pawn, target, out _)
                 && AccessGate.IsKeyholderForPart(pawn, target, AccessGatePart.Breasts)
                 && forced;
@@ -82,7 +85,7 @@ public class WorkGiver_MilkCumMilk : WorkGiver_Milk
             }
         }
 
-        // 手挤还要过绑手能力关；机挤不要求手
+        // 手挤与押送机挤均要求手部自由（产主远程已在 AccessGate.PassesCapability 豁免）
         if (hand && !AccessGate.PassesCapability(AccessGateAction.HandMilk, pawn, target, out string handFail))
         {
             if (!machine)
@@ -91,6 +94,15 @@ public class WorkGiver_MilkCumMilk : WorkGiver_Milk
                 return false;
             }
             hand = false;
+        }
+        if (machine && !AccessGate.PassesCapability(AccessGateAction.MachineMilk, pawn, target, out string machFail))
+        {
+            if (!hand)
+            {
+                if (forced) JobFailReason.Is(machFail.Translate());
+                return false;
+            }
+            machine = false;
         }
 
         if (!AccessGate.CanReachBreasts(pawn, target, out string braFail))

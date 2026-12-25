@@ -88,7 +88,8 @@ public static class MenuHelper
         if (pawn == null) { yield break; }
         // 右键哺乳：产主自钥（或未锁）；未开锁扣池仍由 DrainForConsume 兜底，派工带开锁 toil
         if (actor.CanBreastfeedNow(pawn, out _)
-            && BreastAccess.Can(BreastAccessKind.BreastfeedSelf, actor, actor, out _))
+            && !MilkCum.Milk.Permissions.BodyPortResolver.IsMouthBlocked(pawn, out _)
+            && MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(actor, actor, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, out _))
         {
             yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(Lang.Join(Lang.Breastfeed, pawn.LabelShort), delegate
                 {
@@ -100,9 +101,9 @@ public static class MenuHelper
         string suckleText = Lang.Join(ThingDefOf.Beer?.ingestible != null
             ? ThingDefOf.Beer.ingestible.ingestCommandString.Replace("{0}", roomName)
             : roomName);
-        // 主动吸奶：拒挤另拦；名单可被持钥强行跳过；锁具走 CanReachBreasts
-        bool keyOverride = BreastAccess.WearerHasAccessGate(pawn)
-            && BreastAccess.CanReachBreasts(actor, pawn, out _);
+        // 主动吸奶：拒挤另拦；名单可被持钥强行跳过；锁具走 AccessPolicy
+        bool keyOverride = MilkCum.Milk.Permissions.BodyPortResolver.HasBreastAccessGate(pawn)
+            && MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(actor, pawn, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, out _, actorPort: MilkCum.Milk.Data.UnifiedBodyPort.Head);
         bool lockedEngorged = MilkCum.RJW.RjwBondageHelper.IsBreastChastityLocked(pawn)
             && (pawn.CompMilkCumMilkable()?.Fullness ?? 0f)
                 >= (pawn.CompMilkCumMilkable()?.maxFullness ?? 1f) * 0.75f;
@@ -120,7 +121,7 @@ public static class MenuHelper
         }
         else if (!LactationSocialHelper.IsRefusingMilking(pawn)
             && pawn.CanBreastfeedNow(actor, out _, ignoreSucklerList: keyOverride)
-            && BreastAccess.CanReachBreasts(actor, pawn, out _))
+            && MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(actor, pawn, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, out _, actorPort: MilkCum.Milk.Data.UnifiedBodyPort.Head))
         {
             yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(suckleText, delegate
             {
@@ -130,7 +131,7 @@ public static class MenuHelper
 
         if (MilkCumDefOf.MilkCum_PartnerEmptyAssist != null
             && LactationSocialHelper.CanOfferPartnerEmptyAssist(actor, pawn)
-            && BreastAccess.CanReachBreasts(actor, pawn, out _))
+            && MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(actor, pawn, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, out _, needsHands: true))
         {
             yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(
                 "MilkCum.PartnerEmptyAssistMenu".Translate(pawn.LabelShort),

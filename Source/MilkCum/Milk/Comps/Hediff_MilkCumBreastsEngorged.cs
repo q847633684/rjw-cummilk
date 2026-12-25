@@ -9,6 +9,8 @@ public class Hediff_MilkCumBreastsEngorged : HediffWithComps
     public int pairIndex;
     public bool isLeft;
 
+    public override bool TryMergeWith(Hediff other) => false;
+
     public override string LabelBase
     {
         get

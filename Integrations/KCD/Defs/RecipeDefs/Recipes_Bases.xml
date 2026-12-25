@@ -26,6 +26,13 @@
       <li>Human</li>
       <li MayRequire="Ludeon.RimWorld.Anomaly">CreepJoiner</li>
     </recipeUsers>
+    <modExtensions>
+      <li Class="MilkCum.Milk.Defs.DefModExtension_SurgeryAccess">
+        <port>None</port>
+        <keepOpenAfter>true</keepOpenAfter>
+        <isMedical>true</isMedical>
+      </li>
+    </modExtensions>
     <!-- No ingredients here on purpose. A site's jewelry classes are the ONE thing that varies
          between piercings, so each of the five site bases below declares the whole ingredient
          list itself.
@@ -189,6 +196,13 @@
         <li>Medicine</li>
       </categories>
     </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="MilkCum.Milk.Defs.DefModExtension_SurgeryAccess">
+        <port>None</port>
+        <keepOpenAfter>true</keepOpenAfter>
+        <isMedical>true</isMedical>
+      </li>
+    </modExtensions>
   </RecipeDef>
 
 </Defs>

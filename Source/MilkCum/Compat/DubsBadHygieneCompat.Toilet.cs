@@ -37,8 +37,9 @@ public static partial class DubsBadHygieneCompat
 
     public static bool ToiletTryGiveJob_Prefix(ref Job __result, Pawn pawn)
     {
-        if (MilkCum.Milk.Helpers.NanoBodysuitUtility.IsWrapped(pawn)
-            && !MilkCum.Milk.Helpers.NanoBodysuitUtility.CanQueryBodyAccess(pawn, out _))
+        bool anusBlocked = MilkCum.Milk.Permissions.BodyPortResolver.IsPortBlocked(pawn, MilkCum.Milk.Data.UnifiedBodyPort.Anus);
+        bool urethraBlocked = MilkCum.Milk.Permissions.BodyPortResolver.IsPortBlocked(pawn, MilkCum.Milk.Data.UnifiedBodyPort.Urethra);
+        if (anusBlocked && urethraBlocked)
         {
             __result = null;
             return false;

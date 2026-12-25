@@ -11,8 +11,9 @@ public class JobDriver_ForcedBreastfeed : JobDriver_Breastfeed
     protected override IEnumerable<Toil> MakeNewToils()
     {
         this.FailOnDestroyedOrNull(TargetIndex.A);
-        // 胸部锁具：哺乳者自身被罩锁定且无钥匙/临时开锁时中断
-        this.FailOn(() => BreastAccess.ShouldFail(pawn, pawn));
+        // 胸部锁具 + 受喂者口部双向预检
+        this.FailOn(() => MilkCum.Milk.Permissions.BodyPortResolver.IsMouthBlocked(this.Baby, out _)
+            || !MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(pawn, pawn, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, out _));
         bool adultTarget = this.Baby.IsAdult();
         if (!adultTarget)
         {
@@ -48,7 +49,7 @@ public class JobDriver_ForcedBreastfeed : JobDriver_Breastfeed
                 .FailOnDestroyedNullOrForbidden(TargetIndex.A)
                 .FailOnSomeonePhysicallyInteracting(TargetIndex.A);
         }
-        foreach (Toil prep in BreastAccess.Prepare(pawn, pawn, this))
+        foreach (Toil prep in MilkCum.Milk.Permissions.AccessExecutor.PreparePortToils(pawn, pawn, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, this))
             yield return prep;
         yield return feedingToil;
     }

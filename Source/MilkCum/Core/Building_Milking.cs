@@ -64,6 +64,8 @@ public class Building_Milking : Building_Storage
     {
         if (this.IsForbiddenHeld(pawn)) return false;
         if (!IsPoweredOrManual) return false;
+        // 束臂衣拦截自操作/押送他人上挤奶机（无论手动或电动）
+        if (MilkCum.Milk.Permissions.BodyPortResolver.IsWearingArmbinder(pawn)) return false;
         if (this.TryGetComp<CompPowerTrader>() != null)
             return true;
         return pawn.RaceProps.Humanlike && pawn.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation);

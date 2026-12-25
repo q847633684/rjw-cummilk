@@ -1,6 +1,7 @@
 using Verse;
 using System.Collections.Generic;
 using MilkCum.Core;
+using MilkCum.Milk.Data;
 using MilkCum.Milk.Helpers;
 using MilkCum.UI;
 using RimWorld;
@@ -9,9 +10,52 @@ namespace MilkCum.Milk.Comps;
 
 public class CompProperties_NanoBodysuit : CompProperties
 {
+    public NanoPieceScope pieceScope = NanoPieceScope.Auto;
+    public NanoPumpFlags pumps = NanoPumpFlags.All;
+    public NanoPlugFlags plugs = NanoPlugFlags.All;
+    public NanoInfusionFlags infusions = NanoInfusionFlags.All;
+    public NanoOpeningFlags openings = NanoOpeningFlags.All;
+
     public CompProperties_NanoBodysuit()
     {
         compClass = typeof(Comp_NanoBodysuit);
+    }
+
+    public override IEnumerable<string> ConfigErrors(ThingDef parentDef)
+    {
+        foreach (string err in base.ConfigErrors(parentDef))
+            yield return err;
+
+        if (pieceScope == NanoPieceScope.Upper)
+        {
+            if ((pumps & (NanoPumpFlags.Cum | NanoPumpFlags.Vagina)) != 0)
+                yield return $"[MilkCum] {parentDef?.defName}: pieceScope=Upper must not declare lower pumps ({pumps}).";
+            if ((plugs & (NanoPlugFlags.Anus | NanoPlugFlags.Vagina)) != 0)
+                yield return $"[MilkCum] {parentDef?.defName}: pieceScope=Upper must not declare lower plugs ({plugs}).";
+            if ((openings & (NanoOpeningFlags.Genitals | NanoOpeningFlags.Urethra | NanoOpeningFlags.Anus)) != 0)
+                yield return $"[MilkCum] {parentDef?.defName}: pieceScope=Upper must not declare lower openings ({openings}).";
+            if ((infusions & (NanoInfusionFlags.Vagina | NanoInfusionFlags.Anus | NanoInfusionFlags.Bladder)) != 0)
+                yield return $"[MilkCum] {parentDef?.defName}: pieceScope=Upper must not declare lower infusions ({infusions}).";
+        }
+        else if (pieceScope == NanoPieceScope.Lower)
+        {
+            if ((pumps & NanoPumpFlags.Breast) != 0)
+                yield return $"[MilkCum] {parentDef?.defName}: pieceScope=Lower must not declare Breast pump.";
+            if ((openings & (NanoOpeningFlags.Breasts | NanoOpeningFlags.Head)) != 0)
+                yield return $"[MilkCum] {parentDef?.defName}: pieceScope=Lower must not declare Breasts/Head openings ({openings}).";
+            if ((infusions & (NanoInfusionFlags.Breasts | NanoInfusionFlags.Mouth)) != 0)
+                yield return $"[MilkCum] {parentDef?.defName}: pieceScope=Lower must not declare Breasts/Mouth infusions ({infusions}).";
+        }
+
+        if (parentDef != null)
+        {
+            if ((pumps & NanoPumpFlags.Breast) != 0 && parentDef.GetCompProperties<CompProperties_PortableBreastPump>() == null)
+                yield return $"[MilkCum] {parentDef.defName}: declares pumps=Breast but lacks CompProperties_PortableBreastPump.";
+            if ((pumps & NanoPumpFlags.Cum) != 0 && parentDef.GetCompProperties<CompProperties_PortableCumPump>() == null)
+                yield return $"[MilkCum] {parentDef.defName}: declares pumps=Cum but lacks CompProperties_PortableCumPump.";
+            if ((pumps & NanoPumpFlags.Vagina) != 0 && parentDef.GetCompProperties<CompProperties_PortableVaginaPump>() == null)
+                yield return $"[MilkCum] {parentDef.defName}: declares pumps=Vagina but lacks CompProperties_PortableVaginaPump.";
+        }
     }
 }
 
@@ -30,6 +74,8 @@ public class Comp_NanoBodysuit : ThingComp
     bool openGenitals;
     bool openAnus;
     bool openUrethra;
+    bool openMouth;
+    bool vaginalPlugWorn;
     bool catheterValveOpen;
     MilkCum.Milk.Fluids.BagHangPosition catheterHangPos = MilkCum.Milk.Fluids.BagHangPosition.None;
     Thing attachedSterileBag;
@@ -67,11 +113,42 @@ public class Comp_NanoBodysuit : ThingComp
     public bool OpenGenitals => openGenitals;
     public bool OpenAnus => openAnus;
     public bool OpenUrethra => openUrethra;
+    public bool OpenMouth => openMouth;
+    public bool VaginalPlugWorn => vaginalPlugWorn;
     public bool CatheterValveOpen => catheterValveOpen;
     public MilkCum.Milk.Fluids.BagHangPosition CatheterHangPos => catheterHangPos;
     public Thing AttachedSterileBag => attachedSterileBag;
     public bool HasBuiltInCatheter => hasBuiltInCatheter;
-    public bool IsCatheterControlLocked => UrethraLocked || GenitalsLocked;
+    public bool IsCatheterControlLocked => UrethraLocked;
+
+    public bool HasOpeningCapability(NanoOpeningFlags flag) => (Props.openings & flag) == flag;
+    public bool HasPumpCapability(NanoPumpFlags flag) => (Props.pumps & flag) == flag;
+    public bool HasPlugCapability(NanoPlugFlags flag) => (Props.plugs & flag) == flag;
+    public bool HasInfusionCapability(NanoInfusionFlags flag) => (Props.infusions & flag) == flag;
+    public NanoPieceScope PieceScope => Props.pieceScope;
+
+    public bool SetOpenMouth(bool open, bool byKeyholder = false)
+    {
+        if (openMouth == open) return true;
+        if (!byKeyholder && HoodLocked) return false;
+        openMouth = open;
+        Pawn pawn = Suit?.Wearer;
+        SyncEffects(pawn);
+        Dirty(pawn);
+        return true;
+    }
+
+    public bool SetVaginalPlugWorn(bool worn, bool byKeyholder = false)
+    {
+        if (vaginalPlugWorn == worn) return true;
+        if (!byKeyholder && GenitalsLocked) return false;
+        if (worn && openGenitals) return false;
+        vaginalPlugWorn = worn;
+        Pawn pawn = Suit?.Wearer;
+        SyncEffects(pawn);
+        Dirty(pawn);
+        return true;
+    }
     public NanoPumpMode BreastPumpMode => breastPumpMode;
     public NanoPumpMode GenitalPumpMode => genitalPumpMode;
     public bool MouthCovered => hoodForm == NanoHoodForm.Hood || hoodForm == NanoHoodForm.Cat;
@@ -97,6 +174,8 @@ public class Comp_NanoBodysuit : ThingComp
         Scribe_Values.Look(ref openGenitals, "MilkCum.NanoOpenGenitals", false);
         Scribe_Values.Look(ref openAnus, "MilkCum.NanoOpenAnus", false);
         Scribe_Values.Look(ref openUrethra, "MilkCum.NanoOpenUrethra", false);
+        Scribe_Values.Look(ref openMouth, "MilkCum.NanoOpenMouth", false);
+        Scribe_Values.Look(ref vaginalPlugWorn, "MilkCum.NanoVaginalPlugWorn", false);
         Scribe_Values.Look(ref catheterValveOpen, "MilkCum.NanoCatheterValveOpen", false);
         Scribe_Values.Look(ref catheterHangPos, "MilkCum.NanoCatheterHangPos", MilkCum.Milk.Fluids.BagHangPosition.None);
         Scribe_References.Look(ref attachedSterileBag, "MilkCum.NanoAttachedSterileBag");

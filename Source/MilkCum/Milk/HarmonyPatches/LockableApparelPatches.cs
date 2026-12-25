@@ -2,6 +2,8 @@ using System;
 using System.Reflection;
 using HarmonyLib;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Data;
+using MilkCum.Milk.Permissions;
 using MilkCum.RJW;
 using RimWorld;
 using rjw;
@@ -138,13 +140,13 @@ internal static class LockableBlockHelper
     }
 
     public static bool BreastsBlocked(Apparel a, CompProperties_LockableApparel p)
-        => p.blocksBreastsWhenLocked && a.TryGetComp<Comp_PortableBreastPump>()?.AutoPump != true;
+        => p.blocksBreastsWhenLocked;
 
     public static bool PenisBlocked(Apparel a, CompProperties_LockableApparel p)
-        => p.blocksPenisWhenLocked && a.TryGetComp<Comp_PortableCumPump>()?.AutoPump != true;
+        => p.blocksPenisWhenLocked;
 
     public static bool VaginaBlocked(Apparel a, CompProperties_LockableApparel p)
-        => p.blocksVaginaWhenLocked && a.TryGetComp<Comp_PortableVaginaPump>()?.AutoPump != true;
+        => p.blocksVaginaWhenLocked;
 
     public static bool GenitalsBlocked(Apparel a, CompProperties_LockableApparel p)
         => PenisBlocked(a, p) || VaginaBlocked(a, p);
@@ -163,7 +165,8 @@ public static class Patch_GenitalHelper_BreastsBlocked
     public static MethodBase TargetMethod() => _target;
     public static void Postfix(Pawn pawn, ref bool __result)
     {
-        if (!__result && LockableBlockHelper.AnyLockedFlag(pawn, LockableBlockHelper.BreastsBlocked))
+        if (!__result && (LockableBlockHelper.AnyLockedFlag(pawn, LockableBlockHelper.BreastsBlocked)
+            || BodyPortResolver.IsPortBlocked(pawn, UnifiedBodyPort.Breasts)))
             __result = true;
     }
 }
@@ -181,7 +184,8 @@ public static class Patch_GenitalHelper_PenisBlocked
     public static MethodBase TargetMethod() => _target;
     public static void Postfix(Pawn pawn, ref bool __result)
     {
-        if (!__result && LockableBlockHelper.AnyLockedFlag(pawn, LockableBlockHelper.PenisBlocked))
+        if (!__result && (LockableBlockHelper.AnyLockedFlag(pawn, LockableBlockHelper.PenisBlocked)
+            || BodyPortResolver.IsPortBlocked(pawn, UnifiedBodyPort.Penis)))
             __result = true;
     }
 }
@@ -199,7 +203,8 @@ public static class Patch_GenitalHelper_VaginaBlocked
     public static MethodBase TargetMethod() => _target;
     public static void Postfix(Pawn pawn, ref bool __result)
     {
-        if (!__result && LockableBlockHelper.AnyLockedFlag(pawn, LockableBlockHelper.VaginaBlocked))
+        if (!__result && (LockableBlockHelper.AnyLockedFlag(pawn, LockableBlockHelper.VaginaBlocked)
+            || BodyPortResolver.IsPortBlocked(pawn, UnifiedBodyPort.Vagina)))
             __result = true;
     }
 }
@@ -217,7 +222,8 @@ public static class Patch_GenitalHelper_AnusBlocked
     public static MethodBase TargetMethod() => _target;
     public static void Postfix(Pawn pawn, ref bool __result)
     {
-        if (!__result && LockableBlockHelper.AnyLockedFlag(pawn, (_, p) => p.blocksAnusWhenLocked))
+        if (!__result && (LockableBlockHelper.AnyLockedFlag(pawn, (_, p) => p.blocksAnusWhenLocked)
+            || BodyPortResolver.IsPortBlocked(pawn, UnifiedBodyPort.Anus)))
             __result = true;
     }
 }
@@ -235,7 +241,8 @@ public static class Patch_GenitalHelper_GenitalsBlocked
     public static MethodBase TargetMethod() => _target;
     public static void Postfix(Pawn pawn, ref bool __result)
     {
-        if (!__result && LockableBlockHelper.AnyLockedFlag(pawn, LockableBlockHelper.GenitalsBlocked))
+        if (!__result && (LockableBlockHelper.AnyLockedFlag(pawn, LockableBlockHelper.GenitalsBlocked)
+            || BodyPortResolver.IsPortBlocked(pawn, UnifiedBodyPort.Genitals)))
             __result = true;
     }
 }
@@ -253,7 +260,8 @@ public static class Patch_GenitalHelper_OralBlocked
     public static MethodBase TargetMethod() => _target;
     public static void Postfix(Pawn pawn, ref bool __result)
     {
-        if (!__result && LockableBlockHelper.AnyLockedFlag(pawn, (_, p) => p.blocksOralWhenLocked))
+        if (!__result && (LockableBlockHelper.AnyLockedFlag(pawn, (_, p) => p.blocksOralWhenLocked)
+            || BodyPortResolver.IsPortBlocked(pawn, UnifiedBodyPort.Head)))
             __result = true;
     }
 }

@@ -171,13 +171,26 @@ public partial class CompMilkCumMilkable : CompMilkable
         return Mathf.Max(0.01f, GetFullnessForKey(key));
     }
 
-    /// <summary>刷新排奶时刻。fromWorkGather：工单挤奶同时记 lastWorkGatherTick。</summary>
-    internal void MarkGatheredNow(bool fromWorkGather = false)
+    /// <summary>刷新排奶时刻。fromWorkGather：工单挤奶同时记 lastWorkGatherTick；drainedKeys 非空时同步更新按侧记录。</summary>
+    internal void MarkGatheredNow(bool fromWorkGather = false, IReadOnlyList<string> drainedKeys = null)
     {
         int now = Find.TickManager.TicksGame;
         lastGatheredTick = now;
         if (fromWorkGather)
             lastWorkGatherTick = now;
+        if (drainedKeys != null && drainedKeys.Count > 0)
+        {
+            lastGatheredTickBySide ??= new Dictionary<string, int>();
+            if (fromWorkGather) lastWorkGatherTickBySide ??= new Dictionary<string, int>();
+            for (int i = 0; i < drainedKeys.Count; i++)
+            {
+                string key = drainedKeys[i];
+                if (string.IsNullOrEmpty(key)) continue;
+                lastGatheredTickBySide[key] = now;
+                if (fromWorkGather)
+                    lastWorkGatherTickBySide[key] = now;
+            }
+        }
     }
 
     /// <summary>
@@ -223,7 +236,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         float remaining = amount;
         var qualityKeysThisDrain = new List<string>(4);
         bool recordSession = countAsEmptying || recordSessionDrain;
-        // 单对快路径：绝大多数角色只有 1 对乳房，避免每 tick GroupBy/OrderBy/ToList 分配
+        // 单对快路径：绝大多数角色只有 1 对乳房，避免多对排序数组分配
         if (entries.Count <= 2
             && (entries.Count == 1 || (entries.Count == 2 && entries[0].PairIndex == entries[1].PairIndex)))
         {
@@ -231,41 +244,24 @@ public partial class CompMilkCumMilkable : CompMilkable
         }
         else
         {
-            // 健康对优先于病对，同档再按总满度；PriorityKeys 命中的对提到最前
-            // OPT-05：手工分组排序替代 GroupBy/OrderBy/ToList（仅多对乳房路径，罕见）。
+            // 按单侧 (parentLoadID, L/R) 独立排序：护理优先侧(-1) → 健康侧(0) → 炎症侧(1)；同档满度高先，不连坐拖累健康对侧
             PruneMastitisInflamedSides();
-            var groupEntries = new List<List<BreastPoolEntry>>();
-            var groupPairs = new List<int>();
-            foreach (var e in entries)
-            {
-                int gi = groupPairs.IndexOf(e.PairIndex);
-                if (gi < 0)
-                {
-                    groupPairs.Add(e.PairIndex);
-                    groupEntries.Add(new List<BreastPoolEntry> { e });
-                }
-                else
-                {
-                    groupEntries[gi].Add(e);
-                }
-            }
-            var order = new int[groupPairs.Count];
-            for (int i = 0; i < order.Length; i++) order[i] = i;
-            Array.Sort(order, (a, b) =>
-            {
-                int ra = PairDrainPriorityRank(groupEntries[a], sideOptions);
-                int rb = PairDrainPriorityRank(groupEntries[b], sideOptions);
-                if (ra != rb) return ra.CompareTo(rb);
-                float fa = 0f, fb = 0f;
-                for (int i = 0; i < groupEntries[a].Count; i++) fa += GetFullnessForKey(groupEntries[a][i].Key);
-                for (int i = 0; i < groupEntries[b].Count; i++) fb += GetFullnessForKey(groupEntries[b][i].Key);
-                int cmp = fb.CompareTo(fa);
-                return cmp != 0 ? cmp : a.CompareTo(b); // 同档同满度按首见顺序（稳定）
-            });
+            int[] order = BuildSortedSideOrder(entries, sideOptions);
             for (int oi = 0; oi < order.Length; oi++)
             {
                 if (remaining <= 0f) break;
-                remaining = DrainPairEntries(groupEntries[order[oi]], remaining, drainedKeys, drainedAmounts, recordSession, qualityKeysThisDrain, sideOptions);
+                var e = entries[order[oi]];
+                if (string.IsNullOrEmpty(e.Key)) continue;
+                float f = GetFullnessForKey(e.Key);
+                float take = Mathf.Min(remaining, f);
+                if (take > 0f)
+                {
+                    breastFullness[e.Key] = Mathf.Max(0f, f - take);
+                    RecordDrain(e.Key, take, drainedKeys, drainedAmounts);
+                    qualityKeysThisDrain?.Add(e.Key);
+                    if (recordSession) RecordSessionDrain(e.Key, take);
+                    remaining -= take;
+                }
             }
         }
         SyncLeftRightFromBreastFullness();
@@ -329,17 +325,27 @@ public partial class CompMilkCumMilkable : CompMilkable
         qualityPoolDrainedKeysValid = true;
     }
 
-    int PairDrainPriorityRank(IReadOnlyList<BreastPoolEntry> group, DrainSideOptions opts)
+    int[] BuildSortedSideOrder(IReadOnlyList<BreastPoolEntry> entries, DrainSideOptions opts)
     {
-        if (opts.PriorityKeys != null && opts.PriorityKeys.Count > 0)
+        var order = new int[entries.Count];
+        for (int i = 0; i < order.Length; i++) order[i] = i;
+        Array.Sort(order, (a, b) =>
         {
-            for (int i = 0; i < group.Count; i++)
-            {
-                if (!string.IsNullOrEmpty(group[i].Key) && opts.PriorityKeys.Contains(group[i].Key))
-                    return -1; // 护理目标对最前
-            }
-        }
-        return PairHasInflamedSide(group) ? 1 : 0;
+            BreastPoolEntry ea = entries[a];
+            BreastPoolEntry eb = entries[b];
+            bool priA = opts.PriorityKeys != null && !string.IsNullOrEmpty(ea.Key) && opts.PriorityKeys.Contains(ea.Key);
+            bool priB = opts.PriorityKeys != null && !string.IsNullOrEmpty(eb.Key) && opts.PriorityKeys.Contains(eb.Key);
+            bool infA = !string.IsNullOrEmpty(ea.Key) && mastitisInflamedSides != null && mastitisInflamedSides.Contains(ea.Key);
+            bool infB = !string.IsNullOrEmpty(eb.Key) && mastitisInflamedSides != null && mastitisInflamedSides.Contains(eb.Key);
+            float fa = GetFullnessForKey(ea.Key);
+            float fb = GetFullnessForKey(eb.Key);
+            int cmp = BreastDrainMath.CompareSidesForDrain(
+                priA, infA, fa, ea.IsLeft,
+                priB, infB, fb, eb.IsLeft,
+                opts.SidePreference, opts.PreferHealthy);
+            return cmp != 0 ? cmp : a.CompareTo(b);
+        });
+        return order;
     }
 
     /// <summary>同对（或单侧）按满度扣减；返回剩余未扣量。</summary>
@@ -437,6 +443,25 @@ public partial class CompMilkCumMilkable : CompMilkable
     {
         var milkSideOpts = DrainSideOptions.ForMilking(
             MilkSettings?.preferMilkSide ?? BreastSidePreference.Auto);
+        int preferLoadId = MilkSettings?.preferPairLoadId ?? -1;
+        if (preferLoadId >= 0)
+        {
+            var entries = OpBreastPoolEntries();
+            if (entries != null)
+            {
+                var keys = new List<string>(2);
+                for (int i = 0; i < entries.Count; i++)
+                {
+                    if (entries[i].ParentBreastLoadId == preferLoadId && !string.IsNullOrEmpty(entries[i].Key))
+                        keys.Add(entries[i].Key);
+                }
+                if (keys.Count > 0)
+                {
+                    milkSideOpts.PriorityKeys = keys;
+                    return milkSideOpts;
+                }
+            }
+        }
         int preferPair = MilkSettings?.preferPairIndex ?? -1;
         if (preferPair >= 0)
         {
@@ -512,38 +537,37 @@ public partial class CompMilkCumMilkable : CompMilkable
         }
 
         PruneMastitisInflamedSides();
-        var groupEntries = new List<List<BreastPoolEntry>>();
-        var groupPairs = new List<int>();
-        foreach (var e in entries)
-        {
-            int gi = groupPairs.IndexOf(e.PairIndex);
-            if (gi < 0)
-            {
-                groupPairs.Add(e.PairIndex);
-                groupEntries.Add(new List<BreastPoolEntry> { e });
-            }
-            else
-            {
-                groupEntries[gi].Add(e);
-            }
-        }
-        var order = new int[groupPairs.Count];
-        for (int i = 0; i < order.Length; i++) order[i] = i;
-        Array.Sort(order, (a, b) =>
-        {
-            int ra = PairDrainPriorityRank(groupEntries[a], sideOptions);
-            int rb = PairDrainPriorityRank(groupEntries[b], sideOptions);
-            if (ra != rb) return ra.CompareTo(rb);
-            float fa = 0f, fb = 0f;
-            for (int i = 0; i < groupEntries[a].Count; i++) fa += GetFullnessForKey(groupEntries[a][i].Key);
-            for (int i = 0; i < groupEntries[b].Count; i++) fb += GetFullnessForKey(groupEntries[b][i].Key);
-            int cmp = fb.CompareTo(fa);
-            return cmp != 0 ? cmp : a.CompareTo(b);
-        });
+        int[] order = BuildSortedSideOrder(entries, sideOptions);
+        BreastPoolEntry fallback = default;
+        float fallbackFull = 0f;
+        bool hasFallback = false;
         for (int oi = 0; oi < order.Length; oi++)
         {
-            if (TryPickPrimarySideInPair(groupEntries[order[oi]], sideOptions, adaptMult, out sideKey, out fullness, out sideCapacity))
+            var e = entries[order[oi]];
+            if (string.IsNullOrEmpty(e.Key)) continue;
+            float cap = e.Capacity * adaptMult;
+            if (cap <= 0f) continue;
+            float f = GetFullnessForKey(e.Key);
+            if (!hasFallback)
+            {
+                fallback = e;
+                fallbackFull = f;
+                hasFallback = true;
+            }
+            if (!sideOptions.SingleSideOnly || f > DualMilkStoreMath.Epsilon)
+            {
+                sideKey = e.Key;
+                fullness = f;
+                sideCapacity = cap;
                 return true;
+            }
+        }
+        if (hasFallback)
+        {
+            sideKey = fallback.Key;
+            fullness = fallbackFull;
+            sideCapacity = fallback.Capacity * adaptMult;
+            return true;
         }
         return false;
     }
@@ -757,23 +781,35 @@ public partial class CompMilkCumMilkable : CompMilkable
                 }
             }
         }
-        // 工单挤奶：刷心情计时 + 残量窗
+        // 工单挤奶：刷心情计时 + 残量窗（按实际扣到的侧写入）
         if (drained > 0f)
-            MarkGatheredNow(fromWorkGather: true);
-        // 规格：挤奶时略微缓解乳房不适/乳腺炎
+            MarkGatheredNow(fromWorkGather: true, drainedKeys: GatheredDrainedKeysScratch);
+        // 规格：挤奶时仅缓解本次实际扣到的侧对应的乳腺炎（修复“隔山打牛”）
         if (parent is Pawn pawnForMastitis && MilkCumDefOf.MilkCum_Mastitis != null
-            && pawnForMastitis.health?.hediffSet != null)
+            && pawnForMastitis.health?.hediffSet != null
+            && GatheredDrainedAmountsScratch.Count > 0)
         {
-            var hediffs = pawnForMastitis.health.hediffSet.hediffs;
-            for (int i = hediffs.Count - 1; i >= 0; i--)
+            var drainedParts = new HashSet<BodyPartRecord>();
+            foreach (var kv in GatheredDrainedAmountsScratch)
             {
-                Hediff mastitis = hediffs[i];
-                if (mastitis.def != MilkCumDefOf.MilkCum_Mastitis || mastitis.Severity <= 0.01f) continue;
-                mastitis.Severity = Mathf.Max(0f, mastitis.Severity - 0.05f);
-                if (mastitis.Severity <= 0f)
-                    pawnForMastitis.health.RemoveHediff(mastitis);
+                if (kv.Value <= 1e-6f) continue;
+                BodyPartRecord dp = pawnForMastitis.GetPartForSideKey(kv.Key);
+                if (dp != null) drainedParts.Add(dp);
             }
-            PruneMastitisInflamedSides();
+            if (drainedParts.Count > 0)
+            {
+                var hediffs = pawnForMastitis.health.hediffSet.hediffs;
+                for (int i = hediffs.Count - 1; i >= 0; i--)
+                {
+                    Hediff mastitis = hediffs[i];
+                    if (mastitis.def != MilkCumDefOf.MilkCum_Mastitis || mastitis.Severity <= 0.01f) continue;
+                    if (mastitis.Part != null && !drainedParts.Contains(mastitis.Part)) continue;
+                    mastitis.Severity = Mathf.Max(0f, mastitis.Severity - 0.05f);
+                    if (mastitis.Severity <= 0f)
+                        pawnForMastitis.health.RemoveHediff(mastitis);
+                }
+                PruneMastitisInflamedSides();
+            }
         }
         // RJW Menstruation：挤奶推进乳头进度（替代对方旧 MilkModule）
         if (pawn != null)
@@ -882,6 +918,7 @@ public partial class CompMilkCumMilkable : CompMilkable
     void EmitGatheredAdultDrainStacks(Pawn doer, Building_Milking milkingSpot, string sideKey, int count, List<string> qualityKeys)
     {
         if (count <= 0) return;
+        ThingDef sideMilkDef = ResolveMilkDefForSide(sideKey);
         bool adultDepth = Pawn != null && Pawn.IsAdult();
         for (int i = 0; i < count; i++)
         {
@@ -893,18 +930,20 @@ public partial class CompMilkCumMilkable : CompMilkable
             }
             else
                 q = MilkQualityHelper.QualityForGather(Pawn, qualityKeys);
-            EmitGatheredStack(doer, milkingSpot, 1, q);
+            EmitGatheredStack(doer, milkingSpot, 1, q, sideMilkDef);
         }
     }
 
-    void EmitGatheredStack(Pawn doer, Building_Milking milkingSpot, int count, float milkQuality)
+    void EmitGatheredStack(Pawn doer, Building_Milking milkingSpot, int count, float milkQuality, ThingDef overrideDef = null)
     {
+        ThingDef outDef = overrideDef ?? ResourceDef;
+        if (outDef == null) return;
         int num = count;
         while (num > 0)
         {
-            int stack = Mathf.Clamp(num, 1, ResourceDef.stackLimit);
+            int stack = Mathf.Clamp(num, 1, outDef.stackLimit);
             num -= stack;
-            Thing thing = ThingMaker.MakeThing(ResourceDef);
+            Thing thing = ThingMaker.MakeThing(outDef);
             if (thing.TryGetComp<CompShowProducer>() is CompShowProducer show)
             {
                 if (Pawn.RaceProps.Humanlike)
@@ -915,7 +954,7 @@ public partial class CompMilkCumMilkable : CompMilkable
                 if (milkQuality >= 0f)
                     show.milkQuality = milkQuality;
                 LactationPhysiologyHelper.ApplyColostrumStamp(show, this);
-                var fo = CompShowProducer.FlavorFromDef(ResourceDef);
+                var fo = CompShowProducer.FlavorFromDef(outDef);
                 if (fo != MilkFlavorOrigin.None)
                     show.ApplyFlavorStamp(fo);
             }
@@ -969,7 +1008,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         }
         if (string.IsNullOrEmpty(sideKey))
             return false;
-        part = Pawn.GetPartForPoolKey(BreastPoolExtensions.GetPoolKeyFromSideKey(sideKey))
+        part = Pawn.GetPartForSideKey(sideKey)
             ?? Pawn.GetBreastOrChestPart();
         return part != null;
     }
@@ -1014,7 +1053,9 @@ public partial class CompMilkCumMilkable : CompMilkable
             if (h.def is HediffDef_SexPart) continue;
             if (h.Part?.def?.defName == null) continue;
             string dn = h.Part.def.defName;
-            if (dn.StartsWith("Torso") || dn.StartsWith("Breast") || dn.StartsWith("Chest"))
+            if (dn.StartsWith("Torso") || dn.StartsWith("Chest")
+                || dn.IndexOf("Breast", System.StringComparison.OrdinalIgnoreCase) >= 0
+                || dn.IndexOf("Nipple", System.StringComparison.OrdinalIgnoreCase) >= 0)
                 return true;
         }
         return false;

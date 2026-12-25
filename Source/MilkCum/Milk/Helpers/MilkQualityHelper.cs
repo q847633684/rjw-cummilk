@@ -89,8 +89,7 @@ public static class MilkQualityHelper
         }
         for (int i = 0; i < drainedKeys.Count; i++)
         {
-            string poolKey = BreastPoolExtensions.GetPoolKeyFromSideKey(drainedKeys[i]);
-            BodyPartRecord part = milked.GetPartForPoolKey(poolKey);
+            BodyPartRecord part = milked.GetPartForSideKey(drainedKeys[i]);
             if (part == null) continue;
             if (milked.GetMilkFlowMultiplierFromConditions(part) < 0.999f)
                 return true;

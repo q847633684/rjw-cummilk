@@ -21,18 +21,22 @@ public static class BreastSideSync
     static List<Hediff> ScratchToRemove => scratchToRemove ??= new List<Hediff>();
     static HashSet<string> ScratchWantKeys => scratchWantKeys ??= new HashSet<string>();
 
-    /// <summary>左右状态跟随对应 RJW 乳房的可见性（隐藏或未发现时不显示）。</summary>
+    /// <summary>左右状态跟随对应 RJW 乳房的底层可见性（加 SuppressHide 重入守卫，防止隐藏原生贴纸时连坐隐身）。</summary>
     public static bool IsSideVisible(Pawn pawn, string sideKey)
     {
         if (pawn == null || string.IsNullOrEmpty(sideKey)) return true;
-        var list = pawn.GetBreastList();
-        if (list == null || list.Count == 0) return true;
-        string pool = BreastPoolExtensions.GetPoolKeyFromSideKey(sideKey);
-        int u = pool.LastIndexOf('_');
-        if (u < 0 || !int.TryParse(pool.Substring(u + 1), out int idx)) return true;
-        if (idx < 0 || idx >= list.Count) return true;
-        Hediff breast = list[idx];
-        return breast == null || breast.Visible;
+        Hediff breast = pawn.FindBreastHediffBySideKey(sideKey);
+        if (breast == null) return true;
+        bool prev = MilkCum.Milk.HarmonyPatches.Patch_HideNativeSexPartHediff.SuppressHide;
+        MilkCum.Milk.HarmonyPatches.Patch_HideNativeSexPartHediff.SuppressHide = true;
+        try
+        {
+            return breast.Visible;
+        }
+        finally
+        {
+            MilkCum.Milk.HarmonyPatches.Patch_HideNativeSexPartHediff.SuppressHide = prev;
+        }
     }
 
     public static void Sync(CompMilkCumMilkable milk, IReadOnlyList<BreastPoolEntry> entries = null)
@@ -55,7 +59,6 @@ public static class BreastSideSync
             return;
         }
 
-        BodyPartRecord part = pawn.GetBreastOrChestPart();
         float baseMax = 0f;
         for (int i = 0; i < entries.Count; i++)
             baseMax += entries[i].Capacity;
@@ -66,6 +69,8 @@ public static class BreastSideSync
         {
             var e = entries[i];
             if (string.IsNullOrEmpty(e.Key)) continue;
+            BodyPartRecord part = pawn.GetBreastSidePart(e.IsLeft);
+            if (part == null) continue;
             ScratchWantKeys.Add(e.Key);
             HediffDef def = e.IsLeft ? MilkCumDefOf.MilkCum_BreastSideLeft : MilkCumDefOf.MilkCum_BreastSideRight;
             if (def == null) continue;
@@ -81,6 +86,7 @@ public static class BreastSideSync
                 h.sideKey = e.Key;
                 h.pairIndex = e.PairIndex;
                 h.isLeft = e.IsLeft;
+                h.parentBreastLoadId = e.ParentBreastLoadId;
                 h.Severity = Mathf.Max(0.01f, sev);
                 pawn.health.AddHediff(h, part);
             }
@@ -88,6 +94,9 @@ public static class BreastSideSync
             {
                 existing.pairIndex = e.PairIndex;
                 existing.isLeft = e.IsLeft;
+                existing.parentBreastLoadId = e.ParentBreastLoadId;
+                if (existing.Part != part)
+                    existing.Part = part;
                 if (Mathf.Abs(existing.Severity - sev) >= SeverityEps)
                     existing.Severity = Mathf.Max(0.01f, sev);
             }

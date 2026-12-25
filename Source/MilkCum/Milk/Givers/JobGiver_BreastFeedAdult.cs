@@ -41,7 +41,9 @@ public class JobGiver_BreastFeedAdult : JobGiver_MilkCumBreastfeed
         }
         if (baby.mindState?.AutofeedSetting(mom) == AutofeedMode.Never)
             return false;
-        if (!BreastAccess.Can(BreastAccessKind.BreastfeedSelf, mom, mom, out _))
+        if (MilkCum.Milk.Permissions.BodyPortResolver.IsMouthBlocked(baby, out _))
+            return false;
+        if (!MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(mom, mom, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, out _))
             return false;
         if (mom.IsHardBusyForCasualNursing() || !mom.CanCasuallyInteractNow(false, true))
             return false;

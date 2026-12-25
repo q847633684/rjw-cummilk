@@ -20,10 +20,10 @@ public class JobDriver_PartnerEmptyAssist : JobDriver
         this.FailOn(() => Partner.Dead || Partner.Downed || Partner.Map != pawn.Map
             || !Partner.IsLactating()
             || !LovePartnerRelationUtility.LovePartnerRelationExists(pawn, Partner));
-        this.FailOn(() => BreastAccess.ShouldFail(pawn, Partner));
+        this.FailOn(() => !MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(pawn, Partner, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, out _, needsHands: true));
         this.FailOn(() => !LactationSocialHelper.CanOfferPartnerEmptyAssist(pawn, Partner));
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
-        foreach (Toil prep in BreastAccess.Prepare(pawn, Partner, this))
+        foreach (Toil prep in MilkCum.Milk.Permissions.AccessExecutor.PreparePortToils(pawn, Partner, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, this, needsHands: true))
             yield return prep;
         Toil wait = Toils_General.Wait(2200);
         wait.socialMode = RandomSocialMode.Off;

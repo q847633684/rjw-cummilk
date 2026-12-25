@@ -2,6 +2,7 @@ using System.Reflection;
 using HarmonyLib;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
+using MilkCum.Milk.Permissions;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -40,7 +41,7 @@ public static class Patch_NanoBodysuitWillEatThing
     public static void Postfix(Pawn p, ref bool __result)
     {
         if (!__result || p == null) return;
-        if (!NanoBodysuitUtility.CanQueryMouth(p))
+        if (BodyPortResolver.IsMouthBlocked(p, out _) || !NanoBodysuitUtility.CanQueryMouth(p))
             __result = false;
     }
 }
@@ -51,7 +52,7 @@ public static class Patch_NanoBodysuitWillEatDef
     public static void Postfix(Pawn p, ref bool __result)
     {
         if (!__result || p == null) return;
-        if (!NanoBodysuitUtility.CanQueryMouth(p))
+        if (BodyPortResolver.IsMouthBlocked(p, out _) || !NanoBodysuitUtility.CanQueryMouth(p))
             __result = false;
     }
 }
@@ -61,10 +62,19 @@ public static class Patch_NanoBodysuitSocial
 {
     public static bool Prefix(Pawn ___pawn, ref bool __result)
     {
-        if (___pawn == null || !NanoBodysuitUtility.MouthCovered(___pawn)) return true;
-        if (NanoBodysuitUtility.TryOpenMouth(___pawn)) return true;
-        __result = false;
-        return false;
+        if (___pawn == null) return true;
+        if (NanoBodysuitUtility.MouthCovered(___pawn))
+        {
+            if (NanoBodysuitUtility.TryOpenMouth(___pawn)) return true;
+            __result = false;
+            return false;
+        }
+        if (BodyPortResolver.IsMouthBlocked(___pawn, out _))
+        {
+            __result = false;
+            return false;
+        }
+        return true;
     }
 }
 

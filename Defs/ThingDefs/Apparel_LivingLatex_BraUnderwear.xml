@@ -42,8 +42,15 @@
 			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit">
 				<visualMode>ActiveOpaque</visualMode>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_NanoBodysuit" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_NanoBodysuit">
+				<pieceScope>Upper</pieceScope>
+				<pumps>Breast</pumps>
+				<plugs>None</plugs>
+				<infusions>Breasts</infusions>
+				<openings>Breasts</openings>
+			</li>
 			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<blocksBreastsWhenLocked>true</blocksBreastsWhenLocked>
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 			</li>
 			<li Class="MilkCum.Milk.Comps.CompProperties_PortableBreastPump">
@@ -97,8 +104,15 @@
 			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit">
 				<visualMode>ActiveTransparent</visualMode>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_NanoBodysuit" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_NanoBodysuit">
+				<pieceScope>Upper</pieceScope>
+				<pumps>Breast</pumps>
+				<plugs>None</plugs>
+				<infusions>Breasts</infusions>
+				<openings>Breasts</openings>
+			</li>
 			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<blocksBreastsWhenLocked>true</blocksBreastsWhenLocked>
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 			</li>
 			<li Class="MilkCum.Milk.Comps.CompProperties_PortableBreastPump">
@@ -152,8 +166,18 @@
 			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit">
 				<visualMode>ActiveOpaque</visualMode>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_NanoBodysuit" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_NanoBodysuit">
+				<pieceScope>Lower</pieceScope>
+				<pumps>Cum, Vagina</pumps>
+				<plugs>Anus, Vagina</plugs>
+				<infusions>Vagina, Anus, Bladder</infusions>
+				<openings>Genitals, Urethra, Anus</openings>
+			</li>
 			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<blocksPenisWhenLocked>true</blocksPenisWhenLocked>
+				<blocksVaginaWhenLocked>true</blocksVaginaWhenLocked>
+				<blocksAnusWhenLocked>true</blocksAnusWhenLocked>
+				<blocksUrethraWhenLocked>true</blocksUrethraWhenLocked>
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 			</li>
 			<li Class="MilkCum.Milk.Comps.CompProperties_PortableCumPump" />
@@ -204,8 +228,18 @@
 			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit">
 				<visualMode>ActiveTransparent</visualMode>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_NanoBodysuit" />
+			<li Class="MilkCum.Milk.Comps.CompProperties_NanoBodysuit">
+				<pieceScope>Lower</pieceScope>
+				<pumps>Cum, Vagina</pumps>
+				<plugs>Anus, Vagina</plugs>
+				<infusions>Vagina, Anus, Bladder</infusions>
+				<openings>Genitals, Urethra, Anus</openings>
+			</li>
 			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<blocksPenisWhenLocked>true</blocksPenisWhenLocked>
+				<blocksVaginaWhenLocked>true</blocksVaginaWhenLocked>
+				<blocksAnusWhenLocked>true</blocksAnusWhenLocked>
+				<blocksUrethraWhenLocked>true</blocksUrethraWhenLocked>
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 			</li>
 			<li Class="MilkCum.Milk.Comps.CompProperties_PortableCumPump" />

@@ -19,7 +19,7 @@ public class JobGiver_PartnerEmptyAssist : ThinkNode_JobGiver
         if (!LactationSocialHelper.CanOfferPartnerEmptyAssist(pawn, partner)) return null;
         if (!pawn.CanReach(partner, PathEndMode.Touch, Danger.None)) return null;
         if (!pawn.CanReserve(partner, 1, -1, null, false)) return null;
-        if (!BreastAccess.CanReachBreasts(pawn, partner, out _)) return null;
+        if (!MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(pawn, partner, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, out _, needsHands: true)) return null;
         Job job = JobMaker.MakeJob(MilkCumDefOf.MilkCum_PartnerEmptyAssist, partner);
         job.expiryInterval = 4000;
         return job;

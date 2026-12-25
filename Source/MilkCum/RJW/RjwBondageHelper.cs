@@ -351,31 +351,6 @@ public static class RjwBondageHelper
         return comp != null && !comp.AutoPump;
     }
 
-    /// <summary>仍封精、持钥但本 actor 尚未临时开锁的件（关着的吸精/吸阴泵 + 其它挡精 bondage）。</summary>
-    public static void CollectGenitalSealsNeedingUnlock(Pawn actor, Pawn wearer, List<Apparel> dst)
-    {
-        if (dst == null || actor == null || wearer == null || !Active) return;
-        Apparel pump = GetWornLockedGenitalPump(wearer);
-        if (pump != null)
-        {
-            Comp_PortableGenitalPumpBase comp = pump.TryGetComp<Comp_PortableGenitalPumpBase>();
-            if (comp != null && !comp.AutoPump && !IsTemporarilyUnlockedAny(pump)
-                && !IsTemporarilyUnlocked(pump, actor) && HasMatchingHolokey(actor, pump))
-                dst.Add(pump);
-        }
-        if (wearer.apparel?.WornApparel == null) return;
-        for (int i = 0; i < wearer.apparel.WornApparel.Count; i++)
-        {
-            Apparel a = wearer.apparel.WornApparel[i];
-            if (a == null || a == pump) continue;
-            if (!ApparelBlocksGenitals(a)) continue;
-            if (IsTemporarilyUnlockedAny(a)) continue;
-            if (IsTemporarilyUnlocked(a, actor)) continue;
-            if (!HasMatchingHolokey(actor, a)) continue;
-            dst.Add(a);
-        }
-    }
-
     /// <summary>actor 是否持有解开 wearer 当前全部封精件所需的钥匙。</summary>
     public static bool CanUnlockAllGenitalSeals(Pawn actor, Pawn wearer)
     {
@@ -553,18 +528,6 @@ public static class RjwBondageHelper
             }
         }
         return true;
-    }
-
-    /// <summary>仍密封、持钥但本 actor 尚未临时开锁的关着的带锁泵。</summary>
-    public static void CollectSealsNeedingUnlock(Pawn actor, Pawn wearer, List<Apparel> dst)
-    {
-        if (dst == null || actor == null || wearer == null) return;
-        Apparel pump = GetWornLockedPortablePump(wearer);
-        if (pump == null) return;
-        Comp_PortableBreastPump comp = pump.TryGetComp<Comp_PortableBreastPump>();
-        if (comp != null && !comp.AutoPump && !IsTemporarilyUnlockedAny(pump)
-            && !IsTemporarilyUnlocked(pump, actor) && HasMatchingHolokey(actor, pump))
-            dst.Add(pump);
     }
 
     public static void TryGiveKeyholderRelief(Pawn keyholder, Pawn locked)

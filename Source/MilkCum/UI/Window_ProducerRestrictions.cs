@@ -282,7 +282,7 @@ public partial class Window_ProducerRestrictions : Window
         Breastfeed bfHead = PolicyFor(producer, out bool overseerBfHead);
         if (milkCols || bothOverview)
         {
-            bool ReachAllows(Pawn p) => BreastAccess.CanReachBreasts(p, producer, out _);
+            bool ReachAllows(Pawn p) => MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(p, producer, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, out _);
             DrawHeaderCheck(ref cx, head.y,
                 "MilkCum.RestrictColSuckle".Translate(), "MilkCum.WhoCanSuckleFromMe".Translate(),
                 comp.allowedSucklers,
@@ -360,7 +360,7 @@ public partial class Window_ProducerRestrictions : Window
             Widgets.Label(new Rect(row.xMax - rightFixed, row.y, RelColW, RowH), RelationLabel(producer, p));
 
             float boxX = row.xMax - checksW + (CheckColW - 24f) / 2f;
-            bool sealPresent = BreastAccess.WearerHasAccessGate(producer);
+            bool sealPresent = MilkCum.Milk.Permissions.BodyPortResolver.HasBreastAccessGate(producer);
             bool breastLock = AccessGate.HasPartWhitelistLock(producer, AccessGatePart.Breasts);
             bool genitalLock = AccessGate.HasPartWhitelistLock(producer, AccessGatePart.Genitals);
             bool hasLock = breastLock;

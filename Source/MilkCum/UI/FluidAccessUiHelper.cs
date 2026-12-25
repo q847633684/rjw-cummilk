@@ -14,7 +14,7 @@ public static class FluidAccessUiHelper
     /// 阶段一已并入 AnusLocked；含 UrethraLocked。
     /// </summary>
     public static bool HasAnyAccessLockOrSeal(Pawn pawn)
-        => pawn != null && (AccessGate.HasRelevantLock(pawn) || PartAccessUtility.AnyLockedOrBlocked(pawn));
+        => pawn != null && (AccessGate.HasRelevantLock(pawn) || MilkCum.Milk.Permissions.BodyPortResolver.AnyPortLockedOrBlocked(pawn));
 
     /// <summary>机械体或 Anomaly 收容实体需要选中底栏 Gizmo（不进 RJW 三表）。</summary>
     public static bool NeedsSelectedFluidAccessGizmo(Pawn pawn)

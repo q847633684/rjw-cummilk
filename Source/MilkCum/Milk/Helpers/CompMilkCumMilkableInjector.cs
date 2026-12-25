@@ -39,6 +39,9 @@ public static class CompMilkCumMilkableInjector
                 }
             }
         }
+        if (race.race.Humanlike)
+            EnsurePawnAnatomyComp(race);
+
         if (existing != null)
         {
             // 保底：其它 Mod 在补丁窗口外构造的 props 也统一 compClass（与 CompProperties_Milkable_Patch 一致）。
@@ -55,5 +58,16 @@ public static class CompMilkCumMilkableInjector
             milkIntervalDays = 1,
             milkFemaleOnly = false
         });
+    }
+
+    static void EnsurePawnAnatomyComp(ThingDef race)
+    {
+        race.comps ??= new List<CompProperties>();
+        for (int i = 0; i < race.comps.Count; i++)
+        {
+            if (race.comps[i] is CompProperties_PawnAnatomy)
+                return;
+        }
+        race.comps.Add(new CompProperties_PawnAnatomy());
     }
 }

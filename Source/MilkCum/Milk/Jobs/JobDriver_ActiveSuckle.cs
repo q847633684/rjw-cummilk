@@ -23,7 +23,7 @@ public class JobDriver_ActiveSuckle : JobDriver
     {
         this.FailOnDestroyedOrNull(TargetIndex.A);
         this.FailOn(() => TargetUnavailableOrTooFar());
-        this.FailOn(() => BreastAccess.ShouldFail(pawn, Target));
+        this.FailOn(() => !MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(pawn, Target, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, out _, actorPort: MilkCum.Milk.Data.UnifiedBodyPort.Head));
         this.FailOn(() => !NanoBodysuitUtility.CanQueryMouth(pawn));
         if (HasPrivateSpot)
         {
@@ -42,7 +42,7 @@ public class JobDriver_ActiveSuckle : JobDriver
                 .FailOnSomeonePhysicallyInteracting(TargetIndex.A)
                 .FailOn(() => TargetUnavailableOrTooFar());
         }
-        foreach (Toil prep in BreastAccess.Prepare(pawn, Target, this))
+        foreach (Toil prep in MilkCum.Milk.Permissions.AccessExecutor.PreparePortToils(pawn, Target, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, this, actorPort: MilkCum.Milk.Data.UnifiedBodyPort.Head))
             yield return prep;
         yield return ChildcareHelper.ActiveSuckle(Target, this.pawn, ReadyForNextToil);
     }

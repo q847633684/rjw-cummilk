@@ -1,8 +1,10 @@
 using System.Collections.Generic;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Data;
 using MilkCum.Milk.Fluids;
 using MilkCum.Milk.Helpers;
+using MilkCum.Milk.Permissions;
 using MilkCum.RJW;
 using RimWorld;
 using Verse;
@@ -58,6 +60,9 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
             yield break;
         }
         if (clickedThing is not Pawn target) yield break;
+        // 访客/盟友严格保护：禁止未授权挂摘袋与灌液
+        if (target != sel && AccessGate.IsVisitorOrAllyOperator(target)) yield break;
+        bool armbound = BodyPortResolver.IsWearingArmbinder(sel);
         Thing bagInInv = FindBagInInventory(sel);
         bool targetHasCath = CatheterUtility.TryGetActiveCatheter(target, out _, out _, out Thing existingBag, out _);
         var nanoT = NanoBodysuitUtility.GetWornComp(target);
@@ -66,33 +71,58 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
             || (nanoT != null && nanoT.BodyForm != NanoBodyForm.None && !CatheterUtility.IsBuiltInHiddenByOpenUrethra(target));
         if (bagInInv != null && (targetHasCath || targetHasPump) && existingBag == null && (nanoT == null || nanoT.AttachedSterileBag == null))
         {
-            yield return new FloatMenuOption("MilkCum.SterileBagHangOnOther".Translate(target.LabelShort), () =>
-            {
-                void Do()
+            string hangLabel = "MilkCum.SterileBagHangOnOther".Translate(target.LabelShort);
+            if (armbound)
+                yield return new FloatMenuOption(hangLabel + " (" + "MilkCum.FailArmbinderHands".Translate() + ")", null);
+            else
+                yield return new FloatMenuOption(hangLabel, () =>
                 {
-                    var bagComp = bagInInv.TryGetComp<Comp_SterileBag>();
-                    if (bagComp != null && !bagComp.IsEmpty && bagComp.SourceProducer != null && bagComp.SourceProducer != target)
-                        Messages.Message("MilkCum.SterileBagLatexProducerHint".Translate(bagComp.SourceProducer.LabelShort, target.LabelShort), target, MessageTypeDefOf.CautionInput, false);
-                    if (!CatheterUtility.TryAttachBag(target, bagInInv, byKeyholder: true, out string fail))
-                        Messages.Message(fail ?? "MilkCum.SterileBagNeedCatheter".Translate(), MessageTypeDefOf.RejectInput, false);
-                    else CatheterLinkUtility.NotifyManualBagAttach(target);
-                }
-                Do();
-            });
+                    var req = new AccessRequest
+                    {
+                        Actor = sel,
+                        Target = target,
+                        TargetPorts = UnifiedBodyPort.Urethra,
+                        Intent = AccessIntent.Configure,
+                        NeedsHands = true
+                    };
+                    void Do()
+                    {
+                        var bagComp = bagInInv.TryGetComp<Comp_SterileBag>();
+                        if (bagComp != null && !bagComp.IsEmpty && bagComp.SourceProducer != null && bagComp.SourceProducer != target)
+                            Messages.Message("MilkCum.SterileBagLatexProducerHint".Translate(bagComp.SourceProducer.LabelShort, target.LabelShort), target, MessageTypeDefOf.CautionInput, false);
+                        bool hasKey = BodyPortResolver.HoldsAllRequiredKeys(sel, target, UnifiedBodyPort.Urethra);
+                        if (!CatheterUtility.TryAttachBag(target, bagInInv, byKeyholder: hasKey, out string fail))
+                            Messages.Message(fail ?? "MilkCum.SterileBagNeedCatheter".Translate(), MessageTypeDefOf.RejectInput, false);
+                        else CatheterLinkUtility.NotifyManualBagAttach(target);
+                    }
+                    AccessExecutor.TryExecuteConfigure(req, Do, out _);
+                });
         }
         if (CatheterUtility.TryGetActiveCatheter(target, out _, out _, out Thing wornBag, out _) && wornBag != null)
         {
-            yield return new FloatMenuOption("MilkCum.SterileBagDetach".Translate(target.LabelShort), () =>
-            {
-                void Do()
+            string detLabel = "MilkCum.SterileBagDetach".Translate(target.LabelShort);
+            if (armbound)
+                yield return new FloatMenuOption(detLabel + " (" + "MilkCum.FailArmbinderHands".Translate() + ")", null);
+            else
+                yield return new FloatMenuOption(detLabel, () =>
                 {
-                    Thing bag = CatheterUtility.TryDetachBag(target, byKeyholder: true);
-                    if (bag == null) return;
-                    // 带液集液袋留给穿戴者：穿戴者背包，放不下则放穿戴者脚边（不进操作者背包）
-                    PlaceBagWithWearer(target, bag);
-                }
-                Do();
-            });
+                    var req = new AccessRequest
+                    {
+                        Actor = sel,
+                        Target = target,
+                        TargetPorts = UnifiedBodyPort.Urethra,
+                        Intent = AccessIntent.Configure,
+                        NeedsHands = true
+                    };
+                    void Do()
+                    {
+                        bool hasKey = BodyPortResolver.HoldsAllRequiredKeys(sel, target, UnifiedBodyPort.Urethra);
+                        Thing bag = CatheterUtility.TryDetachBag(target, byKeyholder: hasKey);
+                        if (bag == null) return;
+                        PlaceBagWithWearer(target, bag);
+                    }
+                    AccessExecutor.TryExecuteConfigure(req, Do, out _);
+                });
         }
         if (bagInInv != null)
         {
@@ -105,9 +135,11 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
         }
     }
 
-    /// <summary>被锁或封堵、点下去也会被拒绝时，提前变灰并写明原因。</summary>
+    /// <summary>被锁、束臂或封堵、点下去也会被拒绝时，提前变灰并写明原因。</summary>
     static FloatMenuOption InfuseOption(string label, Pawn actor, Pawn target, Thing bag, FluidInfusionChamber chamber)
     {
+        if (BodyPortResolver.IsWearingArmbinder(actor))
+            return new FloatMenuOption(label + " (" + "MilkCum.FailArmbinderHands".Translate() + ")", null);
         string reason = InfuseBlockReason(actor, target, chamber);
         if (reason != null)
             return new FloatMenuOption(label + " (" + reason + ")", null);
@@ -117,29 +149,28 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
     static string InfuseBlockReason(Pawn actor, Pawn target, FluidInfusionChamber chamber)
     {
         var nano = NanoBodysuitUtility.GetWornComp(target);
+        UnifiedBodyPort port = chamber == FluidInfusionChamber.Anus ? UnifiedBodyPort.Anus : UnifiedBodyPort.Vagina;
+        var facts = BodyPortResolver.GetPortFacts(target, port, actor);
+        var decision = AccessPolicy.Evaluate(new AccessRequest
+        {
+            Actor = actor,
+            Target = target,
+            TargetPorts = port,
+            Intent = AccessIntent.Configure,
+            NeedsHands = true
+        });
+        if (!decision.Allowed)
+            return (decision.FailReasonKey ?? "MilkCum.SterileBagInfuseNeedKey").Translate();
         if (chamber == FluidInfusionChamber.Anus)
         {
-            PartAccessState anusState = PartAccessUtility.Get(target, BodyAccessPart.Anus);
-            if (anusState.PhysicallyBlocked)
-            {
-                bool keyholder = actor != target && AccessGate.CanUnlockPart(actor, target, AccessGatePart.Anus);
-                if (!keyholder) return "MilkCum.SterileBagInfuseNeedKey".Translate();
-                return null;
-            }
             bool nanoBuiltInPlug = nano != null && nano.AddedPlug;
-            if (!nanoBuiltInPlug && FluidInfusionUtility.IsChamberSealed(target, FluidInfusionChamber.Anus))
+            if (!facts.HasAnyPartOrInnerLock && !nanoBuiltInPlug && FluidInfusionUtility.IsChamberSealed(target, FluidInfusionChamber.Anus))
                 return "MilkCum.SterileBagInfuseBlocked".Translate();
             return null;
         }
         if (chamber == FluidInfusionChamber.Womb)
         {
-            PartAccessState genState = PartAccessUtility.Get(target, BodyAccessPart.Genitals);
-            if (genState.PhysicallyBlocked)
-            {
-                bool keyholder = actor != target && AccessGate.CanUnlockPart(actor, target, AccessGatePart.Genitals);
-                if (!keyholder) return "MilkCum.SterileBagInfuseNeedKey".Translate();
-            }
-            else if (FluidInfusionUtility.HasVaginalPlug(target) && !genState.Open)
+            if (!facts.HasAnyPartOrInnerLock && FluidInfusionUtility.HasVaginalPlug(target) && !facts.IsOpen)
                 return "MilkCum.SterileBagInfuseBlocked".Translate();
         }
         return null;
@@ -151,34 +182,15 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
         Comp_SterileBag bagComp = bag.TryGetComp<Comp_SterileBag>();
         if (bagComp == null || bagComp.IsEmpty)
         { Messages.Message("MilkCum.SterileBagEmptyNeedFluid".Translate(), MessageTypeDefOf.RejectInput, false); return; }
-        var nano = NanoBodysuitUtility.GetWornComp(target);
-        PartAccessState chamberState = chamber == FluidInfusionChamber.Anus
-            ? PartAccessUtility.Get(target, BodyAccessPart.Anus)
-            : PartAccessUtility.Get(target, BodyAccessPart.Genitals);
-        if (chamber == FluidInfusionChamber.Anus)
+        UnifiedBodyPort port = chamber == FluidInfusionChamber.Anus ? UnifiedBodyPort.Anus : UnifiedBodyPort.Vagina;
+        var req = new AccessRequest
         {
-            if (chamberState.PhysicallyBlocked)
-            {
-                bool keyholder = actor != target && AccessGate.CanUnlockPart(actor, target, AccessGatePart.Anus);
-                if (!keyholder) { Messages.Message("MilkCum.SterileBagInfuseNeedKey".Translate(), MessageTypeDefOf.RejectInput, false); return; }
-            }
-            else
-            {
-                bool nanoBuiltInPlug = nano != null && nano.AddedPlug;
-                if (!nanoBuiltInPlug && FluidInfusionUtility.IsChamberSealed(target, FluidInfusionChamber.Anus))
-                { Messages.Message("MilkCum.SterileBagInfuseBlocked".Translate(), MessageTypeDefOf.RejectInput, false); return; }
-            }
-        }
-        else if (chamber == FluidInfusionChamber.Womb)
-        {
-            if (chamberState.PhysicallyBlocked)
-            {
-                bool keyholder = actor != target && AccessGate.CanUnlockPart(actor, target, AccessGatePart.Genitals);
-                if (!keyholder) { Messages.Message("MilkCum.SterileBagInfuseNeedKey".Translate(), MessageTypeDefOf.RejectInput, false); return; }
-            }
-            else if (FluidInfusionUtility.HasVaginalPlug(target) && !chamberState.Open)
-            { Messages.Message("MilkCum.SterileBagInfuseBlocked".Translate(), MessageTypeDefOf.RejectInput, false); return; }
-        }
+            Actor = actor,
+            Target = target,
+            TargetPorts = port,
+            Intent = AccessIntent.Configure,
+            NeedsHands = true
+        };
         void Do()
         {
             var batch = bagComp.TakeProportional(0.25f);
@@ -187,13 +199,11 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
             {
                 var (kind, took, src) = batch[i];
                 if (took <= 0.0001f) continue;
-                float added = FluidInfusionUtility.AddFluid(target, chamber, kind, took, src); // 来源按液体原本的产生者，不记成操作的人
+                float added = FluidInfusionUtility.AddFluid(target, chamber, kind, took, src);
                 if (added < took - 0.0001f) bagComp.Add(kind, took - added, src);
             }
         }
-        bool needWalk = chamberState.PhysicallyBlocked && (chamber == FluidInfusionChamber.Womb || chamber == FluidInfusionChamber.Anus);
-        AccessGatePart dispatchPart = chamber == FluidInfusionChamber.Anus ? AccessGatePart.Anus : AccessGatePart.Genitals;
-        if (!needWalk) Do(); else CatheterControlDispatch.TryApply(actor, target, Do, part: dispatchPart);
+        AccessExecutor.TryExecuteConfigure(req, Do, out _);
     }
 
     static void PlaceBagWithWearer(Pawn wearer, Thing bag)

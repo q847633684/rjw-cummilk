@@ -100,8 +100,9 @@ public class MentalState_UncontrolledVent : MentalState
         if (drain > 0f)
         {
             LactationPhysiologyHelper.BeginSessionDrain(milk);
-            float drained = milk.DrainForConsume(drain, countAsEmptying: false, recordSessionDrain: true);
-            milk.MarkGatheredNow();
+            var ventKeys = new System.Collections.Generic.List<string>(4);
+            float drained = milk.DrainForConsume(drain, drainedKeys: ventKeys, countAsEmptying: false, recordSessionDrain: true);
+            milk.MarkGatheredNow(drainedKeys: ventKeys);
             LactationPhysiologyHelper.NotifyGatherIntensity(milk, MilkingIntensityMode.Normal,
                 drained / Mathf.Max(0.01f, milk.maxFullness));
             LactationPhysiologyHelper.EndSessionDrain(milk);

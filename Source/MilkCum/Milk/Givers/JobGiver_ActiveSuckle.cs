@@ -72,7 +72,7 @@ public class JobGiver_ActiveSuckle : JobGiver_GetFood
                 continue;
             if (LactationSocialHelper.IsRefusingMilking(colonyPawn))
                 continue;
-            if (!BreastAccess.CanReachBreasts(pawn, colonyPawn, out _))
+            if (!MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(pawn, colonyPawn, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, out _, actorPort: MilkCum.Milk.Data.UnifiedBodyPort.Head))
                 continue;
             if (colonyPawn.CurrentBed() != null && colonyPawn.InBed() && !allowSleep)
                 continue;

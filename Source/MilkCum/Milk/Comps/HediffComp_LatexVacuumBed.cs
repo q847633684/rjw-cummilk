@@ -74,13 +74,11 @@ public static class Patch_LatexVacuumBed_PreventLeave
         {
             Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(pawn);
             Apparel suit = nano?.parent as Apparel;
-            if (suit != null && Find.Selector?.SelectedPawns != null)
+            if (suit != null && (!AccessGate.IsGearLocked(suit)
+                || (MilkCum.Milk.Permissions.BodyPortResolver.HoldsAllRequiredKeys(pawn, pawn, MilkCum.Milk.Data.UnifiedBodyPort.All, physicalOnly: false)
+                    && !MilkCum.Milk.Permissions.BodyPortResolver.IsBlockedBySiblingMutualLock(pawn, pawn, isEmergency: false))))
             {
-                for (int i = 0; i < Find.Selector.SelectedPawns.Count; i++)
-                {
-                    if (!AccessGate.IsGearLocked(suit) || AccessGate.IsKeyholderFor(Find.Selector.SelectedPawns[i], pawn))
-                        return true;
-                }
+                return true;
             }
         }
 

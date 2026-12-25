@@ -24,6 +24,13 @@
         </recipeUsers>
         <workSkill>Medicine</workSkill>
         <workSkillLearnFactor>2</workSkillLearnFactor>
+        <modExtensions>
+            <li Class="MilkCum.Milk.Defs.DefModExtension_SurgeryAccess">
+                <port>Vagina</port>
+                <keepOpenAfter>true</keepOpenAfter>
+                <isMedical>true</isMedical>
+            </li>
+        </modExtensions>
     </RecipeDef>
 
 </Defs>

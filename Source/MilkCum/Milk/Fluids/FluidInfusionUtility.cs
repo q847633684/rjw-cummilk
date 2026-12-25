@@ -280,8 +280,8 @@ public static class FluidInfusionUtility
             else
             {
                 // 无导尿管时：统一权限层判定尿道或下体是否被物理封堵（含外部锁具）
-                if (PartAccessUtility.Get(pawn, BodyAccessPart.Urethra).PhysicallyBlocked
-                    || PartAccessUtility.Get(pawn, BodyAccessPart.Genitals).PhysicallyBlocked)
+                if (MilkCum.Milk.Permissions.BodyPortResolver.IsPortPhysicallyBlocked(pawn, MilkCum.Milk.Data.UnifiedBodyPort.Urethra)
+                    || MilkCum.Milk.Permissions.BodyPortResolver.IsPortPhysicallyBlocked(pawn, MilkCum.Milk.Data.UnifiedBodyPort.Genitals))
                     return true;
             }
         }

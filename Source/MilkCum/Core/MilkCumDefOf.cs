@@ -178,6 +178,20 @@ public static class MilkCumDefOf
     public static HediffDef MilkCum_BreastSideLeft;
     /// <summary>健康页右乳状态（非 SexPart）。</summary>
     public static HediffDef MilkCum_BreastSideRight;
+    /// <summary>03 真实左右乳与左右乳头叶节点（直挂 RJW Chest 下，复用 ChestBPG）。</summary>
+    [MayRequire("rim.job.world")]
+    public static BodyPartDef MilkCum_LeftBreast;
+    [MayRequire("rim.job.world")]
+    public static BodyPartDef MilkCum_RightBreast;
+    [MayRequire("rim.job.world")]
+    public static BodyPartDef MilkCum_LeftNipple;
+    [MayRequire("rim.job.world")]
+    public static BodyPartDef MilkCum_RightNipple;
+    /// <summary>04 通用真实腔室叶节点（仅人形 Human：Pelvis → Bladder，Anus → Rectum）。</summary>
+    [MayRequire("rim.job.world")]
+    public static BodyPartDef MilkCum_Bladder;
+    [MayRequire("rim.job.world")]
+    public static BodyPartDef MilkCum_Rectum;
     /// <summary>健康页四分私处状态（非 SexPart）：睾丸 / 阴茎状态 / 外阴 / 阴道。</summary>
     public static HediffDef MilkCum_GenitalTestes;
     public static HediffDef MilkCum_GenitalPenisState;

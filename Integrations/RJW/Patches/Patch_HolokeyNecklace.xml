@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
-	<!-- 让 RJW 的 Holokey 可直接作为项链佩戴在颈部（MilkCum_NeckAccessory），不与其它衣物层冲突。 -->
+	<!-- 让 RJW 的 Holokey 可直接作为项链佩戴在颈部（BeltsOnSkinBondage + Neck），不与其它衣物层冲突。 -->
 	<Operation Class="PatchOperationSequence">
 		<operations>
 			<li Class="PatchOperationConditional">
@@ -30,7 +30,7 @@
 								<li>Neck</li>
 							</bodyPartGroups>
 							<layers>
-								<li>MilkCum_NeckAccessory</li>
+								<li>BeltsOnSkinBondage</li>
 							</layers>
 							<canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
 							<canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>

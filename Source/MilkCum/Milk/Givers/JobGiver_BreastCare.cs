@@ -12,7 +12,7 @@ public class JobGiver_BreastCare : ThinkNode_JobGiver
     {
         if (!LactationSocialHelper.Enabled || MilkCumDefOf.MilkCum_BreastCare == null) return null;
         if (!LactationSocialHelper.CanSelfBreastCare(pawn)) return null;
-        if (!BreastAccess.Can(BreastAccessKind.BreastCare, pawn, pawn, out _)) return null;
+        if (!MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(pawn, pawn, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, out _, needsHands: true)) return null;
         if (!pawn.CanReserve(pawn)) return null;
         IntVec3 spot = NursingSpotHelper.FindPrivateNursingSpot(pawn, null, pawn.Position);
         Job job = JobMaker.MakeJob(MilkCumDefOf.MilkCum_BreastCare, pawn);

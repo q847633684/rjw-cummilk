@@ -5,7 +5,7 @@
 			<li>Odyssey</li>
 		</mods>
 		<match Class="PatchOperationAdd">
-			<xpath>Defs/ThingDef[defName="MilkCum_NanoBodysuit" or defName="MilkCum_LockedNanoBodysuit"]/equippedStatOffsets</xpath>
+			<xpath>Defs/ThingDef[defName="MilkCum_NanoBodysuit"]/equippedStatOffsets</xpath>
 			<value>
 				<VacuumResistance>1.0</VacuumResistance>
 			</value>
@@ -16,7 +16,7 @@
 			<li>Biotech</li>
 		</mods>
 		<match Class="PatchOperationAdd">
-			<xpath>Defs/ThingDef[defName="MilkCum_NanoBodysuit" or defName="MilkCum_LockedNanoBodysuit"]/equippedStatOffsets</xpath>
+			<xpath>Defs/ThingDef[defName="MilkCum_NanoBodysuit"]/equippedStatOffsets</xpath>
 			<value>
 				<ToxicEnvironmentResistance>1.0</ToxicEnvironmentResistance>
 				<MechBandwidth>20</MechBandwidth>
@@ -28,7 +28,7 @@
 			<li>Royalty</li>
 		</mods>
 		<match Class="PatchOperationAdd">
-			<xpath>Defs/ThingDef[defName="MilkCum_NanoBodysuit" or defName="MilkCum_LockedNanoBodysuit"]/equippedStatOffsets</xpath>
+			<xpath>Defs/ThingDef[defName="MilkCum_NanoBodysuit"]/equippedStatOffsets</xpath>
 			<value>
 				<PsychicEntropyMax>50</PsychicEntropyMax>
 				<PsychicEntropyRecoveryRate>0.5</PsychicEntropyRecoveryRate>
@@ -40,7 +40,7 @@
 			<li>Ideology</li>
 		</mods>
 		<match Class="PatchOperationAdd">
-			<xpath>Defs/ThingDef[defName="MilkCum_NanoBodysuit" or defName="MilkCum_LockedNanoBodysuit"]/equippedStatOffsets</xpath>
+			<xpath>Defs/ThingDef[defName="MilkCum_NanoBodysuit"]/equippedStatOffsets</xpath>
 			<value>
 				<SlaveSuppressionFallRate>-0.5</SlaveSuppressionFallRate>
 			</value>

@@ -1,6 +1,7 @@
 ﻿using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Data;
+using MilkCum.Milk.Permissions;
 using RimWorld;
 using Verse;
 
@@ -93,15 +94,13 @@ public static class PawnMilkQueryExtensions
         return true;
     }
 
-    /// <summary>指定谁可以使用产出的奶/精液制品：无 producer 允许；自己始终允许；否则看产主 allowedConsumers，空=仅产主本人（囚犯/奴隶亦同，不默认允许殖民者，见 7.4）。劣质奶禁婴儿/幼体。</summary>
+    /// <summary>指定谁可以使用产出的奶/精液制品：统一走 AccessPolicy 第 0 层轻路径（按奶/精液分流白名单 + 饮用者口部检查）。劣质奶禁婴儿/幼体。</summary>
     public static bool CanConsumeMilkProduct(this Pawn consumer, Thing food)
     {
         if (consumer == null || food == null) return true;
         if (MilkQualityHelper.IsBabyBlockedByPoorMilk(consumer, food)) return false;
-        if (FluidRecipeExtender.IsExtendedMeal(food)) return true;
-        var comp = food.TryGetComp<CompShowProducer>();
-        if (comp?.producer == null) return true;
-        return consumer.CanReceiveProducerFluid(comp.producer);
+        if (FluidRecipeExtender.IsExtendedMeal(food)) return !BodyPortResolver.IsMouthBlocked(consumer, out _);
+        return AccessPolicy.EvaluateConsumable(consumer, food, isSteal: false).Allowed;
     }
 
     /// <summary>接受指定产主的精/流体（自动椅灌入等同吃制品权限）：无产主允许；自己始终允许；优先 allowedCumConsumers，空则回退 allowedConsumers；空=仅产主本人。</summary>

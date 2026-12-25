@@ -56,4 +56,11 @@
 		<xpath>Defs/ThingDef[@Name="S16_WiredNippleVibrators" or defName="S16_WiredNippleVibrators"]/apparel/bodyPartGroups</xpath>
 		<value><bodyPartGroups><li>ChestBPG</li></bodyPartGroups></value>
 	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[
+			defName="S16_RoundStickers" or defName="S16_BlackStickers" or defName="S16_StickersC" or
+			defName="S16_WoodenPins" or defName="S16_HeavyNippleRings" or defName="S16_NCA" or defName="S16_NCB"
+		]/apparel/bodyPartGroups</xpath>
+		<value><bodyPartGroups><li>ChestBPG</li></bodyPartGroups></value>
+	</Operation>
 </Patch>

@@ -1,6 +1,8 @@
+using Verse;
+
 namespace MilkCum.Milk.Data;
 
-/// <summary>单乳池条目：稳定 key、容量、流速倍率、左右、对序号，以及该对胸型特性快照。</summary>
+/// <summary>单乳池条目：稳定 key、容量、流速倍率、左右、对序号、父级 RJW 乳房 loadID、单侧奶种覆盖，以及该对胸型特性快照。</summary>
 public readonly struct BreastPoolEntry
 {
     public string Key { get; }
@@ -10,6 +12,10 @@ public readonly struct BreastPoolEntry
     public bool IsLeft { get; }
     /// <summary>第几对乳房（0=第一对）；同一对的左乳与右乳共享同一值。</summary>
     public int PairIndex { get; }
+    /// <summary>所属父级 RJW 乳房 Hediff 的 loadID（未注册时为 -1）。</summary>
+    public int ParentBreastLoadId { get; }
+    /// <summary>可选单侧出奶产物覆盖；null 时沿用组件/父级默认奶种。</summary>
+    public ThingDef MilkDefOverride { get; }
 
     public float StretchCapFactor { get; }
     public bool ImmuneToMastitis { get; }
@@ -27,17 +33,32 @@ public readonly struct BreastPoolEntry
     public float EffectiveClogGainMult => ImmuneToClog ? 0f : ClogGainMult;
 
     public BreastPoolEntry(string key, float capacity, float flowMultiplier, bool isLeft, int pairIndex = 0)
-        : this(key, capacity, flowMultiplier, isLeft, pairIndex, BreastTraitProfile.Natural)
+        : this(key, capacity, flowMultiplier, isLeft, pairIndex, BreastTraitProfile.Natural, -1, null)
     {
     }
 
     public BreastPoolEntry(string key, float capacity, float flowMultiplier, bool isLeft, int pairIndex, BreastTraitProfile trait)
+        : this(key, capacity, flowMultiplier, isLeft, pairIndex, trait, -1, null)
+    {
+    }
+
+    public BreastPoolEntry(
+        string key,
+        float capacity,
+        float flowMultiplier,
+        bool isLeft,
+        int pairIndex,
+        BreastTraitProfile trait,
+        int parentBreastLoadId,
+        ThingDef milkDefOverride)
     {
         Key = key ?? "";
         Capacity = capacity;
         FlowMultiplier = flowMultiplier;
         IsLeft = isLeft;
         PairIndex = pairIndex;
+        ParentBreastLoadId = parentBreastLoadId;
+        MilkDefOverride = milkDefOverride;
         StretchCapFactor = trait.StretchCapFactor > 0.01f ? trait.StretchCapFactor : 1.2f;
         ImmuneToMastitis = trait.ImmuneToMastitis;
         ImmuneToClog = trait.ImmuneToClog;

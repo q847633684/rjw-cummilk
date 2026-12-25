@@ -56,7 +56,7 @@ public static class FuckMachineAccess
     }
 
     /// <param name="requireAccessibleSeal">
-    /// true：全封精 + bondage 封孔直接失败（骑乘）。false：只检解剖/物理塞具，封精交给 GenitalAccess（注入可 Prepare 临时开锁）。
+    /// true：全封精 + bondage 封孔直接失败（骑乘）。false：只检解剖/物理塞具，封精交给 AccessPolicy/AccessExecutor（注入可临时开口）。
     /// </param>
     public static bool CanUseOrifice(Pawn pawn, FuckMachineOrifice orifice, out string failKey, bool requireAccessibleSeal = true)
     {
@@ -113,6 +113,8 @@ public static class FuckMachineAccess
             && pawn.apparel.WornApparel.Any(a => a.def == DefOfs.Cumpilation_Apparel_Plug))
             return true;
         if (!checkBondageSeal) return false;
+        if (MilkCum.Milk.Permissions.BodyPortResolver.IsPortBlocked(pawn, MilkCum.Milk.Data.UnifiedBodyPort.Vagina))
+            return true;
         foreach (Apparel a in pawn.apparel.WornApparel)
         {
             if (!RjwBondageHelper.ApparelBlocksVagina(a)) continue;
@@ -135,6 +137,8 @@ public static class FuckMachineAccess
             return checkBondageSeal && Genital_Helper.anus_blocked(pawn);
         if (checkBondageSeal)
         {
+            if (MilkCum.Milk.Permissions.BodyPortResolver.IsPortBlocked(pawn, MilkCum.Milk.Data.UnifiedBodyPort.Anus))
+                return true;
             foreach (Apparel a in pawn.apparel.WornApparel)
             {
                 if (a?.def is not bondage_gear_def bg || !bg.blocks_anus) continue;
@@ -146,14 +150,11 @@ public static class FuckMachineAccess
         return false;
     }
 
-    /// <summary>临时开锁或带锁吸精/吸阴泵开着：不按 bondage 封孔拦访问。</summary>
+    /// <summary>仅临时开锁豁免；移除旧的带锁便携泵运行中豁免（12.10）。</summary>
     static bool BondageSealIgnoredForAccess(Apparel a)
     {
         if (a == null) return true;
-        if (RjwBondageHelper.IsTemporarilyUnlockedAny(a)) return true;
-        Comp_PortableGenitalPumpBase pump = Comp_PortableGenitalPumpBase.GetCompOn(a, a.Wearer);
-        if (pump != null && pump.IsLockedPump && pump.AutoPump) return true;
-        return false;
+        return RjwBondageHelper.IsTemporarilyUnlockedAny(a);
     }
 
     public static bool HasAnyUsableOrifice(Pawn pawn)

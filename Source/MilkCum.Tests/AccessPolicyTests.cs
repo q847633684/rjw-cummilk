@@ -1,0 +1,183 @@
+using MilkCum.Milk.Data;
+using Xunit;
+
+namespace MilkCum.Tests;
+
+public class AccessPolicyTests
+{
+    static PortLockFacts OpenPort(UnifiedBodyPort port, bool isAssimilated = false, bool canRemote = false)
+        => new(port, isActive: true, isOpen: true, hasMasterLock: false, hasPartLock: false, hasInnerLock: false,
+            isAssimilated100: isAssimilated, actorHoldsAllKeys: false, actorHoldsPhysicalKeys: false,
+            actorCanRemoteControl: canRemote, blockedBySiblingMutualLock: false);
+
+    static PortLockFacts LockedPort(UnifiedBodyPort port, bool isOpen, bool holdsAll, bool holdsPhys,
+        bool isAssimilated = false, bool canRemote = false, bool mutualBlocked = false, bool innerLock = false)
+        => new(port, isActive: true, isOpen: isOpen, hasMasterLock: true, hasPartLock: !innerLock, hasInnerLock: innerLock,
+            isAssimilated100: isAssimilated, actorHoldsAllKeys: holdsAll, actorHoldsPhysicalKeys: holdsPhys,
+            actorCanRemoteControl: canRemote, blockedBySiblingMutualLock: mutualBlocked);
+
+    static AccessPolicyInput BaseInput(
+        AccessIntent intent,
+        PortLockFacts[] ports,
+        bool isSelf = false,
+        bool actorVisitor = false,
+        bool targetVisitor = false,
+        bool targetPrisoner = false,
+        bool targetDowned = false,
+        bool armbinder = false,
+        bool needsHands = false,
+        bool bypassWillingness = false,
+        bool refusing = false,
+        bool voluntary = false,
+        bool whitelistRequired = false,
+        bool listed = false,
+        bool medicalBlocked = false,
+        bool actorMouthCheck = false,
+        bool actorMouthBlocked = false)
+        => new(intent, isSelf, actorVisitor, targetVisitor, targetPrisoner, targetDowned, armbinder, needsHands,
+            bypassWillingness, refusing, voluntary, whitelistRequired, listed, medicalBlocked,
+            actorMouthCheck, actorMouthBlocked, null, ports);
+
+    [Fact]
+    public void Consumable_MilkChecksMilkWhitelistOnly_NotCumWhitelist()
+    {
+        var milkBlocked = AccessPolicyCore.EvaluateConsumablePure(new ConsumablePolicyInput(
+            ConsumableKind.Milk, false, false, false, listedOnMilkWhitelist: false, listedOnCumWhitelist: true, eaterMouthBlocked: false));
+        Assert.False(milkBlocked.Allowed);
+        Assert.Equal(AccessPolicyCore.FailNotOnMilkList, milkBlocked.FailReasonKey);
+
+        var milkOk = AccessPolicyCore.EvaluateConsumablePure(new ConsumablePolicyInput(
+            ConsumableKind.Milk, false, false, false, listedOnMilkWhitelist: true, listedOnCumWhitelist: false, eaterMouthBlocked: false));
+        Assert.True(milkOk.Allowed);
+
+        var cumOk = AccessPolicyCore.EvaluateConsumablePure(new ConsumablePolicyInput(
+            ConsumableKind.Cum, false, false, false, listedOnMilkWhitelist: false, listedOnCumWhitelist: true, eaterMouthBlocked: false));
+        Assert.True(cumOk.Allowed);
+    }
+
+    [Fact]
+    public void Consumable_StealSkipsWhitelist_ButStillChecksThiefMouth()
+    {
+        var stealAllowed = AccessPolicyCore.EvaluateConsumablePure(new ConsumablePolicyInput(
+            ConsumableKind.Milk, false, isSteal: true, false, false, false, eaterMouthBlocked: false));
+        Assert.True(stealAllowed.Allowed);
+
+        var stealGagged = AccessPolicyCore.EvaluateConsumablePure(new ConsumablePolicyInput(
+            ConsumableKind.Milk, false, isSteal: true, false, true, true, eaterMouthBlocked: true));
+        Assert.False(stealGagged.Allowed);
+        Assert.Equal(AccessPolicyCore.FailMouthBlocked, stealGagged.FailReasonKey);
+    }
+
+    [Fact]
+    public void Evaluate_BidirectionalMouthCheckBlocksSuckling()
+    {
+        var dec = AccessPolicyCore.EvaluatePure(BaseInput(
+            AccessIntent.Use,
+            new[] { OpenPort(UnifiedBodyPort.LeftBreast) },
+            actorMouthCheck: true,
+            actorMouthBlocked: true));
+        Assert.False(dec.Allowed);
+        Assert.Equal(AccessPolicyCore.FailMouthBlocked, dec.FailReasonKey);
+    }
+
+    [Fact]
+    public void Evaluate_AggregateBreastsAllowsUnlockedRightWhenLeftLocked()
+    {
+        var dec = AccessPolicyCore.EvaluatePure(BaseInput(
+            AccessIntent.Use,
+            new[]
+            {
+                LockedPort(UnifiedBodyPort.LeftBreast, isOpen: false, holdsAll: false, holdsPhys: false),
+                OpenPort(UnifiedBodyPort.RightBreast)
+            }));
+        Assert.True(dec.Allowed);
+        Assert.Equal(UnifiedBodyPort.RightBreast, dec.AllowedPorts);
+        Assert.False(dec.KeepOpenAfter);
+    }
+
+    [Fact]
+    public void Evaluate_ArmbinderBlocksHandsUnlessRemoteOrPassive()
+    {
+        var machineBlocked = AccessPolicyCore.EvaluatePure(BaseInput(
+            AccessIntent.Use,
+            new[] { OpenPort(UnifiedBodyPort.LeftBreast) },
+            armbinder: true,
+            needsHands: true));
+        Assert.False(machineBlocked.Allowed);
+        Assert.Equal(AccessPolicyCore.FailArmbinderHands, machineBlocked.FailReasonKey);
+
+        var passiveOk = AccessPolicyCore.EvaluatePure(BaseInput(
+            AccessIntent.Use,
+            new[] { OpenPort(UnifiedBodyPort.LeftBreast) },
+            armbinder: true,
+            needsHands: false));
+        Assert.True(passiveOk.Allowed);
+
+        var remoteOk = AccessPolicyCore.EvaluatePure(BaseInput(
+            AccessIntent.Configure,
+            new[] { LockedPort(UnifiedBodyPort.LeftBreast, isOpen: false, holdsAll: true, holdsPhys: false, isAssimilated: true, canRemote: true) },
+            armbinder: true,
+            needsHands: true));
+        Assert.True(remoteOk.Allowed);
+        Assert.Equal(AccessExecutionMode.RemoteInstant, remoteOk.ExecutionMode);
+    }
+
+    [Fact]
+    public void Evaluate_UnassimilatedConfigureRequiresPhysicalWalk_WearNeverRemote()
+    {
+        var cfgWalk = AccessPolicyCore.EvaluatePure(BaseInput(
+            AccessIntent.Configure,
+            new[] { OpenPort(UnifiedBodyPort.Urethra, isAssimilated: false, canRemote: true) }));
+        Assert.True(cfgWalk.Allowed);
+        Assert.Equal(AccessExecutionMode.PhysicalWalk, cfgWalk.ExecutionMode);
+
+        var wearNeedsPhysical = AccessPolicyCore.EvaluatePure(BaseInput(
+            AccessIntent.WearOrRemove,
+            new[] { LockedPort(UnifiedBodyPort.Genitals, isOpen: true, holdsAll: true, holdsPhys: false, isAssimilated: true, canRemote: true) }));
+        Assert.False(wearNeedsPhysical.Allowed);
+    }
+
+    [Fact]
+    public void Evaluate_RefuseMilkingDoesNotBlockPrisonerOrDowned()
+    {
+        var volBlocked = AccessPolicyCore.EvaluatePure(BaseInput(
+            AccessIntent.Use,
+            new[] { OpenPort(UnifiedBodyPort.LeftBreast) },
+            refusing: true,
+            voluntary: true));
+        Assert.False(volBlocked.Allowed);
+        Assert.Equal(AccessPolicyCore.FailRefusingMilking, volBlocked.FailReasonKey);
+
+        var prisonerOk = AccessPolicyCore.EvaluatePure(BaseInput(
+            AccessIntent.Use,
+            new[] { OpenPort(UnifiedBodyPort.LeftBreast) },
+            targetPrisoner: true,
+            refusing: true,
+            voluntary: true));
+        Assert.True(prisonerOk.Allowed);
+    }
+
+    [Fact]
+    public void Evaluate_VisitorProtectionAndSiblingMutualLockAndSurgeryKeepOpen()
+    {
+        var visitorBlocked = AccessPolicyCore.EvaluatePure(BaseInput(
+            AccessIntent.Configure,
+            new[] { OpenPort(UnifiedBodyPort.Vagina) },
+            targetVisitor: true));
+        Assert.False(visitorBlocked.Allowed);
+
+        var mutualBlockedSelf = AccessPolicyCore.EvaluatePure(BaseInput(
+            AccessIntent.Configure,
+            new[] { LockedPort(UnifiedBodyPort.Urethra, isOpen: false, holdsAll: true, holdsPhys: true, mutualBlocked: true) },
+            isSelf: true));
+        Assert.False(mutualBlockedSelf.Allowed);
+        Assert.Equal(AccessPolicyCore.FailMutualLock, mutualBlockedSelf.FailReasonKey);
+
+        var surgeryOk = AccessPolicyCore.EvaluatePure(BaseInput(
+            AccessIntent.Surgery,
+            new[] { LockedPort(UnifiedBodyPort.Vagina, isOpen: false, holdsAll: true, holdsPhys: true) }));
+        Assert.True(surgeryOk.Allowed);
+        Assert.True(surgeryOk.KeepOpenAfter);
+        Assert.True(surgeryOk.NeedsTempOpen);
+    }
+}

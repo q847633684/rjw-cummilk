@@ -1,3 +1,4 @@
+using MilkCum.Milk.Data;
 using MilkCum.Milk.Helpers;
 using Verse;
 
@@ -9,14 +10,25 @@ public class Hediff_MilkCumBreastSide : Hediff
     public string sideKey;
     public int pairIndex;
     public bool isLeft;
+    public int parentBreastLoadId = -1;
 
     public override string LabelBase
     {
         get
         {
             string baseLabel = def?.label ?? "";
-            if (pairIndex <= 0) return baseLabel;
-            return baseLabel + " (" + (pairIndex + 1) + ")";
+            var milk = pawn?.CompMilkCumMilkable();
+            BreastSideOverride ov = milk?.GetSideOverride(sideKey);
+            string ovMilkLabel = null;
+            if (!string.IsNullOrEmpty(ov?.milkDefNameOverride))
+                ovMilkLabel = DefDatabase<ThingDef>.GetNamedSilentFail(ov.milkDefNameOverride)?.label;
+            if (pairIndex <= 0 && string.IsNullOrEmpty(ovMilkLabel))
+                return baseLabel;
+            if (!string.IsNullOrEmpty(ovMilkLabel) && pairIndex > 0)
+                return $"{baseLabel} ({ovMilkLabel} · {pairIndex + 1})";
+            if (!string.IsNullOrEmpty(ovMilkLabel))
+                return $"{baseLabel} ({ovMilkLabel})";
+            return $"{baseLabel} ({pairIndex + 1})";
         }
     }
 
@@ -49,5 +61,6 @@ public class Hediff_MilkCumBreastSide : Hediff
         Scribe_Values.Look(ref sideKey, "MilkCum.SideKey");
         Scribe_Values.Look(ref pairIndex, "MilkCum.PairIndex");
         Scribe_Values.Look(ref isLeft, "MilkCum.IsLeft");
+        Scribe_Values.Look(ref parentBreastLoadId, "MilkCum.ParentBreastLoadId", -1);
     }
 }

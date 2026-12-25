@@ -31,7 +31,7 @@ static class Patch_SiblingBondHooks
     {
         if (SiblingExclusivityHelper.IsOutsiderBlocked(initiator, partner, SiblingExclusivityHelper.BlockContext.SexInteraction))
         {
-            if (initiator.IsColonistPlayerControlled)
+            if (initiator?.IsColonistPlayerControlled == true)
                 Messages.Message("MilkCum.SiblingBond.RejectSexOnlyYou".Translate(), initiator, MessageTypeDefOf.RejectInput);
             return false;
         }
@@ -56,17 +56,13 @@ static class Patch_SiblingBondHooks
     [HarmonyPrefix]
     static bool MutualLockUnlockGate(Pawn actor, Pawn target, ref bool __result)
     {
-        if (actor == null || target == null || actor == target) return true;
-        if (!SiblingBondUtility.TryGetAdultSiblingPartner(target, out Pawn partner)) return true;
-        var gc = GameComponent_SiblingBond.Instance;
-        if (gc == null || !gc.TryGet(target, partner, out GameComponent_SiblingBond.PairRecord rec)
-            || (!rec.twinMutualLock && SiblingBondState.GetStage(target, partner) < SiblingBondStage.Contracted))
-            return true;
-        if (actor == partner) return true;
-        if (SiblingExclusivityHelper.IsEmergencyBypass(target, SiblingExclusivityHelper.BlockContext.Medical))
-            return true;
-        __result = false;
-        return false;
+        if (actor == null || target == null) return true;
+        if (MilkCum.Milk.Permissions.BodyPortResolver.IsBlockedBySiblingMutualLock(actor, target, isEmergency: false))
+        {
+            __result = false;
+            return false;
+        }
+        return true;
     }
 
     [HarmonyPatch(typeof(WorkGiver_BreastCare), nameof(WorkGiver_BreastCare.GetPriority))]

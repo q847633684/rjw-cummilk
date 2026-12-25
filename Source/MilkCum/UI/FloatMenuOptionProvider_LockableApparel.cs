@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Helpers;
+using MilkCum.Milk.Jobs;
+using MilkCum.Milk.Permissions;
 using MilkCum.RJW;
 using RimWorld;
 using Verse;
@@ -131,6 +134,10 @@ public class FloatMenuOptionProvider_LockableApparel : FloatMenuOptionProvider
             yield break;
 
         if (targetPawn.apparel?.WornApparel == null) yield break;
+        // 访客/盟友保护：禁止对访客擅自加锁/解锁
+        if (selPawn != targetPawn && AccessGate.IsVisitorOrAllyOperator(targetPawn)) yield break;
+        bool armbound = BodyPortResolver.IsWearingArmbinder(selPawn);
+        bool mutualBlocked = BodyPortResolver.IsBlockedBySiblingMutualLock(selPawn, targetPawn, isEmergency: false);
 
         Thing carriedLock = Comp_LockableApparel.FindThingOfDefOnPawn(selPawn, RjwBondageHelper.HololockDef);
         var worn = targetPawn.apparel.WornApparel;
@@ -145,18 +152,39 @@ public class FloatMenuOptionProvider_LockableApparel : FloatMenuOptionProvider
                 bool hasPhysical = RjwBondageHelper.HasMatchingPhysicalHolokey(selPawn, ap);
                 if (hasPhysical)
                 {
-                    Apparel capAp = ap;
-                    Comp_LockableApparel capComp = lockComp;
-                    yield return new FloatMenuOption("MilkCum.Lock.UnlockOption".Translate(capAp.LabelCap), () =>
+                    if (armbound)
                     {
-                        if (!capComp.IsLocked) return;
-                        capComp.UnlockAndReturnLock(selPawn, usedPhysicalKey: null, dropApparel: false, allowNeuralKey: false);
-                    });
-                    yield return new FloatMenuOption("MilkCum.Lock.UnlockAndRemoveOption".Translate(capAp.LabelCap), () =>
+                        yield return new FloatMenuOption("MilkCum.Lock.UnlockOption".Translate(ap.LabelCap) + " (" + "MilkCum.FailArmbinderHands".Translate() + ")", null);
+                    }
+                    else if (mutualBlocked)
                     {
-                        if (!capComp.IsLocked) return;
-                        capComp.UnlockAndReturnLock(selPawn, usedPhysicalKey: null, dropApparel: true, allowNeuralKey: false);
-                    });
+                        yield return new FloatMenuOption("MilkCum.Lock.UnlockOption".Translate(ap.LabelCap) + " (" + "MilkCum.SiblingBond.RejectUnlockOnlyYou".Translate() + ")", null);
+                    }
+                    else
+                    {
+                        Apparel capAp = ap;
+                        Comp_LockableApparel capComp = lockComp;
+                        yield return new FloatMenuOption("MilkCum.Lock.UnlockOption".Translate(capAp.LabelCap), () =>
+                        {
+                            void DoUnlock()
+                            {
+                                if (!capComp.IsLocked) return;
+                                capComp.UnlockAndReturnLock(selPawn, usedPhysicalKey: null, dropApparel: false, allowNeuralKey: false);
+                            }
+                            if (selPawn == targetPawn) DoUnlock();
+                            else JobDriver_KeyholderAdjustGear.QueueAction(selPawn, targetPawn, DoUnlock);
+                        });
+                        yield return new FloatMenuOption("MilkCum.Lock.UnlockAndRemoveOption".Translate(capAp.LabelCap), () =>
+                        {
+                            void DoRemove()
+                            {
+                                if (!capComp.IsLocked) return;
+                                capComp.UnlockAndReturnLock(selPawn, usedPhysicalKey: null, dropApparel: true, allowNeuralKey: false);
+                            }
+                            if (selPawn == targetPawn) DoRemove();
+                            else JobDriver_KeyholderAdjustGear.QueueAction(selPawn, targetPawn, DoRemove);
+                        });
+                    }
                 }
                 else if (NeuralKeyringUtility.HasKey(selPawn, lockComp.LockKey))
                 {
@@ -179,14 +207,21 @@ public class FloatMenuOptionProvider_LockableApparel : FloatMenuOptionProvider
             }
             else if (carriedLock != null && !carriedLock.Destroyed)
             {
-                Comp_LockableApparel capComp = lockComp;
-                Apparel capAp = ap;
-                yield return new FloatMenuOption("MilkCum.Lock.InstallLockOption".Translate(capAp.LabelCap), () =>
+                if (armbound)
                 {
-                    Thing lockNow = Comp_LockableApparel.FindThingOfDefOnPawn(selPawn, RjwBondageHelper.HololockDef);
-                    if (lockNow == null || capComp.IsLocked) return;
-                    Comp_LockableApparel.TryOrderInstallLockJob(selPawn, capAp, lockNow);
-                });
+                    yield return new FloatMenuOption("MilkCum.Lock.InstallLockOption".Translate(ap.LabelCap) + " (" + "MilkCum.FailArmbinderHands".Translate() + ")", null);
+                }
+                else
+                {
+                    Comp_LockableApparel capComp = lockComp;
+                    Apparel capAp = ap;
+                    yield return new FloatMenuOption("MilkCum.Lock.InstallLockOption".Translate(capAp.LabelCap), () =>
+                    {
+                        Thing lockNow = Comp_LockableApparel.FindThingOfDefOnPawn(selPawn, RjwBondageHelper.HololockDef);
+                        if (lockNow == null || capComp.IsLocked) return;
+                        Comp_LockableApparel.TryOrderInstallLockJob(selPawn, capAp, lockNow);
+                    });
+                }
             }
         }
     }

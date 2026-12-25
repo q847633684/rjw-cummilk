@@ -22,12 +22,19 @@ public class Comp_SealCum : ThingComp
     /// <summary>未被封堵时可泄精（装备封堵见 <see cref="IsEffectivelySealed"/>）。</summary>
     public bool CanDeflate() => !IsEffectivelySealed();
 
-    /// <summary>AI/派工：物理未封 + <see cref="GenitalAccess"/>（钥 / 关吸精泵）。</summary>
+    /// <summary>AI/派工：物理未封 + 统一权限 Vagina 端口（避免双性阴茎锁误拦）。</summary>
     public bool CanStartDeflateJob()
     {
         if (!CanDeflate()) return false;
         return parent is Pawn p
-            && GenitalAccess.Can(GenitalAccessKind.Deflate, p, p, out _);
+            && MilkCum.Milk.Permissions.AccessPolicy.Evaluate(new MilkCum.Milk.Permissions.AccessRequest
+            {
+                Actor = p,
+                Target = p,
+                TargetPorts = MilkCum.Milk.Data.UnifiedBodyPort.Vagina,
+                Intent = MilkCum.Milk.Data.AccessIntent.Use,
+                NeedsHands = false
+            }).Allowed;
     }
 
     /// <summary>阴道贞操带或塞子服饰（Cumpilation_Sealed）导致的封堵；无玩家开关。</summary>
@@ -38,6 +45,7 @@ public class Comp_SealCum : ThingComp
     {
         if (parent is not Pawn pawn) return false;
         if (RjwBondageHelper.WearingVaginaChastity(pawn)) return true;
+        if (MilkCum.Milk.Permissions.BodyPortResolver.IsPortBlocked(pawn, MilkCum.Milk.Data.UnifiedBodyPort.Vagina)) return true;
         return pawn.health?.hediffSet?.HasHediff(DefOfs.Cumpilation_Sealed) == true;
     }
 }

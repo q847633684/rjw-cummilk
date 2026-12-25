@@ -16,14 +16,15 @@ public class JobGiver_SemiAssimResupply : ThinkNode_JobGiver
     protected override Job TryGiveJob(Pawn pawn)
     {
         if (pawn?.Map == null || pawn.Downed || pawn.Drafted) return null;
+        if (MilkCum.Milk.Permissions.BodyPortResolver.IsWearingArmbinder(pawn)) return null;
         if (!FluidPhysiologyUtility.NeedsAssimResupply(pawn, out _)) return null;
 
         if (CatheterUtility.TryGetActiveCatheter(pawn, out _, out bool locked, out _, out _))
         {
             if (locked) return null;
         }
-        else if (PartAccessUtility.Get(pawn, BodyAccessPart.Genitals).Locked
-            || PartAccessUtility.Get(pawn, BodyAccessPart.Urethra).Locked)
+        else if (MilkCum.Milk.Permissions.BodyPortResolver.GetPortFacts(pawn, MilkCum.Milk.Data.UnifiedBodyPort.Genitals).HasAnyPartOrInnerLock
+            || MilkCum.Milk.Permissions.BodyPortResolver.GetPortFacts(pawn, MilkCum.Milk.Data.UnifiedBodyPort.Urethra).HasAnyPartOrInnerLock)
             return null;
 
         if (!CatheterUtility.TryGetActiveCatheter(pawn, out _, out _, out _, out _))
@@ -48,9 +49,9 @@ public class JobGiver_SemiAssimResupply : ThinkNode_JobGiver
         return job;
     }
 
-    static bool HasLivingLatex(Comp_SterileBag bag)
+    static bool HasLivingLatex(Comp_SterileBag bag, Pawn self)
     {
-        if (bag == null || bag.IsEmpty || bag.SourceProducer == null) return false;
+        if (bag == null || bag.IsEmpty || bag.SourceProducer == null || bag.SourceProducer == self) return false;
         var entries = bag.EntriesForProducerPurge;
         for (int i = 0; i < entries.Count; i++)
         {
@@ -67,7 +68,7 @@ public class JobGiver_SemiAssimResupply : ThinkNode_JobGiver
         {
             foreach (Thing t in pawn.inventory.innerContainer)
             {
-                if (HasLivingLatex(t?.TryGetComp<Comp_SterileBag>()))
+                if (HasLivingLatex(t?.TryGetComp<Comp_SterileBag>(), pawn))
                     return t;
             }
         }
@@ -81,7 +82,7 @@ public class JobGiver_SemiAssimResupply : ThinkNode_JobGiver
             for (int i = 0; i < list.Count; i++)
             {
                 Thing t = list[i];
-                if (!HasLivingLatex(t?.TryGetComp<Comp_SterileBag>())) continue;
+                if (!HasLivingLatex(t?.TryGetComp<Comp_SterileBag>(), pawn)) continue;
                 if (!pawn.CanReserveAndReach(t, PathEndMode.Touch, Danger.None)) continue;
                 float d = pawn.Position.DistanceTo(t.Position);
                 if (d < bestDist)

@@ -299,7 +299,7 @@ public static class LactationSocialHelper
         if (drained <= 0f) return;
 
         milk.lastPartnerEmptyAssistTick = Find.TickManager.TicksGame;
-        milk.MarkGatheredNow();
+        milk.MarkGatheredNow(drainedKeys: drainedKeys);
         if (drainedKeys.Count > 0)
             lactating.LactatingHediffWithComps()?.OnGatheredLetdownByKeys(drainedKeys, 0.85f);
         milk.ApplyClogRelief(drainedKeys.Count > 0 ? drainedKeys : ResolveCareTargetSides(milk), durationTicks: 10000);
@@ -628,7 +628,7 @@ public static class LactationSocialHelper
         {
             var e = entries[i];
             if (!milk.MastitisInflamedSides.Contains(e.Key)) continue;
-            BodyPartRecord part = milkPawn.GetPartForPoolKey(BreastPoolExtensions.GetPoolKeyFromSideKey(e.Key));
+            BodyPartRecord part = milkPawn.GetPartForSideKey(e.Key);
             if (part == mastitis.Part) return true;
         }
         return false;

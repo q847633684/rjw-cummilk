@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<BodyPartDef>
+		<defName>MilkCum_Bladder</defName>
+		<label>bladder</label>
+		<hitPoints>15</hitPoints>
+		<frostbiteVulnerability>0</frostbiteVulnerability>
+		<skinCovered>false</skinCovered>
+		<solid>false</solid>
+		<beautyRelated>false</beautyRelated>
+		<bleedRate>1.0</bleedRate>
+		<canSuggestAmputation>false</canSuggestAmputation>
+		<modExtensions>
+			<li Class="MilkCum.Milk.Defs.DefModExtension_AnatomyPartMeta">
+				<partRole>chamber</partRole>
+				<genderScope>All</genderScope>
+				<sensitivity>0.8</sensitivity>
+				<flowCoeff>1.0</flowCoeff>
+				<canRegrow>true</canRegrow>
+				<capacityMl>1000</capacityMl>
+				<comfortMl>500</comfortMl>
+				<maxStretchMl>1000</maxStretchMl>
+				<acceptedFluids>
+					<li>Urine</li>
+					<li>HumanMilk</li>
+					<li>Cum</li>
+					<li>GirlCum</li>
+					<li>LivingLatex</li>
+				</acceptedFluids>
+			</li>
+		</modExtensions>
+	</BodyPartDef>
+
+	<BodyPartDef>
+		<defName>MilkCum_Rectum</defName>
+		<label>rectum</label>
+		<hitPoints>16</hitPoints>
+		<frostbiteVulnerability>0</frostbiteVulnerability>
+		<skinCovered>false</skinCovered>
+		<solid>false</solid>
+		<beautyRelated>false</beautyRelated>
+		<bleedRate>1.0</bleedRate>
+		<canSuggestAmputation>false</canSuggestAmputation>
+		<modExtensions>
+			<li Class="MilkCum.Milk.Defs.DefModExtension_AnatomyPartMeta">
+				<partRole>chamber</partRole>
+				<genderScope>All</genderScope>
+				<sensitivity>1.1</sensitivity>
+				<flowCoeff>1.2</flowCoeff>
+				<canRegrow>true</canRegrow>
+				<capacityMl>300</capacityMl>
+				<comfortMl>300</comfortMl>
+				<maxStretchMl>500</maxStretchMl>
+				<acceptedFluids>
+					<li>Cum</li>
+					<li>HumanMilk</li>
+					<li>GirlCum</li>
+					<li>LivingLatex</li>
+				</acceptedFluids>
+			</li>
+		</modExtensions>
+	</BodyPartDef>
+</Defs>

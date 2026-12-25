@@ -38,6 +38,13 @@
 				<li>Medicine</li>
 			</categories>
 		</fixedIngredientFilter>
+		<modExtensions>
+			<li Class="MilkCum.Milk.Defs.DefModExtension_SurgeryAccess">
+				<port>Penis</port>
+				<keepOpenAfter>true</keepOpenAfter>
+				<isMedical>true</isMedical>
+			</li>
+		</modExtensions>
 	</RecipeDef>
 
 	<RecipeDef>
@@ -80,5 +87,12 @@
 				<li>MedicineUltratech</li>
 			</thingDefs>
 		</fixedIngredientFilter>
+		<modExtensions>
+			<li Class="MilkCum.Milk.Defs.DefModExtension_SurgeryAccess">
+				<port>Penis</port>
+				<keepOpenAfter>true</keepOpenAfter>
+				<isMedical>true</isMedical>
+			</li>
+		</modExtensions>
 	</RecipeDef>
 </Defs>

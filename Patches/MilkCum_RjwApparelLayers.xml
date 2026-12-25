@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
-	<!-- 全身活性紧身衣 / 终阶：显式挂 RJW 三部位组 + 占用泵具/插入层，交给 CanWearTogether 互斥（#12） -->
+	<!-- 全身活性紧身衣 / 终阶：显式挂 RJW 三部位组；不再硬塞贴身/插入层死互斥，统一由 12.1 能力清单 + BodyPortResolver 动态开口门禁控制 -->
 	<Operation Class="PatchOperationSequence">
 		<operations>
 			<li Class="PatchOperationAdd">
@@ -9,14 +9,6 @@
 					<li>ChestBPG</li>
 					<li>GenitalsBPG</li>
 					<li>AnusBPG</li>
-				</value>
-			</li>
-			<li Class="PatchOperationAdd">
-				<xpath>Defs/ThingDef[defName="LL_LivingLatexCatsuit" or defName="LL_TransparentLivingLatexCatsuit" or defName="MilkCum_NanoBodysuit" or defName="MilkCum_NanoSuit" or defName="MilkCum_NanoRobe" or defName="RDF_Dollsuit" or defName="MilkCum_CyberBitchSuit" or defName="RDF_PetSuit"]/apparel/layers</xpath>
-				<value>
-					<li>BeltsOnSkinBondage</li>
-					<li>AnalInsertableBondage</li>
-					<li>VaginalInsertableBondage</li>
 				</value>
 			</li>
 			<li Class="PatchOperationReplace">

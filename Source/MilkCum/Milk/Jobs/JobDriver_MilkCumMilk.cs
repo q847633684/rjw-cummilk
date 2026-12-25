@@ -77,8 +77,8 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
                 yield return lead;
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch, true);
         }
-        this.FailOn(() => BreastAccess.ShouldFail(pawn, Target));
-        foreach (Toil prep in BreastAccess.Prepare(pawn, Target, this))
+        this.FailOn(() => !MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(pawn, Target, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, out _));
+        foreach (Toil prep in MilkCum.Milk.Permissions.AccessExecutor.PreparePortToils(pawn, Target, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, this))
             yield return prep;
         yield return MakeMilkingWaitToil(isEntity, useMachineCell, wait);
     }

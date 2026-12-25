@@ -262,7 +262,8 @@ public static class ChildcareUtility_Patch
         if (!__result || mom == null) return;
         try
         {
-            if (!BreastAccess.Can(BreastAccessKind.BreastfeedSelf, mom, mom, out _))
+            if (MilkCum.Milk.Permissions.BodyPortResolver.IsMouthBlocked(baby, out _)
+                || !MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(mom, mom, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, out _))
                 __result = false;
         }
         catch (Exception ex)

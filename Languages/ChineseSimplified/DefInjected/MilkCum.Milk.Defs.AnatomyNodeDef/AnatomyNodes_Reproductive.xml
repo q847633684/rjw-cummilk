@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<MilkCum_Node_Penis.label>阴茎</MilkCum_Node_Penis.label>
+	<MilkCum_Node_UrethraMale.label>尿道(男)</MilkCum_Node_UrethraMale.label>
+	<MilkCum_Node_Prostate.label>前列腺</MilkCum_Node_Prostate.label>
+	<MilkCum_Node_Scrotum.label>阴囊</MilkCum_Node_Scrotum.label>
+	<MilkCum_Node_LeftTestis.label>左睾丸</MilkCum_Node_LeftTestis.label>
+	<MilkCum_Node_RightTestis.label>右睾丸</MilkCum_Node_RightTestis.label>
+	<MilkCum_Node_VasDeferens.label>输精管</MilkCum_Node_VasDeferens.label>
+	<MilkCum_Node_SeminalVesicle.label>精囊</MilkCum_Node_SeminalVesicle.label>
+
+	<MilkCum_Node_LabiaMajora.label>大阴唇</MilkCum_Node_LabiaMajora.label>
+	<MilkCum_Node_LabiaMinora.label>小阴唇</MilkCum_Node_LabiaMinora.label>
+	<MilkCum_Node_Vagina.label>阴道</MilkCum_Node_Vagina.label>
+	<MilkCum_Node_Hymen.label>处女膜</MilkCum_Node_Hymen.label>
+	<MilkCum_Node_Cervix.label>子宫颈</MilkCum_Node_Cervix.label>
+	<MilkCum_Node_Uterus.label>子宫</MilkCum_Node_Uterus.label>
+	<MilkCum_Node_LeftFallopianTube.label>左输卵管</MilkCum_Node_LeftFallopianTube.label>
+	<MilkCum_Node_RightFallopianTube.label>右输卵管</MilkCum_Node_RightFallopianTube.label>
+	<MilkCum_Node_LeftOvary.label>左卵巢</MilkCum_Node_LeftOvary.label>
+	<MilkCum_Node_RightOvary.label>右卵巢</MilkCum_Node_RightOvary.label>
+	<MilkCum_Node_UrethraFemale.label>尿道(女)</MilkCum_Node_UrethraFemale.label>
+	<MilkCum_Node_ClitoralHood.label>阴蒂包皮</MilkCum_Node_ClitoralHood.label>
+	<MilkCum_Node_Clitoris.label>阴蒂</MilkCum_Node_Clitoris.label>
+
+	<MilkCum_Node_AnalSphincter.label>括约肌</MilkCum_Node_AnalSphincter.label>
+</LanguageData>

@@ -46,12 +46,6 @@
 		<value><bodyPartGroups><li>GenitalsBPG</li></bodyPartGroups></value>
 	</Operation>
 
-	<!-- 全身衣补尿道插入层 -->
-	<Operation Class="PatchOperationAdd">
-		<xpath>Defs/ThingDef[defName="LL_LivingLatexCatsuit" or defName="LL_TransparentLivingLatexCatsuit" or defName="MilkCum_NanoBodysuit" or defName="MilkCum_NanoSuit" or defName="MilkCum_NanoRobe" or defName="RDF_Dollsuit" or defName="MilkCum_CyberBitchSuit" or defName="RDF_PetSuit"]/apparel/layers</xpath>
-		<value><layers><li>MilkCum_UrethralInsertable</li></layers></value>
-	</Operation>
-
 	<!-- 泌乳刺激文胸独立图标 -->
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/ThingDef[defName="MilkCum_LactationStimBra"]/graphicData/texPath</xpath>

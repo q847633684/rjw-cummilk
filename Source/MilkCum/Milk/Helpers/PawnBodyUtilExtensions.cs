@@ -72,21 +72,86 @@ public static class PawnBodyUtilExtensions
     public static Hediff LactatingHediff(this Pawn pawn) => pawn.health.hediffSet?.GetFirstHediffOfDef(HediffDefOf.Lactating);
     public static HediffWithComps_MilkCumLactating LactatingHediffWithComps(this Pawn pawn) => pawn.LactatingHediff() as HediffWithComps_MilkCumLactating;
 
-    /// <summary>获取“乳房/胸部”身体部位，用于将 hediff 挂在健康页的乳房行。优先 Breast，否则 Chest（RJW），否则 Torso。无合适部位时返回 null（hediff 将显示为全身）。</summary>
+    /// <summary>获取全局“胸部”身体部位（优先 Chest，避免把左右乳/乳头叶节点误当成全局胸部挂点）。无 Chest 时回退其他含 Breast 部位或 Torso。</summary>
     public static BodyPartRecord GetBreastOrChestPart(this Pawn pawn)
     {
         if (pawn?.health?.hediffSet == null) return null;
         var parts = pawn.health.hediffSet.GetNotMissingParts(BodyPartHeight.Undefined, BodyPartDepth.Undefined, null, null);
-        BodyPartRecord breast = null, chest = null, torso = null;
+        BodyPartRecord chest = null, otherBreast = null, torso = null;
         foreach (var p in parts)
         {
             if (p?.def?.defName == null) continue;
             var dn = p.def.defName;
-            if (dn.IndexOf("Breast", System.StringComparison.OrdinalIgnoreCase) >= 0) { breast = p; break; }
-            if (dn == "Chest") chest = p;
+            if (dn == "Chest") { chest = p; break; }
+            if (otherBreast == null && !IsMilkCumBreastLeafDef(p.def)
+                && dn.IndexOf("Breast", System.StringComparison.OrdinalIgnoreCase) >= 0)
+                otherBreast = p;
             if (dn == "Torso") torso = p;
         }
-        return breast ?? chest ?? torso;
+        return chest ?? otherBreast ?? torso;
+    }
+
+    static bool IsMilkCumBreastLeafDef(BodyPartDef def)
+        => def != null && (def == MilkCumDefOf.MilkCum_LeftBreast
+            || def == MilkCumDefOf.MilkCum_RightBreast
+            || def == MilkCumDefOf.MilkCum_LeftNipple
+            || def == MilkCumDefOf.MilkCum_RightNipple);
+
+    /// <summary>该种族 BodyDef 是否挂载了真实左/右乳叶节点。</summary>
+    public static bool HasRealBreastLeafParts(this Pawn pawn)
+    {
+        var all = pawn?.RaceProps?.body?.AllParts;
+        if (all == null) return false;
+        BodyPartDef leftDef = MilkCumDefOf.MilkCum_LeftBreast;
+        BodyPartDef rightDef = MilkCumDefOf.MilkCum_RightBreast;
+        if (leftDef == null && rightDef == null) return false;
+        for (int i = 0; i < all.Count; i++)
+        {
+            BodyPartDef d = all[i]?.def;
+            if (d != null && (d == leftDef || d == rightDef))
+                return true;
+        }
+        return false;
+    }
+
+    /// <summary>指定侧真实乳叶节点是否被毁/缺失（仅当种族 BodyDef 含该节点时才判缺失）。</summary>
+    public static bool IsBreastSideMissing(this Pawn pawn, bool isLeft)
+    {
+        if (pawn?.health?.hediffSet == null) return false;
+        BodyPartDef targetDef = isLeft ? MilkCumDefOf.MilkCum_LeftBreast : MilkCumDefOf.MilkCum_RightBreast;
+        if (targetDef == null) return false;
+        var all = pawn.RaceProps?.body?.AllParts;
+        if (all == null) return false;
+        BodyPartRecord record = null;
+        for (int i = 0; i < all.Count; i++)
+        {
+            if (all[i]?.def == targetDef)
+            {
+                record = all[i];
+                break;
+            }
+        }
+        if (record == null) return false;
+        return pawn.health.hediffSet.PartIsMissing(record);
+    }
+
+    /// <summary>获取指定侧真实乳叶节点（或乳头）；无叶节点种族回退 GetBreastOrChestPart。</summary>
+    public static BodyPartRecord GetBreastSidePart(this Pawn pawn, bool isLeft, bool nipple = false)
+    {
+        if (pawn?.health?.hediffSet == null) return null;
+        BodyPartDef targetDef = nipple
+            ? (isLeft ? MilkCumDefOf.MilkCum_LeftNipple : MilkCumDefOf.MilkCum_RightNipple)
+            : (isLeft ? MilkCumDefOf.MilkCum_LeftBreast : MilkCumDefOf.MilkCum_RightBreast);
+        if (targetDef != null)
+        {
+            foreach (var p in pawn.health.hediffSet.GetNotMissingParts(BodyPartHeight.Undefined, BodyPartDepth.Undefined, null, null))
+            {
+                if (p?.def == targetDef) return p;
+            }
+            if (pawn.HasRealBreastLeafParts())
+                return null;
+        }
+        return pawn.GetBreastOrChestPart();
     }
 
     /// <summary>获取“生殖器”身体部位，用于将精液相关 hediff 挂在健康页的生殖器行。优先使用 RJW Genital_Helper.get_genitalsBPR，否则从身体中找 Genitals 或 Anus。无合适部位时返回 null。</summary>

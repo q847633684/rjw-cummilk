@@ -102,6 +102,7 @@ public static class EmTransientCache
         MilkCum.Milk.Jobs.JobDriver_KeyholderAdjustGear.ClearTransientCaches();
         LatexApparelVisualCache.ClearTransientCaches();
         MilkCum.Milk.Visuals.PawnRenderNode_LatexGloss.ClearCache();
+        MilkCum.Milk.Comps.PawnAnatomyUtility.ClearTransientCaches();
     }
 
     /// <summary>按「记录 tick」清理：now - value &gt;= maxAge 则删；now &lt; value 视为回退亦删。</summary>

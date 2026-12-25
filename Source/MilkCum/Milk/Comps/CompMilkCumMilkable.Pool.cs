@@ -520,6 +520,9 @@ public partial class CompMilkCumMilkable : CompMilkable
         leftFullness = 0f;
         rightFullness = 0f;
         breastFullness?.Clear();
+        ticksFullPoolBySide?.Clear();
+        ticksFullPool = 0;
+        lastTickOverflowLeakBySide?.Clear();
         cachedLactationFoodMaxBonus = 0f;
         gatherCarryover = 0f;
         pendingAddedNutritionCredit = 0f;
@@ -528,13 +531,8 @@ public partial class CompMilkCumMilkable : CompMilkable
         SyncBaseFullness();
         BreastSideSync.ClearAll(Pawn);
         MilkCum.RJW.RJWBreastVisualSync.ClearOwnedForces(this, dirty: true);
-        // BUG-06：断奶/停奶清池时同步移除胀痛 Hediff，避免永久残留。
-        if (MilkCumDefOf.MilkCum_BreastsEngorged != null && Pawn?.health?.hediffSet != null)
-        {
-            var engorged = Pawn.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_BreastsEngorged);
-            if (engorged != null)
-                Pawn.health.RemoveHediff(engorged);
-        }
+        // BUG-06：断奶/停奶清池时同步移除全部侧胀痛 Hediff，避免永久残留。
+        RemoveAllBreastsEngorged(Pawn);
         // 胃扩容撤回后钳食量，避免 CurLevel 短暂超过新 MaxLevel
         if (Pawn?.needs?.food is Need_Food food && food.CurLevel > food.MaxLevel)
             food.CurLevel = food.MaxLevel;
@@ -576,6 +574,8 @@ public partial class CompMilkCumMilkable : CompMilkable
         float nutritionOverflowTotal = 0f;
         lastTickOverflowLeakLeft = 0f;
         lastTickOverflowLeakRight = 0f;
+        lastTickOverflowLeakBySide ??= new Dictionary<string, float>();
+        lastTickOverflowLeakBySide.Clear();
         float flowPerTickScale = basePerDay / 60000f * deltaTicks;
         SyncLeftRightFromBreastFullness(entries);
         float beforePoolTotal = leftFullness + rightFullness;
@@ -633,6 +633,8 @@ public partial class CompMilkCumMilkable : CompMilkable
                         out float leakL, out float leakR);
                     lastTickOverflowLeakLeft += leakL;
                     lastTickOverflowLeakRight += leakR;
+                    if (leakL > 0f) lastTickOverflowLeakBySide[leftE.Key] = (lastTickOverflowLeakBySide.TryGetValue(leftE.Key, out float pl) ? pl : 0f) + leakL;
+                    if (leakR > 0f) lastTickOverflowLeakBySide[rightE.Key] = (lastTickOverflowLeakBySide.TryGetValue(rightE.Key, out float pr) ? pr : 0f) + leakR;
                     breastFullness[leftE.Key] = curLeft;
                     breastFullness[rightE.Key] = curRight;
                     overflowTotal += ApplyPairOverflowTraits(overflow, leftE, rightE);
@@ -654,6 +656,8 @@ public partial class CompMilkCumMilkable : CompMilkable
                         {
                             if (e.IsLeft) lastTickOverflowLeakLeft += overflow;
                             else lastTickOverflowLeakRight += overflow;
+                            if (!string.IsNullOrEmpty(e.Key))
+                                lastTickOverflowLeakBySide[e.Key] = (lastTickOverflowLeakBySide.TryGetValue(e.Key, out float ps) ? ps : 0f) + overflow;
                         }
                         breastFullness[e.Key] = newFullness;
                         overflowTotal += ApplySingleOverflowTraits(overflow, e);
@@ -694,9 +698,30 @@ public partial class CompMilkCumMilkable : CompMilkable
         }
         if (overflowTotal > 0f)
             DubsBadHygieneCompat.ApplyFluidHygienePenalty(Pawn, 0.02f);
-        // 舒适满 95%×maxFullness（含适应）；撑大硬顶另见 IsPoolFullForNutrition
-        BreastPoolSideMetrics.AggregateBaseCaps(entries, adaptMult, out float aggLeftCap, out float aggRightCap);
-        ticksFullPool = BreastPoolSideMetrics.NextTicksFullPoolPeakSide(leftFullness, rightFullness, aggLeftCap, aggRightCap, ticksFullPool, deltaTicks);
+        // 舒适满 95%×baseCap（含适应）按侧累计；全人 ticksFullPool 取各侧最大值。
+        if (entries != null && entries.Count > 0)
+        {
+            ticksFullPoolBySide ??= new Dictionary<string, int>();
+            int maxSideTicks = 0;
+            for (int i = 0; i < entries.Count; i++)
+            {
+                var e = entries[i];
+                if (string.IsNullOrEmpty(e.Key)) continue;
+                float baseCap = e.Capacity * adaptMult;
+                if (baseCap <= 1e-4f) continue;
+                float ratio = GetFullnessForKey(e.Key) / baseCap;
+                int prev = ticksFullPoolBySide.TryGetValue(e.Key, out int pt) ? pt : 0;
+                int next = ratio >= 0.95f ? prev + deltaTicks : (ratio >= 0.90f ? prev : 0);
+                ticksFullPoolBySide[e.Key] = next;
+                if (next > maxSideTicks) maxSideTicks = next;
+            }
+            ticksFullPool = maxSideTicks;
+        }
+        else
+        {
+            BreastPoolSideMetrics.AggregateBaseCaps(entries, adaptMult, out float aggLeftCap, out float aggRightCap);
+            ticksFullPool = BreastPoolSideMetrics.NextTicksFullPoolPeakSide(leftFullness, rightFullness, aggLeftCap, aggRightCap, ticksFullPool, deltaTicks);
+        }
         SyncBaseFullness();
         FinishPoolTick(entries, overflowTotal, adaptMult, lactatingComp, deltaTicks);
     }
@@ -970,36 +995,43 @@ public partial class CompMilkCumMilkable : CompMilkable
             GenPlace.TryPlaceThing(thing, Pawn.Position, Pawn.Map, ThingPlaceMode.Near);
     }
 
-    /// <summary>满池时添加「乳房胀满」hediff；低于 90% maxFullness 时移除（滞后避免抖动）。全仿生/远古等免疫对不挂。</summary>
+    static void RemoveAllBreastsEngorged(Pawn pawn)
+    {
+        if (MilkCumDefOf.MilkCum_BreastsEngorged == null || pawn?.health?.hediffSet?.hediffs == null) return;
+        var list = pawn.health.hediffSet.hediffs;
+        for (int i = list.Count - 1; i >= 0; i--)
+        {
+            if (list[i].def == MilkCumDefOf.MilkCum_BreastsEngorged)
+                pawn.health.RemoveHediff(list[i]);
+        }
+    }
+
+    /// <summary>按侧在真实左右乳叶节点上挂载/移除「乳房胀满」hediff；高于 95% 添加，低于 90% 移除。</summary>
     private void UpdateHealthHediffs()
     {
         if (MilkCumDefOf.MilkCum_BreastsEngorged == null || Pawn == null || !Pawn.RaceProps.Humanlike) return;
-        var engorged = Pawn.health.hediffSet.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_BreastsEngorged);
-        // BUG-06：断奶/停奶（非泌乳）后胀痛 Hediff 立即移除，不再永久残留。
+        // BUG-06：断奶/停奶（非泌乳）后胀痛 Hediff 立即全部移除。
         if (!Pawn.IsLactating())
         {
-            if (engorged != null)
-                Pawn.health.RemoveHediff(engorged);
+            RemoveAllBreastsEngorged(Pawn);
             return;
         }
         // OPT-02：复用条目缓冲（120 tick 热路径）。
         auxPoolScratch ??= new List<BreastPoolEntry>(4);
         var entries = auxPoolScratch;
         Pawn.GetBreastPoolEntries(entries);
-        if (!MilkCum.RJW.RJWBreastTypeProfile.AggregateAllowEngorgedHediff(entries))
+        if (entries.Count == 0 || !MilkCum.RJW.RJWBreastTypeProfile.AggregateAllowEngorgedHediff(entries))
         {
-            if (engorged != null)
-                Pawn.health.RemoveHediff(engorged);
+            RemoveAllBreastsEngorged(Pawn);
             return;
         }
         float fullRatioLine = MilkBreastContainmentHelper.BlocksExternalMilkSpill(Pawn) ? 0.88f : 0.95f;
         const float lowRatioLine = 0.9f;
         float baseMax = SumEntryCapacity(entries, 0f);
         float adaptMult = GetAdaptationCapacityMultiplier(baseMax);
-        bool anySideAboveLow = false;
-        float bestRatio = -1f;
-        BreastPoolEntry fullest = default;
-        bool hasFullest = false;
+
+        var keepKeys = new HashSet<string>();
+        var hediffs = Pawn.health.hediffSet.hediffs;
         for (int i = 0; i < entries.Count; i++)
         {
             var e = entries[i];
@@ -1007,25 +1039,54 @@ public partial class CompMilkCumMilkable : CompMilkable
             float cap = e.Capacity * adaptMult;
             if (cap < 1e-4f) continue;
             float ratio = GetFullnessForKey(e.Key) / cap;
-            if (ratio >= lowRatioLine - 1e-4f)
-                anySideAboveLow = true;
-            if (ratio > bestRatio + 1e-4f || (!hasFullest && Mathf.Approximately(ratio, bestRatio)))
+            keepKeys.Add(e.Key);
+
+            Hediff_MilkCumBreastsEngorged existing = null;
+            for (int h = 0; h < hediffs.Count; h++)
             {
-                bestRatio = ratio;
-                fullest = e;
-                hasFullest = true;
+                if (hediffs[h].def != MilkCumDefOf.MilkCum_BreastsEngorged) continue;
+                if (hediffs[h] is Hediff_MilkCumBreastsEngorged sideH
+                    && (sideH.engorgedSideKey == e.Key || string.IsNullOrEmpty(sideH.engorgedSideKey)))
+                {
+                    existing = sideH;
+                    break;
+                }
+            }
+
+            BodyPartRecord sidePart = Pawn.GetPartForSideKey(e.Key) ?? Pawn.GetBreastOrChestPart();
+            if (ratio + 1e-4f >= fullRatioLine)
+            {
+                if (existing == null)
+                    existing = Pawn.health.AddHediff(MilkCumDefOf.MilkCum_BreastsEngorged, sidePart) as Hediff_MilkCumBreastsEngorged;
+                if (existing != null)
+                {
+                    existing.SetEngorgedSide(e.Key, e.PairIndex, e.IsLeft);
+                    if (sidePart != null && existing.Part != sidePart)
+                        existing.Part = sidePart;
+                }
+            }
+            else if (ratio >= lowRatioLine - 1e-4f && existing != null)
+            {
+                existing.SetEngorgedSide(e.Key, e.PairIndex, e.IsLeft);
+                if (sidePart != null && existing.Part != sidePart)
+                    existing.Part = sidePart;
+            }
+            else if (existing != null)
+            {
+                Pawn.health.RemoveHediff(existing);
             }
         }
-        bool shouldEngorge = hasFullest && bestRatio + 1e-4f >= fullRatioLine;
-        if (!anySideAboveLow && engorged != null)
-            Pawn.health.RemoveHediff(engorged);
-        else if (shouldEngorge)
+
+        for (int i = hediffs.Count - 1; i >= 0; i--)
         {
-            if (engorged == null)
-                engorged = Pawn.health.AddHediff(MilkCumDefOf.MilkCum_BreastsEngorged, Pawn.GetBreastOrChestPart());
+            if (hediffs[i].def != MilkCumDefOf.MilkCum_BreastsEngorged) continue;
+            if (hediffs[i] is not Hediff_MilkCumBreastsEngorged sideH
+                || string.IsNullOrEmpty(sideH.engorgedSideKey)
+                || !keepKeys.Contains(sideH.engorgedSideKey))
+            {
+                Pawn.health.RemoveHediff(hediffs[i]);
+            }
         }
-        if (engorged is Hediff_MilkCumBreastsEngorged sideEng && anySideAboveLow && hasFullest)
-            sideEng.SetEngorgedSide(fullest.Key, fullest.PairIndex, fullest.IsLeft);
     }
     /// <summary>用当前乳池条目刷新 maxFullness（baseMax + 适应），供分娩灌池等不等 CompTick 的路径。</summary>
     public void EnsureMaxFullnessFromEntries()

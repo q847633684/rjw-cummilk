@@ -87,4 +87,38 @@ public static class BreastDrainMath
     /// </summary>
     public static (int unhealthyRank, float negTotalFullness) PairDrainSortKey(bool unhealthy, float totalFullness)
         => (unhealthy ? 1 : 0, -totalFullness);
+
+    /// <summary>
+    /// 单侧排奶优先级档位：护理/指定优先侧(-1) &lt; 健康普通侧(0) &lt; 乳腺炎侧(1，仅在 preferHealthy 时后置)。
+    /// </summary>
+    public static int SideDrainPriorityTier(bool isPriority, bool isInflamed, bool preferHealthy)
+    {
+        if (isPriority) return -1;
+        if (preferHealthy && isInflamed) return 1;
+        return 0;
+    }
+
+    /// <summary>
+    /// 逐侧 (parentLoadID, L/R) 排序比较：同对某侧发炎不会拖累其健康对侧。
+    /// </summary>
+    public static int CompareSidesForDrain(
+        bool aPriority, bool aInflamed, float aFullness, bool aIsLeft,
+        bool bPriority, bool bInflamed, float bFullness, bool bIsLeft,
+        BreastSidePreference sidePreference,
+        bool preferHealthy)
+    {
+        int tierA = SideDrainPriorityTier(aPriority, aInflamed, preferHealthy);
+        int tierB = SideDrainPriorityTier(bPriority, bInflamed, preferHealthy);
+        if (tierA != tierB) return tierA.CompareTo(tierB);
+
+        if (Math.Abs(aFullness - bFullness) > FullnessCloseEps)
+            return bFullness.CompareTo(aFullness);
+
+        if (aIsLeft != bIsLeft)
+        {
+            bool preferLeft = sidePreference != BreastSidePreference.Right;
+            return (aIsLeft == preferLeft) ? -1 : 1;
+        }
+        return 0;
+    }
 }

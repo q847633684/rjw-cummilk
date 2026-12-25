@@ -334,19 +334,19 @@ public static partial class DubsBadHygieneCompat
             }
         }
 
-        // 4) 泡温泉理疗 & 低概率漏液（胸部溢奶判 BreastAccess，下体充盈判 GenitalAccess）
+        // 4) 泡温泉理疗 & 低概率漏液（统一权限三模块）
         if (MilkCumSettings.enableDbhHotSpringDeep && IsPawnInHotSpring(pawn))
         {
             EaseMastitisSlightly(pawn, 0.015f);
             if (milkComp != null && milkComp.Fullness >= milkComp.maxFullness * 0.90f
-                && !BreastAccess.WearerHasAccessGate(pawn) && Rand.Chance(0.02f))
+                && !MilkCum.Milk.Permissions.BodyPortResolver.HasBreastAccessGate(pawn) && Rand.Chance(0.02f))
             {
                 if (MilkCumDefOf.MilkCum_HumanMilkFilth != null)
                     FilthMaker.TryMakeFilth(pawn.Position, pawn.Map, MilkCumDefOf.MilkCum_HumanMilkFilth);
             }
             Hediff cumf = pawn.health?.hediffSet?.GetFirstHediffOfDef(Cumpilation.DefOfs.Cumpilation_Cumflation);
             if (cumf != null && cumf.Severity >= 0.85f
-                && !GenitalAccess.WearerHasAccessGate(pawn) && Rand.Chance(0.02f))
+                && !MilkCum.Milk.Permissions.BodyPortResolver.HasGenitalAccessGate(pawn) && Rand.Chance(0.02f))
             {
                 ThingDef cumFilth = DefDatabase<ThingDef>.GetNamedSilentFail("Filth_Cum")
                     ?? DefDatabase<ThingDef>.GetNamedSilentFail("Filth_Semen");
@@ -360,7 +360,7 @@ public static partial class DubsBadHygieneCompat
     {
         if (pawn?.health?.hediffSet == null) return;
         if (pawn.TryGetComp(out Comp_SealCum sealComp) && !sealComp.CanStartDeflateJob()) return;
-        if (GenitalAccess.ShouldFail(pawn, pawn)) return;
+        if (!MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(pawn, pawn, MilkCum.Milk.Data.UnifiedBodyPort.Vagina, out _)) return;
 
         Hediff cumf = pawn.health.hediffSet.GetFirstHediffOfDef(Cumpilation.DefOfs.Cumpilation_Cumflation);
         if (cumf != null && cumf.Severity > 0.1f)

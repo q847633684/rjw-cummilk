@@ -27,6 +27,9 @@
     <Compile Include="..\MilkCum\Milk\Data\QualityPoolDrainMath.cs" Link="QualityPoolDrainMath.cs" />
     <Compile Include="..\MilkCum\Milk\Data\ForemilkHindmilkMath.cs" Link="ForemilkHindmilkMath.cs" />
     <Compile Include="..\MilkCum\Milk\Data\FluidRecipeMath.cs" Link="FluidRecipeMath.cs" />
+    <Compile Include="..\MilkCum\Milk\Data\AnatomyRoutingMath.cs" Link="AnatomyRoutingMath.cs" />
+    <Compile Include="..\MilkCum\Milk\Data\NanoSuitCapabilities.cs" Link="NanoSuitCapabilities.cs" />
+    <Compile Include="..\MilkCum\Milk\Data\AccessPolicyCore.cs" Link="AccessPolicyCore.cs" />
   </ItemGroup>
 
   <ItemGroup>

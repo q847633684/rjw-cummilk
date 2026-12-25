@@ -25,12 +25,12 @@ public class JobDriver_BreastCare : JobDriver
         this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
         this.FailOn(() => Patient.Dead || !Patient.IsLactating());
         this.FailOn(() => RjwBondageHelper.WearingArmbinder(pawn));
-        this.FailOn(() => BreastAccess.ShouldFail(pawn, Patient));
+        this.FailOn(() => !MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(pawn, Patient, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, out _, needsHands: true));
         if (Patient != pawn)
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.ClosestTouch);
         else if (HasPrivateSpot)
             yield return Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
-        foreach (Toil prep in BreastAccess.Prepare(pawn, Patient, this))
+        foreach (Toil prep in MilkCum.Milk.Permissions.AccessExecutor.PreparePortToils(pawn, Patient, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, this, needsHands: true))
             yield return prep;
         Toil wait = Toils_General.Wait(1500);
         wait.WithProgressBarToilDelay(TargetIndex.A);

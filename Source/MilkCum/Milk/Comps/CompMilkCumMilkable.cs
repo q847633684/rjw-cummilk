@@ -37,8 +37,46 @@ public partial class CompMilkCumMilkable : CompMilkable
     private float leftFullness;
     /// <summary>水池模型：右乳水位（0～右乳基础容量），与左乳合计 0～maxFullness。</summary>
     private float rightFullness;
-    /// <summary>按单乳 key（Part.def.defName 或 defName_L/R）的水位，用于左1/右1/左2/右2 独立进水与展示。有则优先；无则从 left/right 反推。</summary>
+    /// <summary>按单乳 key（B_&lt;parentBreastLoadID&gt;_L/R）的水位；唯一奶量细账，left/right 由汇总同步。</summary>
     private Dictionary<string, float> breastFullness = new Dictionary<string, float>();
+    /// <summary>单侧 4 项可选覆盖（大小/奶种/胸型/倍率），留空或负值时实时读父级 RJW 乳房 Hediff。</summary>
+    private Dictionary<string, BreastSideOverride> sideOverrides = new Dictionary<string, BreastSideOverride>();
+
+    public BreastSideOverride GetSideOverride(string sideKey)
+    {
+        if (string.IsNullOrEmpty(sideKey) || sideOverrides == null) return null;
+        return sideOverrides.TryGetValue(sideKey, out BreastSideOverride ov) ? ov : null;
+    }
+
+    public void SetSideOverride(string sideKey, BreastSideOverride ov)
+    {
+        if (string.IsNullOrEmpty(sideKey)) return;
+        if (ov == null || ov.IsEmpty)
+        {
+            sideOverrides?.Remove(sideKey);
+            return;
+        }
+        sideOverrides ??= new Dictionary<string, BreastSideOverride>();
+        sideOverrides[sideKey] = ov;
+    }
+
+    public void ClearSideOverride(string sideKey)
+    {
+        if (string.IsNullOrEmpty(sideKey)) return;
+        sideOverrides?.Remove(sideKey);
+    }
+
+    /// <summary>按侧解析实际出奶 ThingDef（有单侧奶种覆盖优先用覆盖，否则回退组件默认 ResourceDef）。</summary>
+    public ThingDef ResolveMilkDefForSide(string sideKey)
+    {
+        BreastSideOverride ov = GetSideOverride(sideKey);
+        if (!string.IsNullOrEmpty(ov?.milkDefNameOverride))
+        {
+            ThingDef ovDef = DefDatabase<ThingDef>.GetNamedSilentFail(ov.milkDefNameOverride);
+            if (ovDef != null) return ovDef;
+        }
+        return ResourceDef;
+    }
 
     /// <summary>当前总奶量（0~maxFullness），双池时 = leftFullness + rightFullness；对外只读。</summary>
     public new float Fullness => leftFullness + rightFullness;
@@ -100,6 +138,105 @@ public partial class CompMilkCumMilkable : CompMilkable
     private int lastWorkGatherTick = -1;
     /// <summary>规格：连续满池（Fullness≥95% maxFullness）的 tick 数，用于乳腺炎/堵塞触发。</summary>
     private int ticksFullPool;
+    /// <summary>按侧连续满池 tick（避免健康侧替淤积侧清零）。</summary>
+    private Dictionary<string, int> ticksFullPoolBySide = new Dictionary<string, int>();
+    /// <summary>按侧湿衣 0~1（多对乳房下按侧累加，ShirtWetLeft/Right 由最大值汇总）。</summary>
+    private Dictionary<string, float> shirtWetBySide = new Dictionary<string, float>();
+    /// <summary>按侧任意途径排奶时刻。</summary>
+    private Dictionary<string, int> lastGatheredTickBySide = new Dictionary<string, int>();
+    /// <summary>按侧工单挤奶时刻。</summary>
+    private Dictionary<string, int> lastWorkGatherTickBySide = new Dictionary<string, int>();
+    /// <summary>本 tick 按侧溢奶漏量（瞬态，不入档）。</summary>
+    internal Dictionary<string, float> lastTickOverflowLeakBySide = new Dictionary<string, float>();
+
+    public int GetTicksFullPoolForSide(string key)
+        => !string.IsNullOrEmpty(key) && ticksFullPoolBySide != null && ticksFullPoolBySide.TryGetValue(key, out int v) ? v : 0;
+
+    public float GetShirtWetForSide(string key)
+        => !string.IsNullOrEmpty(key) && shirtWetBySide != null && shirtWetBySide.TryGetValue(key, out float v) ? v : 0f;
+
+    public int GetLastGatheredTickForSide(string key)
+        => !string.IsNullOrEmpty(key) && lastGatheredTickBySide != null && lastGatheredTickBySide.TryGetValue(key, out int v) ? v : -1;
+
+    public int GetLastWorkGatherTickForSide(string key)
+        => !string.IsNullOrEmpty(key) && lastWorkGatherTickBySide != null && lastWorkGatherTickBySide.TryGetValue(key, out int v) ? v : -1;
+
+    internal Dictionary<string, float> EnsureShirtWetBySide()
+        => shirtWetBySide ??= new Dictionary<string, float>();
+
+    internal bool HasShirtWetBySide => shirtWetBySide != null && shirtWetBySide.Count > 0;
+
+    internal void DecayShirtWetBySide(float amount)
+    {
+        if (shirtWetBySide == null || shirtWetBySide.Count == 0 || amount <= 0f) return;
+        List<string> drop = null;
+        var keys = new List<string>(shirtWetBySide.Keys);
+        for (int i = 0; i < keys.Count; i++)
+        {
+            string k = keys[i];
+            float next = shirtWetBySide[k] - amount;
+            if (next <= 1e-4f)
+            {
+                drop ??= new List<string>();
+                drop.Add(k);
+            }
+            else
+            {
+                shirtWetBySide[k] = next;
+            }
+        }
+        if (drop != null)
+        {
+            for (int i = 0; i < drop.Count; i++)
+                shirtWetBySide.Remove(drop[i]);
+        }
+        if (shirtWetBySide.Count == 0)
+        {
+            ShirtWetLeft = 0f;
+            ShirtWetRight = 0f;
+        }
+        else
+        {
+            SyncShirtWetLeftRight();
+        }
+    }
+
+    internal void ScaleShirtWetBySide(float factor)
+    {
+        if (shirtWetBySide == null || shirtWetBySide.Count == 0) return;
+        var keys = new List<string>(shirtWetBySide.Keys);
+        for (int i = 0; i < keys.Count; i++)
+            shirtWetBySide[keys[i]] = Mathf.Clamp01(shirtWetBySide[keys[i]] * factor);
+        SyncShirtWetLeftRight();
+    }
+
+    internal void SyncShirtWetLeftRight(IReadOnlyList<BreastPoolEntry> entries = null)
+    {
+        if (shirtWetBySide == null || shirtWetBySide.Count == 0)
+            return;
+        float maxL = 0f, maxR = 0f;
+        if (entries != null && entries.Count > 0)
+        {
+            for (int i = 0; i < entries.Count; i++)
+            {
+                var e = entries[i];
+                if (string.IsNullOrEmpty(e.Key)) continue;
+                if (!shirtWetBySide.TryGetValue(e.Key, out float w)) continue;
+                if (e.IsLeft) maxL = Mathf.Max(maxL, w);
+                else maxR = Mathf.Max(maxR, w);
+            }
+        }
+        else
+        {
+            foreach (var kv in shirtWetBySide)
+            {
+                if (BreastPoolExtensions.IsLeftSideKey(kv.Key)) maxL = Mathf.Max(maxL, kv.Value);
+                else if (BreastPoolExtensions.IsRightSideKey(kv.Key)) maxR = Mathf.Max(maxR, kv.Value);
+            }
+        }
+        ShirtWetLeft = Mathf.Clamp01(maxL);
+        ShirtWetRight = Mathf.Clamp01(maxR);
+    }
     /// <summary>3.3 满池事件：上次发送「需要挤奶」信件的 tick，避免刷屏。</summary>
     private int lastFullPoolLetterTick = -1;
     /// <summary>四层模型（阶段3.2）：组织适应导致的容量增量 ≥0，maxFullness = 基础容量 + 本值。</summary>
@@ -216,8 +353,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         List<string> drop = null;
         foreach (string key in mastitisInflamedSides)
         {
-            string poolKey = BreastPoolExtensions.GetPoolKeyFromSideKey(key);
-            BodyPartRecord part = Pawn.GetPartForPoolKey(poolKey);
+            BodyPartRecord part = Pawn.GetPartForSideKey(key);
             if (part == null) continue;
             bool still = false;
             var hediffs = Pawn.health.hediffSet.hediffs;
@@ -251,11 +387,9 @@ public partial class CompMilkCumMilkable : CompMilkable
         }
         foreach (var e in group)
         {
-            string poolKey = BreastPoolExtensions.GetPoolKeyFromSideKey(e.Key);
-            BodyPartRecord part = Pawn?.GetPartForPoolKey(poolKey);
+            BodyPartRecord part = Pawn?.GetPartForSideKey(e.Key);
             if (Pawn != null && Pawn.GetMilkFlowMultiplierFromConditions(part) < 0.999f)
                 return true;
-            break;
         }
         return false;
     }
@@ -403,14 +537,26 @@ public partial class CompMilkCumMilkable : CompMilkable
         Scribe_Values.Look(ref nursingBondPoints, "MilkCum.NursingBondPoints", 0);
         Scribe_Values.Look(ref nursingBondPartnerId, "MilkCum.NursingBondPartnerId", -1);
         Scribe_Collections.Look(ref breastFullness, "MilkCum.BreastFullness", LookMode.Value, LookMode.Value);
+        Scribe_Collections.Look(ref sideOverrides, "MilkCum.BreastSideOverrides", LookMode.Value, LookMode.Deep);
+        Scribe_Collections.Look(ref ticksFullPoolBySide, "MilkCum.TicksFullPoolBySide", LookMode.Value, LookMode.Value);
+        Scribe_Collections.Look(ref shirtWetBySide, "MilkCum.ShirtWetBySide", LookMode.Value, LookMode.Value);
+        Scribe_Collections.Look(ref lastGatheredTickBySide, "MilkCum.LastGatheredTickBySide", LookMode.Value, LookMode.Value);
+        Scribe_Collections.Look(ref lastWorkGatherTickBySide, "MilkCum.LastWorkGatherTickBySide", LookMode.Value, LookMode.Value);
         Scribe_Collections.Look(ref visualForcedBreastIds, "MilkCum.VisualForcedBreastLoadIds", LookMode.Value);
         Scribe_Collections.Look(ref mastitisInflamedSides, "MilkCum.MastitisInflamedSides", LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             breastFullness ??= new Dictionary<string, float>();
+            sideOverrides ??= new Dictionary<string, BreastSideOverride>();
+            ticksFullPoolBySide ??= new Dictionary<string, int>();
+            shirtWetBySide ??= new Dictionary<string, float>();
+            lastGatheredTickBySide ??= new Dictionary<string, int>();
+            lastWorkGatherTickBySide ??= new Dictionary<string, int>();
+            lastTickOverflowLeakBySide ??= new Dictionary<string, float>();
             visualForcedBreastIds ??= new HashSet<int>();
             visualLastAppliedDelta ??= new Dictionary<int, float>();
             mastitisInflamedSides ??= new HashSet<string>();
+            SyncShirtWetLeftRight();
             // RISK-03：负临时 ID 是运行期位置编号，跨档无效，读档即剔除（视觉涨乳拥有标记只认正 loadID）。
             visualForcedBreastIds.RemoveWhere(id => id < 0);
             // 胸部 Hediff 读档顺序不保证：有字典水位时再汇总；条目暂空则保留已 scribe 的 left/right
@@ -751,6 +897,60 @@ public partial class CompMilkCumMilkable : CompMilkable
         PruneSideMap(gentleReliefDayAccumBySide, keep);
         PruneSideMap(hardEngorgeDayAccumBySide, keep);
         PruneSideMap(lastGatherGentleBySide, keep);
+        PruneSideOverrideMap(sideOverrides, keep);
+        PruneSideIntMap(ticksFullPoolBySide, keep);
+        PruneSideMap(shirtWetBySide, keep);
+        PruneSideIntMap(lastGatheredTickBySide, keep);
+        PruneSideIntMap(lastWorkGatherTickBySide, keep);
+        PruneSideMap(lastTickOverflowLeakBySide, keep);
+        if (PruneSideMapAndReport(breastFullness, keep))
+            SyncLeftRightFromBreastFullness(entries);
+    }
+
+    static void PruneSideIntMap(Dictionary<string, int> map, HashSet<string> keep)
+    {
+        if (map == null || map.Count == 0) return;
+        List<string> drop = null;
+        foreach (var kv in map)
+        {
+            if (keep.Contains(kv.Key)) continue;
+            drop ??= new List<string>();
+            drop.Add(kv.Key);
+        }
+        if (drop == null) return;
+        for (int i = 0; i < drop.Count; i++)
+            map.Remove(drop[i]);
+    }
+
+    static bool PruneSideMapAndReport(Dictionary<string, float> map, HashSet<string> keep)
+    {
+        if (map == null || map.Count == 0) return false;
+        List<string> drop = null;
+        foreach (var kv in map)
+        {
+            if (keep.Contains(kv.Key)) continue;
+            drop ??= new List<string>();
+            drop.Add(kv.Key);
+        }
+        if (drop == null) return false;
+        for (int i = 0; i < drop.Count; i++)
+            map.Remove(drop[i]);
+        return true;
+    }
+
+    static void PruneSideOverrideMap(Dictionary<string, BreastSideOverride> map, HashSet<string> keep)
+    {
+        if (map == null || map.Count == 0) return;
+        List<string> drop = null;
+        foreach (var kv in map)
+        {
+            if (kv.Value != null && !kv.Value.IsEmpty && keep.Contains(kv.Key)) continue;
+            drop ??= new List<string>();
+            drop.Add(kv.Key);
+        }
+        if (drop == null) return;
+        for (int i = 0; i < drop.Count; i++)
+            map.Remove(drop[i]);
     }
 
     static void PruneSideMap(Dictionary<string, float> map, HashSet<string> keep)

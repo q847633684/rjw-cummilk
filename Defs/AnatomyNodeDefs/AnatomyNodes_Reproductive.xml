@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- ==================== Penis 分支（8 节点） ==================== -->
+	<MilkCum.Milk.Defs.AnatomyNodeDef>
+		<defName>MilkCum_Node_Penis</defName>
+		<label>penis</label>
+		<requiredSexPart>Penis</requiredSexPart>
+		<hostBodyPart>Genitals</hostBodyPart>
+		<partRole>channel</partRole>
+		<maxHp>10</maxHp>
+		<sensitivity>1.5</sensitivity>
+		<bleedMult>0.6</bleedMult>
+		<flowCoeff>1.0</flowCoeff>
+		<canRegrow>true</canRegrow>
+	</MilkCum.Milk.Defs.AnatomyNodeDef>
+
+	<MilkCum.Milk.Defs.AnatomyNodeDef>
+		<defName>MilkCum_Node_UrethraMale</defName>
+		<label>male urethra</label>
+		<parentNode>MilkCum_Node_Penis</parentNode>
+		<requiredSexPart>Penis</requiredSexPart>
+		<hostBodyPart>Genitals</hostBodyPart>
+		<partRole>channel</partRole>
+		<maxHp>6</maxHp>
+		<sensitivity>1.2</sensitivity>
+		<bleedMult>0.2</bleedMult>
+		<flowCoeff>0.8</flowCoeff>
+		<isUrethraBranch>true</isUrethraBranch>
+		<linkedChamberBodyPart>MilkCum_Bladder</linkedChamberBodyPart>
+		<acceptedFluids>
+			<li>Urine</li>
+			<li>Cum</li>
+			<li>HumanMilk</li>
+			<li>GirlCum</li>
+			<li>LivingLatex</li>
+		</acceptedFluids>
+		<canRegrow>true</canRegrow>
+	</MilkCum.Milk.Defs.AnatomyNodeDef>
+
+	<MilkCum.Milk.Defs.AnatomyNodeDef>
+		<defName>MilkCum_Node_Prostate</defName>
+		<label>prostate</label>
+		<parentNode>MilkCum_Node_UrethraMale</parentNode>
+		<requiredSexPart>Penis</requiredSexPart>
+		<hostBodyPart>Genitals</hostBodyPart>
+		<partRole>sensitive</partRole>
+		<maxHp>10</maxHp>
+		<sensitivity>1.8</sensitivity>
+		<bleedMult>0.8</bleedMult>
+		<flowCoeff>1.0</flowCoeff>
+		<canRegrow>true</canRegrow>
+	</MilkCum.Milk.Defs.AnatomyNodeDef>
+
+	<MilkCum.Milk.Defs.AnatomyNodeDef>
+		<defName>MilkCum_Node_Scrotum</defName>
+		<label>scrotum</label>
+		<requiredSexPart>Penis</requiredSexPart>
+		<hostBodyPart>Genitals</hostBodyPart>
+		<partRole>outer</partRole>
+		<maxHp>8</maxHp>
+		<sensitivity>0.8</sensitivity>
+		<bleedMult>0.4</bleedMult>
+		<flowCoeff>1.0</flowCoeff>
+		<canRegrow>true</canRegrow>
+	</MilkCum.Milk.Defs.AnatomyNodeDef>
+
+	<MilkCum.Milk.Defs.AnatomyNodeDef>
+		<defName>MilkCum_Node_LeftTestis</defName>
+		<label>left testis</label>
+		<parentNode>MilkCum_Node_Scrotum</parentNode>
+		<requiredSexPart>Penis</requiredSexPart>
+		<hostBodyPart>Genitals</hostBodyPart>
+		<partRole>fluidSource</partRole>
+		<side>Left</side>
+		<maxHp>8</maxHp>
+		<sensitivity>1.6</sensitivity>
+		<bleedMult>0.6</bleedMult>
+		<flowCoeff>1.0</flowCoeff>
+		<acceptedFluids>
+			<li>Cum</li>
+		</acceptedFluids>
+		<canRegrow>true</canRegrow>
+	</MilkCum.Milk.Defs.AnatomyNodeDef>
+
+	<MilkCum.Milk.Defs.AnatomyNodeDef>
+		<defName>MilkCum_Node_RightTestis</defName>
+		<label>right testis</label>
+		<parentNode>MilkCum_Node_Scrotum</parentNode>
+		<requiredSexPart>Penis</requiredSexPart>
+		<hostBodyPart>Genitals</hostBodyPart>
+		<partRole>fluidSource</partRole>
+		<side>Right</side>
+		<maxHp>8</maxHp>
+		<sensitivity>1.6</sensitivity>
+		<bleedMult>0.6</bleedMult>
+		<flowCoeff>1.0</flowCoeff>
+		<acceptedFluids>
+			<li>Cum</li>
+		</acceptedFluids>
+		<canRegrow>true</canRegrow>
+	</MilkCum.Milk.Defs.AnatomyNodeDef>
+
+	<MilkCum.Milk.Defs.AnatomyNodeDef>
+		<defName>MilkCum_Node_VasDeferens</defName>
+		<label>vas deferens</label>
+		<parentNode>MilkCum_Node_Scrotum</parentNode>
+		<requiredSexPart>Penis</requiredSexPart>
+		<hostBodyPart>Genitals</hostBodyPart>
+		<partRole>channel</partRole>
+		<maxHp>5</maxHp>
+		<sensitivity>0.8</sensitivity>
+		<bleedMult>0.3</bleedMult>
+		<flowCoeff>0.6</flowCoeff>
+		<acceptedFluids>
+			<li>Cum</li>
+		</acceptedFluids>
+		<canRegrow>true</canRegrow>
+	</MilkCum.Milk.Defs.AnatomyNodeDef>
+
+	<MilkCum.Milk.Defs.AnatomyNodeDef>
+		<defName>MilkCum_Node_SeminalVesicle</defName>
+		<label>seminal vesicle</label>
+		<parentNode>MilkCum_Node_VasDeferens</parentNode>
+		<requiredSexPart>Penis</requiredSexPart>
+		<hostBodyPart>Genitals</hostBodyPart>
+		<partRole>fluidSource</partRole>
+		<maxHp>6</maxHp>
+		<sensitivity>0.7</sensitivity>
+		<bleedMult>0.5</bleedMult>
+		<flowCoeff>1.0</flowCoeff>
+		<acceptedFluids>
+			<li>Cum</li>
+		</acceptedFluids>
+		<canRegrow>true</canRegrow>
+	</MilkCum.Milk.Defs.AnatomyNodeDef>
+
+	<!-- ==================== Vagina 分支（13 节点） ==================== -->
+	<MilkCum.Milk.Defs.AnatomyNodeDef>
+		<defName>MilkCum_Node_LabiaMajora</defName>
+		<label>labia majora</label>
+		<requiredSexPart>Vagina</requiredSexPart>
+		<hostBodyPart>Genitals</hostBodyPart>
+		<partRole>outer</partRole>
+		<maxHp>10</maxHp>
+		<sensitivity>0.9</sensitivity>
+		<bleedMult>0.4</bleedMult>
+		<flowCoeff>1.0</flowCoeff>
+		<canRegrow>true</canRegrow>
+	</MilkCum.Milk.Defs.AnatomyNodeDef>
+
+	<MilkCum.Milk.Defs.AnatomyNodeDef>
+		<defName>MilkCum_Node_LabiaMinora</defName>
+		<label>labia minora</label>
+		<parentNode>MilkCum_Node_LabiaMajora</parentNode>
+		<requiredSexPart>Vagina</requiredSexPart>
+		<hostBodyPart>Genitals</hostBodyPart>
+		<partRole>outer</partRole>
+		<maxHp>6</maxHp>
+		<sensitivity>1.3</sensitivity>
+		<bleedMult>0.3</bleedMult>
+		<flowCoeff>1.0</flowCoeff>
+		<canRegrow>true</canRegrow>
+	</MilkCum.Milk.Defs.AnatomyNodeDef>
+
+	<MilkCum.Milk.Defs.AnatomyNodeDef>
+		<defName>MilkCum_Node_Vagina</defName>
+		<label>vagina</label>
+		<parentNode>MilkCum_Node_LabiaMinora</parentNode>
+		<requiredSexPart>Vagina</requiredSexPart>
+		<hostBodyPart>Genitals</hostBodyPart>
+		<partRole>channel</partRole>
+		<maxHp>14</maxHp>
+		<sensitivity>1.4</sensitivity>
+		<bleedMult>0.6</bleedMult>
+		<flowCoeff>1.2</flowCoeff>
+		<acceptedFluids>
+			<li>Cum</li>
+			<li>HumanMilk</li>
+			<li>GirlCum</li>
+			<li>LivingLatex</li>
+		</acceptedFluids>
+		<canRegrow>true</canRegrow>
+	</MilkCum.Milk.Defs.AnatomyNodeDef>
+
+	<MilkCum.Milk.Defs.AnatomyNodeDef>
+		<defName>MilkCum_Node_Hymen</defName>
+		<label>hymen</label>
+		<parentNode>MilkCum_Node_Vagina</parentNode>
+		<requiredSexPart>Vagina</requiredSexPart>
+		<hostBodyPart>Genitals</hostBodyPart>
+		<partRole>leaf</partRole>
+		<maxHp>2</maxHp>
+		<sensitivity>0.8</sensitivity>
+		<bleedMult>0.2</bleedMult>
+		<flowCoeff>1.0</flowCoeff>
+		<canRegrow>false</canRegrow>
+	</MilkCum.Milk.Defs.AnatomyNodeDef>
+
+	<MilkCum.Milk.Defs.AnatomyNodeDef>
+		<defName>MilkCum_Node_Cervix</defName>
+		<label>cervix</label>
+		<parentNode>MilkCum_Node_Vagina</parentNode>
+		<requiredSexPart>Vagina</requiredSexPart>
+		<hostBodyPart>Genitals</hostBodyPart>
+		<partRole>gate</partRole>
+		<maxHp>8</maxHp>
+		<sensitivity>1.7</sensitivity>
+		<bleedMult>0.8</bleedMult>
+		<flowCoeff>0.7</flowCoeff>
+		<canRegrow>true</canRegrow>
+	</MilkCum.Milk.Defs.AnatomyNodeDef>
+
+	<MilkCum.Milk.Defs.AnatomyNodeDef>
+		<defName>MilkCum_Node_Uterus</defName>
+		<label>uterus</label>
+		<parentNode>MilkCum_Node_Cervix</parentNode>
+		<requiredSexPart>Vagina</requiredSexPart>
+		<hostBodyPart>Genitals</hostBodyPart>
+		<partRole>chamber</partRole>
+		<maxHp>16</maxHp>
+		<sensitivity>1.0</sensitivity>
+		<bleedMult>1.2</bleedMult>
+		<flowCoeff>1.0</flowCoeff>
+		<capacityMl>90</capacityMl>
+		<comfortMl>90</comfortMl>
+		<maxStretchMl>100</maxStretchMl>
+		<pregnancyMaxMl>5000</pregnancyMaxMl>
+		<acceptedFluids>
+			<li>Cum</li>
+			<li>HumanMilk</li>
+			<li>GirlCum</li>
+			<li>LivingLatex</li>
+		</acceptedFluids>
+		<canRegrow>true</canRegrow>
+	</MilkCum.Milk.Defs.AnatomyNodeDef>
+
+	<MilkCum.Milk.Defs.AnatomyNodeDef>
+		<defName>MilkCum_Node_LeftFallopianTube</defName>
+		<label>left fallopian tube</label>
+		<parentNode>MilkCum_Node_Uterus</parentNode>
+		<requiredSexPart>Vagina</requiredSexPart>
+		<hostBodyPart>Genitals</hostBodyPart>
+		<partRole>channel</partRole>
+		<side>Left</side>
+		<maxHp>4</maxHp>
+		<sensitivity>0.6</sensitivity>
+		<bleedMult>0.5</bleedMult>
+		<flowCoeff>1.0</flowCoeff>
+		<canRegrow>true</canRegrow>
+	</MilkCum.Milk.Defs.AnatomyNodeDef>
+
+	<MilkCum.Milk.Defs.AnatomyNodeDef>
+		<defName>MilkCum_Node_RightFallopianTube</defName>
+		<label>right fallopian tube</label>
+		<parentNode>MilkCum_Node_Uterus</parentNode>
+		<requiredSexPart>Vagina</requiredSexPart>
+		<hostBodyPart>Genitals</hostBodyPart>
+		<partRole>channel</partRole>
+		<side>Right</side>
+		<maxHp>4</maxHp>
+		<sensitivity>0.6</sensitivity>
+		<bleedMult>0.5</bleedMult>
+		<flowCoeff>1.0</flowCoeff>
+		<canRegrow>true</canRegrow>
+	</MilkCum.Milk.Defs.AnatomyNodeDef>
+
+	<MilkCum.Milk.Defs.AnatomyNodeDef>
+		<defName>MilkCum_Node_LeftOvary</defName>
+		<label>left ovary</label>
+		<parentNode>MilkCum_Node_LeftFallopianTube</parentNode>
+		<requiredSexPart>Vagina</requiredSexPart>
+		<hostBodyPart>Genitals</hostBodyPart>
+		<partRole>fluidSource</partRole>
+		<side>Left</side>
+		<maxHp>8</maxHp>
+		<sensitivity>0.8</sensitivity>
+		<bleedMult>1.0</bleedMult>
+		<flowCoeff>1.0</flowCoeff>
+		<canRegrow>true</canRegrow>
+	</MilkCum.Milk.Defs.AnatomyNodeDef>
+
+	<MilkCum.Milk.Defs.AnatomyNodeDef>
+		<defName>MilkCum_Node_RightOvary</defName>
+		<label>right ovary</label>
+		<parentNode>MilkCum_Node_RightFallopianTube</parentNode>
+		<requiredSexPart>Vagina</requiredSexPart>
+		<hostBodyPart>Genitals</hostBodyPart>
+		<partRole>fluidSource</partRole>
+		<side>Right</side>
+		<maxHp>8</maxHp>
+		<sensitivity>0.8</sensitivity>
+		<bleedMult>1.0</bleedMult>
+		<flowCoeff>1.0</flowCoeff>
+		<canRegrow>true</canRegrow>
+	</MilkCum.Milk.Defs.AnatomyNodeDef>
+
+	<MilkCum.Milk.Defs.AnatomyNodeDef>
+		<defName>MilkCum_Node_UrethraFemale</defName>
+		<label>female urethra</label>
+		<parentNode>MilkCum_Node_LabiaMinora</parentNode>
+		<requiredSexPart>Vagina</requiredSexPart>
+		<hostBodyPart>Genitals</hostBodyPart>
+		<partRole>channel</partRole>
+		<maxHp>5</maxHp>
+		<sensitivity>1.2</sensitivity>
+		<bleedMult>0.2</bleedMult>
+		<flowCoeff>1.0</flowCoeff>
+		<isUrethraBranch>true</isUrethraBranch>
+		<disableWhenPenisPresent>true</disableWhenPenisPresent>
+		<linkedChamberBodyPart>MilkCum_Bladder</linkedChamberBodyPart>
+		<acceptedFluids>
+			<li>Urine</li>
+			<li>HumanMilk</li>
+			<li>Cum</li>
+			<li>GirlCum</li>
+			<li>LivingLatex</li>
+		</acceptedFluids>
+		<canRegrow>true</canRegrow>
+	</MilkCum.Milk.Defs.AnatomyNodeDef>
+
+	<MilkCum.Milk.Defs.AnatomyNodeDef>
+		<defName>MilkCum_Node_ClitoralHood</defName>
+		<label>clitoral hood</label>
+		<parentNode>MilkCum_Node_LabiaMajora</parentNode>
+		<requiredSexPart>Vagina</requiredSexPart>
+		<hostBodyPart>Genitals</hostBodyPart>
+		<partRole>outer</partRole>
+		<maxHp>4</maxHp>
+		<sensitivity>1.0</sensitivity>
+		<bleedMult>0.2</bleedMult>
+		<flowCoeff>1.0</flowCoeff>
+		<canRegrow>true</canRegrow>
+	</MilkCum.Milk.Defs.AnatomyNodeDef>
+
+	<MilkCum.Milk.Defs.AnatomyNodeDef>
+		<defName>MilkCum_Node_Clitoris</defName>
+		<label>clitoris</label>
+		<parentNode>MilkCum_Node_ClitoralHood</parentNode>
+		<requiredSexPart>Vagina</requiredSexPart>
+		<hostBodyPart>Genitals</hostBodyPart>
+		<partRole>sensitive</partRole>
+		<maxHp>4</maxHp>
+		<sensitivity>2.2</sensitivity>
+		<bleedMult>0.2</bleedMult>
+		<flowCoeff>1.0</flowCoeff>
+		<canRegrow>true</canRegrow>
+	</MilkCum.Milk.Defs.AnatomyNodeDef>
+
+	<!-- ==================== Anus 分支（1 节点） ==================== -->
+	<MilkCum.Milk.Defs.AnatomyNodeDef>
+		<defName>MilkCum_Node_AnalSphincter</defName>
+		<label>anal sphincter</label>
+		<requiredSexPart>Anus</requiredSexPart>
+		<hostBodyPart>Anus</hostBodyPart>
+		<partRole>gate</partRole>
+		<maxHp>10</maxHp>
+		<sensitivity>1.3</sensitivity>
+		<bleedMult>0.4</bleedMult>
+		<flowCoeff>1.2</flowCoeff>
+		<linkedChamberBodyPart>MilkCum_Rectum</linkedChamberBodyPart>
+		<acceptedFluids>
+			<li>Cum</li>
+			<li>HumanMilk</li>
+			<li>GirlCum</li>
+			<li>LivingLatex</li>
+		</acceptedFluids>
+		<canRegrow>true</canRegrow>
+	</MilkCum.Milk.Defs.AnatomyNodeDef>
+</Defs>

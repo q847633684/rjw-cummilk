@@ -193,10 +193,14 @@ public class Building_FluidFeedMachine : Building, IProducerFluidTank
     {
         if (eater?.needs?.food == null || !IsPowered) return false;
         if (storedNutrition <= 0.001f || currentFluidDef == null) return false;
+        // 12.10 移除软管穿透豁免：必须确认嘴部未封口/未锁嘴才能接入喂食机
+        if (MilkCum.Milk.Permissions.BodyPortResolver.IsMouthBlocked(eater, out _)) return false;
         if (!forced)
         {
             if (!allowVoluntaryUse) return false;
-            if (!eater.CanReceiveProducerFluid(currentProducer)) return false;
+            FluidFeedEntry entry = GetEntryFor(currentFluidDef);
+            bool milkOrGirlCum = entry?.isCum != true;
+            if (!eater.CanReceiveProducerFluid(currentProducer, milkOrGirlCum)) return false;
         }
         else if (!allowPrisonerFeed && (eater.IsPrisonerOfColony || eater.IsSlaveOfColony))
         {

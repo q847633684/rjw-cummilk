@@ -36,10 +36,9 @@ public class Alert_NanoBodysuitMouthLocked : Alert
         {
             Map map = Find.Maps[m];
             if (map?.mapPawns == null) continue;
-            foreach (Pawn pawn in map.mapPawns.FreeColonistsSpawned)
+            foreach (Pawn pawn in map.mapPawns.FreeColonistsAndPrisonersSpawned)
             {
-                Comp_NanoBodysuit comp = NanoBodysuitUtility.GetWornComp(pawn);
-                if (comp == null || !comp.HoodLocked || !comp.MouthCovered) continue;
+                if (!MilkCum.Milk.Permissions.BodyPortResolver.IsMouthBlocked(pawn, out _)) continue;
                 if (pawn.needs?.food == null) continue;
                 if (!pawn.needs.food.Starving && pawn.needs.food.CurCategory < HungerCategory.Hungry) continue;
                 culprits.Add(pawn);

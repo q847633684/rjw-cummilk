@@ -79,6 +79,11 @@
 			</li>
 			<li Class="MilkCum.Milk.Comps.CompProperties_NanoBodysuit" />
 			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<blocksBreastsWhenLocked>true</blocksBreastsWhenLocked>
+				<blocksPenisWhenLocked>true</blocksPenisWhenLocked>
+				<blocksVaginaWhenLocked>true</blocksVaginaWhenLocked>
+				<blocksAnusWhenLocked>true</blocksAnusWhenLocked>
+				<blocksUrethraWhenLocked>true</blocksUrethraWhenLocked>
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 			</li>
 			<li Class="MilkCum.Milk.Comps.CompProperties_PortableBreastPump">
@@ -163,6 +168,11 @@
 			</li>
 			<li Class="MilkCum.Milk.Comps.CompProperties_NanoBodysuit" />
 			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<blocksBreastsWhenLocked>true</blocksBreastsWhenLocked>
+				<blocksPenisWhenLocked>true</blocksPenisWhenLocked>
+				<blocksVaginaWhenLocked>true</blocksVaginaWhenLocked>
+				<blocksAnusWhenLocked>true</blocksAnusWhenLocked>
+				<blocksUrethraWhenLocked>true</blocksUrethraWhenLocked>
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 			</li>
 			<li Class="MilkCum.Milk.Comps.CompProperties_PortableBreastPump">
@@ -328,6 +338,11 @@
 			</li>
 			<li Class="MilkCum.Milk.Comps.CompProperties_NanoBodysuit" />
 			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<blocksBreastsWhenLocked>true</blocksBreastsWhenLocked>
+				<blocksPenisWhenLocked>true</blocksPenisWhenLocked>
+				<blocksVaginaWhenLocked>true</blocksVaginaWhenLocked>
+				<blocksAnusWhenLocked>true</blocksAnusWhenLocked>
+				<blocksUrethraWhenLocked>true</blocksUrethraWhenLocked>
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 			</li>
 			<li Class="MilkCum.Milk.Comps.CompProperties_PortableBreastPump">
@@ -413,6 +428,11 @@
 			</li>
 			<li Class="MilkCum.Milk.Comps.CompProperties_NanoBodysuit" />
 			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+				<blocksBreastsWhenLocked>true</blocksBreastsWhenLocked>
+				<blocksPenisWhenLocked>true</blocksPenisWhenLocked>
+				<blocksVaginaWhenLocked>true</blocksVaginaWhenLocked>
+				<blocksAnusWhenLocked>true</blocksAnusWhenLocked>
+				<blocksUrethraWhenLocked>true</blocksUrethraWhenLocked>
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 			</li>
 			<li Class="MilkCum.Milk.Comps.CompProperties_PortableBreastPump">

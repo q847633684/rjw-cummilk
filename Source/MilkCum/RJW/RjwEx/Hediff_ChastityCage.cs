@@ -68,21 +68,17 @@ public class Comp_ChastityCageSize : ThingComp
     public static bool AnyAccessibleKey(Apparel ap, Pawn actor = null)
     {
         if (ap == null) return false;
-        if (actor != null && RjwBondageHelper.HasMatchingHolokey(actor, ap))
-            return true;
         Pawn wearer = ap.Wearer;
-        if (wearer != null && RjwBondageHelper.HasMatchingHolokey(wearer, ap))
+        Pawn check = actor ?? wearer;
+        if (check == null) return false;
+        if (wearer != null && MilkCum.Milk.Permissions.BodyPortResolver.IsBlockedBySiblingMutualLock(check, wearer, isEmergency: false))
+            return false;
+        if (RjwBondageHelper.HasMatchingHolokey(check, ap))
             return true;
-        var selected = Find.Selector?.SelectedPawns;
-        if (selected != null)
-        {
-            for (int i = 0; i < selected.Count; i++)
-            {
-                Pawn sel = selected[i];
-                if (sel != null && RjwBondageHelper.HasMatchingHolokey(sel, ap))
-                    return true;
-            }
-        }
+        if (actor != null && wearer != null
+            && !MilkCum.Milk.Permissions.BodyPortResolver.IsBlockedBySiblingMutualLock(wearer, wearer, isEmergency: false)
+            && RjwBondageHelper.HasMatchingHolokey(wearer, ap))
+            return true;
         return false;
     }
 

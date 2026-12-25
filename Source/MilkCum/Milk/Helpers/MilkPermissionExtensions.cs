@@ -32,13 +32,13 @@ public static class MilkPermissionExtensions
     public static bool CanSelfHand(this Pawn pawn)
     {
         if (!pawn.WantsSelfHand()) return false;
-        return BreastAccess.Can(BreastAccessKind.HandMilk, pawn, pawn, out _);
+        return MilkCum.Milk.Permissions.AccessPolicy.CanSelfHandMilk(pawn, out _);
     }
 
     public static bool CanSelfMachine(this Pawn pawn)
     {
         if (!pawn.WantsSelfMachine()) return false;
-        return BreastAccess.Can(BreastAccessKind.MachineMilk, pawn, pawn, out _);
+        return MilkCum.Milk.Permissions.AccessPolicy.CanSelfMachineMilk(pawn, out _);
     }
 
     public static bool SetAllowSelfHand(this Pawn pawn, bool allow)

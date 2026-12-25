@@ -36,5 +36,12 @@
 				<li>Medicine</li>
 			</categories>
 		</fixedIngredientFilter>
+		<modExtensions>
+			<li Class="MilkCum.Milk.Defs.DefModExtension_SurgeryAccess">
+				<port>None</port>
+				<keepOpenAfter>true</keepOpenAfter>
+				<isMedical>true</isMedical>
+			</li>
+		</modExtensions>
 	</RecipeDef>
 </Defs>

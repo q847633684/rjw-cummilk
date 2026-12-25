@@ -218,6 +218,9 @@ public static class BreastPoolExtensions
         {
             var list = pawn.GetBreastList();
             if (list == null || list.Count == 0) return;
+            var milk = pawn.CompMilkCumMilkable();
+            bool missingLeft = pawn.IsBreastSideMissing(isLeft: true);
+            bool missingRight = pawn.IsBreastSideMissing(isLeft: false);
             float coeff = MilkCumSettings.rjwBreastCapacityCoefficient;
             bool useRjwSize = MilkCumSettings.rjwBreastSizeEnabled;
             float geneCap = pawn.GetBreastCapacityMultiplierFromGenes();
@@ -227,11 +230,8 @@ public static class BreastPoolExtensions
             {
                 var h = list[i];
                 if (h?.def == null) continue;
-                var trait = MilkCum.RJW.RJWBreastTypeProfile.Get(h.def);
-                if (trait.ExcludeFromMilkPool) continue;
-                string partName = h.Part?.def?.defName;
-                string baseKey = !string.IsNullOrEmpty(partName) ? partName : h.def.defName;
-                string key = baseKey + "_" + i;
+                var parentTrait = MilkCum.RJW.RJWBreastTypeProfile.Get(h.def);
+                string poolKey = BuildStablePoolKey(h, i);
                 float cap;
                 float fluid;
                 if (useRjwSize)
@@ -262,9 +262,14 @@ public static class BreastPoolExtensions
                     leftW = BreastAsymmetryMath.LeftWeightFromSeed(seed);
                 }
                 BreastAsymmetryMath.SplitCapacity(cap, leftW, out float capL, out float capR);
-                result.Add(new BreastPoolEntry(key + "_L", capL, mult, true, currentPair, trait));
-                result.Add(new BreastPoolEntry(key + "_R", capR, mult, false, currentPair, trait));
-                currentPair++;
+
+                bool addedAny = false;
+                if (!missingLeft)
+                    addedAny |= TryAddSideEntry(result, milk, poolKey + "_L", true, currentPair, h.loadID, capL, mult, coeff, geneCap, parentTrait);
+                if (!missingRight)
+                    addedAny |= TryAddSideEntry(result, milk, poolKey + "_R", false, currentPair, h.loadID, capR, mult, coeff, geneCap, parentTrait);
+                if (addedAny)
+                    currentPair++;
             }
         }
         catch (System.Exception e)
@@ -272,6 +277,104 @@ public static class BreastPoolExtensions
             Log.WarningOnce($"[MilkCum] GetBreastPoolEntries failed: {e.Message}", 0x4D434603);
             result.Clear();
         }
+    }
+
+    static bool TryAddSideEntry(
+        List<BreastPoolEntry> result,
+        CompMilkCumMilkable milk,
+        string sideKey,
+        bool isLeft,
+        int pairIndex,
+        int parentLoadId,
+        float defaultCap,
+        float defaultMult,
+        float coeff,
+        float geneCap,
+        BreastTraitProfile parentTrait)
+    {
+        BreastSideOverride ov = milk?.GetSideOverride(sideKey);
+        BreastTraitProfile sideTrait = parentTrait;
+        if (!string.IsNullOrEmpty(ov?.breastTypeDefNameOverride))
+        {
+            HediffDef ovDef = DefDatabase<HediffDef>.GetNamedSilentFail(ov.breastTypeDefNameOverride);
+            if (ovDef != null)
+                sideTrait = MilkCum.RJW.RJWBreastTypeProfile.Get(ovDef);
+        }
+        if (sideTrait.ExcludeFromMilkPool)
+            return false;
+
+        float sideCap = defaultCap;
+        if (ov != null && ov.sizeOverride >= 0f)
+            sideCap = Mathf.Clamp(ov.sizeOverride * coeff, 0f, 10f) * 0.5f * geneCap;
+
+        float sideMult = defaultMult;
+        if (ov != null && ov.fluidMultOverride >= 0f)
+            sideMult = ClampFluidMultiplier(ov.fluidMultOverride);
+
+        ThingDef milkDefOverride = !string.IsNullOrEmpty(ov?.milkDefNameOverride)
+            ? DefDatabase<ThingDef>.GetNamedSilentFail(ov.milkDefNameOverride)
+            : null;
+
+        result.Add(new BreastPoolEntry(sideKey, sideCap, sideMult, isLeft, pairIndex, sideTrait, parentLoadId, milkDefOverride));
+        return true;
+    }
+
+    internal static string BuildStablePoolKey(Hediff breastHediff, int fallbackIndex)
+    {
+        if (breastHediff == null) return "B_idx_" + fallbackIndex;
+        if (breastHediff.loadID >= 0) return "B_" + breastHediff.loadID;
+        string partName = breastHediff.Part?.def?.defName;
+        string baseKey = !string.IsNullOrEmpty(partName) ? partName : (breastHediff.def?.defName ?? "Breast");
+        return baseKey + "_" + fallbackIndex;
+    }
+
+    public static bool TryParseParentLoadId(string key, out int loadId)
+    {
+        loadId = -1;
+        if (string.IsNullOrEmpty(key)) return false;
+        string pool = GetPoolKeyFromSideKey(key);
+        if (string.IsNullOrEmpty(pool) || !pool.StartsWith("B_", System.StringComparison.Ordinal))
+            return false;
+        return int.TryParse(pool.Substring(2), out loadId) && loadId >= 0;
+    }
+
+    public static bool IsLeftSideKey(string sideKey)
+        => !string.IsNullOrEmpty(sideKey) && sideKey.EndsWith("_L", System.StringComparison.Ordinal);
+
+    public static bool IsRightSideKey(string sideKey)
+        => !string.IsNullOrEmpty(sideKey) && sideKey.EndsWith("_R", System.StringComparison.Ordinal);
+
+    public static Hediff FindBreastHediffBySideKey(this Pawn pawn, string sideKey)
+    {
+        if (pawn == null || string.IsNullOrEmpty(sideKey)) return null;
+        var list = pawn.GetBreastList();
+        if (list == null || list.Count == 0) return null;
+        if (TryParseParentLoadId(sideKey, out int loadId))
+        {
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i]?.loadID == loadId)
+                    return list[i];
+            }
+            return null;
+        }
+        string poolKey = GetPoolKeyFromSideKey(sideKey);
+        int u = poolKey?.LastIndexOf('_') ?? -1;
+        if (u >= 0 && int.TryParse(poolKey.Substring(u + 1), out int idx) && idx >= 0 && idx < list.Count)
+            return list[idx];
+        return null;
+    }
+
+    /// <summary>获取侧键对应的真实 BodyPartRecord（优先真实左/右乳叶节点，无叶节点回退父乳房部位/Chest）。</summary>
+    public static BodyPartRecord GetPartForSideKey(this Pawn pawn, string sideKey)
+    {
+        if (pawn == null || string.IsNullOrEmpty(sideKey)) return null;
+        if (pawn.HasRealBreastLeafParts())
+        {
+            if (IsLeftSideKey(sideKey)) return pawn.GetBreastSidePart(isLeft: true);
+            if (IsRightSideKey(sideKey)) return pawn.GetBreastSidePart(isLeft: false);
+        }
+        return pawn.FindBreastHediffBySideKey(sideKey)?.Part ?? pawn.GetBreastOrChestPart();
     }
 
     /// <summary>规格：乳腺炎/堵塞等健康影响进水流速。返回 1f 减去乳房不适类 hediff 的惩罚（severity×0.5），最小 0.5。part 为 null 时按全身（任一乳腺炎即生效）；part 非空时仅当该部位的乳腺炎生效，对应「哪对乳房的哪一侧」。</summary>
@@ -288,12 +391,15 @@ public static class BreastPoolExtensions
 
     static bool SideImmuneToMastitis(Pawn pawn, string sideKey)
     {
-        string poolKey = GetPoolKeyFromSideKey(sideKey);
-        int u = poolKey?.LastIndexOf('_') ?? -1;
-        if (u < 0 || !int.TryParse(poolKey.Substring(u + 1), out int idx)) return false;
-        var list = pawn.GetBreastList();
-        if (list == null || idx < 0 || idx >= list.Count) return false;
-        Hediff h = list[idx];
+        var milk = pawn?.CompMilkCumMilkable();
+        BreastSideOverride ov = milk?.GetSideOverride(sideKey);
+        if (!string.IsNullOrEmpty(ov?.breastTypeDefNameOverride))
+        {
+            HediffDef ovDef = DefDatabase<HediffDef>.GetNamedSilentFail(ov.breastTypeDefNameOverride);
+            if (ovDef != null)
+                return MilkCum.RJW.RJWBreastTypeProfile.Get(ovDef).ImmuneToMastitis;
+        }
+        Hediff h = pawn?.FindBreastHediffBySideKey(sideKey);
         return h?.def != null && MilkCum.RJW.RJWBreastTypeProfile.Get(h.def).ImmuneToMastitis;
     }
 
@@ -334,8 +440,7 @@ public static class BreastPoolExtensions
             {
                 if (!milk.MastitisInflamedSides.Contains(sideKey)) return 1f;
                 if (MilkCumDefOf.MilkCum_Mastitis == null || pawn.health?.hediffSet == null) return 1f;
-                string poolKeyForSide = GetPoolKeyFromSideKey(sideKey);
-                BodyPartRecord sidePart = pawn.GetPartForPoolKey(poolKeyForSide);
+                BodyPartRecord sidePart = pawn.GetPartForSideKey(sideKey);
                 Hediff h = null;
                 var hediffs = pawn.health.hediffSet.hediffs;
                 for (int hi = 0; hi < hediffs.Count; hi++)
@@ -355,8 +460,7 @@ public static class BreastPoolExtensions
                 return Mathf.Clamp(cond * boost, 0.5f, 1f);
             }
         }
-        string poolKey = GetPoolKeyFromSideKey(sideKey);
-        BodyPartRecord part = pawn.GetPartForPoolKey(poolKey);
+        BodyPartRecord part = pawn.GetPartForSideKey(sideKey);
         float baseCond = pawn.GetMilkFlowMultiplierFromConditions(part);
         if (milk != null)
             baseCond = Mathf.Clamp(baseCond * milk.GetClogReliefBoost(sideKey), 0.5f, 1.25f);
@@ -498,8 +602,7 @@ public static class BreastPoolExtensions
             if (matches == 1) i = found;
         }
         if (i < 0) return null;
-        string baseKey = !string.IsNullOrEmpty(breastHediff.Part?.def?.defName) ? breastHediff.Part.def.defName : breastHediff.def.defName;
-        return baseKey + "_" + i;
+        return BuildStablePoolKey(breastHediff, i);
     }
 
     /// <summary>该对乳房的左右乳产奶流速（池单位/天）及各自流速倍率。复用 GetFlowPerDayBreakdown.SideWeights，单一数据源。</summary>

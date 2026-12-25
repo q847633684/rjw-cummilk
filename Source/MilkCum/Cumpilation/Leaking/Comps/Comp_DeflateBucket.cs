@@ -38,7 +38,7 @@ public class Comp_DeflateBucket : ThingComp
             yield return new FloatMenuOption("MilkCum.DeflateIntoNotInflated".Translate(parent.Label), null);
             yield break;
         }
-        if (!GenitalAccess.Can(GenitalAccessKind.Deflate, selPawn, selPawn, out string fail))
+        if (!MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(selPawn, selPawn, MilkCum.Milk.Data.UnifiedBodyPort.Vagina, out string fail))
         {
             yield return new FloatMenuOption(
                 "MilkCum.DeflateInto".Translate(parent.Label) + ": " + fail.Translate(), null);

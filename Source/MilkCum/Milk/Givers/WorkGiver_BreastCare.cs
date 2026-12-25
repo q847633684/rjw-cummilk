@@ -56,10 +56,19 @@ public class WorkGiver_BreastCare : WorkGiver_Scanner
         bool quirk = QuirksCompat.HasLactationQuirk(pawn);
         // 恋乳 quirk：可不靠医生职务去护理（伴侣/医生门槛之外的第三条入口）
         if (!partner && !canDoctor && !quirk && !forced) return false;
-        if (!BreastAccess.Can(BreastAccessKind.BreastCare, pawn, patient, out string careFail))
+        var careDecision = MilkCum.Milk.Permissions.AccessPolicy.Evaluate(new MilkCum.Milk.Permissions.AccessRequest
         {
-            if (forced && !careFail.NullOrEmpty())
-                JobFailReason.Is(careFail.Translate());
+            Actor = pawn,
+            Target = patient,
+            TargetPorts = MilkCum.Milk.Data.UnifiedBodyPort.Breasts,
+            Intent = MilkCum.Milk.Data.AccessIntent.Use,
+            NeedsHands = true,
+            CheckMedicalExclusivity = true
+        });
+        if (!careDecision.Allowed)
+        {
+            if (forced && !careDecision.FailReasonKey.NullOrEmpty())
+                JobFailReason.Is(careDecision.FailReasonKey.Translate());
             return false;
         }
         if (!pawn.CanReserveAndReach(patient, PathEndMode.ClosestTouch, Danger.Some, 1, -1, null, forced))

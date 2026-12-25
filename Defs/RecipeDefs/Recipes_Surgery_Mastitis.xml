@@ -9,8 +9,8 @@
 		<soundWorking>Recipe_Surgery</soundWorking>
 		<workSpeedStat>MedicalOperationSpeed</workSpeedStat>
 		<workAmount>1200</workAmount>
-		<hideBodyPartNames>true</hideBodyPartNames>
-		<targetsBodyPart>false</targetsBodyPart>
+		<hideBodyPartNames>false</hideBodyPartNames>
+		<targetsBodyPart>true</targetsBodyPart>
 		<isViolation>false</isViolation>
 		<anesthetize>true</anesthetize>
 		<recipeUsers>
@@ -38,5 +38,12 @@
 				<li>Medicine</li>
 			</categories>
 		</fixedIngredientFilter>
+		<modExtensions>
+			<li Class="MilkCum.Milk.Defs.DefModExtension_SurgeryAccess">
+				<port>None</port>
+				<keepOpenAfter>true</keepOpenAfter>
+				<isMedical>true</isMedical>
+			</li>
+		</modExtensions>
 	</RecipeDef>
 </Defs>

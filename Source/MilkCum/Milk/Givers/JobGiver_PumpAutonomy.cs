@@ -49,7 +49,7 @@ public class JobGiver_PumpAutonomy : ThinkNode_JobGiver
         }
 
         Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(pawn);
-        if (nano != null && !PartAccessUtility.Get(pawn, BodyAccessPart.Breasts).Locked)
+        if (nano != null && !MilkCum.Milk.Permissions.BodyPortResolver.IsPortLocked(pawn, MilkCum.Milk.Data.UnifiedBodyPort.Breasts))
         {
             float fullness = GetBreastFullness01(pawn);
             // 与便携泵对称：未接入时不自动开内置泵，开着的关掉

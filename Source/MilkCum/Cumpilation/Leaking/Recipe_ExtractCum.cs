@@ -33,8 +33,8 @@ public class Recipe_ExtractCum : Recipe_Surgery
     {
         if (pawn == null || billDoer == null) return;
 
-        var gateSession = new AccessGateSession();
-        if (!GenitalAccess.TryBeginImmediateSession(billDoer, pawn, gateSession))
+        var gateSession = new MilkCum.Milk.Permissions.AccessExecutionSession();
+        if (!MilkCum.Milk.Permissions.AccessExecutor.TryBeginPortSession(billDoer, pawn, MilkCum.Milk.Data.UnifiedBodyPort.Vagina, gateSession, keepOpenAfter: true))
         {
             Messages.Message("MilkCum.FailGenitalChastityLocked".Translate(), pawn, MessageTypeDefOf.RejectInput, false);
             return;
@@ -68,7 +68,7 @@ public class Recipe_ExtractCum : Recipe_Surgery
         }
         finally
         {
-            GenitalAccess.EndImmediateSession(gateSession);
+            MilkCum.Milk.Permissions.AccessExecutor.Restore(gateSession);
         }
     }
 

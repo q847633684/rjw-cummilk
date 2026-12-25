@@ -31,7 +31,7 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
         if (actor == null || !actor.IsColonistPlayerControlled) yield break;
         if (clickedThing is not Pawn target || target == actor || target.Dead || target.apparel?.WornApparel == null) yield break;
 
-        if (!CatheterControlDispatch.IsAuthorizedKeyholder(actor, target))
+        if (!MilkCum.Milk.Permissions.BodyPortResolver.IsAuthorizedKeyholder(actor, target))
             yield break;
 
         bool isRemote = LatexAssimilationSystem.CanProducerRemoteControl(actor, target);

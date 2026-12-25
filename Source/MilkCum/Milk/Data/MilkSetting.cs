@@ -14,6 +14,8 @@ public class MilkSettings : IExposable
     public BreastSidePreference preferMilkSide = BreastSidePreference.Auto;
     /// <summary>优先乳对：-1=自动；0=第一对… 非锁对，只影响扣池排序。</summary>
     public int preferPairIndex = -1;
+    /// <summary>优先乳对的稳定父级 RJW 乳房 loadID：-1=自动（优先于 preferPairIndex）。</summary>
+    public int preferPairLoadId = -1;
 
     public void ExposeData()
     {
@@ -23,6 +25,7 @@ public class MilkSettings : IExposable
         Scribe_Values.Look(ref preferBreastfeedSide, "MilkCum.PreferBreastfeedSide", BreastSidePreference.Auto);
         Scribe_Values.Look(ref preferMilkSide, "MilkCum.PreferMilkSide", BreastSidePreference.Auto);
         Scribe_Values.Look(ref preferPairIndex, "MilkCum.PreferPairIndex", -1);
+        Scribe_Values.Look(ref preferPairLoadId, "MilkCum.PreferPairLoadId", -1);
     }
 
     public MilkSettings Copy()
@@ -34,7 +37,8 @@ public class MilkSettings : IExposable
             canBeFed = canBeFed,
             preferBreastfeedSide = preferBreastfeedSide,
             preferMilkSide = preferMilkSide,
-            preferPairIndex = preferPairIndex
+            preferPairIndex = preferPairIndex,
+            preferPairLoadId = preferPairLoadId
         };
     }
 }

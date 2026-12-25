@@ -49,7 +49,9 @@
     </apparel>
     <comps>
       <li Class="MilkCum.Milk.Fluids.CompProperties_Catheter" />
-      <li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel" />
+      <li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+        <blocksUrethraWhenLocked>true</blocksUrethraWhenLocked>
+      </li>
     </comps>
   </ThingDef>
 </Defs>

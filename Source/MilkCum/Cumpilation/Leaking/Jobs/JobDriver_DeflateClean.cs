@@ -56,8 +56,8 @@ class JobDriver_DeflateClean : JobDriver
             }
         });
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.OnCell);
-        this.FailOn(() => GenitalAccess.ShouldFail(pawn, pawn));
-        foreach (Toil prep in GenitalAccess.Prepare(pawn, pawn, this))
+        this.FailOn(() => !MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(pawn, pawn, MilkCum.Milk.Data.UnifiedBodyPort.Vagina, out _));
+        foreach (Toil prep in MilkCum.Milk.Permissions.AccessExecutor.PreparePortToils(pawn, pawn, MilkCum.Milk.Data.UnifiedBodyPort.Vagina, this))
             yield return prep;
         cumflationHediff = CumflationUtility.TryGetCumflationHediff(pawn);
         float initialSeverity = Mathf.Max(0.01f, cumflationHediff?.Severity ?? 0.01f);

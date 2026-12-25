@@ -23,6 +23,8 @@ public class DefModExtension_WornLatexUpgrade : DefModExtension
 /// </summary>
 public class Recipe_UpgradeWornLockedLatex : Recipe_Surgery
 {
+    [System.ThreadStatic]
+    internal static bool InInternalUpgradeWear;
     public static bool TryFindTargetApparelAndHolder(
         Pawn patient,
         RecipeDef recipe,
@@ -128,11 +130,20 @@ public class Recipe_UpgradeWornLockedLatex : Recipe_Surgery
         upgradedLock?.CopyLockFrom(lockComp);
         NeuralKeyringUtility.GetKeyring(keyholder)?.UpdateKeyItemLabel(lockKey, upgraded.def.label);
 
-        // 原位替换：绕过 IsLocked / has_lock 直接移除旧衣并穿入成品。
+        // 原位替换：绕过 IsLocked / has_lock 直接移除旧衣并穿入成品（内部穿戴上下文，防 11.2 误杀）。
         lockComp.ClearLockForReplacement();
         pawn.apparel.Remove(wornSource);
         wornSource.Destroy(DestroyMode.Vanish);
-        pawn.apparel.Wear(upgraded, dropReplacedApparel: false, locked: false);
+        bool prevUpgrade = InInternalUpgradeWear;
+        InInternalUpgradeWear = true;
+        try
+        {
+            pawn.apparel.Wear(upgraded, dropReplacedApparel: false, locked: false);
+        }
+        finally
+        {
+            InInternalUpgradeWear = prevUpgrade;
+        }
 
         Comp_LivingLatexSuit.SyncPawnLivingLatexHediffs(pawn);
         pawn.Drawer?.renderer?.SetAllGraphicsDirty();

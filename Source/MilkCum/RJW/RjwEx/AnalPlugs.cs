@@ -29,7 +29,7 @@ public static class PluggedHediffUtil
     public static ThingDef HolokeyDef
         => _holokey ??= DefDatabase<ThingDef>.GetNamedSilentFail("Holokey");
 
-    /// <summary>肛塞 hediff 在肛门部位；佩戴时不能使用 DBH 如厕 Job。</summary>
+    /// <summary>肛塞 hediff 在肛门部位；佩戴且上锁或后庭闭口时不能使用 DBH 如厕 Job。</summary>
     public static bool BlocksToilet(Pawn pawn)
     {
         MilkCum.Milk.Comps.Comp_NanoBodysuit nano = MilkCum.Milk.Helpers.NanoBodysuitUtility.GetWornComp(pawn);
@@ -38,11 +38,13 @@ public static class PluggedHediffUtil
         {
             bool unlockedBuiltIn = nano != null
                 && nano.AddedPlug
-                && !nano.IsHololocked;
+                && !nano.AnusLocked;
             if (!unlockedBuiltIn)
                 return true;
         }
-        return nano != null && nano.BodyForm != MilkCum.Milk.Helpers.NanoBodyForm.None && !nano.OpenAnus && nano.IsHololocked;
+        if (nano != null && nano.BodyForm != MilkCum.Milk.Helpers.NanoBodyForm.None && !nano.OpenAnus && nano.AnusLocked)
+            return true;
+        return MilkCum.Milk.Permissions.BodyPortResolver.IsPortBlocked(pawn, MilkCum.Milk.Data.UnifiedBodyPort.Anus);
     }
 }
 

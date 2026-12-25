@@ -323,8 +323,7 @@ public static class RjwGenesCompat
     static bool LifeForceDrainAllowed(Pawn source, Pawn consumer)
     {
         if (source == null || consumer == null) return false;
-        return GenitalAccess.Can(GenitalAccessKind.ExtractCum, consumer, source, out _)
-            && GenitalAccess.CanReachGenitals(consumer, source, out _);
+        return MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(consumer, source, MilkCum.Milk.Data.UnifiedBodyPort.Genitals, out _);
     }
 
     public static bool TransferFertilin_Prefix(Pawn pawn, Pawn partner)

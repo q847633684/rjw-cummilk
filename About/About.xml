@@ -84,6 +84,9 @@
     <li>kcd.piercings</li>
     <!-- S16 内裤/内衣层已内置（Integrations/S16）；与 Euclidean.s16.core 勿同开 -->
     <li>Euclidean.s16.core</li>
+    <!-- 04 真实腔室 + 精细生殖解剖树（AnatomyNodeDef）已内置；与下列生殖器官扩展互斥 -->
+    <li>teheeitsme525.rjwgenderorgansmod</li>
+    <li>RJW.GonadzReloaded</li>
   </incompatibleWith>
   <description>
 乳井（MilkCum）：泌乳 + 精液收集合并（已内置 Cumpilation）。packageId：TianTian.MilkCum。

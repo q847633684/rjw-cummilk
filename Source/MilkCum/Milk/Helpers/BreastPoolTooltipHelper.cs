@@ -124,7 +124,7 @@ public static class BreastPoolTooltipHelper
         return sb.ToString().TrimEnd();
     }
 
-    /// <summary>构建一对乳房的 tooltip 块。sectionLabel 保留兼容，正文不再重复标题。</summary>
+    /// <summary>构建一对乳房的 tooltip 块；非空 sectionLabel 时作为首行标题输出（多对乳房区分奶种/归属）。</summary>
     public static string BuildBreastPairBlock(string sectionLabel, List<(string key, float fullness, float capacity, bool isLeft)> entries, string poolKey, Pawn pawn)
     {
         int now = Find.TickManager != null ? Find.TickManager.TicksGame : -1;
@@ -139,7 +139,6 @@ public static class BreastPoolTooltipHelper
 
     static string BuildBreastPairBlockInner(string sectionLabel, List<(string key, float fullness, float capacity, bool isLeft)> entries, string poolKey, Pawn pawn)
     {
-        _ = sectionLabel;
         if ((entries?.Count ?? 0) == 0 || string.IsNullOrEmpty(poolKey) || pawn == null) return "";
         var comp = pawn.LactatingHediffComp();
         if (comp == null) return "";
@@ -178,6 +177,8 @@ public static class BreastPoolTooltipHelper
         string totalPercent = totalBaseCap >= 0.001f ? (totalMilk / totalBaseCap).ToStringPercent() : "0%";
 
         var sb = new System.Text.StringBuilder();
+        if (!string.IsNullOrEmpty(sectionLabel))
+            sb.AppendLine(sectionLabel);
         sb.AppendLine("MilkCum.PoolBreastCompactMilk".Translate(
             totalMilk.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute),
             totalBaseCap.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute),

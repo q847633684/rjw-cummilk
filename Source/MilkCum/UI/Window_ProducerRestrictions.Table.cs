@@ -379,8 +379,8 @@ public partial class Window_ProducerRestrictions
     void DrawSelfHandCheck(Rect r, MilkSettings ms)
     {
         bool armBound = RjwBondageHelper.WearingArmbinder(producer);
-        bool partLocked = PartAccessUtility.Get(producer, BodyAccessPart.Breasts).Locked;
-        bool selfHasPhysKey = CatheterControlDispatch.HoldsPhysicalKeyForLockedGear(producer, producer, AccessGatePart.Breasts);
+        bool partLocked = MilkCum.Milk.Permissions.BodyPortResolver.IsPortLocked(producer, MilkCum.Milk.Data.UnifiedBodyPort.Breasts);
+        bool selfHasPhysKey = MilkCum.Milk.Permissions.BodyPortResolver.HoldsAllRequiredKeys(producer, producer, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, physicalOnly: true);
         // 可选性跟胸部位锁或独立上锁乳泵（+缚手）；本人持实体钥可自挤。写入仍是 allowSelfHand。
         bool locked = armBound || (partLocked && !selfHasPhysKey);
         bool hand = locked ? false : ms.allowSelfHand;
@@ -399,9 +399,10 @@ public partial class Window_ProducerRestrictions
 
     void DrawSelfMachineCheck(Rect r, MilkSettings ms)
     {
-        bool partLocked = PartAccessUtility.Get(producer, BodyAccessPart.Breasts).Locked;
-        bool selfHasPhysKey = CatheterControlDispatch.HoldsPhysicalKeyForLockedGear(producer, producer, AccessGatePart.Breasts);
-        bool locked = partLocked && !selfHasPhysKey;
+        bool armBound = RjwBondageHelper.WearingArmbinder(producer);
+        bool partLocked = MilkCum.Milk.Permissions.BodyPortResolver.IsPortLocked(producer, MilkCum.Milk.Data.UnifiedBodyPort.Breasts);
+        bool selfHasPhysKey = MilkCum.Milk.Permissions.BodyPortResolver.HoldsAllRequiredKeys(producer, producer, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, physicalOnly: true);
+        bool locked = armBound || (partLocked && !selfHasPhysKey);
         bool mach = locked ? false : ms.allowSelfMachine;
         string machLab = "MilkCum.RestrictSelfMachine".Translate();
         if (locked)
@@ -410,7 +411,7 @@ public partial class Window_ProducerRestrictions
         if (!locked && mach != ms.allowSelfMachine) ms.allowSelfMachine = mach;
         string tip = "MilkCum.RestrictSelfMachineTip".Translate();
         if (locked) tip += "\n" + "MilkCum.RestrictSelfMachineLockedTip".Translate();
-        else if (BreastAccess.WearerHasAccessGate(producer))
+        else if (MilkCum.Milk.Permissions.BodyPortResolver.HasBreastAccessGate(producer))
             tip += "\n" + "MilkCum.RestrictSelfMachineKeyTip".Translate();
         TooltipHandler.TipRegion(r, tip);
     }

@@ -15,6 +15,7 @@ public class CompProperties_LockableApparel : CompProperties
     public bool blocksBreastsWhenLocked;
     public bool blocksPenisWhenLocked;
     public bool blocksVaginaWhenLocked;
+    public bool blocksUrethraWhenLocked;
     public bool blocksAnusWhenLocked;
     public bool blocksOralWhenLocked;
     public bool blocksHandsWhenLocked;

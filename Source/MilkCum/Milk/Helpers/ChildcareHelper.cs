@@ -19,7 +19,7 @@ public static class ChildcareHelper
     public static bool CanBreastfeedNow(this Pawn mom, Pawn baby, out BreastfeedFailReason? reason, bool ignoreSucklerList = false)
     {
         if (!mom.CanBreastfeedEver(baby)) { reason = null; return false; }
-        // 锁具权限不在此判断：哺乳/吸奶由菜单/JobGiver/`CanMomBreastfeedBabyNow` 走 BreastAccess。
+        // 锁具权限不在此判断：哺乳/吸奶由菜单/JobGiver/`CanMomBreastfeedBabyNow` 走统一权限层。
         // 原版 JobDriver_Breastfeed 经 Breastfeed toil 内临时开锁（有钥才能扣池）。
         if (!baby.IsAdult())
         {
@@ -88,11 +88,11 @@ public static class ChildcareHelper
     internal static Toil Breastfeed(Pawn pawn, Pawn baby, Action readyForNextToil)
     {
         Toil toil = ToilMaker.MakeToil("Breastfeed");
-        AccessGateSession gateSession = new AccessGateSession();
+        MilkCum.Milk.Permissions.AccessExecutionSession gateSession = new MilkCum.Milk.Permissions.AccessExecutionSession();
         toil.initAction = delegate
         {
-            // 原版亲喂无 Wait：即时关泵+开锁。Forced 先 Prepare 读条时此处多为空操作。
-            if (!BreastAccess.TryBeginImmediateSession(pawn, pawn, gateSession))
+            if (MilkCum.Milk.Permissions.BodyPortResolver.IsMouthBlocked(baby, out _)
+                || !MilkCum.Milk.Permissions.AccessExecutor.TryBeginPortSession(pawn, pawn, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, gateSession))
             {
                 pawn.jobs.EndCurrentJob(JobCondition.Incompletable);
                 return;
@@ -109,8 +109,8 @@ public static class ChildcareHelper
                     baby.jobs.posture = PawnPosture.LayingInBed;
             }
         };
-        toil.FailOn(() => BreastAccess.ShouldFail(pawn, pawn));
-        toil.AddFinishAction(delegate { BreastAccess.EndImmediateSession(gateSession); });
+        toil.FailOn(() => !MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(pawn, pawn, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, out _));
+        toil.AddFinishAction(delegate { MilkCum.Milk.Permissions.AccessExecutor.Restore(gateSession); });
         toil.AddBreastfeedActions(pawn, baby, readyForNextToil, pinFeeder: false);
         return toil;
     }

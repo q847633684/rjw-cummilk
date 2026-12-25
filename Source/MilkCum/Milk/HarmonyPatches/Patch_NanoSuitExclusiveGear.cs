@@ -4,6 +4,7 @@ using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Fluids;
 using MilkCum.Milk.Helpers;
+using MilkCum.Milk.Jobs;
 using rjwex;
 using MilkCum.RJW;
 using RimWorld;
@@ -25,6 +26,8 @@ public static class Patch_NanoSuitExclusiveGear_Wear
     public static bool Prefix(Pawn_ApparelTracker __instance, Apparel newApparel)
     {
         if (newApparel?.def == null || __instance?.pawn == null) return true;
+        // 11.2 护栏：Recipe_UpgradeWornLockedLatex 原位升级手术内部 Wear 放行。
+        if (Recipe_UpgradeWornLockedLatex.InInternalUpgradeWear) return true;
         Pawn pawn = __instance.pawn;
         Pawn actor = ResolveWearActor(pawn, newApparel, out bool forcedDress);
 
@@ -40,7 +43,7 @@ public static class Patch_NanoSuitExclusiveGear_Wear
         // 2. 给别人穿：ForcedDress 名单（囚犯/奴隶绕开名单），倒地/昏迷/手术仍须持钥
         if (forcedDress && actor != null && actor != pawn)
         {
-            bool genital = addingNano || IsGenitalExclusive(newApparel.def);
+            bool genital = addingNano || IsBodyPartExclusive(newApparel.def);
             if (!AccessGate.PassesForcedDressLists(actor, pawn, genital, out string listFail))
             {
                 Reject(pawn, actor, (listFail ?? "MilkCum.FailNotOnMilkList").Translate(pawn.LabelShort));
@@ -50,7 +53,7 @@ public static class Patch_NanoSuitExclusiveGear_Wear
 
         var worn = __instance.WornApparel;
         if (worn == null) return true;
-        bool stripConflicts = addingNano || IsGenitalExclusive(newApparel.def);
+        bool stripConflicts = addingNano || IsBodyPartExclusive(newApparel.def);
         if (!stripConflicts) return true;
 
         // 3a. 先收集全部冲突旧装备（RJW 部位组 + 层互斥）
@@ -64,16 +67,13 @@ public static class Patch_NanoSuitExclusiveGear_Wear
         }
         if (conflicts.Count == 0) return true;
 
-        // 3b. 全部检查锁权限后再动手
+        // 3b. 11.3 修复：剥离冲突锁具仅认物理钥匙（不接受脑波钥匙/远程或未知来源 actor == null）。
         bool helpless = AccessGate.IsDownedOrSurgery(pawn);
         for (int i = 0; i < conflicts.Count; i++)
         {
             Apparel ap = conflicts[i];
             if (!AccessGate.IsGearLocked(ap)) continue;
-            bool allowed = actor != null
-                && (AccessGate.HoldsLockedGearKey(actor, ap)
-                    || CatheterControlDispatch.IsRemote(actor, pawn));
-            // 穿戴者自己换装：未上锁才可自行脱；上锁须钥匙
+            bool allowed = actor != null && RjwBondageHelper.HasMatchingPhysicalHolokey(actor, ap);
             if (!allowed)
             {
                 Reject(pawn, actor, "MilkCum.WearBlockedLockedOldGear".Translate(ap.LabelCap));
@@ -82,8 +82,8 @@ public static class Patch_NanoSuitExclusiveGear_Wear
         }
         if (helpless && actor != null && actor != pawn && HasAnyLockedGear(pawn))
         {
-            // 倒地/昏迷/手术中的穿戴者：身上有锁时仍须持钥
-            bool key = AccessGate.IsKeyholderForPart(actor, pawn, AccessGatePart.None);
+            // 倒地/昏迷/手术中的穿戴者：身上有锁时仍须持物理钥匙
+            bool key = MilkCum.Milk.Permissions.BodyPortResolver.HoldsAllRequiredKeys(actor, pawn, MilkCum.Milk.Data.UnifiedBodyPort.All, physicalOnly: true);
             if (!key)
             {
                 Reject(pawn, actor, "MilkCum.WearBlockedLockedOldGear".Translate(pawn.LabelShort));
@@ -106,13 +106,13 @@ public static class Patch_NanoSuitExclusiveGear_Wear
         return true;
     }
 
-    static bool IsGenitalExclusive(ThingDef def)
+    static bool IsBodyPartExclusive(ThingDef def)
     {
         if (def == null) return false;
         if (ChastityFluidAccessUtility.IsChastityGear(def) || def is anal_plug_def) return true;
         string n = def.defName;
         return n == "MilkCum_Catheter" || n == "MilkCum_PortableVaginaPump" || n == "MilkCum_PortableCumPump"
-            || n == "Cumpilation_Apparel_Plug";
+            || n == "MilkCum_PortableBreastPump" || n == "Cumpilation_Apparel_Plug";
     }
 
     internal static bool IsNanoBodysuitDef(ThingDef def)
@@ -135,7 +135,8 @@ public static class Patch_NanoSuitExclusiveGear_Wear
         forcedDress = false;
         Job wj = wearer.CurJob;
         if (wj != null && wj.def == JobDefOf.Wear && wj.targetA.Thing == apparel)
-            return wearer;
+            // 11.2 修复：未知穿戴来源返回 null，不再默认为 wearer 本人以防绕过锁具剥离。
+        return null;
 
         Map map = wearer.MapHeld;
         if (map != null && JobDefOf.ForceTargetWear != null)
@@ -153,7 +154,8 @@ public static class Patch_NanoSuitExclusiveGear_Wear
                 }
             }
         }
-        return wearer;
+        // 11.2 修复：未知穿戴来源返回 null，不再默认为 wearer 本人以防绕过锁具剥离。
+        return null;
     }
 
     /// <summary>旧装备关联的无菌集液袋：解除关联，留在穿戴者背包；背包放不下或无背包时放在穿戴者脚边。</summary>

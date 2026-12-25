@@ -44,7 +44,6 @@
 			<countsAsClothingForNudity>false</countsAsClothingForNudity>
 			<bodyPartGroups>
 				<li>GenitalsBPG</li>
-				<li>Legs</li>
 			</bodyPartGroups>
 			<layers>
 				<li>BeltsOnSkinBondage</li>
@@ -66,6 +65,7 @@
 			</li>
 			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
 				<blocksVaginaWhenLocked>true</blocksVaginaWhenLocked>
+				<blocksUrethraWhenLocked>true</blocksUrethraWhenLocked>
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 				<hasLockedPumpStats>true</hasLockedPumpStats>
 				<lockedFluidPerHour>4</lockedFluidPerHour>

@@ -21,6 +21,24 @@ public static class RealisticOverflowWetHelper
     {
         if (milk?.parent is not Pawn pawn || overflowTotal <= 0f || !pawn.IsAdult()) return;
         float add = overflowTotal * WetPerOverflow;
+        if (milk.lastTickOverflowLeakBySide != null && milk.lastTickOverflowLeakBySide.Count > 0)
+        {
+            float sum = 0f;
+            foreach (var kv in milk.lastTickOverflowLeakBySide)
+                if (kv.Value > 0f) sum += kv.Value;
+            if (sum > 1e-6f)
+            {
+                var map = milk.EnsureShirtWetBySide();
+                foreach (var kv in milk.lastTickOverflowLeakBySide)
+                {
+                    if (kv.Value <= 0f || string.IsNullOrEmpty(kv.Key)) continue;
+                    float cur = map.TryGetValue(kv.Key, out float prev) ? prev : 0f;
+                    map[kv.Key] = Mathf.Clamp01(cur + add * (kv.Value / sum));
+                }
+                milk.SyncShirtWetLeftRight();
+                return;
+            }
+        }
         float wLeft = milk.lastTickOverflowLeakLeft;
         float wRight = milk.lastTickOverflowLeakRight;
         if (wLeft <= 0f && wRight <= 0f)
@@ -60,6 +78,11 @@ public static class RealisticOverflowWetHelper
         float mult = pad ? 1.6f : 1f;
         if (milk.TotalPoolEquivalent() < milk.maxFullness * 0.55f)
             mult *= 1.4f;
+        if (milk.HasShirtWetBySide)
+        {
+            milk.DecayShirtWetBySide(rate * mult);
+            return;
+        }
         milk.ShirtWetLeft = Mathf.Max(0f, milk.ShirtWetLeft - rate * mult);
         milk.ShirtWetRight = Mathf.Max(0f, milk.ShirtWetRight - rate * mult);
     }
@@ -183,6 +206,11 @@ public static class RealisticOverflowWetHelper
     {
         var milk = pawn?.CompMilkCumMilkable();
         if (milk == null) return;
+        if (milk.HasShirtWetBySide)
+        {
+            milk.ScaleShirtWetBySide(0.12f);
+            return;
+        }
         milk.ShirtWetLeft *= 0.12f;
         milk.ShirtWetRight *= 0.12f;
     }

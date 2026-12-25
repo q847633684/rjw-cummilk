@@ -236,7 +236,7 @@ public class Comp_PortableBreastPump : ThingComp
         }
         if (drained > 0f)
         {
-            eq.MarkGatheredNow();
+            eq.MarkGatheredNow(drainedKeys: drainedKeys);
             // 便携泵属机挤：挤奶伦理按机挤结算心情
             MilkCum.Compat.IdeoCompat.NotifyMilkingMethodMood(wearer, machineMilking: true);
             BodyFluidVisualHelper.PulseActivity(wearer, milk: 0.1f);

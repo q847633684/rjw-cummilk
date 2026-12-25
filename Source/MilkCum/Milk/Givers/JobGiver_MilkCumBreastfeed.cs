@@ -38,8 +38,13 @@ public class JobGiver_MilkCumBreastfeed : ThinkNode_JobGiver
             breastfeedFailReason = ChildcareUtility.BreastfeedFailReason.BabyNotHungry;
             return false;
         }
+        if (MilkCum.Milk.Permissions.BodyPortResolver.IsMouthBlocked(baby, out _))
+        {
+            breastfeedFailReason = null;
+            return false;
+        }
         // 密封/关泵门：无钥不派工；有钥走 ForcedBreastfeed Prepare
-        if (!BreastAccess.Can(BreastAccessKind.BreastfeedSelf, mom, mom, out _))
+        if (!MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(mom, mom, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, out _))
         {
             breastfeedFailReason = null;
             return false;

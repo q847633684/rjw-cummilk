@@ -140,7 +140,7 @@ public static class FuckMachineTankInject
             return false;
         }
 
-        // 孔位解剖/塞具；封精走 GenitalAccess（持钥可 Prepare 临时开锁，见 逻辑.md §12.17）
+        // 孔位解剖/塞具；封精走 AccessPolicy/AccessExecutor（持钥可临时开口，见 逻辑.md §12.17）
         if (orifice == FuckMachineOrifice.Both && !fm.Props.allowDualOrifice)
         {
             failKey = "MilkCum.FM.FailUnavailable";
@@ -149,7 +149,7 @@ public static class FuckMachineTankInject
         if (!FuckMachineAccess.CanUseOrifice(recipient, orifice, out failKey, requireAccessibleSeal: false))
             return false;
 
-        if (!GenitalAccess.Can(GenitalAccessKind.Contact, recipient, recipient, out failKey))
+        if (!MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(recipient, recipient, MilkCum.Milk.Data.UnifiedBodyPort.Genitals, out failKey))
             return false;
 
         if (orifice == FuckMachineOrifice.Both)
@@ -197,7 +197,7 @@ public static class FuckMachineTankInject
     {
         if (!FuckMachineAccess.CanUseOrifice(recipient, orifice, out _, requireAccessibleSeal: false))
             return false;
-        if (GenitalAccess.ShouldFail(recipient, recipient))
+        if (!MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(recipient, recipient, MilkCum.Milk.Data.UnifiedBodyPort.Genitals, out _))
             return false;
         if (!TryFindInjectableBottle(fm, recipient, out Thing bottle)) return false;
 
@@ -356,7 +356,7 @@ public static class FuckMachineTankInject
         {
             return false;
         }
-        if (!GenitalAccess.Can(GenitalAccessKind.Deflate, pawn, pawn, out failKey))
+        if (!MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(pawn, pawn, MilkCum.Milk.Data.UnifiedBodyPort.Genitals, out failKey))
             return false;
         if (!HasDrainableFluid(pawn, orifice, 0.01f))
         {
@@ -371,7 +371,7 @@ public static class FuckMachineTankInject
     {
         bottlesSpawned = 0;
         if (fm?.Map == null || pawn == null) return false;
-        if (GenitalAccess.ShouldFail(pawn, pawn)) return false;
+        if (!MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(pawn, pawn, MilkCum.Milk.Data.UnifiedBodyPort.Genitals, out _)) return false;
 
         Hediff target = FindDrainableHediff(pawn, orifice, 0.001f, out bool isStuffing);
         if (target == null) return false;
