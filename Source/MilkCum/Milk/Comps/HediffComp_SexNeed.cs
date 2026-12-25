@@ -23,6 +23,7 @@ public class HediffComp_SexNeed : HediffComp
     {
         base.CompPostTickInterval(ref severityAdjustment, delta);
 
+        if (Pawn == null) return;
         var sexNeed = Pawn.needs?.TryGetNeed<Need_Sex>();
         if (sexNeed == null)
             return;

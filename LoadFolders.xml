@@ -11,6 +11,7 @@
 		<li IfModActive="Ludeon.RimWorld.Royalty">Mods/Royalty</li>
 		<li IfModActive="Ludeon.RimWorld.Anomaly">Mods/Anomaly</li>
 		<li IfModActive="Dubwise.DubsBadHygiene,Dubwise.DubsBadHygiene.Lite">Mods/DBH</li>
+		<!-- 未启用 Semen Processor（winderig.processor）时加载本模精液加工 Def；该 packageId 不必写入 About。 -->
 		<li IfModNotActive="winderig.processor">Mods/Not-Semen-Processor</li>
 		<li IfModActive="vanillaexpanded.achievements">Mods/Achievements</li>
 		<li IfModActive="vanillaexpanded.outposts">Mods/Outposts</li>
@@ -33,6 +34,7 @@
 		<li IfModActive="rjw.sexperience.ideology">Integrations/ACI_SexperienceIdeo</li>
 		<li IfModActive="oskarpotocki.vanillafactionsexpanded.core">Integrations/PipeSystem</li>
 		<li IfModActive="oskarpotocki.vanillafactionsexpanded.core">Versions/1.7/Integrations/PipeSystem</li>
+		<!-- Onahole 兼容两种 packageId。About loadAfter 只保留 rjw.onahole。Integrations/Onahole 目前只有空 Defs/Patches，程序集在 Versions/1.7。 -->
 		<li IfModActive="rjw.onahole,rim.job.world.onahole">Integrations/Onahole</li>
 		<li IfModActive="rjw.onahole,rim.job.world.onahole">Versions/1.7/Integrations/Onahole</li>
 	</v1.7>

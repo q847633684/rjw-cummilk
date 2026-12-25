@@ -20,9 +20,9 @@ public partial class CompMilkCumMilkable : CompMilkable
     protected Pawn Pawn => parent as Pawn;
     /// <summary>产出周期已移除，挤奶间隔固定为 1 天（水池模型不依赖此值）。</summary>
     protected override int GatherResourcesIntervalDays => 1;
-    protected override int ResourceAmount => (int)Pawn.MilkAmount();
-    protected override ThingDef ResourceDef => Pawn.MilkDef();
-    protected virtual float fResourceAmount => Pawn.MilkAmount();
+    protected override int ResourceAmount => Pawn != null ? (int)Pawn.MilkAmount() : 0;
+    protected override ThingDef ResourceDef => Pawn?.MilkDef();
+    protected virtual float fResourceAmount => Pawn != null ? Pawn.MilkAmount() : 0f;
     public float breastfedAmount = 0f;
     public float maxFullness = 1f;
     /// <summary>挤奶产瓶小数累计（小乳排空 / yieldFactor 折损）；Floor 后余数入档。</summary>
@@ -523,7 +523,6 @@ public partial class CompMilkCumMilkable : CompMilkable
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             capacityAdaptationBySide ??= new Dictionary<string, float>();
-            // 旧档仅有标量 capacityAdaptation 时，留待首次池更新或 GetSideAdaptation 迁移
         }
         Scribe_Values.Look(ref gatherCarryover, "MilkCum.GatherCarryover", 0f);
         Scribe_Values.Look(ref pendingAddedNutritionCredit, "MilkCum.PendingAddedNutritionCredit", 0f);
@@ -1101,16 +1100,6 @@ public partial class CompMilkCumMilkable : CompMilkable
         if (MilkCumSettings.enableTissueAdaptation)
         {
             capacityAdaptationBySide ??= new Dictionary<string, float>();
-            // 旧档迁移：若字典为空而旧标量 > 0，按容量比例迁入各侧
-            if (capacityAdaptationBySide.Count == 0 && capacityAdaptation > 1e-4f && tickEntries.Count > 0)
-            {
-                for (int i = 0; i < tickEntries.Count; i++)
-                {
-                    string mk = tickEntries[i].Key;
-                    if (!string.IsNullOrEmpty(mk))
-                        capacityAdaptationBySide[mk] = capacityAdaptation * (tickEntries[i].Capacity / baseMax);
-                }
-            }
             float step = 60f / 60000f; // 每 60 tick = 0.001 游戏日
             float baseTheta = Mathf.Max(0f, MilkCumSettings.adaptationTheta);
             float baseOmega = Mathf.Max(0f, MilkCumSettings.adaptationOmega);

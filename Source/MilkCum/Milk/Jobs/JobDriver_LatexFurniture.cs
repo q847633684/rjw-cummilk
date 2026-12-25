@@ -194,7 +194,7 @@ public class JobDriver_DipMoldLatexSuit : JobDriver
         {
             if (Pool == null || Pool.fluidMode != PoolFluidMode.OrdinaryLatex) return;
             if (!Pool.TryConsumeFluid(Building_LatexPool.DipMoldLatexCost)) return;
-            ThingDef suitDef = DefDatabase<ThingDef>.GetNamedSilentFail("MilkCum_NanoSuit");
+            ThingDef suitDef = MilkCumDefOf.MilkCum_NanoSuit;
             if (suitDef == null) return;
             Thing suit = ThingMaker.MakeThing(suitDef);
             GenPlace.TryPlaceThing(suit, pawn.Position, pawn.Map, ThingPlaceMode.Near);

@@ -146,7 +146,7 @@ public static class MilkQualityHelper
         if (MilkCumSettings.enableMilkQuality && show != null && IsGood(show.milkQuality)
             && ModsConfig.RoyaltyActive && ingester?.royalty?.MostSeniorTitle != null)
         {
-            ThoughtDef royal = DefDatabase<ThoughtDef>.GetNamedSilentFail("MilkCum_RoyalFineDairy");
+            ThoughtDef royal = MilkCumDefOf.MilkCum_RoyalFineDairy;
             if (royal != null)
                 ingester.needs?.mood?.thoughts?.memories?.TryGainMemory(royal);
         }

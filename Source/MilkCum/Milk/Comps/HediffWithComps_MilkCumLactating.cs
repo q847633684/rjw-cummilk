@@ -11,6 +11,8 @@ using System.Collections.Generic;
 using System.Linq;
 using rjw;
 
+namespace MilkCum.Milk.Comps;
+
 public partial class HediffWithComps_MilkCumLactating : HediffWithComps
 {
 
@@ -28,7 +30,7 @@ public partial class HediffWithComps_MilkCumLactating : HediffWithComps
             try
             {
                 // 与 GetCurStage 同口径：不可挤奶类人走 vanilla 档
-                if (!pawn.IsMilkable() && pawn.RaceProps.Humanlike)
+                if (pawn == null || (!pawn.IsMilkable() && pawn.RaceProps.Humanlike))
                     return 0;
                 var comp = pawn.CompMilkCumMilkable();
                 int raw = GetStageIndex(this.Severity, (comp?.Fullness ?? 0f) >= Mathf.Max(0.01f, comp?.maxFullness ?? 1f));
@@ -53,7 +55,7 @@ public partial class HediffWithComps_MilkCumLactating : HediffWithComps
         }
         base.PostTick();
         // 放在 base 之后：本 tick 内 CompPostTick 可能改 Severity，收尾再钳制
-        if (!pawn.IsMilkable() && pawn.RaceProps.Humanlike && this.Severity > 1f)
+        if (pawn != null && !pawn.IsMilkable() && pawn.RaceProps.Humanlike && this.Severity > 1f)
             this.Severity = 0.9999f;
     }
     public override bool TryMergeWith(Hediff other)
@@ -129,5 +131,5 @@ public partial class HediffWithComps_MilkCumLactating : HediffWithComps
         }
         MilkCum.Milk.Helpers.LatexDualResonanceHelper.NotifyDualSympatheticLetdown(pawn, stimulusMult);
     }
-    public override bool Visible => pawn.IsMilkable() || pawn.RaceProps.Humanlike;
+    public override bool Visible => pawn != null && (pawn.IsMilkable() || pawn.RaceProps.Humanlike);
 }

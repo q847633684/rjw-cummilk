@@ -13,6 +13,8 @@ using System.Collections.Generic;
 using System.Linq;
 using rjw;
 
+namespace MilkCum.Milk.Comps;
+
 public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
 {
     static readonly List<BreastPoolEntry> LactatingPoolScratch = new(8);
@@ -96,8 +98,8 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
 
     /// <summary>是否为永久泌乳（基因或动物设置）：U 不下降；括号阶段名与悬停「剩余时间」均据此显示「永久」。</summary>
     public bool IsPermanentLactation =>
-        Pawn.genes?.HasActiveGene(MilkCumDefOf.MilkCum_Permanent_Lactation) == true
-        || (MilkCumSettings.femaleAnimalAdultAlwaysLactating && Pawn.IsAdultFemaleAnimalOfColony());
+        Pawn != null && (Pawn.genes?.HasActiveGene(MilkCumDefOf.MilkCum_Permanent_Lactation) == true
+        || (MilkCumSettings.femaleAnimalAdultAlwaysLactating && Pawn.IsAdultFemaleAnimalOfColony()));
 
     public override void CompExposeData()
     {
@@ -359,7 +361,7 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
 
     public override void CompPostTickInterval(ref float severityAdjustment, int delta)
     {
-        if (!Pawn.IsMilkable())
+        if (Pawn == null || !Pawn.IsMilkable())
         {
             base.CompPostTickInterval(ref severityAdjustment, delta);
             return;

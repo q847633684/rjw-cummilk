@@ -7,6 +7,8 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 
+namespace MilkCum.Milk.Comps;
+
 public partial class HediffComp_MilkCumLactating
 {
     /// <summary>回乳储备 U（游戏日）。规律有效排空时保持；停止排空后下降。</summary>
@@ -26,7 +28,7 @@ public partial class HediffComp_MilkCumLactating
     float severityBeforeLastMerge;
     float uBeforeLastMerge;
     bool drugInducedLactation;
-    bool drugLactationApplyBurden;
+    bool drugLactationApplyBurden = true;
     /// <summary>本轮药物泌乳记下的增益幅度；&lt;0 表示尚未按药写入，读设置。</summary>
     float drugLactationGainCapModPercent = -1f;
     /// <summary>BUG-09：产前初乳热身创建的短储备泌乳；分娩时重置为出生储备，不再叠加全额储备。</summary>
@@ -342,7 +344,7 @@ public partial class HediffComp_MilkCumLactating
         Scribe_Values.Look(ref drugLactationGainCapModPercent, "MilkCum.DrugLactationGainCapModPercent", -1f);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
-            if (weaningReserveDays <= 0f)
+            if (!reserveInitialized && weaningReserveDays <= 0f)
                 weaningReserveDays = Mathf.Max(0.01f, MilkCumSettings.baselineMilkDurationDays);
             if (lastGrantedReserve <= 0f)
                 lastGrantedReserve = weaningReserveDays;

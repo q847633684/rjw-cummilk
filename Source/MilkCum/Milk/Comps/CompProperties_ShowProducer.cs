@@ -113,8 +113,8 @@ public class CompShowProducer : ThingComp
 
         if (isNonMilkBodyFluid)
         {
-            ThoughtDef tOwner = DefDatabase<ThoughtDef>.GetNamedSilentFail("MilkCum_StrangerAteMyFluid") ?? MilkCumDefOf.MilkCum_StrangerAteMyProduct;
-            ThoughtDef tIngester = DefDatabase<ThoughtDef>.GetNamedSilentFail("MilkCum_AteStrangersFluid") ?? MilkCumDefOf.MilkCum_AteStrangersMilk;
+            ThoughtDef tOwner = MilkCumDefOf.MilkCum_StrangerAteMyFluid ?? MilkCumDefOf.MilkCum_StrangerAteMyProduct;
+            ThoughtDef tIngester = MilkCumDefOf.MilkCum_AteStrangersFluid ?? MilkCumDefOf.MilkCum_AteStrangersMilk;
             if (CanHaveSocialFoodThought(p) && tOwner != null)
                 p.needs.mood.thoughts.memories.TryGainMemory(tOwner, ingester);
             if (CanHaveSocialFoodThought(ingester) && tIngester != null)

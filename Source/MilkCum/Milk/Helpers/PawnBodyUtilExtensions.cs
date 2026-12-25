@@ -68,8 +68,8 @@ public static class PawnBodyUtilExtensions
         return true;
     }
 
-    public static HediffComp_MilkCumLactating LactatingHediffComp(this Pawn pawn) => pawn.health.hediffSet?.GetFirstHediffOfDef(HediffDefOf.Lactating)?.TryGetComp<HediffComp_MilkCumLactating>();
-    public static Hediff LactatingHediff(this Pawn pawn) => pawn.health.hediffSet?.GetFirstHediffOfDef(HediffDefOf.Lactating);
+    public static HediffComp_MilkCumLactating LactatingHediffComp(this Pawn pawn) => pawn?.health?.hediffSet?.GetFirstHediffOfDef(HediffDefOf.Lactating)?.TryGetComp<HediffComp_MilkCumLactating>();
+    public static Hediff LactatingHediff(this Pawn pawn) => pawn?.health?.hediffSet?.GetFirstHediffOfDef(HediffDefOf.Lactating);
     public static HediffWithComps_MilkCumLactating LactatingHediffWithComps(this Pawn pawn) => pawn.LactatingHediff() as HediffWithComps_MilkCumLactating;
 
     /// <summary>获取全局“胸部”身体部位（优先 Chest，避免把左右乳/乳头叶节点误当成全局胸部挂点）。无 Chest 时回退其他含 Breast 部位或 Torso。</summary>

@@ -264,7 +264,7 @@ public partial class CompMilkCumMilkable : CompMilkable
             pendingAddedNutritionCredit = 0f;
             return;
         }
-        var lact = Pawn.LactatingHediffComp();
+        var lact = Pawn?.LactatingHediffComp();
         if (lact == null)
         {
             pendingAddedNutritionCredit = 0f;
@@ -366,7 +366,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         float remainingPool = toDrain - drainedPool;
         if (remainingPool > DualMilkStoreMath.Epsilon)
         {
-            var lact = Pawn.LactatingHediffComp();
+            var lact = Pawn?.LactatingHediffComp();
             if (lact != null && lact.Charge > DualMilkStoreMath.Epsilon)
             {
                 bool nonFood = IsNonFoodMilk();

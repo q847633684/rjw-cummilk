@@ -12,6 +12,8 @@ using System.Linq;
 using rjw;
 using MilkCum.Compat;
 
+namespace MilkCum.Milk.Comps;
+
 public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
 {
 

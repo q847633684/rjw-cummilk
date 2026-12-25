@@ -948,8 +948,25 @@ public static class CatheterLinkUtility
     static void RebuildPawnIndex()
     {
         PawnById.Clear();
-        foreach (Pawn p in PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead)
+        List<Map> maps = Find.Maps;
+        if (maps != null)
         {
+            for (int m = 0; m < maps.Count; m++)
+            {
+                var pawns = maps[m]?.mapPawns?.AllPawns;
+                if (pawns == null) continue;
+                for (int i = 0; i < pawns.Count; i++)
+                {
+                    Pawn p = pawns[i];
+                    if (p != null) PawnById[p.thingIDNumber] = p;
+                }
+            }
+        }
+        List<Pawn> world = Find.WorldPawns?.AllPawnsAlive;
+        if (world == null) return;
+        for (int i = 0; i < world.Count; i++)
+        {
+            Pawn p = world[i];
             if (p != null) PawnById[p.thingIDNumber] = p;
         }
     }

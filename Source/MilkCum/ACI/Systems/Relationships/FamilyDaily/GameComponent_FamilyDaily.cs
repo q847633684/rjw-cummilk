@@ -120,9 +120,26 @@ public class GameComponent_FamilyDaily : GameComponent
     static Pawn FindPawn(int id)
     {
         if (id <= 0) return null;
-        foreach (Pawn p in PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead)
+        List<Map> maps = Find.Maps;
+        if (maps != null)
         {
-            if (p.thingIDNumber == id) return p;
+            for (int m = 0; m < maps.Count; m++)
+            {
+                var pawns = maps[m]?.mapPawns?.AllPawns;
+                if (pawns == null) continue;
+                for (int i = 0; i < pawns.Count; i++)
+                {
+                    Pawn p = pawns[i];
+                    if (p != null && p.thingIDNumber == id) return p;
+                }
+            }
+        }
+        List<Pawn> world = Find.WorldPawns?.AllPawnsAlive;
+        if (world == null) return null;
+        for (int i = 0; i < world.Count; i++)
+        {
+            Pawn p = world[i];
+            if (p != null && p.thingIDNumber == id) return p;
         }
         return null;
     }

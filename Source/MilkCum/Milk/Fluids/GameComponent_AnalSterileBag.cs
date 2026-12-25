@@ -137,13 +137,15 @@ public class GameComponent_AnalSterileBag : GameComponent
                 if (p?.thingIDNumber == thingId) return p;
             }
         }
-        foreach (Map map in Find.Maps)
+        List<Map> maps = Find.Maps;
+        if (maps == null) return null;
+        foreach (Map map in maps)
         {
-            var spawned = map?.mapPawns?.AllPawnsSpawned;
-            if (spawned == null) continue;
-            for (int i = 0; i < spawned.Count; i++)
+            var pawns = map?.mapPawns?.AllPawns;
+            if (pawns == null) continue;
+            for (int i = 0; i < pawns.Count; i++)
             {
-                Pawn p = spawned[i];
+                Pawn p = pawns[i];
                 if (p?.thingIDNumber == thingId) return p;
             }
         }

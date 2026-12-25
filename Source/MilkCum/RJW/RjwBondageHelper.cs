@@ -635,7 +635,7 @@ public static class RjwBondageHelper
 
         LeakLastTick[id] = now;
         ThingDef filthDef = sealHigh
-            ? (MilkCumDefOf.MilkCum_HumanMilkFilth ?? DefDatabase<ThingDef>.GetNamedSilentFail("MilkCum_HumanMilkFilth"))
+            ? MilkCumDefOf.MilkCum_HumanMilkFilth
             : (DefDatabase<ThingDef>.GetNamedSilentFail("FilthCum")
                 ?? DefDatabase<ThingDef>.GetNamedSilentFail("Filth_Cum")
                 ?? ThingDefOf.Filth_Vomit);

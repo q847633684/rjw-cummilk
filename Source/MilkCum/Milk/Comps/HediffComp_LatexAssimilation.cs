@@ -264,7 +264,7 @@ public static partial class LatexAssimilationSystem
             if (!_costConfigLoaded)
             {
                 _costConfigLoaded = true;
-                _costConfig = DefDatabase<LatexAssimilationCostDef>.GetNamedSilentFail("MilkCum_DefaultLatexAssimilationCosts");
+                _costConfig = MilkCumDefOf.MilkCum_DefaultLatexAssimilationCosts;
             }
             return _costConfig;
         }

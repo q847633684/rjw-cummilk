@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Data;
 using MilkCum.Milk.Fluids;
@@ -338,7 +339,7 @@ public static class BodyPortResolver
             case UnifiedBodyPort.Urethra:
                 return ap.TryGetComp<Comp_Catheter>() != null
                     || lp?.blocksUrethraWhenLocked == true
-                    || ap.def?.apparel?.layers?.Contains(DefDatabase<ApparelLayerDef>.GetNamedSilentFail("MilkCum_UrethralInsertable")) == true
+                    || (MilkCumDefOf.MilkCum_UrethralInsertable != null && ap.def?.apparel?.layers?.Contains(MilkCumDefOf.MilkCum_UrethralInsertable) == true)
                     || ap.def?.defName == "ChastityBelt"
                     || ap.def?.defName == "ChastityCage"
                     || ap.TryGetComp<Comp_PortableCumPump>() != null

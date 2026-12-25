@@ -773,7 +773,7 @@ public partial class CompMilkCumMilkable : CompMilkable
             // 束缚全面榨取梯度：多重拘束时给记忆；Masochist/Cumslut 反转档
             if (drained > 0f && MilkCum.RJW.RjwBondageHelper.IsHeavilyRestrained(milkedPawn))
             {
-                ThoughtDef bound = DefDatabase<ThoughtDef>.GetNamedSilentFail("MilkCum_BondageFullExtract");
+                ThoughtDef bound = MilkCumDefOf.MilkCum_BondageFullExtract;
                 if (bound != null)
                 {
                     var mem = (Thought_Memory)ThoughtMaker.MakeThought(bound);

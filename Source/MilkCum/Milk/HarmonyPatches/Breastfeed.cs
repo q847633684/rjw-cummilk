@@ -109,6 +109,7 @@ public static class Pawn_MindState_Patch
     [HarmonyPatch(nameof(Pawn_MindState.AutofeedSetting))]
     public static bool AutofeedSetting_Prefix(Pawn_MindState __instance, ref AutofeedMode __result, Pawn feeder)
     {
+        if (__instance?.pawn == null) return true;
         if (feeder == __instance.pawn) { __result = AutofeedMode.Never; return false; }
         if (!__instance.pawn.RaceProps.Humanlike && !__instance.pawn.IsAdult())
         {
@@ -125,6 +126,7 @@ public static class Pawn_MindState_Patch
     [HarmonyPatch(nameof(Pawn_MindState.SetAutofeeder))]
     public static bool SetAutofeeder_Prefix(Pawn_MindState __instance, Pawn feeder, AutofeedMode setting)
     {
+        if (feeder == null || __instance?.pawn == null) return true;
         if (feeder.AllowedToAutoBreastFeed(__instance.pawn))
         {
             if (setting == AutofeedMode.Childcare)

@@ -52,6 +52,7 @@ public class Comp_PortableBreastPump : ThingComp
     readonly List<string> drainedKeys = new();
     readonly Dictionary<string, float> drainedAmounts = new();
     readonly List<string> qualityKeyScratch = new(1);
+    readonly List<string> pendingMilkKeysScratch = new(4);
 
     public bool AutoPump => autoPump;
     public bool IsLockedPump => IsLockedPumpDef();
@@ -185,8 +186,12 @@ public class Comp_PortableBreastPump : ThingComp
         Pawn wearer = apparel.Wearer;
         if (wearer == null || wearer.Dead || !wearer.Spawned) return;
         pendingMilk ??= new Dictionary<string, float>();
-        foreach (string side in new List<string>(pendingMilk.Keys))
+        pendingMilkKeysScratch.Clear();
+        foreach (string side in pendingMilk.Keys)
+            pendingMilkKeysScratch.Add(side);
+        for (int i = 0; i < pendingMilkKeysScratch.Count; i++)
         {
+            string side = pendingMilkKeysScratch[i];
             float amount = pendingMilk[side];
             pendingMilk.Remove(side);
             EmitSide(wearer, side, amount);
@@ -476,7 +481,7 @@ public class Comp_PortableBreastPump : ThingComp
         }
         if (wearer.MapHeld != null)
         {
-            ThingDef filth = DefDatabase<ThingDef>.GetNamedSilentFail("MilkCum_HumanMilkFilth") ?? ThingDefOf.Filth_Dirt;
+            ThingDef filth = MilkCumDefOf.MilkCum_HumanMilkFilth ?? ThingDefOf.Filth_Dirt;
             try { FilthMaker.TryMakeFilth(wearer.PositionHeld, wearer.MapHeld, filth, 1); } catch { }
         }
     }

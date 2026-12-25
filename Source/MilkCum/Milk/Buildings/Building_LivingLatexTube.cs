@@ -570,7 +570,6 @@ public class Building_LivingLatexTube : Building_LatexOccupantPod, IProducerFlui
         return lineage switch
         {
             LivingLatexLineage.HumanMilk => MilkCumDefOf.MilkCum_HumanMilkFilth
-                ?? DefDatabase<ThingDef>.GetNamedSilentFail("MilkCum_HumanMilkFilth")
                 ?? ThingDefOf.Filth_Vomit,
             LivingLatexLineage.GirlCum => DefDatabase<ThingDef>.GetNamedSilentFail("FilthGirlCum")
                 ?? DefDatabase<ThingDef>.GetNamedSilentFail("Filth_GirlCum")

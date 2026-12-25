@@ -43,12 +43,13 @@ public class HediffComp_ItemSpawner : HediffComp
 
     bool TrySpawnItemOnce()
     {
-        var pawn = parent.pawn;
-        if (pawn.Map == null || pawn.Downed)
+        var pawn = parent?.pawn;
+        if (pawn == null || pawn.Map == null || pawn.Downed)
             return false;
         if (pawn.Faction != Faction.OfPlayer && !(pawn.IsPrisoner && pawn.Map.IsPlayerHome))
             return false;
         if (Props.PreventedByHediff != null &&
+            pawn.health?.hediffSet?.hediffs != null &&
             pawn.health.hediffSet.hediffs.Any(h => h.def == Props.PreventedByHediff))
             return false;
         if (Props.thingToSpawn == null)

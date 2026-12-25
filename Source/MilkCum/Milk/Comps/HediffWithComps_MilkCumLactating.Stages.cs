@@ -11,6 +11,8 @@ using System.Collections.Generic;
 using System.Linq;
 using rjw;
 
+namespace MilkCum.Milk.Comps;
+
 public partial class HediffWithComps_MilkCumLactating : HediffWithComps
 {
 
@@ -58,7 +60,7 @@ public partial class HediffWithComps_MilkCumLactating : HediffWithComps
             if (hediffStages == null || hediffStages.Length == 0)
                 return vanillaStage ?? (vanillaStage = new HediffStage { fertilityFactor = 0.05f });
             // 只读：Severity 钳制见 PostTick，避免 UI/信息卡 getter 写副作用
-            if (!pawn.IsMilkable() && pawn.RaceProps.Humanlike)
+            if (pawn == null || (!pawn.IsMilkable() && pawn.RaceProps.Humanlike))
                 return vanillaStage ?? (vanillaStage = new HediffStage { fertilityFactor = 0.05f });
             var comp = pawn.CompMilkCumMilkable();
             int raw = GetStageIndex(this.Severity, (comp?.Fullness ?? 0f) >= Mathf.Max(0.01f, comp?.maxFullness ?? 1f));

@@ -36,7 +36,7 @@ public class HediffComp_LeakCum : HediffComp
     public override void CompPostTickInterval(ref float severityAdjustment, int delta)
     {
         base.CompPostTickInterval(ref severityAdjustment, delta);
-        if (!parent.pawn.IsHashIntervalTick(CheckInterval, delta)) return;
+        if (parent?.pawn == null || !parent.pawn.IsHashIntervalTick(CheckInterval, delta)) return;
         parent.pawn.TryGetComp(out Comp_SealCum seal);
         bool sealedShut = seal != null
             ? seal.IsEffectivelySealed()

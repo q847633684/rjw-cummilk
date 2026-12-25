@@ -14,6 +14,7 @@ public static class MilkCumDefOf
     public static ThingDef MilkCum_AnimalMilkingStation;
     public static ThingDef MilkCum_PortableBreastPump;
     public static ThingDef MilkCum_NanoBodysuit;
+    public static ThingDef MilkCum_NanoSuit;
     public static ThingDef MilkCum_LivingLatex;
     public static HediffDef MilkCum_LivingLatexState;
     public static HediffDef MilkCum_LivingLatexLineage_HumanMilk;
@@ -153,6 +154,8 @@ public static class MilkCumDefOf
     public static ThingDef MilkCum_Catheter;
     public static ThingDef MilkCum_SterileBag;
     public static HediffDef MilkCum_NanoSuitWrapped;
+    public static ApparelLayerDef MilkCum_UrethralInsertable;
+    public static MilkCum.Milk.Defs.LatexAssimilationCostDef MilkCum_DefaultLatexAssimilationCosts;
     public static HediffDef MilkCum_NanoHoodMouth;
     public static HediffDef MilkCum_NanoHoodEars;
     public static ThoughtDef MilkCum_HadSexWhileLactating;
@@ -160,6 +163,17 @@ public static class MilkCumDefOf
     public static ThoughtDef MilkCum_PartnerAteMyProduct;
     public static ThoughtDef MilkCum_StrangerAteMyProduct;
     public static ThoughtDef MilkCum_AteStrangersMilk;
+    public static ThoughtDef MilkCum_StrangerAteMyFluid;
+    public static ThoughtDef MilkCum_AteStrangersFluid;
+    public static ThoughtDef MilkCum_ArmorEngorgeDiscomfort;
+    public static ThoughtDef MilkCum_MessyOverflowJoy;
+    public static ThoughtDef MilkCum_BreederFluidComfort;
+    public static ThoughtDef MilkCum_WetClothesShame;
+    public static ThoughtDef MilkCum_WetClothesExhibition;
+    public static ThoughtDef MilkCum_PartnerJealousSuckle;
+    public static ThoughtDef MilkCum_WarmMilkDrink;
+    public static ThoughtDef MilkCum_BondageFullExtract;
+    public static ThoughtDef MilkCum_RoyalFineDairy;
     public static ThoughtDef MilkCum_AllowedMilking;
     public static HediffDef MilkCum_Mastitis;
     public static HediffDef MilkCum_BreastsEngorged;

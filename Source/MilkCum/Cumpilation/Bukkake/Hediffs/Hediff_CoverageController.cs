@@ -30,7 +30,7 @@ public class Hediff_CoverageController : HediffWithComps
         base.TickInterval(delta);
 
         // For Performance: Only check every hour for reduction.
-        if (pawn.IsHashIntervalTick(60000 / 24, delta))
+        if (pawn != null && pawn.IsHashIntervalTick(60000 / 24, delta))
             CalculateSeverity();
     }
 

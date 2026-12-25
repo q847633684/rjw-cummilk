@@ -16,12 +16,12 @@ public static class EcoSocialHelper
         if (MilkCumSettings.apparelOverflowMode == MilkCumSettings.ApparelOverflowMode.WetClothes)
             TryWetClothesThought(pawn);
         else
-            TryGain(pawn, DefDatabase<ThoughtDef>.GetNamedSilentFail("MilkCum_ArmorEngorgeDiscomfort"));
+            TryGain(pawn, MilkCumDefOf.MilkCum_ArmorEngorgeDiscomfort);
 
         if (QuirksCompat.HasNamedQuirk(pawn, "Messy"))
-            TryGain(pawn, DefDatabase<ThoughtDef>.GetNamedSilentFail("MilkCum_MessyOverflowJoy"));
+            TryGain(pawn, MilkCumDefOf.MilkCum_MessyOverflowJoy);
         if (QuirksCompat.HasNamedQuirk(pawn, "Breeder") || QuirksCompat.HasNamedQuirk(pawn, "Cumslut"))
-            TryGain(pawn, DefDatabase<ThoughtDef>.GetNamedSilentFail("MilkCum_BreederFluidComfort"));
+            TryGain(pawn, MilkCumDefOf.MilkCum_BreederFluidComfort);
     }
 
     /// <summary>胸前遮盖时溢奶量倍率：湿衣模式吸收一部分（少落地）；无遮盖 1。</summary>
@@ -60,8 +60,8 @@ public static class EcoSocialHelper
     static void TryWetClothesThought(Pawn pawn)
     {
         if (!HasChestCovering(pawn)) return;
-        ThoughtDef shame = DefDatabase<ThoughtDef>.GetNamedSilentFail("MilkCum_WetClothesShame");
-        ThoughtDef exhibition = DefDatabase<ThoughtDef>.GetNamedSilentFail("MilkCum_WetClothesExhibition");
+        ThoughtDef shame = MilkCumDefOf.MilkCum_WetClothesShame;
+        ThoughtDef exhibition = MilkCumDefOf.MilkCum_WetClothesExhibition;
         if (QuirksCompat.HasNamedQuirk(pawn, "Messy") || QuirksCompat.HasNamedQuirk(pawn, "Exhibitionist"))
             TryGain(pawn, exhibition ?? shame);
         else
@@ -106,7 +106,7 @@ public static class EcoSocialHelper
         if (partner == null || partner == producer || !partner.Spawned || partner.Map != suckler.Map) return;
         if (!GenSight.LineOfSight(partner.Position, suckler.Position, suckler.Map))
             return;
-        ThoughtDef t = DefDatabase<ThoughtDef>.GetNamedSilentFail("MilkCum_PartnerJealousSuckle");
+        ThoughtDef t = MilkCumDefOf.MilkCum_PartnerJealousSuckle;
         if (t != null)
             partner.needs?.mood?.thoughts?.memories?.TryGainMemory(t, suckler);
     }
@@ -162,7 +162,7 @@ public static class EcoSocialHelper
         if (show == null || show.milkQuality < 0f) return;
         Room room = food.GetRoom();
         if (room != null && room.Temperature < 5f) return;
-        TryGain(ingester, DefDatabase<ThoughtDef>.GetNamedSilentFail("MilkCum_WarmMilkDrink"));
+        TryGain(ingester, MilkCumDefOf.MilkCum_WarmMilkDrink);
     }
 
     static void TryGain(Pawn p, ThoughtDef def)
