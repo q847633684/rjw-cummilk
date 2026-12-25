@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using LudeonTK;
 using MilkCum.ACI.Core.Utilities;
-using MilkCum.Milk.Helpers;
 using RimWorld;
 using Verse;
 
@@ -21,7 +20,7 @@ public static class SiblingBondDebug
     {
         if (p == null) return "null pawn";
         var sb = new System.Text.StringBuilder();
-        sb.AppendLine($"Adult: {p.IsAdult()}  Feature: {SiblingBondUtility.FeatureEnabled}");
+        sb.AppendLine($"AdultHumanlike: {SiblingBondUtility.IsAdultHumanlike(p)}  Feature: {SiblingBondUtility.FeatureEnabled}");
         if (!SiblingBondUtility.TryGetAdultSiblingPartner(p, out Pawn partner))
         {
             sb.AppendLine("Sibling partner: none");

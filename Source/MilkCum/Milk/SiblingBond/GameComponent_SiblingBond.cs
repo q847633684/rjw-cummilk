@@ -382,6 +382,19 @@ public class GameComponent_SiblingBond : GameComponent
         return true;
     }
 
+    void BackfillAdultSiblingPairs()
+    {
+        if (!SiblingBondUtility.FeatureEnabled) return;
+        foreach (Pawn pawn in _spawnedScratch.Values)
+        {
+            if (!SiblingBondUtility.TryGetAdultSiblingPartner(pawn, out Pawn partner)) continue;
+            if (pawn.thingIDNumber > partner.thingIDNumber) continue;
+            if (TryGet(pawn, partner, out _)) continue;
+            PairRecord rec = GetOrCreate(pawn, partner);
+            rec.pairStatus = SiblingBondStatus.Normal;
+        }
+    }
+
     void FillSpawnedPawnIndex()
     {
         _spawnedScratch.Clear();
@@ -394,8 +407,9 @@ public class GameComponent_SiblingBond : GameComponent
 
     void TickPairsLowFrequency()
     {
-        if (pairs.Count == 0) return;
         FillSpawnedPawnIndex();
+        BackfillAdultSiblingPairs();
+        if (pairs.Count == 0) return;
         Dictionary<int, Pawn> spawned = _spawnedScratch;
         for (int i = 0; i < pairs.Count; i++)
         {

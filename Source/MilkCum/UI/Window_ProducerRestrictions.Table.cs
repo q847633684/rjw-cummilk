@@ -420,9 +420,7 @@ public partial class Window_ProducerRestrictions
     bool CanShowCanBeFedCheckbox()
     {
         if (producer?.CompMilkCumMilkable()?.MilkSettings == null) return false;
-        DevelopmentalStage stage = producer.ageTracker?.CurLifeStage?.developmentalStage
-            ?? DevelopmentalStage.Adult;
-        if (stage != DevelopmentalStage.Adult) return true;
+        if (!producer.IsAdult()) return true;
         if (producer.RaceProps.Humanlike)
             return MilkCumSettings.humanlikeBreastfeed?.AllowBreastfeeding == true;
         if (producer.RaceProps.Animal)

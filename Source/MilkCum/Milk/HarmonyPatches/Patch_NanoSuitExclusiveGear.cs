@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using HarmonyLib;
 using MilkCum.Core;
@@ -30,6 +31,12 @@ public static class Patch_NanoSuitExclusiveGear_Wear
         if (Recipe_UpgradeWornLockedLatex.InInternalUpgradeWear) return true;
         Pawn pawn = __instance.pawn;
         Pawn actor = ResolveWearActor(pawn, newApparel, out bool forcedDress);
+
+        if (IsAdultOnlyApparel(newApparel.def) && pawn.RaceProps.Humanlike && !pawn.IsAdult())
+        {
+            Reject(pawn, actor, "MilkCum.WearTooYoung".Translate(pawn.LabelShort, newApparel.LabelCap));
+            return false;
+        }
 
         // 1. 产主 + 全息锁：只有产主本人
         if (AccessGate.IsProducerHololockedApparel(newApparel, out Pawn producer) && actor != producer)
@@ -192,6 +199,19 @@ public static class Patch_NanoSuitExclusiveGear_Wear
         Map map = wearer.MapHeld;
         if (map != null)
             GenPlace.TryPlaceThing(bag, wearer.PositionHeld, map, ThingPlaceMode.Near);
+    }
+
+    static bool IsAdultOnlyApparel(ThingDef def)
+    {
+        if (def?.apparel == null) return false;
+        // 原版衣服默认 developmentalStageFilter=Adult，不能按这个默认值拦普通衣物。
+        if (def.modContentPack == null
+            || !string.Equals(def.modContentPack.PackageId, "TianTian.MilkCum", StringComparison.OrdinalIgnoreCase))
+            return false;
+        DevelopmentalStage filter = def.apparel.developmentalStageFilter;
+        return filter.Has(DevelopmentalStage.Adult)
+            && !filter.Has(DevelopmentalStage.Child)
+            && !filter.Has(DevelopmentalStage.Baby);
     }
 
     static void Reject(Pawn wearer, Pawn actor, string text)

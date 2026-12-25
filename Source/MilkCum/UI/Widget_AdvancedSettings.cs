@@ -197,6 +197,11 @@ public class Widget_AdvancedSettings
         DrawMenuToggle(list, Lang.Misc, ref MilkCumSettings.showMiscOptions);
         SettingsUi.Checkbox(list, "MilkCum.ForceChineseKinshipLabels",
             ref MilkCumSettings.forceChineseKinshipLabels, "MilkCum.ForceChineseKinshipLabelsDesc");
+        SettingsUi.Slider(list, "MilkCum.AdultMinYears", ref MilkCumSettings.adultMinYears,
+            new FloatRange(MilkCumSettings.AdultMinYearsFloor, MilkCumSettings.AdultMinYearsCeil), 1f,
+            "MilkCum.AdultMinYearsDesc",
+            v => "MilkCum.AdultMinYears".Translate(Mathf.RoundToInt(v)));
+        MilkCumSettings.adultMinYears = MilkCumSettings.HumanlikeAdultMinYears;
         DrawFluidRecipeBlock(list);
     }
 

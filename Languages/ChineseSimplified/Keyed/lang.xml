@@ -624,6 +624,9 @@
     <!-- 中式精细家庭称谓 -->
     <MilkCum.ForceChineseKinshipLabels>强制启用中式家庭称谓</MilkCum.ForceChineseKinshipLabels>
     <MilkCum.ForceChineseKinshipLabelsDesc>开启后，即使游戏语言不是中文，社交卡亲属称谓也使用精细中文称呼。简体/繁体中文下会自动启用，无需勾选。</MilkCum.ForceChineseKinshipLabelsDesc>
+    <MilkCum.AdultMinYears>人形成年年龄：{0}</MilkCum.AdultMinYears>
+    <MilkCum.AdultMinYearsDesc>人形生物年龄达到此值才算成人。哺乳、挤奶、奶质、手术、穿孔、吸奶泵、同胞羁绊和授精都读这条线。动物和机械体仍用各自的婴儿年龄。标了仅成年可穿的衣服也按这条年龄检查。</MilkCum.AdultMinYearsDesc>
+    <MilkCum.WearTooYoung>{0} 还没到可以穿 {1} 的年龄。</MilkCum.WearTooYoung>
     <MilkCum.Kin.OlderBrother>哥哥</MilkCum.Kin.OlderBrother>
     <MilkCum.Kin.YoungerBrother>弟弟</MilkCum.Kin.YoungerBrother>
     <MilkCum.Kin.OlderSister>姐姐</MilkCum.Kin.OlderSister>

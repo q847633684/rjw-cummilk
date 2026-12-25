@@ -27,7 +27,7 @@ public static class SiblingBondUtility
     }
 
     public static bool IsAdultHumanlike(Pawn p)
-        => p != null && !p.Dead && !p.Destroyed && p.RaceProps.Humanlike && p.IsAdult()
+        => p != null && !p.Dead && !p.Destroyed && p.RaceProps.Humanlike
             && PawnHelper.IsValidForRomance(p);
 
     public static bool IsAdultSiblingRomancePair(Pawn a, Pawn b)

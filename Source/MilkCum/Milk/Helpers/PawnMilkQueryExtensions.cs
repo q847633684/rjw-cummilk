@@ -19,9 +19,7 @@ public static class PawnMilkQueryExtensions
         MilkSettings Make()
         {
             var ms = new MilkSettings();
-            DevelopmentalStage stage = pawn.ageTracker?.CurLifeStage?.developmentalStage
-                ?? DevelopmentalStage.Adult;
-            if (stage == DevelopmentalStage.Adult) ms.canBeFed = false;
+            if (pawn.IsAdult()) ms.canBeFed = false;
             return ms;
         }
         if (pawn.RaceProps?.Humanlike == true)

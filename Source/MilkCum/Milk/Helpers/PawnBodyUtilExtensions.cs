@@ -48,13 +48,13 @@ public static class PawnBodyUtilExtensions
 
     public static bool IsAdult(this Pawn pawn)
     {
-        if (pawn.ageTracker == null) { return true; }
-        if (pawn.RaceProps.Humanlike)
+        if (pawn?.RaceProps?.Humanlike == true)
         {
-            // BUG-04：原 `> Baby` 会把 Toddler/Child 误判为成人，导致儿童吃不到冻奶免疫等；
-            // 修正为仅 Adult 计为成人（婴儿/幼童/儿童均非成人）。
-            return (pawn.ageTracker.CurLifeStage?.developmentalStage ?? DevelopmentalStage.Adult) >= DevelopmentalStage.Adult;
+            // 人形跟全局成年线。少年阶段默认 developmentalStage=Adult，不能再当作成年门槛。
+            return pawn.ageTracker != null
+                && pawn.ageTracker.AgeBiologicalYearsFloat >= MilkCumSettings.HumanlikeAdultMinYears;
         }
+        if (pawn.ageTracker == null) { return true; }
         if (pawn.IsNormalAnimal())
         {
             return (pawn.ageTracker.CurLifeStage?.developmentalStage ?? DevelopmentalStage.Adult) > DevelopmentalStage.Baby

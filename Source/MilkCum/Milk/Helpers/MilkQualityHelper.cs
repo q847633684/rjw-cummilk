@@ -195,12 +195,12 @@ public static class MilkQualityHelper
         ingester.needs.mood.thoughts.memories.TryGainMemory(mem);
     }
 
-    /// <summary>婴儿/幼体不可食用已盖章的劣质奶制品。</summary>
+    /// <summary>未满全局成年线的人形不可食用已盖章的劣质奶制品。</summary>
     public static bool IsBabyBlockedByPoorMilk(Pawn consumer, Thing food)
     {
         if (!MilkCumSettings.enableMilkQuality || consumer == null || food == null) return false;
         if (!consumer.RaceProps.Humanlike) return false;
-        if (!consumer.DevelopmentalStage.Baby() && !consumer.DevelopmentalStage.Child()) return false;
+        if (consumer.IsAdult()) return false;
         return IsPoor(GetStampedQuality(food));
     }
 

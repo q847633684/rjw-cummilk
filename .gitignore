@@ -19,6 +19,9 @@ Versions/**/MilkCum*.xml
 Versions/**/Assemblies/*.xml
 Versions/**/Integrations/**/Assemblies/*.xml
 
+# 本机抽出的原版身体，不入库
+tools/_cache/
+
 # 误拷入的游戏/依赖程序集（只保留本 mod 的 MilkCum.*）
 Versions/**/Assemblies/0Harmony.dll
 Versions/**/Assemblies/Assembly-CSharp.dll

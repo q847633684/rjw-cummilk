@@ -17,7 +17,7 @@ public static class SemenInjectionHelper
 
     public static bool CanReceiveInjection(Pawn recipient)
     {
-        if (recipient == null || !recipient.IsAdult() || recipient.Dead) return false;
+        if (recipient == null || recipient.Dead || !RjwInseminationHelper.PassesRomanceAgeGate(recipient)) return false;
         try { return Genital_Helper.has_vagina(recipient); }
         catch { return false; }
     }
@@ -26,6 +26,7 @@ public static class SemenInjectionHelper
     {
         pregnant = false;
         if (!CanReceiveInjection(recipient) || sample == null) return false;
+        if (sample.donor != null && !RjwInseminationHelper.PassesRomanceAgeGate(sample.donor)) return false;
 
         Hediff cumf = CumflationUtility.GetOrCreateCumflationHediff(recipient);
         if (cumf != null)
@@ -54,7 +55,7 @@ public class IngestionOutcomeDoer_SemenInjection : IngestionOutcomeDoer
 {
     protected override void DoIngestionOutcomeSpecial(Pawn pawn, Thing ingested, int ingestedCount)
     {
-        if (pawn == null || ingested == null || !pawn.IsAdult()) return;
+        if (pawn == null || ingested == null || !RjwInseminationHelper.PassesRomanceAgeGate(pawn)) return;
         var donor = ingested.TryGetComp<Comp_DonorSemen>();
         if (donor == null) return;
         if (!SemenInjectionHelper.ApplyInjection(pawn, donor, null, out bool pregnant))

@@ -1,7 +1,7 @@
 using System.Reflection;
 using HarmonyLib;
+using MilkCum.Core;
 using MilkCum.Milk.Comps;
-using MilkCum.Milk.Helpers;
 using RimWorld;
 using Verse;
 
@@ -11,19 +11,21 @@ public static class RjwInseminationHelper
 {
     static MethodInfo _impregnate;
 
+    /// <summary>授精年龄门槛：生物年龄满全局成年线。供体死后样本仍可用，故不查存活。</summary>
+    public static bool PassesRomanceAgeGate(Pawn pawn)
+        => pawn?.ageTracker != null
+           && pawn.ageTracker.AgeBiologicalYearsFloat >= MilkCumSettings.HumanlikeAdultMinYears;
+
     public static bool TryInseminate(Pawn recipient, Comp_DonorSemen sample, Pawn medic = null)
     {
-        if (recipient == null || sample == null || !recipient.IsAdult()) return false;
+        if (recipient == null || sample == null || recipient.Dead || !PassesRomanceAgeGate(recipient)) return false;
         Pawn donor = sample.donor;
         if (donor == null)
         {
             Log.WarningOnce("[MilkCum] Donor insemination skipped: semen sample has no donor pawn.", 0x4D43494E);
             return false;
         }
-        bool donorAdult = donor.ageTracker != null
-            ? (donor.ageTracker.CurLifeStage?.developmentalStage ?? DevelopmentalStage.Adult) >= DevelopmentalStage.Adult
-            : donor.IsAdult();
-        if (!donorAdult) return false;
+        if (!PassesRomanceAgeGate(donor)) return false;
 
         float effVitality = sample.EffectiveVitality();
         if (effVitality <= 0.001f) return false;

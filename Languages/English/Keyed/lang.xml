@@ -624,6 +624,9 @@
     <!-- Chinese kinship labels (values stay Chinese; used when Simplified/Traditional active or force setting on) -->
     <MilkCum.ForceChineseKinshipLabels>Force Chinese kinship labels</MilkCum.ForceChineseKinshipLabels>
     <MilkCum.ForceChineseKinshipLabelsDesc>When on, social-card kinship uses refined Chinese terms even if the game language is not Chinese. Simplified/Traditional Chinese always enable this automatically.</MilkCum.ForceChineseKinshipLabelsDesc>
+    <MilkCum.AdultMinYears>Humanlike adult age: {0}</MilkCum.AdultMinYears>
+    <MilkCum.AdultMinYearsDesc>Humanlikes at or above this biological age count as adults for milking, nursing, milk quality, surgery, piercings, pumps, sibling bonds, and insemination. Animals and mechanoids still use their own baby-age settings. Apparel marked adult-only also uses this age.</MilkCum.AdultMinYearsDesc>
+    <MilkCum.WearTooYoung>{0} is too young to wear {1}.</MilkCum.WearTooYoung>
     <MilkCum.Kin.OlderBrother>哥哥</MilkCum.Kin.OlderBrother>
     <MilkCum.Kin.YoungerBrother>弟弟</MilkCum.Kin.YoungerBrother>
     <MilkCum.Kin.OlderSister>姐姐</MilkCum.Kin.OlderSister>

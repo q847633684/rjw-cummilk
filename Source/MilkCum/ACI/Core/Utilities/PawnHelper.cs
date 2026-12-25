@@ -93,7 +93,7 @@ public static class PawnHelper
         {
             return false;
         }
-        return pawn.ageTracker.AgeBiologicalYearsFloat >= GameConstants.Ages.AdultMinYears;
+        return pawn.ageTracker.AgeBiologicalYearsFloat >= MilkCum.Core.MilkCumSettings.HumanlikeAdultMinYears;
     }
 
     public static bool IsValidForRelationships(Pawn pawn)
