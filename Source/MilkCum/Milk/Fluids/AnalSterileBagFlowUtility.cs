@@ -1,5 +1,6 @@
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
+using MilkCum.RJW;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -55,7 +56,7 @@ public static class AnalSterileBagFlowUtility
                 }
             }
             else if (pawn.Map != null)
-                FilthMaker.TryMakeFilth(pawn.Position, pawn.Map, ThingDefOf.Filth_Dirt, 1);
+                FilthMaker.TryMakeFilth(pawn.Position, pawn.Map, RJWSexPartExtensions.ResolveLeakFilthDef(pawn, kind, src), 1);
         }
     }
 

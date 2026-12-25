@@ -896,9 +896,6 @@ public partial class CompMilkCumMilkable : CompMilkable
         if (actualProduced > 0f && basis > 0f && perUnit > 0f)
         {
             float foodCost = actualProduced * perUnit * basis;
-            // Mech 胸：仅高产（Severity≥0.75 或日产量偏高）加维护代价
-            if (HasMechBreastTrait() && IsMechHighYield())
-                foodCost *= 1.15f;
             float energyCost = foodCost * MilkCumSettings.nutritionToEnergyFactor;
             ApplyNeedDebit(foodCost, energyCost, dayScale, usePendingCredit: true);
         }
@@ -923,27 +920,6 @@ public partial class CompMilkCumMilkable : CompMilkable
             Pawn.needs.energy.CurLevel = Mathf.Max(0f, Pawn.needs.energy.CurLevel - energyCost);
             lastAppliedEnergyPerDay = energyCost * dayScale;
         }
-    }
-
-    bool HasMechBreastTrait()
-    {
-        var entries = OpBreastPoolEntries();
-        if (entries == null || entries.Count == 0) return false;
-        for (int i = 0; i < entries.Count; i++)
-        {
-            if (entries[i].ImmuneToMastitis && entries[i].AutoStopWithoutOverflow
-                && entries[i].MinQualityFloor >= 0.69f && entries[i].MaxQualityCap <= 0.91f)
-                return true;
-        }
-        return false;
-    }
-
-    /// <summary>机械胸高产维护：Severity≥0.75 或满度持续高压。</summary>
-    bool IsMechHighYield()
-    {
-        float sev = Pawn?.health?.hediffSet?.GetFirstHediffOfDef(HediffDefOf.Lactating)?.Severity ?? 0f;
-        if (sev >= 0.75f) return true;
-        return maxFullness > 1e-4f && Fullness >= maxFullness * 0.85f;
     }
 
     void ApplyNeedCredit(float foodRestore, float energyRestore, float dayScale)
@@ -982,7 +958,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         DepositOverflowFilth(overflowThisTick, applyWetShirt: true);
     }
 
-    /// <summary>溢奶落地污物（乳垫/吸收内裤/液压捕获）；<paramref name="applyWetShirt"/> 为 false 时不叠湿衣。</summary>
+    /// <summary>溢奶落地污物（乳垫/吸收内裤）；<paramref name="applyWetShirt"/> 为 false 时不叠湿衣。</summary>
     internal void DepositOverflowFilth(float overflowThisTick, bool applyWetShirt, IntVec3? filthAt = null)
         => DepositOverflowFilthAt(overflowThisTick, applyWetShirt, filthAt ?? Pawn.Position);
 
@@ -998,16 +974,6 @@ public partial class CompMilkCumMilkable : CompMilkable
         overflowThisTick = ApparelFluidHelper.AbsorbMilkOverflow(Pawn, overflowThisTick, lastTickOverflowLeakLeft, lastTickOverflowLeakRight);
         if (applyWetShirt && overflowThisTick > 0f)
             RealisticOverflowWetHelper.OnOverflow(this, overflowThisTick);
-        // Hydraulic + 便携泵/床边站：截留一部分溢奶为低质奶（&lt;污物回收约八成，默认 0.5）
-        float captureFrac = HydraulicOverflowCaptureFraction();
-        if (captureFrac > 0f)
-        {
-            float captured = overflowThisTick * captureFrac;
-            overflowThisTick -= captured;
-            // BUG-05：每 tick 捕获量远小于一瓶，直接 emit 会因不足整瓶被丢弃；累积到整瓶再产出。
-            overflowCapturedBuffer = Mathf.Min(overflowCapturedBuffer + captured, 25f);
-            TryEmitLowQualityOverflowMilk();
-        }
         if (overflowThisTick <= 0f) return;
         overflowAccumulator += overflowThisTick;
         var filthDef = !string.IsNullOrEmpty(MilkCumSettings.overflowFilthDefName)
@@ -1037,54 +1003,6 @@ public partial class CompMilkCumMilkable : CompMilkable
             }
         }
         overflowAccumulator = Mathf.Min(overflowAccumulator, PoolModelConstants.OverflowFilthThreshold * 2f);
-    }
-
-    /// <summary>穿便携泵或接床边站时，Hydraulic 溢漏截留比例（须低于污物回收约 0.8）。</summary>
-    float HydraulicOverflowCaptureFraction()
-    {
-        // OPT-02：复用条目缓冲，避免每 60 tick 新建 List。
-        auxPoolScratch ??= new List<BreastPoolEntry>(4);
-        Pawn?.GetBreastPoolEntries(auxPoolScratch);
-        if (auxPoolScratch.Count == 0) return 0f;
-        bool hydraulic = false;
-        for (int i = 0; i < auxPoolScratch.Count; i++)
-        {
-            if (auxPoolScratch[i].OverflowSensitivity >= 1.55f)
-            {
-                hydraulic = true;
-                break;
-            }
-        }
-        if (!hydraulic) return 0f;
-        bool pump = Comp_PortableBreastPump.GetWornBreastPump(Pawn) != null;
-        bool bedside = PortablePumpBedDrainHelper.HasActiveBedsideStation(Pawn);
-        if (!pump && !bedside) return 0f;
-        return 0.5f;
-    }
-
-    /// <summary>BUG-05：从捕获缓冲累积量产出低质溢奶瓶；不足整瓶的余量留在缓冲，避免每 tick 静默蒸发。</summary>
-    void TryEmitLowQualityOverflowMilk()
-    {
-        if (MilkBreastContainmentHelper.IsWornBreastPumpOff(Pawn)) return;
-        if (Pawn?.Map == null || overflowCapturedBuffer < 1f) return;
-        ThingDef milkDef = Pawn.MilkDef();
-        if (milkDef == null) return;
-        int count = Mathf.FloorToInt(overflowCapturedBuffer);
-        if (count <= 0) return;
-        overflowCapturedBuffer -= count;
-        Thing thing = ThingMaker.MakeThing(milkDef);
-        thing.stackCount = count;
-        if (thing.TryGetComp<CompShowProducer>() is CompShowProducer show)
-        {
-            if (Pawn.RaceProps.Humanlike)
-            {
-                show.producer = Pawn;
-                show.producerKind = Pawn.kindDef;
-            }
-            show.milkQuality = 0.35f;
-        }
-        if (!PortablePumpBedDrainHelper.TryRouteFromBed(Pawn, thing))
-            GenPlace.TryPlaceThing(thing, Pawn.Position, Pawn.Map, ThingPlaceMode.Near);
     }
 
     static void RemoveAllBreastsEngorged(Pawn pawn)

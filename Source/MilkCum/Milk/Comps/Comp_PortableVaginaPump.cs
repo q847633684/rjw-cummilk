@@ -27,16 +27,8 @@ public class Comp_PortableVaginaPump : Comp_PortableGenitalPumpBase
     static SexFluidDef GirlCumFluid =>
         _girlCum ??= DefDatabase<SexFluidDef>.GetNamedSilentFail("GirlCum");
 
-    int lastCumflationWearerId = -1;
-
     protected override string AutoScribeKey => "MilkCum.PortableVaginaPumpAuto";
     protected override string KeyPrefix => "MilkCum.PortableVaginaPump";
-
-    public override void PostExposeData()
-    {
-        base.PostExposeData();
-        Scribe_Values.Look(ref lastCumflationWearerId, "MilkCum.PortableVaginaPumpCumWearerId", -1);
-    }
 
     protected override float SampleFluid(Pawn wearer, out SexFluidDef primaryFluid)
     {
@@ -71,8 +63,6 @@ public class Comp_PortableVaginaPump : Comp_PortableGenitalPumpBase
     protected override void OnPumpRareTick(Pawn wearer, float hours, float health, float pumpWant)
     {
         if (wearer?.health?.hediffSet == null || pumpWant <= 0f) return;
-        if (wearer.thingIDNumber != lastCumflationWearerId)
-            lastCumflationWearerId = wearer.thingIDNumber;
 
         Hediff cumf = CumflationUtility.TryGetCumflationHediff(wearer);
         if (cumf == null || cumf.Severity <= 0f) return;

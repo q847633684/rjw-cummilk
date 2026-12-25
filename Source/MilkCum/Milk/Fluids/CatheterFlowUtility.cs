@@ -120,7 +120,7 @@ public static class CatheterFlowUtility
             try
             {
                 if (pawn.Map != null)
-                    FilthMaker.TryMakeFilth(pawn.Position, pawn.Map, ThingDefOf.Filth_Dirt, 1);
+                    FilthMaker.TryMakeFilth(pawn.Position, pawn.Map, RJWSexPartExtensions.ResolveLeakFilthDef(pawn, InfusedFluidKind.Urine, pawn), 1);
             }
             catch (System.Exception ex)
             {

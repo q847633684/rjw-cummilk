@@ -125,8 +125,6 @@ public partial class CompMilkCumMilkable : CompMilkable
     public float ShirtWetRight;
     /// <summary>满池溢出：累计溢出量，达到阈值时生成地面污物（不扣水位）。</summary>
     private float overflowAccumulator = 0f;
-    /// <summary>BUG-05：Hydraulic 溢奶捕获缓冲。每 tick 捕获量远小于一瓶，累积到整瓶再产出，避免静默蒸发。</summary>
-    private float overflowCapturedBuffer = 0f;
     /// <summary>关泵/密封罩内暂存（满后丢弃不外泄，叠胀痛）。</summary>
     private float breastContainmentBuffer;
     /// <summary>本 tick 溢奶湿衣分侧漏量（进水池累计后、垫截留前）；供 OnOverflow 分侧洇湿。</summary>
@@ -526,7 +524,6 @@ public partial class CompMilkCumMilkable : CompMilkable
         Scribe_Values.Look(ref ShirtWetLeft, "MilkCum.ShirtWetLeft", 0f);
         Scribe_Values.Look(ref ShirtWetRight, "MilkCum.ShirtWetRight", 0f);
         Scribe_Values.Look(ref overflowAccumulator, "PoolOverflowAccumulator", 0f);
-        Scribe_Values.Look(ref overflowCapturedBuffer, "MilkCum.OverflowCapturedBuffer", 0f);
         Scribe_Values.Look(ref breastContainmentBuffer, "MilkCum.BreastContainmentBuffer", 0f);
         Scribe_Values.Look(ref lastOverflowWalkCell, "MilkCum.LastOverflowWalkCell", IntVec3.Invalid);
         Scribe_Values.Look(ref lastGirlCumCoatWalkCell, "MilkCum.LastGirlCumCoatWalkCell", IntVec3.Invalid);

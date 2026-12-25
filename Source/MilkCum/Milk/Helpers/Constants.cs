@@ -49,8 +49,6 @@ public static class PoolModelConstants
     /// <summary>极小乳房（maxFullness&lt;1）「近满」比例：达到 maxFullness×本值即可 ActiveAndFull。</summary>
     public const float MilkReadyNearlyFullRatio = 0.95f;
 
-    /// <summary>流速弱同比参考 Severity（×容量系数 = 单侧参考容量）。标准 0.5×coeff → 单侧 ref；倍率 = √(cap/ref)，避免大乳流速/耗粮完全翻倍。</summary>
-    public const float ReferenceBreastSeverityForFlow = 0.5f;
     /// <summary>容量→流速弱同比倍率下限。</summary>
     public const float BreastSizeFlowScaleMin = 0.5f;
     /// <summary>容量→流速弱同比倍率上限（√4=2，再钳到此值防极端）。</summary>

@@ -47,7 +47,6 @@ public static class FluidPhysiologyUtility
         float painMoodMult = PainMoodMultiplier(partProgress);
 
         TryInfectionRolls(pawn, comp, dayFrac, riskMult);
-        ApplyFertilitySuppression(pawn, comp);
         TickTraitMoods(pawn, comp, severity, partProgress, fully: false, painMoodMult);
         TryCleanlinessPenalty(pawn, comp, dayFrac, riskMult);
     }
@@ -173,11 +172,6 @@ public static class FluidPhysiologyUtility
                 factor = Mathf.Min(factor, 0.9f); // 大剂量轻微稀释
         }
         return Mathf.Clamp(factor, 0.05f, 1f);
-    }
-
-    static void ApplyFertilitySuppression(Pawn pawn, HediffComp_FluidInfusion comp)
-    {
-        // 不再修改全局共享的 HediffStage.fertilityFactor（会污染全图同阶段小人），改由 GetFertilityFactor 按个体查询
     }
 
     static void TickTraitMoods(Pawn pawn, HediffComp_FluidInfusion comp, float severity, float partProgress, bool fully, float painMoodMult = 1f)

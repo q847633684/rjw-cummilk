@@ -21,7 +21,6 @@ public static class RJWBreastTypeProfile
         ["UdderBreasts"] = new BreastTraitProfile(
             clogGainMult: 0.55f,
             gatherSpeedMult: 1.2f),
-        ["HydraulicBreasts"] = BreastTraitProfile.Excluded,
         ["BionicBreasts"] = new BreastTraitProfile(
             immuneToMastitis: true,
             allowEngorgedHediff: false,
@@ -42,7 +41,6 @@ public static class RJWBreastTypeProfile
             stretchCapFactor: 1.5f),
         ["DemonBreasts"] = new BreastTraitProfile(
             lustCatalystMult: 1.6f),
-        ["MechBreasts"] = BreastTraitProfile.Excluded,
         ["ResinBreasts"] = new BreastTraitProfile(
             stretchCapFactor: 1.35f,
             clogGainMult: 0.75f),
@@ -162,18 +160,12 @@ public static class RJWBreastTypeProfile
             return Exact["ArchotechBreasts"];
         if (BreastTraitKeywordMath.Matches(defName, "Bionic"))
             return Exact["BionicBreasts"];
-        if (BreastTraitKeywordMath.Matches(defName, "Hydraulic"))
-            return Exact["HydraulicBreasts"];
         if (BreastTraitKeywordMath.Matches(defName, "Udder") || BreastTraitKeywordMath.Matches(defName, "CowBreast"))
             return Exact["UdderBreasts"];
         if (BreastTraitKeywordMath.Matches(defName, "Slime"))
             return Exact["SlimeBreasts"];
         if (BreastTraitKeywordMath.Matches(defName, "Demon"))
             return Exact["DemonBreasts"];
-        if (BreastTraitKeywordMath.Matches(defName, "MechBreast")
-            || BreastTraitKeywordMath.Matches(defName, "MechanoidBreast")
-            || BreastTraitKeywordMath.Matches(defName, "MechanicalBreast"))
-            return Exact["MechBreasts"];
         if (BreastTraitKeywordMath.Matches(defName, "ResinBreast")
             || BreastTraitKeywordMath.Matches(defName, "ResinousBreast"))
             return Exact["ResinBreasts"];

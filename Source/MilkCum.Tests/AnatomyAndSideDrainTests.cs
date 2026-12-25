@@ -77,10 +77,6 @@ public class AnatomyAndSideDrainTests
     [Fact]
     public void Batch4A_ChamberCaps_UterusCurve_HourlyRates_And_OneToOneToOne()
     {
-        Assert.Equal(100f, AnatomyRoutingMath.ComputeUterusCapacityMl(0f), 4);
-        Assert.Equal(5000f, AnatomyRoutingMath.ComputeUterusCapacityMl(1f), 4);
-        Assert.InRange(AnatomyRoutingMath.ComputeUterusCapacityMl(0.5f), 1300f, 1350f);
-
         Assert.Equal(40f, AnatomyRoutingMath.ComputeSharedChamberRemainingMl(100f, 40f, 20f), 4);
         Assert.Equal(0f, AnatomyRoutingMath.ComputeSharedChamberRemainingMl(100f, 80f, 50f), 4);
 

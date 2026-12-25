@@ -670,19 +670,6 @@ public static class FluidInfusionUtility
     public static bool IsPartFullyAssimilated(Pawn pawn, AccessGatePart part)
         => GetPartAssimilation(pawn, part) >= 0.999f;
 
-    static float GetLatexPartSeverity(Pawn pawn, HediffDef def)
-    {
-        if (pawn?.health?.hediffSet == null || def == null) return 0f;
-        float max = 0f;
-        List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
-        for (int i = 0; i < hediffs.Count; i++)
-        {
-            if (hediffs[i].def == def && hediffs[i].Severity > max)
-                max = hediffs[i].Severity;
-        }
-        return Mathf.Clamp01(max);
-    }
-
     static HediffComp_LatexAssimilation GetAssim(Pawn pawn)
     {
         if (pawn?.health?.hediffSet == null) return null;

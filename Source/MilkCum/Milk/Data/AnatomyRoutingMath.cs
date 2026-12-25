@@ -36,7 +36,6 @@ public static class AnatomyRoutingMath
 
     // Batch 4A：三腔室共享 XML mL 上限、1:1:1 同化、活性催化剂与 13.4/13.7 每小时流速常数
     public const float BladderMaxMl = 1000f;
-    public const float RectumComfortMl = 300f;
     public const float RectumMaxMl = 500f;
     public const float UterusNonPregnantMaxMl = 100f;
     public const float UterusPregnancyMaxMl = 5000f;
@@ -52,14 +51,6 @@ public static class AnatomyRoutingMath
     public const float LinkedAbsorbMlPerHour = 280f;
     public const float LinkedBedTransferMlPerHour = 400f;
     public const float LinkedBedAbsorbMlPerHour = 480f;
-
-    /// <summary>孕期子宫容积曲线：非孕 100 mL → 足月 5000 mL（平滑二次曲线）。</summary>
-    public static float ComputeUterusCapacityMl(float pregnancyProgress01)
-    {
-        if (pregnancyProgress01 <= 0f) return UterusNonPregnantMaxMl;
-        float p = pregnancyProgress01 > 1f ? 1f : pregnancyProgress01;
-        return UterusNonPregnantMaxMl + (UterusPregnancyMaxMl - UterusNonPregnantMaxMl) * p * p;
-    }
 
     /// <summary>三腔室共享上限：剩余容量 = 上限 - 本系统已占 - 其他系统(Cumpilation等)已占。</summary>
     public static float ComputeSharedChamberRemainingMl(float maxCapMl, float infusionMl, float otherSystemMl)
