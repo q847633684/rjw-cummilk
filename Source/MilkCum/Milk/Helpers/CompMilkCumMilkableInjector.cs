@@ -56,7 +56,7 @@ public static class CompMilkCumMilkableInjector
             milkDef = defaultMilkDef,
             milkAmount = 1,
             milkIntervalDays = 1,
-            milkFemaleOnly = false
+            milkFemaleOnly = !race.race.Humanlike
         });
     }
 

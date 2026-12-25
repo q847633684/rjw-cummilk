@@ -46,8 +46,6 @@ public static class MilkCumBootstrap
         if (MilkCumDefOf.MilkCum_MilkEntity != null)
             MilkCumDefOf.MilkCum_MilkEntity.giverClass = typeof(WorkGiver_MilkCumMilkEntity);
         HediffDefOf.Lactating.hediffClass = typeof(HediffWithComps_MilkCumLactating);
-        if (MilkCumDefOf.MilkCum_Prolactin_Tolerance != null)
-            MilkCumDefOf.MilkCum_Prolactin_Tolerance.hediffClass = typeof(Hediff_ProlactinTolerance);
         if (MilkCumDefOf.MilkCum_LactatingGain != null)
             MilkCumDefOf.MilkCum_LactatingGain.hediffClass = typeof(Hediff_LactatingGain);
 

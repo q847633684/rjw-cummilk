@@ -42,8 +42,8 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
     private float GetWorkTotal()
     {
         CompMilkCumMilkable comp = Target?.CompMilkCumMilkable();
-        if (comp == null)
-            return MilkCumSettings.milkingWorkTotalBase;
+        if (comp == null || comp.UseVanillaAnimalTrack)
+            return comp?.UseVanillaAnimalTrack == true ? 400f : MilkCumSettings.milkingWorkTotalBase;
         float milkAmt = Target.MilkAmount();
         float capMult = Mathf.Clamp(1f + MilkCumSettings.milkingCapacityFactor * (milkAmt - 1f), 0.5f, 2.5f);
         float fullMult = 0.5f + 0.5f * Mathf.Clamp01(comp.GetMilkingWorkSideFullnessRatio());
@@ -77,9 +77,12 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
                 yield return lead;
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch, true);
         }
-        this.FailOn(() => !MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(pawn, Target, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, out _));
-        foreach (Toil prep in MilkCum.Milk.Permissions.AccessExecutor.PreparePortToils(pawn, Target, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, this))
-            yield return prep;
+        if (Target?.CompMilkCumMilkable()?.UseVanillaAnimalTrack != true)
+        {
+            this.FailOn(() => !MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(pawn, Target, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, out _));
+            foreach (Toil prep in MilkCum.Milk.Permissions.AccessExecutor.PreparePortToils(pawn, Target, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, this))
+                yield return prep;
+        }
         yield return MakeMilkingWaitToil(isEntity, useMachineCell, wait);
     }
 

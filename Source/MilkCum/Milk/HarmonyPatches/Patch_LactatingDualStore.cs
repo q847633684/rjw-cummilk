@@ -25,13 +25,15 @@ public static class Patch_LactatingDualStore
     {
         if (__instance is not HediffComp_MilkCumLactating lact) return;
         var milk = lact.Pawn?.CompMilkCumMilkable();
-        if (milk == null) return;
+        if (milk == null || milk.UseVanillaAnimalTrack) return;
         if (!milk.HasSuckleSource())
         {
             __result = false;
             return;
         }
-        float min = lact.Props?.minChargeToActivate ?? 0.248f;
+        float baseMin = lact.Props?.minChargeToActivate ?? 0.248f;
+        float poolMaxNut = DualMilkStoreMath.ComputePoolNutrition(milk.maxFullness, MilkNutrition.PerPoolUnit(lact.Pawn), milk.IsNonFoodMilk());
+        float min = DualMilkStoreMath.ComputeDynamicSuckleMinNutrition(baseMin, poolMaxNut);
         __result = milk.TotalNutrition() + DualMilkStoreMath.Epsilon >= min;
     }
 }

@@ -62,7 +62,7 @@ internal partial class MilkCumSettings : ModSettings
         {
             namesToProducts.Add(pawnDef.defName, GetDefaultMilkProduct(pawnDef));
         }
-        compProperties.Set(namesToProducts[pawnDef.defName]);
+        compProperties.Set(namesToProducts[pawnDef.defName], pawnDef.race.Humanlike);
     }
 
     /// <summary>设计原则 3/4：默认产奶开关与奶量来自 Def（Humanlike/体型），不手写底层规则；实际开关由 namesToProducts + 设置决定。</summary>

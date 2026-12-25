@@ -397,9 +397,7 @@ public static class HediffComp_Chargeable_Patch
             }
             else
             {
-                float take = Mathf.Min(nutritionWanted, lactating.Charge);
-                lactating.DrainChargeNutrition(take);
-                drainedNutrition = take;
+                return true;
             }
             __result = Mathf.Min(desiredCharge, drainedNutrition * stackMult);
             return false;

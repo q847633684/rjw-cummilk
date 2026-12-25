@@ -1,11 +1,11 @@
-HEAD: 2c8cf7e4 | 更新时间: 2026-12-25 15:27
+HEAD: c6ca38e1 | 更新时间: 2026-12-26 01:25
 
 # rjw-cummilk 巡检状态（STATUS）
 
-- **基准 Commit（`origin/main`）**: `2c8cf7e4`（全栈审计 `15.1`–`15.11` 已提交，2026-12-25）
+- **基准 Commit（`origin/main`）**: `c6ca38e1`（工作区未提交：吸阴泵贴图统一与无 SAR 路径修复）
 - **上次 STATUS 基准**: `5e660114`（文档整理）
 - **巡检区间**: `5e660114..2c8cf7e4`（`15.1`–`15.11`）加上本轮未提交的 `14.3` 世代统一与 `15.12` / `15.13` 权限补口
-- **工作区**: `main` 相对 `origin/main` 有未提交代码与文档。本轮统一血统世代公式，并补上 Holokey 开锁的互锁与束臂拦截。`dotnet build Source/MilkCum.sln -c 1.7 -m:1` 零警告零错误。`dotnet test Source/MilkCum.Tests/MilkCum.Tests.csproj -c 1.7` 80 通过。日常仍用 RJW 1.6 程序集回退。未做游戏内验证。未提交。
+- **工作区**: `main` 相对 `origin/main` 有未提交代码与文档。本轮落地吸阴泵 SAR / 物品图 / 无 SAR 穿戴图，并修无 SAR 三泵路径劫持与 SAR `Vagina` 抬层。无 SAR 穿戴裆位按 SAR 阴道贴图加骨骼偏移重锚。`dotnet build Source/MilkCum.MilkCum.csproj -c 1.7` 零警告零错误。`dotnet test Source/MilkCum.Tests/MilkCum.Tests.csproj -c 1.7` 105 通过。日常仍用 RJW 1.6 程序集回退。未做游戏内验证。未提交。
 - **目标版本**: RimWorld 1.7（`net10.0` / Waylith），不做旧存档迁移，不引入重型框架
 - **RJW 引用策略**: 日常构建与实机测试继续用本机 **RJW 1.6 程序集回退** 编译；待附属模组普遍支持 RJW 1.7 后，再单独放入 RJW 1.7 DLL 并跑一次 `-p:RequireRjw17=true` 探路。
 - **验证状态**: 静态对照 `01` / `03` / `04` / `05` / `06`。`[~]` 表示代码已落地、待 Gemini 核验。本轮 `14.3`、`15.12`、`15.13` 尚未提交推送。`07` / `08` / `09` 是已完成施工记录。
@@ -20,7 +20,7 @@ HEAD: 2c8cf7e4 | 更新时间: 2026-12-25 15:27
 - `a6a2b1ae`：`ResolveWearActor` 回退本人；`IsKeyholderForPart` 同时核独立锁；列宽 `136`；便携泵 `byKeyholder`；`CompJewelryInstall` 开口/持钥；自动开泵避让已关胸部开口；喂食机转调 `BodyPortResolver.IsMouthBlocked`；`PairKey` 统一；`要点.md` 胸部叶节点口径。
 - `5e660114`：开发方案、记忆库、共用改代码规范与协同入口对齐。
 - `2c8cf7e4`：`15.1`–`15.11` 全栈审计修复。头套锁补键；读档仅在未初始化时补 U；去掉组织适应旧标量回填；导尿管与 FamilyDaily 查找改为地图 `AllPawns` 加世界 pawn；核心 Def 走 `MilkCumDefOf`；泌乳 Hediff 类归入 `MilkCum.Milk.Comps`。
-- 工作区未提交：`14.3` 世代公式统一到 `BloodlineGenerationMath`；`15.12` Holokey 开锁按持钥人拦互锁与束臂；`15.13` Holokey 右键收起/取下拦束臂。
+- 工作区未提交：`14.3` 世代公式统一到 `BloodlineGenerationMath`；`15.12` Holokey 开锁按持钥人拦互锁与束臂；`15.13` Holokey 右键收起/取下拦束臂。吸阴泵 `16.3`–`16.5` 已重画 SAR / 物品图 / 无 SAR 穿戴图；无 SAR 时三泵按各自目录挑图；SAR `Vagina` 罩子抬层。`dotnet build Source/MilkCum.MilkCum.csproj -c 1.7` 零警告。`dotnet test` 105 通过。未做游戏内验证。
 
 `01` 中已标 `[x]`：`10.9`、`10.12`、`11.1`、`11.2`、`12.8`、`12.9`、`12.10`、`14.1`、`14.4`。  
 `01` 中已标 `[~]`、待 Gemini 核验：`10.1`–`10.8`、`10.10`、`10.11`、`11.3`、`11.4`、`12.0`–`12.7`、`12.11`–`12.13`、`13.1`–`13.8`、`14.2`、`14.3`、`14.5`、`15.1`–`15.13`。

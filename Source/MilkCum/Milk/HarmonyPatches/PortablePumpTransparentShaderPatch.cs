@@ -154,8 +154,8 @@ public static class Patch_SizedApparel_PortablePumpHideNorth
 /// SAR 的 MakeApparelPartRenderNode 创建节点时同步一次，并将节点按弱引用登记到对应 part；
 /// 之后每当 SAR 的 SizedApparelBodyPart.UpdateOffsetsAndLayers 更新骨骼偏移或层级时，
 /// 立即同步所有关联的便携泵节点，既无每帧反射开销，也不存在首帧层级滞后。
-/// 阴茎/阴囊罩子额外把层级设为对应肉体部位层级 + CupLift：阴囊罩子叠在阴囊本体之上、阴茎本体之下，
-/// 阴茎罩子叠在阴茎本体之上。
+/// 阴茎/阴囊/阴道罩子额外把层级设为对应肉体部位层级 + CupLift：阴囊罩子叠在阴囊本体之上、阴茎本体之下，
+/// 阴茎罩子叠在阴茎本体之上，阴道罩子叠在阴道本体之上。
 /// </summary>
 public static class PortablePumpDrawSync
 {
@@ -384,7 +384,7 @@ public static class PortablePumpDrawSync
             return;
 
         string partName = _nodeRenderPartName.GetValue(node) as string;
-        bool lift = partName == "Penis" || partName == "Balls";
+        bool lift = partName == "Penis" || partName == "Balls" || partName == "Vagina";
         // defaultData 可能为 null（骨骼数据未就绪），对 null 拆箱为值类型会抛 NRE
         float? srcDefaultLayer = _fDefaultData?.GetValue(src) is DrawData.RotationalData defaultData
             ? defaultData.layer

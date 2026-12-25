@@ -107,13 +107,6 @@ public partial class Window_ProducerRestrictions
                 }
                 y = rowY + 24f;
             }
-            if (s.DeepReserveCapPoolEq > 0.01f)
-            {
-                float d01 = s.DeepReservePoolEq / s.DeepReserveCapPoolEq;
-                UiFlowLayout.DrawMiniBar(new Rect(inner.x, y, inner.width, 16f), d01, UiFlowLayout.DetailBlue,
-                    "MilkCum.UiDeepReserveLabel".Translate(), $"{s.DeepReservePoolEq * AnatomyRoutingMath.MilkBottleMl:0}/{s.DeepReserveCapPoolEq * AnatomyRoutingMath.MilkBottleMl:0} mL");
-                y += 22f;
-            }
             if (!s.BreastPhysicalSummary.NullOrEmpty())
             {
                 Text.Font = GameFont.Tiny;

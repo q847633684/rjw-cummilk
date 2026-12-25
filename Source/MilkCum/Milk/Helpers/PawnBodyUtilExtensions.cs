@@ -185,14 +185,21 @@ public static class PawnBodyUtilExtensions
         return pawn.Position.DistanceTo(other.Position);
     }
 
-    public static void Set(this CompProperties_Milkable comp, RaceMilkType value)
+    public static void Set(this CompProperties_Milkable comp, RaceMilkType value, bool isHumanlike = true)
     {
         comp.milkDef = value.milkTypeDefName.NullOrEmpty()
             ? null
             : DefDatabase<ThingDef>.GetNamedSilentFail(value.milkTypeDefName);
         comp.milkAmount = value.milkAmount;
-        comp.milkIntervalDays = 1;
-        comp.milkFemaleOnly = false;
+        if (isHumanlike)
+        {
+            comp.milkIntervalDays = 1;
+            comp.milkFemaleOnly = false;
+        }
+        else if (comp.milkIntervalDays <= 0)
+        {
+            comp.milkIntervalDays = 1;
+        }
     }
 
     public static CompMilkCumMilkable CompMilkCumMilkable(this ThingWithComps thing)

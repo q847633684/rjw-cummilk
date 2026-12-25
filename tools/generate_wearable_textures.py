@@ -211,6 +211,8 @@ def gen_machine() -> None:
 
 
 def main() -> None:
+    if "--force-legacy" not in __import__("sys").argv:
+        raise SystemExit("Refusing to overwrite formal pump art. Pass --force-legacy to run this legacy script.")
     gen_pump()
     gen_vag_plug()
     gen_pads()

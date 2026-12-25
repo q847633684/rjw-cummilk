@@ -40,6 +40,22 @@ public class WorkGiver_MilkCumMilk : WorkGiver_Milk
         spot = null;
         target = t as Pawn ?? t?.TryGetComp<CompEntityHolder>()?.HeldPawn;
         if (target == null) return false;
+        CompMilkCumMilkable animalComp = target.CompMilkCumMilkable();
+        if (animalComp != null && animalComp.UseVanillaAnimalTrack)
+        {
+            if (target == pawn
+                || target.IsForbiddenHeld(pawn)
+                || target.InAggroMentalState
+                || target.IsFormingCaravan()
+                || !target.CanCasuallyInteractNow(false, true)
+                || target.CurJob?.GetTarget(TargetIndex.A).Thing is Pawn)
+                return false;
+            if (!forced && !animalComp.ActiveAndFull)
+                return false;
+            if (forced && !animalComp.IsActiveNow)
+                return false;
+            return pawn.CanReserve(target, 1, -1, null, forced);
+        }
         bool entityHeld = target.IsEntity && target.IsOnHoldingPlatform;
         if (target == pawn
             || target.IsForbiddenHeld(pawn)

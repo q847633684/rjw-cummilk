@@ -104,9 +104,6 @@ public static class HarmonyPatchSelfCheck
                 AccessTools.Method(typeof(Need_Food), nameof(Need_Food.GetTipString)),
                 "Need_Food.GetTipString");
             CheckPatched(harmony,
-                AccessTools.PropertyGetter(typeof(Need_Food), nameof(Need_Food.MaxLevel)),
-                "Need_Food.MaxLevel");
-            CheckPatched(harmony,
                 AccessTools.PropertyGetter(typeof(Need_Food), nameof(Need_Food.PercentageThreshHungry)),
                 "Need_Food.PercentageThreshHungry");
             CheckPatched(harmony,

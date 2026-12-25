@@ -18,8 +18,18 @@ public partial class CompMilkCumMilkable : CompMilkable
     static readonly List<string> DrainQualityKeysScratch = new(1);
 
     protected Pawn Pawn => parent as Pawn;
-    /// <summary>产出周期已移除，挤奶间隔固定为 1 天（水池模型不依赖此值）。</summary>
-    protected override int GatherResourcesIntervalDays => 1;
+    /// <summary>
+    /// 普通动物分轨：非人形、非 Anomaly 实体，且当前未挂 Lactating（未手动催乳/未开雌性动物常开泌乳）时，
+    /// 走原版 CompMilkable 逻辑（保留各自 milkIntervalDays / CurLifeStage.milkable / milkFemaleOnly / 拦 Shambler）。
+    /// </summary>
+    public bool UseVanillaAnimalTrack
+        => Pawn != null
+           && !Pawn.RaceProps.Humanlike
+           && !Pawn.IsEntity
+           && !Pawn.IsLactating();
+    /// <summary>普通动物保留各自 milkIntervalDays；双池模式固定 1（不依赖此值）。</summary>
+    protected override int GatherResourcesIntervalDays
+        => UseVanillaAnimalTrack ? Mathf.Max(1, (props as CompProperties_Milkable)?.milkIntervalDays ?? 1) : 1;
     protected override int ResourceAmount => Pawn != null ? (int)Pawn.MilkAmount() : 0;
     protected override ThingDef ResourceDef => Pawn?.MilkDef();
     protected virtual float fResourceAmount => Pawn != null ? Pawn.MilkAmount() : 0f;
@@ -83,8 +93,8 @@ public partial class CompMilkCumMilkable : CompMilkable
         return ResourceDef;
     }
 
-    /// <summary>当前总奶量（0~maxFullness），双池时 = leftFullness + rightFullness；对外只读。</summary>
-    public new float Fullness => leftFullness + rightFullness;
+    /// <summary>当前总奶量（0~maxFullness），双池时 = leftFullness + rightFullness；普通动物轨返回基类 Fullness。</summary>
+    public new float Fullness => UseVanillaAnimalTrack ? base.Fullness : (leftFullness + rightFullness);
     public float LeftFullness => leftFullness;
     public float RightFullness => rightFullness;
     private MilkSettings milkSettings = null;
@@ -540,7 +550,6 @@ public partial class CompMilkCumMilkable : CompMilkable
             capacityAdaptationBySide ??= new Dictionary<string, float>();
         }
         Scribe_Values.Look(ref gatherCarryover, "MilkCum.GatherCarryover", 0f);
-        Scribe_Values.Look(ref pendingAddedNutritionCredit, "MilkCum.PendingAddedNutritionCredit", 0f);
         Scribe_Values.Look(ref lactationBirthTick, "MilkCum.LactationBirthTick", -1);
         Scribe_Values.Look(ref lactationParity, "MilkCum.LactationParity", 0);
         Scribe_Values.Look(ref lactationMultiplexYieldMult, "MilkCum.LactationMultiplexMult", 1f);
@@ -1006,11 +1015,20 @@ public partial class CompMilkCumMilkable : CompMilkable
         get
         {
             if (updateTick > Find.TickManager.TicksGame) { return cachedActive; }
-            if (parent.Faction == null || parent is not Pawn pawn || !parent.SpawnedOrAnyParentSpawned || !pawn.IsColonyPawn())
+            if (parent.Faction == null || parent is not Pawn pawn || !parent.SpawnedOrAnyParentSpawned || !pawn.IsColonyPawn()
+                || pawn.Dead || (ModsConfig.AnomalyActive && pawn.IsShambler))
             {
                 updateTick = Find.TickManager.TicksGame + 500;
                 cachedActive = false;
                 return false;
+            }
+            if (UseVanillaAnimalTrack)
+            {
+                cachedActive = pawn.IsMilkable()
+                    && (props as CompProperties_Milkable)?.milkDef != null
+                    && base.Active;
+                updateTick = Find.TickManager.TicksGame + 500;
+                return cachedActive;
             }
             activePoolScratch ??= new List<BreastPoolEntry>(4);
             pawn.GetBreastPoolEntries(activePoolScratch);
@@ -1030,20 +1048,32 @@ public partial class CompMilkCumMilkable : CompMilkable
         }
     }
 
+    internal bool IsActiveNow => Active;
+
     /// <summary>
-    /// 可挤判定（new：基类属性非 virtual）。大乳 Fullness≥1 整瓶就绪；极小乳房近满可挤。
+    /// 可挤判定（new：基类属性非 virtual）。普通动物轨看 base.Fullness≥1；大乳 Fullness≥1 整瓶就绪；极小乳房近满可挤。
     /// 经基类引用时依赖 SyncBaseFullness 编码。见 记忆库/要点.md。
     /// </summary>
-    public new bool ActiveAndFull => Active && IsMilkReadyToGather();
+    public new bool ActiveAndFull => Active && (UseVanillaAnimalTrack ? base.Fullness >= 1f : IsMilkReadyToGather());
 
-    /// <summary>压住基类按日增长 fullness。池水位由 CompTickInterval 维护。</summary>
+    /// <summary>普通动物走基类按日增长 fullness；双池模式压住基类，池水位由 CompTickInterval 维护。</summary>
     public override void CompTick()
     {
+        if (UseVanillaAnimalTrack)
+            base.CompTick();
     }
 
     public override void CompTickInterval(int delta)
     {
         if (parent is not Pawn p) return;
+        if (UseVanillaAnimalTrack)
+        {
+            if (p.IsHashIntervalTick(120, delta)
+                && p.SpawnedOrAnyParentSpawned && p.Faction != null && p.IsColonyPawn())
+                EnsureLactatingHediffFromConditions();
+            base.CompTickInterval(delta);
+            return;
+        }
 
         // 如厕泄精、淋浴清覆盖与奶污卫生与是否正在泌乳无关。
         if (p.IsHashIntervalTick(250, delta))

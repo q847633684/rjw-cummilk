@@ -59,24 +59,18 @@ public static class Need_Food_Patch
                     stomachBonus.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute));
             }
 
-            // 泌乳额外：常驻 / Charge 净 / 池净 三行，合计=真实掉饿
+            // 泌乳额外：单轨乳池净扣 / 回吸收
             if (pawn.IsLactating())
             {
                 FoodEnergyHelper.GetLactationHungerBreakdown(pawn,
-                    out float resident, out float chargeNet, out float poolNet, out float reabsorb, out bool dualFull);
+                    out _, out _, out float poolNet, out float reabsorb, out bool poolFull);
                 float fillOnce = FoodEnergyHelper.GetFillCycleNutritionEstimate(pawn);
                 string fillStr = fillOnce.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute);
-                float total = Mathf.Max(0f, resident + chargeNet + poolNet - reabsorb);
-                if (dualFull && total <= 1E-5f)
+                float total = Mathf.Max(0f, poolNet - reabsorb);
+                if (poolFull && total <= 1E-5f)
                     __result += "\n" + "MilkCum.FoodTipLactationCompactFull".Translate(fillStr);
                 else
                 {
-                    if (resident > 1E-5f)
-                        __result += "\n" + "MilkCum.FoodTipHungerResident".Translate(
-                            resident.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute));
-                    if (chargeNet > 1E-5f)
-                        __result += "\n" + "MilkCum.FoodTipHungerCharge".Translate(
-                            chargeNet.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute));
                     if (poolNet > 1E-5f)
                         __result += "\n" + "MilkCum.FoodTipHungerPool".Translate(
                             poolNet.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute));
@@ -96,17 +90,6 @@ public static class Need_Food_Patch
         {
             Log.Warning($"[MilkCum] Need_Food.GetTipString postfix: {ex.Message}");
         }
-    }
-
-    /// <summary>泌乳期胃容量按乳房基础可容纳营养动态扩容（O(1) 读缓存）。</summary>
-    [HarmonyPostfix]
-    [HarmonyPatch(nameof(Need_Food.MaxLevel), MethodType.Getter)]
-    public static void MaxLevel_Postfix(Need_Food __instance, ref float __result)
-    {
-        if (__instance?.pawn is not Pawn pawn) return;
-        var milkable = pawn.CompMilkCumMilkable();
-        if (milkable == null || milkable.LactationFoodMaxBonus <= 1E-4f) return;
-        __result += milkable.LactationFoodMaxBonus;
     }
 
     /// <summary>扩容后饥饿线钳到绝对值锚点，避免 MaxLevel 抬高后百分比饥饿线过晚触发。</summary>

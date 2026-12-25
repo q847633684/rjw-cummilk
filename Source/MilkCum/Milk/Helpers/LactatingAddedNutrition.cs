@@ -14,14 +14,12 @@ public static class LactatingAddedNutrition
     public static float ComputeEffective(HediffComp_MilkCumLactating lact, float vanillaBase)
     {
         if (lact?.Pawn == null) return 0f;
+        // 乳池唯一主库角色：关闭原版常驻扣粮，杜绝双扣与对冲。
+        if (lact.Pawn.IsMilkable() && lact.Pawn.CompMilkCumMilkable() is { UseVanillaAnimalTrack: false })
+            return 0f;
         float basis = FoodEnergyHelper.LactationExtraNutritionBasisFactor();
         if (basis <= DualMilkStoreMath.Epsilon) return 0f;
         if (PawnUtility.BodyResourceGrowthSpeed(lact.Pawn) <= 0f) return 0f;
-        var milk = lact.Pawn.CompMilkCumMilkable();
-        if (milk != null && milk.IsDualStoreFullForNutrition()) return 0f;
-        // 路线 A：上游深层储备（Charge）自身已满时立即停收原版常驻营养费，杜绝乳池慢产时无限漏水扣粮
-        float full = lact.Props?.fullChargeAmount ?? 1f;
-        if (lact.Charge >= full - 1e-4f) return 0f;
         return Mathf.Max(0f, vanillaBase) * basis;
     }
 

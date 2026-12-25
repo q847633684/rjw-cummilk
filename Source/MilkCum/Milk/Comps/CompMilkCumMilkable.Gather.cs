@@ -35,7 +35,7 @@ public partial class CompMilkCumMilkable : CompMilkable
     }
 
     /// <summary>
-    /// 双库统一取奶。wantIsNutrition=true 时 want 为营养（吸奶）；false 时为池当量（挤奶/泵）。
+    /// 统一取奶入口（乳池唯一主库）。wantIsNutrition=true 时 want 为营养（吸奶）；false 时为池当量（挤奶/泵）。
     /// 返回与 want 同单位的实得量。
     /// </summary>
     public float DrainDualStore(
@@ -55,129 +55,34 @@ public partial class CompMilkCumMilkable : CompMilkable
             BreastPoolExtensions.DiscoverBreasts(Pawn);
 
         var lact = Pawn.LactatingHediffComp();
-        float charge = lact?.Charge ?? 0f;
-        float pool = Fullness;
+        float availablePoolEq = Mathf.Max(0f, Fullness);
         float perUnit = MilkNutrition.PerPoolUnit(Pawn);
         bool nonFood = IsNonFoodMilk();
-        float availablePoolEq = DualMilkStoreMath.TotalPoolEquivalent(charge, pool, perUnit, nonFood);
         float fullnessBefore = availablePoolEq;
 
         float wantPoolEq = (wantIsNutrition && !nonFood && perUnit > DualMilkStoreMath.Epsilon)
             ? want / perUnit
             : want;
-        // 路线 A 停药粘滞封顶：限制单次最多可抽走当前库存比例，避免大 want 失效或婴儿小口喂被误扣
+        // 停药粘滞封顶：限制单次最多可抽走当前库存比例，避免大 want 失效或婴儿小口喂被误扣
         if (InPostDrugWithdrawalWindow)
             wantPoolEq = DualMilkStoreMath.CapDrainByWithdrawalStock(wantPoolEq, availablePoolEq, LactationPhysiologyMath.WithdrawalDrainEfficiency);
         if (wantPoolEq <= DualMilkStoreMath.Epsilon) return 0f;
 
         bool recordSession = countAsEmptying || recordSessionDrain;
-
-        // 路线 A 第一步：外部永远先从真实左右乳池抽（保持奶种归属与 SingleSideOnly 纯净）
-        var localKeys = drainedKeys ?? new List<string>(2);
-        float poolDrained = DrainForConsume(
-            wantPoolEq, localKeys, ignoreBreastLock: true, drainedAmounts,
+        float drainedPool = DrainForConsume(
+            wantPoolEq, drainedKeys, ignoreBreastLock: true, drainedAmounts,
             countAsEmptying: false, recordSessionDrain: recordSession, sideOptions: sideOptions);
 
-        // 路线 A 第二步：乳池不足时，仅向本次抽取的目标侧按需激增释放上游深层储备 Charge（零串侧）
-        float chargePoolEq = 0f;
-        float stillNeededPool = wantPoolEq - poolDrained;
-        if (stillNeededPool > DualMilkStoreMath.Epsilon && lact != null && lact.Charge > DualMilkStoreMath.Epsilon)
-        {
-            float nutNeed = (nonFood || perUnit <= DualMilkStoreMath.Epsilon) ? stillNeededPool : stillNeededPool * perUnit;
-            float chargeUsed = lact.DrainChargeNutrition(nutNeed);
-            chargePoolEq = (nonFood || perUnit <= DualMilkStoreMath.Epsilon) ? chargeUsed : chargeUsed / perUnit;
-            if (chargePoolEq > DualMilkStoreMath.Epsilon)
-            {
-                if (sideOptions.SingleSideOnly
-                    && TryPickMilkingPrimarySide(sideOptions, out string onlyKey, out _, out _)
-                    && !string.IsNullOrEmpty(onlyKey))
-                {
-                    RecordDrain(onlyKey, chargePoolEq, drainedKeys, drainedAmounts);
-                    if (recordSession) RecordSessionDrain(onlyKey, chargePoolEq);
-                }
-                else
-                {
-                    AttributeChargeDrainToTargetKeys(chargePoolEq, localKeys, drainedKeys, drainedAmounts, recordSession);
-                }
-            }
-        }
-
-        float effectivePool = chargePoolEq + poolDrained;
-        if (countAsEmptying && effectivePool > DualMilkStoreMath.Epsilon)
-            lact?.NotifyCountedDrain(effectivePool, fullnessBefore, maxFullness);
+        if (countAsEmptying && drainedPool > DualMilkStoreMath.Epsilon)
+            lact?.NotifyCountedDrain(drainedPool, fullnessBefore, maxFullness);
 
         if (wantIsNutrition)
         {
             if (nonFood || perUnit <= DualMilkStoreMath.Epsilon)
-                return Mathf.Min(want, effectivePool);
-            return Mathf.Min(want, effectivePool * perUnit);
+                return Mathf.Min(want, drainedPool);
+            return Mathf.Min(want, drainedPool * perUnit);
         }
-        return Mathf.Min(want, effectivePool);
-    }
-
-    void AttributeChargeDrainToTargetKeys(
-        float chargePoolEq,
-        List<string> targetKeys,
-        List<string> drainedKeys,
-        Dictionary<string, float> drainedAmounts,
-        bool recordSession)
-    {
-        if (targetKeys != null && targetKeys.Count > 0)
-        {
-            float share = chargePoolEq / targetKeys.Count;
-            for (int i = 0; i < targetKeys.Count; i++)
-            {
-                string key = targetKeys[i];
-                if (string.IsNullOrEmpty(key)) continue;
-                RecordDrain(key, share, drainedKeys, drainedAmounts);
-                if (recordSession) RecordSessionDrain(key, share);
-            }
-            return;
-        }
-        AttributeChargeDrainToSides(chargePoolEq, drainedKeys, drainedAmounts, recordSession);
-    }
-
-    void AttributeChargeDrainToSides(
-        float chargePoolEq,
-        List<string> drainedKeys,
-        Dictionary<string, float> drainedAmounts,
-        bool recordSession,
-        Dictionary<string, float> fullnessWeightSnapshot = null)
-    {
-        var entries = OpBreastPoolEntries();
-        if (entries == null || entries.Count == 0) return;
-        float weightSum = 0f;
-        for (int i = 0; i < entries.Count; i++)
-            weightSum += ChargeSideWeight(entries[i].Key, fullnessWeightSnapshot);
-        if (weightSum <= DualMilkStoreMath.Epsilon) return;
-        for (int i = 0; i < entries.Count; i++)
-        {
-            string key = entries[i].Key;
-            if (string.IsNullOrEmpty(key)) continue;
-            float w = ChargeSideWeight(key, fullnessWeightSnapshot) / weightSum;
-            float part = chargePoolEq * w;
-            if (part <= DualMilkStoreMath.Epsilon) continue;
-            if (drainedKeys != null && !drainedKeys.Contains(key))
-                drainedKeys.Add(key);
-            if (drainedAmounts != null)
-            {
-                if (drainedAmounts.TryGetValue(key, out float prev))
-                    drainedAmounts[key] = prev + part;
-                else
-                    drainedAmounts[key] = part;
-            }
-            if (recordSession)
-                RecordSessionDrain(key, part);
-        }
-    }
-
-    float ChargeSideWeight(string key, Dictionary<string, float> fullnessWeightSnapshot)
-    {
-        if (!string.IsNullOrEmpty(key)
-            && fullnessWeightSnapshot != null
-            && fullnessWeightSnapshot.TryGetValue(key, out float snap))
-            return Mathf.Max(0.01f, snap);
-        return Mathf.Max(0.01f, GetFullnessForKey(key));
+        return Mathf.Min(want, drainedPool);
     }
 
     /// <summary>刷新排奶时刻。fromWorkGather：工单挤奶同时记 lastWorkGatherTick；drainedKeys 非空时同步更新按侧记录。</summary>
@@ -662,6 +567,11 @@ public partial class CompMilkCumMilkable : CompMilkable
     /// </summary>
     new public void Gathered(Pawn doer)
     {
+        if (UseVanillaAnimalTrack)
+        {
+            base.Gathered(doer);
+            return;
+        }
         if (!Active)
         {
             Log.Error(string.Concat(doer, " gathered body resources while not Active: ", parent));

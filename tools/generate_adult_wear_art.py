@@ -392,6 +392,8 @@ def gen_fluid_wear() -> None:
 
 
 def main() -> None:
+    if "--force-legacy" not in __import__("sys").argv:
+        raise SystemExit("Refusing to overwrite formal pump art. Pass --force-legacy to run this legacy script.")
     gen_breast_pumps()
     gen_genital_pumps("PortableCumPump", "cum", "Things/Item/Apparel/PortableCumPump.png")
     gen_genital_pumps("PortableVaginaPump", "girl", "Things/Item/Apparel/PortableVaginaPump.png")

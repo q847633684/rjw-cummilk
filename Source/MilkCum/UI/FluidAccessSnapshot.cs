@@ -64,8 +64,6 @@ public sealed class FluidAccessSnapshot
 
     // === 新一代 UI ViewModel 字段（Batch 1–5 实时联动） ===
     public readonly List<BreastSideVm> BreastSides = new();
-    public float DeepReservePoolEq;
-    public float DeepReserveCapPoolEq;
     public bool IsPowerPumping;
     public bool HasUnhealedBreastPiercing;
 
@@ -1353,14 +1351,6 @@ public sealed class FluidAccessSnapshot
             s.HasUnhealedBreastPiercing = KcdPiercingFluidAccessHelper.HasUnhealedBreastPiercing(pawn);
             s.HasNanoBreastSupport = BreastPoolExtensions.HasNanoBreastSupport(pawn);
             s.BreastPhysicalSummary = BuildBreastPhysicalSummary(pawn, comp);
-
-            var lact = pawn.LactatingHediffComp();
-            float per = MilkNutrition.PerPoolUnit(pawn);
-            bool nonFood = comp.IsNonFoodMilk();
-            float charge = lact?.Charge ?? 0f;
-            float chargeCap = lact?.Props?.fullChargeAmount ?? 1f;
-            s.DeepReservePoolEq = (nonFood || per <= MilkCum.Milk.Data.DualMilkStoreMath.Epsilon) ? charge : charge / per;
-            s.DeepReserveCapPoolEq = (nonFood || per <= MilkCum.Milk.Data.DualMilkStoreMath.Epsilon) ? chargeCap : chargeCap / per;
 
             if (hasMastitisAny) { s.BreastAlertLevel = PartAlertLevel.Critical; s.BreastAlertTag = "MilkCum.UiAlertMastitis".Translate(); }
             else if (s.HasUnhealedBreastPiercing && breastForced) { s.BreastAlertLevel = PartAlertLevel.Warn; s.BreastAlertTag = "MilkCum.UiAlertPiercingPause".Translate(); }

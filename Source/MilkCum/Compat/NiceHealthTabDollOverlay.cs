@@ -268,7 +268,7 @@ static class NiceHealthTabDollOverlay
     static void DrawPump(Apparel pump, Rect chest)
     {
         if (pump?.def?.apparel == null) return;
-        int level = PortablePumpVisualHelper.BottleFillLevel(pump);
+        int level = PortablePumpVisualHelper.OrganSizeTier(pump);
         string worn = pump.def.apparel.wornGraphicPath;
         string path = PortablePumpVisualHelper.ResolvePumpGraphicPath(pump, worn, level);
         var tex = ContentFinder<Texture2D>.Get($"{path}_south", reportFailure: false);

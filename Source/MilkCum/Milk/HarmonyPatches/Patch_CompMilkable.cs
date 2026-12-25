@@ -70,7 +70,7 @@ public static class CompMilkable_Patch
     /// </summary>
     public static bool Gathered_Prefix(CompHasGatherableBodyResource __instance, Pawn doer)
     {
-        if (__instance is CompMilkCumMilkable eq)
+        if (__instance is CompMilkCumMilkable eq && !eq.UseVanillaAnimalTrack)
         {
             eq.Gathered(doer);
             return false;

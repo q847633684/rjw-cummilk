@@ -14,7 +14,7 @@ public static class FoodEnergyHelper
         return Mathf.Clamp(MilkCumSettings.lactationExtraNutritionBasis, 0, 300) / 150f;
     }
 
-    /// <summary>常驻 / Charge 净扣 / 池净扣 三行明细（人形）；合计=真实掉饿。</summary>
+    /// <summary>单轨泌乳耗粮明细（乳池净扣 / 回吸收）；合计 = 真实掉饿。</summary>
     public static void GetLactationHungerBreakdown(
         Pawn pawn,
         out float residentPerDay,
@@ -30,11 +30,8 @@ public static class FoodEnergyHelper
         dualFull = false;
         if (pawn == null) return;
         var milkable = pawn.CompMilkCumMilkable();
-        var comp = pawn.LactatingHediffComp();
-        if (milkable == null || comp == null) return;
-        dualFull = milkable.IsDualStoreFullForNutrition();
-        residentPerDay = LactatingAddedNutrition.GetEffectivePerDay(comp);
-        chargeNetPerDay = Mathf.Max(0f, milkable.LastAppliedChargeNutritionPerDay);
+        if (milkable == null) return;
+        dualFull = milkable.IsPoolFullForNutrition();
         if (milkable.LastNutritionSettleTick >= 0)
         {
             poolNetPerDay = Mathf.Max(0f, milkable.LastAppliedNutritionPerDay);
@@ -54,16 +51,13 @@ public static class FoodEnergyHelper
         return Mathf.Max(0f, resident + charge + pool - reabsorb);
     }
 
-    /// <summary>挤空再灌满一整池+满 Charge 的约计营养。</summary>
+    /// <summary>挤空再灌满一整池的约计营养。</summary>
     public static float GetFillCycleNutritionEstimate(Pawn pawn)
     {
         var milkable = pawn?.CompMilkCumMilkable();
         if (milkable == null) return 0f;
         float basis = LactationExtraNutritionBasisFactor();
-        float poolPart = Mathf.Max(0f, milkable.maxFullness) * MilkNutrition.PerPoolUnit(pawn) * basis;
-        var lact = pawn.LactatingHediffComp();
-        float chargePart = (lact?.Props?.fullChargeAmount ?? 1f) * basis;
-        return poolPart + chargePart;
+        return Mathf.Max(0f, milkable.maxFullness) * MilkNutrition.PerPoolUnit(pawn) * basis;
     }
 
     public static bool IsHungryOrLowEnergy(this Pawn pawn)

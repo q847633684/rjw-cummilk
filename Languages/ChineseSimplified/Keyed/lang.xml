@@ -530,14 +530,12 @@
     <MilkCum.TipFlow>流速：{0} / 天</MilkCum.TipFlow>
     <MilkCum.TipFlowFull>流速：0（池满）</MilkCum.TipFlowFull>
     <MilkCum.TipFlowFullReabsorb>流速：0（池满）· 回缩 +{0}/天</MilkCum.TipFlowFullReabsorb>
-    <MilkCum.TipHungerFull>耗粮：0（双库皆满）· 满库约 {0} 营养</MilkCum.TipHungerFull>
+    <MilkCum.TipHungerFull>耗粮：0（池满）· 满池约 {0} 营养</MilkCum.TipHungerFull>
     <MilkCum.TipHungerFillOnly>满库约 {0} 营养</MilkCum.TipHungerFillOnly>
-    <MilkCum.TipHungerResident>耗粮（常驻）：−{0}/天</MilkCum.TipHungerResident>
-    <MilkCum.TipHungerCharge>耗粮（Charge 净）：−{0}/天</MilkCum.TipHungerCharge>
     <MilkCum.TipHungerPool>耗粮（池净）：−{0}/天</MilkCum.TipHungerPool>
     <MilkCum.TipHungerReabsorb>回缩：+{0}/天</MilkCum.TipHungerReabsorb>
     <MilkCum.TipHungerTotal>耗粮合计：−{0}/天 · 满库约 {1} 营养</MilkCum.TipHungerTotal>
-    <MilkCum.TipDualStore>乳池：{1} ｜ 深层储备：{0}（合计营养 {2}）</MilkCum.TipDualStore>
+    <MilkCum.TipDualStore>乳池：{0}（营养 {1}）</MilkCum.TipDualStore>
     <MilkCum.TipDualStoreMech>乳池：{0}</MilkCum.TipDualStoreMech>
     <MilkCum.TipCycle>周期：{0}</MilkCum.TipCycle>
     <MilkCum.TipCycleDose>周期：{0} · ≈{1} 剂</MilkCum.TipCycleDose>
@@ -569,14 +567,13 @@
     <MilkCum.TipModGonadz>雌激素</MilkCum.TipModGonadz>
     <MilkCum.TipModEnvironment>环境</MilkCum.TipModEnvironment>
     <MilkCum.TipModItem>{0}×{1}</MilkCum.TipModItem>
-    <MilkCum.FoodTipLactationCompactFull>泌乳耗粮 0（双库皆满）· 满库约 {0} 营养</MilkCum.FoodTipLactationCompactFull>
+    <MilkCum.FoodTipLactationCompactFull>泌乳耗粮 0（池满）· 满池约 {0} 营养</MilkCum.FoodTipLactationCompactFull>
     <MilkCum.FoodTipLactationCompactIdle>泌乳 · 满库约 {0} 营养</MilkCum.FoodTipLactationCompactIdle>
     <MilkCum.FoodTipLactationReabsorbShort>回缩 +{0}/天</MilkCum.FoodTipLactationReabsorbShort>
-    <MilkCum.FoodTipHungerResident>泌乳常驻：−{0}/天</MilkCum.FoodTipHungerResident>
-    <MilkCum.FoodTipHungerCharge>泌乳 Charge 净：−{0}/天</MilkCum.FoodTipHungerCharge>
     <MilkCum.FoodTipHungerPool>泌乳池净：−{0}/天</MilkCum.FoodTipHungerPool>
     <MilkCum.FoodTipHungerTotal>泌乳耗粮合计：−{0}/天 · 满库约 {1} 营养</MilkCum.FoodTipHungerTotal>
     <MilkCum.FoodTipLactationStomachBonus>泌乳胃容量: +{0}</MilkCum.FoodTipLactationStomachBonus>
+    <MilkCum.StatPartLactationMaxNutrition>泌乳胃容量扩容</MilkCum.StatPartLactationMaxNutrition>
     <MilkCum.AbsorptionDelayRemaining>剩余时间：{0}</MilkCum.AbsorptionDelayRemaining>
     <MilkCum.AbsorptionDelayMinutes>{0} 分钟</MilkCum.AbsorptionDelayMinutes>
     <MilkCum.AbsorptionDelayHours>{0} 小时</MilkCum.AbsorptionDelayHours>
@@ -1233,7 +1230,6 @@
   <MilkCum.UiPowerPumpingBadge>追奶中</MilkCum.UiPowerPumpingBadge>
   <MilkCum.UiCatalystTip>吸收满 10 mL 精液或潮吹液激活：同化速率 +15%（12h）</MilkCum.UiCatalystTip>
   <MilkCum.UiSiblingCatchup>⇄ 同步:{0}</MilkCum.UiSiblingCatchup>
-  <MilkCum.UiDeepReserveLabel>深层储备</MilkCum.UiDeepReserveLabel>
   <MilkCum.UiPregnantCap>孕期扩容</MilkCum.UiPregnantCap>
   <MilkCum.UiTestisVitality>精子活力：{0}</MilkCum.UiTestisVitality>
   <MilkCum.UiVaginalPlugWear>佩戴阴道塞</MilkCum.UiVaginalPlugWear>

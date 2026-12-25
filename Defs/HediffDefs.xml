@@ -1,5 +1,4 @@
 <Defs>
-    <!-- hediffClass 在 Init() 中设为 Hediff_ProlactinTolerance，避免 Def 加载时程序集未就绪导致 type 为 null -->
     <HediffDef>
         <defName>MilkCum_Prolactin_Tolerance</defName>
         <hediffClass>HediffWithComps</hediffClass>
@@ -11,6 +10,7 @@
         <comps>
             <li Class="HediffCompProperties_SeverityPerDay">
                 <severityPerDay>-0.015</severityPerDay>
+                <showDaysToRecover>true</showDaysToRecover>
             </li>
             <li Class="HediffCompProperties_DrugEffectFactor">
                 <chemical>MilkCum_Prolactin_Chemical</chemical>
