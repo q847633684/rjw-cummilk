@@ -155,30 +155,25 @@ public static class AccessGate
     {
         if (actor == null || target == null) return false;
         if (LatexAssimilationSystem.CanProducerRemoteControl(actor, target)) return true;
+        bool matchedAny = false;
         Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(target);
         if (nano?.Suit != null && IsGearLocked(nano.Suit))
-            return HoldsLockedGearKey(actor, nano.Suit);
-        if (target.apparel?.WornApparel == null) return false;
-        var worn = target.apparel.WornApparel;
-        if (part == AccessGatePart.None)
         {
-            bool any = false;
-            for (int i = 0; i < worn.Count; i++)
-            {
-                Apparel a = worn[i];
-                if (!IsGearLocked(a)) continue;
-                any = true;
-                if (!RjwBondageHelper.HasMatchingHolokey(actor, a)) return false;
-            }
-            return any;
+            if (!HoldsLockedGearKey(actor, nano.Suit)) return false;
+            matchedAny = true;
         }
+        var worn = target.apparel?.WornApparel;
+        if (worn == null) return matchedAny;
         for (int i = 0; i < worn.Count; i++)
         {
             Apparel a = worn[i];
-            if (!GearBelongsToPart(a, part)) continue;
-            if (HoldsLockedGearKey(actor, a)) return true;
+            if (a == null || (nano?.Suit != null && a == nano.Suit)) continue;
+            if (part != AccessGatePart.None && !GearBelongsToPart(a, part)) continue;
+            if (!IsGearLocked(a)) continue;
+            if (!RjwBondageHelper.HasMatchingHolokey(actor, a)) return false;
+            matchedAny = true;
         }
-        return false;
+        return matchedAny;
     }
 
     /// <summary>独立装备属于哪个部位。</summary>

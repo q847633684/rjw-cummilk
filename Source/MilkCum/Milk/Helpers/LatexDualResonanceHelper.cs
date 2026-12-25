@@ -52,13 +52,7 @@ public class GameComponent_LatexResonancePool : GameComponent
     }
 
     static long PairKey(Pawn a, Pawn b)
-    {
-        int idA = a.thingIDNumber;
-        int idB = b.thingIDNumber;
-        int lo = idA < idB ? idA : idB;
-        int hi = idA < idB ? idB : idA;
-        return ((long)lo << 32) | (uint)hi;
-    }
+        => MilkCum.Milk.SiblingBond.SiblingBondUtility.GetPairKey(a, b);
 
     public void DepositFluidNutrition(Pawn pawn, float nutrition)
     {

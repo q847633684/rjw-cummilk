@@ -135,8 +135,7 @@ public static class Patch_NanoSuitExclusiveGear_Wear
         forcedDress = false;
         Job wj = wearer.CurJob;
         if (wj != null && wj.def == JobDefOf.Wear && wj.targetA.Thing == apparel)
-            // 11.2 修复：未知穿戴来源返回 null，不再默认为 wearer 本人以防绕过锁具剥离。
-        return null;
+            return wearer;
 
         Map map = wearer.MapHeld;
         if (map != null && JobDefOf.ForceTargetWear != null)

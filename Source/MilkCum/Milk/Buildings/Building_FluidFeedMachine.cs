@@ -332,31 +332,9 @@ public class Building_FluidFeedMachine : Building, IProducerFluidTank
         currentProducerKind = null;
     }
 
-    /// <summary>True if the pawn is wearing a hood/mask that blocks normal oral eating (nano locked hood, kitten masks, lockable oral blockers, or RJW oral blockers).</summary>
+    /// <summary>True if the pawn is wearing a hood/mask that blocks normal oral eating (delegated to BodyPortResolver).</summary>
     public static bool IsMouthBlockedByApparel(Pawn pawn)
-    {
-        List<Apparel> worn = pawn?.apparel?.WornApparel;
-        if (worn == null) return false;
-
-        if (!NanoBodysuitUtility.CanQueryMouth(pawn)) return true;
-
-        for (int i = 0; i < worn.Count; i++)
-        {
-            Apparel ap = worn[i];
-            if (ap == null) continue;
-            string dn = ap.def?.defName;
-            if (dn == "LL_LivingLatexKittenMask" || dn == "LL_TransparentLivingLatexKittenMask")
-                return true;
-
-            Comp_LockableApparel lockComp = ap.TryGetComp<Comp_LockableApparel>();
-            if (lockComp != null && lockComp.IsLocked && lockComp.LockProps.blocksOralWhenLocked)
-                return true;
-
-            if (ap.def is bondage_gear_def bgd && bgd.blocks_oral)
-                return true;
-        }
-        return false;
-    }
+        => MilkCum.Milk.Permissions.BodyPortResolver.IsMouthBlocked(pawn, out _);
 
     protected override void DrawAt(Vector3 drawLoc, bool flip = false)
     {

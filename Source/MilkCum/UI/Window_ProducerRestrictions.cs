@@ -300,6 +300,10 @@ public partial class Window_ProducerRestrictions : Window
         comp = producer.CompMilkCumMilkable();
         comp?.EnsureAllowedLists();
         wearFocusThingId = -1;
+        scrollPos = Vector2.zero;
+        leftDetailScroll = Vector2.zero;
+        rightDetailScroll = Vector2.zero;
+        wearScroll = Vector2.zero;
         RebuildFilterChips();
         InvalidateSnapshot();
         InvalidateRows();

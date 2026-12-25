@@ -30,12 +30,12 @@ public class JobGiver_PumpAutonomy : ThinkNode_JobGiver
             if (noExternal)
             {
                 if (breastComp.AutoPump)
-                    breastComp.SetAutoPump(false);
+                    breastComp.SetAutoPump(false, byKeyholder: false);
             }
             else if (fullness >= 0.80f && !breastComp.AutoPump)
-                breastComp.SetAutoPump(true);
+                breastComp.SetAutoPump(true, byKeyholder: false);
             else if (fullness <= 0.10f && breastComp.AutoPump)
-                breastComp.SetAutoPump(false);
+                breastComp.SetAutoPump(false, byKeyholder: false);
         }
 
         Apparel genitalPump = Comp_PortableGenitalPumpBase.GetWornGenitalPump(pawn);
@@ -45,20 +45,20 @@ public class JobGiver_PumpAutonomy : ThinkNode_JobGiver
         if (genComp != null && !genComp.IsLockedPump)
         {
             if (noExternal && genComp.AutoPump)
-                genComp.SetAutoPump(false);
+                genComp.SetAutoPump(false, byKeyholder: false);
         }
 
         Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(pawn);
         if (nano != null && !MilkCum.Milk.Permissions.BodyPortResolver.IsPortLocked(pawn, MilkCum.Milk.Data.UnifiedBodyPort.Breasts))
         {
             float fullness = GetBreastFullness01(pawn);
-            // 与便携泵对称：未接入时不自动开内置泵，开着的关掉
+            // 与便携泵对称：未接入时不自动开内置泵，开着的关掉；且避让已打开的胸部开口
             if (noExternal)
             {
                 if (nano.BreastPumpMode != NanoPumpMode.Off)
                     nano.SetBreastPumpMode(NanoPumpMode.Off, byKeyholder: false);
             }
-            else if (fullness >= 0.80f && nano.BreastPumpMode == NanoPumpMode.Off)
+            else if (fullness >= 0.80f && !nano.OpenBreasts && nano.BreastPumpMode == NanoPumpMode.Off)
                 nano.SetBreastPumpMode(NanoPumpMode.Basic, byKeyholder: false);
             else if (fullness <= 0.10f)
                 nano.SetBreastPumpMode(NanoPumpMode.Off, byKeyholder: false);

@@ -17,7 +17,7 @@
 		<workerClass>MilkCum.UI.PawnColumnWorker_ProducerRestrictions</workerClass>
 		<sortable>false</sortable>
 		<paintable>false</paintable>
-		<width>110</width>
+		<width>136</width>
 	</PawnColumnDef>
 
 	<PawnColumnDef>

@@ -57,15 +57,21 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
     public float EffectiveOrgasmIntervalHours =>
         Mathf.Max(0.1f, ForcedMode ? BaseProps.forcedOrgasmIntervalHours : BaseProps.normalOrgasmIntervalHours);
 
-    internal void SetAutoPump(bool on)
+    internal void SetAutoPump(bool on) => SetAutoPump(on, byKeyholder: true);
+
+    internal void SetAutoPump(bool on, bool byKeyholder)
     {
+        if (IsLockedPump && !byKeyholder) return;
         if (autoPump == on) return;
         autoPump = on;
         MilkCum.UI.Window_ProducerRestrictions.NotifyStateChanged((parent as Apparel)?.Wearer);
     }
 
-    internal void SetForcedMode(bool on)
+    internal void SetForcedMode(bool on) => SetForcedMode(on, byKeyholder: true);
+
+    internal void SetForcedMode(bool on, bool byKeyholder)
     {
+        if (IsLockedPump && !byKeyholder) return;
         bool prev = forcedMode;
         forcedMode = on && IsLockedPump;
         if (prev != forcedMode)

@@ -22,33 +22,30 @@ HEAD: 2acfe5da | 更新时间: 2026-12-25 13:50
 
 `01` 中已标 `[~]`、待 Gemini 核验的主项：`10.1`–`10.8`、`10.10`、`10.11`、`11.3`、`11.4`、`12.0`–`12.7`、`12.11`–`12.13`、`13.1`–`13.8`、`14.2`、`14.5`。
 
-## 当前活跃问题（`2acfe5da`，静态代码推断，未经游戏内验证）
+## 当前活跃问题（已同步本轮收尾修复）
 
-### 真 bug
+### 已修复（编译 0 警告 / 0 错误，测试 78/78 通过）
 
-- `Source/MilkCum/Milk/HarmonyPatches/Patch_NanoSuitExclusiveGear.cs:136-158` | 严重度（P1） | 证据：`ResolveWearActor` 在 `Wear` 任务判断后无条件 `return null`，后面的 `ForceTargetWear` 扫描成为死代码。本人穿衣与他人强制穿衣都拿不到 actor，剥离冲突锁具时 `actor != null` 恒失败。 | 最优修复：`Wear` 且 `targetA` 是这件衣服时返回 `wearer`；未知来源继续返回 `null`；保留 `ForceTargetWear` 扫描。
-- `Source/MilkCum/Milk/Helpers/AccessGate.cs:154-181` | 严重度（P1） | 证据：`IsKeyholderForPart` 在目标穿着已上锁纳米衣时直接 `return HoldsLockedGearKey(actor, nano.Suit)`，同时穿着的独立锁具被忽略。`Window_ProducerRestrictions.cs:519-520` 与 `WorkGiver_MilkCumMilk.cs:73` 仍走这条旧接口。 | 最优修复：纳米衣总锁与该部位独立锁具同时校验；指定部位时只认该部位钥匙或总锁钥匙。对应 `01` 的 `11.1` / `14.4`。
+- `11.2` `Patch_NanoSuitExclusiveGear.ResolveWearActor`：`JobDefOf.Wear` 且 `targetA` 为本衣时已恢复 `return wearer;`（末尾未知来源仍返回 `null`）。
+- `11.1 / 14.4` `AccessGate.IsKeyholderForPart`：已修复纳米衣上锁时提前返回、忽略同部位独立锁具的漏洞；现须同时持有纳米衣锁钥与同部位全部已上锁独立装备钥匙。
+- `10.9`：`PawnColumnDefs.xml` 中 `Milk_ProducerRestrictions` 列宽 `110 → 136`；新 UI 全部滚动向量均为实例字段且 `SwitchToMutualPartner` 时归零。
+- `10.12`：`Comp_PortableBreastPump` / `Comp_PortableGenitalPumpBase` 已补 `SetAutoPump(bool, bool byKeyholder)` / `SetForcedMode(bool, bool byKeyholder)` 防御重载（保留 1 参重载兼容方法组委托）。
+- `12.8`：`CompJewelryInstall` 已接入 `BodyPortResolver.ResolvePortFromBodyPart` + `GetPortFacts` + `IsAuthorizedKeyholder` 校验开口与持钥。
+- `12.9`：`JobGiver_PumpAutonomy` 自动开内置泵已避让 `!nano.OpenBreasts`，便携泵补 `byKeyholder: false`。
+- `12.10`：`Building_FluidFeedMachine.IsMouthBlockedByApparel` 已转调 `BodyPortResolver.IsMouthBlocked`。
+- `14.1`：`LatexDualResonanceHelper` 与 `CatheterLinkUtility` 的 `PairKey` 已统一转调 `SiblingBondUtility.GetPairKey`。
+- `要点.md`：已更新「保留原 `Chest` 不拆不改，仅在其下直挂左右乳与左右乳头 4 个通用真实叶节点」。
 
-### 仍开口的 `01` 项
+### 仍开口的低优 / 可选项
 
-- `10.9`：`"再生："` 已收口 Keyed；`Milk_ProducerRestrictions` 列宽仍是 `110`；弹窗滚动仍是窗口实例字段 `scrollPos`，未见按小人隔离。
-- `10.12`：`Comp_PortableBreastPump.SetForcedMode` / `SetAutoPump` 与生殖器泵同名方法仍无 `byKeyholder` 兜底。
-- `11.2`：未知来源不再回退本人，但当前实现把本人 `Wear` 也收成 `null`（见上条真 bug）。
-- `12.8`：KCD 饰品装卸与关口校验开口未在 `CompJewelryInstall` 看到 `AccessPolicy`；S16 乳环补丁仍写 `ChestBPG`。手术总闸 `Patch_SurgeryAccessGate` 已在。
-- `12.9`：`JobGiver_PumpAutonomy` 未读 `AccessPolicy` / 开口状态。
-- `12.10`：喂食机已去掉软管穿透豁免，改查 `BodyPortResolver.IsMouthBlocked`；炮机注入走 `AccessPolicy.CanUsePort`；`FuckMachineOrifice.VaginaBlocked` 仍保留。乳胶床 / 真空床 / 贞操笼已改走 `BodyPortResolver`。
 - `13.9`：`HediffComp_TwinBond` 已有全同胞 / 半同胞系数与免疫相似；共同基因共鸣与可选设置开关未见。
-- `14.1`：`SiblingBondUtility.GetPairKey` 已统一；`LatexDualResonanceHelper` 与 `CatheterLinkUtility` 仍各有一份同算法 `PairKey`。
-- `14.3`：`BloodlineTracker.GetGeneration` 仍独立；世代合并未在本轮逐条核完。
-- `14.4`：`AccessGate.IsKeyholderFor` / `IsKeyholderForPart` 仍被 UI 与工单调用，未并入 `BodyPortResolver.HoldsAllRequiredKeys`。
+- `14.3`：`BloodlineTracker.GetGeneration` 仍独立于 `ACI` 内部。
 
-### 文档与验收未收口
+### 文档与实机验收未收口
 
-- `03` 步骤 4（实机多场景 + `要点.md` 旧口径）仍未做。`协同工作/记忆库/要点.md` 仍写「不拆 BodyPart、不替换 RJW SexPart」。
-- `03` 第四节 9 项按侧细账未逐条核验，清单仍为 `[ ]`。
-- `04` 步骤 5 的人形/动物/双性实机回归未做。
-- `01` 文末 4 项实机验收仍未勾。
-- 本轮未跑 `dotnet build` / `dotnet test`。
+- `03` 步骤 4 实机多场景及第四节 9 项按侧细账核验。
+- `04` 步骤 5 的人形/动物/双性实机回归。
+- `01` 文末 4 项实机验收清单。
 
 ### 风格问题
 

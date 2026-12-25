@@ -36,13 +36,7 @@ public static class CatheterLinkUtility
     static readonly Dictionary<int, int> LastStretchMsgTick = new();
 
     static long PairKey(Pawn a, Pawn b)
-    {
-        int idA = a.thingIDNumber;
-        int idB = b.thingIDNumber;
-        int lo = idA < idB ? idA : idB;
-        int hi = idA < idB ? idB : idA;
-        return ((long)lo << 32) | (uint)hi;
-    }
+        => MilkCum.Milk.SiblingBond.SiblingBondUtility.GetPairKey(a, b);
 
     /// <summary>返回相对 pawn 的流向：0=双向均衡，1=输出给伴侣，2=接收自伴侣。</summary>
     public static int GetFlowModeFor(Pawn pawn, Pawn partner)

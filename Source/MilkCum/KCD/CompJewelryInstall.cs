@@ -189,7 +189,10 @@ namespace KCDsPiercings;
                         string label = holeScratch.Count > 1
                             ? baseLabel + ": " + Recipe_InstallPiercingJewelry.HoleOptionLabel(piercing, hi + 1, holeScratch.Count, includePart: false)
                             : baseLabel;
-                        options.Add(new FloatMenuOption(label, () => CreateBill(pawn, chosenRecipe, chosenPart, loadId)));
+                        if (TryGetJewelryBlockReason(pawn, chosenPart, out string blockReason))
+                            options.Add(new FloatMenuOption(label + " (" + blockReason + ")", null));
+                        else
+                            options.Add(new FloatMenuOption(label, () => CreateBill(pawn, chosenRecipe, chosenPart, loadId)));
                     }
                 }
             }
@@ -224,7 +227,24 @@ namespace KCDsPiercings;
             anchor ??= pawn.RaceProps.body?.AllParts?.Find(p => p.def.defName == "Chest")
                 ?? pawn.RaceProps.body?.corePart;
             if (anchor == null) return;
-            options.Add(new FloatMenuOption(labelKey.Translate(), () => CreateBill(pawn, recipe, anchor, -1)));
+            if (TryGetJewelryBlockReason(pawn, anchor, out string blockReason))
+                options.Add(new FloatMenuOption(labelKey.Translate() + " (" + blockReason + ")", null));
+            else
+                options.Add(new FloatMenuOption(labelKey.Translate(), () => CreateBill(pawn, recipe, anchor, -1)));
+        }
+
+        static bool TryGetJewelryBlockReason(Pawn target, BodyPartRecord part, out string reason)
+        {
+            reason = null;
+            if (target == null || part == null) return false;
+            var port = MilkCum.Milk.Permissions.BodyPortResolver.ResolvePortFromBodyPart(part);
+            if (port == MilkCum.Milk.Data.UnifiedBodyPort.None) return false;
+            Pawn selActor = Find.Selector?.SingleSelectedThing as Pawn ?? target;
+            var facts = MilkCum.Milk.Permissions.BodyPortResolver.GetPortFacts(target, port, selActor);
+            if ((facts.IsOpen && !facts.HasAnyPartOrInnerLock) || MilkCum.Milk.Permissions.BodyPortResolver.IsAuthorizedKeyholder(selActor, target, port))
+                return false;
+            reason = (facts.FailReasonKey ?? "MilkCum.FailBreastChastityLocked").Translate();
+            return true;
         }
 
         /// <summary>

@@ -57,8 +57,11 @@ public class Comp_PortableBreastPump : ThingComp
     public bool IsLockedPump => IsLockedPumpDef();
     public bool ForcedMode => forcedMode && IsLockedPump;
 
-    internal void SetForcedMode(bool on)
+    internal void SetForcedMode(bool on) => SetForcedMode(on, byKeyholder: true);
+
+    internal void SetForcedMode(bool on, bool byKeyholder)
     {
+        if (IsLockedPump && !byKeyholder) return;
         bool prev = forcedMode;
         forcedMode = on && IsLockedPump;
         if (prev != forcedMode)
@@ -81,8 +84,11 @@ public class Comp_PortableBreastPump : ThingComp
     float EffectiveInflammationPulse =>
         parent.TryGetComp<Comp_LockableApparel>()?.GetEffectiveInflammationPulse(Props.inflammationPulse) ?? Props.inflammationPulse;
 
-    internal void SetAutoPump(bool on)
+    internal void SetAutoPump(bool on) => SetAutoPump(on, byKeyholder: true);
+
+    internal void SetAutoPump(bool on, bool byKeyholder)
     {
+        if (IsLockedPump && !byKeyholder) return;
         if (autoPump == on) return;
         autoPump = on;
         if (!on && parent is Apparel apparel)
