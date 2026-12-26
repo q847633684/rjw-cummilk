@@ -19,7 +19,6 @@ public static class ChildcareHelper
     public static bool CanBreastfeedNow(this Pawn mom, Pawn baby, out BreastfeedFailReason? reason, bool ignoreSucklerList = false)
     {
         if (!mom.CanBreastfeedEver(baby)) { reason = null; return false; }
-        if (mom.RaceProps.Humanlike && !mom.IsAdult()) { reason = BreastfeedFailReason.MomNotLactating; return false; }
         // 锁具权限不在此判断：哺乳/吸奶由菜单/JobGiver/`CanMomBreastfeedBabyNow` 走统一权限层。
         // 原版 JobDriver_Breastfeed 经 Breastfeed toil 内临时开锁（有钥才能扣池）。
         if (baby.IsBabyForNursing())
@@ -193,7 +192,7 @@ public static class ChildcareHelper
             }
 
             pawn.GainComfortFromCellIfPossible(interval);
-            if (pawn.IsAdult() && pawn.RaceProps.Humanlike)
+            if (pawn.RaceProps.Humanlike)
             {
                 chestDropSessionTick += interval;
                 MilkingChestDropVisualHelper.TryTickSession(pawn, chestDropSessionTick);
@@ -266,9 +265,8 @@ public static class ChildcareHelper
                     MilkCum.Compat.AciLactationCompat.NotifyBloodKinBreastfeed(pawn, baby);
                 }
                 SexperienceCompat.LearnFromMilking(pawn, 25f);
-                // 成人主动吸奶完成时才可能触发伴侣嫉妒（婴儿亲喂不算）
-                if (baby != null && baby.IsAdult())
-                    EcoSocialHelper.NotifyPartnerJealousy(baby, pawn);
+                // 成人主动吸奶完成时才可能触发伴侣嫉妒（婴儿亲喂不算；判空与 IsAdult 在内部）
+                EcoSocialHelper.NotifyPartnerJealousy(baby, pawn);
                 var milkComp = pawn.CompMilkCumMilkable();
                 // 与挤奶盖章同口径：优先用吸奶 Drain 写入的 lastSuckleMilkQuality（已含病对封顶）
                 if (MilkCumSettings.enableMilkQuality)

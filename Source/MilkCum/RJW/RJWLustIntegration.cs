@@ -19,7 +19,7 @@ public static class RJWLustIntegration
     public static void OnSuckleFromLactatingPawn(Pawn feeder, Pawn baby)
     {
         if (feeder == null || baby == null || !MilkCumSettings.rjwLustFromNursingEnabled) return;
-        if (!feeder.IsAdult() || !baby.IsAdult()) return;
+        if (!baby.IsAdult()) return;
         AddSexNeed(feeder, SexNeedPerSuckleTick);
         AddSexNeed(baby, SexNeedPerSuckleTick);
     }
@@ -27,7 +27,7 @@ public static class RJWLustIntegration
     /// <summary>一次完整哺乳结束时增加性需求，并记录“刚哺乳”用于性行为额外满足（仅成年人互喂）。</summary>
     public static void OnBreastfeedComplete(Pawn mother, Pawn baby)
     {
-        if (mother == null || baby == null || !mother.IsAdult() || !baby.IsAdult()) return;
+        if (mother == null || baby == null || !baby.IsAdult()) return;
         if (MilkCumSettings.rjwLustFromNursingEnabled)
         {
             AddSexNeed(mother, SexNeedPerBreastfeedComplete);

@@ -30,7 +30,6 @@ public class JobGiver_ActiveSuckle : JobGiver_GetFood
 
     protected override Job TryGiveJob(Pawn pawn)
     {
-        if (pawn.RaceProps.Humanlike && !pawn.IsAdult()) return null;
         if (pawn.GetDefaultMilkSetting() == null) return null;
         if (pawn.Map == null) return null;
         if (!NanoBodysuitUtility.CanQueryMouth(pawn)) return null;
@@ -44,8 +43,6 @@ public class JobGiver_ActiveSuckle : JobGiver_GetFood
         float bestScore = float.MinValue;
         foreach (Pawn colonyPawn in pawn.Map.AllColonyPawns())
         {
-            if (colonyPawn.RaceProps.Humanlike && !colonyPawn.IsAdult())
-                continue;
             if (!colonyPawn.AllowedToAutoBreastFeed(pawn))
                 continue;
             if (colonyPawn.LactatingHediffComp() is not HediffComp_MilkCumLactating lactatingHediff)
@@ -104,7 +101,6 @@ public class JobGiver_ActiveSuckle : JobGiver_GetFood
         if (pawn?.Map == null) return false;
         Pawn partner = LovePartnerRelationUtility.ExistingMostLikedLovePartner(pawn, false);
         if (partner == null || partner.Map != pawn.Map) return false;
-        if (partner.RaceProps.Humanlike && !partner.IsAdult()) return false;
         if (!partner.AllowedToAutoBreastFeed(pawn)) return false;
         if (!IsPartnerInEstrus(partner)) return false;
         float fullness = partner.CompMilkCumMilkable()?.TotalPoolEquivalent() ?? 0f;

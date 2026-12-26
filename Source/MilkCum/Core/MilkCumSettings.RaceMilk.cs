@@ -180,6 +180,7 @@ internal partial class MilkCumSettings : ModSettings
     internal static bool CanBreastfeedEver(Pawn mom, Pawn baby)
     {
         if (mom == baby) { return false; }
+        if (mom.RaceProps.Humanlike && !mom.IsAdult()) { return false; }
         if (mom.RaceProps.Humanlike && humanlikeBreastfeed.AllowBreastfeeding)
         {
             if (baby.RaceProps.Humanlike && humanlikeBreastfeed.BreastfeedHumanlike)

@@ -23,8 +23,6 @@ public class JobDriver_ActiveSuckle : JobDriver
     protected override IEnumerable<Toil> MakeNewToils()
     {
         this.FailOnDestroyedOrNull(TargetIndex.A);
-        this.FailOn(() => (pawn.RaceProps.Humanlike && !pawn.IsAdult())
-            || (Target?.RaceProps.Humanlike == true && !Target.IsAdult()));
         this.FailOn(() => TargetUnavailableOrTooFar());
         this.FailOn(() => !MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(pawn, Target, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, out _, actorPort: MilkCum.Milk.Data.UnifiedBodyPort.Head));
         this.FailOn(() => !NanoBodysuitUtility.CanQueryMouth(pawn));

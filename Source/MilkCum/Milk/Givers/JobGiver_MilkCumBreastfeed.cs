@@ -23,7 +23,7 @@ public class JobGiver_MilkCumBreastfeed : ThinkNode_JobGiver
     }
     protected virtual bool IsValidFeederBasic(Pawn pawn)
     {
-        return pawn.IsColonyPawn() && (!pawn.RaceProps.Humanlike || pawn.IsAdult()) && pawn.LactatingHediffComp()?.CanActivate == true;
+        return pawn.IsColonyPawn() && pawn.LactatingHediffComp()?.CanActivate == true;
     }
     protected virtual bool IsValidFeeder(Pawn pawn)
     {

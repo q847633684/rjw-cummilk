@@ -1,53 +1,51 @@
-HEAD: c4ff92f6 | 更新时间: 2026-12-26 02:20
+HEAD: 6dd77818 | 更新时间: 2026-12-26 04:15 (北京时间)
 
 # rjw-cummilk 巡检状态（STATUS）
 
-- **基准 Commit（`origin/main`）**: `cfb75e05`（工作区未提交：吸阴泵贴图统一 + RJW 原生乳房/孔道 mL 重构 + 死代码清理 + 原版轨道 4 项收口）
-- **上次 STATUS 基准**: `5e660114`（文档整理）
-- **巡检区间**: `5e660114..2c8cf7e4`（`15.1`–`15.11`）加上本轮未提交的 `14.3` / `15.12` / `15.13`、吸阴泵贴图统一及 Gemini 本轮 5 批重构（明细见 `02-设计提案与待办\来自Gemini.md`）
-- **工作区**: `main` 相对 `origin/main` 有未提交代码与文档。本轮已落地：RJW 原生乳房 mL + 物理涨奶、阴茎/阴道/肛门/膀胱原生参数化 + 可逆孔道 `ForceSize`、剩余 RJW/原版原生参数接入、死代码与旧档垫片彻底清理、原版轨道 4 项收口（普通动物分轨 `UseVanillaAnimalTrack`、乳池唯一主库 + `Charge` 单向只读镜像 + 单轨扣粮、`StatPart_LactationMaxNutrition`、耐受 `<showDaysToRecover>true</showDaysToRecover>`）。三泵无 SAR 穿戴已按 SAR 器官蒙版落到官方原版躯干：吸奶泵胸位 `_0..6`、吸精/吸阴泵裆位 `_0..5`，北向能看见泵。吸奶泵物品图 `medA=105`。阴道塞穿戴已从肚腹改落到官方原版裆位，物品图与穿戴同一套灰底座加金钮。`dotnet build Source\MilkCum\MilkCum.csproj -c 1.7 --no-restore` 0 警告 0 错误；`dotnet test` 100/100 通过；XML 249/249 零错；Keyed ZH=1344 / EN=1344 / DIFF=0 / DUP=0。日常仍用 RJW 1.6 程序集回退。未做游戏内验证。未提交。
+- **基准 Commit（`origin/main`）**: `6dd77818c453c25219a203cee70c73c113bd3548`（`未完成1`，`2026-12-26 03:49:43 +0800`）
+- **上次 STATUS 基准**: `c4ff92f6`（2026-12-26 02:20）
+- **巡检区间**: `5667dca9..6dd77818`（共 27 个提交；重点核验 `cfb75e05`、`c4ff92f6`、`f9cf2e5d`、`6dd77818`）
+- **其他远端分支**: `origin/cursor/fix-patch-replace-value-wrappers-a361`（`6db58401`，`2026-12-24 08:49:57 +0800`，仍未删除）
 - **目标版本**: RimWorld 1.7（`net10.0` / Waylith），不做旧存档迁移，不引入重型框架
 - **RJW 引用策略**: 日常构建与实机测试继续用本机 **RJW 1.6 程序集回退** 编译；待附属模组普遍支持 RJW 1.7 后，再单独放入 RJW 1.7 DLL 并跑一次 `-p:RequireRjw17=true` 探路。
-- **验证状态**: 静态对照 `01` / `03` / `04` / `05` / `06`。`[~]` 表示代码已落地、待 Gemini 核验。本轮 `14.3`、`15.12`、`15.13` 尚未提交推送。`07` / `08` / `09` 是已完成施工记录。
+- **验证状态**: **静态代码推断，未经游戏内验证**。本沙箱无 `dotnet` SDK，未执行编译与单测；`Versions/1.7/Assemblies/` 下 DLL 已核对存在且随 `6dd77818` 更新（`MilkCum.dll` 1,640,448 B / `MilkCum_Onahole.dll` 4,608 B / `MilkCum_PipeSystem.dll` 16,896 B）。
 - **现行架构**: 6 个通用真实 `BodyPartDef` + XML `AnatomyNodeDef` + `BodyPortResolver` / `AccessPolicy` / `AccessExecutor`。唯一膀胱，权限走三模块。
+
+## 全量静态审计指标（`6dd77818`）
+
+- XML 校验（含 `Defs/`、`Patches/`、`Integrations/`、`Mods/`、`About/`、`Languages/`、`LoadFolders.xml`，排除 `其他模组/`）：`503 / 503` 通过，`0` 错误
+- UTF-8 / `U+FFFD` 校验：`0` 错误
+- 重复 `defName`（按 DefType）：`0`
+- `About.xml` `supportedVersions`：`['1.7']`；`modDependencies`：`['brrainz.harmony', 'Ludeon.RimWorld.Biotech', 'rim.job.world']`
+- `LoadFolders.xml` `IfModActive` 相对 `About.xml` `<loadAfter>` 缺失：仅 `rim.job.world.onahole`（已知 Won't-Do，不报）
+- `MilkCumDefOf` 非 `MayRequire` 缺失（计入 `Patches/` 注入）：`0`
+- Keyed 本地化 1:1 校验：`ZH=1350 / EN=1350 / ZHDUP=0 / ENDUP=0 / ZH_ONLY=0 / EN_ONLY=0`
+- 非测试 `.cs` 文件数：`622`
+- 废弃符号残留（`TickIndependentCharge`、`pendingAddedNutritionCredit`、`TransferChargeToBreastPools`、`DrainChargeNutrition`、`Hediff_ProlactinTolerance`、`DeepReservePoolEq`）：`0` 命中
+- 空 `CompPostTick` / `Tick` / `PostTick` 覆写：`0` 命中
 
 ## 已落地摘要
 
-- `7a6835bf`：Batch 1 / Batch 2 主体。6 个通用真实 `BodyPartDef` + XML `AnatomyNodeDef` + `Comp_PawnAnatomy`；`BodyPortResolver` / `AccessPolicy` / `AccessExecutor` / `DefModExtension_SurgeryAccess`；删除旧权限 5 文件。
-- `3ab88912`：Batch 3 / 4 / 5。施工记录见 `07` / `08` / `09`。
-- `3359bbf8`：`Window_ProducerRestrictions` 模块化 UI 重做。
-- `2acfe5da`：两档互绑、互锁死锁应急维生、导尿管三态流向、乳胶床多端口闭环、双人交感共鸣、指定窗伴侣互切。
-- `a6a2b1ae`：`ResolveWearActor` 回退本人；`IsKeyholderForPart` 同时核独立锁；列宽 `136`；便携泵 `byKeyholder`；`CompJewelryInstall` 开口/持钥；自动开泵避让已关胸部开口；喂食机转调 `BodyPortResolver.IsMouthBlocked`；`PairKey` 统一；`要点.md` 胸部叶节点口径。
-- `5e660114`：开发方案、记忆库、共用改代码规范与协同入口对齐。
-- `2c8cf7e4`：`15.1`–`15.11` 全栈审计修复。头套锁补键；读档仅在未初始化时补 U；去掉组织适应旧标量回填；导尿管与 FamilyDaily 查找改为地图 `AllPawns` 加世界 pawn；核心 Def 走 `MilkCumDefOf`；泌乳 Hediff 类归入 `MilkCum.Milk.Comps`。
-- 工作区未提交：`14.3` 世代公式统一到 `BloodlineGenerationMath`；`15.12` Holokey 开锁按持钥人拦互锁与束臂；`15.13` Holokey 右键收起/取下拦束臂；吸阴泵 `16.3`–`16.5` 重画与无 SAR 路径修复；以及 Gemini 5 批未提交重构（明细见 `02-设计提案与待办\来自Gemini.md`）：① RJW 原生乳房 mL（`rjwBreastStorageRatio=0.55`）+ 物理反推 `ForceSize`；② 阴茎/阴道/肛门/膀胱原生参数化 + 可逆孔道 `ForceSize`；③ 剩余 RJW/原版参数接入（`SexFluidDef`/`PawnData`/`feelingBroken`/`Need_Sex`/`FertilityToggle`/`Metabolism`/`BloodFiltration`）；④ 删除 `RJWLactatingBreastSize` 等旧垫片与 9 处死代码（补全最后 2 处 `Filth_Dirt`）；⑤ 原版轨道 4 项收口（普通动物分轨 `UseVanillaAnimalTrack`、乳池唯一主库 + `Charge` 单向只读镜像 + 单轨扣粮、`StatPart_LactationMaxNutrition`、耐受 `<showDaysToRecover>true</showDaysToRecover>` 并删 `Hediff_ProlactinTolerance`）。`dotnet build` 0 警告 0 错误，`dotnet test` 100/100 通过，XML 249/249 零错，Keyed 1344 1:1。未做游戏内验证。
+- `6dd77818`（`未完成1`）& `f9cf2e5d`（`修改年龄限制滑条`）：新增 `IsBabyForNursing()` 解耦婴儿亲喂与全局成年线；`MilkQualityHelper.cs` 改为仅对婴儿阻断劣质奶与施加负心情；`CompMilkCumMilkable.cs` 区分 `active` 与 `producing` 以便已泌乳角色正常进水；`ChildcareHelper.cs`、`WorkGiver_MilkCumMilk.cs`、`Recipe_Vasectomy.cs` 对齐判定；新增 `Patch_RomanceAgeGate.cs`、`Patch_AdultPlayAgeGate.cs`、`Patch_AdultSurgeryAgeGate.cs`、`Patch_RjwSexAgeGate.cs` 并同步补全 `HarmonyPatchSelfCheck.cs`；清理 `Patch_NanoSuitExclusiveGear.cs` 内多余的 `IsAdultOnlyApparel`；更新三泵及阴道塞无 SAR 穿戴贴图。
+- `cfb75e05`：普通动物分轨回原版 `CompMilkable`（`UseVanillaAnimalTrack`）；乳池唯一主库 + `Charge` 单向只读镜像 + 单轨扣粮；胃容量迁至 `StatDefOf.MaxNutrition` 的 `StatPart_LactationMaxNutrition`（XML + C# 已核对）；耐受恢复天数改 XML `<showDaysToRecover>true</showDaysToRecover>` 并删除 `Hediff_ProlactinTolerance.cs`。
+- `HediffComp_TwinBond.cs`：已确认将原空 `CompPostTick` 替换为带 `IsHashIntervalTick(250, delta)` 节流与空值防护的 `CompPostTickInterval`（上轮唯一 P3 风格问题已关闭）。
+- `4bc7cdce`、`2acfe5da`、`3359bbf8`、`3ab88912`、`2c8cf7e4`、`a6a2b1ae`、`a666b634`、`7a6835bf`：详见历史提交记录（双池路线 A、三腔室 1:1:1、两档互绑与死锁维生、`Window_ProducerRestrictions` 模块化 UI、世代公式统一、`15.1`–`15.13`）。
 
-`01` 中已标 `[x]`：`10.9`、`10.12`、`11.1`、`11.2`、`12.8`、`12.9`、`12.10`、`14.1`、`14.4`。  
-`01` 中已标 `[~]`、待 Gemini 核验：`10.1`–`10.8`、`10.10`、`10.11`、`11.3`、`11.4`、`12.0`–`12.7`、`12.11`–`12.13`、`13.1`–`13.8`、`14.2`、`14.3`、`14.5`、`15.1`–`15.13`。
+## 当前活跃问题（三分类）
 
-## 当前活跃问题
+### 真 bug
 
-### 仍开口
-
-- `13.9`：`HediffComp_TwinBond` 已有全同胞 / 半同胞系数与免疫相似；共同基因共鸣与可选设置开关未见。
-- `05`：`3.2` / `6.2` / `7.1` 仍开口或未逐条核完。
-- `14.3` 同胞判断两处重复暂不合并；世代公式已统一。
-
-### 文档与实机验收未收口
-
-- `03` 步骤 4 实机多场景及第四节 9 项按侧细账核验。`要点.md` 已同步。
-- `04` 步骤 5 的人形/动物/双性实机回归。
-- `01` 文末 4 项实机验收清单。
-- `14.3` / `15.12` / `15.13` 待提交、推送与进游戏抽查世代、互锁开锁、束臂拿钥匙。
+无（0 项）。（静态代码推断，未经游戏内验证）
 
 ### 风格问题
 
-无新报。上轮 `HediffComp_TwinBond` 空 `CompPostTick` 已改为 `CompPostTickInterval`。
+- `Source/MilkCum/Milk/HarmonyPatches/Patch_AdultSurgeryAgeGate.cs:96-113` | P3 | `ReplaceAgeSixteen` 仅按字面量 `ldc.i4.s 16` / `ldc.i4 16` 的出现次数（`expected = 1` / `2`）做 Transpiler 替换，未锚定周围年龄比较上下文 IL；若 RimWorld 1.7 小版本改动任意无关常量 `16` 或方法 IL 结构，可能触发警告或误替 | 在匹配 `16` 前增加前后 IL 上下文（如 `get_AgeBiologicalYears` / `bge` / `blt`）锚定，并在实机/本地编译期对照 RimWorld 1.7 目标方法 IL 核验。
 
 ### 值得但非必需
 
-- `其他模组/` 参考目录仍未接入 `LoadFolders.xml`。
-- `origin/cursor/fix-patch-replace-value-wrappers-a361` 旧功能分支是否删除，本轮未核。
+- `其他模组/`（未接入 `LoadFolders.xml` 的参考目录，含大量未引用文件） | P3 | 仍在仓库根目录跟踪 | 建议移出仓库或加入 `.gitignore` 以保持审计与搜索清爽。
+- `origin/cursor/fix-patch-replace-value-wrappers-a361`（`6db58401`） | P3 | 远端分支自 `2026-12-24` 未再更新，功能已被 `main` 覆盖 | 确认无需保留后可删除该远端旧分支。
+- `6dd77818`（提交标题为 `未完成1`） | P3 | 提交信息标注尚未收口，且 `Patch_AdultSurgeryAgeGate.cs` 的 Transpiler 未经游戏内实机日志验证 | 后续补完后更新提交信息并在本地执行 `dotnet build Source/MilkCum/MilkCum.csproj -c 1.7` 与实机进游戏检查 Harmony 自检日志。
 
 ## 明确不做（Won't-Do）
 
@@ -69,3 +67,4 @@ HEAD: c4ff92f6 | 更新时间: 2026-12-26 02:20
 - `TransformLabel` 缓存、`FoodOptimality` 装箱、`Stuffing`/`Bukkake`/`GatheringUtility` 字典缓存
 - `DBH`/`PrivacyPlease`/`RJWSexAndFertility` 委托编译
 - `BloodlineMeditationPatches` ACI 计算、`Stages.cs` 162 阶段、`hungerFactor = 1f`
+- `Patches/` 注入的 `RecipeDef`（如 `MilkCum_BottleHumanMilkToVanillaMilk`）不算 `MilkCumDefOf` 缺失

@@ -1,3 +1,4 @@
+using MilkCum.Milk.Helpers;
 using RimWorld;
 using rjw;
 using UnityEngine;
@@ -117,7 +118,7 @@ public class PartUtility
 
         if (pawn.IsAnimal() && !allowAnimals) return false;
 
-        if (!pawn.IsAnimal() && onlyAdults && pawn.DevelopmentalStage.Juvenile())
+        if (!pawn.IsAnimal() && onlyAdults && !pawn.IsAdult())
             return false;
 
         if (pawn.IsAnimal())  {

@@ -11,7 +11,6 @@ public class JobGiver_MilkSelf : ThinkNode_JobGiver
 {
     protected override Job TryGiveJob(Pawn pawn)
     {
-        if (pawn.RaceProps.Humanlike && !pawn.IsAdult()) return null;
         if (pawn.GetDefaultMilkSetting() == null) return null;
         // 拒挤只拦他人；自挤仅避开失控喷发 / 泌乳痛苦
         if (LactationSocialHelper.IsUncontrolledVenting(pawn)) return null;

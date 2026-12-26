@@ -11,7 +11,6 @@ public class JobDriver_ForcedBreastfeed : JobDriver_Breastfeed
     protected override IEnumerable<Toil> MakeNewToils()
     {
         this.FailOnDestroyedOrNull(TargetIndex.A);
-        this.FailOn(() => pawn.RaceProps.Humanlike && !pawn.IsAdult());
         // 胸部锁具 + 受喂者口部双向预检
         this.FailOn(() => MilkCum.Milk.Permissions.BodyPortResolver.IsMouthBlocked(this.Baby, out _)
             || !MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(pawn, pawn, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, out _));
