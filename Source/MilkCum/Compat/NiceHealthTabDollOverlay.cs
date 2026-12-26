@@ -6,18 +6,22 @@ using System.Text;
 using HarmonyLib;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Cultivation;
 using MilkCum.Milk.Data;
 using MilkCum.Milk.Fluids;
 using MilkCum.Milk.Helpers;
 using MilkCum.Milk.Permissions;
+using MilkCum.Milk.SiblingBond;
 using MilkCum.UI;
 using RimWorld;
+using rjw;
 using UnityEngine;
 using Verse;
 
 namespace MilkCum.Compat;
 
 /// <summary>Nice Health Tab 纸娃娃双视图叠加：外层（湿润/泵/乳垫/左右缺失/锁微点）+ 内脏层（左右乳腺双色液位/膀胱导管/直肠/子宫灌注）+ 右键快捷操控。</summary>
+[StaticConstructorOnStartup]
 static class NiceHealthTabDollOverlay
 {
     const string WetRoot = "Things/Pawn/Humanlike/Apparel/WetStain/WetStain";
@@ -47,6 +51,15 @@ static class NiceHealthTabDollOverlay
     static Func<object, Rect> _dollBboxGetter;
     static Func<Def, Rect, Rect, Vector2, Rect> _partRectGetter;
     static Texture2D _wetFront;
+    static FieldInfo _widgetCtxField;
+
+    enum InPlaceZoomMode : byte { None = 0, Mammary = 1, Pelvic = 2 }
+    static InPlaceZoomMode _zoomMode;
+    static int _zoomPawnId = -1;
+    static bool _zoomLeftBreast = true;
+    static bool _zoomPreferMale;
+
+    static bool HasNhtGenitalia => ModsConfig.IsActive("zoc2k.nicehealthtab.rjwgenitalia");
 
     public static void TryInstall(Harmony harmony)
     {
@@ -83,9 +96,23 @@ static class NiceHealthTabDollOverlay
             int n = 0;
             n += PatchRenderer(harmony, "NiceHealthTab.DollPartRenderer", postfix);
             n += PatchRenderer(harmony, "NiceHealthTab.DollDrawer", postfix);
+
+            // 原地展开真实解剖框 + 左上白名单/旋转太极微章 + 右下双实时缩略图（零遮挡右侧 Hediff 列表）
+            Type widgetType = GenTypes.GetTypeInAnyAssembly("NiceHealthTab.DollWidget");
+            if (widgetType != null)
+            {
+                _widgetCtxField = AccessTools.Field(widgetType, "ctx");
+                MethodInfo drawOverlay = AccessTools.Method(widgetType, "DrawOverlay");
+                if (drawOverlay != null)
+                {
+                    harmony.Patch(drawOverlay, postfix: new HarmonyMethod(typeof(NiceHealthTabDollOverlay), nameof(DrawDollOverlay_Postfix)));
+                    n++;
+                }
+            }
+
             _ready = n > 0;
             if (_ready)
-                Log.Message("[MilkCum] Nice Health Tab doll overlay hooks active (outer + organ + quick menu).");
+                Log.Message("[MilkCum] Nice Health Tab doll overlay hooks active (outer + organ + in-place anatomy + quick menu).");
         }
         catch (Exception ex)
         {
@@ -251,6 +278,13 @@ static class NiceHealthTabDollOverlay
 
             if (pad != null)
                 DrawNursingPad(pad, chest);
+
+            // 替代 Nice Health Tab - RJW Genitalia：未装对方时直接在外层纸娃娃补画柔和双乳轮廓
+            if (!HasNhtGenitalia && AnatomyXRayTextures.DollBreastCup != null && pawn.HasAnyIntactBreast())
+            {
+                DrawOuterBreastCup(chest, isLeft: false, pawn);
+                DrawOuterBreastCup(chest, isLeft: true, pawn);
+            }
 
             if (levels.Milk01 > 0.05f)
                 DrawWet(chest, Mathf.Clamp01(levels.Milk01), new Color(1f, 1f, 1f, 0.92f));
@@ -689,6 +723,230 @@ static class NiceHealthTabDollOverlay
         GUI.color = Color.white;
         var r = new Rect(chest.x - chest.width * 0.02f, chest.y, chest.width * 1.04f, chest.height * 1.05f);
         GUI.DrawTexture(r, tex, ScaleMode.StretchToFill);
+    }
+
+    static void DrawOuterBreastCup(Rect chest, bool isLeft, Pawn pawn)
+    {
+        if (pawn.HasRealBreastLeafParts() && pawn.IsBreastSideMissing(isLeft)) return;
+        float cx = isLeft ? chest.x + chest.width * 0.66f : chest.x + chest.width * 0.34f;
+        float cy = chest.y + chest.height * 0.44f;
+        float sz = Mathf.Clamp(chest.width * 0.30f, 16f, 34f);
+        GUI.color = new Color(1f, 1f, 1f, 0.85f);
+        GUI.DrawTexture(new Rect(cx - sz * 0.5f, cy - sz * 0.5f, sz, sz), AnatomyXRayTextures.DollBreastCup);
+        GUI.color = Color.white;
+    }
+
+    public static void DrawDollOverlay_Postfix(object __instance, object[] __args)
+    {
+        if (!_ready || __instance == null || _widgetCtxField == null || __args == null) return;
+        try
+        {
+            object ctx = _widgetCtxField.GetValue(__instance);
+            if (ctx == null) return;
+            Pawn pawn = _ctxPawnGetter?.Invoke(ctx);
+            if (pawn == null || !pawn.RaceProps.Humanlike) return;
+            if (_ctxArmorGetter != null && _ctxArmorGetter(ctx)) return;
+
+            Rect dollRect = default;
+            bool gotRect = false;
+            for (int i = 0; i < __args.Length; i++)
+            {
+                if (__args[i] is Rect r && r.width > 60f && r.height > 80f)
+                {
+                    dollRect = r;
+                    gotRect = true;
+                    break;
+                }
+            }
+            if (!gotRect) return;
+
+            if (_zoomPawnId != pawn.thingIDNumber)
+            {
+                _zoomPawnId = pawn.thingIDNumber;
+                _zoomMode = InPlaceZoomMode.None;
+            }
+
+            var prevColor = GUI.color;
+            var prevFont = Text.Font;
+            var prevAnchor = Text.Anchor;
+            try
+            {
+                Text.Font = GameFont.Tiny;
+                Rect wlBtn = new(dollRect.x + 4f, dollRect.y + 42f, 46f, 18f);
+                if (Widgets.ButtonText(wlBtn, "MilkCum.NhtOpenWhitelistBtn".Translate()))
+                    Window_ProducerRestrictions.OpenFocused(pawn, FluidAccessPartFocus.All);
+
+                DrawTaijiMedallionIfRelevant(new Rect(dollRect.x + 10f, dollRect.y + 64f, 34f, 34f), pawn);
+
+                float thumbSz = 42f;
+                float tx = dollRect.xMax - thumbSz - 4f;
+                Rect mamThumb = new(tx, dollRect.yMax - thumbSz * 2f - 10f, thumbSz, thumbSz);
+                Rect pelThumb = new(tx, dollRect.yMax - thumbSz - 4f, thumbSz, thumbSz);
+                DrawLiveThumb(mamThumb, pawn, isPelvic: false);
+                DrawLiveThumb(pelThumb, pawn, isPelvic: true);
+
+                if (_zoomMode != InPlaceZoomMode.None)
+                {
+                    float ph = Mathf.Clamp(dollRect.height - 148f, 154f, 240f);
+                    Rect panel = new(dollRect.x + 2f, dollRect.y + 48f, dollRect.width - 4f, ph);
+                    UiFlowLayout.DrawBox(panel, AnatomyXRayTextures.ColCardBg, UiFlowLayout.ColActiveBorder);
+
+                    Rect hdr = new(panel.x + 4f, panel.y + 2f, panel.width - 8f, 20f);
+                    Text.Anchor = TextAnchor.MiddleLeft;
+                    GUI.color = UiFlowLayout.ColBreastTitle;
+                    string pTitle = _zoomMode == InPlaceZoomMode.Mammary
+                        ? (_zoomLeftBreast ? "MilkCum.PoolLeftBreast" : "MilkCum.PoolRightBreast").Translate().ToString()
+                        : "MilkCum.XRayTabPelvic".Translate().ToString();
+                    Widgets.Label(new Rect(hdr.x, hdr.y, hdr.width - 70f, hdr.height), pTitle);
+
+                    float bx = hdr.xMax - 18f;
+                    if (UiFlowLayout.DrawButton(new Rect(bx, hdr.y + 1f, 18f, 18f), "×", UiBtnTone.Base))
+                        _zoomMode = InPlaceZoomMode.None;
+                    bx -= 21f;
+                    if (UiFlowLayout.DrawButton(new Rect(bx, hdr.y + 1f, 19f, 18f), "↗", UiBtnTone.Active))
+                        Window_AnatomyXRay.Open(pawn, _zoomMode == InPlaceZoomMode.Mammary ? AnatomyXRayTab.Mammary : AnatomyXRayTab.Pelvic);
+                    bx -= 26f;
+                    if (_zoomMode == InPlaceZoomMode.Mammary)
+                    {
+                        if (UiFlowLayout.DrawButton(new Rect(bx, hdr.y + 1f, 24f, 18f), _zoomLeftBreast ? "L" : "R", UiBtnTone.Purple))
+                            _zoomLeftBreast = !_zoomLeftBreast;
+                    }
+                    else
+                    {
+                        bool hasV = false, hasP = false;
+                        try { hasV = Genital_Helper.has_vagina(pawn); hasP = Genital_Helper.has_penis_fertile(pawn) || Genital_Helper.has_penis_infertile(pawn); } catch { }
+                        if (hasV && hasP)
+                        {
+                            if (UiFlowLayout.DrawButton(new Rect(bx, hdr.y + 1f, 24f, 18f), _zoomPreferMale ? "♂" : "♀", UiBtnTone.Purple))
+                                _zoomPreferMale = !_zoomPreferMale;
+                        }
+                    }
+
+                    Rect body = new(panel.x + 4f, hdr.yMax + 2f, panel.width - 8f, panel.yMax - hdr.yMax - 6f);
+                    if (_zoomMode == InPlaceZoomMode.Mammary)
+                        AnatomyXRayCanvas.DrawCompactMammaryPanel(body, pawn, _zoomLeftBreast);
+                    else if (_zoomMode == InPlaceZoomMode.Pelvic)
+                        AnatomyXRayCanvas.DrawCompactPelvicPanel(body, pawn, _zoomPreferMale);
+
+                    if (Event.current != null && Event.current.type == EventType.MouseDown && Event.current.button == 1 && Mouse.IsOver(body))
+                    {
+                        Event.current.Use();
+                        NiceHealthTabQuickMenu.OpenForPort(pawn, _zoomMode == InPlaceZoomMode.Mammary ? UnifiedBodyPort.Breasts : UnifiedBodyPort.Genitals);
+                    }
+                }
+            }
+            finally
+            {
+                GUI.color = prevColor;
+                Text.Font = prevFont;
+                Text.Anchor = prevAnchor;
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.WarningOnce($"[MilkCum] NHT DrawOverlay hook error: {ex.Message}", 0x4E485432);
+        }
+    }
+
+    static void DrawLiveThumb(Rect r, Pawn pawn, bool isPelvic)
+    {
+        bool active = isPelvic ? _zoomMode == InPlaceZoomMode.Pelvic : _zoomMode == InPlaceZoomMode.Mammary;
+        UiFlowLayout.DrawBox(r, AnatomyXRayTextures.ColCardBg, active ? UiFlowLayout.ColActiveBorder : new Color(0.32f, 0.48f, 0.64f, 0.90f));
+        AnatomyXRayTextures.EnsureInitialized();
+
+        if (!isPelvic)
+        {
+            var milk = pawn.CompMilkCumMilkable();
+            float fill01 = milk != null && pawn.IsLactating() ? Mathf.Clamp01(milk.GetCombinedFill01()) : 0f;
+            if (fill01 > 0.01f)
+            {
+                float h = (r.height - 6f) * fill01;
+                Widgets.DrawBoxSolid(new Rect(r.x + 4f, r.yMax - 3f - h, r.width - 8f, h), new Color(0.96f, 0.88f, 0.58f, 0.35f));
+            }
+            Texture2D tex = AnatomyXRayTextures.RealMammaryCutoutL;
+            GUI.color = Color.white;
+            if (tex != null) GUI.DrawTexture(r.ContractedBy(2f), tex);
+        }
+        else
+        {
+            var mSnap = MenstruationCompat.ReadVisualSnapshot(pawn);
+            if (mSnap.Available)
+            {
+                Color cBar = mSnap.IsBleeding ? Color.red : (mSnap.IsOvulating ? Color.yellow : new Color(0.95f, 0.62f, 0.72f));
+                Widgets.DrawBoxSolid(new Rect(r.x + 2f, r.y + 2f, r.width - 4f, 2.5f), cBar);
+            }
+            bool hasV = false;
+            try { hasV = Genital_Helper.has_vagina(pawn); } catch { }
+            Texture2D tex = hasV ? AnatomyXRayTextures.RealPelvisFemaleCutout : AnatomyXRayTextures.RealPelvisMaleCutout;
+            GUI.color = Color.white;
+            if (tex != null) GUI.DrawTexture(r.ContractedBy(2f), tex);
+        }
+
+        if (Widgets.ButtonInvisible(r))
+        {
+            InPlaceZoomMode target = isPelvic ? InPlaceZoomMode.Pelvic : InPlaceZoomMode.Mammary;
+            _zoomMode = (_zoomMode == target) ? InPlaceZoomMode.None : target;
+        }
+        TooltipHandler.TipRegion(r, (isPelvic ? "MilkCum.XRayTabPelvic" : "MilkCum.XRayTabMammary").Translate());
+    }
+
+    internal static void DrawTaijiMedallionIfRelevant(Rect rect, Pawn pawn)
+    {
+        if (pawn == null) return;
+        bool hasBio = BioTaijiResonanceSystem.IsEnabled && BioTaijiResonanceSystem.ResolveContract(pawn, out _) != DualContractKind.None;
+        bool hasSib = SiblingBondUtility.TryGetAdultSiblingPartner(pawn, out Pawn sib) && sib != null;
+        if (!hasBio && !hasSib) return;
+
+        AnatomyXRayTextures.EnsureInitialized();
+        YinYangZone zone = YinYangZone.Equilibrium;
+        float yy = 0f;
+        ResonanceTier tier = ResonanceTier.InitialLink;
+        if (BioTaijiResonanceSystem.TryGetRecord(pawn, out var rec) && rec != null)
+        {
+            yy = rec.yinYang;
+            zone = DualCultivationMath.ClassifyZone(yy);
+            tier = rec.tier;
+        }
+
+        Color glowCol = zone switch
+        {
+            YinYangZone.Equilibrium => UiFlowLayout.DetailGold,
+            YinYangZone.YangOverload => UiFlowLayout.DetailOrange,
+            YinYangZone.YinStasis => UiFlowLayout.DetailBlue,
+            _ => UiFlowLayout.DetailPurple,
+        };
+
+        var prevMatrix = GUI.matrix;
+        var prevColor = GUI.color;
+        try
+        {
+            if (AnatomyXRayTextures.SoftGlow != null)
+            {
+                GUI.color = new Color(glowCol.r, glowCol.g, glowCol.b, 0.36f);
+                GUI.DrawTexture(rect.ExpandedBy(5f), AnatomyXRayTextures.SoftGlow);
+            }
+            if (AnatomyXRayTextures.TaijiMedallion != null)
+            {
+                float angle = Mathf.Repeat(Time.realtimeSinceStartup * (zone == YinYangZone.Equilibrium ? 28f : 12f), 360f);
+                GUIUtility.RotateAroundPivot(angle, rect.center);
+                GUI.color = Color.white;
+                GUI.DrawTexture(rect, AnatomyXRayTextures.TaijiMedallion);
+            }
+        }
+        finally
+        {
+            GUI.matrix = prevMatrix;
+            GUI.color = prevColor;
+        }
+
+        if (Widgets.ButtonInvisible(rect))
+            NiceHealthTabQuickMenu.OpenContractMenu(pawn);
+
+        string tip = "MilkCum.NhtTaijiHoverTip".Translate(
+            BioTaijiResonanceSystem.ZoneLabel(zone),
+            (yy >= 0f ? "+" : "") + Mathf.RoundToInt(yy),
+            BioTaijiResonanceSystem.TierLabel(tier, hasSib));
+        TooltipHandler.TipRegion(rect, tip);
     }
 
     internal static Apparel GetWornNursingPad(Pawn pawn)

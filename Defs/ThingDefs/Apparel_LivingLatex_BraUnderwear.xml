@@ -37,7 +37,9 @@
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
 		<comps>
-			<li Class="CompColorable" />
+			<li>
+				<compClass>CompColorable</compClass>
+			</li>
 			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
 			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit">
 				<visualMode>ActiveOpaque</visualMode>
@@ -99,7 +101,9 @@
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
 		<comps>
-			<li Class="CompColorable" />
+			<li>
+				<compClass>CompColorable</compClass>
+			</li>
 			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
 			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit">
 				<visualMode>ActiveTransparent</visualMode>
@@ -161,7 +165,9 @@
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
 		<comps>
-			<li Class="CompColorable" />
+			<li>
+				<compClass>CompColorable</compClass>
+			</li>
 			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
 			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit">
 				<visualMode>ActiveOpaque</visualMode>
@@ -223,7 +229,9 @@
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
 		<comps>
-			<li Class="CompColorable" />
+			<li>
+				<compClass>CompColorable</compClass>
+			</li>
 			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
 			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit">
 				<visualMode>ActiveTransparent</visualMode>

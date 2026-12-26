@@ -10,6 +10,7 @@ namespace MilkCum.Milk.HarmonyPatches;
 
 /// <summary>
 /// 声明式 XML 手术总闸：一次性覆盖所有挂载 DefModExtension_SurgeryAccess 的手术与注射配方。
+/// 通过 Bill.PawnAllowedToStartAnew 拦截接单，并在 Bill_Medical.Notify_IterationCompleted 前后统一开门/关门。
 /// </summary>
 [HarmonyPatch]
 public static class Patch_SurgeryAccessGate
@@ -40,22 +41,23 @@ public static class Patch_SurgeryAccessGate
             __result = false;
     }
 
-    [HarmonyPatch(typeof(Recipe_Surgery), nameof(Recipe_Surgery.ApplyOnPawn))]
+    [HarmonyPatch(typeof(Bill_Medical), nameof(Bill_Medical.Notify_IterationCompleted))]
     [HarmonyPrefix]
-    public static bool ApplyOnPawnPrefix(Recipe_Surgery __instance, Pawn pawn, BodyPartRecord part, Pawn billDoer)
+    public static bool NotifyIterationPrefix(Bill_Medical __instance, Pawn billDoer, out AccessExecutionSession __state)
     {
-        if (__instance?.recipe == null || pawn == null || billDoer == null) return true;
+        __state = null;
+        if (__instance?.recipe == null || __instance.GiverPawn == null || billDoer == null) return true;
         DefModExtension_SurgeryAccess ext = __instance.recipe.GetModExtension<DefModExtension_SurgeryAccess>();
         if (ext == null) return true;
 
         UnifiedBodyPort ports = ext.port != UnifiedBodyPort.None
             ? ext.port
-            : BodyPortResolver.ResolvePortFromBodyPart(part);
+            : BodyPortResolver.ResolvePortFromBodyPart(__instance.Part);
 
         var req = new AccessRequest
         {
             Actor = billDoer,
-            Target = pawn,
+            Target = __instance.GiverPawn,
             TargetPorts = ports,
             Intent = AccessIntent.Surgery,
             NeedsHands = true,
@@ -70,8 +72,15 @@ public static class Patch_SurgeryAccessGate
             return false;
         }
         // ext.keepOpenAfter 为 true 时术后保持打开；false 时立刻按 Use 规则关回
-        if (!ext.keepOpenAfter)
-            session.KeepOpenAfter = false;
+        session.KeepOpenAfter = ext.keepOpenAfter;
+        __state = session;
         return true;
+    }
+
+    [HarmonyPatch(typeof(Bill_Medical), nameof(Bill_Medical.Notify_IterationCompleted))]
+    [HarmonyPostfix]
+    public static void NotifyIterationPostfix(AccessExecutionSession __state)
+    {
+        __state?.Restore();
     }
 }

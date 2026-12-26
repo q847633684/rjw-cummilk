@@ -86,7 +86,7 @@ static class Patch_SiblingBondExpansion
 
     [HarmonyPatch(typeof(Pawn), nameof(Pawn.ExitMap))]
     [HarmonyPostfix]
-    static void PartnerExitMap(Pawn __instance, Map __state, bool allowedToJoinCaravan, Rot4 rotation)
+    static void PartnerExitMap(Pawn __instance, Map __state)
     {
         if (__instance == null || __instance.Dead || __state == null) return;
         if (!SiblingBondUtility.TryGetAdultSiblingPartner(__instance, out Pawn partner)) return;

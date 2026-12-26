@@ -5,6 +5,7 @@ using Verse;
 namespace MilkCum.Milk.Helpers;
 
 /// <summary>地图叠层贴图：软管段、活塞杆、液位罐（替代 GenDraw 色线）。</summary>
+[StaticConstructorOnStartup]
 public static class MilkCumMapVisualHelper
 {
     const string VisualRoot = "Things/Misc/MilkCumVisual/";

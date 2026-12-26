@@ -10,6 +10,7 @@
     <li>
       <packageId>TianTian.MilkCum</packageId>
       <displayName>乳井 (MilkCum)</displayName>
+      <downloadUrl>https://github.com/TianTian/MilkCum</downloadUrl>
     </li>
   </modDependencies>
   <loadAfter>

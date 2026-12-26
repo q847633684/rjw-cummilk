@@ -137,20 +137,16 @@
     </ThoughtDef>
     <ThoughtDef>
         <defName>MilkCum_SiblingPartnerMutual</defName>
-        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <thoughtClass>Thought_SituationalSocial</thoughtClass>
         <workerClass>MilkCum.Milk.SiblingBond.ThoughtWorker_SiblingPartnerMutual</workerClass>
-        <durationDays>1</durationDays>
-        <stackLimit>1</stackLimit>
         <stages>
             <li><label>only you</label><description>My sibling-partner still feels like home.</description><baseMoodEffect>4</baseMoodEffect><baseOpinionOffset>4</baseOpinionOffset></li>
         </stages>
     </ThoughtDef>
     <ThoughtDef>
         <defName>MilkCum_SiblingColonyWhisper</defName>
-        <thoughtClass>Thought_MemorySocial</thoughtClass>
+        <thoughtClass>Thought_SituationalSocial</thoughtClass>
         <workerClass>MilkCum.Milk.SiblingBond.ThoughtWorker_SiblingColonyWhisper</workerClass>
-        <durationDays>0.5</durationDays>
-        <stackLimit>2</stackLimit>
         <stages>
             <li><label>didn't need to see that</label><description>They should keep that behind closed doors.</description><baseMoodEffect>-2</baseMoodEffect><baseOpinionOffset>-3</baseOpinionOffset></li>
         </stages>

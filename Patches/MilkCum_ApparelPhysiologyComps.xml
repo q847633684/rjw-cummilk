@@ -101,43 +101,94 @@
 	</Operation>
 
 	<!-- 贞操具访问掩码 -->
-	<Operation Class="PatchOperationAdd">
+	<Operation Class="PatchOperationConditional">
 		<xpath>Defs/ThingDef[defName="ChastityBelt"]</xpath>
-		<value>
-			<modExtensions>
-				<li Class="MilkCum.Milk.Comps.DefModExtension_ChastityFluidAccess">
-					<blocksPenis>true</blocksPenis>
-					<blocksVagina>true</blocksVagina>
-					<blocksAnus>true</blocksAnus>
-					<allowCatheter>false</allowCatheter>
-				</li>
-			</modExtensions>
-		</value>
+		<match Class="PatchOperationConditional">
+			<xpath>Defs/ThingDef[defName="ChastityBelt"]/modExtensions</xpath>
+			<match Class="PatchOperationAdd">
+				<xpath>Defs/ThingDef[defName="ChastityBelt"]/modExtensions</xpath>
+				<value>
+					<li Class="MilkCum.Milk.Comps.DefModExtension_ChastityFluidAccess">
+						<blocksPenis>true</blocksPenis>
+						<blocksVagina>true</blocksVagina>
+						<blocksAnus>true</blocksAnus>
+						<allowCatheter>false</allowCatheter>
+					</li>
+				</value>
+			</match>
+			<nomatch Class="PatchOperationAdd">
+				<xpath>Defs/ThingDef[defName="ChastityBelt"]</xpath>
+				<value>
+					<modExtensions>
+						<li Class="MilkCum.Milk.Comps.DefModExtension_ChastityFluidAccess">
+							<blocksPenis>true</blocksPenis>
+							<blocksVagina>true</blocksVagina>
+							<blocksAnus>true</blocksAnus>
+							<allowCatheter>false</allowCatheter>
+						</li>
+					</modExtensions>
+				</value>
+			</nomatch>
+		</match>
 	</Operation>
-	<Operation Class="PatchOperationAdd">
+	<Operation Class="PatchOperationConditional">
 		<xpath>Defs/ThingDef[defName="ChastityBeltO"]</xpath>
-		<value>
-			<modExtensions>
-				<li Class="MilkCum.Milk.Comps.DefModExtension_ChastityFluidAccess">
-					<blocksPenis>true</blocksPenis>
-					<blocksVagina>true</blocksVagina>
-					<blocksAnus>false</blocksAnus>
-					<allowCatheter>true</allowCatheter>
-				</li>
-			</modExtensions>
-		</value>
+		<match Class="PatchOperationConditional">
+			<xpath>Defs/ThingDef[defName="ChastityBeltO"]/modExtensions</xpath>
+			<match Class="PatchOperationAdd">
+				<xpath>Defs/ThingDef[defName="ChastityBeltO"]/modExtensions</xpath>
+				<value>
+					<li Class="MilkCum.Milk.Comps.DefModExtension_ChastityFluidAccess">
+						<blocksPenis>true</blocksPenis>
+						<blocksVagina>true</blocksVagina>
+						<blocksAnus>false</blocksAnus>
+						<allowCatheter>true</allowCatheter>
+					</li>
+				</value>
+			</match>
+			<nomatch Class="PatchOperationAdd">
+				<xpath>Defs/ThingDef[defName="ChastityBeltO"]</xpath>
+				<value>
+					<modExtensions>
+						<li Class="MilkCum.Milk.Comps.DefModExtension_ChastityFluidAccess">
+							<blocksPenis>true</blocksPenis>
+							<blocksVagina>true</blocksVagina>
+							<blocksAnus>false</blocksAnus>
+							<allowCatheter>true</allowCatheter>
+						</li>
+					</modExtensions>
+				</value>
+			</nomatch>
+		</match>
 	</Operation>
-	<Operation Class="PatchOperationAdd">
+	<Operation Class="PatchOperationConditional">
 		<xpath>Defs/ThingDef[defName="ChastityCage"]</xpath>
-		<value>
-			<modExtensions>
-				<li Class="MilkCum.Milk.Comps.DefModExtension_ChastityFluidAccess">
-					<blocksPenis>true</blocksPenis>
-					<blocksVagina>false</blocksVagina>
-					<blocksAnus>false</blocksAnus>
-					<allowCatheter>false</allowCatheter>
-				</li>
-			</modExtensions>
-		</value>
+		<match Class="PatchOperationConditional">
+			<xpath>Defs/ThingDef[defName="ChastityCage"]/modExtensions</xpath>
+			<match Class="PatchOperationAdd">
+				<xpath>Defs/ThingDef[defName="ChastityCage"]/modExtensions</xpath>
+				<value>
+					<li Class="MilkCum.Milk.Comps.DefModExtension_ChastityFluidAccess">
+						<blocksPenis>true</blocksPenis>
+						<blocksVagina>false</blocksVagina>
+						<blocksAnus>false</blocksAnus>
+						<allowCatheter>false</allowCatheter>
+					</li>
+				</value>
+			</match>
+			<nomatch Class="PatchOperationAdd">
+				<xpath>Defs/ThingDef[defName="ChastityCage"]</xpath>
+				<value>
+					<modExtensions>
+						<li Class="MilkCum.Milk.Comps.DefModExtension_ChastityFluidAccess">
+							<blocksPenis>true</blocksPenis>
+							<blocksVagina>false</blocksVagina>
+							<blocksAnus>false</blocksAnus>
+							<allowCatheter>false</allowCatheter>
+						</li>
+					</modExtensions>
+				</value>
+			</nomatch>
+		</match>
 	</Operation>
 </Patch>

@@ -8,12 +8,18 @@
 		<xpath>Defs/ThingDef[defName="Cumpilation_Apparel_Plug"]/apparel/bodyPartGroups</xpath>
 		<value><bodyPartGroups><li>GenitalsBPG</li></bodyPartGroups></value>
 	</Operation>
-	<Operation Class="PatchOperationReplace">
+	<Operation Class="PatchOperationConditional">
 		<xpath>Defs/ThingDef[defName="ChastityBelt"]/apparel/bodyPartGroups</xpath>
-		<value><bodyPartGroups><li>GenitalsBPG</li><li>AnusBPG</li></bodyPartGroups></value>
+		<match Class="PatchOperationReplace">
+			<xpath>Defs/ThingDef[defName="ChastityBelt"]/apparel/bodyPartGroups</xpath>
+			<value><bodyPartGroups><li>GenitalsBPG</li><li>AnusBPG</li></bodyPartGroups></value>
+		</match>
 	</Operation>
-	<Operation Class="PatchOperationReplace">
+	<Operation Class="PatchOperationConditional">
 		<xpath>Defs/ThingDef[defName="ChastityBeltO"]/apparel/bodyPartGroups</xpath>
-		<value><bodyPartGroups><li>GenitalsBPG</li></bodyPartGroups></value>
+		<match Class="PatchOperationReplace">
+			<xpath>Defs/ThingDef[defName="ChastityBeltO"]/apparel/bodyPartGroups</xpath>
+			<value><bodyPartGroups><li>GenitalsBPG</li></bodyPartGroups></value>
+		</match>
 	</Operation>
 </Patch>

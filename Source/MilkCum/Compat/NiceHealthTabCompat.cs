@@ -26,19 +26,21 @@ public static class NiceHealthTabCompat
     {
         if (_applied || harmony == null) return;
         _applied = true;
-        if (!Installed) return;
         try
         {
-            TryIgnoreBenignHediffs();
-            TryInstallDefaultHumanIndexGuard(harmony);
-            NiceHealthTabDollOverlay.TryInstall(harmony);
+            if (Installed)
+            {
+                TryIgnoreBenignHediffs();
+                TryInstallDefaultHumanIndexGuard(harmony);
+                NiceHealthTabDollOverlay.TryInstall(harmony);
+            }
             var healthUtil = typeof(HealthCardUtility);
             _drawHealthCard = AccessTools.Method(healthUtil, "DrawPawnHealthCard",
                 new[] { typeof(Rect), typeof(Pawn), typeof(bool), typeof(bool) });
             if (_drawHealthCard != null)
             {
                 harmony.Patch(_drawHealthCard, postfix: new HarmonyMethod(typeof(NiceHealthTabCompat), nameof(DrawHealthCard_Postfix)));
-                Log.Message("[MilkCum] Nice Health Tab overlay hook active.");
+                Log.Message("[MilkCum] Health card overlay hook active.");
             }
         }
         catch (Exception ex)
@@ -198,24 +200,25 @@ public static class NiceHealthTabCompat
 
     public static void DrawHealthCard_Postfix(Rect rect, Pawn pawn)
     {
-        if (!Installed || pawn == null || !pawn.RaceProps.Humanlike) return;
+        // 安装 Nice Health Tab 时，全部入口/太极微章/原地解剖图均已收口在纸娃娃 dollRect 内（零遮挡右侧 Hediff 列表）
+        if (Installed || pawn == null || !pawn.RaceProps.Humanlike) return;
 
-        float x = rect.xMax - 78f;
+        float x = rect.xMax - 74f;
         float y = rect.y + 6f;
         var prevFont = Text.Font;
         var prev = GUI.color;
         try
         {
             Text.Font = GameFont.Tiny;
-            if (Widgets.ButtonText(new Rect(x, y, 70f, 18f), "MilkCum.NhtOpenControlBtn".Translate()))
+            if (Widgets.ButtonText(new Rect(x, y, 68f, 18f), "MilkCum.NhtOpenWhitelistBtn".Translate()))
             {
                 FluidAccessPartFocus focus = pawn.IsLactating()
                     ? FluidAccessPartFocus.Breasts
-                    : FluidAccessPartFocus.Wear;
+                    : FluidAccessPartFocus.All;
                 Window_ProducerRestrictions.OpenFocused(pawn, focus);
             }
             y += 20f;
-            if (Widgets.ButtonText(new Rect(x, y, 70f, 18f), "MilkCum.NhtOpenXRayBtn".Translate()))
+            if (Widgets.ButtonText(new Rect(x, y, 68f, 18f), "MilkCum.NhtOpenXRayBtn".Translate()))
             {
                 AnatomyXRayTab tab = pawn.IsLactating()
                     ? AnatomyXRayTab.Mammary
@@ -223,43 +226,12 @@ public static class NiceHealthTabCompat
                 Window_AnatomyXRay.Open(pawn, tab);
             }
             y += 20f;
-
-            var levels = BodyFluidVisualHelper.Read(pawn);
-            if (levels.Max01 < 0.05f
-                && Comp_PortableBreastPump.GetWornBreastPump(pawn) == null
-                && NiceHealthTabDollOverlay.GetWornNursingPad(pawn) == null) return;
-
-            if (levels.Milk01 > 0.05f)
+            if (Widgets.ButtonText(new Rect(x, y, 68f, 18f), "MilkCum.NhtOpenQuickCtrlBtn".Translate()))
             {
-                GUI.color = new Color(1f, 1f, 1f, 0.45f + levels.Milk01 * 0.4f);
-                Widgets.Label(new Rect(x, y, 70f, 18f), "MilkCum.NhtMilk".Translate(levels.Milk01.ToStringPercent("F0")));
-                y += 18f;
+                NiceHealthTabQuickMenu.OpenOverview(pawn);
             }
-            if (levels.Cum01 > 0.05f)
-            {
-                GUI.color = new Color(0.95f, 0.92f, 0.7f, 0.45f + levels.Cum01 * 0.4f);
-                Widgets.Label(new Rect(x, y, 70f, 18f), "MilkCum.NhtCum".Translate(levels.Cum01.ToStringPercent("F0")));
-                y += 18f;
-            }
-            if (levels.GirlCum01 > 0.05f)
-            {
-                GUI.color = new Color(1f, 0.7f, 0.85f, 0.45f + levels.GirlCum01 * 0.4f);
-                Widgets.Label(new Rect(x, y, 70f, 18f), "MilkCum.NhtGirl".Translate(levels.GirlCum01.ToStringPercent("F0")));
-                y += 18f;
-            }
-            var milk = pawn.CompMilkCumMilkable();
-            if (milk != null && pawn.IsLactating())
-            {
-                GUI.color = Color.white;
-                Widgets.Label(new Rect(x, y, 70f, 18f),
-                    "MilkCum.NhtFill".Translate(milk.GetCombinedFill01().ToStringPercent("F0")));
-                y += 18f;
-            }
-            if (Comp_PortableBreastPump.GetWornBreastPump(pawn) != null)
-            {
-                GUI.color = Color.cyan;
-                Widgets.Label(new Rect(x, y, 70f, 18f), "MilkCum.NhtPump".Translate());
-            }
+            y += 24f;
+            NiceHealthTabDollOverlay.DrawTaijiMedallionIfRelevant(new Rect(x + 17f, y, 34f, 34f), pawn);
         }
         finally
         {

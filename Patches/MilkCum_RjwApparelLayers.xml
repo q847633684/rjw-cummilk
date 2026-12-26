@@ -11,13 +11,19 @@
 					<li>AnusBPG</li>
 				</value>
 			</li>
-			<li Class="PatchOperationReplace">
+			<li Class="PatchOperationConditional">
 				<xpath>Defs/ThingDef[defName="MilkCum_NanoBodysuit"]/thingCategories/li[text()="MilkCum_FluidCare"]</xpath>
-				<value><li>MilkCum_ActiveLatex</li></value>
+				<match Class="PatchOperationReplace">
+					<xpath>Defs/ThingDef[defName="MilkCum_NanoBodysuit"]/thingCategories/li[text()="MilkCum_FluidCare"]</xpath>
+					<value><li>MilkCum_ActiveLatex</li></value>
+				</match>
 			</li>
-			<li Class="PatchOperationReplace">
+			<li Class="PatchOperationConditional">
 				<xpath>Defs/ThingDef[defName="LL_LivingLatexCatsuit" or defName="LL_TransparentLivingLatexCatsuit" or defName="LL_LivingLatexHarness" or defName="LL_TransparentLivingLatexHarness" or defName="MilkCum_CyberBitchSuit" or defName="MilkCum_CyberBitchSuitHelmet" or defName="RDF_PetSuit"]/thingCategories/li[text()="Apparel"]</xpath>
-				<value><li>MilkCum_ActiveLatex</li></value>
+				<match Class="PatchOperationReplace">
+					<xpath>Defs/ThingDef[defName="LL_LivingLatexCatsuit" or defName="LL_TransparentLivingLatexCatsuit" or defName="LL_LivingLatexHarness" or defName="LL_TransparentLivingLatexHarness" or defName="MilkCum_CyberBitchSuit" or defName="MilkCum_CyberBitchSuitHelmet" or defName="RDF_PetSuit"]/thingCategories/li[text()="Apparel"]</xpath>
+					<value><li>MilkCum_ActiveLatex</li></value>
+				</match>
 			</li>
 		</operations>
 	</Operation>

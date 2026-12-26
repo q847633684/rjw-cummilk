@@ -154,9 +154,9 @@ public class Window_AnatomyXRay : Window
         Widgets.ThingIcon(portrait, pawn);
 
         float rx = r.xMax - 8f;
-        string consoleBtn = "MilkCum.XRayOpenConsole".Translate();
+        string consoleBtn = "MilkCum.NhtOpenWhitelistBtn".Translate();
         Text.Font = GameFont.Tiny;
-        float cw = Mathf.Max(78f, Text.CalcSize(consoleBtn).x + 14f);
+        float cw = Mathf.Max(68f, Text.CalcSize(consoleBtn).x + 14f);
         rx -= cw;
         if (UiFlowLayout.DrawButton(new Rect(rx, r.y + 13f, cw, 24f), consoleBtn, UiBtnTone.Purple))
         {

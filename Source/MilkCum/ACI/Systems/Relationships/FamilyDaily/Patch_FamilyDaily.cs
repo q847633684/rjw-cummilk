@@ -16,8 +16,8 @@ static class Patch_FamilyDaily
             AccessTools.Inner(typeof(SocialCardUtility), "CachedSocialTabEntry"), "otherPawn");
     [HarmonyPatch(typeof(InteractionWorker), nameof(InteractionWorker.Interacted))]
     [HarmonyPostfix]
-    static void AfterInteraction(Pawn pawn, Pawn otherPawn)
-        => FamilyDailyEventService.OnKinInteraction(pawn, otherPawn);
+    static void AfterInteraction(Pawn initiator, Pawn recipient)
+        => FamilyDailyEventService.OnKinInteraction(initiator, recipient);
 
     [HarmonyPatch(typeof(Thing), nameof(Thing.Ingested))]
     [HarmonyPostfix]

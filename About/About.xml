@@ -64,6 +64,8 @@
     <li>eltoro.rjw.menstruation.fluids</li>
     <!-- RjwGenesCompat 为反射软桥；若放在 loadAfter 会与 cumpilation 空壳形成 vegapnk.cumpilation → milkcum → genes 循环。 -->
     <li>Vegapnk.rjw.genes</li>
+    <!-- rjw.parasite 通过 MayRequire="vegapnk.cumpilation" 继承本模组的 Cumpilation_BaseStuffed / Cumpilation_Hediff_Cum_Base，本模组须先加载。 -->
+    <li>rjw.parasite</li>
   </loadBefore>
   <incompatibleWith>
     <li>rjw.milk.humanoid</li>

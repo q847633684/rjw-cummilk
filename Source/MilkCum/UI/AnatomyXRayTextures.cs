@@ -1,20 +1,41 @@
 using UnityEngine;
+using Verse;
 
 namespace MilkCum.UI;
 
 /// <summary>
-/// 程序化抗锯齿 2D X 光切面贴图缓存（零外部 PNG、零逐帧分配、仅主线程首次调用时生成一次）。
-/// 采用「反相镂空遮罩」方案：腔室外像素与 <see cref="ColCardBg"/> 精确一致，
-/// 绘制时先铺腔室底色与多层动态波形液体，再覆盖镂空贴图即可得到无锯齿有机切面。
+/// 程序化抗锯齿 2D X 光切面贴图缓存 + 真实人体医学解剖 PNG 镂空贴图懒加载。
+/// 采用「反相镂空遮罩」方案：腔室外像素与 <see cref="ColCardBg"/>（#10141B）精确一致。
 /// </summary>
+[StaticConstructorOnStartup]
 internal static class AnatomyXRayTextures
 {
-    public static readonly Color ColCardBg = new(0.065f, 0.080f, 0.105f, 1.0f);
-    public static readonly Color ColCavityVoid = new(0.032f, 0.042f, 0.062f, 1.0f);
+    public static readonly Color ColCardBg = new(16f / 255f, 20f / 255f, 27f / 255f, 1.0f);
+    public static readonly Color ColCavityVoid = new(8f / 255f, 11f / 255f, 16f / 255f, 1.0f);
     static readonly Color ColOutline = new(0.40f, 0.59f, 0.76f, 0.94f);
     static readonly Color ColInnerGlass = new(0.22f, 0.34f, 0.46f, 0.28f);
 
     static bool _initialized;
+    static bool _realLoaded;
+    static Texture2D _realMamL;
+    static Texture2D _realMamR;
+    static Texture2D _realPelvisF;
+    static Texture2D _realPelvisM;
+
+    public static Texture2D RealMammaryCutoutL { get { EnsureRealTextures(); return _realMamL; } }
+    public static Texture2D RealMammaryCutoutR { get { EnsureRealTextures(); return _realMamR; } }
+    public static Texture2D RealPelvisFemaleCutout { get { EnsureRealTextures(); return _realPelvisF; } }
+    public static Texture2D RealPelvisMaleCutout { get { EnsureRealTextures(); return _realPelvisM; } }
+
+    static void EnsureRealTextures()
+    {
+        if (_realLoaded) return;
+        _realLoaded = true;
+        _realMamL = ContentFinder<Texture2D>.Get("UI/XRay/XRay_Mammary_Cutout_L", reportFailure: false);
+        _realMamR = ContentFinder<Texture2D>.Get("UI/XRay/XRay_Mammary_Cutout_R", reportFailure: false);
+        _realPelvisF = ContentFinder<Texture2D>.Get("UI/XRay/XRay_Pelvis_Female_Cutout", reportFailure: false);
+        _realPelvisM = ContentFinder<Texture2D>.Get("UI/XRay/XRay_Pelvis_Male_Cutout", reportFailure: false);
+    }
 
     public static Texture2D BreastCutoutLeft { get; private set; }
     public static Texture2D BreastCutoutRight { get; private set; }
@@ -42,6 +63,11 @@ internal static class AnatomyXRayTextures
     public static Texture2D PlugSilhouette { get; private set; }
     public static Texture2D ClampRing { get; private set; }
     public static Texture2D TaijiMedallion { get; private set; }
+    public static Texture2D FetusEarly { get; private set; }
+    public static Texture2D FetusMid { get; private set; }
+    public static Texture2D FetusLate { get; private set; }
+    public static Texture2D PenetrationShaft { get; private set; }
+    public static Texture2D DollBreastCup { get; private set; }
 
     public static void EnsureInitialized()
     {
@@ -76,6 +102,11 @@ internal static class AnatomyXRayTextures
         PlugSilhouette = BuildPlugSilhouette(48, 64);
         ClampRing = BuildClampRing(32);
         TaijiMedallion = BuildTaijiMedallion(96);
+        FetusEarly = BuildFetusSprite(64, stage: 0);
+        FetusMid = BuildFetusSprite(96, stage: 1);
+        FetusLate = BuildFetusSprite(128, stage: 2);
+        PenetrationShaft = BuildPenetrationShaft(48, 128);
+        DollBreastCup = BuildDollBreastCup(48);
     }
 
     static Texture2D CreateTex(int w, int h, Color32[] pixels)
@@ -535,4 +566,117 @@ internal static class AnatomyXRayTextures
     }
 
     static float SmoothMax(float a, float b, float k) => -SmoothMin(-a, -b, k);
+
+    static Texture2D BuildFetusSprite(int size, int stage)
+    {
+        var px = new Color32[size * size];
+        Color colSac = new(0.98f, 0.88f, 0.65f, 0.24f);
+        Color colBody = new(1.00f, 0.84f, 0.78f, 0.94f);
+        Color colRim = new(1.00f, 0.95f, 0.88f, 0.96f);
+
+        for (int y = 0; y < size; y++)
+        {
+            float v = (y + 0.5f) / size;
+            for (int x = 0; x < size; x++)
+            {
+                float u = (x + 0.5f) / size;
+                float sacR = Vector2.Distance(new Vector2(u, v), new Vector2(0.50f, 0.50f));
+                float sacA = (1f - Smoothstep(0.36f, 0.48f, sacR)) * colSac.a;
+                Color c = new(colSac.r, colSac.g, colSac.b, sacA);
+
+                float dBody;
+                if (stage == 0)
+                {
+                    float dEmbryo = SdQuadBezierApprox(u, v, new(0.42f, 0.60f), new(0.58f, 0.52f), new(0.46f, 0.36f)) - 0.085f;
+                    float dHead = Vector2.Distance(new Vector2(u, v), new Vector2(0.43f, 0.60f)) - 0.11f;
+                    dBody = SmoothMin(dEmbryo, dHead, 0.04f);
+                }
+                else if (stage == 1)
+                {
+                    float dHead = Vector2.Distance(new Vector2(u, v), new Vector2(0.42f, 0.64f)) - 0.155f;
+                    float dSpine = SdQuadBezierApprox(u, v, new(0.46f, 0.56f), new(0.68f, 0.44f), new(0.44f, 0.28f)) - 0.105f;
+                    float dLimb = SdSegment(u, v, 0.46f, 0.42f, 0.34f, 0.36f) - 0.045f;
+                    dBody = SmoothMin(SmoothMin(dHead, dSpine, 0.05f), dLimb, 0.04f);
+                }
+                else
+                {
+                    float dHead = Vector2.Distance(new Vector2(u, v), new Vector2(0.46f, 0.30f)) - 0.18f;
+                    float dSpine = SdQuadBezierApprox(u, v, new(0.48f, 0.42f), new(0.68f, 0.58f), new(0.40f, 0.72f)) - 0.135f;
+                    float dLeg = SdSegment(u, v, 0.40f, 0.72f, 0.32f, 0.54f) - 0.065f;
+                    float dArm = SdSegment(u, v, 0.50f, 0.48f, 0.36f, 0.42f) - 0.052f;
+                    dBody = SmoothMin(SmoothMin(dHead, dSpine, 0.05f), SmoothMin(dLeg, dArm, 0.04f), 0.04f);
+                }
+
+                if (dBody < 0.03f)
+                {
+                    float ba = 1f - Smoothstep(-0.015f, 0.025f, dBody);
+                    float edge = 1f - Smoothstep(0f, 0.03f, Mathf.Abs(dBody));
+                    Color bc = Color.Lerp(colBody, colRim, edge * 0.55f);
+                    bc.a *= ba;
+                    c = Color.Lerp(c, bc, bc.a);
+                    c.a = Mathf.Max(sacA, bc.a);
+                }
+                px[y * size + x] = c;
+            }
+        }
+        return CreateTex(size, size, px);
+    }
+
+    static Texture2D BuildPenetrationShaft(int w, int h)
+    {
+        var px = new Color32[w * h];
+        for (int y = 0; y < h; y++)
+        {
+            float v = (y + 0.5f) / h;
+            for (int x = 0; x < w; x++)
+            {
+                float u = (x + 0.5f) / w;
+                float dShaft = SdSegment(u, v, 0.5f, 0.04f, 0.5f, 0.80f) - 0.24f;
+                float dHead = Vector2.Distance(new Vector2(u, v), new Vector2(0.5f, 0.82f)) - 0.27f;
+                float d = SmoothMin(dShaft, dHead, 0.06f);
+                if (d > 0.04f)
+                {
+                    px[y * w + x] = new Color32(0, 0, 0, 0);
+                    continue;
+                }
+                float a = 1f - Smoothstep(-0.02f, 0.04f, d);
+                float ridge = 1f - Smoothstep(0f, 0.07f, Mathf.Abs(v - 0.72f));
+                float spec = 1f - Smoothstep(0f, 0.16f, Mathf.Abs(u - 0.36f));
+                Color c = Color.Lerp(new Color(0.88f, 0.56f, 0.64f, a * 0.88f),
+                    new Color(1.0f, 0.86f, 0.88f, a * 0.94f), Mathf.Clamp01(spec * 0.45f + ridge * 0.25f));
+                px[y * w + x] = c;
+            }
+        }
+        return CreateTex(w, h, px);
+    }
+
+    static Texture2D BuildDollBreastCup(int size)
+    {
+        var px = new Color32[size * size];
+        for (int y = 0; y < size; y++)
+        {
+            float v = (y + 0.5f) / size;
+            for (int x = 0; x < size; x++)
+            {
+                float u = (x + 0.5f) / size;
+                float r = Vector2.Distance(new Vector2(u, v), new Vector2(0.5f, 0.52f));
+                // 下缘弧形胸线（符合二次元/纸娃娃干净风格）
+                bool lowerArc = v < 0.54f;
+                float dArc = lowerArc ? Mathf.Abs(r - 0.34f) : 99f;
+                float arcA = 1f - Smoothstep(0.03f, 0.09f, dArc);
+                float softFill = (1f - Smoothstep(0.28f, 0.36f, r)) * 0.20f;
+                float areola = 1f - Smoothstep(0.05f, 0.10f, Vector2.Distance(new Vector2(u, v), new Vector2(0.5f, 0.50f)));
+
+                Color c = new(0.18f, 0.18f, 0.20f, Mathf.Clamp01(arcA * 0.82f + softFill * 0.18f));
+                if (areola > 0.01f)
+                {
+                    Color nc = new(0.62f, 0.34f, 0.30f, areola * 0.92f);
+                    c = Color.Lerp(c, nc, nc.a);
+                    c.a = Mathf.Max(c.a, nc.a);
+                }
+                px[y * size + x] = c;
+            }
+        }
+        return CreateTex(size, size, px);
+    }
 }

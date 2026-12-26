@@ -30,6 +30,19 @@ public static class MenstruationCompat
     static MethodInfo _adjustNippleProgress;
     static FieldInfo _maxNippleIncrementFactor;
 
+    // 真实医学解剖 X 光可视化只读属性缓存
+    static bool _visResolved;
+    static PropertyInfo _pTotalCum;
+    static PropertyInfo _pTotalFertCum;
+    static PropertyInfo _pCumCapacity;
+    static PropertyInfo _pTotalCumPercent;
+    static PropertyInfo _pGetCumColor;
+    static PropertyInfo _pOvulationChance;
+    static PropertyInfo _pImplantChance;
+    static PropertyInfo _pEggHealth;
+    static PropertyInfo _pStageLabel;
+    static FieldInfo _fEggStack;
+
     // OPT-05：放气/漏精路径（60Hz 热路径）的反射一次性解析缓存。
     static bool _drainResolved;
     static MethodInfo _getMenstruationComps;
@@ -118,6 +131,92 @@ public static class MenstruationCompat
             _stageFlow = null;
             Log.WarningOnce($"[MilkCum] Menstruation flow bridge bind failed: {ex.Message}", 0x4D454E52);
         }
+    }
+
+    /// <summary>月经模组软反射快照（零硬引用；未装 rjw_menstruation 时 Available=false）。</summary>
+    public struct MenstruationVisualSnapshot
+    {
+        public bool Available;
+        public string StageName;
+        public string StageLabel;
+        public float TotalCumMl;
+        public float FertileCumMl;
+        public float CumCapacityMl;
+        public float TotalCumPercent;
+        public Color MixtureColor;
+        public float OvulationChance;
+        public float ImplantChance;
+        public float EggHealth;
+        public int EggStack;
+        public bool IsOvulating;
+        public bool IsBleeding;
+    }
+
+    static void EnsureVisualProps()
+    {
+        if (_visResolved) return;
+        _visResolved = true;
+        Ensure();
+        var compType = AccessTools.TypeByName("RJW_Menstruation.HediffComp_Menstruation");
+        if (compType == null) return;
+        _pTotalCum = AccessTools.Property(compType, "TotalCum");
+        _pTotalFertCum = AccessTools.Property(compType, "TotalFertCum");
+        _pCumCapacity = AccessTools.Property(compType, "CumCapacity");
+        _pTotalCumPercent = AccessTools.Property(compType, "TotalCumPercent");
+        _pGetCumColor = AccessTools.Property(compType, "GetCumMixtureColor");
+        _pOvulationChance = AccessTools.Property(compType, "OvulationChance");
+        _pImplantChance = AccessTools.Property(compType, "ImplantChance");
+        _pEggHealth = AccessTools.Property(compType, "EggHealth");
+        _pStageLabel = AccessTools.Property(compType, "GetCurStageLabel");
+        _fEggStack = AccessTools.Field(compType, "eggstack");
+    }
+
+    public static MenstruationVisualSnapshot ReadVisualSnapshot(Pawn pawn)
+    {
+        MenstruationVisualSnapshot snap = default;
+        if (pawn == null || !ModsConfig.IsActive("rjw.menstruation")) return snap;
+        EnsureVisualProps();
+        if (_getFirstComp == null) return snap;
+        try
+        {
+            object comp = _getFirstCompDelegate != null
+                ? _getFirstCompDelegate(pawn)
+                : _getFirstComp.Invoke(null, new object[] { pawn });
+            if (comp == null) return snap;
+
+            snap.Available = true;
+            if (_curStageField != null)
+            {
+                object stVal = _curStageField.GetValue(comp);
+                snap.StageName = stVal?.ToString() ?? "";
+            }
+            if (_pStageLabel != null)
+                snap.StageLabel = _pStageLabel.GetValue(comp, null) as string ?? snap.StageName;
+            else
+                snap.StageLabel = snap.StageName;
+
+            if (_pTotalCum != null) snap.TotalCumMl = Convert.ToSingle(_pTotalCum.GetValue(comp, null));
+            if (_pTotalFertCum != null) snap.FertileCumMl = Convert.ToSingle(_pTotalFertCum.GetValue(comp, null));
+            if (_pCumCapacity != null) snap.CumCapacityMl = Convert.ToSingle(_pCumCapacity.GetValue(comp, null));
+            if (_pTotalCumPercent != null) snap.TotalCumPercent = Mathf.Clamp01(Convert.ToSingle(_pTotalCumPercent.GetValue(comp, null)));
+            if (_pGetCumColor != null && _pGetCumColor.GetValue(comp, null) is Color col)
+                snap.MixtureColor = col;
+            else
+                snap.MixtureColor = new Color(0.95f, 0.94f, 0.88f, 0.92f);
+
+            if (_pOvulationChance != null) snap.OvulationChance = Mathf.Clamp01(Convert.ToSingle(_pOvulationChance.GetValue(comp, null)));
+            if (_pImplantChance != null) snap.ImplantChance = Mathf.Clamp01(Convert.ToSingle(_pImplantChance.GetValue(comp, null)));
+            if (_pEggHealth != null) snap.EggHealth = Mathf.Clamp01(Convert.ToSingle(_pEggHealth.GetValue(comp, null)));
+            if (_fEggStack != null) snap.EggStack = Convert.ToInt32(_fEggStack.GetValue(comp));
+
+            snap.IsBleeding = string.Equals(snap.StageName, "Bleeding", StringComparison.OrdinalIgnoreCase);
+            snap.IsOvulating = string.Equals(snap.StageName, "Ovulatory", StringComparison.OrdinalIgnoreCase) || snap.EggStack > 0;
+        }
+        catch (Exception ex)
+        {
+            Log.WarningOnce($"[MilkCum] Menstruation visual snapshot failed: {ex.Message}", 0x4D454E59);
+        }
+        return snap;
     }
 
     /// <summary>流速倍率：雌激素或孕激素偏高时略降，激素回落时回到基准。无模组或关闭时 1。</summary>

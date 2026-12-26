@@ -18,11 +18,9 @@ public static class SiblingBondUtility
 
     public static bool IsSiblingRelation(Pawn a, Pawn b)
     {
-        if (a?.relations == null || b?.relations == null) return false;
-        return a.relations.DirectRelationExists(PawnRelationDefOf.Sibling, b)
-            || a.relations.DirectRelationExists(PawnRelationDefOf.HalfSibling, b)
-            || b.relations.DirectRelationExists(PawnRelationDefOf.Sibling, a)
-            || b.relations.DirectRelationExists(PawnRelationDefOf.HalfSibling, a);
+        if (a?.relations == null || b?.relations == null || a == b) return false;
+        return PawnRelationDefOf.Sibling.Worker.InRelation(a, b)
+            || PawnRelationDefOf.HalfSibling.Worker.InRelation(a, b);
     }
 
     public static bool IsAdultHumanlike(Pawn p)
