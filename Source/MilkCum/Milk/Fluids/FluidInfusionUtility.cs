@@ -161,6 +161,12 @@ public static class FluidInfusionUtility
                 }
                 return null;
             case FluidInfusionChamber.Anus:
+                BodyPartDef rectum = RjwBodyPartLookup.Rectum;
+                if (rectum != null)
+                {
+                    foreach (var p in parts)
+                        if (p?.def == rectum) return p;
+                }
                 foreach (var p in parts)
                     if (p?.def?.defName != null && p.def.defName.IndexOf("Anus", System.StringComparison.OrdinalIgnoreCase) >= 0)
                         return p;

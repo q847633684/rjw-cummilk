@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
-	<!-- 晚于 RJW 加载：在 Chest 下直挂 4 个通用真实叶节点（左/右乳 + 左/右乳头），复用 ChestBPG。
-	     自动覆盖所有含 Chest 的 BodyDef（Human 与 1.6 哺乳动物/鸟类），自动跳过 SnakeBody/TurtleShell/AnimalShell/机械体。 -->
+	<!-- 晚于 RJW 加载：仅对人形 BodyDef（Human 或含 Torso+Waist+Pelvis 的外星/HAR 人形）在 Chest 下直挂 4 个通用真实叶节点，复用 ChestBPG。
+	     严格排除动物/鸟类/机械体。 -->
 	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/BodyDef/corePart/parts/li[def="Chest" and parts]/parts</xpath>
+		<xpath>Defs/BodyDef[defName="Human" or corePart[def="Torso" and parts/li[def="Waist"] and parts/li[def="Pelvis"]]]/corePart/parts/li[def="Chest" and parts]/parts</xpath>
 		<match Class="PatchOperationAdd">
-			<xpath>Defs/BodyDef/corePart/parts/li[def="Chest" and parts]/parts</xpath>
+			<xpath>Defs/BodyDef[defName="Human" or corePart[def="Torso" and parts/li[def="Waist"] and parts/li[def="Pelvis"]]]/corePart/parts/li[def="Chest" and parts]/parts</xpath>
 			<value>
 				<li>
 					<def>MilkCum_LeftBreast</def>
-					<coverage>0.40</coverage>
+					<coverage>0.10</coverage>
 					<height>Top</height>
 					<depth>Outside</depth>
 					<groups>
@@ -19,7 +19,7 @@
 					<parts>
 						<li>
 							<def>MilkCum_LeftNipple</def>
-							<coverage>0.20</coverage>
+							<coverage>0.08</coverage>
 							<height>Top</height>
 							<depth>Outside</depth>
 							<groups>
@@ -31,7 +31,7 @@
 				</li>
 				<li>
 					<def>MilkCum_RightBreast</def>
-					<coverage>0.40</coverage>
+					<coverage>0.10</coverage>
 					<height>Top</height>
 					<depth>Outside</depth>
 					<groups>
@@ -41,7 +41,7 @@
 					<parts>
 						<li>
 							<def>MilkCum_RightNipple</def>
-							<coverage>0.20</coverage>
+							<coverage>0.08</coverage>
 							<height>Top</height>
 							<depth>Outside</depth>
 							<groups>
@@ -56,14 +56,14 @@
 	</Operation>
 
 	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/BodyDef/corePart/parts/li[def="Chest" and not(parts)]</xpath>
+		<xpath>Defs/BodyDef[defName="Human" or corePart[def="Torso" and parts/li[def="Waist"] and parts/li[def="Pelvis"]]]/corePart/parts/li[def="Chest" and not(parts)]</xpath>
 		<match Class="PatchOperationAdd">
-			<xpath>Defs/BodyDef/corePart/parts/li[def="Chest" and not(parts)]</xpath>
+			<xpath>Defs/BodyDef[defName="Human" or corePart[def="Torso" and parts/li[def="Waist"] and parts/li[def="Pelvis"]]]/corePart/parts/li[def="Chest" and not(parts)]</xpath>
 			<value>
 				<parts>
 					<li>
 						<def>MilkCum_LeftBreast</def>
-						<coverage>0.40</coverage>
+						<coverage>0.10</coverage>
 						<height>Top</height>
 						<depth>Outside</depth>
 						<groups>
@@ -73,7 +73,7 @@
 						<parts>
 							<li>
 								<def>MilkCum_LeftNipple</def>
-								<coverage>0.20</coverage>
+								<coverage>0.08</coverage>
 								<height>Top</height>
 								<depth>Outside</depth>
 								<groups>
@@ -85,7 +85,7 @@
 					</li>
 					<li>
 						<def>MilkCum_RightBreast</def>
-						<coverage>0.40</coverage>
+						<coverage>0.10</coverage>
 						<height>Top</height>
 						<depth>Outside</depth>
 						<groups>
@@ -95,7 +95,7 @@
 						<parts>
 							<li>
 								<def>MilkCum_RightNipple</def>
-								<coverage>0.20</coverage>
+								<coverage>0.08</coverage>
 								<height>Top</height>
 								<depth>Outside</depth>
 								<groups>

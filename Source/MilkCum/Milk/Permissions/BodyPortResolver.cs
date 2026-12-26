@@ -239,11 +239,41 @@ public static class BodyPortResolver
             UnifiedBodyPort.RightBreast => target.GetBreastSidePart(isLeft: false) != null || target.HasRealBreastLeafParts() == false,
             UnifiedBodyPort.Penis => Genital_Helper.has_penis_fertile(target) || Genital_Helper.has_penis_infertile(target),
             UnifiedBodyPort.Vagina => Genital_Helper.has_vagina(target),
-            UnifiedBodyPort.Urethra => true,
-            UnifiedBodyPort.Anus => true,
+            UnifiedBodyPort.Urethra => HasBodyPartDefInRace(target, MilkCum.Milk.Fluids.RjwBodyPartLookup.Bladder)
+                ? HasIntactBodyPart(target, MilkCum.Milk.Fluids.RjwBodyPartLookup.Bladder)
+                : (HasBodyPartDefInRace(target, DefDatabase<BodyPartDef>.GetNamedSilentFail("Pelvis"))
+                    ? HasIntactBodyPart(target, DefDatabase<BodyPartDef>.GetNamedSilentFail("Pelvis"))
+                    : true),
+            UnifiedBodyPort.Anus => HasBodyPartDefInRace(target, MilkCum.Milk.Fluids.RjwBodyPartLookup.Rectum)
+                ? HasIntactBodyPart(target, MilkCum.Milk.Fluids.RjwBodyPartLookup.Rectum)
+                : (HasBodyPartDefInRace(target, MilkCum.Milk.Fluids.RjwBodyPartLookup.Anus)
+                    ? HasIntactBodyPart(target, MilkCum.Milk.Fluids.RjwBodyPartLookup.Anus)
+                    : true),
             UnifiedBodyPort.Head => true,
             _ => true
         };
+    }
+
+    static bool HasBodyPartDefInRace(Pawn target, BodyPartDef def)
+    {
+        if (def == null) return false;
+        var all = target?.RaceProps?.body?.AllParts;
+        if (all == null) return false;
+        for (int i = 0; i < all.Count; i++)
+        {
+            if (all[i]?.def == def) return true;
+        }
+        return false;
+    }
+
+    static bool HasIntactBodyPart(Pawn target, BodyPartDef def)
+    {
+        if (def == null || target?.health?.hediffSet == null) return false;
+        foreach (var p in target.health.hediffSet.GetNotMissingParts())
+        {
+            if (p?.def == def) return true;
+        }
+        return false;
     }
 
     static bool NanoCoversPort(Comp_NanoBodysuit nano, UnifiedBodyPort port)

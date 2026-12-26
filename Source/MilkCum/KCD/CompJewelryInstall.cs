@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MilkCum.Milk.Helpers;
 using RimWorld;
 using Verse;
 
@@ -214,16 +215,16 @@ namespace KCDsPiercings;
             if (!recipe.Worker.AvailableReport(pawn).Accepted) return;
             var route = recipe.GetModExtension<ChainRouteExtension>();
             if (route == null || !ChainInstallHelper.RouteAvailable(pawn, route.route, parent.def)) return;
-            // 优先挂接真实左右乳头叶节点，回退 Chest / corePart
+            // 优先挂接未缺失的真实左右乳头叶节点，回退未缺失 Chest / corePart
             BodyPartRecord anchor = null;
+            bool isNippleChain = recipeDefName == "KCD_Attach_Chain_NippleLeft" || recipeDefName == "KCD_Attach_Chain_NippleRight";
             if (recipeDefName == "KCD_Attach_Chain_NippleLeft")
-                anchor = MilkCum.Milk.Fluids.RjwBodyPartLookup.LeftNipple != null
-                    ? pawn.RaceProps.body?.AllParts?.Find(p => p.def == MilkCum.Milk.Fluids.RjwBodyPartLookup.LeftNipple) : null;
+                anchor = pawn.GetBreastSidePart(isLeft: true, nipple: true);
             else if (recipeDefName == "KCD_Attach_Chain_NippleRight")
-                anchor = MilkCum.Milk.Fluids.RjwBodyPartLookup.RightNipple != null
-                    ? pawn.RaceProps.body?.AllParts?.Find(p => p.def == MilkCum.Milk.Fluids.RjwBodyPartLookup.RightNipple) : null;
-            anchor ??= pawn.RaceProps.body?.AllParts?.Find(p => p.def.defName == "Chest")
-                ?? pawn.RaceProps.body?.corePart;
+                anchor = pawn.GetBreastSidePart(isLeft: false, nipple: true);
+            if (isNippleChain && pawn.HasRealBreastLeafParts() && anchor == null)
+                return;
+            anchor ??= pawn.GetBreastOrChestPart() ?? pawn.RaceProps.body?.corePart;
             if (anchor == null) return;
             if (TryGetJewelryBlockReason(pawn, anchor, out string blockReason))
                 options.Add(new FloatMenuOption(labelKey.Translate() + " (" + blockReason + ")", null));

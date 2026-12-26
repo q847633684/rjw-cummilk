@@ -166,6 +166,7 @@ public static class PortablePumpVisualHelper
 
     static int BreastSizeTier(Pawn wearer)
     {
+        if (wearer == null || !wearer.HasAnyIntactBreast()) return 0;
         // 穿戴图跟 SAR 一样读当前 Severity，涨乳 ForceSize 时罩子才会跟着变档。
         float sev = -1f;
         try

@@ -92,8 +92,6 @@ internal partial class MilkCumSettings
         F(rjwSexLactationBoostDeltaS);
         B(rjwSexBoostLetdown);
         B(enableRjwBreastVisualSync);
-        B(hideNativeBreastHediff);
-        B(hideNativeGenitalHediff);
         B(enableBreastAsymmetry);
         B(enableSexStretchMilkRelief);
         B(enableCumMilkPhysiologyLoop);

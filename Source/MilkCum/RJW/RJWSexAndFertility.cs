@@ -251,6 +251,11 @@ public static class RJWSexAndFertility
         TryPostSexWhitelistNibble(partner, initiator);
         if (partner != null)
             LatexDualResonanceHelper.OnIntimateInteraction(initiator, partner);
+        if (sexType == xxx.rjwSextype.Vaginal || sexType == xxx.rjwSextype.DoublePenetration)
+        {
+            initiator.GetAnatomyComp()?.BreakHymen(fromSex: true);
+            partner?.GetAnatomyComp()?.BreakHymen(fromSex: true);
+        }
         // 同胞伴侣生理/社交副作用在 Patch_SiblingBond.AfterSex 触发，避免 RJW 块硬依赖 SiblingBond。
         if (MilkCumSettings.rjwLactatingInSexDescriptionEnabled)
         {

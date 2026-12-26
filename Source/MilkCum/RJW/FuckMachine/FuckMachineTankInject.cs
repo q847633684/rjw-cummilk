@@ -149,7 +149,7 @@ public static class FuckMachineTankInject
         if (!FuckMachineAccess.CanUseOrifice(recipient, orifice, out failKey, requireAccessibleSeal: false))
             return false;
 
-        if (!MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(recipient, recipient, MilkCum.Milk.Data.UnifiedBodyPort.Genitals, out failKey))
+        if (!MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(recipient, recipient, ResolveTankAccessPort(orifice), out failKey))
             return false;
 
         if (orifice == FuckMachineOrifice.Both)
@@ -365,7 +365,7 @@ public static class FuckMachineTankInject
         {
             return false;
         }
-        if (!MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(pawn, pawn, MilkCum.Milk.Data.UnifiedBodyPort.Genitals, out failKey))
+        if (!MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(pawn, pawn, ResolveTankAccessPort(orifice), out failKey))
             return false;
         if (!HasDrainableFluid(pawn, orifice, 0.01f))
         {
@@ -375,12 +375,20 @@ public static class FuckMachineTankInject
         return true;
     }
 
+    public static MilkCum.Milk.Data.UnifiedBodyPort ResolveTankAccessPort(FuckMachineOrifice orifice) => orifice switch
+    {
+        FuckMachineOrifice.Anus => MilkCum.Milk.Data.UnifiedBodyPort.Anus,
+        FuckMachineOrifice.Vagina => MilkCum.Milk.Data.UnifiedBodyPort.Vagina,
+        FuckMachineOrifice.Both => MilkCum.Milk.Data.UnifiedBodyPort.Vagina | MilkCum.Milk.Data.UnifiedBodyPort.Anus,
+        _ => MilkCum.Milk.Data.UnifiedBodyPort.Vagina
+    };
+
     /// <summary>泻精单步：降低 Cumflation / Stuffing 严重度并把排出的精液装瓶放进储位。</summary>
     public static bool TryDrainStep(Building_FuckMachine fm, Pawn pawn, FuckMachineOrifice orifice, ref float fluidBuffer, out int bottlesSpawned)
     {
         bottlesSpawned = 0;
         if (fm?.Map == null || pawn == null) return false;
-        if (!MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(pawn, pawn, MilkCum.Milk.Data.UnifiedBodyPort.Genitals, out _)) return false;
+        if (!MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(pawn, pawn, ResolveTankAccessPort(orifice), out _)) return false;
 
         Hediff target = FindDrainableHediff(pawn, orifice, 0.001f, out bool isStuffing);
         if (target == null) return false;

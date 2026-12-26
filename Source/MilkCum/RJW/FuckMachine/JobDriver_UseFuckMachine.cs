@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using Cumpilation.Gathering;
 using MilkCum.Core;
+using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
 using RimWorld;
 using rjw;
@@ -99,6 +100,8 @@ public class JobDriver_UseFuckMachine : JobDriver
             fm.currentRideInfo = "";
             fm.lastRideInfo = "";
             fm.SetVisualUser(pawn);
+            if (orifice == FuckMachineOrifice.Vagina || orifice == FuckMachineOrifice.Both)
+                pawn.GetAnatomyComp()?.BreakHymen(fromSex: false);
         };
         riding.tickAction = () => TickSession(fm, props);
         riding.AddFinishAction(() =>

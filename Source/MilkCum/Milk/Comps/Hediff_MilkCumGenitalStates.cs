@@ -5,11 +5,9 @@ using Verse;
 
 namespace MilkCum.Milk.Comps;
 
-/// <summary>睾丸状态（非 SexPart）：实时精子活力 %、结扎标记、映射显示 RJW 预期单次排精量。</summary>
+/// <summary>睾丸状态（非 SexPart）：实时精子活力 %、映射显示 RJW 预期单次排精量（结扎真相源已收口至 Comp_PawnAnatomy）。</summary>
 public class Hediff_MilkCumGenitalTestes : Hediff
 {
-    public bool vasectomized;
-
     public override bool ShouldRemove => false;
     public override bool TryMergeWith(Hediff other) => false;
 
@@ -23,12 +21,6 @@ public class Hediff_MilkCumGenitalTestes : Hediff
             string tip = GenitalStateSync.BuildTestesTip(pawn, this);
             return string.IsNullOrEmpty(tip) ? base.TipStringExtra : tip;
         }
-    }
-
-    public override void ExposeData()
-    {
-        base.ExposeData();
-        Scribe_Values.Look(ref vasectomized, "MilkCum.Genital.Vasectomized", false);
     }
 }
 

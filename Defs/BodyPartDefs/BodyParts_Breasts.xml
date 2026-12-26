@@ -3,19 +3,15 @@
 	<BodyPartDef>
 		<defName>MilkCum_LeftBreast</defName>
 		<label>left breast</label>
-		<hitPoints>8</hitPoints>
-		<frostbiteVulnerability>0.5</frostbiteVulnerability>
+		<hitPoints>12</hitPoints>
+		<frostbiteVulnerability>0.15</frostbiteVulnerability>
 		<skinCovered>true</skinCovered>
 		<solid>false</solid>
-		<beautyRelated>true</beautyRelated>
+		<beautyRelated>false</beautyRelated>
 		<bleedRate>0.5</bleedRate>
 		<canSuggestAmputation>false</canSuggestAmputation>
 		<modExtensions>
 			<li Class="MilkCum.Milk.Defs.DefModExtension_AnatomyPartMeta">
-				<partRole>fluidSource</partRole>
-				<genderScope>All</genderScope>
-				<sensitivity>1.2</sensitivity>
-				<flowCoeff>1.0</flowCoeff>
 				<canRegrow>true</canRegrow>
 			</li>
 		</modExtensions>
@@ -24,19 +20,15 @@
 	<BodyPartDef>
 		<defName>MilkCum_RightBreast</defName>
 		<label>right breast</label>
-		<hitPoints>8</hitPoints>
-		<frostbiteVulnerability>0.5</frostbiteVulnerability>
+		<hitPoints>12</hitPoints>
+		<frostbiteVulnerability>0.15</frostbiteVulnerability>
 		<skinCovered>true</skinCovered>
 		<solid>false</solid>
-		<beautyRelated>true</beautyRelated>
+		<beautyRelated>false</beautyRelated>
 		<bleedRate>0.5</bleedRate>
 		<canSuggestAmputation>false</canSuggestAmputation>
 		<modExtensions>
 			<li Class="MilkCum.Milk.Defs.DefModExtension_AnatomyPartMeta">
-				<partRole>fluidSource</partRole>
-				<genderScope>All</genderScope>
-				<sensitivity>1.2</sensitivity>
-				<flowCoeff>1.0</flowCoeff>
 				<canRegrow>true</canRegrow>
 			</li>
 		</modExtensions>
@@ -45,19 +37,15 @@
 	<BodyPartDef>
 		<defName>MilkCum_LeftNipple</defName>
 		<label>left nipple</label>
-		<hitPoints>4</hitPoints>
-		<frostbiteVulnerability>0.5</frostbiteVulnerability>
+		<hitPoints>6</hitPoints>
+		<frostbiteVulnerability>0.15</frostbiteVulnerability>
 		<skinCovered>true</skinCovered>
 		<solid>false</solid>
-		<beautyRelated>true</beautyRelated>
+		<beautyRelated>false</beautyRelated>
 		<bleedRate>0.2</bleedRate>
 		<canSuggestAmputation>false</canSuggestAmputation>
 		<modExtensions>
 			<li Class="MilkCum.Milk.Defs.DefModExtension_AnatomyPartMeta">
-				<partRole>outlet</partRole>
-				<genderScope>All</genderScope>
-				<sensitivity>1.8</sensitivity>
-				<flowCoeff>1.0</flowCoeff>
 				<canRegrow>true</canRegrow>
 			</li>
 		</modExtensions>
@@ -66,19 +54,15 @@
 	<BodyPartDef>
 		<defName>MilkCum_RightNipple</defName>
 		<label>right nipple</label>
-		<hitPoints>4</hitPoints>
-		<frostbiteVulnerability>0.5</frostbiteVulnerability>
+		<hitPoints>6</hitPoints>
+		<frostbiteVulnerability>0.15</frostbiteVulnerability>
 		<skinCovered>true</skinCovered>
 		<solid>false</solid>
-		<beautyRelated>true</beautyRelated>
+		<beautyRelated>false</beautyRelated>
 		<bleedRate>0.2</bleedRate>
 		<canSuggestAmputation>false</canSuggestAmputation>
 		<modExtensions>
 			<li Class="MilkCum.Milk.Defs.DefModExtension_AnatomyPartMeta">
-				<partRole>outlet</partRole>
-				<genderScope>All</genderScope>
-				<sensitivity>1.8</sensitivity>
-				<flowCoeff>1.0</flowCoeff>
 				<canRegrow>true</canRegrow>
 			</li>
 		</modExtensions>

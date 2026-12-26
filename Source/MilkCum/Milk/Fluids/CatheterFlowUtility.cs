@@ -71,12 +71,15 @@ public static class CatheterFlowUtility
         }
 
         float left = amount;
+        float urethraFlowCoeff = pawn.TryGetComp<Comp_PawnAnatomy>()?.GetActiveUrethraFlowCoeff() ?? 1f;
         for (int c = 0; c < drainChambers.Count && left > 0.0001f; c++)
         {
             var (ch, chComp) = drainChambers[c];
             while (left > 0.0001f && chComp.TotalAmount > 0f)
             {
                 float chSpeed = RJWSexPartExtensions.GetChamberFlowSpeedMult(pawn, ch);
+                if (ch == FluidInfusionChamber.Bladder)
+                    chSpeed *= urethraFlowCoeff;
                 float took = chComp.TakeFluid(InfusedFluidKind.None, left * chSpeed, out var kind, out var src);
                 if (took <= 0f) break;
                 left -= took / chSpeed;
@@ -107,7 +110,7 @@ public static class CatheterFlowUtility
         if (!DubsBadHygieneCompat.HasDrainableUrine(pawn)) return;
         float filtScale = RjwOrificeMath.ComputeBloodFiltrationScale(
             pawn.health?.capacities?.GetLevel(PawnCapacityDefOf.BloodFiltration) ?? 1f);
-        float urine = left * filtScale;
+        float urine = left * filtScale * urethraFlowCoeff;
         if (bag != null)
         {
             float stored = bag.Add(InfusedFluidKind.Urine, urine, pawn);
@@ -186,12 +189,15 @@ public static class CatheterFlowUtility
         if (targetChambers.Count == 0) return;
 
         float perChamber = amount / targetChambers.Count;
+        float urethraFlowCoeff = pawn.TryGetComp<Comp_PawnAnatomy>()?.GetActiveUrethraFlowCoeff() ?? 1f;
         for (int t = 0; t < targetChambers.Count; t++)
         {
             if (bag.IsEmpty) break;
             var kindChamber = targetChambers[t];
             float room = targetRooms[t];
             float chSpeed = RJWSexPartExtensions.GetChamberFlowSpeedMult(pawn, kindChamber);
+            if (kindChamber == FluidInfusionChamber.Bladder)
+                chSpeed *= urethraFlowCoeff;
             float want = Mathf.Min(perChamber * chSpeed, room);
             if (want <= 0.0001f) continue;
 

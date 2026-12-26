@@ -21,22 +21,12 @@ public static class BreastSideSync
     static List<Hediff> ScratchToRemove => scratchToRemove ??= new List<Hediff>();
     static HashSet<string> ScratchWantKeys => scratchWantKeys ??= new HashSet<string>();
 
-    /// <summary>左右状态跟随对应 RJW 乳房的底层可见性（加 SuppressHide 重入守卫，防止隐藏原生贴纸时连坐隐身）。</summary>
+    /// <summary>左右状态跟随对应 RJW 乳房的可见性。</summary>
     public static bool IsSideVisible(Pawn pawn, string sideKey)
     {
         if (pawn == null || string.IsNullOrEmpty(sideKey)) return true;
         Hediff breast = pawn.FindBreastHediffBySideKey(sideKey);
-        if (breast == null) return true;
-        bool prev = MilkCum.Milk.HarmonyPatches.Patch_HideNativeSexPartHediff.SuppressHide;
-        MilkCum.Milk.HarmonyPatches.Patch_HideNativeSexPartHediff.SuppressHide = true;
-        try
-        {
-            return breast.Visible;
-        }
-        finally
-        {
-            MilkCum.Milk.HarmonyPatches.Patch_HideNativeSexPartHediff.SuppressHide = prev;
-        }
+        return breast == null || breast.Visible;
     }
 
     public static void Sync(CompMilkCumMilkable milk, IReadOnlyList<BreastPoolEntry> entries = null)

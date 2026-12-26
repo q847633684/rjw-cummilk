@@ -180,4 +180,47 @@ public class AccessPolicyTests
         Assert.True(surgeryOk.KeepOpenAfter);
         Assert.True(surgeryOk.NeedsTempOpen);
     }
+
+    static PortLockFacts InactivePort(UnifiedBodyPort port, bool hasMasterLock = false, bool holdsPhys = false)
+        => new(port, isActive: false, isOpen: false, hasMasterLock: hasMasterLock, hasPartLock: false, hasInnerLock: false,
+            isAssimilated100: false, actorHoldsAllKeys: holdsPhys, actorHoldsPhysicalKeys: holdsPhys,
+            actorCanRemoteControl: false, blockedBySiblingMutualLock: false);
+
+    [Fact]
+    public void Evaluate_BreastsOneMissingAllowsOtherSideUse()
+    {
+        var dec = AccessPolicyCore.EvaluatePure(BaseInput(
+            AccessIntent.Use,
+            new[] { InactivePort(UnifiedBodyPort.LeftBreast), OpenPort(UnifiedBodyPort.RightBreast) }));
+        Assert.True(dec.Allowed);
+        Assert.Equal(UnifiedBodyPort.RightBreast, dec.AllowedPorts);
+    }
+
+    [Fact]
+    public void Evaluate_BreastsBothMissingDeniesUse()
+    {
+        var dec = AccessPolicyCore.EvaluatePure(BaseInput(
+            AccessIntent.Use,
+            new[] { InactivePort(UnifiedBodyPort.LeftBreast), InactivePort(UnifiedBodyPort.RightBreast) }));
+        Assert.False(dec.Allowed);
+    }
+
+    [Fact]
+    public void Evaluate_BreastsBothMissingStillAllowsWearOrRemoveWhenUnlockedOrKeyed()
+    {
+        var unlocked = AccessPolicyCore.EvaluatePure(BaseInput(
+            AccessIntent.WearOrRemove,
+            new[] { InactivePort(UnifiedBodyPort.LeftBreast), InactivePort(UnifiedBodyPort.RightBreast) }));
+        Assert.True(unlocked.Allowed);
+
+        var lockedNoKey = AccessPolicyCore.EvaluatePure(BaseInput(
+            AccessIntent.WearOrRemove,
+            new[] { InactivePort(UnifiedBodyPort.LeftBreast, hasMasterLock: true, holdsPhys: false), InactivePort(UnifiedBodyPort.RightBreast, hasMasterLock: true, holdsPhys: false) }));
+        Assert.False(lockedNoKey.Allowed);
+
+        var lockedWithKey = AccessPolicyCore.EvaluatePure(BaseInput(
+            AccessIntent.WearOrRemove,
+            new[] { InactivePort(UnifiedBodyPort.LeftBreast, hasMasterLock: true, holdsPhys: true), InactivePort(UnifiedBodyPort.RightBreast, hasMasterLock: true, holdsPhys: true) }));
+        Assert.True(lockedWithKey.Allowed);
+    }
 }

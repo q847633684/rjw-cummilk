@@ -16,6 +16,12 @@ public partial class CompMilkCumMilkable
             return;
         if (pawn.RaceProps.Humanlike && !pawn.IsAdult())
             return;
+        if (pawn.RaceProps.Humanlike && !pawn.HasAnyIntactBreast())
+        {
+            if (pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Lactating) is Hediff lostLact)
+                pawn.health.RemoveHediff(lostLact);
+            return;
+        }
         if (pawn.genes?.HasActiveGene(MilkCumDefOf.MilkCum_Permanent_Lactation) == true)
         {
             EnsureLactatingSeverityFloor(pawn);

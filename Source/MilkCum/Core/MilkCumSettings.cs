@@ -85,10 +85,6 @@ internal partial class MilkCumSettings : ModSettings
     public static float siblingPartnerFluidAmountMult = 1.35f;
     /// <summary>涨奶/撑大用 ForceSize 可逆同步 RJW 视觉胸围；容量仍读 baseSize。</summary>
     public static bool enableRjwBreastVisualSync = true;
-    /// <summary>存在真实左右乳叶节点时，在健康面板隐藏 RJW 原生乳房 SexPart 标签（默认隐藏；关闭可用于排查/查看）。</summary>
-    public static bool hideNativeBreastHediff = true;
-    /// <summary>启用精细解剖节点树后，在健康面板隐藏 RJW 原生生殖器/肛门 SexPart 标签（默认隐藏；关闭可用于排查/查看）。</summary>
-    public static bool hideNativeGenitalHediff = true;
     /// <summary>固有左右容量不对称（loadID 种子；总容量守恒）。写实预设开。</summary>
     public static bool enableBreastAsymmetry = false;
     /// <summary>性爱结束后按侧泄掉撑大超出基础容量的部分（不刷新维持窗）。</summary>
@@ -312,8 +308,6 @@ internal partial class MilkCumSettings : ModSettings
     void ExposeRjwAndBridgeSettings()
     {
         Scribe_Values.Look(ref enableRjwBreastVisualSync, "MilkCum.EnableRjwBreastVisualSync", true);
-        Scribe_Values.Look(ref hideNativeBreastHediff, "MilkCum.HideNativeBreastHediff", true);
-        Scribe_Values.Look(ref hideNativeGenitalHediff, "MilkCum.HideNativeGenitalHediff", true);
         Scribe_Values.Look(ref enableBreastAsymmetry, "MilkCum.EnableBreastAsymmetry", false);
         Scribe_Values.Look(ref enableSexStretchMilkRelief, "MilkCum.EnableSexStretchMilkRelief", true);
         Scribe_Values.Look(ref allowAnimalMastitis, "MilkCum.AllowAnimalMastitis", false);
@@ -494,8 +488,6 @@ internal partial class MilkCumSettings : ModSettings
         rjwSexLactationBoostDeltaS = 0.15f;
         rjwSexBoostLetdown = false;
         enableRjwBreastVisualSync = true;
-        hideNativeBreastHediff = true;
-        hideNativeGenitalHediff = true;
         enableSexStretchMilkRelief = true;
         enableBreastAsymmetry = false;
         enableCumMilkPhysiologyLoop = true;

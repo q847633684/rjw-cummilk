@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
-	<!-- 严格仅限人形 Human BodyDef（晚于 RJW 加载），挂载 2 个男女通用真实腔室：
+	<!-- 仅限人形 BodyDef（Human 或含 Torso+Waist+Pelvis 的外星/HAR 人形，晚于 RJW 加载），挂载 2 个男女通用真实腔室：
 	     Pelvis -> MilkCum_Bladder（唯一膀胱，绝不挂在阴茎/小阴唇下，绝不连坐删除）
 	     Anus -> MilkCum_Rectum（唯一直肠） -->
 	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/BodyDef[defName="Human"]/corePart/parts/li[def="Pelvis" and parts]/parts</xpath>
+		<xpath>Defs/BodyDef[defName="Human" or corePart[def="Torso" and parts/li[def="Waist"] and parts/li[def="Pelvis"]]]/corePart/parts/li[def="Pelvis" and parts]/parts</xpath>
 		<match Class="PatchOperationAdd">
-			<xpath>Defs/BodyDef[defName="Human"]/corePart/parts/li[def="Pelvis" and parts]/parts</xpath>
+			<xpath>Defs/BodyDef[defName="Human" or corePart[def="Torso" and parts/li[def="Waist"] and parts/li[def="Pelvis"]]]/corePart/parts/li[def="Pelvis" and parts]/parts</xpath>
 			<value>
 				<li>
 					<def>MilkCum_Bladder</def>
@@ -22,9 +22,9 @@
 	</Operation>
 
 	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/BodyDef[defName="Human"]/corePart/parts/li[def="Pelvis" and not(parts)]</xpath>
+		<xpath>Defs/BodyDef[defName="Human" or corePart[def="Torso" and parts/li[def="Waist"] and parts/li[def="Pelvis"]]]/corePart/parts/li[def="Pelvis" and not(parts)]</xpath>
 		<match Class="PatchOperationAdd">
-			<xpath>Defs/BodyDef[defName="Human"]/corePart/parts/li[def="Pelvis" and not(parts)]</xpath>
+			<xpath>Defs/BodyDef[defName="Human" or corePart[def="Torso" and parts/li[def="Waist"] and parts/li[def="Pelvis"]]]/corePart/parts/li[def="Pelvis" and not(parts)]</xpath>
 			<value>
 				<parts>
 					<li>
@@ -42,9 +42,9 @@
 	</Operation>
 
 	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/BodyDef[defName="Human"]/corePart/parts/li[def="Anus" and parts]/parts</xpath>
+		<xpath>Defs/BodyDef[defName="Human" or corePart[def="Torso" and parts/li[def="Waist"] and parts/li[def="Pelvis"]]]/corePart/parts/li[def="Anus" and parts]/parts</xpath>
 		<match Class="PatchOperationAdd">
-			<xpath>Defs/BodyDef[defName="Human"]/corePart/parts/li[def="Anus" and parts]/parts</xpath>
+			<xpath>Defs/BodyDef[defName="Human" or corePart[def="Torso" and parts/li[def="Waist"] and parts/li[def="Pelvis"]]]/corePart/parts/li[def="Anus" and parts]/parts</xpath>
 			<value>
 				<li>
 					<def>MilkCum_Rectum</def>
@@ -60,9 +60,9 @@
 	</Operation>
 
 	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/BodyDef[defName="Human"]/corePart/parts/li[def="Anus" and not(parts)]</xpath>
+		<xpath>Defs/BodyDef[defName="Human" or corePart[def="Torso" and parts/li[def="Waist"] and parts/li[def="Pelvis"]]]/corePart/parts/li[def="Anus" and not(parts)]</xpath>
 		<match Class="PatchOperationAdd">
-			<xpath>Defs/BodyDef[defName="Human"]/corePart/parts/li[def="Anus" and not(parts)]</xpath>
+			<xpath>Defs/BodyDef[defName="Human" or corePart[def="Torso" and parts/li[def="Waist"] and parts/li[def="Pelvis"]]]/corePart/parts/li[def="Anus" and not(parts)]</xpath>
 			<value>
 				<parts>
 					<li>

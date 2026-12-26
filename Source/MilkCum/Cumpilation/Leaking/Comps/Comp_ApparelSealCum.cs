@@ -11,6 +11,7 @@ using Verse.Noise;
 using RimWorld.QuestGen;
 using rjw;
 using Cumpilation.Cumflation;
+using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
 
 namespace Cumpilation.Leaking;
@@ -32,6 +33,7 @@ public class Comp_ApparelSealCum : ThingComp
     {
         BodyPartRecord part = TryGetVaginaBodyPart(pawn);
         if (part == null) return;
+        pawn.GetAnatomyComp()?.BreakHymen(fromSex: false);
         if (pawn.health.hediffSet.GetFirstHediffOfDef(DefOfs.Cumpilation_Sealed) != null) return;
         pawn.health.AddHediff(DefOfs.Cumpilation_Sealed, part);
     }

@@ -489,8 +489,6 @@ public class Widget_AdvancedSettings
         SettingsUi.Checkbox(list, "MilkCum.RjwBreastSize", ref MilkCumSettings.rjwBreastSizeEnabled, "MilkCum.RjwBreastSizeDesc");
         SettingsUi.Checkbox(list, "MilkCum.EnableRjwBreastVisualSync", ref MilkCumSettings.enableRjwBreastVisualSync, "MilkCum.EnableRjwBreastVisualSyncDesc",
             enabled: MilkCumSettings.rjwBreastSizeEnabled);
-        SettingsUi.Checkbox(list, "MilkCum.HideNativeBreastHediff", ref MilkCumSettings.hideNativeBreastHediff, "MilkCum.HideNativeBreastHediffDesc");
-        SettingsUi.Checkbox(list, "MilkCum.HideNativeGenitalHediff", ref MilkCumSettings.hideNativeGenitalHediff, "MilkCum.HideNativeGenitalHediffDesc");
         SettingsUi.Checkbox(list, "MilkCum.EnableBreastAsymmetry", ref MilkCumSettings.enableBreastAsymmetry, "MilkCum.EnableBreastAsymmetryDesc");
         float storageRatio = MilkCumSettings.rjwBreastStorageRatio;
         SettingsUi.Slider(list, "MilkCum.RjwBreastStorageRatio", ref storageRatio,

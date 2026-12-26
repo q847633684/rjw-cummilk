@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using Verse;
 
 namespace MilkCum.Milk.Defs;
@@ -19,22 +18,10 @@ public enum AnatomySexPartKind
 /// </summary>
 public class AnatomyNodeDef : Def
 {
-    public string parentNode;
     public AnatomySexPartKind requiredSexPart = AnatomySexPartKind.None;
-    public string hostBodyPart = "Genitals";
-    public string partRole = "node";
-    public string side;
     public float maxHp = 8f;
     public float sensitivity = 1f;
-    public float bleedMult = 0.4f;
     public float flowCoeff = 1f;
-    public float capacityMl = 0f;
-    public float comfortMl = 0f;
-    public float maxStretchMl = 0f;
-    public float pregnancyMaxMl = 0f;
-    public List<string> acceptedFluids = new List<string>();
     public bool canRegrow = true;
-    public bool isUrethraBranch = false;
     public bool disableWhenPenisPresent = false;
-    public string linkedChamberBodyPart;
 }

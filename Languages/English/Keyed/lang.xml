@@ -1206,10 +1206,6 @@
   <MilkCum.FluidAccessDestLink>Linked → {0}</MilkCum.FluidAccessDestLink>
   <MilkCum.FluidAccessBagSwapEmpty>Swap empty</MilkCum.FluidAccessBagSwapEmpty>
   <MilkCum.SiblingBond.GeneResonance>Bloodline resonance: {0} shared gene(s) (+{1}% stimulus)</MilkCum.SiblingBond.GeneResonance>
-  <MilkCum.HideNativeBreastHediff>Hide native RJW breast label</MilkCum.HideNativeBreastHediff>
-  <MilkCum.HideNativeBreastHediffDesc>When real left/right breast leaf parts are present, hide RJW's native Breasts Hediff label on the health tab to avoid duplicates. Disable to inspect or debug the parent RJW Hediff.</MilkCum.HideNativeBreastHediffDesc>
-  <MilkCum.HideNativeGenitalHediff>Hide native RJW genital/anus labels</MilkCum.HideNativeGenitalHediff>
-  <MilkCum.HideNativeGenitalHediffDesc>When the fine anatomy node tree is active on an adult humanlike pawn, hide RJW's native Penis, Vagina, and Anus Hediff labels on the health tab to avoid duplicates. Disable to inspect or debug the parent RJW Hediffs.</MilkCum.HideNativeGenitalHediffDesc>
   <MilkCum.FailRefusingMilking>Target is currently refusing milking.</MilkCum.FailRefusingMilking>
   <MilkCum.SiblingBond.RejectUnlockOnlyYou>Only the bonded sibling partner can unlock this.</MilkCum.SiblingBond.RejectUnlockOnlyYou>
   <MilkCum.SiblingBond.RejectMedicalOnlyYou>Only the bonded sibling partner may perform this medical procedure.</MilkCum.SiblingBond.RejectMedicalOnlyYou>

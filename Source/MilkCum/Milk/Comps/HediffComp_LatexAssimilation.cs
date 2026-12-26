@@ -282,8 +282,8 @@ public static partial class LatexAssimilationSystem
     public const float FullAssimilatedDecayMult = 0.35f;
     public const int InfusionDurationTicks = 150000; // 2.5 days
 
-    static readonly string[] BreastPartDefNames = { "Chest", "Breasts" };
-    static readonly string[] GenitalPartDefNames = { "Genitals", "Anus" };
+    static readonly string[] BreastPartDefNames = { "Chest", "Breasts", "MilkCum_LeftBreast", "MilkCum_RightBreast", "MilkCum_LeftNipple", "MilkCum_RightNipple" };
+    static readonly string[] GenitalPartDefNames = { "Genitals", "Anus", "MilkCum_Bladder", "MilkCum_Rectum" };
 
     static readonly BodyPartDef StomachDef = DefDatabase<BodyPartDef>.GetNamedSilentFail("Stomach");
     static readonly BodyPartDef KidneyDef = DefDatabase<BodyPartDef>.GetNamedSilentFail("Kidney");
@@ -1101,37 +1101,72 @@ public static partial class LatexAssimilationSystem
         return 15f;
     }
 
-    /// <summary>13.8 #4：按统一端口查询自身真实部位/节点同化进度（严禁 Urethra/Bladder/Anus 回退全身总进度）。</summary>
+    /// <summary>13.8 #4：按统一端口查询自身真实部位/节点同化进度（单一真相源：汇流 dynamicPartHp 与部位 Hediff Severity；严禁 Urethra/Bladder/Anus 回退全身总进度）。</summary>
     public static float GetPortAssimilationProgress(Pawn pawn, MilkCum.Milk.Data.UnifiedBodyPort port)
     {
         if (pawn?.health?.hediffSet == null) return 0f;
         HediffComp_LatexAssimilation ctrl = GetController(pawn);
         if (port == MilkCum.Milk.Data.UnifiedBodyPort.LeftBreast)
         {
-            float lDyn = GetDynamicAverage(pawn, ctrl, "MilkCum_LeftBreast");
-            return lDyn >= 0f ? lDyn : GetMaxSeverityOfDef(pawn, MilkCumDefOf.MilkCum_LatexPart_Breasts);
+            if (pawn.HasRealBreastLeafParts())
+            {
+                float lDyn = GetDynamicAverage(pawn, ctrl, "MilkCum_LeftBreast");
+                float lSev = GetPartSeverityOfDef(pawn, MilkCumDefOf.MilkCum_LatexPart_Breasts, MilkCumDefOf.MilkCum_LeftBreast);
+                return Mathf.Max(lDyn >= 0f ? lDyn : 0f, lSev);
+            }
+            return GetMaxSeverityOfDef(pawn, MilkCumDefOf.MilkCum_LatexPart_Breasts);
         }
         if (port == MilkCum.Milk.Data.UnifiedBodyPort.RightBreast)
         {
-            float rDyn = GetDynamicAverage(pawn, ctrl, "MilkCum_RightBreast");
-            return rDyn >= 0f ? rDyn : GetMaxSeverityOfDef(pawn, MilkCumDefOf.MilkCum_LatexPart_Breasts);
+            if (pawn.HasRealBreastLeafParts())
+            {
+                float rDyn = GetDynamicAverage(pawn, ctrl, "MilkCum_RightBreast");
+                float rSev = GetPartSeverityOfDef(pawn, MilkCumDefOf.MilkCum_LatexPart_Breasts, MilkCumDefOf.MilkCum_RightBreast);
+                return Mathf.Max(rDyn >= 0f ? rDyn : 0f, rSev);
+            }
+            return GetMaxSeverityOfDef(pawn, MilkCumDefOf.MilkCum_LatexPart_Breasts);
         }
         if ((port & MilkCum.Milk.Data.UnifiedBodyPort.Breasts) != 0)
         {
-            float bDyn = GetDynamicAverage(pawn, ctrl, "MilkCum_LeftBreast", "MilkCum_RightBreast");
-            return bDyn >= 0f ? bDyn : GetMaxSeverityOfDef(pawn, MilkCumDefOf.MilkCum_LatexPart_Breasts);
+            if (pawn.HasRealBreastLeafParts())
+            {
+                float sum = 0f;
+                int count = 0;
+                if (!pawn.IsBreastSideMissing(isLeft: true))
+                {
+                    sum += GetPortAssimilationProgress(pawn, MilkCum.Milk.Data.UnifiedBodyPort.LeftBreast);
+                    count++;
+                }
+                if (!pawn.IsBreastSideMissing(isLeft: false))
+                {
+                    sum += GetPortAssimilationProgress(pawn, MilkCum.Milk.Data.UnifiedBodyPort.RightBreast);
+                    count++;
+                }
+                return count > 0 ? sum / count : 0f;
+            }
+            return GetMaxSeverityOfDef(pawn, MilkCumDefOf.MilkCum_LatexPart_Breasts);
         }
         if ((port & MilkCum.Milk.Data.UnifiedBodyPort.Genitals) != 0)
             return GetMaxSeverityOfDef(pawn, MilkCumDefOf.MilkCum_LatexPart_Genitals);
         if ((port & MilkCum.Milk.Data.UnifiedBodyPort.Anus) != 0)
         {
+            BodyPartRecord anusPart = MilkCum.Milk.Fluids.FluidInfusionUtility.FindPart(pawn, MilkCum.Milk.Fluids.FluidInfusionChamber.Anus);
             float aDyn = GetDynamicAverage(pawn, ctrl, "MilkCum_Rectum");
-            return aDyn >= 0f ? aDyn : 0f;
+            if (aDyn < 0f && anusPart?.def?.defName != null)
+                aDyn = GetDynamicAverage(pawn, ctrl, anusPart.def.defName);
+            BodyPartDef anusDef = anusPart?.def ?? MilkCum.Milk.Fluids.RjwBodyPartLookup.Rectum ?? MilkCum.Milk.Fluids.RjwBodyPartLookup.Anus;
+            float aSev = GetPartSeverityOfDef(pawn, MilkCumDefOf.MilkCum_LatexPart_Genitals, anusDef);
+            return Mathf.Max(aDyn >= 0f ? aDyn : 0f, aSev);
         }
         if ((port & MilkCum.Milk.Data.UnifiedBodyPort.Urethra) != 0)
         {
+            BodyPartRecord bladderPart = MilkCum.Milk.Fluids.FluidInfusionUtility.FindPart(pawn, MilkCum.Milk.Fluids.FluidInfusionChamber.Bladder);
             float uDyn = GetDynamicAverage(pawn, ctrl, "MilkCum_Bladder");
-            return uDyn >= 0f ? uDyn : 0f;
+            if (uDyn < 0f && bladderPart?.def?.defName != null)
+                uDyn = GetDynamicAverage(pawn, ctrl, bladderPart.def.defName);
+            BodyPartDef bladderDef = bladderPart?.def ?? MilkCum.Milk.Fluids.RjwBodyPartLookup.Bladder;
+            float uSev = GetPartSeverityOfDef(pawn, MilkCumDefOf.MilkCum_LatexPart_Genitals, bladderDef);
+            return Mathf.Max(uDyn >= 0f ? uDyn : 0f, uSev);
         }
         if ((port & MilkCum.Milk.Data.UnifiedBodyPort.Head) != 0)
         {
@@ -1139,6 +1174,20 @@ public static partial class LatexAssimilationSystem
             return hDyn >= 0f ? hDyn : 0f;
         }
         return ctrl != null ? Mathf.Clamp01(ctrl.cachedOverallProgress) : 0f;
+    }
+
+    static float GetPartSeverityOfDef(Pawn pawn, HediffDef def, BodyPartDef partDef)
+    {
+        if (pawn?.health?.hediffSet?.hediffs == null || def == null || partDef == null) return 0f;
+        var list = pawn.health.hediffSet.hediffs;
+        float max = 0f;
+        for (int i = 0; i < list.Count; i++)
+        {
+            Hediff h = list[i];
+            if (h != null && h.def == def && h.Part?.def == partDef)
+                max = Mathf.Max(max, Mathf.Clamp01(h.Severity));
+        }
+        return max;
     }
 
     static float GetDynamicAverage(Pawn pawn, HediffComp_LatexAssimilation ctrl, params string[] keys)
@@ -1156,10 +1205,13 @@ public static partial class LatexAssimilationSystem
         return count > 0 ? sum / count : -1f;
     }
 
-    /// <summary>供不可再生节点检查（如处女膜 MilkCum_Node_Hymen：canRegrow = false）。</summary>
+    /// <summary>供不可再生部位/节点检查（先读 BodyPartDef 的 DefModExtension_AnatomyPartMeta，再查 AnatomyNodeDef）。</summary>
     public static bool CanAnatomyNodeRegrow(string nodeDefName)
     {
         if (string.IsNullOrEmpty(nodeDefName)) return true;
+        var bodyPartDef = DefDatabase<BodyPartDef>.GetNamedSilentFail(nodeDefName);
+        var partMeta = bodyPartDef?.GetModExtension<MilkCum.Milk.Defs.DefModExtension_AnatomyPartMeta>();
+        if (partMeta != null) return partMeta.canRegrow;
         var def = DefDatabase<MilkCum.Milk.Defs.AnatomyNodeDef>.GetNamedSilentFail(nodeDefName);
         return def == null || def.canRegrow;
     }
@@ -1288,7 +1340,9 @@ public static partial class LatexAssimilationSystem
                 || (ToeDef != null && def == ToeDef)
                 || (EarDef != null && def == EarDef)
                 || (NoseDef != null && def == NoseDef)
-                || (TongueDef != null && def == TongueDef))
+                || (TongueDef != null && def == TongueDef)
+                || (MilkCumDefOf.MilkCum_LeftNipple != null && def == MilkCumDefOf.MilkCum_LeftNipple)
+                || (MilkCumDefOf.MilkCum_RightNipple != null && def == MilkCumDefOf.MilkCum_RightNipple))
             {
                 days = SmallRegrowthDays;
                 cost = SmallRegrowthFluidCost;

@@ -1407,6 +1407,15 @@ public sealed class FluidAccessSnapshot
                 var inst = list[i];
                 var def = inst?.Def;
                 if (def == null) continue;
+                MilkCum.Milk.Data.UnifiedBodyPort nodePort = def.defName.Contains("Urethra")
+                    ? MilkCum.Milk.Data.UnifiedBodyPort.Urethra
+                    : (def.defName.Contains("Sphincter") || def.requiredSexPart == MilkCum.Milk.Defs.AnatomySexPartKind.Anus
+                        ? MilkCum.Milk.Data.UnifiedBodyPort.Anus
+                        : (def.requiredSexPart == MilkCum.Milk.Defs.AnatomySexPartKind.Penis
+                            ? MilkCum.Milk.Data.UnifiedBodyPort.Penis
+                            : (def.requiredSexPart == MilkCum.Milk.Defs.AnatomySexPartKind.Vagina
+                                ? MilkCum.Milk.Data.UnifiedBodyPort.Vagina
+                                : MilkCum.Milk.Data.UnifiedBodyPort.Genitals)));
                 var vm = new AnatomyNodeVm
                 {
                     DefName = def.defName,
@@ -1415,7 +1424,7 @@ public sealed class FluidAccessSnapshot
                     Vasectomized = inst.vasectomized,
                     CanRegrow = def.canRegrow,
                     Sensitivity = def.sensitivity,
-                    AssimProgress01 = def.maxHp > 0.01f ? Mathf.Clamp01(inst.assimilationHp / def.maxHp) : 0f,
+                    AssimProgress01 = LatexAssimilationSystem.GetPortAssimilationProgress(pawn, nodePort),
                 };
                 if (def.defName.Contains("Urethra"))
                     s.UrinaryNodes.Add(vm);
@@ -1574,7 +1583,7 @@ public sealed class FluidAccessSnapshot
 
     static string BuildBreastPhysicalSummary(Pawn pawn, CompMilkCumMilkable comp)
     {
-        if (pawn == null) return null;
+        if (pawn == null || !pawn.HasAnyIntactBreast()) return null;
         if (BreastPoolExtensions.AreBreastsHiddenByRjwPrivacy(pawn))
             return "MilkCum.UiBreastPrivacyHidden".Translate();
 

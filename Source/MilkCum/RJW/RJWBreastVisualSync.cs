@@ -30,7 +30,7 @@ public static class RJWBreastVisualSync
         bool allow = MilkCumSettings.enableRjwBreastVisualSync
             && MilkCumSettings.rjwBreastSizeEnabled
             && pawn.IsLactating();
-        if (!allow)
+        if (!allow || !pawn.HasAnyIntactBreast())
         {
             ClearOwnedForces(milk, dirty: true);
             return;

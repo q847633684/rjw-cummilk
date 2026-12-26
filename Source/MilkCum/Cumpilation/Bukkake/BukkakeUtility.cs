@@ -1,5 +1,6 @@
 using Cumpilation.Common;
 using Cumpilation.Gathering;
+using MilkCum.Core;
 using MilkCum.Milk.Helpers;
 using HarmonyLib;
 using RimWorld;
@@ -188,7 +189,8 @@ public class BukkakeUtility
         var parts = new List<BodyPartDef>()
         {BodyPartDefOf.Arm, BodyPartDefOf.Leg,BodyPartDefOf.Head,
             JawDef, NeckDef, BodyPartDefOf.Torso,
-            genitalsDef, anusDef, chestDef
+            genitalsDef, anusDef, chestDef,
+            MilkCumDefOf.MilkCum_LeftBreast, MilkCumDefOf.MilkCum_RightBreast
         };
         parts.RemoveAll(p => p == null);
         return parts;
@@ -224,7 +226,15 @@ public class BukkakeUtility
                 targetParts.Add(receiver.RaceProps.body.AllParts.Find(x => x.def == anusDef));
                 break;
             case rjw.xxx.rjwSextype.Boobjob:
-                targetParts.Add(receiver.RaceProps.body.AllParts.Find(x => x.def == chestDef));
+                if (receiver.HasRealBreastLeafParts())
+                {
+                    targetParts.Add(receiver.GetBreastSidePart(isLeft: true));
+                    targetParts.Add(receiver.GetBreastSidePart(isLeft: false));
+                }
+                else
+                {
+                    targetParts.Add(receiver.RaceProps.body.AllParts.Find(x => x.def == chestDef));
+                }
                 break;
             case rjw.xxx.rjwSextype.DoublePenetration:
                 targetParts.Add(receiver.RaceProps.body.AllParts.Find(x => x.def == anusDef));
@@ -253,7 +263,7 @@ public class BukkakeUtility
             default: ModLog.Debug($"Tried to find fitting bukkake-parts for {receiver} when having {props.sexType} --- did not find a matching part"); break;
         }
 
-        targetParts = targetParts.Where(f => f != null).ToList();
+        targetParts = targetParts.Where(f => f != null && (receiver.health?.hediffSet == null || !receiver.health.hediffSet.PartIsMissing(f))).ToList();
         //ModLog.Debug($"Got {targetParts.Count} for {receiver} pawns Bukkake with {props.sexType}");
         return targetParts;
     }

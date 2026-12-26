@@ -25,26 +25,17 @@ public class Recipe_Vasectomy : Recipe_Surgery
     public override void ApplyOnPawn(Pawn pawn, BodyPartRecord part, Pawn billDoer, List<Thing> ingredients, Bill bill)
     {
         if (pawn == null || billDoer == null) return;
-        GenitalStateSync.Sync(pawn);
         Comp_PawnAnatomy anatomy = pawn.GetAnatomyComp();
-        anatomy?.SetAllVasectomized(true);
-        if (pawn.health?.hediffSet?.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_GenitalTestes) is Hediff_MilkCumGenitalTestes testes)
-        {
-            testes.vasectomized = true;
-            GenitalStateSync.Sync(pawn);
-            Messages.Message("MilkCum.VasectomyDone".Translate(pawn.LabelShort), pawn, MessageTypeDefOf.NeutralEvent);
-            TaleRecorder.RecordTale(TaleDefOf.DidSurgery, billDoer, pawn);
-        }
-        else if (anatomy != null && anatomy.HasActiveNodes)
-        {
-            GenitalStateSync.Sync(pawn);
-            Messages.Message("MilkCum.VasectomyDone".Translate(pawn.LabelShort), pawn, MessageTypeDefOf.NeutralEvent);
-            TaleRecorder.RecordTale(TaleDefOf.DidSurgery, billDoer, pawn);
-        }
+        anatomy?.SyncFromRjwParts();
+        if (anatomy == null || !anatomy.HasActiveNodes) return;
+        anatomy.SetAllVasectomized(true);
+        GenitalStateSync.Sync(pawn);
+        Messages.Message("MilkCum.VasectomyDone".Translate(pawn.LabelShort), pawn, MessageTypeDefOf.NeutralEvent);
+        TaleRecorder.RecordTale(TaleDefOf.DidSurgery, billDoer, pawn);
     }
 }
 
-/// <summary>输精管复通手术：清除 vasectomized 标记并即时刷新精子活力。</summary>
+/// <summary>输精管复通手术：清除 Comp_PawnAnatomy 输精管结扎标记并即时刷新精子活力。</summary>
 public class Recipe_VasectomyReversal : Recipe_Surgery
 {
     public override bool AvailableOnNow(Thing thing, BodyPartRecord part = null)
@@ -58,19 +49,11 @@ public class Recipe_VasectomyReversal : Recipe_Surgery
     {
         if (pawn == null || billDoer == null) return;
         Comp_PawnAnatomy anatomy = pawn.GetAnatomyComp();
-        anatomy?.SetAllVasectomized(false);
-        if (pawn.health?.hediffSet?.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_GenitalTestes) is Hediff_MilkCumGenitalTestes testes)
-        {
-            testes.vasectomized = false;
-            GenitalStateSync.Sync(pawn);
-            Messages.Message("MilkCum.VasectomyReversalDone".Translate(pawn.LabelShort), pawn, MessageTypeDefOf.PositiveEvent);
-            TaleRecorder.RecordTale(TaleDefOf.DidSurgery, billDoer, pawn);
-        }
-        else if (anatomy != null && anatomy.HasActiveNodes)
-        {
-            GenitalStateSync.Sync(pawn);
-            Messages.Message("MilkCum.VasectomyReversalDone".Translate(pawn.LabelShort), pawn, MessageTypeDefOf.PositiveEvent);
-            TaleRecorder.RecordTale(TaleDefOf.DidSurgery, billDoer, pawn);
-        }
+        anatomy?.SyncFromRjwParts();
+        if (anatomy == null || !anatomy.HasActiveNodes) return;
+        anatomy.SetAllVasectomized(false);
+        GenitalStateSync.Sync(pawn);
+        Messages.Message("MilkCum.VasectomyReversalDone".Translate(pawn.LabelShort), pawn, MessageTypeDefOf.PositiveEvent);
+        TaleRecorder.RecordTale(TaleDefOf.DidSurgery, billDoer, pawn);
     }
 }

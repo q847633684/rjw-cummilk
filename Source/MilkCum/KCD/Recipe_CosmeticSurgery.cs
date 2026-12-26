@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using MilkCum.Milk.Helpers;
 using RimWorld;
 using rjw;
 using Verse;
@@ -54,6 +55,14 @@ namespace KCDsPiercings;
 
         static bool CanPierceNippleSide(Pawn pawn, NipplePierceSide side)
         {
+            if (pawn.HasRealBreastLeafParts())
+            {
+                bool leftIntact = pawn.GetBreastSidePart(isLeft: true, nipple: true) != null;
+                bool rightIntact = pawn.GetBreastSidePart(isLeft: false, nipple: true) != null;
+                if (side == NipplePierceSide.Left && !leftIntact) return false;
+                if (side == NipplePierceSide.Right && !rightIntact) return false;
+                if (side == NipplePierceSide.Both && (!leftIntact || !rightIntact)) return false;
+            }
             Hediff_Piercing existing = ChainInstallHelper.FindPiercingDef(pawn, "KCD_Piercing_Nipple");
             if (existing == null) return true;
             if (side == NipplePierceSide.Both) return existing.NippleSides != NipplePierceSide.Both;

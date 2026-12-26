@@ -19,7 +19,7 @@ internal static class Patch_TransferFluids_GangbangBukkake
 
     static readonly HashSet<string> UpperBodyPartDefs = new(StringComparer.Ordinal)
     {
-        "Chest", "Torso", "Arm"
+        "Chest", "Torso", "Arm", "MilkCum_LeftBreast", "MilkCum_RightBreast"
     };
 
     internal static void HandleTransferFluids(SexProps props)

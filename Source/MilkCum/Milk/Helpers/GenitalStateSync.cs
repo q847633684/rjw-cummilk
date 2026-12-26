@@ -6,7 +6,6 @@ using HarmonyLib;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Data;
-using MilkCum.Milk.HarmonyPatches;
 using MilkCum.RJW;
 using RimWorld;
 using rjw;
@@ -31,7 +30,7 @@ public static class GenitalStateSync
     static HediffDef _wetDef;
     static HediffDef WetDef => _wetDef ??= DefDatabase<HediffDef>.GetNamedSilentFail("Cumpilation_Wet");
 
-    /// <summary>遵循 RJW 对应阴茎/阴道部位的底层可见性（加 SuppressHide 守卫防连坐隐身死锁）。</summary>
+    /// <summary>遵循 RJW 对应阴茎/阴道部位的可见性。</summary>
     public static bool IsGenitalStateVisible(Pawn pawn, bool isMalePart)
     {
         if (pawn?.health?.hediffSet == null) return false;
@@ -39,22 +38,13 @@ public static class GenitalStateSync
         if (genitalBpr == null) return false;
         List<Hediff> parts = Genital_Helper.get_PartsHediffList(pawn, genitalBpr);
         if (parts == null || parts.Count == 0) return false;
-        bool prev = Patch_HideNativeSexPartHediff.SuppressHide;
-        Patch_HideNativeSexPartHediff.SuppressHide = true;
-        try
+        for (int i = 0; i < parts.Count; i++)
         {
-            for (int i = 0; i < parts.Count; i++)
-            {
-                Hediff h = parts[i];
-                if (isMalePart ? Genital_Helper.is_penis(h) : Genital_Helper.is_vagina(h))
-                    return h.Visible;
-            }
-            return false;
+            Hediff h = parts[i];
+            if (isMalePart ? Genital_Helper.is_penis(h) : Genital_Helper.is_vagina(h))
+                return h.Visible;
         }
-        finally
-        {
-            Patch_HideNativeSexPartHediff.SuppressHide = prev;
-        }
+        return false;
     }
 
     public static void Sync(Pawn pawn)
@@ -84,14 +74,6 @@ public static class GenitalStateSync
             Hediff_MilkCumGenitalTestes testes = EnsureState<Hediff_MilkCumGenitalTestes>(pawn, MilkCumDefOf.MilkCum_GenitalTestes, genitalBpr);
             if (testes != null)
             {
-                if (anatomy != null)
-                {
-                    bool nodeVas = anatomy.IsAnyVasectomized();
-                    if (testes.vasectomized && !nodeVas)
-                        anatomy.SetAllVasectomized(true);
-                    else
-                        testes.vasectomized = nodeVas;
-                }
                 float vitality = ComputeSpermVitality(pawn);
                 float sev = vitality <= 0.001f ? 0.01f : Mathf.Clamp(vitality, 0.05f, 1f);
                 SetSeveritySmooth(testes, sev);
@@ -172,9 +154,7 @@ public static class GenitalStateSync
 
     public static bool IsVasectomized(Pawn pawn)
     {
-        if (pawn?.GetAnatomyComp()?.IsAnyVasectomized() == true) return true;
-        var testes = pawn?.health?.hediffSet?.GetFirstHediffOfDef(MilkCumDefOf.MilkCum_GenitalTestes) as Hediff_MilkCumGenitalTestes;
-        return testes != null && testes.vasectomized;
+        return pawn?.GetAnatomyComp()?.IsAnyVasectomized() == true;
     }
 
     /// <summary>综合 RimWorld Fertility 属性与 RJW reproduction 生理能力。</summary>
@@ -233,15 +213,16 @@ public static class GenitalStateSync
         float units = fluidAmount / FluidPerUnit;
         string fluidLabel = fluid?.label ?? "MilkCum.GenitalFluidUnknown".Translate().ToString();
 
+        bool vas = IsVasectomized(pawn);
         sb.AppendLine("MilkCum.GenitalTestes.Vitality".Translate(vitality.ToStringPercent()));
-        if (testes.vasectomized)
+        if (vas)
             sb.AppendLine("MilkCum.GenitalTestes.StatusVasectomized".Translate());
         else if (vitality <= 0.001f)
             sb.AppendLine("MilkCum.GenitalTestes.StatusInfertile".Translate());
         else
             sb.AppendLine("MilkCum.GenitalTestes.StatusNormal".Translate());
 
-        if (!testes.vasectomized)
+        if (!vas)
             sb.AppendLine("MilkCum.GenitalTestes.Fertility".Translate(GetPawnFertilityFactor(pawn).ToStringPercent()));
 
         sb.AppendLine("MilkCum.GenitalTestes.ExpectedOutput".Translate(fluidLabel, ml.ToString("F1"), units.ToString("F2")));

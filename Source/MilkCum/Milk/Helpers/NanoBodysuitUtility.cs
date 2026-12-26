@@ -435,7 +435,7 @@ public static class NanoBodysuitUtility
 
     static int BreastIndex(Pawn pawn)
     {
-        if (pawn?.health?.hediffSet == null) return 3;
+        if (pawn?.health?.hediffSet == null || !pawn.HasAnyIntactBreast()) return 0;
         var list = pawn.GetBreastList();
         if (list == null || list.Count == 0) return 3;
         float sev = 0f;

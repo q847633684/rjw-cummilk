@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using MilkCum.Compat;
 using MilkCum.Milk.Data;
 using MilkCum.Milk.Defs;
+using RimWorld;
 using rjw;
 using Verse;
 
@@ -21,8 +23,6 @@ public class AnatomyNodeInstance : IExposable
     public string nodeDefName;
     public bool intact = true;
     public bool vasectomized;
-    public float storedMl;
-    public float assimilationHp;
 
     private AnatomyNodeDef _cachedDef;
 
@@ -36,8 +36,6 @@ public class AnatomyNodeInstance : IExposable
         Scribe_Values.Look(ref nodeDefName, "nodeDefName");
         Scribe_Values.Look(ref intact, "intact", true);
         Scribe_Values.Look(ref vasectomized, "vasectomized", false);
-        Scribe_Values.Look(ref storedMl, "storedMl", 0f);
-        Scribe_Values.Look(ref assimilationHp, "assimilationHp", 0f);
     }
 }
 
@@ -142,6 +140,23 @@ public class Comp_PawnAnatomy : ThingComp
             return;
         }
 
+        var activeLoadIds = new HashSet<int>();
+        for (int p = 0; p < activeParents.Count; p++)
+            activeLoadIds.Add(activeParents[p].loadId);
+
+        Dictionary<string, (bool intact, bool vasectomized)> staleByDef = null;
+        for (int i = 0; i < nodes.Count; i++)
+        {
+            var inst = nodes[i];
+            if (inst == null || string.IsNullOrEmpty(inst.nodeDefName)) continue;
+            if (!activeLoadIds.Contains(inst.parentLoadId))
+            {
+                staleByDef ??= new Dictionary<string, (bool, bool)>();
+                if (!staleByDef.ContainsKey(inst.nodeDefName))
+                    staleByDef[inst.nodeDefName] = (inst.intact, inst.vasectomized);
+            }
+        }
+
         var wanted = new HashSet<(int loadId, string defName)>();
         var defs = DefDatabase<AnatomyNodeDef>.AllDefsListForReading;
         for (int d = 0; d < defs.Count; d++)
@@ -158,11 +173,21 @@ public class Comp_PawnAnatomy : ThingComp
                 wanted.Add(key);
                 if (FindNodeIndex(ap.loadId, def.defName) < 0)
                 {
+                    bool initialIntact = def.defName == NodeHymen
+                        ? (SexperienceCompat.TryGetHymenIntact(pawn) ?? true)
+                        : true;
+                    bool initialVas = false;
+                    if (staleByDef != null && staleByDef.TryGetValue(def.defName, out var prev))
+                    {
+                        initialIntact = prev.intact;
+                        initialVas = prev.vasectomized;
+                    }
                     nodes.Add(new AnatomyNodeInstance
                     {
                         parentLoadId = ap.loadId,
                         nodeDefName = def.defName,
-                        intact = true
+                        intact = initialIntact,
+                        vasectomized = initialVas
                     });
                 }
             }
@@ -174,6 +199,7 @@ public class Comp_PawnAnatomy : ThingComp
             if (inst == null || string.IsNullOrEmpty(inst.nodeDefName) || !wanted.Contains((inst.parentLoadId, inst.nodeDefName)))
                 nodes.RemoveAt(i);
         }
+        SyncHymenFromExternal();
     }
 
     int FindNodeIndex(int parentLoadId, string defName)
@@ -200,18 +226,6 @@ public class Comp_PawnAnatomy : ThingComp
         return null;
     }
 
-    public void GetNodesOfDef(string nodeDefName, List<AnatomyNodeInstance> outList)
-    {
-        outList.Clear();
-        if (string.IsNullOrEmpty(nodeDefName) || nodes == null) return;
-        for (int i = 0; i < nodes.Count; i++)
-        {
-            var n = nodes[i];
-            if (n != null && n.nodeDefName == nodeDefName)
-                outList.Add(n);
-        }
-    }
-
     public bool IsAnyVasectomized()
     {
         if (nodes == null) return false;
@@ -235,20 +249,6 @@ public class Comp_PawnAnatomy : ThingComp
         }
     }
 
-    public AnatomyNodeInstance GetActiveUrethraNode()
-    {
-        if (nodes == null) return null;
-        AnatomyNodeInstance female = null;
-        for (int i = 0; i < nodes.Count; i++)
-        {
-            var n = nodes[i];
-            if (n == null) continue;
-            if (n.nodeDefName == NodeUrethraMale) return n;
-            if (n.nodeDefName == NodeUrethraFemale) female = n;
-        }
-        return female;
-    }
-
     public float GetActiveUrethraFlowCoeff()
     {
         bool hasMale = GetNode(NodeUrethraMale) != null;
@@ -260,6 +260,19 @@ public class Comp_PawnAnatomy : ThingComp
             hasFemale,
             maleDef?.flowCoeff ?? 0.8f,
             femaleDef?.flowCoeff ?? 1.0f);
+    }
+
+    public void SyncHymenFromExternal()
+    {
+        if (nodes == null || Pawn == null) return;
+        bool? extIntact = SexperienceCompat.TryGetHymenIntact(Pawn);
+        if (!extIntact.HasValue) return;
+        for (int i = 0; i < nodes.Count; i++)
+        {
+            var n = nodes[i];
+            if (n != null && n.nodeDefName == NodeHymen)
+                n.intact = extIntact.Value;
+        }
     }
 
     public bool HasIntactHymen()
@@ -274,19 +287,53 @@ public class Comp_PawnAnatomy : ThingComp
         return false;
     }
 
-    public bool BreakHymen(int? parentLoadId = null)
+    public bool BreakHymen(int? parentLoadId = null, bool fromSex = true, bool syncExternal = true)
     {
-        var hymen = GetNode(NodeHymen, parentLoadId);
-        if (hymen == null || !hymen.intact) return false;
-        hymen.intact = false;
+        if (!HasActiveNodes && Pawn?.RaceProps?.Humanlike == true && !Pawn.Dead)
+            SyncFromRjwParts();
+        if (nodes == null) return false;
+
+        bool changed = false;
+        for (int i = 0; i < nodes.Count; i++)
+        {
+            var n = nodes[i];
+            if (n == null || n.nodeDefName != NodeHymen) continue;
+            if (parentLoadId.HasValue && n.parentLoadId != parentLoadId.Value) continue;
+            if (!n.intact) continue;
+            n.intact = false;
+            changed = true;
+        }
+        if (!changed) return false;
+
+        if (syncExternal && Pawn != null)
+        {
+            bool handled = SexperienceCompat.TryBreakSexperienceHymen(Pawn, fromSex);
+            if (!handled && Pawn.Spawned && !Pawn.Dead && Pawn.Map != null)
+                FilthMaker.TryMakeFilth(Pawn.Position, Pawn.Map, ThingDefOf.Filth_Blood, Pawn.LabelShort, 1, FilthSourceFlags.Pawn);
+        }
         return true;
     }
 
-    public bool RepairHymen(int? parentLoadId = null)
+    public bool RepairHymen(int? parentLoadId = null, bool syncExternal = true)
     {
-        var hymen = GetNode(NodeHymen, parentLoadId);
-        if (hymen == null || hymen.intact) return false;
-        hymen.intact = true;
+        if (!HasActiveNodes && Pawn?.RaceProps?.Humanlike == true && !Pawn.Dead)
+            SyncFromRjwParts();
+        if (nodes == null) return false;
+
+        bool changed = false;
+        for (int i = 0; i < nodes.Count; i++)
+        {
+            var n = nodes[i];
+            if (n == null || n.nodeDefName != NodeHymen) continue;
+            if (parentLoadId.HasValue && n.parentLoadId != parentLoadId.Value) continue;
+            if (n.intact) continue;
+            n.intact = true;
+            changed = true;
+        }
+        if (!changed) return false;
+
+        if (syncExternal && Pawn != null)
+            SexperienceCompat.NotifyMilkCumHymenRepaired(Pawn);
         return true;
     }
 
@@ -320,28 +367,6 @@ public class Comp_PawnAnatomy : ThingComp
         if (!hasAnyTestis) return anyVas ? 0f : 1f;
         return AnatomyRoutingMath.ComputeTestisVitalityScale(anyLeftIntact, anyRightIntact, anyVas);
     }
-
-    /// <summary>综合左右卵巢完好状态返回生育力缩放（双侧均缺 0 / 单侧 0.65 / 双侧完好 1.0）。</summary>
-    public float GetOvaryFertilityScale()
-    {
-        if (nodes == null || nodes.Count == 0) return 1f;
-        bool hasAny = false;
-        bool leftOk = false;
-        bool rightOk = false;
-        for (int i = 0; i < nodes.Count; i++)
-        {
-            var n = nodes[i];
-            if (n == null) continue;
-            if (n.nodeDefName == "MilkCum_Node_LeftOvary") { hasAny = true; if (n.intact) leftOk = true; }
-            else if (n.nodeDefName == "MilkCum_Node_RightOvary") { hasAny = true; if (n.intact) rightOk = true; }
-        }
-        if (!hasAny) return 1f;
-        return AnatomyRoutingMath.ComputeTestisVitalityScale(leftOk, rightOk, false);
-    }
-
-    /// <summary>返回当前孕期子宫容量上限（mL）。</summary>
-    public float GetCurrentUterusCapacityMl()
-        => MilkCum.Milk.Fluids.FluidInfusionUtility.GetChamberCapacityMl(Pawn, MilkCum.Milk.Fluids.FluidInfusionChamber.Womb);
 }
 
 /// <summary>Comp_PawnAnatomy 瞬态缓存（按 pawn.thingIDNumber 索引；读档/新局由 EmTransientCache.ClearAll 清空）。</summary>

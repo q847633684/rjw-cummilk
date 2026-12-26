@@ -83,7 +83,7 @@ public class JobDriver_ReceiveFuckMachineInject : JobDriver
 
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.OnCell);
 
-        foreach (Toil prep in MilkCum.Milk.Permissions.AccessExecutor.PreparePortToils(pawn, pawn, MilkCum.Milk.Data.UnifiedBodyPort.Genitals, this))
+        foreach (Toil prep in MilkCum.Milk.Permissions.AccessExecutor.PreparePortToils(pawn, pawn, FuckMachineTankInject.ResolveTankAccessPort(orifice), this))
             yield return prep;
 
         Toil sitting = ToilMaker.MakeToil("MilkCum_ReceiveFuckMachineInject");
@@ -209,7 +209,7 @@ public class JobDriver_ReceiveFuckMachineInject : JobDriver
         if (!fm.CanUse(pawn) || fm.IsForbidden(pawn)) return false;
         CompPowerTrader power = fm.TryGetComp<CompPowerTrader>();
         if (power != null && !power.PowerOn) return false;
-        if (!MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(pawn, pawn, MilkCum.Milk.Data.UnifiedBodyPort.Genitals, out _)) return false;
+        if (!MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(pawn, pawn, FuckMachineTankInject.ResolveTankAccessPort(orifice), out _)) return false;
         if ((fm.EffectiveTankMode == FuckMachineTankMode.Drain) != isDrainMode) return false;
 
         if (isDrainMode)

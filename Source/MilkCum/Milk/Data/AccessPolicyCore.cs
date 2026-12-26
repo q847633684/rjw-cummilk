@@ -294,7 +294,7 @@ public static class AccessPolicyCore
         for (int i = 0; i < input.TargetPortFacts.Length; i++)
         {
             PortLockFacts f = input.TargetPortFacts[i];
-            if (!f.IsActive) continue;
+            if (!f.IsActive && input.Intent != AccessIntent.WearOrRemove) continue;
 
             bool canRemote = input.Intent == AccessIntent.Configure
                 && !input.IsSelf

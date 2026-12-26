@@ -137,6 +137,16 @@ public static class PawnBodyUtilExtensions
         return pawn.health.hediffSet.PartIsMissing(record);
     }
 
+    /// <summary>是否至少有一侧未缺失的真实乳房；无真实叶节点种族沿用 RJW GetBreastList().Count &gt; 0。</summary>
+    public static bool HasAnyIntactBreast(this Pawn pawn)
+    {
+        if (pawn?.health?.hediffSet == null) return false;
+        if (pawn.HasRealBreastLeafParts())
+            return !pawn.IsBreastSideMissing(isLeft: true) || !pawn.IsBreastSideMissing(isLeft: false);
+        var list = pawn.GetBreastList();
+        return list != null && list.Count > 0;
+    }
+
     /// <summary>获取指定侧真实乳叶节点（或乳头）；无叶节点种族回退 GetBreastOrChestPart。</summary>
     public static BodyPartRecord GetBreastSidePart(this Pawn pawn, bool isLeft, bool nipple = false)
     {
