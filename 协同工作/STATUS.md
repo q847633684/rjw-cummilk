@@ -26,7 +26,7 @@ HEAD: 21a68ea2 | 更新时间: 2026-12-26 15:06 (北京时间)
 
 ## 已落地摘要
 
-- **本地未提交（基于 `21a68ea2`，批次 F–I + `05` / `13.9` 收口）**：① 拆解 `IsBabyForNursing()` 与全局成年线（`adultMinYears` 默认 16，16–25），补齐 5 处 `IsAdult()` 遗漏门禁并将喂奶方收口至 `MilkCumSettings.CanBreastfeedEver`，删除 13 处纯下游冗余调用（现存 26 行 / 27 次），修复 `RJWLustIntegration` 与 `BabyAge` 默认值；② 按 `25a9c980.md` 清理死文件 `OptionalModuleHub.cs`、5 个未引用 `MilkCumDefOf` 字段（保留 3 个挂有 `ThoughtWorker` 的同胞 XML）、孤立 `MilkCum_RecoveringFromLactationDistress`（XML+简中）、51 个 0 引用方法/空壳、`TryMilkEthicsAwkward` 旧转发、S16 震动器旧分流，并修正 2 处过时注释；③ 7 个半成品小玩法上线生效（`NotifyOutsiderMeddle`、`NoteForcedBypass`、`CoSleepRestMultiplier`、`SexFluidAmountMultiplier`、`GetSemenOutputMultiplier`、`UnbreakableKeepsLock`、`OrgasmRushDrainFactor`，不破坏乳池营养 1:1）；④ `AccessGatePart` 全仓 12 文件迁移到 `[Flags] UnifiedBodyPort` 并删旧枚举与 `FromLegacyPart`；⑤ 补齐 `05` 的 `3.2` / `6.2` / `7.1` 全部代码缺口（地面无菌袋走近读条去硬编码 `byKeyholder: true`、3 处束臂拦截、乳胶床鉴权收口、偷奶口部 `FailOn`、自动机精确端口与共享 XML `mL` 腔室上限）与 `13.9` 方案 B（修复 `HediffComp_TwinBond` 共同父母 `kinWeight` 判定）。详见 `协同工作/02-设计提案与待办/来自Gemini.md`。
+- **本地未提交（基于 `21a68ea2`，批次 F–I + `05` / `13.9` 收口）**：① 拆解 `IsBabyForNursing()` 与全局成年线（`adultMinYears` 默认 16，16–25），补齐 5 处 `IsAdult()` 遗漏门禁并将喂奶方收口至 `MilkCumSettings.CanBreastfeedEver`，删除 13 处纯下游冗余调用（现存 26 行 / 27 次），修复 `RJWLustIntegration` 与 `BabyAge` 默认值；② 按 `25a9c980.md` 清理死文件 `OptionalModuleHub.cs`、5 个未引用 `MilkCumDefOf` 字段（保留 3 个挂有 `ThoughtWorker` 的同胞 XML）、孤立 `MilkCum_RecoveringFromLactationDistress`（XML+简中）、51 个 0 引用方法/空壳、`TryMilkEthicsAwkward` 旧转发、S16 震动器旧分流，并修正 2 处过时注释；③ 7 个半成品小玩法上线生效（`NotifyOutsiderMeddle`、`NoteForcedBypass`、`CoSleepRestMultiplier`、`SexFluidAmountMultiplier`、`GetSemenOutputMultiplier`、`UnbreakableKeepsLock`、`OrgasmRushDrainFactor`，不破坏乳池营养 1:1）；④ `AccessGatePart` 全仓 12 文件迁移到 `[Flags] UnifiedBodyPort` 并删旧枚举与 `FromLegacyPart`；⑤ 补齐 `05` 的 `3.2` / `6.2` / `7.1` 全部代码缺口（地面无菌袋走近读条去硬编码 `byKeyholder: true`、3 处束臂拦截、乳胶床鉴权收口、偷奶口部 `FailOn`、自动机精确端口与共享 XML `mL` 腔室上限）与 `13.9` 方案 B（修复 `HediffComp_TwinBond` 共同父母 `kinWeight` 判定）；⑥ 加固 `Patch_AdultSurgeryAgeGate.ReplaceAgeSixteen` IL 上下文锚定（清零唯一 P3 风格问题）、补齐 `04` 步骤 5（`Comp_PawnAnatomy` 摘除清残液/读档清理、`FindNextRegrowablePart` 不可再生防护），并完成 `01`（`15.1–15.13`）与 `03` 细项全量核验。详见 `协同工作/02-设计提案与待办/来自Gemini.md`。
 
 - `6dd77818`（`未完成1`）& `f9cf2e5d`（`修改年龄限制滑条`）：新增 `IsBabyForNursing()` 解耦婴儿亲喂与全局成年线；`MilkQualityHelper.cs` 改为仅对婴儿阻断劣质奶与施加负心情；`CompMilkCumMilkable.cs` 区分 `active` 与 `producing` 以便已泌乳角色正常进水；`ChildcareHelper.cs`、`WorkGiver_MilkCumMilk.cs`、`Recipe_Vasectomy.cs` 对齐判定；新增 `Patch_RomanceAgeGate.cs`、`Patch_AdultPlayAgeGate.cs`、`Patch_AdultSurgeryAgeGate.cs`、`Patch_RjwSexAgeGate.cs` 并同步补全 `HarmonyPatchSelfCheck.cs`；清理 `Patch_NanoSuitExclusiveGear.cs` 内多余的 `IsAdultOnlyApparel`；更新三泵及阴道塞无 SAR 穿戴贴图。
 - `cfb75e05`：普通动物分轨回原版 `CompMilkable`（`UseVanillaAnimalTrack`）；乳池唯一主库 + `Charge` 单向只读镜像 + 单轨扣粮；胃容量迁至 `StatDefOf.MaxNutrition` 的 `StatPart_LactationMaxNutrition`（XML + C# 已核对）；耐受恢复天数改 XML `<showDaysToRecover>true</showDaysToRecover>` 并删除 `Hediff_ProlactinTolerance.cs`。
@@ -41,7 +41,7 @@ HEAD: 21a68ea2 | 更新时间: 2026-12-26 15:06 (北京时间)
 
 ### 风格问题
 
-- `Source/MilkCum/Milk/HarmonyPatches/Patch_AdultSurgeryAgeGate.cs:96-113` | P3 | `ReplaceAgeSixteen` 仅按字面量 `ldc.i4.s 16` / `ldc.i4 16` 的出现次数（`expected = 1` / `2`）做 Transpiler 替换，未锚定周围年龄比较上下文 IL；若 RimWorld 1.7 小版本改动任意无关常量 `16` 或方法 IL 结构，可能触发警告或误替 | 在匹配 `16` 前增加前后 IL 上下文（如 `get_AgeBiologicalYears` / `bge` / `blt`）锚定，并在实机/本地编译期对照 RimWorld 1.7 目标方法 IL 核验。
+无（0 项）。（`Patch_AdultSurgeryAgeGate.ReplaceAgeSixteen` 已补齐年龄比较 / `CannotMustBeAge` IL 上下文锚定）
 
 ### 值得但非必需
 

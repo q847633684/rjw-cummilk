@@ -1248,6 +1248,7 @@ public static partial class LatexAssimilationSystem
             BodyPartRecord bpr = missing[i]?.Part;
             if (bpr?.def == null) continue;
             if (bpr.def == BrainDef || bpr.def == BodyPartDefOf.Head || bpr.def == BodyPartDefOf.Torso) continue;
+            if (!CanAnatomyNodeRegrow(bpr.def.defName)) continue;
             if (bpr.parent != null && hediffSet.PartIsMissing(bpr.parent)) continue;
             if (hediffSet.PartOrAnyAncestorHasDirectlyAddedParts(bpr)) continue;
 

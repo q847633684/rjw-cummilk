@@ -65,7 +65,18 @@ public class Comp_PawnAnatomy : ThingComp
         base.PostExposeData();
         Scribe_Collections.Look(ref nodes, "MilkCum.AnatomyNodes", LookMode.Deep);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
             nodes ??= new List<AnatomyNodeInstance>();
+            if (Pawn != null && !Pawn.Dead && Pawn.RaceProps?.Humanlike == true)
+                SyncFromRjwParts();
+        }
+    }
+
+    static void ClearChamberIfPresent(Pawn pawn, MilkCum.Milk.Fluids.FluidInfusionChamber chamber)
+    {
+        var comp = MilkCum.Milk.Fluids.FluidInfusionUtility.TryGet(pawn, chamber);
+        if (comp?.parent != null && pawn?.health != null)
+            pawn.health.RemoveHediff(comp.parent);
     }
 
     public void SyncFromRjwParts()
@@ -90,11 +101,15 @@ public class Comp_PawnAnatomy : ThingComp
         if (allParts == null || allParts.Count == 0)
         {
             nodes.Clear();
+            ClearChamberIfPresent(pawn, MilkCum.Milk.Fluids.FluidInfusionChamber.Womb);
+            ClearChamberIfPresent(pawn, MilkCum.Milk.Fluids.FluidInfusionChamber.Anus);
             return;
         }
 
         var activeParents = new List<(int loadId, AnatomySexPartKind kind)>(4);
         bool hasPenis = false;
+        bool hasVagina = false;
+        bool hasAnus = false;
         for (int i = 0; i < allParts.Count; i++)
         {
             Hediff h = allParts[i];
@@ -107,12 +122,19 @@ public class Comp_PawnAnatomy : ThingComp
             else if (Genital_Helper.is_vagina(h))
             {
                 activeParents.Add((h.loadID, AnatomySexPartKind.Vagina));
+                hasVagina = true;
             }
             else if (Genital_Helper.is_anus(h))
             {
                 activeParents.Add((h.loadID, AnatomySexPartKind.Anus));
+                hasAnus = true;
             }
         }
+
+        if (!hasVagina)
+            ClearChamberIfPresent(pawn, MilkCum.Milk.Fluids.FluidInfusionChamber.Womb);
+        if (!hasAnus)
+            ClearChamberIfPresent(pawn, MilkCum.Milk.Fluids.FluidInfusionChamber.Anus);
 
         if (activeParents.Count == 0)
         {
