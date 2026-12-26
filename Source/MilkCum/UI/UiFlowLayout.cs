@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using MilkCum.Milk.Fluids;
 using UnityEngine;
 using Verse;
 
@@ -28,6 +29,12 @@ public struct FluidSegmentVm
 {
     public float Fraction;
     public Color Color;
+    public InfusedFluidKind Kind;
+    public bool IsBlood;
+    public bool IsSelf;
+    public int SourceId;
+    public string SourceLabel;
+    public float DensityGPerMl;
 }
 
 /// <summary>左/右单侧乳房 ViewModel（Batch 5 Route A 独立水位 + 前后奶）。</summary>
@@ -46,6 +53,14 @@ public sealed class BreastSideVm
     public float FullnessMl;
     public float BaseCapMl;
     public float StretchCapMl;
+    public string CurrentCup;
+    public float CurrentWeightGrams;
+    public float SingleTissueMl;
+    public float AdaptationMult = 1f;
+    public float WeaningFlowRatio = 1f;
+    public float LetdownMult = 1f;
+    public float OverflowLeak;
+    public float HindmilkRatio;
 }
 
 /// <summary>三腔室共享 mL 液位 ViewModel（Batch 4A）。</summary>

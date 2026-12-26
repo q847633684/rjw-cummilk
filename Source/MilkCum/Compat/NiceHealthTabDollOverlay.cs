@@ -200,12 +200,14 @@ static class NiceHealthTabDollOverlay
             if (partRect.width < 18f || partRect.height < 18f) return;
 
             bool organView = filterMode != 0;
+            Rect bodyTorso = GetVisibleTorsoRect(partDef, partRect);
+            bool isKidDoll = partDef?.defName != null && partDef.defName.IndexOf("Kid", StringComparison.OrdinalIgnoreCase) >= 0;
             if (isHead)
                 DrawHeadOverlay(pawn, partRect);
             else if (organView)
-                DrawOrganViewOnTorso(pawn, partRect);
+                DrawOrganViewOnTorso(pawn, bodyTorso, isKidDoll);
             else
-                DrawOuterViewOnTorso(pawn, partRect);
+                DrawOuterViewOnTorso(pawn, bodyTorso, isKidDoll);
         }
         catch (Exception ex)
         {
@@ -247,7 +249,26 @@ static class NiceHealthTabDollOverlay
         HandleZoneInteraction(pawn, headRect, UnifiedBodyPort.Head, tip);
     }
 
-    static void DrawOuterViewOnTorso(Pawn pawn, Rect torso)
+    static Rect GetVisibleTorsoRect(Def partDef, Rect rawRect)
+    {
+        string dn = partDef?.defName ?? string.Empty;
+        float x0 = 0.152f, x1 = 0.828f, y0 = 0.197f, y1 = 0.795f;
+        if (dn.IndexOf("Male", StringComparison.OrdinalIgnoreCase) >= 0 && dn.IndexOf("Female", StringComparison.OrdinalIgnoreCase) < 0)
+        { x0 = 0.137f; x1 = 0.844f; y0 = 0.162f; y1 = 0.834f; }
+        else if (dn.IndexOf("Fat", StringComparison.OrdinalIgnoreCase) >= 0)
+        { x0 = 0.246f; x1 = 0.752f; y0 = 0.121f; y1 = 0.877f; }
+        else if (dn.IndexOf("Hulk", StringComparison.OrdinalIgnoreCase) >= 0)
+        { x0 = 0.248f; x1 = 0.750f; y0 = 0.152f; y1 = 0.842f; }
+        else if (dn.IndexOf("Kid", StringComparison.OrdinalIgnoreCase) >= 0)
+        { x0 = 0.188f; x1 = 0.809f; y0 = 0.230f; y1 = 0.764f; }
+        return new Rect(
+            rawRect.x + rawRect.width * x0,
+            rawRect.y + rawRect.height * y0,
+            rawRect.width * (x1 - x0),
+            rawRect.height * (y1 - y0));
+    }
+
+    static void DrawOuterViewOnTorso(Pawn pawn, Rect torso, bool isKidDoll)
     {
         var levels = BodyFluidVisualHelper.Read(pawn);
         Rect chest = UpperChest(torso);
@@ -279,12 +300,9 @@ static class NiceHealthTabDollOverlay
             if (pad != null)
                 DrawNursingPad(pad, chest);
 
-            // 替代 Nice Health Tab - RJW Genitalia：未装对方时直接在外层纸娃娃补画柔和双乳轮廓
-            if (!HasNhtGenitalia && AnatomyXRayTextures.DollBreastCup != null && pawn.HasAnyIntactBreast())
-            {
-                DrawOuterBreastCup(chest, isLeft: false, pawn);
-                DrawOuterBreastCup(chest, isLeft: true, pawn);
-            }
+            // 替代 Nice Health Tab - RJW Genitalia：未装对方时直接在外层纸娃娃补画柔和双乳轮廓 / 乳头 / 孕腹 / 外生殖器
+            if (!HasNhtGenitalia && !isKidDoll)
+                DrawOuterBodyDetails(torso, pawn);
 
             if (levels.Milk01 > 0.05f)
                 DrawWet(chest, Mathf.Clamp01(levels.Milk01), new Color(1f, 1f, 1f, 0.92f));
@@ -344,14 +362,14 @@ static class NiceHealthTabDollOverlay
         }
     }
 
-    static void DrawOrganViewOnTorso(Pawn pawn, Rect torso)
+    static void DrawOrganViewOnTorso(Pawn pawn, Rect torso, bool isKidDoll)
     {
         Rect chest = UpperChest(torso);
-        Rect rightBreastZone = new(chest.x + 2f, chest.y + 2f, chest.width * 0.5f - 4f, chest.height - 4f);
-        Rect leftBreastZone = new(chest.x + chest.width * 0.5f + 2f, chest.y + 2f, chest.width * 0.5f - 4f, chest.height - 4f);
-        Rect bladderZone = new(torso.x + torso.width * 0.30f, torso.y + torso.height * 0.53f, torso.width * 0.40f, torso.height * 0.17f);
-        Rect genitalsZone = new(torso.x + torso.width * 0.30f, torso.y + torso.height * 0.72f, torso.width * 0.38f, torso.height * 0.20f);
-        Rect anusZone = new(torso.x + torso.width * 0.69f, torso.y + torso.height * 0.72f, torso.width * 0.25f, torso.height * 0.20f);
+        Rect rightBreastZone = new(torso.x - 4f, chest.y + 4f, 16f, chest.height - 8f);
+        Rect leftBreastZone = new(torso.xMax - 12f, chest.y + 4f, 16f, chest.height - 8f);
+        Rect bladderZone = new(torso.x + torso.width * 0.22f, torso.y + torso.height * 0.78f, torso.width * 0.26f, torso.height * 0.22f);
+        Rect genitalsZone = new(torso.x + torso.width * 0.28f, torso.y + torso.height * 0.68f, torso.width * 0.44f, torso.height * 0.26f);
+        Rect anusZone = new(torso.x + torso.width * 0.64f, torso.y + torso.height * 0.78f, torso.width * 0.24f, torso.height * 0.24f);
 
         var milk = pawn.CompMilkCumMilkable();
         var prevColor = GUI.color;
@@ -359,11 +377,17 @@ static class NiceHealthTabDollOverlay
         var prevAnchor = Text.Anchor;
         try
         {
+            if (!HasNhtGenitalia && !isKidDoll)
+                DrawOrganPelvicSilhouettes(torso, pawn, ref bladderZone, ref genitalsZone, ref anusZone);
+
             DrawOrganBreastCapsule(pawn, milk, leftBreastZone, isLeft: true);
             DrawOrganBreastCapsule(pawn, milk, rightBreastZone, isLeft: false);
-            DrawOrganBladderCapsule(pawn, bladderZone);
-            DrawOrganWombStrip(pawn, genitalsZone);
-            DrawOrganRectumCapsule(pawn, anusZone);
+            if (HasNhtGenitalia || isKidDoll)
+            {
+                DrawOrganBladderCapsule(pawn, bladderZone);
+                DrawOrganWombStrip(pawn, genitalsZone);
+                DrawOrganRectumCapsule(pawn, anusZone);
+            }
         }
         finally
         {
@@ -373,6 +397,118 @@ static class NiceHealthTabDollOverlay
         }
 
         RegisterTorsoHotzones(pawn, milk, leftBreastZone, rightBreastZone, bladderZone, genitalsZone, anusZone);
+    }
+
+    static void DrawOrganPelvicSilhouettes(Rect bodyTorso, Pawn pawn, ref Rect bladderZone, ref Rect genitalsZone, ref Rect anusZone)
+    {
+        AnatomyXRayTextures.EnsureInitialized();
+        bool hasVagina = false, hasPenis = false;
+        try
+        {
+            hasVagina = Genital_Helper.has_vagina(pawn);
+            hasPenis = Genital_Helper.has_penis_fertile(pawn) || Genital_Helper.has_penis_infertile(pawn);
+        }
+        catch { }
+
+        // 1) 子宫 + 卵巢 + 阴道（置于 NHT 肾脏下方空白骨盆区，匹配纯白黑边器官风格）
+        if (hasVagina && AnatomyXRayTextures.DollOrganUterusOvaries != null)
+        {
+            float uw = bodyTorso.width * 0.72f;
+            float uh = uw * 0.75f;
+            genitalsZone = new Rect(bodyTorso.center.x - uw * 0.5f, bodyTorso.y + bodyTorso.height * 0.80f - uh * 0.5f, uw, uh);
+            var mSnap = MenstruationCompat.ReadVisualSnapshot(pawn);
+            float preg = 0f;
+            var hediffs = pawn.health?.hediffSet?.hediffs;
+            if (hediffs != null)
+            {
+                for (int i = 0; i < hediffs.Count; i++)
+                {
+                    if (hediffs[i] is Hediff_Pregnant hp && hp.Severity > preg) preg = hp.Severity;
+                    else if (hediffs[i] is Hediff_BasePregnancy bp && bp.Severity > preg) preg = bp.Severity;
+                }
+            }
+            float gAssim = LatexAssimilationSystem.GetPortAssimilationProgress(pawn, UnifiedBodyPort.Genitals);
+            Color tint = Color.white;
+            if (gAssim >= 0.99f) tint = new Color(0.82f, 0.62f, 1f, 0.98f);
+            else if (preg > 0.02f) tint = new Color(1f, 0.92f, 0.68f, 0.98f);
+            else if (mSnap.Available && mSnap.IsBleeding) tint = new Color(1f, 0.72f, 0.74f, 0.98f);
+            else if (mSnap.Available && mSnap.TotalCumPercent > 0.05f) tint = Color.Lerp(Color.white, new Color(1f, 0.96f, 0.80f), Mathf.Clamp01(mSnap.TotalCumPercent));
+            GUI.color = tint;
+            GUI.DrawTexture(genitalsZone, AnatomyXRayTextures.DollOrganUterusOvaries);
+            GUI.color = Color.white;
+            DrawOrganWombStrip(pawn, genitalsZone);
+        }
+
+        // 2) 膀胱（女性偏左下 / 男性居中），内置 DBH + 灌注尿液金黄色填充
+        float bw = bodyTorso.width * 0.25f;
+        float bh = bw;
+        float bx = hasVagina ? bodyTorso.center.x - bodyTorso.width * 0.22f : bodyTorso.center.x;
+        float by = hasVagina ? bodyTorso.y + bodyTorso.height * 0.94f : bodyTorso.y + bodyTorso.height * 0.80f;
+        bladderZone = new Rect(bx - bw * 0.5f, by - bh * 0.5f, bw, bh);
+        if (!BodyPortResolver.IsPortPhysicallyPresent(pawn, UnifiedBodyPort.Urethra))
+        {
+            GUI.color = new Color(0.45f, 0.45f, 0.48f, 0.55f);
+            if (AnatomyXRayTextures.DollOrganBladder != null) GUI.DrawTexture(bladderZone, AnatomyXRayTextures.DollOrganBladder);
+            DrawCenteredTag(bladderZone, "×", Color.gray);
+        }
+        else
+        {
+            var bComp = FluidInfusionUtility.TryGet(pawn, FluidInfusionChamber.Bladder);
+            float dbhUrine01 = DubsBadHygieneCompat.GetBladderNeed01(pawn);
+            float total01 = Mathf.Clamp01(dbhUrine01 + (bComp != null ? bComp.TotalAmount : 0f));
+            Color bTint = total01 > 0.02f ? Color.Lerp(Color.white, new Color(1f, 0.86f, 0.42f), Mathf.Clamp01(total01 * 0.9f)) : Color.white;
+            if (LatexAssimilationSystem.GetPortAssimilationProgress(pawn, UnifiedBodyPort.Urethra) >= 0.99f)
+                bTint = Color.Lerp(bTint, new Color(0.80f, 0.60f, 1f), 0.55f);
+            GUI.color = bTint;
+            if (AnatomyXRayTextures.DollOrganBladder != null) GUI.DrawTexture(bladderZone, AnatomyXRayTextures.DollOrganBladder);
+            GUI.color = Color.white;
+            if (CatheterUtility.TryGetActiveCatheter(pawn, out bool vOpen, out _, out _, out BagHangPosition hang) && vOpen && hang != BagHangPosition.None)
+                DrawCenteredTag(bladderZone, hang == BagHangPosition.HighInfuse ? "↑" : "↓", Color.cyan);
+            else if (total01 >= 0.85f)
+                DrawCenteredTag(bladderZone, "!", new Color(0.95f, 0.35f, 0.12f));
+        }
+
+        // 3) 直肠（右下骨盆区）
+        float rw = bodyTorso.width * 0.21f;
+        float rh = rw * 1.48f;
+        float rx = bodyTorso.center.x + bodyTorso.width * 0.24f;
+        float ry = hasVagina ? bodyTorso.y + bodyTorso.height * 0.94f : bodyTorso.y + bodyTorso.height * 0.86f;
+        anusZone = new Rect(rx - rw * 0.5f, ry - rh * 0.5f, rw, rh);
+        if (!BodyPortResolver.IsPortPhysicallyPresent(pawn, UnifiedBodyPort.Anus))
+        {
+            GUI.color = new Color(0.45f, 0.45f, 0.48f, 0.55f);
+            if (AnatomyXRayTextures.DollOrganRectum != null) GUI.DrawTexture(anusZone, AnatomyXRayTextures.DollOrganRectum);
+            DrawCenteredTag(anusZone, "×", Color.gray);
+        }
+        else
+        {
+            var rComp = FluidInfusionUtility.TryGet(pawn, FluidInfusionChamber.Anus);
+            bool sealedPlug = FluidInfusionUtility.IsChamberSealed(pawn, FluidInfusionChamber.Anus);
+            float rFill = rComp != null ? Mathf.Clamp01(rComp.TotalAmount) : 0f;
+            Color rTint = rFill > 0.02f ? Color.Lerp(Color.white, new Color(0.84f, 0.72f, 0.98f), rFill * 0.85f) : Color.white;
+            if (LatexAssimilationSystem.GetPortAssimilationProgress(pawn, UnifiedBodyPort.Anus) >= 0.99f)
+                rTint = Color.Lerp(rTint, new Color(0.76f, 0.54f, 1f), 0.55f);
+            GUI.color = rTint;
+            if (AnatomyXRayTextures.DollOrganRectum != null) GUI.DrawTexture(anusZone, AnatomyXRayTextures.DollOrganRectum);
+            GUI.color = Color.white;
+            if (sealedPlug)
+                DrawCenteredTag(anusZone, "●", ColStatusLocked);
+        }
+
+        // 4) 睾丸 / 前列腺（男性或扶她）
+        if (hasPenis && AnatomyXRayTextures.DollOrganTestes != null)
+        {
+            float tw = bodyTorso.width * 0.44f;
+            float th = tw * 0.66f;
+            float ty = hasVagina ? bodyTorso.y + bodyTorso.height * 1.05f : bodyTorso.y + bodyTorso.height * 0.96f;
+            Rect tRect = new(bodyTorso.center.x - tw * 0.5f, ty - th * 0.5f, tw, th);
+            GUI.color = GenitalStateSync.IsVasectomized(pawn) ? new Color(1f, 0.84f, 0.84f, 0.96f) : Color.white;
+            GUI.DrawTexture(tRect, AnatomyXRayTextures.DollOrganTestes);
+            if (GenitalStateSync.IsVasectomized(pawn))
+                Widgets.DrawBoxSolid(new Rect(tRect.center.x - 10f, tRect.y + tRect.height * 0.25f, 20f, 2.5f), ColStatusLocked);
+            GUI.color = Color.white;
+            if (!hasVagina) genitalsZone = tRect;
+        }
     }
 
     static void DrawOrganBreastCapsule(Pawn pawn, CompMilkCumMilkable milk, Rect rect, bool isLeft)
@@ -427,14 +563,44 @@ static class NiceHealthTabDollOverlay
             return;
         }
         var comp = FluidInfusionUtility.TryGet(pawn, FluidInfusionChamber.Bladder);
+        float dbhUrine01 = DubsBadHygieneCompat.GetBladderNeed01(pawn);
+        float infused01 = comp != null ? comp.TotalAmount : 0f;
+        float total01 = Mathf.Clamp01(dbhUrine01 + infused01);
         float capMl = Mathf.Max(1f, FluidInfusionUtility.GetChamberCapacityMl(pawn, FluidInfusionChamber.Bladder));
         bool hasCath = CatheterUtility.TryGetActiveCatheter(pawn, out bool vOpen, out bool cLocked, out _, out BagHangPosition hang);
         float assim = LatexAssimilationSystem.GetPortAssimilationProgress(pawn, UnifiedBodyPort.Urethra);
 
-        if ((comp == null || comp.TotalAmount <= 0.001f) && !hasCath && assim < 0.01f) return;
+        if (total01 <= 0.005f && !hasCath && assim < 0.01f) return;
 
         Widgets.DrawBoxSolid(rect, new Color(0.06f, 0.08f, 0.12f, 0.72f));
-        DrawChamberVerticalSegments(rect, comp);
+        float availH = Mathf.Max(0f, rect.height - 2f);
+        float curY = rect.yMax - 1f;
+        var bladderLayers = new List<(float frac, Color col, float density, bool isSelf, int srcId)>(8);
+        if (dbhUrine01 > 0.005f)
+            bladderLayers.Add((dbhUrine01, UiFlowLayout.FluidUrineColor, FluidStratificationMath.GetDensityGPerMl(FluidStratumKind.Urine), true, pawn.thingIDNumber));
+        if (comp?.entries != null)
+        {
+            for (int i = 0; i < comp.entries.Count; i++)
+            {
+                var e = comp.entries[i];
+                if (e == null || e.amount <= 0.0001f) continue;
+                bool isSelf = e.sourceProducer == null || e.sourceProducer == pawn;
+                int srcId = e.sourceProducer != null ? e.sourceProducer.thingIDNumber : pawn.thingIDNumber;
+                Color col = FluidAccessSnapshot.FluidColor(e.kind, e.sourceProducer);
+                if (!isSelf) col = FluidAccessSnapshot.ApplyDonorColorShift(col, srcId);
+                bladderLayers.Add((e.amount, col, FluidStratificationMath.GetDensityGPerMl(FluidAccessSnapshot.ToStratumKind(e.kind, false)), isSelf, srcId));
+            }
+        }
+        bladderLayers.Sort((a, b) => FluidStratificationMath.CompareBottomToTop(a.density, a.isSelf, a.srcId, b.density, b.isSelf, b.srcId));
+        for (int i = 0; i < bladderLayers.Count; i++)
+        {
+            var layer = bladderLayers[i];
+            float segH = Mathf.Clamp01(layer.frac) * availH;
+            curY -= segH;
+            if (curY < rect.y + 1f) { segH -= (rect.y + 1f) - curY; curY = rect.y + 1f; }
+            if (segH > 0.4f)
+                Widgets.DrawBoxSolid(new Rect(rect.x + 1f, curY, rect.width - 2f, segH), layer.col);
+        }
         Color border = cLocked ? ColStatusLocked
             : (assim >= 0.99f ? ColStatusRemote : new Color(0.55f, 0.85f, 0.98f, 0.85f));
         GUI.color = border;
@@ -446,7 +612,7 @@ static class NiceHealthTabDollOverlay
             string arrow = hang == BagHangPosition.HighInfuse ? "↑" : "↓";
             DrawCenteredTag(rect, arrow, Color.cyan);
         }
-        else if (capMl > 0f && comp != null && comp.TotalAmount >= 0.85f)
+        else if (capMl > 0f && total01 >= 0.85f)
         {
             DrawCenteredTag(rect, "!", Color.yellow);
         }
@@ -483,10 +649,10 @@ static class NiceHealthTabDollOverlay
         GUI.color = Color.white;
     }
 
-    static void DrawChamberVerticalSegments(Rect rect, HediffComp_FluidInfusion comp)
+    static void DrawChamberVerticalSegments(Rect rect, HediffComp_FluidInfusion comp, float startY = -1f)
     {
         if (comp?.entries == null || comp.entries.Count == 0) return;
-        float y = rect.yMax - 1f;
+        float y = startY > 0f ? startY : rect.yMax - 1f;
         float availH = Mathf.Max(0f, rect.height - 2f);
         for (int i = 0; i < comp.entries.Count; i++)
         {
@@ -616,7 +782,10 @@ static class NiceHealthTabDollOverlay
         sb.Append(titleKey.Translate());
         var comp = FluidInfusionUtility.TryGet(pawn, chamber);
         float capMl = FluidInfusionUtility.GetChamberCapacityMl(pawn, chamber);
-        float occMl = (comp != null ? Mathf.Clamp01(comp.TotalAmount) : 0f) * capMl;
+        float baseFrac = comp != null ? comp.TotalAmount : 0f;
+        if (chamber == FluidInfusionChamber.Bladder)
+            baseFrac += DubsBadHygieneCompat.GetBladderNeed01(pawn);
+        float occMl = Mathf.Clamp01(baseFrac) * capMl;
         if (capMl > 0f)
             sb.Append($": {occMl:0}/{capMl:0} mL");
         if (chamber == FluidInfusionChamber.Bladder && CatheterUtility.TryGetActiveCatheter(pawn, out bool vOpen, out _, out _, out BagHangPosition hang))
@@ -673,10 +842,10 @@ static class NiceHealthTabDollOverlay
     }
 
     static Rect UpperChest(Rect torso) =>
-        new(torso.x + torso.width * 0.1f, torso.y + torso.height * 0.06f, torso.width * 0.8f, torso.height * 0.4f);
+        new(torso.x + torso.width * 0.06f, torso.y + torso.height * 0.08f, torso.width * 0.88f, torso.height * 0.40f);
 
     static Rect PelvisBand(Rect torso) =>
-        new(torso.x + torso.width * 0.16f, torso.y + torso.height * 0.5f, torso.width * 0.68f, torso.height * 0.34f);
+        new(torso.x + torso.width * 0.12f, torso.y + torso.height * 0.72f, torso.width * 0.76f, torso.height * 0.30f);
 
     static void DrawWet(Rect r, float alpha, Color tint)
     {
@@ -725,14 +894,124 @@ static class NiceHealthTabDollOverlay
         GUI.DrawTexture(r, tex, ScaleMode.StretchToFill);
     }
 
-    static void DrawOuterBreastCup(Rect chest, bool isLeft, Pawn pawn)
+    static void DrawOuterBodyDetails(Rect bodyTorso, Pawn pawn)
     {
-        if (pawn.HasRealBreastLeafParts() && pawn.IsBreastSideMissing(isLeft)) return;
-        float cx = isLeft ? chest.x + chest.width * 0.66f : chest.x + chest.width * 0.34f;
-        float cy = chest.y + chest.height * 0.44f;
-        float sz = Mathf.Clamp(chest.width * 0.30f, 16f, 34f);
-        GUI.color = new Color(1f, 1f, 1f, 0.85f);
-        GUI.DrawTexture(new Rect(cx - sz * 0.5f, cy - sz * 0.5f, sz, sz), AnatomyXRayTextures.DollBreastCup);
+        AnatomyXRayTextures.EnsureInitialized();
+        bool realLeaf = pawn.HasRealBreastLeafParts();
+        bool isFemale = pawn.gender == Gender.Female;
+
+        // 1) 胸部柔和下胸弧 & 乳头（基于真实可见躯干坐标）
+        float maxBreastSev = 0f;
+        var breasts = pawn.GetBreastList();
+        if (breasts != null)
+        {
+            for (int i = 0; i < breasts.Count; i++)
+            {
+                if (breasts[i] != null && breasts[i].Severity > maxBreastSev)
+                    maxBreastSev = breasts[i].Severity;
+            }
+        }
+        bool showBreastCurve = (isFemale || maxBreastSev >= 0.25f) && AnatomyXRayTextures.DollBreastCurve != null;
+        float bustY = bodyTorso.y + bodyTorso.height * 0.265f;
+        float halfSpan = bodyTorso.width * 0.235f;
+        float curveSz = Mathf.Clamp(Mathf.Lerp(0.24f, 0.44f, Mathf.Clamp01(maxBreastSev)) * bodyTorso.width, 16f, 44f);
+        bool lactating = pawn.IsLactating();
+        float nipBaseSz = showBreastCurve ? (lactating ? 7.5f : 6f) : 4.5f;
+
+        for (int s = 0; s < 2; s++)
+        {
+            bool isLeft = s == 1; // 屏幕右侧 = 解剖左乳
+            if (realLeaf && pawn.IsBreastSideMissing(isLeft)) continue;
+            float cx = isLeft ? bodyTorso.center.x + halfSpan : bodyTorso.center.x - halfSpan;
+            if (showBreastCurve)
+            {
+                float curveAlpha = Mathf.Lerp(0.35f, 0.90f, Mathf.Clamp01(maxBreastSev + (isFemale ? 0.22f : 0f)));
+                GUI.color = new Color(1f, 1f, 1f, curveAlpha);
+                GUI.DrawTexture(new Rect(cx - curveSz * 0.5f, bustY - curveSz * 0.26f, curveSz, curveSz), AnatomyXRayTextures.DollBreastCurve);
+            }
+            if ((!realLeaf || !pawn.IsNippleSideMissing(isLeft)) && AnatomyXRayTextures.DollNipple != null)
+            {
+                GUI.color = lactating ? new Color(1f, 0.86f, 0.86f, 0.96f) : new Color(0.95f, 0.85f, 0.82f, 0.88f);
+                GUI.DrawTexture(new Rect(cx - nipBaseSz * 0.5f, bustY - nipBaseSz * 0.5f, nipBaseSz, nipBaseSz), AnatomyXRayTextures.DollNipple);
+            }
+        }
+        GUI.color = Color.white;
+
+        // 2) 孕肚 / 精液膨胀腹部弧线
+        float belly01 = 0f;
+        var hediffs = pawn.health?.hediffSet?.hediffs;
+        if (hediffs != null)
+        {
+            for (int i = 0; i < hediffs.Count; i++)
+            {
+                Hediff h = hediffs[i];
+                if (h is Hediff_Pregnant hp && hp.Severity > belly01) belly01 = hp.Severity;
+                else if (h is Hediff_BasePregnancy bp && bp.Severity > belly01) belly01 = bp.Severity;
+            }
+        }
+        if (Cumpilation.DefOfs.Cumpilation_Cumflation != null)
+        {
+            float cumf = pawn.health?.hediffSet?.GetFirstHediffOfDef(Cumpilation.DefOfs.Cumpilation_Cumflation)?.Severity ?? 0f;
+            belly01 = Mathf.Max(belly01, cumf * 0.85f);
+        }
+        var wombInf = FluidInfusionUtility.TryGet(pawn, FluidInfusionChamber.Womb);
+        if (wombInf != null && wombInf.TotalAmount > 0.05f)
+            belly01 = Mathf.Max(belly01, Mathf.Clamp01(wombInf.TotalAmount) * 0.85f);
+        if (belly01 >= 0.22f && AnatomyXRayTextures.DollSwollenBelly != null)
+        {
+            float bw = bodyTorso.width * Mathf.Lerp(0.54f, 0.86f, Mathf.Clamp01(belly01));
+            float bh = bw * 0.66f;
+            float by = bodyTorso.y + bodyTorso.height * 0.64f - bh * 0.5f;
+            GUI.color = new Color(1f, 1f, 1f, Mathf.Lerp(0.45f, 0.92f, Mathf.Clamp01(belly01)));
+            GUI.DrawTexture(new Rect(bodyTorso.center.x - bw * 0.5f, by, bw, bh), AnatomyXRayTextures.DollSwollenBelly);
+            GUI.color = Color.white;
+        }
+
+        // 3) 外生殖器（外阴 / 阴茎 + 睾丸）
+        bool hasVagina = false, hasPenis = false;
+        try
+        {
+            hasVagina = Genital_Helper.has_vagina(pawn);
+            hasPenis = Genital_Helper.has_penis_fertile(pawn) || Genital_Helper.has_penis_infertile(pawn);
+        }
+        catch { }
+
+        if (hasVagina && AnatomyXRayTextures.DollVulva != null)
+        {
+            float vw = bodyTorso.width * 0.26f;
+            float vy = bodyTorso.yMax - bodyTorso.height * 0.02f - vw * 0.55f;
+            GUI.color = new Color(1f, 1f, 1f, 0.90f);
+            GUI.DrawTexture(new Rect(bodyTorso.center.x - vw * 0.5f, vy, vw, vw), AnatomyXRayTextures.DollVulva);
+        }
+
+        if (hasPenis && AnatomyXRayTextures.DollPenis != null)
+        {
+            float maxPenisSev = 0.5f;
+            var allParts = Genital_Helper.get_AllPartsHediffList(pawn);
+            if (allParts != null)
+            {
+                for (int i = 0; i < allParts.Count; i++)
+                {
+                    Hediff h = allParts[i];
+                    if (h != null && Genital_Helper.is_penis(h) && h.Severity > maxPenisSev)
+                        maxPenisSev = h.Severity;
+                }
+            }
+            float pw = bodyTorso.width * Mathf.Lerp(0.20f, 0.36f, Mathf.Clamp01(maxPenisSev));
+            float ph = pw * 1.48f;
+            float baseY = bodyTorso.yMax + bodyTorso.height * 0.02f;
+            bool drawTestes = true;
+            try { drawTestes = Genital_Helper.has_male_bits(pawn) || Genital_Helper.has_penis_fertile(pawn); } catch { }
+            if (drawTestes && AnatomyXRayTextures.DollTestes != null)
+            {
+                float tw = pw * 1.05f;
+                float th = tw * 0.68f;
+                GUI.color = new Color(1f, 1f, 1f, 0.92f);
+                GUI.DrawTexture(new Rect(bodyTorso.center.x - tw * 0.5f, baseY - th * 0.45f, tw, th), AnatomyXRayTextures.DollTestes);
+            }
+            GUI.color = new Color(1f, 1f, 1f, 0.96f);
+            GUI.DrawTexture(new Rect(bodyTorso.center.x - pw * 0.5f, baseY - ph * 0.25f, pw, ph), AnatomyXRayTextures.DollPenis);
+        }
         GUI.color = Color.white;
     }
 
@@ -772,11 +1051,7 @@ static class NiceHealthTabDollOverlay
             try
             {
                 Text.Font = GameFont.Tiny;
-                Rect wlBtn = new(dollRect.x + 4f, dollRect.y + 42f, 46f, 18f);
-                if (Widgets.ButtonText(wlBtn, "MilkCum.NhtOpenWhitelistBtn".Translate()))
-                    Window_ProducerRestrictions.OpenFocused(pawn, FluidAccessPartFocus.All);
-
-                DrawTaijiMedallionIfRelevant(new Rect(dollRect.x + 10f, dollRect.y + 64f, 34f, 34f), pawn);
+                DrawTaijiMedallionIfRelevant(new Rect(dollRect.x + 6f, dollRect.y + 62f, 32f, 32f), pawn);
 
                 float thumbSz = 42f;
                 float tx = dollRect.xMax - thumbSz - 4f;
@@ -928,7 +1203,11 @@ static class NiceHealthTabDollOverlay
             if (AnatomyXRayTextures.TaijiMedallion != null)
             {
                 float angle = Mathf.Repeat(Time.realtimeSinceStartup * (zone == YinYangZone.Equilibrium ? 28f : 12f), 360f);
-                GUIUtility.RotateAroundPivot(angle, rect.center);
+                Vector2 pivot = rect.center;
+                GUI.matrix = prevMatrix
+                    * Matrix4x4.Translate(new Vector3(pivot.x, pivot.y, 0f))
+                    * Matrix4x4.Rotate(Quaternion.Euler(0f, 0f, angle))
+                    * Matrix4x4.Translate(new Vector3(-pivot.x, -pivot.y, 0f));
                 GUI.color = Color.white;
                 GUI.DrawTexture(rect, AnatomyXRayTextures.TaijiMedallion);
             }

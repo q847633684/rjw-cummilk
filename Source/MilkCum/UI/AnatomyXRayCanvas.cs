@@ -34,7 +34,27 @@ internal static class AnatomyXRayCanvas
 
     static readonly StringBuilder TipSb = new(256);
     static readonly List<BreastPoolEntry> CompactScratch = new(8);
+    static readonly Dictionary<(int pawnId, int channel), FluidFlowChannelState> FlowStates = new();
     static bool _pelvisPreferMale;
+
+    static sbyte SampleFlow(Pawn pawn, int channel, float currentMl, out float intensity01)
+    {
+        intensity01 = 0f;
+        if (pawn == null) return 0;
+        if (FlowStates.Count > 128) FlowStates.Clear();
+        var key = (pawn.thingIDNumber, channel);
+        FlowStates.TryGetValue(key, out FluidFlowChannelState st);
+        sbyte dir = FluidFlowDeltaMath.UpdateFlow(ref st, currentMl, Time.realtimeSinceStartup, holdSeconds: 2.2f, minDeltaMl: 0.04f);
+        FlowStates[key] = st;
+        intensity01 = st.Intensity01;
+        return dir;
+    }
+
+    static sbyte PeekFlowDirection(Pawn pawn, int channel)
+    {
+        if (pawn == null) return 0;
+        return FlowStates.TryGetValue((pawn.thingIDNumber, channel), out FluidFlowChannelState st) ? st.Direction : (sbyte)0;
+    }
 
     // ─── 全窗入口：左右双乳 X 光 ─────────────────────────────────────────
     public static void DrawMammaryXRay(
@@ -98,9 +118,9 @@ internal static class AnatomyXRayCanvas
 
         float sz = Mathf.Min(rect.width - 4f, rect.height - 20f);
         Rect art = new(rect.center.x - sz * 0.5f, rect.y + 2f, sz, sz);
-        DrawRealMammaryArtwork(art, isLeft, missingBreast, missingNipple, hasMastitis, pumping, stretchFill01,
+        DrawRealMammaryArtwork(art, pawn, isLeft, missingBreast, missingNipple, hasMastitis, pumping, stretchFill01,
             baseCapMl > 0.01f ? Mathf.Clamp01(baseCapMl / Mathf.Max(baseCapMl, stretchCapMl, 1f)) : 0f,
-            assim, milkTint);
+            assim, milkTint, hindmilkRatio: 0.45f, letdownMult: 1f, overflowLeak: 0f, sizeScale: 1f, engorged: false, liveTotalMl: fullMl + baseCapMl * 0.5f, cupLabel: null);
 
         Text.Font = GameFont.Tiny;
         Text.Anchor = TextAnchor.MiddleCenter;
@@ -125,9 +145,10 @@ internal static class AnatomyXRayCanvas
             pawn, isLeft ? UnifiedBodyPort.LeftBreast : UnifiedBodyPort.RightBreast);
 
         float fullMl = 0f, baseCapMl = 0f, stretchCapMl = 0f, otherCapMl = 0f;
+        float tissueMl = 0f, weightG = 0f, adaptMult = 1f, weanRatio = 1f, letdownMult = 1f, overflowLeak = 0f, hindRatioSum = 0f;
         bool hasMastitis = false;
         int pairCount = 0;
-        string milkLabel = null, milkDefName = null, otherMilkDefName = null;
+        string milkLabel = null, milkDefName = null, otherMilkDefName = null, cupLabel = null;
         Color milkTint = Color.white;
 
         if (snap?.BreastSides != null)
@@ -146,7 +167,15 @@ internal static class AnatomyXRayCanvas
                 fullMl += side.FullnessMl;
                 baseCapMl += side.BaseCapMl;
                 stretchCapMl += side.StretchCapMl;
+                tissueMl += side.SingleTissueMl;
+                weightG += side.CurrentWeightGrams;
+                adaptMult = Mathf.Max(adaptMult, side.AdaptationMult);
+                weanRatio = Mathf.Min(weanRatio, side.WeaningFlowRatio);
+                letdownMult = Mathf.Max(letdownMult, side.LetdownMult);
+                overflowLeak += side.OverflowLeak;
+                hindRatioSum += side.HindmilkRatio;
                 if (side.HasMastitis) hasMastitis = true;
+                if (string.IsNullOrEmpty(cupLabel) && !string.IsNullOrEmpty(side.CurrentCup)) cupLabel = side.CurrentCup;
                 if (string.IsNullOrEmpty(milkLabel) && !string.IsNullOrEmpty(side.MilkLabel))
                     milkLabel = side.MilkLabel;
                 if (string.IsNullOrEmpty(milkDefName) && !string.IsNullOrEmpty(side.MilkDefName))
@@ -158,6 +187,7 @@ internal static class AnatomyXRayCanvas
             }
         }
 
+        float hindRatio = pairCount > 0 ? Mathf.Clamp01(hindRatioSum / pairCount) : 0.45f;
         bool isDualColor = !string.IsNullOrEmpty(milkDefName)
             && !string.IsNullOrEmpty(otherMilkDefName)
             && !string.Equals(milkDefName, otherMilkDefName, StringComparison.Ordinal);
@@ -168,6 +198,10 @@ internal static class AnatomyXRayCanvas
         float comfortFrac = lactating && stretchCapMl > baseCapMl * 1.05f ? Mathf.Clamp01(baseCapMl / Mathf.Max(1f, stretchCapMl)) : 0f;
         bool engorged = comfortRatio > 1.02f;
         bool pumpingActive = IsBreastPumpActive(pawn, missingBreast, missingNipple, lactating);
+
+        // 胸壁比例保持锁定，仅在弹性胀满时微胀 1.00..1.03；真实大小变化由 10 档罩杯真图 (B..L) 呈现
+        float liveTotalMl = tissueMl + fullMl;
+        float sizeScale = engorged ? Mathf.Clamp(1.0f + (comfortRatio - 1f) * 0.06f, 1.0f, 1.03f) : 1.0f;
 
         Color borderCol = hasMastitis ? ColMastitis
             : (assim >= 0.99f ? ColLatexGlow
@@ -180,14 +214,15 @@ internal static class AnatomyXRayCanvas
         {
             UiFlowLayout.DrawBox(card, AnatomyXRayTextures.ColCardBg, borderCol);
 
-            // 顶部标题与读数
+            // 顶部标题与读数（含实时罩杯、重量、储奶量与饱和度）
             Rect headRect = new(card.x + 10f, card.y + 6f, card.width - 20f, 34f);
             Text.Font = GameFont.Small;
             Text.Anchor = TextAnchor.UpperLeft;
             GUI.color = UiFlowLayout.ColBreastTitle;
             string sideTitle = (isLeft ? "MilkCum.PoolLeftBreast" : "MilkCum.PoolRightBreast").Translate();
             if (pairCount > 1) sideTitle += $" ×{pairCount}";
-            Widgets.Label(new Rect(headRect.x, headRect.y, headRect.width * 0.55f, 20f), sideTitle);
+            if (!missingBreast && !string.IsNullOrEmpty(cupLabel)) sideTitle += $" {cupLabel}";
+            Widgets.Label(new Rect(headRect.x, headRect.y, headRect.width * 0.56f, 20f), sideTitle);
 
             Text.Font = GameFont.Tiny;
             Text.Anchor = TextAnchor.UpperRight;
@@ -195,30 +230,37 @@ internal static class AnatomyXRayCanvas
             string metricTxt = missingBreast
                 ? "MilkCum.XRayMissing".Translate().ToString()
                 : (lactating
-                    ? $"{fullMl:0} / {baseCapMl:0} mL ({comfortRatio:P0})"
+                    ? $"{fullMl:0}/{baseCapMl:0} mL ({comfortRatio:P0})"
                     : "MilkCum.FluidAccessNotLactating".Translate().ToString());
             Widgets.Label(new Rect(headRect.x, headRect.y + 2f, headRect.width, 18f), metricTxt);
 
-            if (!string.IsNullOrEmpty(milkLabel) && !missingBreast)
+            if (!missingBreast)
             {
                 Text.Anchor = TextAnchor.UpperLeft;
                 GUI.color = UiFlowLayout.DetailKey;
-                Widgets.Label(new Rect(headRect.x, headRect.y + 18f, headRect.width, 16f), milkLabel);
+                string sub = !string.IsNullOrEmpty(milkLabel) ? milkLabel : "";
+                if (weightG > 1f) sub = string.IsNullOrEmpty(sub) ? $"{weightG:0} g" : $"{sub} · {weightG:0} g";
+                if (lactating) sub += (string.IsNullOrEmpty(sub) ? "" : " · ") + $"前{Mathf.RoundToInt((1f - hindRatio) * 100f)}/后{Mathf.RoundToInt(hindRatio * 100f)}%";
+                Widgets.Label(new Rect(headRect.x, headRect.y + 18f, headRect.width, 16f), sub);
             }
 
             float artAvail = Mathf.Min(card.width - 16f, card.height - 68f);
-            Rect artRect = new(
-                card.center.x - artAvail * 0.5f,
-                card.y + 38f + (card.height - 66f - artAvail) * 0.5f,
-                artAvail,
-                artAvail);
+            float scaledSz = artAvail * sizeScale;
+            float baseX = isLeft ? card.x + 12f : card.xMax - 12f - scaledSz;
+            float baseY = card.y + 38f + (card.height - 66f - scaledSz) * 0.5f;
+            Rect artRect = new(baseX, baseY, scaledSz, scaledSz);
 
-            DrawRealMammaryArtwork(artRect, isLeft, missingBreast, missingNipple, hasMastitis,
-                pumpingActive, stretchFill01, comfortFrac, assim, milkTint);
+            DrawRealMammaryArtwork(artRect, pawn, isLeft, missingBreast, missingNipple, hasMastitis,
+                pumpingActive, stretchFill01, comfortFrac, assim, milkTint, hindRatio, letdownMult, overflowLeak, sizeScale, engorged, liveTotalMl, cupLabel);
 
-            // 底部徽章
+            // 底部全方位乳池徽章
             var flow = UiFlowLayout.FlowCursor.Init(new Rect(card.x + 8f, card.yMax - 24f, card.width - 16f, 20f), 18f, 4f, 2f);
             if (hasMastitis) flow.Pill("MilkCum.UiAlertMastitis".Translate(), UiFlowLayout.DetailRed);
+            if (engorged) flow.Pill("撑大", UiFlowLayout.DetailOrange);
+            if (letdownMult > 1.05f) flow.Pill($"喷乳 {letdownMult:0.0}×", UiFlowLayout.DetailGold);
+            if (overflowLeak > 0.0005f) flow.Pill("溢奶", UiFlowLayout.DetailGold);
+            if (adaptMult > 1.05f) flow.Pill($"适应 +{Mathf.RoundToInt((adaptMult - 1f) * 100f)}%", UiFlowLayout.DetailGreen);
+            if (weanRatio < 0.95f && lactating) flow.Pill($"回乳 {Mathf.RoundToInt(weanRatio * 100f)}%", UiFlowLayout.DetailOrange);
             if (isDualColor) flow.Pill("MilkCum.XRayDualColorMilk".Translate(), UiFlowLayout.DetailGold);
             if (isDominant) flow.Pill("MilkCum.XRayDominantSide".Translate(), UiFlowLayout.DetailBlue);
             if (missingNipple) flow.Pill("MilkCum.XRayNippleSealed".Translate(), UiFlowLayout.DetailOrange);
@@ -236,11 +278,18 @@ internal static class AnatomyXRayCanvas
 
         TipSb.Clear();
         TipSb.Append((isLeft ? "MilkCum.PoolLeftBreast" : "MilkCum.PoolRightBreast").Translate());
+        if (!string.IsNullOrEmpty(cupLabel)) TipSb.Append($" · {cupLabel}");
+        if (weightG > 1f) TipSb.Append($" · {weightG:0} g");
         if (missingBreast) TipSb.AppendLine().Append("MilkCum.NhtTipMissing".Translate());
         else if (lactating)
         {
-            TipSb.AppendLine().Append($"{fullMl:0.0} / {baseCapMl:0.0} mL ({comfortRatio:P0})");
-            if (stretchCapMl > baseCapMl * 1.02f) TipSb.AppendLine().Append($"Max: {stretchCapMl:0.0} mL");
+            TipSb.AppendLine().Append($"奶量: {fullMl:0.0} / {baseCapMl:0.0} mL ({comfortRatio:P0})");
+            if (stretchCapMl > baseCapMl * 1.02f) TipSb.AppendLine().Append($"弹性撑大上限: {stretchCapMl:0.0} mL");
+            TipSb.AppendLine().Append($"前奶 {Mathf.RoundToInt((1f - hindRatio) * 100f)}% / 后奶 {Mathf.RoundToInt(hindRatio * 100f)}%");
+            if (adaptMult > 1.01f) TipSb.AppendLine().Append($"泌乳适应扩容: {adaptMult:P0}");
+            if (weanRatio < 0.99f) TipSb.AppendLine().Append($"回乳流速: {weanRatio:P0}");
+            if (letdownMult > 1.01f) TipSb.AppendLine().Append($"喷乳反射: {letdownMult:0.00}×");
+            if (overflowLeak > 0.0005f) TipSb.AppendLine().Append("状态: 正在溢奶");
             if (missingNipple) TipSb.AppendLine().Append("MilkCum.NhtTipNippleMissing".Translate());
             if (hasMastitis) TipSb.AppendLine().Append("MilkCum.NhtTipMastitis".Translate());
         }
@@ -248,8 +297,52 @@ internal static class AnatomyXRayCanvas
         TooltipHandler.TipRegion(card, TipSb.ToString());
     }
 
+    readonly struct MammaryCupSpec
+    {
+        public readonly float G0, G1, G2, G3, ApexU, ApexV;
+        public MammaryCupSpec(float g0, float g1, float g2, float g3, float au, float av)
+        { G0 = g0; G1 = g1; G2 = g2; G3 = g3; ApexU = au; ApexV = av; }
+    }
+
+    // 与 scratch/xray_uv_table.json 像素校准完全一致（B, C, D, F, G, H, I, J, K, L）
+    static readonly MammaryCupSpec[] CupSpecs =
+    {
+        new(0.389f, 0.238f, 0.715f, 0.840f, 0.730f, 0.547f), // B
+        new(0.389f, 0.238f, 0.717f, 0.840f, 0.732f, 0.547f), // C
+        new(0.389f, 0.238f, 0.730f, 0.840f, 0.746f, 0.549f), // D
+        new(0.389f, 0.238f, 0.775f, 0.840f, 0.791f, 0.564f), // F
+        new(0.389f, 0.238f, 0.836f, 0.840f, 0.852f, 0.641f), // G
+        new(0.389f, 0.238f, 0.795f, 0.840f, 0.811f, 0.582f), // H
+        new(0.389f, 0.238f, 0.803f, 0.840f, 0.818f, 0.607f), // I
+        new(0.389f, 0.238f, 0.787f, 0.840f, 0.803f, 0.611f), // J
+        new(0.389f, 0.238f, 0.770f, 0.840f, 0.785f, 0.582f), // K
+        new(0.389f, 0.238f, 0.781f, 0.840f, 0.797f, 0.568f), // L
+    };
+
+    static int ResolveMammaryCupIndex(string cupLabel, float liveTotalMl, bool engorged)
+    {
+        if (!string.IsNullOrEmpty(cupLabel))
+        {
+            char ch = char.ToUpperInvariant(cupLabel[0]);
+            if (ch == 'A' || ch == 'B') return 0;
+            if (ch == 'C') return 1;
+            if (ch == 'D') return 2;
+            if (ch == 'E' || ch == 'F') return 3;
+            if (ch == 'G') return 4;
+            if (ch == 'H') return 5;
+            if (ch == 'I') return 6;
+            if (ch == 'J') return 7;
+            if (ch == 'K') return 8;
+            if (ch >= 'L') return 9;
+        }
+        int idx = Mathf.Clamp(Mathf.FloorToInt(liveTotalMl / 140f), 0, 9);
+        if (engorged && idx < 9) idx++;
+        return idx;
+    }
+
     static void DrawRealMammaryArtwork(
         Rect artRect,
+        Pawn pawn,
         bool isLeft,
         bool missingBreast,
         bool missingNipple,
@@ -258,9 +351,18 @@ internal static class AnatomyXRayCanvas
         float stretchFill01,
         float comfortFrac,
         float assim,
-        Color milkTint)
+        Color milkTint,
+        float hindmilkRatio,
+        float letdownMult,
+        float overflowLeak,
+        float sizeScale,
+        bool engorged,
+        float liveTotalMl,
+        string cupLabel)
     {
-        Texture2D realTex = isLeft ? AnatomyXRayTextures.RealMammaryCutoutL : AnatomyXRayTextures.RealMammaryCutoutR;
+        int cupIdx = ResolveMammaryCupIndex(cupLabel, liveTotalMl, engorged);
+        Texture2D realTex = AnatomyXRayTextures.GetRealMammaryCup(cupIdx, isLeft);
+        MammaryCupSpec spec = CupSpecs[cupIdx];
         float pulse = 0.5f + 0.5f * Mathf.Sin(Time.realtimeSinceStartup * 3.4f + (isLeft ? 1.2f : 0f));
 
         if (missingBreast)
@@ -274,26 +376,16 @@ internal static class AnatomyXRayCanvas
             return;
         }
 
-        // 腺泡腔体坐标（与 XRay_Mammary_Cutout_L.png 像素校准一致；右乳水平镜像）
+        // 腺泡腔体坐标（按 10 档罩杯真图实测像素校准；右乳水平镜像）
         Rect glandBox = isLeft
-            ? new Rect(artRect.x + artRect.width * 0.39f, artRect.y + artRect.height * 0.31f, artRect.width * 0.39f, artRect.height * 0.45f)
-            : new Rect(artRect.x + artRect.width * 0.22f, artRect.y + artRect.height * 0.31f, artRect.width * 0.39f, artRect.height * 0.45f);
+            ? new Rect(artRect.x + artRect.width * spec.G0, artRect.y + artRect.height * spec.G1, artRect.width * (spec.G2 - spec.G0), artRect.height * (spec.G3 - spec.G1))
+            : new Rect(artRect.x + artRect.width * (1f - spec.G2), artRect.y + artRect.height * spec.G1, artRect.width * (spec.G2 - spec.G0), artRect.height * (spec.G3 - spec.G1));
 
         // 1) 腺体暗底
         Widgets.DrawBoxSolid(glandBox, AnatomyXRayTextures.ColCavityVoid);
 
-        // 2) 动态前后奶分层波形（可叠加双色鸳鸯乳染色）
-        if (stretchFill01 > 0.005f)
-        {
-            Color foreCol = ColForemilk;
-            Color hindCol = ColHindmilk;
-            if (Mathf.Abs(milkTint.r - 1f) + Mathf.Abs(milkTint.g - 1f) + Mathf.Abs(milkTint.b - 1f) > 0.15f)
-            {
-                foreCol = Color.Lerp(ColForemilk, milkTint, 0.45f);
-                hindCol = Color.Lerp(ColHindmilk, milkTint, 0.30f);
-            }
-            DrawFluidWaveFill(glandBox, stretchFill01, hindCol, foreCol, boundary01: 0.45f, phaseOffset: isLeft ? 1.7f : 0f);
-        }
+        // 2) 真实前后奶分层乳汁体积渲染（底部金黄浓后奶 + 上层珍珠白前奶，高度严格按实际满度显示）
+        DrawMammaryRealisticMilk(glandBox, isLeft, stretchFill01, hindmilkRatio, milkTint);
 
         // 3) 真实乳腺解剖 PNG 镂空层（务必 Color.white 确保无缝）
         GUI.color = Color.white;
@@ -302,12 +394,20 @@ internal static class AnatomyXRayCanvas
         else
             GUI.DrawTexture(artRect, isLeft ? AnatomyXRayTextures.BreastCutoutLeft : AnatomyXRayTextures.BreastCutoutRight);
 
-        // 4) 舒适容量虚线
+        // 弹性撑大张力暖金光晕
+        if (engorged && AnatomyXRayTextures.SoftGlow != null)
+        {
+            GUI.color = new Color(ColEngorged.r, ColEngorged.g, ColEngorged.b, 0.16f + 0.14f * pulse);
+            GUI.DrawTexture(glandBox.ExpandedBy(8f), AnatomyXRayTextures.SoftGlow);
+        }
+
+        // 4) 舒适容量边缘短刻度（不再横穿整个乳房画黄线）
         if (comfortFrac > 0.05f && comfortFrac < 0.99f)
         {
             float cy = glandBox.yMax - glandBox.height * comfortFrac;
-            GUI.color = new Color(1f, 0.84f, 0.35f, 0.58f);
-            Widgets.DrawLineHorizontal(glandBox.x + glandBox.width * 0.08f, cy, glandBox.width * 0.72f);
+            GUI.color = new Color(1f, 0.84f, 0.35f, 0.72f);
+            Widgets.DrawLineHorizontal(glandBox.x - 4f, cy, 8f);
+            Widgets.DrawLineHorizontal(glandBox.xMax - 4f, cy, 8f);
         }
 
         // 5) 乳腺炎脉冲热斑
@@ -326,10 +426,21 @@ internal static class AnatomyXRayCanvas
             GUI.DrawTexture(glandBox, AnatomyXRayTextures.SoftGlow);
         }
 
-        // 7) 乳头顶点：Option B 缺失闭锁疤痕 or 泵吸液滴
+        // 7) 喷乳反射沿输乳管冲涌 + 乳头顶点设备轮廓（按罩杯精确对齐乳头）
         Vector2 apex = new(
-            artRect.x + artRect.width * (isLeft ? 0.785f : 0.215f),
-            artRect.y + artRect.height * 0.550f);
+            artRect.x + artRect.width * (isLeft ? spec.ApexU : (1f - spec.ApexU)),
+            artRect.y + artRect.height * spec.ApexV);
+
+        if (letdownMult > 1.05f && !missingNipple)
+        {
+            Vector2 pUpper = new(glandBox.x + glandBox.width * (isLeft ? 0.24f : 0.76f), glandBox.y + glandBox.height * 0.24f);
+            Vector2 pMid = new(glandBox.x + glandBox.width * (isLeft ? 0.20f : 0.80f), glandBox.y + glandBox.height * 0.52f);
+            Vector2 pLower = new(glandBox.x + glandBox.width * (isLeft ? 0.26f : 0.74f), glandBox.y + glandBox.height * 0.78f);
+            DrawAnimatedDropletsAlongPath(pUpper, Vector2.Lerp(pUpper, apex, 0.5f), apex, 2, 1.5f, ColHindmilk, reverse: false);
+            DrawAnimatedDropletsAlongPath(pMid, Vector2.Lerp(pMid, apex, 0.5f), apex, 2, 1.7f, ColForemilk, reverse: false);
+            DrawAnimatedDropletsAlongPath(pLower, Vector2.Lerp(pLower, apex, 0.5f), apex, 2, 1.4f, ColHindmilk, reverse: false);
+        }
+
         if (missingNipple)
         {
             GUI.color = new Color(1f, 0.42f, 0.20f, 0.35f + 0.28f * pulse);
@@ -337,11 +448,155 @@ internal static class AnatomyXRayCanvas
             GUI.color = new Color(0.95f, 0.24f, 0.22f, 0.95f);
             Widgets.DrawBoxSolid(new Rect(apex.x - 2f, apex.y - 9f, 4f, 18f), GUI.color);
         }
-        else if (pumpingActive)
+        else
         {
-            Vector2 p1 = new(apex.x + (isLeft ? 14f : -14f), apex.y + 3f);
-            Vector2 p2 = new(apex.x + (isLeft ? 26f : -26f), apex.y + 20f);
-            DrawAnimatedDropletsAlongPath(apex, p1, p2, 4, 1.35f, ColForemilk, reverse: false);
+            DrawMammaryDevices(artRect, apex, isLeft, pawn, pumpingActive, overflowLeak);
+            DrawMammaryFlowEffects(glandBox, apex, isLeft, pawn, stretchFill01, milkTint, pumpingActive, overflowLeak, letdownMult);
+        }
+        GUI.color = Color.white;
+    }
+
+    static void DrawMammaryFlowEffects(
+        Rect glandBox,
+        Vector2 apex,
+        bool isLeft,
+        Pawn pawn,
+        float stretchFill01,
+        Color milkTint,
+        bool pumpingActive,
+        float overflowLeak,
+        float letdownMult)
+    {
+        bool customTint = Mathf.Abs(milkTint.r - 1f) + Mathf.Abs(milkTint.g - 1f) + Mathf.Abs(milkTint.b - 1f) > 0.15f;
+        Color foreCol = customTint ? Color.Lerp(ColForemilk, milkTint, 0.42f) : ColForemilk;
+        Color hindCol = customTint ? Color.Lerp(ColHindmilk, milkTint, 0.30f) : ColHindmilk;
+        string jobName = pawn?.CurJobDef?.defName ?? "";
+        bool milkingJob = jobName.IndexOf("Milk", StringComparison.OrdinalIgnoreCase) >= 0
+            || jobName.IndexOf("Breastfeed", StringComparison.OrdinalIgnoreCase) >= 0
+            || jobName.IndexOf("Suckle", StringComparison.OrdinalIgnoreCase) >= 0;
+
+        float estMl = stretchFill01 * 500f;
+        sbyte flowDir = SampleFlow(pawn, isLeft ? 0 : 1, estMl, out float intensity);
+        bool lactating = pawn != null && pawn.IsLactating();
+
+        // 1) 流入（乳腺腺泡合成蓄乳微滴）：液量增长时高亮，泌乳未满时维持柔和生理微流
+        if (flowDir > 0 || (lactating && stretchFill01 < 0.99f))
+        {
+            float spd = flowDir > 0 ? Mathf.Lerp(0.85f, 1.45f, intensity) : 0.42f;
+            float alpha = flowDir > 0 ? Mathf.Lerp(0.60f, 0.95f, intensity) : 0.32f;
+            Color synCol = new(hindCol.r, hindCol.g, hindCol.b, alpha);
+            Vector2 lobTop = new(glandBox.x + glandBox.width * (isLeft ? 0.10f : 0.90f), glandBox.y + glandBox.height * 0.22f);
+            Vector2 lobBot = new(glandBox.x + glandBox.width * (isLeft ? 0.12f : 0.88f), glandBox.y + glandBox.height * 0.78f);
+            Vector2 poolMid = new(glandBox.center.x, glandBox.yMax - glandBox.height * Mathf.Max(0.18f, stretchFill01 * 0.65f));
+            DrawFlowStream(lobTop, Vector2.Lerp(lobTop, poolMid, 0.4f), poolMid, 2, spd, synCol, 5.5f, reverse: false, withImpactRipple: flowDir > 0);
+            DrawFlowStream(lobBot, Vector2.Lerp(lobBot, poolMid, 0.4f), poolMid, 2, spd * 0.9f, synCol, 5.5f, reverse: false, withImpactRipple: false);
+        }
+
+        // 2) 流出（挤奶/吸乳泵/亲喂/溢奶）：导管向乳头汇流 + 乳头出口外流液滴与波纹
+        bool outflow = flowDir < 0 || pumpingActive || overflowLeak > 0.0005f || milkingJob;
+        if (outflow)
+        {
+            float spd = pumpingActive ? 1.55f : (flowDir < 0 ? Mathf.Lerp(1.0f, 1.8f, intensity) : 0.88f);
+            if (letdownMult <= 1.05f)
+            {
+                Vector2 pMid = new(glandBox.x + glandBox.width * (isLeft ? 0.22f : 0.78f), glandBox.y + glandBox.height * 0.52f);
+                DrawFlowStream(pMid, Vector2.Lerp(pMid, apex, 0.5f), apex, 2, spd * 0.9f, foreCol, 6f, reverse: false, withImpactRipple: false);
+            }
+            if (pumpingActive)
+            {
+                Vector2 p1 = new(apex.x + (isLeft ? 18f : -18f), apex.y + 1f);
+                Vector2 p2 = new(apex.x + (isLeft ? 28f : -28f), apex.y + 22f);
+                DrawFlowStream(apex, p1, p2, 4, spd, foreCol, 7.5f, reverse: false, withImpactRipple: true);
+            }
+            else if (overflowLeak > 0.0005f)
+            {
+                Vector2 d1 = new(apex.x + (isLeft ? 6f : -6f), apex.y + 10f);
+                Vector2 d2 = new(apex.x + (isLeft ? 8f : -8f), apex.y + 34f);
+                DrawFlowStream(apex, d1, d2, 2, 0.85f, foreCol, 6.5f, reverse: false, withImpactRipple: true);
+            }
+            else
+            {
+                Vector2 e1 = new(apex.x + (isLeft ? 14f : -14f), apex.y + 4f);
+                Vector2 e2 = new(apex.x + (isLeft ? 26f : -26f), apex.y + 24f);
+                DrawFlowStream(apex, e1, e2, 3, spd, foreCol, 7f, reverse: false, withImpactRipple: true);
+            }
+        }
+    }
+
+    static void DrawMammaryDevices(Rect artRect, Vector2 apex, bool isLeft, Pawn pawn, bool pumpingActive, float overflowLeak)
+    {
+        if (pawn?.apparel?.WornApparel == null) return;
+        float t = Time.realtimeSinceStartup;
+        bool hasPump = false;
+        bool hasPad = false;
+        float padFill = 0f;
+        bool hasRing = false;
+        bool hasVibrator = false;
+
+        var worn = pawn.apparel.WornApparel;
+        for (int i = 0; i < worn.Count; i++)
+        {
+            Apparel ap = worn[i];
+            if (ap == null) continue;
+            if (ap.TryGetComp<Comp_PortableBreastPump>() != null) hasPump = true;
+            if (ap.TryGetComp<Comp_NanoBodysuit>() is { } nano && nano.BreastPumpMode != NanoPumpMode.Off && !nano.OpenBreasts) hasPump = true;
+            if (ap.TryGetComp<Comp_ApparelFluidAbsorb>() is { AbsorbsMilk: true } absorb)
+            {
+                hasPad = true;
+                padFill = Mathf.Max(padFill, isLeft ? absorb.FillRatioLeft : absorb.FillRatioRight);
+            }
+            if (ap.TryGetComp<Comp_ApparelNippleRing>() is { } ring && (isLeft ? ring.CoversLeft : ring.CoversRight)) hasRing = true;
+            if (ap.TryGetComp<Comp_ApparelNippleVibrator>() != null) hasVibrator = true;
+            if (ap.TryGetComp<Comp_VibratorPhysiology>() is { props: CompProperties_VibratorPhysiology vpp } && vpp.mammaryBoost > 0f) hasVibrator = true;
+        }
+
+        // 1) 乳垫（吸满渐染乳白）
+        if (hasPad && AnatomyXRayTextures.DeviceNursingPad != null)
+        {
+            float pw = 22f, ph = 34f;
+            float px = isLeft ? apex.x - 4f : apex.x - pw + 4f;
+            Color padCol = Color.Lerp(new Color(0.92f, 0.94f, 0.96f, 0.65f), new Color(1f, 0.96f, 0.76f, 0.92f), Mathf.Clamp01(padFill));
+            GUI.color = padCol;
+            GUI.DrawTexture(new Rect(px, apex.y - ph * 0.5f, pw, ph), AnatomyXRayTextures.DeviceNursingPad);
+        }
+
+        // 2) 金属乳环 / 乳夹
+        if (hasRing && AnatomyXRayTextures.DeviceNippleRing != null)
+        {
+            GUI.color = new Color(0.90f, 0.94f, 1.00f, 0.95f);
+            GUI.DrawTexture(new Rect(apex.x - 8f, apex.y - 3f, 16f, 16f), AnatomyXRayTextures.DeviceNippleRing);
+        }
+
+        // 3) 乳头震动器（高频微振 + 波纹环）
+        if (hasVibrator && AnatomyXRayTextures.RippleRing != null)
+        {
+            float jx = Mathf.Sin(t * 42f) * 1.1f;
+            float jy = Mathf.Cos(t * 38f) * 0.8f;
+            float rp = Mathf.Repeat(t * 2.2f, 1f);
+            float rs = Mathf.Lerp(14f, 34f, rp);
+            GUI.color = new Color(1.00f, 0.56f, 0.86f, (1f - rp) * 0.65f);
+            GUI.DrawTexture(new Rect(apex.x + jx - rs * 0.5f, apex.y + jy - rs * 0.5f, rs, rs), AnatomyXRayTextures.RippleRing);
+            GUI.color = new Color(0.96f, 0.62f, 0.88f, 0.92f);
+            Widgets.DrawBoxSolid(new Rect(apex.x + jx - 4f, apex.y + jy - 6f, 8f, 12f), GUI.color);
+        }
+
+        // 4) 吸乳泵半透明喇叭罩（抽吸脉动）
+        Texture2D cupTex = isLeft ? AnatomyXRayTextures.DeviceBreastPumpCupL : AnatomyXRayTextures.DeviceBreastPumpCupR;
+        if (hasPump && cupTex != null)
+        {
+            float vac = pumpingActive ? (1f + 0.05f * Mathf.Sin(t * 6.0f)) : 1f;
+            float cw = Mathf.Clamp(artRect.width * 0.24f, 30f, 52f) * vac;
+            float ch = cw;
+            float cx = isLeft ? apex.x - cw * 0.14f : apex.x - cw * 0.86f;
+            GUI.color = pumpingActive ? new Color(0.84f, 0.96f, 1.00f, 0.96f) : new Color(0.76f, 0.86f, 0.94f, 0.62f);
+            GUI.DrawTexture(new Rect(cx, apex.y - ch * 0.5f, cw, ch), cupTex);
+            if (pumpingActive && AnatomyXRayTextures.RippleRing != null)
+            {
+                float rp = Mathf.Repeat(t * 1.4f, 1f);
+                float rs = Mathf.Lerp(16f, 36f, rp);
+                GUI.color = new Color(0.45f, 0.88f, 1.00f, (1f - rp) * 0.45f);
+                GUI.DrawTexture(new Rect(apex.x - rs * 0.5f, apex.y - rs * 0.5f, rs, rs), AnatomyXRayTextures.RippleRing);
+            }
         }
         GUI.color = Color.white;
     }
@@ -444,6 +699,275 @@ internal static class AnatomyXRayCanvas
         Widgets.Label(new Rect(rect.x, rect.yMax - 18f, rect.width, 18f), footer);
     }
 
+    enum FemalePelvisState : byte
+    {
+        Base,
+        Ovulation1, Ovulation2,
+        Catheter,
+        BladderFull1, BladderFull2,
+        RectumFull,
+        WombInflated1, WombInflated2, WombInflated3,
+        PregW1, PregW2, PregW3,
+        PregM1, PregM2, PregM3, PregM4, PregM5, PregM6, PregM7, PregM8, PregM9, PregM10,
+        SexAnal,
+        SexVaginal,
+        SexVaginalInflated
+    }
+
+    enum MalePelvisState : byte { Base, Catheter, BladderFull, RectumFull, ErectEjac, SexAnal }
+
+    static bool IsPregState(FemalePelvisState s) => s >= FemalePelvisState.PregW1 && s <= FemalePelvisState.PregM10;
+    static bool IsPregMonthFetusState(FemalePelvisState s) => s >= FemalePelvisState.PregM2 && s <= FemalePelvisState.PregM10;
+
+    static FemalePelvisState SelectFemalePelvisState(
+        bool hasLiveSex,
+        in LiveSexXRayState sexSt,
+        float pregProg,
+        bool isEgg,
+        bool hasCatheter,
+        bool isOvulating,
+        float bladderFill01,
+        float wombFill01,
+        float wombOccMl,
+        float rectumFill01)
+    {
+        bool wombHeavy = isEgg || wombFill01 >= 0.85f || wombOccMl >= 260f;
+        bool wombMid = wombFill01 >= 0.55f || wombOccMl >= 160f;
+        bool wombLight = wombFill01 >= 0.25f || wombOccMl >= 70f;
+        if (hasLiveSex)
+        {
+            if (sexSt.IsVaginal && (wombHeavy || wombMid)) return FemalePelvisState.SexVaginalInflated;
+            if (sexSt.IsVaginal) return FemalePelvisState.SexVaginal;
+            if (sexSt.IsAnal) return FemalePelvisState.SexAnal;
+        }
+        if (!isEgg && pregProg > 0.005f)
+        {
+            if (pregProg < 0.03f) return FemalePelvisState.PregW1;
+            if (pregProg < 0.06f) return FemalePelvisState.PregW2;
+            if (pregProg < 0.09f) return FemalePelvisState.PregW3;
+            if (pregProg < 0.14f) return FemalePelvisState.PregM1;
+            int month = Mathf.Clamp(2 + Mathf.FloorToInt(((pregProg - 0.14f) / 0.86f) * 9f), 2, 10);
+            return (FemalePelvisState)((int)FemalePelvisState.PregM2 + (month - 2));
+        }
+        if (wombHeavy) return FemalePelvisState.WombInflated3;
+        if (wombMid) return FemalePelvisState.WombInflated2;
+        if (wombLight) return FemalePelvisState.WombInflated1;
+        if (bladderFill01 >= 0.80f) return FemalePelvisState.BladderFull2;
+        if (bladderFill01 >= 0.55f) return FemalePelvisState.BladderFull1;
+        if (hasCatheter) return FemalePelvisState.Catheter;
+        if (isOvulating) return (Time.realtimeSinceStartup % 6f) < 3f ? FemalePelvisState.Ovulation1 : FemalePelvisState.Ovulation2;
+        if (rectumFill01 >= 0.65f) return FemalePelvisState.RectumFull;
+        return FemalePelvisState.Base;
+    }
+
+    static MalePelvisState SelectMalePelvisState(
+        bool hasLiveSex,
+        in LiveSexXRayState sexSt,
+        bool hasCatheter,
+        float bladderFill01,
+        float rectumFill01)
+    {
+        if (hasLiveSex)
+        {
+            if (sexSt.IsAnal) return MalePelvisState.SexAnal;
+            if (sexSt.EjacActive || sexSt.IsActive) return MalePelvisState.ErectEjac;
+        }
+        if (bladderFill01 >= 0.75f) return MalePelvisState.BladderFull;
+        if (hasCatheter) return MalePelvisState.Catheter;
+        if (rectumFill01 >= 0.65f) return MalePelvisState.RectumFull;
+        return MalePelvisState.Base;
+    }
+
+    static Texture2D ResolveFemalePelvisTexture(FemalePelvisState desired, out FemalePelvisState resolved)
+    {
+        if (desired == FemalePelvisState.SexVaginalInflated)
+        {
+            if (AnatomyXRayTextures.RealPelvisFemaleSexVaginalInflated is { } svi) { resolved = desired; return svi; }
+            if (AnatomyXRayTextures.RealPelvisFemaleSexVaginal is { } sv) { resolved = FemalePelvisState.SexVaginal; return sv; }
+            if (AnatomyXRayTextures.RealPelvisFemaleWombInflated3 is { } wi3) { resolved = FemalePelvisState.WombInflated3; return wi3; }
+        }
+        else if (desired == FemalePelvisState.SexVaginal && AnatomyXRayTextures.RealPelvisFemaleSexVaginal is { } sv)
+        { resolved = desired; return sv; }
+        else if (desired == FemalePelvisState.SexAnal && AnatomyXRayTextures.RealPelvisFemaleSexAnal is { } sa)
+        { resolved = desired; return sa; }
+        else if (desired == FemalePelvisState.WombInflated3 && AnatomyXRayTextures.RealPelvisFemaleWombInflated3 is { } wi3)
+        { resolved = desired; return wi3; }
+        else if (desired == FemalePelvisState.WombInflated2 && AnatomyXRayTextures.RealPelvisFemaleWombInflated2 is { } wi2)
+        { resolved = desired; return wi2; }
+        else if (desired == FemalePelvisState.WombInflated1 && AnatomyXRayTextures.RealPelvisFemaleWombInflated1 is { } wi1)
+        { resolved = desired; return wi1; }
+        else if (desired == FemalePelvisState.BladderFull2 && AnatomyXRayTextures.RealPelvisFemaleBladderFull2 is { } bf2)
+        { resolved = desired; return bf2; }
+        else if (desired == FemalePelvisState.BladderFull1 && AnatomyXRayTextures.RealPelvisFemaleBladderFull1 is { } bf1)
+        { resolved = desired; return bf1; }
+        else if (desired == FemalePelvisState.Catheter && AnatomyXRayTextures.RealPelvisFemaleCatheter is { } ca)
+        { resolved = desired; return ca; }
+        else if (desired == FemalePelvisState.Ovulation1 && AnatomyXRayTextures.RealPelvisFemaleOvulation1 is { } o1)
+        { resolved = desired; return o1; }
+        else if (desired == FemalePelvisState.Ovulation2 && AnatomyXRayTextures.RealPelvisFemaleOvulation2 is { } o2)
+        { resolved = desired; return o2; }
+        else if (desired == FemalePelvisState.RectumFull && AnatomyXRayTextures.RealPelvisFemaleRectumFull is { } rf)
+        { resolved = desired; return rf; }
+        else if (desired is >= FemalePelvisState.PregW1 and <= FemalePelvisState.PregW3)
+        {
+            int w = 1 + (desired - FemalePelvisState.PregW1);
+            if (AnatomyXRayTextures.GetRealPelvisFemalePregW(w) is { } wt) { resolved = desired; return wt; }
+        }
+        else if (desired is >= FemalePelvisState.PregM1 and <= FemalePelvisState.PregM10)
+        {
+            int m = 1 + (desired - FemalePelvisState.PregM1);
+            if (AnatomyXRayTextures.GetRealPelvisFemalePreg(m) is { } mt) { resolved = desired; return mt; }
+        }
+        resolved = FemalePelvisState.Base;
+        return AnatomyXRayTextures.RealPelvisFemaleCutout;
+    }
+
+    static Texture2D ResolveMalePelvisTexture(MalePelvisState desired, out MalePelvisState resolved)
+    {
+        if (desired == MalePelvisState.SexAnal && AnatomyXRayTextures.RealPelvisMaleSexAnal is { } sa)
+        { resolved = desired; return sa; }
+        if (desired == MalePelvisState.ErectEjac && AnatomyXRayTextures.RealPelvisMaleErectEjac is { } ee)
+        { resolved = desired; return ee; }
+        if (desired == MalePelvisState.Catheter && AnatomyXRayTextures.RealPelvisMaleCatheter is { } mc)
+        { resolved = desired; return mc; }
+        if (desired == MalePelvisState.BladderFull && AnatomyXRayTextures.RealPelvisMaleBladderFull is { } bf)
+        { resolved = desired; return bf; }
+        if (desired == MalePelvisState.RectumFull && AnatomyXRayTextures.RealPelvisMaleRectumFull is { } rf)
+        { resolved = desired; return rf; }
+        resolved = MalePelvisState.Base;
+        return AnatomyXRayTextures.RealPelvisMaleCutout;
+    }
+
+    static void GetFemaleUvBoxes(
+        FemalePelvisState state,
+        Rect imgRect,
+        out Rect bladder,
+        out Rect uterus,
+        out Rect vagina,
+        out Rect rectum)
+    {
+        // 所有坐标来自 scratch/xray_uv_table.json 与 xray_f6_verify.png 像素实测
+        switch (state)
+        {
+            case FemalePelvisState.SexVaginal:
+                bladder = SubRect(imgRect, 0.408f, 0.365f, 0.537f, 0.492f);
+                uterus  = SubRect(imgRect, 0.517f, 0.269f, 0.622f, 0.442f);
+                vagina  = SubRect(imgRect, 0.533f, 0.417f, 0.655f, 0.552f);
+                rectum  = SubRect(imgRect, 0.616f, 0.344f, 0.741f, 0.692f);
+                return;
+            case FemalePelvisState.Catheter:
+                bladder = SubRect(imgRect, 0.344f, 0.515f, 0.497f, 0.629f);
+                uterus  = SubRect(imgRect, 0.441f, 0.392f, 0.600f, 0.581f);
+                vagina  = SubRect(imgRect, 0.469f, 0.529f, 0.600f, 0.771f);
+                rectum  = SubRect(imgRect, 0.570f, 0.379f, 0.706f, 0.752f);
+                return;
+            case FemalePelvisState.BladderFull1:
+                bladder = SubRect(imgRect, 0.273f, 0.360f, 0.491f, 0.681f);
+                uterus  = SubRect(imgRect, 0.489f, 0.365f, 0.603f, 0.581f);
+                vagina  = SubRect(imgRect, 0.469f, 0.540f, 0.603f, 0.771f);
+                rectum  = SubRect(imgRect, 0.570f, 0.379f, 0.705f, 0.752f);
+                return;
+            case FemalePelvisState.BladderFull2:
+                bladder = SubRect(imgRect, 0.239f, 0.319f, 0.491f, 0.681f);
+                uterus  = SubRect(imgRect, 0.489f, 0.365f, 0.603f, 0.581f);
+                vagina  = SubRect(imgRect, 0.469f, 0.540f, 0.603f, 0.771f);
+                rectum  = SubRect(imgRect, 0.570f, 0.379f, 0.705f, 0.752f);
+                return;
+            case FemalePelvisState.WombInflated1:
+                bladder = SubRect(imgRect, 0.342f, 0.540f, 0.494f, 0.731f);
+                uterus  = SubRect(imgRect, 0.406f, 0.367f, 0.591f, 0.560f);
+                vagina  = SubRect(imgRect, 0.453f, 0.550f, 0.591f, 0.792f);
+                rectum  = SubRect(imgRect, 0.570f, 0.379f, 0.705f, 0.752f);
+                return;
+            case FemalePelvisState.WombInflated2:
+                bladder = SubRect(imgRect, 0.342f, 0.540f, 0.491f, 0.752f);
+                uterus  = SubRect(imgRect, 0.328f, 0.225f, 0.581f, 0.571f);
+                vagina  = SubRect(imgRect, 0.453f, 0.569f, 0.581f, 0.798f);
+                rectum  = SubRect(imgRect, 0.570f, 0.379f, 0.705f, 0.760f);
+                return;
+            case FemalePelvisState.WombInflated3:
+                bladder = SubRect(imgRect, 0.344f, 0.558f, 0.481f, 0.760f);
+                uterus  = SubRect(imgRect, 0.253f, 0.138f, 0.581f, 0.560f);
+                vagina  = SubRect(imgRect, 0.453f, 0.590f, 0.572f, 0.798f);
+                rectum  = SubRect(imgRect, 0.570f, 0.379f, 0.705f, 0.760f);
+                return;
+            case FemalePelvisState.PregM2:
+                bladder = SubRect(imgRect, 0.344f, 0.515f, 0.497f, 0.710f);
+                vagina  = SubRect(imgRect, 0.453f, 0.550f, 0.581f, 0.792f);
+                uterus  = vagina;
+                rectum  = SubRect(imgRect, 0.570f, 0.379f, 0.706f, 0.752f);
+                return;
+            case FemalePelvisState.PregM3:
+                bladder = SubRect(imgRect, 0.344f, 0.523f, 0.497f, 0.721f);
+                vagina  = SubRect(imgRect, 0.453f, 0.558f, 0.581f, 0.796f);
+                uterus  = vagina;
+                rectum  = SubRect(imgRect, 0.570f, 0.379f, 0.706f, 0.752f);
+                return;
+            case FemalePelvisState.PregM4:
+                bladder = SubRect(imgRect, 0.344f, 0.529f, 0.491f, 0.742f);
+                vagina  = SubRect(imgRect, 0.453f, 0.579f, 0.570f, 0.796f);
+                uterus  = vagina;
+                rectum  = SubRect(imgRect, 0.570f, 0.379f, 0.706f, 0.752f);
+                return;
+            case FemalePelvisState.PregM5:
+            case FemalePelvisState.PregM6:
+            case FemalePelvisState.PregM7:
+                bladder = SubRect(imgRect, 0.344f, 0.548f, 0.481f, 0.760f);
+                vagina  = SubRect(imgRect, 0.453f, 0.590f, 0.561f, 0.798f);
+                uterus  = vagina;
+                rectum  = SubRect(imgRect, 0.580f, 0.379f, 0.706f, 0.752f);
+                return;
+            case FemalePelvisState.PregM8:
+            case FemalePelvisState.PregM9:
+            case FemalePelvisState.PregM10:
+                bladder = SubRect(imgRect, 0.345f, 0.562f, 0.481f, 0.760f);
+                vagina  = SubRect(imgRect, 0.452f, 0.604f, 0.552f, 0.802f);
+                uterus  = vagina;
+                rectum  = SubRect(imgRect, 0.570f, 0.379f, 0.706f, 0.752f);
+                return;
+            default:
+                // Base / Ovulation1 / Ovulation2 / PregW1..M1
+                bladder = SubRect(imgRect, 0.344f, 0.515f, 0.497f, 0.692f);
+                uterus  = SubRect(imgRect, 0.441f, 0.392f, 0.600f, 0.581f);
+                vagina  = SubRect(imgRect, 0.469f, 0.529f, 0.600f, 0.771f);
+                rectum  = SubRect(imgRect, 0.570f, 0.379f, 0.706f, 0.752f);
+                return;
+        }
+    }
+
+    static bool IsGenitalPumpActive(Pawn pawn, bool showMale, out bool hasCumPump, out bool hasVagPump, out bool isAutoActive)
+    {
+        hasCumPump = false;
+        hasVagPump = false;
+        isAutoActive = false;
+        var worn = pawn?.apparel?.WornApparel;
+        if (worn == null) return false;
+        for (int i = 0; i < worn.Count; i++)
+        {
+            Apparel ap = worn[i];
+            if (ap == null) continue;
+            if (ap.TryGetComp<Comp_PortableCumPump>() is { } cp)
+            {
+                hasCumPump = true;
+                if (cp.AutoPump) isAutoActive = true;
+            }
+            if (ap.TryGetComp<Comp_PortableVaginaPump>() is { } vp)
+            {
+                hasVagPump = true;
+                if (vp.AutoPump) isAutoActive = true;
+            }
+            if (ap.TryGetComp<Comp_NanoBodysuit>() is { } nano
+                && nano.GenitalPumpMode != NanoPumpMode.Off
+                && !nano.OpenGenitals)
+            {
+                if (showMale) hasCumPump = true;
+                else hasVagPump = true;
+                isAutoActive = true;
+            }
+        }
+        return showMale ? hasCumPump : hasVagPump;
+    }
+
     static void DrawRealPelvicArtwork(
         Rect imgRect,
         Pawn pawn,
@@ -452,37 +976,76 @@ internal static class AnatomyXRayCanvas
         bool showMale,
         bool compact)
     {
-        Texture2D cutout = showMale ? AnatomyXRayTextures.RealPelvisMaleCutout : AnatomyXRayTextures.RealPelvisFemaleCutout;
         float pulse = 0.5f + 0.5f * Mathf.Sin(Time.realtimeSinceStartup * 3.0f);
+        int babyCount = 0;
+        bool isEgg = false;
+        float pregProg = showMale ? 0f : GetPregnancyInfo(pawn, out babyCount, out isEgg);
+        float bOcc = snap?.BladderChamber?.OccupiedMl ?? 0f;
+        float bCap = Mathf.Max(1f, snap?.BladderChamber?.CapacityMl ?? 1000f);
+        float bFill01 = Mathf.Clamp01(bOcc / bCap);
+        float wOcc = snap?.WombChamber?.OccupiedMl ?? 0f;
+        float wCap = Mathf.Max(1f, snap?.WombChamber?.CapacityMl ?? 100f);
+        float wFill01 = Mathf.Clamp01(wOcc / wCap);
+        float rOcc = snap?.RectumChamber?.OccupiedMl ?? 0f;
+        float rCap = Mathf.Max(1f, snap?.RectumChamber?.CapacityMl ?? 500f);
+        float rFill01 = Mathf.Clamp01(rOcc / rCap);
 
-        // 1) 各真实腔室校准 UV 盒
-        Rect bladderBox = showMale
-            ? SubRect(imgRect, 0.378f, 0.392f, 0.545f, 0.519f)
-            : SubRect(imgRect, 0.344f, 0.515f, 0.495f, 0.679f);
-        Rect rectumBox = showMale
-            ? SubRect(imgRect, 0.553f, 0.350f, 0.681f, 0.679f)
-            : SubRect(imgRect, 0.570f, 0.379f, 0.703f, 0.719f);
-        Rect uterusBox = SubRect(imgRect, 0.441f, 0.392f, 0.598f, 0.740f);
+        bool hasLiveSex = SexXRayStateTracker.TryGetLiveState(pawn, out LiveSexXRayState sexState);
+        float liveFillScale = (hasLiveSex && sexState.EjacActive)
+            ? Mathf.Lerp(0.68f, 1.0f, sexState.EjacFillBlend01)
+            : 1.0f;
 
-        // 2) 底层腔室暗底 + 动态波形多液种填充（画在镂空 PNG 背面，自动被真实器官内壁裁切！）
+        bool hasCath = CatheterUtility.TryGetActiveCatheter(pawn, out _, out _, out _, out _);
+        FemalePelvisState fDesired = FemalePelvisState.Base;
+        FemalePelvisState fResolved = FemalePelvisState.Base;
+        MalePelvisState mResolved = MalePelvisState.Base;
+        Texture2D cutout;
+        if (showMale)
+        {
+            MalePelvisState mDesired = SelectMalePelvisState(hasLiveSex, sexState, hasCath, bFill01, rFill01);
+            cutout = ResolveMalePelvisTexture(mDesired, out mResolved);
+        }
+        else
+        {
+            fDesired = SelectFemalePelvisState(hasLiveSex, sexState, pregProg, isEgg, hasCath, mSnap.IsOvulating, bFill01, wFill01, wOcc, rFill01);
+            cutout = ResolveFemalePelvisTexture(fDesired, out fResolved);
+        }
+
+        // 1) 根据“实际解析到的真实底图”使用对应像素校准 UV 盒，确保液体绝不溢出腔室
+        Rect bladderBox, uterusBox, vaginaCanalBox, rectumBox;
+        if (showMale)
+        {
+            if (mResolved == MalePelvisState.Catheter)
+            {
+                bladderBox = SubRect(imgRect, 0.378f, 0.392f, 0.547f, 0.510f);
+                rectumBox = SubRect(imgRect, 0.553f, 0.350f, 0.683f, 0.688f);
+            }
+            else
+            {
+                bladderBox = SubRect(imgRect, 0.378f, 0.392f, 0.545f, 0.519f);
+                rectumBox = SubRect(imgRect, 0.553f, 0.350f, 0.681f, 0.679f);
+            }
+            uterusBox = default;
+            vaginaCanalBox = default;
+        }
+        else
+        {
+            GetFemaleUvBoxes(fResolved, imgRect, out bladderBox, out uterusBox, out vaginaCanalBox, out rectumBox);
+        }
+
+        // 2) 底层腔室暗底 + 统一按物理密度与来源排布的动态波形多液种填充（射精爆发期液位平滑上涌）
         DrawChamberLumen(bladderBox, snap?.BladderChamber, 0.4f);
         DrawChamberLumen(rectumBox, snap?.RectumChamber, 2.2f);
         if (!showMale)
         {
-            Widgets.DrawBoxSolid(uterusBox, AnatomyXRayTextures.ColCavityVoid);
-            float wombfill = snap?.WombChamber != null && snap.WombChamber.CapacityMl > 0.01f
-                ? Mathf.Clamp01(snap.WombChamber.OccupiedMl / snap.WombChamber.CapacityMl)
-                : 0f;
-            if (wombfill > 0.005f)
-                DrawMultiFluidWaveFill(uterusBox, snap.WombChamber.Segments, wombfill, 1.1f);
-
-            // 融合月经系统真实精液量与经血
-            if (mSnap.Available && (mSnap.TotalCumPercent > 0.005f || mSnap.IsBleeding))
+            if (IsPregMonthFetusState(fResolved))
             {
-                float pct = mSnap.IsBleeding ? Mathf.Max(mSnap.TotalCumPercent, 0.16f) : mSnap.TotalCumPercent;
-                Color mix = mSnap.IsBleeding ? Color.Lerp(ColMenstrualBlood, mSnap.MixtureColor, 0.35f) : mSnap.MixtureColor;
-                mix.a = 0.88f;
-                DrawFluidWaveFill(uterusBox, pct, mix, new Color(mix.r, mix.g, mix.b, 0.72f), boundary01: 0.65f, phaseOffset: 1.5f);
+                DrawChamberLumen(vaginaCanalBox, snap?.WombChamber, 1.1f, liveFillScale);
+            }
+            else
+            {
+                DrawChamberLumen(uterusBox, snap?.WombChamber, 1.1f, liveFillScale);
+                DrawChamberLumen(vaginaCanalBox, snap?.WombChamber, 1.5f, liveFillScale);
             }
         }
 
@@ -491,7 +1054,7 @@ internal static class AnatomyXRayCanvas
         if (cutout != null)
             GUI.DrawTexture(imgRect, cutout);
 
-        // 4) 女性专属叠加：子宫内膜充血光晕 / 排卵卵泡 / 真实妊娠胎儿 / 处女膜 / 阴道塞 / 寄生虫
+        // 4) 女性专属叠加：子宫内膜充血光晕 / 排卵卵泡 / 真实妊娠胎心脉冲 / 处女膜 / 寄生虫
         if (!showMale)
         {
             // 月经周期内膜微晕
@@ -507,8 +1070,7 @@ internal static class AnatomyXRayCanvas
                 GUI.color = endoCol;
                 GUI.DrawTexture(uterusBox.ExpandedBy(4f), AnatomyXRayTextures.SoftGlow);
 
-                // 排卵 / 卵子微光点（右侧输卵管/卵巢位置）
-                if (mSnap.IsOvulating)
+                if (mSnap.IsOvulating && fResolved == FemalePelvisState.Base)
                 {
                     Vector2 ov = Pt(imgRect, 0.475f, 0.275f);
                     GUI.color = new Color(1.00f, 0.92f, 0.58f, 0.65f + 0.35f * pulse);
@@ -516,23 +1078,25 @@ internal static class AnatomyXRayCanvas
                 }
             }
 
-            // 真实妊娠胎儿 3 期动态显示（兼容 Biotech / RJW / Menstruation 多胎 / 虫卵）
-            float pregProg = GetPregnancyInfo(pawn, out int babyCount, out bool isEgg);
-            if (pregProg > 0.005f)
+            // 真实妊娠胎心搏动脉冲（M9/其他真孕期底图上不叠加几何假胎儿）
+            if (IsPregState(fResolved))
             {
-                Texture2D fTex = pregProg < 0.25f
-                    ? AnatomyXRayTextures.FetusEarly
-                    : (pregProg < 0.65f ? AnatomyXRayTextures.FetusMid : AnatomyXRayTextures.FetusLate);
-                float fScale = Mathf.Lerp(0.45f, 1.08f, pregProg) * (1f + 0.025f * pulse);
-                float fSize = Mathf.Min(uterusBox.width, uterusBox.height) * fScale * 1.1f;
-                Vector2 fCenter = Pt(imgRect, 0.472f, 0.445f);
-                GUI.color = new Color(1.0f, 0.86f, 0.50f, 0.22f + 0.14f * pulse);
-                GUI.DrawTexture(new Rect(fCenter.x - fSize * 0.68f, fCenter.y - fSize * 0.68f, fSize * 1.36f, fSize * 1.36f), AnatomyXRayTextures.SoftGlow);
-                GUI.color = isEgg ? new Color(0.82f, 0.96f, 0.65f, 0.95f) : Color.white;
-                if (fTex != null)
-                    GUI.DrawTexture(new Rect(fCenter.x - fSize * 0.5f, fCenter.y - fSize * 0.5f, fSize, fSize), fTex);
+                float heartPulse = 0.5f + 0.5f * Mathf.Sin(Time.realtimeSinceStartup * 5.2f);
+                Vector2 heartPos = Pt(imgRect, 0.370f, 0.375f);
+                GUI.color = new Color(1.00f, 0.86f, 0.46f, 0.16f + 0.20f * heartPulse);
+                GUI.DrawTexture(new Rect(heartPos.x - 24f, heartPos.y - 24f, 48f, 48f), AnatomyXRayTextures.SoftGlow);
                 if (!compact && babyCount > 1)
-                    UiFlowLayout.DrawPill(new Rect(fCenter.x + fSize * 0.25f, fCenter.y - fSize * 0.45f, 30f, 15f), $"×{babyCount}", UiFlowLayout.DetailGold);
+                    UiFlowLayout.DrawPill(new Rect(imgRect.x + imgRect.width * 0.46f, imgRect.y + imgRect.height * 0.14f, 30f, 15f), $"×{babyCount}", UiFlowLayout.DetailGold);
+            }
+            else if (pregProg > 0.005f && !isEgg)
+            {
+                // 极早期胚胎 (<14%) 仍使用微光胚点
+                float fSize = Mathf.Lerp(10f, 20f, Mathf.Clamp01(pregProg / 0.14f)) * (1f + 0.04f * pulse);
+                Vector2 fCenter = Pt(imgRect, 0.472f, 0.445f);
+                GUI.color = new Color(1.0f, 0.86f, 0.50f, 0.30f + 0.20f * pulse);
+                GUI.DrawTexture(new Rect(fCenter.x - fSize * 0.8f, fCenter.y - fSize * 0.8f, fSize * 1.6f, fSize * 1.6f), AnatomyXRayTextures.SoftGlow);
+                if (!compact && babyCount > 1)
+                    UiFlowLayout.DrawPill(new Rect(fCenter.x + fSize * 0.5f, fCenter.y - fSize * 0.5f, 30f, 15f), $"×{babyCount}", UiFlowLayout.DetailGold);
             }
 
             // 处女膜指示条（同步 rjw-sexperience）
@@ -541,14 +1105,6 @@ internal static class AnatomyXRayCanvas
             {
                 Vector2 hy = Pt(imgRect, 0.515f, 0.708f);
                 Widgets.DrawBoxSolid(new Rect(hy.x - 8f, hy.y - 1.5f, 16f, 3f), ColHymen);
-            }
-
-            // 阴道塞
-            if (FluidInfusionUtility.HasVaginalPlug(pawn))
-            {
-                Vector2 vp = Pt(imgRect, 0.530f, 0.685f);
-                GUI.color = Color.white;
-                GUI.DrawTexture(new Rect(vp.x - 9f, vp.y - 14f, 18f, 24f), AnatomyXRayTextures.PlugSilhouette);
             }
 
             // 寄生虫孢子（Gonadz）
@@ -576,41 +1132,15 @@ internal static class AnatomyXRayCanvas
             }
         }
 
-        // 5) 肛塞剪影
-        bool analPlugged = FluidInfusionUtility.IsChamberSealed(pawn, FluidInfusionChamber.Anus)
-            || (PluggedHediffUtil.Def != null && pawn.health?.hediffSet?.HasHediff(PluggedHediffUtil.Def) == true);
-        if (analPlugged)
-        {
-            Vector2 ap = showMale ? Pt(imgRect, 0.578f, 0.660f) : Pt(imgRect, 0.595f, 0.695f);
-            GUI.color = Color.white;
-            GUI.DrawTexture(new Rect(ap.x - 9f, ap.y - 13f, 18f, 24f), AnatomyXRayTextures.PlugSilhouette);
-        }
+        // 5) 全套骨盆设备轮廓（导尿管管壁+Foley球囊 / 肛塞与肛门震动棒 / 阴道塞与阴道震动棒 / 吸精泵与吸阴泵 + 导尿共存分流）
+        DrawPelvicDevices(imgRect, pawn, showMale, hasRealCatheterArt: (!showMale && fResolved == FemalePelvisState.Catheter) || (showMale && mResolved == MalePelvisState.Catheter));
 
-        // 6) 导尿管沿真实尿道路径的流动液滴（女直短 / 男 S 形弯曲）
-        if (CatheterUtility.IsFlowPathActive(pawn, out BagHangPosition activeHang))
-        {
-            bool reverse = activeHang == BagHangPosition.HighInfuse;
-            if (showMale)
-            {
-                DrawAnimatedDropletsAlongPath(
-                    Pt(imgRect, 0.475f, 0.495f),
-                    Pt(imgRect, 0.455f, 0.640f),
-                    Pt(imgRect, 0.280f, 0.640f),
-                    4, 1.1f, ColCatheter, reverse);
-            }
-            else
-            {
-                DrawAnimatedDropletsAlongPath(
-                    Pt(imgRect, 0.435f, 0.645f),
-                    Pt(imgRect, 0.425f, 0.715f),
-                    Pt(imgRect, 0.405f, 0.775f),
-                    3, 1.2f, ColCatheter, reverse);
-            }
-        }
+        // 6) 三腔室动态液体流入/流出特效（输尿管滴尿、导尿双向流、阴道/肛门灌入与排空、经期出血、吸精/吸阴泵抽流）
+        DrawPelvicFlowEffects(imgRect, bladderBox, uterusBox, rectumBox, pawn, snap, mSnap, showMale);
 
-        // 7) 实时性交 / 榨精机插入动画（沿真实阴道/肛门轴线往复滑动）
-        if (!showMale)
-            DrawLivePenetrationIfActive(imgRect, pawn);
+        // 7) 实时性交动态：绝不在闭合常态阴道上硬贴假阴茎；仅在专用一体化底图就绪或纯腔内流动时叠加射精与宫腔喷射
+        if (hasLiveSex)
+            DrawLiveIntercourseAndEjaculation(imgRect, uterusBox, vaginaCanalBox, pawn, sexState, showMale, compact);
 
         // 8) 乳胶同化腔壁微光
         float uAssim = LatexAssimilationSystem.GetPortAssimilationProgress(pawn, UnifiedBodyPort.Urethra);
@@ -622,40 +1152,409 @@ internal static class AnatomyXRayCanvas
         GUI.color = Color.white;
     }
 
-    static void DrawLivePenetrationIfActive(Rect imgRect, Pawn pawn)
+    static void DrawPelvicDevices(Rect imgRect, Pawn pawn, bool showMale, bool hasRealCatheterArt = false)
     {
-        if (AnatomyXRayTextures.PenetrationShaft == null || pawn == null) return;
-        string jobName = pawn.CurJobDef?.defName ?? "";
-        bool isFm = jobName.IndexOf("FuckMachine", StringComparison.OrdinalIgnoreCase) >= 0;
-        bool isSex = isFm
-            || jobName.IndexOf("Sex", StringComparison.OrdinalIgnoreCase) >= 0
-            || jobName.IndexOf("Lovin", StringComparison.OrdinalIgnoreCase) >= 0
-            || RimworldAnimationsCompat.IsPawnAnimating(pawn);
-        if (!isSex) return;
+        float t = Time.realtimeSinceStartup;
+        bool hasAnalVib = false, hasVagVib = false;
+        var worn = pawn?.apparel?.WornApparel;
+        if (worn != null)
+        {
+            for (int i = 0; i < worn.Count; i++)
+            {
+                Apparel ap = worn[i];
+                if (ap == null) continue;
+                if (ap.TryGetComp<Comp_VibratorPhysiology>() is { props: CompProperties_VibratorPhysiology vpp })
+                {
+                    if (vpp.plugAnus) hasAnalVib = true;
+                    if (vpp.lubricationBoost > 0f && !vpp.plugAnus) hasVagVib = true;
+                }
+            }
+        }
 
-        bool isAnal = jobName.IndexOf("Anal", StringComparison.OrdinalIgnoreCase) >= 0;
-        float speed = isFm ? 4.8f : 3.2f;
-        float stroke = 0.5f + 0.5f * Mathf.Sin(Time.realtimeSinceStartup * speed);
-        Vector2 entry = isAnal ? Pt(imgRect, 0.598f, 0.745f) : Pt(imgRect, 0.505f, 0.775f);
-        float angleDeg = isAnal ? 14f : 26f;
-        float travel = imgRect.height * 0.11f * stroke;
-        float shaftW = imgRect.width * 0.068f;
-        float shaftH = imgRect.height * 0.21f;
+        IsGenitalPumpActive(pawn, showMale, out bool hasCumPump, out bool hasVagPump, out bool pumpAutoActive);
+        bool hasCatheter = CatheterUtility.TryGetActiveCatheter(pawn, out bool vOpen, out bool cLocked, out _, out BagHangPosition activeHang);
 
-        var prevMatrix = GUI.matrix;
-        var prevColor = GUI.color;
+        // A) 阴道塞 / 阴道震动棒（沿真实阴道 26° 倾角贴合）
+        if (!showMale)
+        {
+            bool hasVagPlug = FluidInfusionUtility.HasVaginalPlug(pawn);
+            if (hasVagVib && AnatomyXRayTextures.DeviceVibrator != null)
+            {
+                Vector2 vp = Pt(imgRect, 0.528f, 0.678f);
+                float jx = Mathf.Sin(t * 42f) * 1.1f;
+                float jy = Mathf.Cos(t * 36f) * 0.8f;
+                Vector2 piv = new(vp.x + jx, vp.y + jy);
+                float vw = imgRect.width * 0.044f, vh = imgRect.height * 0.145f;
+                DrawRotatedTexture(new Rect(piv.x - vw * 0.5f, piv.y - vh * 0.55f, vw, vh), piv, 26f, AnatomyXRayTextures.DeviceVibrator, Color.white);
+                DrawVibRipple(piv, t, new Color(1f, 0.55f, 0.85f, 0.65f));
+            }
+            else if (hasVagPlug && AnatomyXRayTextures.DeviceAnalPlug != null)
+            {
+                Vector2 vp = Pt(imgRect, 0.530f, 0.688f);
+                float vw = imgRect.width * 0.046f, vh = imgRect.height * 0.095f;
+                DrawRotatedTexture(new Rect(vp.x - vw * 0.5f, vp.y - vh * 0.62f, vw, vh), vp, 26f, AnatomyXRayTextures.DeviceAnalPlug, Color.white);
+            }
+        }
+
+        // B) 肛塞 / 肛门震动棒（沿真实肛管 14° 倾角贴合）
+        bool analPlugged = FluidInfusionUtility.IsChamberSealed(pawn, FluidInfusionChamber.Anus)
+            || (PluggedHediffUtil.Def != null && pawn.health?.hediffSet?.HasHediff(PluggedHediffUtil.Def) == true);
+        if (hasAnalVib && AnatomyXRayTextures.DeviceVibrator != null)
+        {
+            Vector2 ap = showMale ? Pt(imgRect, 0.578f, 0.652f) : Pt(imgRect, 0.595f, 0.686f);
+            float jx = Mathf.Sin(t * 40f + 1.2f) * 1.1f;
+            float jy = Mathf.Cos(t * 34f + 0.7f) * 0.8f;
+            Vector2 piv = new(ap.x + jx, ap.y + jy);
+            float aw = imgRect.width * 0.042f, ah = imgRect.height * 0.135f;
+            DrawRotatedTexture(new Rect(piv.x - aw * 0.5f, piv.y - ah * 0.58f, aw, ah), piv, 14f, AnatomyXRayTextures.DeviceVibrator, new Color(0.92f, 0.80f, 1.00f, 0.96f));
+            DrawVibRipple(piv, t + 0.4f, new Color(0.76f, 0.52f, 1.00f, 0.65f));
+        }
+        else if (analPlugged && AnatomyXRayTextures.DeviceAnalPlug != null)
+        {
+            Vector2 ap = showMale ? Pt(imgRect, 0.578f, 0.660f) : Pt(imgRect, 0.595f, 0.695f);
+            float aw = imgRect.width * 0.048f, ah = imgRect.height * 0.098f;
+            DrawRotatedTexture(new Rect(ap.x - aw * 0.5f, ap.y - ah * 0.62f, aw, ah), ap, 14f, AnatomyXRayTextures.DeviceAnalPlug, Color.white);
+        }
+
+        // C) 吸精泵（男性套筒）& 吸阴泵（女性负压钟罩），与导尿管自动共存分流
+        if (showMale && hasCumPump)
+        {
+            Rect sleeveRect = SubRect(imgRect, 0.210f, 0.560f, 0.370f, 0.720f);
+            float vac = pumpAutoActive ? (1f + 0.03f * Mathf.Sin(t * 5.8f)) : 1f;
+            if (vac != 1f) sleeveRect = sleeveRect.ExpandedBy(sleeveRect.height * (vac - 1f) * 0.4f);
+            GUI.color = pumpAutoActive ? new Color(0.84f, 0.96f, 1.00f, 0.96f) : new Color(0.76f, 0.86f, 0.94f, 0.68f);
+            Texture2D sTex = AnatomyXRayTextures.DeviceCumPumpSleeve ?? AnatomyXRayTextures.DeviceGenitalPumpCup;
+            if (sTex != null) GUI.DrawTexture(sleeveRect, sTex);
+            if (pumpAutoActive)
+                DrawVibRipple(Pt(imgRect, 0.285f, 0.640f), t * 0.8f, new Color(0.45f, 0.88f, 1.00f, 0.48f));
+        }
+        else if (!showMale && hasVagPump)
+        {
+            float cupShiftU = hasCatheter ? 0.018f : 0f;
+            Vector2 vp = Pt(imgRect, 0.502f + cupShiftU, 0.785f);
+            float cw = imgRect.width * 0.115f, ch = imgRect.height * 0.135f;
+            float vac = pumpAutoActive ? (1f + 0.04f * Mathf.Sin(t * 5.6f)) : 1f;
+            Texture2D vTex = AnatomyXRayTextures.DeviceVaginaPumpCup ?? AnatomyXRayTextures.DeviceGenitalPumpCup;
+            Color col = pumpAutoActive ? new Color(0.84f, 0.96f, 1.00f, 0.96f) : new Color(0.76f, 0.86f, 0.94f, 0.68f);
+            DrawRotatedTexture(new Rect(vp.x - cw * 0.5f * vac, vp.y - ch * 0.5f * vac, cw * vac, ch * vac), vp, 15f, vTex, col);
+            if (pumpAutoActive)
+                DrawVibRipple(vp, t * 0.8f, new Color(0.45f, 0.88f, 1.00f, 0.48f));
+            // 导尿管共存时绘制前侧密封旁路环
+            if (hasCatheter && AnatomyXRayTextures.ClampRing != null)
+            {
+                Vector2 bp = Pt(imgRect, 0.405f, 0.775f);
+                GUI.color = new Color(0.32f, 0.90f, 1.00f, 0.92f);
+                GUI.DrawTexture(new Rect(bp.x - 6f, bp.y - 6f, 12f, 12f), AnatomyXRayTextures.ClampRing);
+            }
+        }
+
+        // D) 导尿管管壁 + 膀胱颈 Foley 固定水囊 + 流动液滴（与吸精泵/吸阴泵同轴穿行或前侧旁路）
+        if (hasCatheter)
+        {
+            Vector2 p0 = showMale ? Pt(imgRect, 0.475f, 0.495f) : Pt(imgRect, 0.435f, 0.645f);
+            Vector2 p1 = showMale ? Pt(imgRect, 0.455f, 0.640f) : Pt(imgRect, 0.425f, 0.715f);
+            Vector2 p2 = showMale
+                ? Pt(imgRect, hasCumPump ? 0.200f : 0.280f, 0.640f)
+                : Pt(imgRect, 0.405f, 0.775f);
+            if (!hasRealCatheterArt)
+            {
+                Color tubeCol = cLocked ? new Color(0.98f, 0.36f, 0.36f, 0.78f) : new Color(0.32f, 0.90f, 1.00f, 0.76f);
+                DrawCatheterTubePath(p0, p1, p2, tubeCol, 12);
+
+                if (showMale && hasCumPump)
+                {
+                    // 同轴穿过吸精泵远端密封垫向外延伸一小段
+                    Vector2 extEnd = Pt(imgRect, 0.145f, 0.640f);
+                    DrawCatheterTubePath(p2, Vector2.Lerp(p2, extEnd, 0.5f), extEnd, tubeCol, 6);
+                    if (AnatomyXRayTextures.ClampRing != null)
+                    {
+                        GUI.color = new Color(0.32f, 0.90f, 1.00f, 0.92f);
+                        GUI.DrawTexture(new Rect(p2.x - 6f, p2.y - 6f, 12f, 12f), AnatomyXRayTextures.ClampRing);
+                    }
+                }
+                else if (!showMale && hasVagPump)
+                {
+                    // 女性前侧尿道旁路避让吸阴泵杯口
+                    Vector2 extEnd = Pt(imgRect, 0.372f, 0.855f);
+                    DrawCatheterTubePath(p2, Vector2.Lerp(p2, extEnd, 0.5f), extEnd, tubeCol, 6);
+                }
+
+                if (AnatomyXRayTextures.DeviceFoleyBalloon != null)
+                {
+                    float bs = Mathf.Clamp(imgRect.width * 0.036f, 12f, 20f);
+                    GUI.color = cLocked ? new Color(1.00f, 0.55f, 0.55f, 0.92f) : Color.white;
+                    GUI.DrawTexture(new Rect(p0.x - bs * 0.5f, p0.y - bs * 0.5f, bs, bs), AnatomyXRayTextures.DeviceFoleyBalloon);
+                }
+            }
+            if (vOpen && activeHang != BagHangPosition.None)
+            {
+                bool reverse = activeHang == BagHangPosition.HighInfuse;
+                DrawAnimatedDropletsAlongPath(p0, p1, p2, showMale ? 4 : 3, 1.15f, ColCatheter, reverse);
+            }
+        }
+        GUI.color = Color.white;
+    }
+
+    static void DrawCatheterTubePath(Vector2 p0, Vector2 p1, Vector2 p2, Color col, int segs)
+    {
+        Color old = GUI.color;
+        GUI.color = col;
+        Vector2 prev = p0;
+        for (int i = 1; i <= segs; i++)
+        {
+            float u = i / (float)segs;
+            float inv = 1f - u;
+            Vector2 cur = inv * inv * p0 + 2f * inv * u * p1 + u * u * p2;
+            Widgets.DrawLine(prev, cur, col, 3.2f);
+            prev = cur;
+        }
+        GUI.color = old;
+    }
+
+    static void DrawVibRipple(Vector2 center, float t, Color col)
+    {
+        if (AnatomyXRayTextures.RippleRing == null) return;
+        float rp = Mathf.Repeat(t * 2.1f, 1f);
+        float rs = Mathf.Lerp(14f, 34f, rp);
+        GUI.color = new Color(col.r, col.g, col.b, (1f - rp) * col.a);
+        GUI.DrawTexture(new Rect(center.x - rs * 0.5f, center.y - rs * 0.5f, rs, rs), AnatomyXRayTextures.RippleRing);
+    }
+
+    static void DrawRotatedTexture(Rect dst, Vector2 pivot, float angleDeg, Texture2D tex, Color col)
+    {
+        if (tex == null) return;
+        Matrix4x4 prevMatrix = GUI.matrix;
+        Color prevColor = GUI.color;
         try
         {
-            GUIUtility.RotateAroundPivot(angleDeg, entry);
-            GUI.color = isFm ? new Color(0.58f, 0.88f, 0.98f, 0.88f) : new Color(1f, 0.92f, 0.94f, 0.90f);
-            Rect r = new(entry.x - shaftW * 0.5f, entry.y - shaftH * 0.45f - travel, shaftW, shaftH);
-            GUI.DrawTexture(r, AnatomyXRayTextures.PenetrationShaft);
+            GUI.matrix = prevMatrix
+                * Matrix4x4.Translate(new Vector3(pivot.x, pivot.y, 0f))
+                * Matrix4x4.Rotate(Quaternion.Euler(0f, 0f, angleDeg))
+                * Matrix4x4.Translate(new Vector3(-pivot.x, -pivot.y, 0f));
+            GUI.color = col;
+            GUI.DrawTexture(dst, tex);
         }
         finally
         {
             GUI.matrix = prevMatrix;
             GUI.color = prevColor;
         }
+    }
+
+    static void DrawLiveIntercourseAndEjaculation(
+        Rect imgRect,
+        Rect uterusBox,
+        Rect vaginaCanalBox,
+        Pawn pawn,
+        LiveSexXRayState st,
+        bool showMale,
+        bool compact)
+    {
+        float t = Time.realtimeSinceStartup;
+        Color ejacCol = new(0.98f, 0.99f, 0.95f, 0.95f);
+
+        // 男性视角：射精时沿前列腺→尿道球部→阴茎海绵体尿道→尿道口喷射脉冲精液
+        if (showMale)
+        {
+            if (!st.EjacActive) return;
+            Vector2 p0 = Pt(imgRect, 0.490f, 0.525f);
+            Vector2 p1 = Pt(imgRect, 0.450f, 0.640f);
+            Vector2 p2 = Pt(imgRect, 0.250f, 0.640f);
+            float spd = 1.6f + st.EjacSpurtPulse01 * 1.4f;
+            int count = Mathf.Clamp(3 + Mathf.RoundToInt(st.LastEjacMl / 25f), 3, 7);
+            DrawFlowStream(p0, p1, p2, count, spd, ejacCol, 6.5f + st.EjacSpurtPulse01 * 2.5f, reverse: false, withImpactRipple: true);
+            // 尿道口外喷射扇形精液束
+            Vector2 out1 = Pt(imgRect, 0.165f, 0.625f);
+            Vector2 out2 = Pt(imgRect, 0.110f, 0.655f);
+            DrawFlowStream(p2, out1, out2, count, spd * 1.2f, ejacCol, 6.0f + st.EjacSpurtPulse01 * 2.0f, reverse: false, withImpactRipple: false);
+            return;
+        }
+
+        // 女性视角：绝不硬贴几何假阴茎造成穿模；当 F6/F7/F8 真实底图就绪时底图本身即含张开阴道+阴茎，此处仅叠加内部射精束与宫颈喷射
+        if (!st.IsVaginal || !st.EjacActive) return;
+
+        Vector2 tip = Pt(imgRect, 0.545f, 0.565f);
+        if (st.UsedCondom)
+        {
+            float bulbS = Mathf.Lerp(14f, 24f, st.EjacFillBlend01) * (1f + 0.14f * st.EjacSpurtPulse01);
+            GUI.color = new Color(0.88f, 0.96f, 1.00f, 0.55f);
+            GUI.DrawTexture(new Rect(tip.x - bulbS * 0.5f, tip.y - bulbS * 0.5f, bulbS, bulbS), AnatomyXRayTextures.DeviceFoleyBalloon ?? AnatomyXRayTextures.SoftGlow);
+            GUI.color = new Color(1.00f, 1.00f, 0.96f, 0.72f);
+            GUI.DrawTexture(new Rect(tip.x - bulbS * 0.34f, tip.y - bulbS * 0.34f, bulbS * 0.68f, bulbS * 0.68f), AnatomyXRayTextures.SoftGlow);
+            GUI.color = Color.white;
+            return;
+        }
+
+        // 无避孕套：宫颈口扇形射精束 + 子宫/穹窿液面冲击波纹（零穿模）
+        float spdU = 1.8f + st.EjacSpurtPulse01 * 1.6f;
+        int droplets = Mathf.Clamp(3 + Mathf.RoundToInt(st.LastEjacMl / 22f), 3, 8);
+        Vector2 cervix = Pt(imgRect, 0.515f, 0.525f);
+        Vector2 uterusTop = new(uterusBox.center.x, Mathf.Lerp(uterusBox.yMax - 6f, uterusBox.y + 10f, Mathf.Clamp01(0.45f + st.LastEjacMl / 120f)));
+        float dropSz = Mathf.Lerp(5.5f, 8.8f, Mathf.Clamp01(st.LastEjacMl / 100f)) + st.EjacSpurtPulse01 * 2.0f;
+        DrawFlowStream(tip, cervix, uterusTop, droplets, spdU * 1.05f, ejacCol, dropSz, reverse: false, withImpactRipple: true);
+
+        if (AnatomyXRayTextures.SoftGlow != null)
+        {
+            float gs = 26f + 22f * st.EjacSpurtPulse01;
+            GUI.color = new Color(1f, 0.99f, 0.92f, 0.28f + 0.32f * st.EjacSpurtPulse01);
+            GUI.DrawTexture(new Rect(tip.x - gs * 0.5f, tip.y - gs * 0.5f, gs, gs), AnatomyXRayTextures.SoftGlow);
+        }
+        GUI.color = Color.white;
+    }
+
+    static void DrawPelvicFlowEffects(
+        Rect imgRect,
+        Rect bladderBox,
+        Rect uterusBox,
+        Rect rectumBox,
+        Pawn pawn,
+        FluidAccessSnapshot snap,
+        MenstruationCompat.MenstruationVisualSnapshot mSnap,
+        bool showMale)
+    {
+        if (pawn == null) return;
+        string jobName = pawn.CurJobDef?.defName ?? "";
+        bool isToiletJob = jobName.IndexOf("Toilet", StringComparison.OrdinalIgnoreCase) >= 0
+            || jobName.IndexOf("Urinat", StringComparison.OrdinalIgnoreCase) >= 0
+            || jobName.IndexOf("Deflat", StringComparison.OrdinalIgnoreCase) >= 0
+            || jobName.IndexOf("UseLatrine", StringComparison.OrdinalIgnoreCase) >= 0;
+        bool isSexJob = jobName.IndexOf("Sex", StringComparison.OrdinalIgnoreCase) >= 0
+            || jobName.IndexOf("Lovin", StringComparison.OrdinalIgnoreCase) >= 0
+            || jobName.IndexOf("FuckMachine", StringComparison.OrdinalIgnoreCase) >= 0;
+        bool isAnalJob = isSexJob && jobName.IndexOf("Anal", StringComparison.OrdinalIgnoreCase) >= 0;
+        bool isExtractJob = jobName.IndexOf("Extract", StringComparison.OrdinalIgnoreCase) >= 0
+            || jobName.IndexOf("Pump", StringComparison.OrdinalIgnoreCase) >= 0;
+
+        bool hasCath = CatheterUtility.TryGetActiveCatheter(pawn, out bool vOpen, out _, out _, out BagHangPosition hang);
+        bool cathHigh = hasCath && vOpen && hang == BagHangPosition.HighInfuse;
+        bool cathLow = hasCath && vOpen && hang == BagHangPosition.LowDrain;
+
+        // 1) 膀胱：输尿管自然滴尿流入 + 尿道双向流
+        float bOcc = snap?.BladderChamber?.OccupiedMl ?? 0f;
+        float bCap = Mathf.Max(1f, snap?.BladderChamber?.CapacityMl ?? 1000f);
+        sbyte bDir = SampleFlow(pawn, 2, bOcc, out float bInt);
+        float dbhNeed = DubsBadHygieneCompat.GetBladderNeed01(pawn);
+        Color bCol = ResolveTopChamberColor(snap?.BladderChamber, UiFlowLayout.FluidUrineColor);
+
+        if ((bDir > 0 && !cathHigh) || (dbhNeed > 0.005f && dbhNeed < 0.995f && !cathLow && !isToiletJob))
+        {
+            Vector2 uStart = showMale ? Pt(imgRect, 0.490f, 0.402f) : Pt(imgRect, 0.445f, 0.522f);
+            float surfY = Mathf.Clamp(bladderBox.yMax - bladderBox.height * Mathf.Clamp01(bOcc / bCap), bladderBox.y + 4f, bladderBox.yMax - 4f);
+            Vector2 uEnd = new(uStart.x - 4f, surfY);
+            float spd = bDir > 0 ? Mathf.Lerp(0.9f, 1.6f, bInt) : 0.48f;
+            float a = bDir > 0 ? 0.92f : 0.48f;
+            DrawFlowStream(uStart, Vector2.Lerp(uStart, uEnd, 0.5f), uEnd, 2, spd, new Color(UiFlowLayout.FluidUrineColor.r, UiFlowLayout.FluidUrineColor.g, UiFlowLayout.FluidUrineColor.b, a), 5.5f, reverse: false, withImpactRipple: bDir > 0);
+        }
+        if (cathHigh || (bDir > 0 && !cathLow))
+        {
+            Vector2 p0 = showMale ? Pt(imgRect, 0.475f, 0.495f) : Pt(imgRect, 0.435f, 0.645f);
+            Vector2 p1 = showMale ? Pt(imgRect, 0.455f, 0.640f) : Pt(imgRect, 0.425f, 0.715f);
+            Vector2 p2 = showMale ? Pt(imgRect, 0.280f, 0.640f) : Pt(imgRect, 0.405f, 0.775f);
+            if (cathHigh) DrawFlowStream(p0, p1, p2, 3, 1.35f, bCol, 6.5f, reverse: true, withImpactRipple: true);
+        }
+        else if (cathLow || bDir < 0 || isToiletJob)
+        {
+            Vector2 p0 = showMale ? Pt(imgRect, 0.475f, 0.495f) : Pt(imgRect, 0.435f, 0.645f);
+            Vector2 p1 = showMale ? Pt(imgRect, 0.455f, 0.640f) : Pt(imgRect, 0.425f, 0.715f);
+            Vector2 p2 = showMale ? Pt(imgRect, 0.280f, 0.640f) : Pt(imgRect, 0.405f, 0.775f);
+            DrawFlowStream(p0, p1, p2, 3, bDir < 0 ? 1.45f : 1.05f, bCol, 6.5f, reverse: false, withImpactRipple: true);
+        }
+
+        // 2) 子宫 + 阴道（女性）：灌入上行 / 经血与排空下行
+        if (!showMale)
+        {
+            float wOcc = snap?.WombChamber?.OccupiedMl ?? 0f;
+            float wCap = Mathf.Max(1f, snap?.WombChamber?.CapacityMl ?? 100f);
+            sbyte wDir = SampleFlow(pawn, 3, wOcc, out float wInt);
+            Color wCol = ResolveTopChamberColor(snap?.WombChamber, mSnap.IsBleeding ? ColMenstrualBlood : UiFlowLayout.FluidCumColor);
+            Vector2 vEntry = Pt(imgRect, 0.505f, 0.785f);
+            Vector2 vMid = Pt(imgRect, 0.522f, 0.585f);
+            Vector2 vTop = Pt(imgRect, 0.478f, 0.460f);
+
+            bool vagPlug = FluidInfusionUtility.HasVaginalPlug(pawn);
+            bool vagPumpOn = IsGenitalPumpActive(pawn, showMale: false, out _, out bool hasVagPumpActive, out bool vAuto) && hasVagPumpActive && vAuto;
+            if (wDir > 0 || (isSexJob && !isAnalJob))
+            {
+                float spd = wDir > 0 ? Mathf.Lerp(1.0f, 1.75f, wInt) : 1.25f;
+                DrawFlowStream(vEntry, vMid, vTop, 3, spd, wCol, 7f, reverse: false, withImpactRipple: true);
+            }
+            else if (wDir < 0 || mSnap.IsBleeding || vagPumpOn || isExtractJob || (wOcc / wCap > 0.30f && !vagPlug))
+            {
+                Color outCol = mSnap.IsBleeding ? ColMenstrualBlood : wCol;
+                float spd = wDir < 0 ? Mathf.Lerp(0.95f, 1.65f, wInt) : (mSnap.IsBleeding ? 0.65f : 0.85f);
+                DrawFlowStream(vTop, vMid, vEntry, mSnap.IsBleeding ? 2 : 3, spd, outCol, 6.5f, reverse: false, withImpactRipple: true);
+                if (vagPumpOn)
+                {
+                    bool hasCathF = CatheterUtility.TryGetActiveCatheter(pawn, out _, out _, out _, out _);
+                    Vector2 cupOut = Pt(imgRect, 0.502f + (hasCathF ? 0.018f : 0f), 0.785f);
+                    Vector2 stemEnd = Pt(imgRect, 0.530f + (hasCathF ? 0.018f : 0f), 0.865f);
+                    DrawFlowStream(cupOut, Vector2.Lerp(cupOut, stemEnd, 0.5f), stemEnd, 3, 1.35f, wCol, 6.0f, reverse: false, withImpactRipple: true);
+                }
+            }
+        }
+        else
+        {
+            // 男性吸精泵抽吸精液至腹侧排液管
+            if (IsGenitalPumpActive(pawn, showMale: true, out bool hasCumPumpActive, out _, out bool cAuto) && hasCumPumpActive && cAuto)
+            {
+                Vector2 glans = Pt(imgRect, 0.255f, 0.640f);
+                Vector2 ventDrain = Pt(imgRect, 0.285f, 0.735f);
+                DrawFlowStream(glans, new Vector2(glans.x - 10f, ventDrain.y - 12f), ventDrain, 3, 1.45f, UiFlowLayout.FluidCumColor, 6.5f, reverse: false, withImpactRipple: true);
+            }
+        }
+
+        // 3) 直肠 + 肛门：灌入上行 / 泄精排空下行
+        float rOcc = snap?.RectumChamber?.OccupiedMl ?? 0f;
+        float rCap = Mathf.Max(1f, snap?.RectumChamber?.CapacityMl ?? 500f);
+        sbyte rDir = SampleFlow(pawn, 4, rOcc, out float rInt);
+        Color rCol = ResolveTopChamberColor(snap?.RectumChamber, UiFlowLayout.FluidCumColor);
+        Vector2 aEntry = showMale ? Pt(imgRect, 0.578f, 0.700f) : Pt(imgRect, 0.598f, 0.745f);
+        Vector2 aMid = showMale ? Pt(imgRect, 0.605f, 0.550f) : Pt(imgRect, 0.618f, 0.595f);
+        Vector2 aTop = showMale ? Pt(imgRect, 0.618f, 0.425f) : Pt(imgRect, 0.635f, 0.460f);
+        bool analPlugged = FluidInfusionUtility.IsChamberSealed(pawn, FluidInfusionChamber.Anus)
+            || (PluggedHediffUtil.Def != null && pawn.health?.hediffSet?.HasHediff(PluggedHediffUtil.Def) == true);
+
+        if (rDir > 0 || isAnalJob)
+        {
+            float spd = rDir > 0 ? Mathf.Lerp(1.0f, 1.75f, rInt) : 1.25f;
+            DrawFlowStream(aEntry, aMid, aTop, 3, spd, rCol, 7f, reverse: false, withImpactRipple: true);
+        }
+        else if (rDir < 0 || isToiletJob || (rOcc / rCap > 0.30f && !analPlugged))
+        {
+            float spd = rDir < 0 ? Mathf.Lerp(0.95f, 1.65f, rInt) : 0.85f;
+            DrawFlowStream(aTop, aMid, aEntry, 3, spd, rCol, 6.5f, reverse: false, withImpactRipple: true);
+        }
+    }
+
+    static Color ResolveTopChamberColor(ChamberVm vm, Color fallback)
+    {
+        if (vm?.Segments != null && vm.Segments.Count > 0)
+            return vm.Segments[vm.Segments.Count - 1].Color;
+        return fallback;
+    }
+
+    static void DrawFlowStream(Vector2 p0, Vector2 p1, Vector2 p2, int count, float speed, Color col, float dropletSize, bool reverse, bool withImpactRipple)
+    {
+        float now = Time.realtimeSinceStartup * speed;
+        Color old = GUI.color;
+        for (int i = 0; i < count; i++)
+        {
+            float u = Mathf.Repeat(now + i / (float)count, 1f);
+            float t = reverse ? (1f - u) : u;
+            float inv = 1f - t;
+            Vector2 pos = inv * inv * p0 + 2f * inv * t * p1 + t * t * p2;
+            GUI.color = new Color(col.r, col.g, col.b, Mathf.Sin(u * Mathf.PI) * col.a);
+            GUI.DrawTexture(new Rect(pos.x - dropletSize * 0.5f, pos.y - dropletSize * 0.6f, dropletSize, dropletSize * 1.2f), AnatomyXRayTextures.Droplet);
+        }
+        if (withImpactRipple && AnatomyXRayTextures.RippleRing != null)
+        {
+            Vector2 dst = reverse ? p0 : p2;
+            float rp = Mathf.Repeat(now * 0.9f, 1f);
+            float rs = Mathf.Lerp(8f, 22f, rp);
+            GUI.color = new Color(col.r, col.g, col.b, (1f - rp) * 0.52f);
+            GUI.DrawTexture(new Rect(dst.x - rs * 0.5f, dst.y - rs * 0.5f, rs, rs), AnatomyXRayTextures.RippleRing);
+        }
+        GUI.color = old;
     }
 
     static void DrawPelvicSidebar(
@@ -674,8 +1573,8 @@ internal static class AnatomyXRayCanvas
         var bVm = snap?.BladderChamber;
         float bOcc = bVm?.OccupiedMl ?? 0f;
         float bCap = Mathf.Max(1f, bVm?.CapacityMl ?? 1000f);
-        UiFlowLayout.DrawMiniBar(new Rect(x, y, w, 18f), bOcc / bCap, UiFlowLayout.FluidUrineColor,
-            "MilkCum.FluidAccessChamberBladder".Translate(), $"{bOcc:0}/{bCap:0}");
+        Rect bBarRect = new(x, y, w, 18f);
+        DrawChamberSidebarBar(bBarRect, bVm, "MilkCum.FluidAccessChamberBladder".Translate(), bOcc, bCap, UiFlowLayout.FluidUrineColor, PeekFlowDirection(pawn, 2));
         y += 22f;
         Text.Font = GameFont.Tiny;
         GUI.color = UiFlowLayout.DetailKey;
@@ -690,8 +1589,7 @@ internal static class AnatomyXRayCanvas
             var wVm = snap.WombChamber;
             float wOcc = wVm?.OccupiedMl ?? 0f;
             float wCap = Mathf.Max(1f, wVm?.CapacityMl ?? 100f);
-            UiFlowLayout.DrawMiniBar(new Rect(x, y, w, 18f), wOcc / wCap, UiFlowLayout.FluidGirlCumColor,
-                "MilkCum.FluidAccessChamberWomb".Translate(), $"{wOcc:0}/{wCap:0}");
+            DrawChamberSidebarBar(new Rect(x, y, w, 18f), wVm, "MilkCum.FluidAccessChamberWomb".Translate(), wOcc, wCap, UiFlowLayout.FluidGirlCumColor, PeekFlowDirection(pawn, 3));
             y += 22f;
 
             if (mSnap.Available)
@@ -701,11 +1599,47 @@ internal static class AnatomyXRayCanvas
                 y += 17f;
             }
             float preg = GetPregnancyInfo(pawn, out int babies, out bool isEgg);
+            bool isWombInf = isEgg || (wCap > 0.01f && wOcc / wCap >= 0.35f) || wOcc >= 120f;
             if (preg > 0.005f)
             {
+                string pregLbl;
+                if (isEgg)
+                    pregLbl = $"Egg {preg:P0}";
+                else if (preg < 0.03f)
+                    pregLbl = $"孕第 1 周 · {preg:P0}";
+                else if (preg < 0.06f)
+                    pregLbl = $"孕第 2 周 · {preg:P0}";
+                else if (preg < 0.09f)
+                    pregLbl = $"孕第 3 周 · {preg:P0}";
+                else if (preg < 0.14f)
+                    pregLbl = $"孕第 1 个月 · {preg:P0}";
+                else
+                {
+                    int month = Mathf.Clamp(2 + Mathf.FloorToInt(((preg - 0.14f) / 0.86f) * 9f), 2, 10);
+                    pregLbl = $"第 {month} 个月 · {preg:P0}";
+                }
                 GUI.color = isEgg ? UiFlowLayout.DetailGreen : UiFlowLayout.DetailGold;
-                Widgets.Label(new Rect(x, y, w, 16f), $"{(isEgg ? "Egg" : "MilkCum.XRayPregnant".Translate().ToString())} {preg:P0}" + (babies > 1 ? $" ×{babies}" : ""));
+                Widgets.Label(new Rect(x, y, w, 16f), pregLbl + (babies > 1 ? $" ×{babies}" : ""));
                 y += 17f;
+            }
+            if (isWombInf)
+            {
+                UiFlowLayout.DrawPill(new Rect(x, y, 64f, 15f), "子宫撑大", UiFlowLayout.DetailOrange);
+                y += 18f;
+            }
+            if (SexXRayStateTracker.TryGetLiveState(pawn, out LiveSexXRayState sexSide))
+            {
+                if (sexSide.EjacActive)
+                {
+                    UiFlowLayout.DrawPill(new Rect(x, y, w, 16f), $"射精中 +{sexSide.LastEjacMl:0.#} mL", UiFlowLayout.DetailGold);
+                    y += 19f;
+                }
+                else if (sexSide.SessionCumMl > 0.1f)
+                {
+                    GUI.color = UiFlowLayout.DetailGold;
+                    Widgets.Label(new Rect(x, y, w, 16f), $"累计 +{sexSide.SessionCumMl:0.#} mL");
+                    y += 17f;
+                }
             }
             if (anat?.HasIntactHymen() == true)
             {
@@ -737,8 +1671,7 @@ internal static class AnatomyXRayCanvas
         var rVm = snap?.RectumChamber;
         float rOcc = rVm?.OccupiedMl ?? 0f;
         float rCap = Mathf.Max(1f, rVm?.CapacityMl ?? 500f);
-        UiFlowLayout.DrawMiniBar(new Rect(x, y, w, 18f), rOcc / rCap, UiFlowLayout.DetailPurple,
-            "MilkCum.FluidAccessChamberAnusCum".Translate(), $"{rOcc:0}/{rCap:0}");
+        DrawChamberSidebarBar(new Rect(x, y, w, 18f), rVm, "MilkCum.FluidAccessChamberAnusCum".Translate(), rOcc, rCap, UiFlowLayout.DetailPurple, PeekFlowDirection(pawn, 4));
         y += 22f;
 
         if (FluidInfusionUtility.IsChamberSealed(pawn, FluidInfusionChamber.Anus))
@@ -749,11 +1682,18 @@ internal static class AnatomyXRayCanvas
         GUI.color = Color.white;
     }
 
-    static void DrawChamberLumen(Rect box, ChamberVm vm, float phase)
+    static void DrawChamberLumen(Rect box, ChamberVm vm, float phase, float fillScale = 1f)
     {
         Widgets.DrawBoxSolid(box, AnatomyXRayTextures.ColCavityVoid);
-        if (vm == null || vm.CapacityMl <= 0.01f || vm.OccupiedMl <= 0.05f) return;
-        DrawMultiFluidWaveFill(box, vm.Segments, Mathf.Clamp01(vm.OccupiedMl / vm.CapacityMl), phase);
+        if (vm != null && vm.CapacityMl > 0.01f && vm.OccupiedMl > 0.05f)
+            DrawMultiFluidWaveFill(box, vm.Segments, Mathf.Clamp01(vm.OccupiedMl / vm.CapacityMl) * Mathf.Clamp01(fillScale), phase);
+        if (AnatomyXRayTextures.CavityInnerAo != null)
+        {
+            Color prev = GUI.color;
+            GUI.color = Color.white;
+            GUI.DrawTexture(box, AnatomyXRayTextures.CavityInnerAo);
+            GUI.color = prev;
+        }
     }
 
     static float GetPregnancyInfo(Pawn pawn, out int babyCount, out bool isEgg)
@@ -968,60 +1908,286 @@ internal static class AnatomyXRayCanvas
     static Vector2 Pt(Rect r, float u, float v)
         => new(r.x + r.width * u, r.y + r.height * v);
 
-    static void DrawFluidWaveFill(Rect cavity, float fill01, Color bottomCol, Color topCol, float boundary01, float phaseOffset)
+    static void DrawChamberSidebarBar(Rect r, ChamberVm vm, string title, float occMl, float capMl, Color fallbackCol, sbyte flowDir = 0)
     {
-        const int cols = 20;
-        float colW = cavity.width / cols;
-        float t = Time.realtimeSinceStartup;
-        float waveAmp = Mathf.Min(3.0f, cavity.height * 0.025f);
-        float baseH = cavity.height * Mathf.Clamp01(fill01);
+        string arrow = flowDir > 0 ? " ▲" : (flowDir < 0 ? " ▼" : "");
+        string center = $"{title} {occMl:0}/{capMl:0}{arrow}";
+        if (vm?.Segments != null && vm.Segments.Count > 0)
+            UiFlowLayout.DrawSegmentedBar(r, vm.Segments, center);
+        else
+            UiFlowLayout.DrawMiniBar(r, capMl > 0.01f ? occMl / capMl : 0f, fallbackCol, title, $"{occMl:0}/{capMl:0}");
 
-        for (int i = 0; i < cols; i++)
+        if (vm?.Segments != null && vm.Segments.Count > 0 && Mouse.IsOver(r))
         {
-            float wave = Mathf.Sin(t * 2.4f + i * 0.45f + phaseOffset) * waveAmp;
-            float colH = Mathf.Clamp(baseH + wave, 0f, cavity.height);
-            if (colH <= 0.5f) continue;
+            TipSb.Clear();
+            TipSb.Append(title).Append($": {occMl:0.#} / {capMl:0} mL");
+            for (int i = vm.Segments.Count - 1; i >= 0; i--)
+            {
+                FluidSegmentVm seg = vm.Segments[i];
+                string kindLbl = seg.IsBlood ? "经血" : seg.Kind switch
+                {
+                    InfusedFluidKind.Urine => "尿液",
+                    InfusedFluidKind.Milk => "乳汁",
+                    InfusedFluidKind.Cum => "精液",
+                    InfusedFluidKind.GirlCum => "潮吹液",
+                    InfusedFluidKind.LivingLatex => "活性乳胶",
+                    _ => seg.Kind.ToString(),
+                };
+                string who = seg.IsSelf ? "自己" : (string.IsNullOrEmpty(seg.SourceLabel) ? "他人" : seg.SourceLabel);
+                float ml = Mathf.Clamp01(seg.Fraction) * capMl;
+                TipSb.AppendLine().Append($"• {kindLbl} ({who}) · {ml:0.#} mL · {seg.DensityGPerMl:0.000} g/mL");
+            }
+            TooltipHandler.TipRegion(r, TipSb.ToString());
+        }
+    }
 
-            float x = cavity.x + i * colW;
-            float w = colW + 0.6f;
-            float hindCapH = cavity.height * boundary01;
-            float hindH = Mathf.Min(colH, hindCapH);
-            float foreH = colH - hindH;
-            Widgets.DrawBoxSolid(new Rect(x, cavity.yMax - hindH, w, hindH), bottomCol);
-            if (foreH > 0.4f)
-                Widgets.DrawBoxSolid(new Rect(x, cavity.yMax - colH, w, foreH), topCol);
+    static void DrawMammaryRealisticMilk(Rect glandBox, bool isLeft, float stretchFill01, float hindmilkRatio, Color milkTint)
+    {
+        if (stretchFill01 <= 0.002f) return;
+        float visFill = Mathf.Max(stretchFill01, 0.025f);
+        bool customTint = Mathf.Abs(milkTint.r - 1f) + Mathf.Abs(milkTint.g - 1f) + Mathf.Abs(milkTint.b - 1f) > 0.15f;
+        Color hindTint = customTint ? Color.Lerp(ColHindmilk, milkTint, 0.35f) : new Color(0.92f, 0.80f, 0.50f, 0.88f);
+        Color foreTint = customTint ? Color.Lerp(ColForemilk, milkTint, 0.45f) : new Color(0.95f, 0.96f, 0.94f, 0.84f);
+
+        // 1) 腺泡与输乳管整体温润奶油体积弥散光（充盈时从腺泡中心向乳头自然渗透）
+        if (AnatomyXRayTextures.SoftGlow != null)
+        {
+            Color old = GUI.color;
+            GUI.color = new Color(hindTint.r, hindTint.g, hindTint.b, Mathf.Lerp(0.10f, 0.34f, visFill));
+            GUI.DrawTexture(glandBox.ExpandedBy(4f), AnatomyXRayTextures.SoftGlow);
+            float tipX = isLeft ? glandBox.xMax - glandBox.width * 0.14f : glandBox.x + glandBox.width * 0.14f;
+            float tipY = glandBox.y + glandBox.height * 0.54f;
+            GUI.color = new Color(0.98f, 0.96f, 0.88f, Mathf.Lerp(0.08f, 0.38f, visFill));
+            GUI.DrawTexture(new Rect(tipX - 28f, tipY - 26f, 56f, 52f), AnatomyXRayTextures.SoftGlow);
+            GUI.color = old;
+        }
+
+        // 2) 体积感前后奶柔雾分层（底部暖金浓后奶 + 上层珍珠白前奶，交界处软羽化无硬线）
+        float totalH = glandBox.height * Mathf.Clamp01(visFill);
+        float yTop = glandBox.yMax - totalH;
+        float hindFrac = Mathf.Clamp(hindmilkRatio, 0f, 1f);
+        float hindH = totalH * hindFrac;
+        float ySplit = glandBox.yMax - hindH;
+
+        if (hindH > 0.6f)
+        {
+            DrawTexturedFluidBand(glandBox, glandBox.yMax, ySplit, InfusedFluidKind.Milk, hindTint,
+                phaseOffset: isLeft ? 1.7f : 0f, isTopSurface: (totalH - hindH) <= 0.6f, isInterface: false, isBlood: false, isSelf: false);
+        }
+        if (totalH - hindH > 0.6f)
+        {
+            DrawTexturedFluidBand(glandBox, ySplit, yTop, InfusedFluidKind.Milk, foreTint,
+                phaseOffset: (isLeft ? 1.7f : 0f) + 1.3f, isTopSurface: true, isInterface: hindH > 0.6f, isBlood: false, isSelf: true);
+        }
+
+        // 前后奶交界柔雾过渡带（消除水平硬分界）
+        if (hindH > 3f && (totalH - hindH) > 3f && AnatomyXRayTextures.SoftGlow != null)
+        {
+            Color old = GUI.color;
+            Color blend = Color.Lerp(hindTint, foreTint, 0.52f);
+            blend.a = 0.42f;
+            GUI.color = blend;
+            GUI.DrawTexture(new Rect(glandBox.x - 4f, ySplit - 9f, glandBox.width + 8f, 18f), AnatomyXRayTextures.SoftGlow);
+            GUI.color = old;
+        }
+
+        if (AnatomyXRayTextures.CavityInnerAo != null)
+        {
+            Color old = GUI.color;
+            GUI.color = new Color(1f, 1f, 1f, 0.72f);
+            GUI.DrawTexture(glandBox, AnatomyXRayTextures.CavityInnerAo);
+            GUI.color = old;
         }
     }
 
     static void DrawMultiFluidWaveFill(Rect cavity, IReadOnlyList<FluidSegmentVm> segments, float totalFill01, float phaseOffset)
     {
         if (segments == null || segments.Count == 0) return;
-        const int cols = 16;
-        float colW = cavity.width / cols;
-        float t = Time.realtimeSinceStartup;
-        float waveAmp = Mathf.Min(2.4f, cavity.height * 0.025f);
 
         float sumFrac = 0f;
         for (int s = 0; s < segments.Count; s++) sumFrac += Mathf.Max(0f, segments[s].Fraction);
         if (sumFrac <= 1e-4f) return;
 
-        float scale = Mathf.Clamp01(totalFill01) / sumFrac;
+        // 严格按物理容量比例缩放（0% 空，50% 半满，100% 满额，溢出按比例归一化），并支持射精爆发期平滑上涌
+        float fill01 = Mathf.Clamp01(totalFill01 >= 0f ? totalFill01 : sumFrac);
+        float scale = fill01 / sumFrac;
+        float curBottom = cavity.yMax;
+        for (int s = 0; s < segments.Count; s++)
+        {
+            FluidSegmentVm seg = segments[s];
+            float h = Mathf.Max(0f, seg.Fraction) * scale * cavity.height;
+            if (h <= 0.5f) continue;
+            float segTop = s == segments.Count - 1
+                ? Mathf.Max(cavity.y, cavity.yMax - fill01 * cavity.height)
+                : Mathf.Max(cavity.y, curBottom - h);
+            bool isTop = (s == segments.Count - 1);
+            bool isInterface = (s > 0);
+            DrawTexturedFluidBand(cavity, curBottom, segTop, seg.Kind, seg.Color,
+                phaseOffset + s * 1.15f, isTopSurface: isTop, isInterface: isInterface, isBlood: seg.IsBlood, isSelf: seg.IsSelf);
+            curBottom = segTop;
+            if (curBottom <= cavity.y + 0.5f) break;
+        }
+    }
+
+    static void DrawTexturedFluidBand(
+        Rect cavity,
+        float yBottom,
+        float yTop,
+        InfusedFluidKind kind,
+        Color baseTint,
+        float phaseOffset,
+        bool isTopSurface,
+        bool isInterface,
+        bool isBlood,
+        bool isSelf)
+    {
+        float bandH = yBottom - yTop;
+        if (bandH <= 0.4f) return;
+
+        Texture2D tex;
+        float speed, waveAmp, scrollU, scrollV, uvTileX, uvTileY;
+        Color tint;
+        Color meniscusCol;
+        if (isBlood)
+        {
+            tex = AnatomyXRayTextures.FluidTexBlood;
+            speed = 1.15f; waveAmp = 1.7f; scrollU = 0.03f; scrollV = -0.04f; uvTileX = 1.10f; uvTileY = 1.10f;
+            tint = new Color(1f, 0.96f, 0.96f, 0.92f);
+            meniscusCol = new Color(0.95f, 0.42f, 0.44f, 0.78f);
+        }
+        else switch (kind)
+        {
+            case InfusedFluidKind.Urine:
+                tex = AnatomyXRayTextures.FluidTexUrine;
+                speed = 2.4f; waveAmp = 2.5f; scrollU = 0.07f; scrollV = -0.09f; uvTileX = 1.20f; uvTileY = 1.20f;
+                tint = isSelf ? new Color(1f, 0.98f, 0.92f, 0.88f) : Color.Lerp(new Color(1f, 0.98f, 0.92f, 0.88f), baseTint, 0.36f);
+                meniscusCol = new Color(0.98f, 0.94f, 0.74f, 0.82f);
+                break;
+            case InfusedFluidKind.Milk:
+                tex = AnatomyXRayTextures.FluidTexMilk;
+                speed = 1.65f; waveAmp = 2.0f; scrollU = 0.04f; scrollV = -0.035f; uvTileX = 1.08f; uvTileY = 1.08f;
+                tint = isSelf ? baseTint : Color.Lerp(Color.white, baseTint, 0.38f);
+                meniscusCol = new Color(0.98f, 0.97f, 0.92f, 0.84f);
+                break;
+            case InfusedFluidKind.Cum:
+                tex = AnatomyXRayTextures.FluidTexCum;
+                speed = 1.10f; waveAmp = 1.9f; scrollU = 0.025f; scrollV = -0.030f; uvTileX = 1.05f; uvTileY = 1.15f;
+                tint = Color.Lerp(new Color(0.98f, 0.99f, 1.00f, 0.90f), baseTint, isSelf ? 0.16f : 0.30f);
+                meniscusCol = new Color(0.96f, 0.98f, 0.98f, 0.88f);
+                break;
+            case InfusedFluidKind.GirlCum:
+                tex = AnatomyXRayTextures.FluidTexGirlCum;
+                speed = 2.65f; waveAmp = 2.3f; scrollU = 0.09f; scrollV = -0.08f; uvTileX = 1.25f; uvTileY = 1.25f;
+                tint = new Color(1f, 0.98f, 1f, 0.76f);
+                meniscusCol = new Color(0.96f, 0.92f, 0.99f, 0.78f);
+                break;
+            case InfusedFluidKind.LivingLatex:
+                tex = AnatomyXRayTextures.FluidTexLatex;
+                speed = 0.88f; waveAmp = 1.5f; scrollU = 0.035f; scrollV = -0.025f; uvTileX = 1.00f; uvTileY = 1.00f;
+                tint = new Color(1f, 1f, 1f, 0.94f);
+                meniscusCol = new Color(0.90f, 0.80f, 0.99f, 0.90f);
+                break;
+            default:
+                tex = AnatomyXRayTextures.FluidTexMilk;
+                speed = 1.6f; waveAmp = 2.0f; scrollU = 0.04f; scrollV = -0.035f; uvTileX = 1.08f; uvTileY = 1.08f;
+                tint = baseTint;
+                meniscusCol = new Color(0.96f, 0.96f, 0.98f, 0.82f);
+                break;
+        }
+
+        const int cols = 40;
+        float colW = cavity.width / cols;
+        float t = Time.realtimeSinceStartup;
+        float amp = Mathf.Min(waveAmp, cavity.height * 0.026f);
+        float capillaryMax = Mathf.Min(4.5f, cavity.height * 0.045f);
+        float shadowH = Mathf.Clamp(cavity.height * 0.085f, 7f, 11f);
+        float sheenH = Mathf.Clamp(cavity.height * 0.070f, 6f, 10f);
+
+        Color old = GUI.color;
         for (int i = 0; i < cols; i++)
         {
+            float normX = (i + 0.5f) / cols;
             float x = cavity.x + i * colW;
-            float w = colW + 0.6f;
-            float wave = Mathf.Sin(t * 2.3f + i * 0.50f + phaseOffset) * waveAmp;
-            float y = cavity.yMax;
-            for (int s = 0; s < segments.Count; s++)
+            float w = colW + 0.65f;
+            float dualWave = (isTopSurface || isInterface)
+                ? (0.68f * Mathf.Sin(t * speed + i * 0.26f + phaseOffset)
+                   + 0.32f * Mathf.Sin(t * speed * 1.67f - i * 0.43f + phaseOffset * 1.4f))
+                    * (isTopSurface ? amp : amp * 0.48f)
+                : 0f;
+            // 毛细作用：贴近左右器官内壁液面微微上翘，呈现真实 3D 弯月面弧度
+            float capillary = isTopSurface ? Mathf.Pow(Mathf.Abs(normX * 2f - 1f), 3.2f) * capillaryMax : 0f;
+            float top = Mathf.Clamp(yTop + dualWave - capillary, cavity.y, yBottom);
+            float h = yBottom - top;
+            if (h <= 0.4f) continue;
+
+            Rect dst = new(x, top, w, h + 0.4f);
+            if (tex != null)
             {
-                FluidSegmentVm seg = segments[s];
-                float h = Mathf.Max(0f, seg.Fraction) * scale * cavity.height;
-                if (s == segments.Count - 1) h = Mathf.Clamp(h + wave, 0f, Mathf.Max(0f, y - cavity.y));
-                if (h <= 0.4f) continue;
-                y -= h;
-                Widgets.DrawBoxSolid(new Rect(x, y, w, h + 0.3f), seg.Color);
+                float u0 = (i / (float)cols) * uvTileX + t * scrollU;
+                float uW = (1f / cols) * uvTileX;
+                float vFrac = h / Mathf.Max(1f, cavity.height);
+                float v0 = t * scrollV;
+                float vH = vFrac * uvTileY;
+                GUI.color = tint;
+                GUI.DrawTextureWithTexCoords(dst, tex, new Rect(u0, v0, uW, vH));
+
+                // 反向缓慢视差暗流层，营造丝绸般流动的体积液体内部层次
+                Color swirlCol = new(tint.r, tint.g, tint.b, tint.a * 0.34f);
+                GUI.color = swirlCol;
+                float u1 = (i / (float)cols) * (uvTileX * 0.85f) - t * scrollU * 0.65f + 0.37f;
+                float uW1 = (1f / cols) * (uvTileX * 0.85f);
+                float v1 = t * scrollV * 0.55f + 0.23f;
+                float vH1 = vFrac * (uvTileY * 0.85f);
+                GUI.DrawTextureWithTexCoords(dst, tex, new Rect(u1, v1, uW1, vH1));
+            }
+            else
+            {
+                GUI.color = baseTint;
+                Widgets.DrawBoxSolid(dst, baseTint);
+            }
+
+            // 弯月面正下方暗阴影过渡（液体表面景深厚度）
+            if (isTopSurface && AnatomyXRayTextures.MeniscusSubShadow != null && h > 3f)
+            {
+                GUI.color = Color.white;
+                GUI.DrawTexture(new Rect(x, top, w, Mathf.Min(shadowH, h)), AnatomyXRayTextures.MeniscusSubShadow);
+            }
+
+            // 3D 弯月液面反光 / 多液种柔和光学过渡界面
+            if ((isTopSurface || isInterface) && AnatomyXRayTextures.MeniscusSheen != null)
+            {
+                GUI.color = isTopSurface ? meniscusCol : new Color(meniscusCol.r, meniscusCol.g, meniscusCol.b, 0.32f);
+                float sh = isTopSurface ? sheenH : 5.0f;
+                GUI.DrawTexture(new Rect(x, top - sh * 0.42f, w, sh), AnatomyXRayTextures.MeniscusSheen);
             }
         }
+
+        // 精液粘壁挂珠 / 尿液上升微气泡（低饱和度贴合冰蓝透视风）
+        if (isTopSurface && AnatomyXRayTextures.Droplet != null)
+        {
+            if (!isBlood && kind == InfusedFluidKind.Cum)
+            {
+                GUI.color = new Color(0.92f, 0.95f, 0.96f, 0.46f);
+                for (int d = 0; d < 2; d++)
+                {
+                    float dx = cavity.x + cavity.width * (0.28f + d * 0.42f);
+                    float dy = Mathf.Max(cavity.y + 4f, yTop - 6f - (d * 5f));
+                    GUI.DrawTexture(new Rect(dx - 2.2f, dy, 4.4f, 7f), AnatomyXRayTextures.Droplet);
+                }
+            }
+            else if (!isBlood && kind == InfusedFluidKind.Urine && bandH > 14f)
+            {
+                GUI.color = new Color(0.98f, 0.95f, 0.72f, 0.42f);
+                for (int b = 0; b < 3; b++)
+                {
+                    float prog = Mathf.Repeat(t * (0.38f + b * 0.11f) + b * 0.37f, 1f);
+                    float bx = cavity.x + cavity.width * (0.26f + b * 0.24f) + Mathf.Sin(t * 2.4f + b) * 2f;
+                    float by = Mathf.Lerp(yBottom - 3f, yTop + 3f, prog);
+                    GUI.DrawTexture(new Rect(bx - 1.8f, by - 1.8f, 3.6f, 3.6f), AnatomyXRayTextures.SoftGlow);
+                }
+            }
+        }
+        GUI.color = old;
     }
 
     static void DrawAnimatedDropletsAlongPath(Vector2 p0, Vector2 p1, Vector2 p2, int count, float speed, Color col, bool reverse)

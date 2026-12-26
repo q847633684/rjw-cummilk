@@ -58,8 +58,8 @@
 			<addictiveness>0</addictiveness>
 			<listOrder>1001</listOrder>
 			<overdoseSeverityOffset>
-				<min>0.08</min>
-				<max>0.14</max>
+				<min>0</min>
+				<max>0</max>
 			</overdoseSeverityOffset>
 		</li>
 	</comps>	
@@ -124,8 +124,8 @@
 			<addictiveness>0</addictiveness>
 			<listOrder>1001</listOrder>
 			<overdoseSeverityOffset>
-				<min>0.08</min>
-				<max>0.14</max>
+				<min>0</min>
+				<max>0</max>
 			</overdoseSeverityOffset>
 		</li>
 	</comps>		

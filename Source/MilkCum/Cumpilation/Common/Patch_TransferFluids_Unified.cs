@@ -43,6 +43,22 @@ public static class Patch_TransferFluids_Unified
         });
 
         RunStep("RecordsAndThoughts", () => UpdateRecordAndGiveThoughts(props, validDirection));
+
+        RunStep("SexXRayEjaculation", () =>
+        {
+            if (!validDirection || props.pawn == null) return;
+            float totalMl = 0f;
+            float mult = MilkCum.Milk.SiblingBond.SiblingPhysiologyHelper.SexFluidAmountMultiplier(props.pawn, props.partner)
+                * MilkCum.Compat.AciLactationCompat.GetSemenOutputMultiplier(props.pawn);
+            foreach (var g in FluidUtility.GetGenitalsWithFluids(props.pawn))
+            {
+                var comp = g?.GetPartComp();
+                if (comp != null && comp.FluidAmount > 0f)
+                    totalMl += comp.FluidAmount * mult;
+            }
+            if (totalMl > 0.01f)
+                MilkCum.UI.SexXRayStateTracker.RecordEjaculation(props.pawn, props.partner, props.sexType, totalMl, props.usedCondom);
+        });
     }
 
     static void RunStep(string module, Action step)

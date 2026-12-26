@@ -13,10 +13,7 @@ namespace MilkCum.UI;
 /// </summary>
 public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
 {
-    const float BadgeGap = 2f;
     const float BadgePad = 3f;
-    static readonly Color BadgeOnBg = new(0.42f, 0.62f, 0.32f, 0.55f);
-    static readonly Color BadgeOffBg = new(0.28f, 0.28f, 0.28f, 0.55f);
     static readonly Color ButtonBg = new(0.32f, 0.26f, 0.18f, 0.92f);
     static readonly Color ButtonBorder = new(0.48f, 0.38f, 0.26f, 1f);
 
@@ -44,14 +41,8 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
     static readonly Dictionary<int, CellCache> CellCaches = new();
     static readonly Dictionary<int, FlagsCache> FlagsCaches = new();
 
-    static string _selfHandShort;
-    static string SelfHandShort => _selfHandShort ??= "MilkCum.RestrictColSelfHandShort".Translate();
-    static string _selfMachineShort;
-    static string SelfMachineShort => _selfMachineShort ??= "MilkCum.RestrictColSelfMachineShort".Translate();
-    static float? _selfHandShortW;
-    static float SelfHandShortW => _selfHandShortW ??= Text.CalcSize(SelfHandShort).x + 6f;
-    static float? _selfMachineShortW;
-    static float SelfMachineShortW => _selfMachineShortW ??= Text.CalcSize(SelfMachineShort).x + 6f;
+    static string _consentBtnLabel;
+    static string ConsentBtnLabel => _consentBtnLabel ??= "MilkCum.RestrictColButtonLabel".Translate();
 
     public override void DoCell(Rect rect, Pawn pawn, PawnTable table)
     {
@@ -69,41 +60,11 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
         TextAnchor oldAnchor = Text.Anchor;
         Color oldColor = GUI.color;
 
-        Text.Font = GameFont.Tiny;
-        float x = inner.x + BadgePad;
-
-        if (c.locked)
-        {
-            float lockW = 14f;
-            float lockH = Mathf.Min(16f, inner.height - 4f);
-            float ly = inner.y + (inner.height - lockH) * 0.5f;
-            Rect lockRect = new(x, ly, lockW, lockH);
-            Text.Anchor = TextAnchor.MiddleCenter;
-            GUI.color = new Color(1f, 0.85f, 0.35f);
-            Widgets.Label(lockRect, "🔒");
-            GUI.color = Color.white;
-            Text.Anchor = TextAnchor.UpperLeft;
-            x += lockW + BadgeGap;
-            if (Mouse.IsOver(lockRect) || Mouse.IsOver(rect))
-                TooltipHandler.TipRegion(rect, "MilkCum.FluidAccessLockedTip".Translate());
-        }
-
-        if (c.showMilk)
-        {
-            float badgeH = Mathf.Min(16f, inner.height - 4f);
-            float badgeW = Mathf.Max(16f, SelfHandShortW);
-            float badgeW2 = Mathf.Max(16f, SelfMachineShortW);
-            float by = inner.y + (inner.height - badgeH) * 0.5f;
-            DrawSelfBadge(new Rect(x, by, badgeW, badgeH), SelfHandShort, c.selfHand);
-            x += badgeW + BadgeGap;
-            DrawSelfBadge(new Rect(x, by, badgeW2, badgeH), SelfMachineShort, c.selfMach);
-            x += badgeW2 + BadgePad + 2f;
-        }
-
-        Text.Font = GameFont.Tiny;
-        Text.Anchor = TextAnchor.MiddleLeft;
-        GUI.color = Color.white;
-        Widgets.Label(new Rect(x, inner.y, inner.xMax - x - BadgePad, inner.height), c.summary);
+        Text.Font = GameFont.Small;
+        Text.Anchor = TextAnchor.MiddleCenter;
+        GUI.color = c.locked ? new Color(1f, 0.88f, 0.45f) : Color.white;
+        string label = c.locked ? ("🔒 " + ConsentBtnLabel) : ConsentBtnLabel;
+        Widgets.Label(inner.ContractedBy(BadgePad, 0f), label);
 
         Text.Font = oldFont;
         Text.Anchor = oldAnchor;
@@ -222,18 +183,6 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
         return seen.Count;
     }
 
-    static void DrawSelfBadge(Rect r, string text, bool on)
-    {
-        Widgets.DrawBoxSolid(r, on ? BadgeOnBg : BadgeOffBg);
-        Color old = GUI.color;
-        GUI.color = on ? Color.white : new Color(0.65f, 0.65f, 0.65f);
-        Text.Anchor = TextAnchor.MiddleCenter;
-        Text.Font = GameFont.Tiny;
-        Widgets.Label(r, text);
-        GUI.color = old;
-        Text.Anchor = TextAnchor.UpperLeft;
-    }
-
     internal static string BuildListSummary(bool showMilk, int suck, int hand, int mach, int eat)
     {
         if (!showMilk)
@@ -285,6 +234,6 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
     protected override string GetHeaderTip(PawnTable table)
         => "MilkCum.ProducerRestrictionsColumnTip".Translate();
 
-    public override int GetMinWidth(PawnTable table) => 100;
-    public override int GetOptimalWidth(PawnTable table) => 120;
+    public override int GetMinWidth(PawnTable table) => 64;
+    public override int GetOptimalWidth(PawnTable table) => 76;
 }

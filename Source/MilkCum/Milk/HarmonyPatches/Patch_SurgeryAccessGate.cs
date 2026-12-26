@@ -81,6 +81,7 @@ public static class Patch_SurgeryAccessGate
     [HarmonyPostfix]
     public static void NotifyIterationPostfix(AccessExecutionSession __state)
     {
-        __state?.Restore();
+        if (__state != null)
+            AccessExecutor.Restore(__state);
     }
 }

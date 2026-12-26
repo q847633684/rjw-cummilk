@@ -1,5 +1,6 @@
 <LanguageData>
     <MilkCum.ModName>乳井</MilkCum.ModName>
+    <MilkCum.RestrictColButtonLabel>意愿</MilkCum.RestrictColButtonLabel>
     <MilkCum.ColCreature>生物</MilkCum.ColCreature>
     <MilkCum.ColCanMilk>可挤奶</MilkCum.ColCanMilk>
     <MilkCum.ColProduct>产物</MilkCum.ColProduct>

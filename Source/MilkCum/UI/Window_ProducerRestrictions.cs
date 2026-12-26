@@ -20,7 +20,6 @@ namespace MilkCum.UI;
 public partial class Window_ProducerRestrictions : Window
 {
     const float HeaderH = 50f;
-    const float ScopeBarH = 24f;
     const float RowH = 30f;
     const float IconH = 28f;
     const float CheckColW = 48f;
@@ -74,13 +73,6 @@ public partial class Window_ProducerRestrictions : Window
     public static void OpenFocused(Pawn target, FluidAccessPartFocus targetFocus, Pawn operatorPawn = null)
     {
         if (target == null || target.Destroyed || Find.WindowStack == null) return;
-        FluidAccessPartFocus mapped = targetFocus switch
-        {
-            FluidAccessPartFocus.Breasts => FluidAccessPartFocus.Breasts,
-            FluidAccessPartFocus.Genitals or FluidAccessPartFocus.GenitalsSemen or FluidAccessPartFocus.GenitalsVagina => FluidAccessPartFocus.GenitalsSemen,
-            _ => FluidAccessPartFocus.All,
-        };
-
         IList<Window> windows = Find.WindowStack.Windows;
         if (windows != null)
         {
@@ -88,7 +80,7 @@ public partial class Window_ProducerRestrictions : Window
             {
                 if (windows[i] is Window_ProducerRestrictions w && w.producer == target)
                 {
-                    w.focus = mapped;
+                    w.focus = FluidAccessPartFocus.All;
                     if (operatorPawn != null) w.actor = operatorPawn;
                     w.snapDirty = true;
                     w.InvalidateRows();
@@ -98,7 +90,7 @@ public partial class Window_ProducerRestrictions : Window
         }
         var created = new Window_ProducerRestrictions(target, operatorPawn)
         {
-            focus = mapped,
+            focus = FluidAccessPartFocus.All,
             snapDirty = true
         };
         Find.WindowStack.Add(created);
@@ -172,13 +164,6 @@ public partial class Window_ProducerRestrictions : Window
         DrawHeaderBar(new Rect(inRect.x, inRect.y, inRect.width, HeaderH), s);
 
         float y = inRect.y + HeaderH + 6f;
-        bool showMilk = PawnColumnWorker_ProducerRestrictions.TryGetProducerFlags(producer, out bool m, out bool hasCum) && m;
-        if (showMilk && hasCum)
-        {
-            DrawScopeBar(new Rect(inRect.x, y, inRect.width, ScopeBarH));
-            y += ScopeBarH + 6f;
-        }
-
         Rect tableRect = new(inRect.x, y, inRect.width, Mathf.Max(80f, inRect.yMax - y));
         DrawWhitelistWorkspace(tableRect, s);
     }
@@ -201,18 +186,6 @@ public partial class Window_ProducerRestrictions : Window
                 tooltip: "MilkCum.UiSwitchOperatorTip".Translate()))
         {
             OpenOperatorSwitcherMenu();
-        }
-        rx -= 6f;
-
-        string xrayBtnLab = "MilkCum.UiOpenXRayBtn".Translate();
-        float xw = Mathf.Max(46f, Text.CalcSize(xrayBtnLab).x + 14f);
-        rx -= xw;
-        if (UiFlowLayout.DrawButton(new Rect(rx, r.y + 13f, xw, 24f), xrayBtnLab, UiBtnTone.Active,
-                tooltip: "MilkCum.UiOpenXRayTip".Translate()))
-        {
-            Window_AnatomyXRay.Open(producer,
-                focus == FluidAccessPartFocus.Breasts ? AnatomyXRayTab.Mammary : AnatomyXRayTab.Pelvic,
-                actor);
         }
         rx -= 6f;
 
@@ -243,25 +216,6 @@ public partial class Window_ProducerRestrictions : Window
         if (!s.MutualPartnerLabel.NullOrEmpty())
             flow.Pill("⇄ " + s.MutualPartnerLabel, UiFlowLayout.DetailPurple);
         Text.Font = GameFont.Small;
-    }
-
-    void DrawScopeBar(Rect r)
-    {
-        float gap = 6f;
-        float bw = (r.width - gap * 2f) / 3f;
-        DrawScopeBtn(new Rect(r.x, r.y, bw, r.height), "MilkCum.WhitelistScopeAll".Translate(), FluidAccessPartFocus.All);
-        DrawScopeBtn(new Rect(r.x + bw + gap, r.y, bw, r.height), "MilkCum.WhitelistScopeMilk".Translate(), FluidAccessPartFocus.Breasts);
-        DrawScopeBtn(new Rect(r.x + (bw + gap) * 2f, r.y, bw, r.height), "MilkCum.WhitelistScopeCum".Translate(), FluidAccessPartFocus.GenitalsSemen);
-    }
-
-    void DrawScopeBtn(Rect r, string label, FluidAccessPartFocus target)
-    {
-        if (UiFlowLayout.DrawButton(r, label, focus == target ? UiBtnTone.Active : UiBtnTone.Base))
-        {
-            focus = target;
-            InvalidateRows();
-            SoundDefOf.Click.PlayOneShotOnCamera();
-        }
     }
 
     void SwitchToMutualPartner(Pawn partner)

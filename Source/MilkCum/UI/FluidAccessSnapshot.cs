@@ -1309,11 +1309,28 @@ public sealed class FluidAccessSnapshot
     {
         if (pawn == null) return;
 
-        // 1. Batch 5 路线 A：左右独立乳池 + 深层储备 + 追奶 + 未愈合穿孔
+        // 1. Batch 5 路线 A：左右独立乳池 + 深层储备 + 追奶 + 未愈合穿孔 + 全方位乳池指标
         s.BreastSides.Clear();
         if (comp != null)
         {
             var entries = comp.OpBreastPoolEntries();
+            var lactComp = pawn.LactatingHediffComp();
+            var breastList = pawn.GetBreastsCached();
+            Hediff primaryBreast = null;
+            int primaryIdx = 0;
+            if (breastList != null)
+            {
+                for (int b = 0; b < breastList.Count; b++)
+                {
+                    if (breastList[b]?.def != null && BreastPoolExtensions.CanBreastHediffLactate(breastList[b]))
+                    {
+                        primaryBreast = breastList[b];
+                        primaryIdx = b;
+                        break;
+                    }
+                }
+                if (primaryBreast == null && breastList.Count > 0) primaryBreast = breastList[0];
+            }
             float adaptAvg = comp.GetAdaptationCapacityMultiplier();
             bool hasMastitisAny = false;
             bool anyLowForced = false;
@@ -1325,12 +1342,30 @@ public sealed class FluidAccessSnapshot
                 {
                     var e = entries[i];
                     if (string.IsNullOrEmpty(e.Key)) continue;
-                    float sideCap = Mathf.Max(0.01f, e.Capacity * comp.GetSideAdaptationMultiplier(e.Key, e.Capacity, adaptAvg));
+                    float adaptSide = comp.GetSideAdaptationMultiplier(e.Key, e.Capacity, adaptAvg);
+                    float sideCap = Mathf.Max(0.01f, e.Capacity * adaptSide);
                     float full = comp.GetFullnessForKey(e.Key);
                     bool inf = comp.MastitisInflamedSides != null && comp.MastitisInflamedSides.Contains(e.Key);
                     if (inf) hasMastitisAny = true;
-                    if (breastForced && full / sideCap < 0.15f) anyLowForced = true;
+                    float comfortRatio = full / sideCap;
+                    if (breastForced && comfortRatio < 0.15f) anyLowForced = true;
                     float stretchCap = Mathf.Max(sideCap, sideCap * e.StretchCapFactor);
+                    float fullMl = BreastVolumeMath.PoolUnitsToMl(full);
+                    float weanRatio = comp.GetSideWeaningFlowRatio(e.Key);
+                    float letdownMult = (MilkCumSettings.enableLetdownReflex && lactComp != null)
+                        ? lactComp.GetLetdownReflexFlowMultiplier(e.Key)
+                        : 1f;
+                    float leak = comp.lastTickOverflowLeakBySide != null && comp.lastTickOverflowLeakBySide.TryGetValue(e.Key, out float lv) ? lv : 0f;
+                    float hindRatio = DualMilkStoreMath.ComputeHindmilkRatio(comfortRatio, comfortRatio);
+                    string curCup = null;
+                    float curWeightG = 0f;
+                    float singleTissueMl = 0f;
+                    if (primaryBreast != null && BreastPoolExtensions.TryGetSingleBreastCurrentMetrics(
+                            pawn, primaryBreast, primaryIdx, fullMl,
+                            out singleTissueMl, out _, out curWeightG, out _, out var curBs))
+                    {
+                        curCup = curBs.ToString();
+                    }
                     ThingDef sideMilkDef = comp.ResolveMilkDefForSide(e.Key);
                     s.BreastSides.Add(new BreastSideVm
                     {
@@ -1344,9 +1379,17 @@ public sealed class FluidAccessSnapshot
                         Fullness = full,
                         BaseCap = sideCap,
                         StretchCap = stretchCap,
-                        FullnessMl = BreastVolumeMath.PoolUnitsToMl(full),
+                        FullnessMl = fullMl,
                         BaseCapMl = BreastVolumeMath.PoolUnitsToMl(sideCap),
                         StretchCapMl = BreastVolumeMath.PoolUnitsToMl(stretchCap),
+                        CurrentCup = curCup,
+                        CurrentWeightGrams = curWeightG,
+                        SingleTissueMl = singleTissueMl,
+                        AdaptationMult = adaptSide,
+                        WeaningFlowRatio = weanRatio,
+                        LetdownMult = letdownMult,
+                        OverflowLeak = leak,
+                        HindmilkRatio = hindRatio,
                     });
                 }
             }
@@ -1546,29 +1589,104 @@ public sealed class FluidAccessSnapshot
         vm.IsPregnant = chamber == FluidInfusionChamber.Womb && vm.CapacityMl > MilkCum.Milk.Data.AnatomyRoutingMath.UterusNonPregnantMaxMl + 1f;
         var comp = FluidInfusionUtility.TryGet(pawn, chamber);
         float totalFrac = 0f;
+        // 膀胱：同步 Dubs Bad Hygiene 自然尿意（1 - CurLevelPercentage：0=排空，1=憋满）
+        if (chamber == FluidInfusionChamber.Bladder)
+        {
+            float dbhUrine01 = MilkCum.Compat.DubsBadHygieneCompat.GetBladderNeed01(pawn);
+            if (dbhUrine01 > 0.005f)
+            {
+                totalFrac += dbhUrine01;
+                vm.Segments.Add(new FluidSegmentVm
+                {
+                    Fraction = Mathf.Clamp01(dbhUrine01),
+                    Color = UiFlowLayout.FluidUrineColor,
+                    Kind = InfusedFluidKind.Urine,
+                    IsSelf = true,
+                    SourceId = pawn.thingIDNumber,
+                    SourceLabel = pawn.LabelShort,
+                    DensityGPerMl = FluidStratificationMath.GetDensityGPerMl(FluidStratumKind.Urine),
+                });
+            }
+        }
         if (comp?.entries != null)
         {
             for (int i = 0; i < comp.entries.Count; i++)
             {
                 var e = comp.entries[i];
                 if (e == null || e.amount <= 0.0001f) continue;
+                bool isSelf = e.sourceProducer == null || e.sourceProducer == pawn;
+                int srcId = e.sourceProducer != null ? e.sourceProducer.thingIDNumber : pawn.thingIDNumber;
+                Color segCol = FluidColor(e.kind, e.sourceProducer);
+                if (!isSelf)
+                    segCol = ApplyDonorColorShift(segCol, srcId);
                 totalFrac += e.amount;
                 vm.Segments.Add(new FluidSegmentVm
                 {
                     Fraction = Mathf.Clamp01(e.amount),
-                    Color = FluidColor(e.kind, e.sourceProducer)
+                    Color = segCol,
+                    Kind = e.kind,
+                    IsSelf = isSelf,
+                    SourceId = srcId,
+                    SourceLabel = e.sourceProducer?.LabelShort,
+                    DensityGPerMl = FluidStratificationMath.GetDensityGPerMl(ToStratumKind(e.kind, isBlood: false)),
                 });
             }
         }
-        // 子宫/直肠同步叠加 Cumpilation 占用
-        if (chamber == FluidInfusionChamber.Womb && Cumpilation.DefOfs.Cumpilation_Cumflation != null)
+        // 子宫/直肠同步叠加 Cumpilation 占用与月经系统真实经血/精液
+        if (chamber == FluidInfusionChamber.Womb)
         {
-            float sev = pawn.health?.hediffSet?.GetFirstHediffOfDef(Cumpilation.DefOfs.Cumpilation_Cumflation)?.Severity ?? 0f;
-            float frac = Mathf.Clamp01(sev / 1.05f);
-            if (frac > 0.001f)
+            float cumflationFrac = 0f;
+            if (Cumpilation.DefOfs.Cumpilation_Cumflation != null)
             {
-                totalFrac += frac;
-                vm.Segments.Add(new FluidSegmentVm { Fraction = frac, Color = UiFlowLayout.FluidCumColor });
+                float sev = pawn.health?.hediffSet?.GetFirstHediffOfDef(Cumpilation.DefOfs.Cumpilation_Cumflation)?.Severity ?? 0f;
+                cumflationFrac = Mathf.Clamp01(sev / 1.05f);
+                if (cumflationFrac > 0.001f)
+                {
+                    totalFrac += cumflationFrac;
+                    vm.Segments.Add(new FluidSegmentVm
+                    {
+                        Fraction = cumflationFrac,
+                        Color = UiFlowLayout.FluidCumColor,
+                        Kind = InfusedFluidKind.Cum,
+                        IsSelf = false,
+                        SourceId = -1,
+                        DensityGPerMl = FluidStratificationMath.GetDensityGPerMl(FluidStratumKind.Cum),
+                    });
+                }
+            }
+            var mSnap = MilkCum.Compat.MenstruationCompat.ReadVisualSnapshot(pawn);
+            if (mSnap.Available)
+            {
+                if (mSnap.IsBleeding)
+                {
+                    const float bloodFrac = 0.14f;
+                    totalFrac += bloodFrac;
+                    vm.Segments.Add(new FluidSegmentVm
+                    {
+                        Fraction = bloodFrac,
+                        Color = new Color(0.76f, 0.14f, 0.20f, 0.92f),
+                        Kind = InfusedFluidKind.None,
+                        IsBlood = true,
+                        IsSelf = true,
+                        SourceId = pawn.thingIDNumber,
+                        SourceLabel = pawn.LabelShort,
+                        DensityGPerMl = FluidStratificationMath.GetDensityGPerMl(FluidStratumKind.Blood),
+                    });
+                }
+                float extraCum = Mathf.Max(0f, mSnap.TotalCumPercent - cumflationFrac);
+                if (extraCum > 0.005f)
+                {
+                    totalFrac += extraCum;
+                    vm.Segments.Add(new FluidSegmentVm
+                    {
+                        Fraction = Mathf.Clamp01(extraCum),
+                        Color = Color.Lerp(UiFlowLayout.FluidCumColor, mSnap.MixtureColor, 0.35f),
+                        Kind = InfusedFluidKind.Cum,
+                        IsSelf = false,
+                        SourceId = -2,
+                        DensityGPerMl = FluidStratificationMath.GetDensityGPerMl(FluidStratumKind.Cum),
+                    });
+                }
             }
         }
         else if (chamber == FluidInfusionChamber.Anus)
@@ -1578,10 +1696,54 @@ public sealed class FluidAccessSnapshot
             if (sev > 0.001f)
             {
                 totalFrac += sev;
-                vm.Segments.Add(new FluidSegmentVm { Fraction = Mathf.Clamp01(sev), Color = UiFlowLayout.FluidCumColor });
+                vm.Segments.Add(new FluidSegmentVm
+                {
+                    Fraction = Mathf.Clamp01(sev),
+                    Color = UiFlowLayout.FluidCumColor,
+                    Kind = InfusedFluidKind.Cum,
+                    IsSelf = false,
+                    SourceId = -1,
+                    DensityGPerMl = FluidStratificationMath.GetDensityGPerMl(FluidStratumKind.Cum),
+                });
             }
         }
+
+        // 按物理密度（重→轻）与来源（自身→他人→SourceId）自底向上排序
+        if (vm.Segments.Count > 1)
+        {
+            vm.Segments.Sort((a, b) => FluidStratificationMath.CompareBottomToTop(
+                a.DensityGPerMl, a.IsSelf, a.SourceId,
+                b.DensityGPerMl, b.IsSelf, b.SourceId));
+        }
+
         vm.OccupiedMl = Mathf.Clamp01(totalFrac) * vm.CapacityMl;
+    }
+
+    internal static FluidStratumKind ToStratumKind(InfusedFluidKind kind, bool isBlood)
+    {
+        if (isBlood) return FluidStratumKind.Blood;
+        return kind switch
+        {
+            InfusedFluidKind.LivingLatex => FluidStratumKind.LivingLatex,
+            InfusedFluidKind.Cum => FluidStratumKind.Cum,
+            InfusedFluidKind.Milk => FluidStratumKind.Milk,
+            InfusedFluidKind.Urine => FluidStratumKind.Urine,
+            InfusedFluidKind.GirlCum => FluidStratumKind.GirlCum,
+            _ => FluidStratumKind.Milk,
+        };
+    }
+
+    /// <summary>为他人来源的同种液体施加微幅稳定色差，便于区分「自己尿液 vs 他人尿液」等分层。</summary>
+    internal static Color ApplyDonorColorShift(Color baseCol, int sourceId)
+    {
+        float hash = ((sourceId * 2654435761u) & 0xFFFFu) / 65535f;
+        float lumShift = Mathf.Lerp(-0.16f, 0.14f, hash);
+        float warmShift = Mathf.Lerp(-0.06f, 0.08f, Mathf.Repeat(hash * 2.7f, 1f));
+        return new Color(
+            Mathf.Clamp01(baseCol.r + lumShift + warmShift),
+            Mathf.Clamp01(baseCol.g + lumShift),
+            Mathf.Clamp01(baseCol.b + lumShift - warmShift * 0.5f),
+            baseCol.a);
     }
 
     static string BuildBreastPhysicalSummary(Pawn pawn, CompMilkCumMilkable comp)

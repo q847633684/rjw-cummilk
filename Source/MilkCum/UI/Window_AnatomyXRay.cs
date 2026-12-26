@@ -18,7 +18,6 @@ public enum AnatomyXRayTab : byte
 public class Window_AnatomyXRay : Window
 {
     const float HeaderH = 50f;
-    const float TabH = 26f;
     const float FooterH = 56f;
     const int SnapshotIntervalTicks = 15;
 
@@ -126,11 +125,8 @@ public class Window_AnatomyXRay : Window
             Rect header = new(inRect.x + 6f, inRect.y + 6f, inRect.width - 12f, HeaderH);
             DrawHeader(header);
 
-            Rect tabs = new(inRect.x + 6f, header.yMax + 6f, inRect.width - 12f, TabH);
-            DrawTabs(tabs);
-
             float footerY = inRect.yMax - FooterH - 6f;
-            Rect canvas = new(inRect.x + 6f, tabs.yMax + 6f, inRect.width - 12f, Mathf.Max(120f, footerY - (tabs.yMax + 12f)));
+            Rect canvas = new(inRect.x + 6f, header.yMax + 6f, inRect.width - 12f, Mathf.Max(120f, footerY - (header.yMax + 12f)));
             Rect footer = new(inRect.x + 6f, footerY, inRect.width - 12f, FooterH);
 
             if (activeTab == AnatomyXRayTab.Mammary)
@@ -154,19 +150,7 @@ public class Window_AnatomyXRay : Window
         Widgets.ThingIcon(portrait, pawn);
 
         float rx = r.xMax - 8f;
-        string consoleBtn = "MilkCum.NhtOpenWhitelistBtn".Translate();
         Text.Font = GameFont.Tiny;
-        float cw = Mathf.Max(68f, Text.CalcSize(consoleBtn).x + 14f);
-        rx -= cw;
-        if (UiFlowLayout.DrawButton(new Rect(rx, r.y + 13f, cw, 24f), consoleBtn, UiBtnTone.Purple))
-        {
-            FluidAccessPartFocus focus = activeTab == AnatomyXRayTab.Mammary
-                ? FluidAccessPartFocus.Breasts
-                : FluidAccessPartFocus.Bladder;
-            Window_ProducerRestrictions.OpenFocused(pawn, focus, actor);
-        }
-        rx -= 10f;
-
         string followLbl = "MilkCum.XRayFollowSelected".Translate();
         float fw = Mathf.Max(82f, Text.CalcSize(followLbl).x + 28f);
         rx -= fw;
@@ -182,26 +166,9 @@ public class Window_AnatomyXRay : Window
 
         Text.Font = GameFont.Tiny;
         GUI.color = UiFlowLayout.DetailKey;
-        Widgets.Label(new Rect(leftX, r.y + 27f, leftW, 18f), "MilkCum.XRaySubtitle".Translate());
-    }
-
-    void DrawTabs(Rect r)
-    {
-        float gap = 6f;
-        float tw = (r.width - gap) * 0.5f;
-        if (UiFlowLayout.DrawButton(
-                new Rect(r.x, r.y, tw, r.height),
-                "MilkCum.XRayTabMammary".Translate(),
-                activeTab == AnatomyXRayTab.Mammary ? UiBtnTone.Active : UiBtnTone.Base))
-        {
-            activeTab = AnatomyXRayTab.Mammary;
-        }
-        if (UiFlowLayout.DrawButton(
-                new Rect(r.x + tw + gap, r.y, tw, r.height),
-                "MilkCum.XRayTabPelvic".Translate(),
-                activeTab == AnatomyXRayTab.Pelvic ? UiBtnTone.Active : UiBtnTone.Base))
-        {
-            activeTab = AnatomyXRayTab.Pelvic;
-        }
+        string sub = activeTab == AnatomyXRayTab.Mammary
+            ? "MilkCum.XRayTabMammary".Translate().ToString()
+            : "MilkCum.XRayTabPelvic".Translate().ToString();
+        Widgets.Label(new Rect(leftX, r.y + 27f, leftW, 18f), sub);
     }
 }

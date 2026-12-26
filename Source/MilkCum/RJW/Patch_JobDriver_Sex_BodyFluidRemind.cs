@@ -30,9 +30,14 @@ public static class Patch_JobDriver_Sex_Animate_BodyFluidRemind
     static void Postfix(JobDriver __instance)
     {
         if (__instance == null) return;
-        TryRemind(_pawnField(__instance));
-        if (_partnerProperty?.GetValue(__instance, null) is Pawn partner)
+        Pawn pawn = _pawnField(__instance);
+        Pawn partner = _partnerProperty?.GetValue(__instance, null) as Pawn;
+        TryRemind(pawn);
+        if (partner != null)
             TryRemind(partner);
+        MilkCum.UI.SexXRayStateTracker.RecordStroke(pawn, partner);
+        if (partner != null)
+            MilkCum.UI.SexXRayStateTracker.RecordStroke(partner, pawn);
     }
 
     static void TryRemind(Pawn p)

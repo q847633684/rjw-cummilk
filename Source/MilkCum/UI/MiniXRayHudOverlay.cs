@@ -268,23 +268,43 @@ public static class MiniXRayHudOverlay
     {
         var comp = FluidInfusionUtility.TryGet(pawn, chamber);
         int parasites = chamber == FluidInfusionChamber.Womb ? GonadzCompat.CountWombOrGonadParasites(pawn) : 0;
-        Color border = parasites > 0 ? UiFlowLayout.DetailRed : UiFlowLayout.ColCardBorder;
+        bool ejacPulse = chamber == FluidInfusionChamber.Womb && SexXRayStateTracker.IsEjaculating(pawn);
+        Color border = ejacPulse
+            ? Color.Lerp(UiFlowLayout.DetailGold, Color.white, 0.5f + 0.5f * Mathf.Sin(Time.realtimeSinceStartup * 10f))
+            : (parasites > 0 ? UiFlowLayout.DetailRed : UiFlowLayout.ColCardBorder);
         UiFlowLayout.DrawBox(r, new Color(0.03f, 0.04f, 0.06f, 0.9f), border);
 
-        if (comp?.entries != null && comp.entries.Count > 0)
+        float y = r.yMax - 1f;
+        float avail = r.height - 2f;
+        var layers = new List<(float frac, Color col, float density, bool isSelf, int srcId)>(8);
+        if (chamber == FluidInfusionChamber.Bladder)
         {
-            float y = r.yMax - 1f;
-            float avail = r.height - 2f;
+            float dbhUrine01 = DubsBadHygieneCompat.GetBladderNeed01(pawn);
+            if (dbhUrine01 > 0.005f)
+                layers.Add((dbhUrine01, UiFlowLayout.FluidUrineColor, FluidStratificationMath.GetDensityGPerMl(FluidStratumKind.Urine), true, pawn.thingIDNumber));
+        }
+        if (comp?.entries != null)
+        {
             for (int i = 0; i < comp.entries.Count; i++)
             {
                 var e = comp.entries[i];
                 if (e == null || e.amount <= 0.0001f) continue;
-                float segH = Mathf.Clamp01(e.amount) * avail;
-                y -= segH;
-                if (y < r.y + 1f) { segH -= (r.y + 1f) - y; y = r.y + 1f; }
-                if (segH > 0.4f)
-                    Widgets.DrawBoxSolid(new Rect(r.x + 1f, y, r.width - 2f, segH), FluidAccessSnapshot.FluidColor(e.kind, e.sourceProducer));
+                bool isSelf = e.sourceProducer == null || e.sourceProducer == pawn;
+                int srcId = e.sourceProducer != null ? e.sourceProducer.thingIDNumber : pawn.thingIDNumber;
+                Color col = FluidAccessSnapshot.FluidColor(e.kind, e.sourceProducer);
+                if (!isSelf) col = FluidAccessSnapshot.ApplyDonorColorShift(col, srcId);
+                layers.Add((e.amount, col, FluidStratificationMath.GetDensityGPerMl(FluidAccessSnapshot.ToStratumKind(e.kind, false)), isSelf, srcId));
             }
+        }
+        layers.Sort((a, b) => FluidStratificationMath.CompareBottomToTop(a.density, a.isSelf, a.srcId, b.density, b.isSelf, b.srcId));
+        for (int i = 0; i < layers.Count; i++)
+        {
+            var layer = layers[i];
+            float segH = Mathf.Clamp01(layer.frac) * avail;
+            y -= segH;
+            if (y < r.y + 1f) { segH -= (r.y + 1f) - y; y = r.y + 1f; }
+            if (segH > 0.4f)
+                Widgets.DrawBoxSolid(new Rect(r.x + 1f, y, r.width - 2f, segH), layer.col);
         }
 
         if (parasites > 0)

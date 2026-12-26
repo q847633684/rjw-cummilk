@@ -1,5 +1,6 @@
 <LanguageData>
     <MilkCum.ModName>MilkCum</MilkCum.ModName>
+    <MilkCum.RestrictColButtonLabel>Consent</MilkCum.RestrictColButtonLabel>
     <MilkCum.ColCreature>Creature</MilkCum.ColCreature>
     <MilkCum.ColCanMilk>Milkable</MilkCum.ColCanMilk>
     <MilkCum.ColProduct>Product</MilkCum.ColProduct>

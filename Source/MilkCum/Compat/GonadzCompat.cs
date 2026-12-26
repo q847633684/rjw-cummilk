@@ -246,23 +246,8 @@ public static class GonadzCompat
         {
             Hediff h = hediffs[i];
             if (h?.def?.defName == null) continue;
-            if (h.def.defName.IndexOf("Parasite", StringComparison.OrdinalIgnoreCase) >= 0)
-            {
+            if (h.def.defName.IndexOf("Parasite", StringComparison.OrdinalIgnoreCase) >= 0 && h.Severity > 0.001f)
                 count++;
-                continue;
-            }
-            if (h is HediffWithComps hwc && hwc.comps != null)
-            {
-                for (int c = 0; c < hwc.comps.Count; c++)
-                {
-                    var comp = hwc.comps[c];
-                    if (comp != null && comp.GetType().Name.IndexOf("Parasite", StringComparison.OrdinalIgnoreCase) >= 0)
-                    {
-                        count++;
-                        break;
-                    }
-                }
-            }
         }
         return count;
     }
