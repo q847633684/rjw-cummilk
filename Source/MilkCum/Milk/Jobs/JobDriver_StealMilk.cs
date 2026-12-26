@@ -20,6 +20,7 @@ public class JobDriver_StealMilk : JobDriver
     protected override IEnumerable<Toil> MakeNewToils()
     {
         this.FailOnDestroyedNullOrForbidden(TargetIndex.A);
+        this.FailOn(() => MilkCum.Milk.Permissions.BodyPortResolver.IsMouthBlocked(pawn, out _));
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.ClosestTouch);
         Toil drink = Toils_General.Wait(450);
         drink.WithProgressBarToilDelay(TargetIndex.A);

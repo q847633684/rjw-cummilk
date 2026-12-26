@@ -139,6 +139,7 @@ public class FloatMenuOptionProvider_LatexFurniture : FloatMenuOptionProvider
     static IEnumerable<FloatMenuOption> OptionsForTargetPawn(Pawn selPawn, Pawn target)
     {
         if (selPawn.health?.capacities?.CapableOf(PawnCapacityDefOf.Manipulation) != true) yield break;
+        if (MilkCum.Milk.Permissions.BodyPortResolver.IsWearingArmbinder(selPawn)) yield break;
         if (selPawn.Map?.listerBuildings == null) yield break;
         if (!selPawn.CanReserveAndReach(target, PathEndMode.OnCell, Danger.Some)) yield break;
 

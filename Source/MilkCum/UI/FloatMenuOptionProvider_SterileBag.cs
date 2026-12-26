@@ -42,12 +42,34 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
             if (!hasCath && !hasPump) yield break;
             if (existing != null || (nanoSelf != null && nanoSelf.AttachedSterileBag != null)) yield break;
             if (!sel.CanReach(clickedThing, PathEndMode.ClosestTouch, Danger.Deadly)) yield break;
-            yield return new FloatMenuOption("MilkCum.SterileBagHangOnSelf".Translate(), () =>
+            string selfHangLabel = "MilkCum.SterileBagHangOnSelf".Translate();
+            if (BodyPortResolver.IsWearingArmbinder(sel))
+            {
+                yield return new FloatMenuOption(selfHangLabel + " (" + "MilkCum.FailArmbinderHands".Translate() + ")", null);
+                yield break;
+            }
+            var selfReq = new AccessRequest
+            {
+                Actor = sel,
+                Target = sel,
+                TargetPorts = UnifiedBodyPort.Urethra,
+                Intent = AccessIntent.Configure,
+                NeedsHands = true
+            };
+            var selfDecision = AccessPolicy.Evaluate(selfReq);
+            if (!selfDecision.Allowed)
+            {
+                yield return new FloatMenuOption(selfHangLabel + " (" + (selfDecision.FailReasonKey ?? "MilkCum.UrethraLocked").Translate() + ")", null);
+                yield break;
+            }
+            yield return new FloatMenuOption(selfHangLabel, () =>
             {
                 void Do()
                 {
-                    if (clickedThing.Spawned) clickedThing.DeSpawn();
-                    if (!CatheterUtility.TryAttachBag(sel, clickedThing, byKeyholder: true, out string fail))
+                    if (clickedThing.Destroyed || !clickedThing.Spawned) return;
+                    bool hasKey = BodyPortResolver.HoldsAllRequiredKeys(sel, sel, UnifiedBodyPort.Urethra, physicalOnly: true);
+                    clickedThing.DeSpawn();
+                    if (!CatheterUtility.TryAttachBag(sel, clickedThing, byKeyholder: hasKey, out string fail))
                     {
                         GenPlace.TryPlaceThing(clickedThing, sel.Position, sel.Map, ThingPlaceMode.Near);
                         if (!fail.NullOrEmpty()) Messages.Message(fail, MessageTypeDefOf.RejectInput, false);
@@ -55,7 +77,7 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
                     }
                     CatheterLinkUtility.NotifyManualBagAttach(sel);
                 }
-                Do();
+                MilkCum.Milk.Jobs.JobDriver_KeyholderAdjustGear.QueueThingAction(sel, clickedThing, Do);
             });
             yield break;
         }

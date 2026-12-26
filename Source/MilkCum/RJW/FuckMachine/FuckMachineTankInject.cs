@@ -197,7 +197,10 @@ public static class FuckMachineTankInject
     {
         if (!FuckMachineAccess.CanUseOrifice(recipient, orifice, out _, requireAccessibleSeal: false))
             return false;
-        if (!MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(recipient, recipient, MilkCum.Milk.Data.UnifiedBodyPort.Genitals, out _))
+        var injectPort = orifice == FuckMachineOrifice.Anus
+            ? MilkCum.Milk.Data.UnifiedBodyPort.Anus
+            : MilkCum.Milk.Data.UnifiedBodyPort.Vagina;
+        if (!MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(recipient, recipient, injectPort, out _))
             return false;
         if (!TryFindInjectableBottle(fm, recipient, out Thing bottle)) return false;
 
@@ -243,7 +246,10 @@ public static class FuckMachineTankInject
         sev = 0f;
         if (!CumflationUtility.CanBeCumflated(recipient)) return false;
         sev = CumflationUtility.DetermineCumflationSeverity(recipient, fluidAmount, fluid);
-        return sev > 0f;
+        float room = MilkCum.Milk.Fluids.FluidInfusionUtility.GetChamberRoom(
+            recipient, MilkCum.Milk.Fluids.FluidInfusionChamber.Womb, MilkCum.Milk.Fluids.InfusedFluidKind.Cum);
+        sev = Mathf.Min(sev, room);
+        return sev > 1e-4f;
     }
 
     static void ApplyCumflation(Pawn recipient, Pawn producer, SexFluidDef fluid, float fluidAmount, float sev)
@@ -265,7 +271,10 @@ public static class FuckMachineTankInject
         hed = null;
         if (!StuffingUtility.CanBeStuffed(recipient)) return false;
         sev = StuffingUtility.DetermineStuffingSeverity(recipient, fluidAmount, fluid);
-        if (sev <= 0f) return false;
+        float room = MilkCum.Milk.Fluids.FluidInfusionUtility.GetChamberRoom(
+            recipient, MilkCum.Milk.Fluids.FluidInfusionChamber.Anus, MilkCum.Milk.Fluids.InfusedFluidKind.Cum);
+        sev = Mathf.Min(sev, room);
+        if (sev <= 1e-4f) return false;
         hed = StuffingUtility.GetOrCreateStuffHediff(recipient, fluid);
         if (hed == null) return false;
         float next = Mathf.Min(1f, hed.Severity + Mathf.Min(1f, sev));

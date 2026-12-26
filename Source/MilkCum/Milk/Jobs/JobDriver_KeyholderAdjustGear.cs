@@ -69,6 +69,27 @@ public class JobDriver_KeyholderAdjustGear : JobDriver
         return true;
     }
 
+    public static bool QueueThingAction(Pawn actor, Thing target, Action onComplete)
+    {
+        if (actor == null || target == null || onComplete == null) return false;
+        if (actor.Dead || target.Destroyed || !actor.Spawned || !target.Spawned) return false;
+        if (!actor.CanReach(target, PathEndMode.ClosestTouch, Danger.Some)) return false;
+
+        JobDef def = MilkCumDefOf.MilkCum_KeyholderAdjustGear;
+        if (def == null || actor.jobs == null)
+            return false;
+
+        PruneOrphanedActions();
+        Job job = JobMaker.MakeJob(def, target);
+        PendingActions[job.loadID] = onComplete;
+        if (!actor.jobs.TryTakeOrderedJob(job, JobTag.Misc))
+        {
+            PendingActions.Remove(job.loadID);
+            return false;
+        }
+        return true;
+    }
+
     internal static void PruneOrphanedActions()
     {
         if (PendingActions.Count == 0) return;
@@ -106,20 +127,26 @@ public class JobDriver_KeyholderAdjustGear : JobDriver
 
     public override bool TryMakePreToilReservations(bool errorOnFailed)
     {
-        return TargetA.Thing is not Pawn targetPawn
-               || targetPawn == pawn
+        return TargetA.Thing == pawn
                || pawn.Reserve(TargetA, job, 1, -1, null, errorOnFailed);
     }
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
         this.FailOnDespawnedOrNull(TargetIndex.A);
-        this.FailOn(() => TargetA.Pawn == null || TargetA.Pawn.Dead);
+        this.FailOn(() => TargetA.Thing is Pawn tp && tp.Dead);
 
         AddFinishAction(_ => { if (job != null) PendingActions.Remove(job.loadID); });
 
-        if (TargetA.Pawn != pawn)
-            yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
+        if (TargetA.Thing is Pawn targetPawn)
+        {
+            if (targetPawn != pawn)
+                yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
+        }
+        else
+        {
+            yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.ClosestTouch);
+        }
 
         Toil wait = Toils_General.Wait(AdjustDurationTicks, TargetIndex.A);
         wait.FailOn(() => job == null || !PendingActions.ContainsKey(job.loadID));

@@ -53,8 +53,14 @@ public class FloatMenuOptionProvider_LivingLatex : FloatMenuOptionProvider
             int needed = Comp_LivingLatexSuit.RepairCostFor(missingHp);
             int planned = Math.Min(needed, clickedThing.stackCount);
             Apparel targetSuit = ap;
+            string repairLabel = "MilkCum.LivingLatex.FieldRepairOption".Translate(targetSuit.LabelCap, planned, needed);
+            if (MilkCum.Milk.Permissions.BodyPortResolver.IsWearingArmbinder(selPawn))
+            {
+                yield return new FloatMenuOption(repairLabel + " (" + "MilkCum.FailArmbinderHands".Translate() + ")", null);
+                continue;
+            }
             yield return new FloatMenuOption(
-                "MilkCum.LivingLatex.FieldRepairOption".Translate(targetSuit.LabelCap, planned, needed),
+                repairLabel,
                 () =>
                 {
                     if (clickedThing.Destroyed || !clickedThing.Spawned) return;

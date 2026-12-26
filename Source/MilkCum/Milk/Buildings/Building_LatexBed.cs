@@ -125,18 +125,26 @@ public class Building_LatexBed : Building_Bed
             Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(sleeper);
             if (nano == null || !nano.IsHololocked)
                 continue;
-            Apparel suit = nano.parent as Apparel;
-            bool ok = !AccessGate.IsGearLocked(suit)
-                || (MilkCum.Milk.Permissions.BodyPortResolver.HoldsAllRequiredKeys(sleeper, sleeper, MilkCum.Milk.Data.UnifiedBodyPort.All)
-                    && !MilkCum.Milk.Permissions.BodyPortResolver.IsBlockedBySiblingMutualLock(sleeper, sleeper, isEmergency: false));
+            bool ok = MilkCum.Milk.Permissions.AccessPolicy.Evaluate(new MilkCum.Milk.Permissions.AccessRequest
+            {
+                Actor = sleeper,
+                Target = sleeper,
+                TargetPorts = MilkCum.Milk.Data.UnifiedBodyPort.All,
+                Intent = MilkCum.Milk.Data.AccessIntent.Configure
+            }).Allowed;
             if (!ok && selected != null)
             {
                 for (int j = 0; j < selected.Count; j++)
                 {
                     Pawn sel = selected[j];
                     if (sel == null) continue;
-                    if (MilkCum.Milk.Permissions.BodyPortResolver.HoldsAllRequiredKeys(sel, sleeper, MilkCum.Milk.Data.UnifiedBodyPort.All)
-                        && !MilkCum.Milk.Permissions.BodyPortResolver.IsBlockedBySiblingMutualLock(sel, sleeper, isEmergency: false))
+                    if (MilkCum.Milk.Permissions.AccessPolicy.Evaluate(new MilkCum.Milk.Permissions.AccessRequest
+                    {
+                        Actor = sel,
+                        Target = sleeper,
+                        TargetPorts = MilkCum.Milk.Data.UnifiedBodyPort.All,
+                        Intent = MilkCum.Milk.Data.AccessIntent.Configure
+                    }).Allowed)
                     {
                         ok = true;
                         break;

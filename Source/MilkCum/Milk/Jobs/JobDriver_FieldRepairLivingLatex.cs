@@ -36,6 +36,7 @@ public class JobDriver_FieldRepairLivingLatex : JobDriver
     protected override IEnumerable<Toil> MakeNewToils()
     {
         this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
+        this.FailOn(() => MilkCum.Milk.Permissions.BodyPortResolver.IsWearingArmbinder(pawn));
         this.FailOn(() =>
         {
             Apparel suit = FindTargetSuit();
