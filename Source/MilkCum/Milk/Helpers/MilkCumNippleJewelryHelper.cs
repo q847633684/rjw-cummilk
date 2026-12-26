@@ -11,17 +11,6 @@ public static class MilkCumNippleJewelryHelper
     public static bool IsMilkCumNippleJewelry(ThingDef def) =>
         def?.IsApparel == true && def.apparel.tags != null && def.apparel.tags.Contains(JewelryTag);
 
-    public static bool PawnWearsMilkCumNippleJewelry(Pawn pawn)
-    {
-        var worn = pawn?.apparel?.WornApparel;
-        if (worn == null) return false;
-        for (int i = 0; i < worn.Count; i++)
-        {
-            if (IsMilkCumNippleJewelry(worn[i].def)) return true;
-        }
-        return false;
-    }
-
     public static bool IsS16ConflictingNippleApparel(ThingDef def)
     {
         if (def?.apparel == null) return false;

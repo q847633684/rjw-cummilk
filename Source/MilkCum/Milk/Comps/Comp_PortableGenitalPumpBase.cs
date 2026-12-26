@@ -154,22 +154,6 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
         return GetCompOn(apparel, pawn);
     }
 
-    /// <summary>12.13 #2：枚举一件衣物上与穿戴者器官匹配的全部生殖器泵组件。</summary>
-    public static void GetAllCompsOn(Apparel apparel, Pawn pawn, List<Comp_PortableGenitalPumpBase> output)
-    {
-        output?.Clear();
-        if (apparel == null || output == null) return;
-        var vag = apparel.TryGetComp<Comp_PortableVaginaPump>();
-        var cum = apparel.TryGetComp<Comp_PortableCumPump>();
-        if (vag != null && HasVagina(pawn)) output.Add(vag);
-        if (cum != null && HasPenis(pawn)) output.Add(cum);
-        if (output.Count == 0)
-        {
-            var fallback = apparel.TryGetComp<Comp_PortableGenitalPumpBase>();
-            if (fallback != null) output.Add(fallback);
-        }
-    }
-
     static bool HasPenis(Pawn pawn)
     {
         if (pawn == null) return false;

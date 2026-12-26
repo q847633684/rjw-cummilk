@@ -57,7 +57,7 @@ public class JobGiver_AskKeyholderUnlockPump : ThinkNode_JobGiver
             Pawn cand = pawns[i];
             if (cand == null || cand == wearer || cand.Dead || cand.Downed || cand.Drafted || !cand.Awake())
                 continue;
-            if (AccessGate.IsKeyholderForPart(cand, wearer, AccessGatePart.Breasts))
+            if (AccessGate.IsKeyholderForPart(cand, wearer, MilkCum.Milk.Data.UnifiedBodyPort.Breasts))
                 return cand;
         }
         return null;

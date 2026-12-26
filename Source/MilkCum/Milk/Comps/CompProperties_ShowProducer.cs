@@ -50,7 +50,7 @@ public class CompShowProducer : ThingComp
         base.PostIngested(ingester);
         // OPT-03：原 Patch_PostIngested_PartnerAteMyProduct 全局补丁收敛为 CompShowProducer 原生重写。
         if (ingester == null) return;
-        // 双池玩法 1：前奶额外解渴（DBH +35%）；后奶额外营养（最多 +20%）与舒适心情
+        // 双池玩法 1：前奶额外解渴（DBH +35%）；后奶满额守恒营养与满足心情
         if (hindmilkRatio >= 0f && !FluidRecipeExtender.IsExtendedMeal(parent))
         {
             if (hindmilkRatio <= 0.20f)
@@ -303,10 +303,6 @@ public class CompShowProducer : ThingComp
         else if (hindmilkRatio < 0f && other.hindmilkRatio >= 0f)
             hindmilkRatio = other.hindmilkRatio;
     }
-
-    /// <summary>供奶酪/黄油加工读取后奶高脂比例（-1 表示未记录）。</summary>
-    public static float GetHindmilkRatio(Thing milk)
-        => milk?.TryGetComp<CompShowProducer>()?.hindmilkRatio ?? -1f;
 
     public override string CompInspectStringExtra()
     {

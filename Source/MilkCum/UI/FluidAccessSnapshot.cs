@@ -352,12 +352,12 @@ public sealed class FluidAccessSnapshot
         }
 
         // #29 重点：四张部位卡片改用各部位真实局部同化度，不再共用全身总进度
-        s.BreastAssimBadge = PartAssimBadge(pawn, AccessGatePart.Breasts, s.FullyAssimilated);
-        string genitalAssimBadge = PartAssimBadge(pawn, AccessGatePart.Genitals, s.FullyAssimilated);
+        s.BreastAssimBadge = PartAssimBadge(pawn, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, s.FullyAssimilated);
+        string genitalAssimBadge = PartAssimBadge(pawn, MilkCum.Milk.Data.UnifiedBodyPort.Genitals, s.FullyAssimilated);
         s.GenitalSemenAssimBadge = genitalAssimBadge;
         s.GenitalVaginaAssimBadge = genitalAssimBadge;
-        s.BladderAssimBadge = PartAssimBadge(pawn, AccessGatePart.Urethra, s.FullyAssimilated);
-        s.AnusAssimBadge = PartAssimBadge(pawn, AccessGatePart.Anus, s.FullyAssimilated);
+        s.BladderAssimBadge = PartAssimBadge(pawn, MilkCum.Milk.Data.UnifiedBodyPort.Urethra, s.FullyAssimilated);
+        s.AnusAssimBadge = PartAssimBadge(pawn, MilkCum.Milk.Data.UnifiedBodyPort.Anus, s.FullyAssimilated);
 
         FillBreasts(pawn, comp, nano, showMilk, s);
         s.ShowGenitalsSemen = hasPenis;
@@ -372,7 +372,7 @@ public sealed class FluidAccessSnapshot
         return s;
     }
 
-    static string PartAssimBadge(Pawn pawn, AccessGatePart part, bool fullyAll)
+    static string PartAssimBadge(Pawn pawn, MilkCum.Milk.Data.UnifiedBodyPort part, bool fullyAll)
     {
         if (fullyAll) return "MilkCum.FluidAccessAssimDone".Translate();
         float p = MilkCum.Milk.Fluids.FluidInfusionUtility.GetPartAssimilation(pawn, part);
@@ -1458,7 +1458,7 @@ public sealed class FluidAccessSnapshot
         s.HeadBody = mouthBlocked
             ? "MilkCum.UiHeadBlocked".Translate()
             : (headMouthOpen ? "MilkCum.UiHeadOpen".Translate() : "MilkCum.UiHeadFree".Translate());
-        s.HeadAssimBadge = PartAssimBadge(pawn, AccessGatePart.Head, s.FullyAssimilated);
+        s.HeadAssimBadge = PartAssimBadge(pawn, MilkCum.Milk.Data.UnifiedBodyPort.Head, s.FullyAssimilated);
         s.HeadHealthPermanent = s.HeadBody;
         s.HeadLockBlock = s.HeadLocked ? "MilkCum.FluidAccessCtrlLocked".Translate() : "MilkCum.FluidAccessCtrlUnlocked".Translate();
         s.HeadDeviceBlock = headNano != null ? Comp_NanoBodysuit.HoodLabel(headNano.HoodForm) : "-";

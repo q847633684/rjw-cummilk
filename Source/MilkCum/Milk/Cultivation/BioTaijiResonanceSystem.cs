@@ -77,15 +77,15 @@ public static class BioTaijiResonanceSystem
     {
         OrificeMasteryFlags flags = OrificeMasteryFlags.None;
         if (pawn == null) return flags;
-        if (FluidInfusionUtility.IsPartFullyAssimilated(pawn, AccessGatePart.Breasts))
+        if (FluidInfusionUtility.IsPartFullyAssimilated(pawn, UnifiedBodyPort.Breasts))
             flags |= OrificeMasteryFlags.Breasts;
-        if (FluidInfusionUtility.IsPartFullyAssimilated(pawn, AccessGatePart.Genitals))
+        if (FluidInfusionUtility.IsPartFullyAssimilated(pawn, UnifiedBodyPort.Genitals))
             flags |= OrificeMasteryFlags.Genitals;
-        if (FluidInfusionUtility.IsPartFullyAssimilated(pawn, AccessGatePart.Urethra))
+        if (FluidInfusionUtility.IsPartFullyAssimilated(pawn, UnifiedBodyPort.Urethra))
             flags |= OrificeMasteryFlags.Urethra;
-        if (FluidInfusionUtility.IsPartFullyAssimilated(pawn, AccessGatePart.Head))
+        if (FluidInfusionUtility.IsPartFullyAssimilated(pawn, UnifiedBodyPort.Head))
             flags |= OrificeMasteryFlags.Mouth;
-        if (FluidInfusionUtility.IsPartFullyAssimilated(pawn, AccessGatePart.Anus))
+        if (FluidInfusionUtility.IsPartFullyAssimilated(pawn, UnifiedBodyPort.Anus))
             flags |= OrificeMasteryFlags.Anus;
         return flags;
     }

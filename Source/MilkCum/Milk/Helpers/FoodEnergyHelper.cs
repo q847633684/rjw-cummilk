@@ -39,18 +39,6 @@ public static class FoodEnergyHelper
         }
     }
 
-    /// <summary>实际总掉饿/天（常驻+Charge净+池净−回吸收）。</summary>
-    public static float GetAppliedLactationExtraNutritionPerDay(Pawn pawn, out float rawInstant, out bool poolFull)
-    {
-        rawInstant = 0f;
-        poolFull = true;
-        if (pawn == null) return 0f;
-        GetLactationHungerBreakdown(pawn, out float resident, out float charge, out float pool, out float reabsorb, out bool dualFull);
-        poolFull = dualFull;
-        rawInstant = resident;
-        return Mathf.Max(0f, resident + charge + pool - reabsorb);
-    }
-
     /// <summary>挤空再灌满一整池的约计营养。</summary>
     public static float GetFillCycleNutritionEstimate(Pawn pawn)
     {

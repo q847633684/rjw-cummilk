@@ -797,17 +797,6 @@ public static partial class LatexAssimilationSystem
         return false;
     }
 
-    public static bool ShouldPauseSuitDecay(Pawn wearer, Thing suit)
-    {
-        if (wearer == null || suit == null) return false;
-        if (wearer.ParentHolder is Building_LatexDisplayPod) return true;
-        if (wearer.CurrentBed() is Building_LatexBed) return true;
-        HediffComp_LatexAssimilation ctrl = GetController(wearer);
-        if (ctrl == null || !ctrl.cachedHasResonanceStrong || ctrl.producer == null) return false;
-        Pawn suitProd = suit.TryGetComp<CompShowProducer>()?.producer;
-        return suitProd == ctrl.producer;
-    }
-
     public static float GetSuitDecayMultiplier(Pawn wearer, Thing suit)
     {
         if (wearer == null || suit == null) return 1f;
@@ -1113,29 +1102,43 @@ public static partial class LatexAssimilationSystem
     }
 
     /// <summary>13.8 #4：按统一端口查询自身真实部位/节点同化进度（严禁 Urethra/Bladder/Anus 回退全身总进度）。</summary>
-    public static float GetPortAssimilationProgress(Pawn pawn, MilkCum.Milk.Helpers.AccessGatePart part)
+    public static float GetPortAssimilationProgress(Pawn pawn, MilkCum.Milk.Data.UnifiedBodyPort port)
     {
         if (pawn?.health?.hediffSet == null) return 0f;
         HediffComp_LatexAssimilation ctrl = GetController(pawn);
-        switch (part)
+        if (port == MilkCum.Milk.Data.UnifiedBodyPort.LeftBreast)
         {
-            case MilkCum.Milk.Helpers.AccessGatePart.Breasts:
-                float bDyn = GetDynamicAverage(pawn, ctrl, "MilkCum_LeftBreast", "MilkCum_RightBreast");
-                return bDyn >= 0f ? bDyn : GetMaxSeverityOfDef(pawn, MilkCumDefOf.MilkCum_LatexPart_Breasts);
-            case MilkCum.Milk.Helpers.AccessGatePart.Genitals:
-                return GetMaxSeverityOfDef(pawn, MilkCumDefOf.MilkCum_LatexPart_Genitals);
-            case MilkCum.Milk.Helpers.AccessGatePart.Anus:
-                float aDyn = GetDynamicAverage(pawn, ctrl, "MilkCum_Rectum");
-                return aDyn >= 0f ? aDyn : 0f;
-            case MilkCum.Milk.Helpers.AccessGatePart.Urethra:
-                float uDyn = GetDynamicAverage(pawn, ctrl, "MilkCum_Bladder");
-                return uDyn >= 0f ? uDyn : 0f;
-            case MilkCum.Milk.Helpers.AccessGatePart.Head:
-                float hDyn = GetDynamicAverage(pawn, ctrl, "Head");
-                return hDyn >= 0f ? hDyn : 0f;
-            default:
-                return ctrl != null ? Mathf.Clamp01(ctrl.cachedOverallProgress) : 0f;
+            float lDyn = GetDynamicAverage(pawn, ctrl, "MilkCum_LeftBreast");
+            return lDyn >= 0f ? lDyn : GetMaxSeverityOfDef(pawn, MilkCumDefOf.MilkCum_LatexPart_Breasts);
         }
+        if (port == MilkCum.Milk.Data.UnifiedBodyPort.RightBreast)
+        {
+            float rDyn = GetDynamicAverage(pawn, ctrl, "MilkCum_RightBreast");
+            return rDyn >= 0f ? rDyn : GetMaxSeverityOfDef(pawn, MilkCumDefOf.MilkCum_LatexPart_Breasts);
+        }
+        if ((port & MilkCum.Milk.Data.UnifiedBodyPort.Breasts) != 0)
+        {
+            float bDyn = GetDynamicAverage(pawn, ctrl, "MilkCum_LeftBreast", "MilkCum_RightBreast");
+            return bDyn >= 0f ? bDyn : GetMaxSeverityOfDef(pawn, MilkCumDefOf.MilkCum_LatexPart_Breasts);
+        }
+        if ((port & MilkCum.Milk.Data.UnifiedBodyPort.Genitals) != 0)
+            return GetMaxSeverityOfDef(pawn, MilkCumDefOf.MilkCum_LatexPart_Genitals);
+        if ((port & MilkCum.Milk.Data.UnifiedBodyPort.Anus) != 0)
+        {
+            float aDyn = GetDynamicAverage(pawn, ctrl, "MilkCum_Rectum");
+            return aDyn >= 0f ? aDyn : 0f;
+        }
+        if ((port & MilkCum.Milk.Data.UnifiedBodyPort.Urethra) != 0)
+        {
+            float uDyn = GetDynamicAverage(pawn, ctrl, "MilkCum_Bladder");
+            return uDyn >= 0f ? uDyn : 0f;
+        }
+        if ((port & MilkCum.Milk.Data.UnifiedBodyPort.Head) != 0)
+        {
+            float hDyn = GetDynamicAverage(pawn, ctrl, "Head");
+            return hDyn >= 0f ? hDyn : 0f;
+        }
+        return ctrl != null ? Mathf.Clamp01(ctrl.cachedOverallProgress) : 0f;
     }
 
     static float GetDynamicAverage(Pawn pawn, HediffComp_LatexAssimilation ctrl, params string[] keys)

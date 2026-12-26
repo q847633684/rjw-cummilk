@@ -60,6 +60,7 @@ public static class ChildcareHelper
         float effectiveTime = MilkCumSettings.breastfeedTime / MilkCumSettings.GetRaceDrugDeltaSMultiplier(feeder);
         float capMult = Mathf.Clamp(1f + MilkCumSettings.breastfeedCapacityFactor * (feeder.MilkAmount() - 1f), 0.5f, 2f);
         effectiveTime *= capMult;
+        effectiveTime /= MilkCum.Compat.RjwGenesCompat.OrgasmRushDrainFactor(feeder);
         if (effectiveTime <= 0f) return false;
         float toConsumeInTicks = maxLevel * ((float)delta) / effectiveTime;
         if (milkDef.ingestible.CachedNutrition <= 0)
@@ -301,7 +302,7 @@ public static class ChildcareHelper
                 IdeoCompat.NotifyMilkProvided(baby, pawn);
                 LactationSocialHelper.TryMomTeaChatOnActivity(pawn);
                 MilkCum.Milk.World.GameComponent_MilkFlavorMemory.Get()?.RecordNonBioNurse(pawn, baby);
-                LactationSocialHelper.TryMilkEthicsAwkward(pawn, baby, isSuckle: true);
+                LactationSocialHelper.EvaluateKinshipFluidEthics(pawn, baby, LactationSocialHelper.FluidEthicsAction.DirectSuckle);
                 LactationSocialHelper.NotifyDairyWetNurseEthics(pawn, baby);
                 ThingDef milkDef = pawn.MilkDef();
                 if (milkDef.ingestible.outcomeDoers != null)

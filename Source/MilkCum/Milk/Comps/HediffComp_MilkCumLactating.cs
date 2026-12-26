@@ -234,9 +234,6 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
         return Mathf.Clamp(q, floor, cap);
     }
 
-    /// <summary>归一化基础值 = 总容量（规格：基础值 = 总容量），当前实现为 1。</summary>
-    public static float GetBaseValueNormalized(Pawn pawn = null) => 1f;
-
     /// <summary>有效药效系数：统一使用 MilkCumSettings.GetProlactinToleranceFactor。</summary>
     public float GetEffectiveDrugFactor()
     {

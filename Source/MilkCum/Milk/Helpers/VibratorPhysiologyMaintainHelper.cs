@@ -21,24 +21,6 @@ public static class VibratorPhysiologyMaintainHelper
     const float NippleSuckPerRare = 0.0035f;
     const float NippleLetdownMult = 0.08f;
 
-    public static void TickFromHediffApparel(Pawn pawn, HediffDef linkedHediff)
-    {
-        if (pawn == null || linkedHediff == null) return;
-        switch (linkedHediff.defName)
-        {
-            case "S16VibratorIIIIHed":
-                TickNippleMaintain(pawn);
-                break;
-            case "S16VibratorHed":
-            case "S16VibratorIHed":
-            case "S16VibratorDoubleHed":
-            case "S16VibratorIIHed":
-            case "S16VibratorIIIHed":
-                TickGenitalMaintainLegacy(pawn);
-                break;
-        }
-    }
-
     public static void TickFromComp(Pawn pawn, CompProperties_VibratorPhysiology props)
     {
         if (pawn == null || props == null) return;
@@ -78,8 +60,6 @@ public static class VibratorPhysiologyMaintainHelper
             && pawn.health.hediffSet.HasHediff(MilkCumDefOf.Cumpilation_ActiveMammaries))
             SyncSeverityFloor(pawn, MilkCumDefOf.Cumpilation_ActiveMammaries, mammaryFloor, pawn.GetBreastOrChestPart());
     }
-
-    static void TickGenitalMaintainLegacy(Pawn pawn) => TickGenitalFromComp(pawn, CowpersFloor, CowpersFloor, false);
 
     static void TickGenitalFromComp(Pawn pawn, float lubricationBoost, float prostateBoost, bool plugAnus)
     {

@@ -42,10 +42,13 @@ public class CumflationUtility
         else
             ModLog.Debug($"{inflator} did not have qualified genitalia to inflate {inflated}");
 
+        float fluidMult = MilkCum.Milk.SiblingBond.SiblingPhysiologyHelper.SexFluidAmountMultiplier(inflator, inflated)
+            * MilkCum.Compat.AciLactationCompat.GetSemenOutputMultiplier(inflator);
         foreach(ISexPartHediff genital in inflatorGenitals)
         {
+            float effectiveFluid = genital.GetPartComp().FluidAmount * fluidMult;
             float necessaryAmount = FluidAmountRequiredToCumflatePawn(inflated, genital.GetPartComp().Fluid);
-            float resultingSeverity = DetermineCumflationSeverity(inflated, genital.GetPartComp().FluidAmount, genital.GetPartComp().Fluid);
+            float resultingSeverity = DetermineCumflationSeverity(inflated, effectiveFluid, genital.GetPartComp().Fluid);
 
             if (resultingSeverity > 0)
             {
@@ -55,7 +58,7 @@ public class CumflationUtility
                 // Only give thoughts on more serious cumflations.
                 if (cumflationHediff.Severity >= 0.6)
                     GiveCumflationThoughts(inflated);
-                FluidUtility.StoreFluidSource(cumflationHediff,inflator,genital.GetPartComp().Fluid,genital.GetPartComp().FluidAmount);
+                FluidUtility.StoreFluidSource(cumflationHediff,inflator,genital.GetPartComp().Fluid,effectiveFluid);
 
                 if (cumflationHediff.Severity > 1.01)
                     TryQueueOverflowingCumflation(inflated);

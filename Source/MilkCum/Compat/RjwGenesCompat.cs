@@ -102,9 +102,6 @@ public static class RjwGenesCompat
 
     public static bool BlocksMilkPipe(Thing thing) => IsSemenProduct(thing);
 
-    public static void NotifyLifeForceFromCum(Pawn consumer, Thing cum)
-        => NotifyLifeForceFromCumScaled(consumer, cum, 0.02f);
-
     public static void NotifyLifeForceFromCumScaled(Pawn consumer, Thing cum, float fraction)
     {
         if (!IsActive || consumer?.genes == null || cum == null || !IsSemenProduct(cum)) return;

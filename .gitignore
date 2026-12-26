@@ -27,3 +27,6 @@ Versions/**/Assemblies/0Harmony.dll
 Versions/**/Assemblies/Assembly-CSharp.dll
 Versions/**/Assemblies/UnityEngine*.dll
 Versions/**/Assemblies/EqualMilking.*
+
+# 其他杂项
+协同工作/99-待手动删除

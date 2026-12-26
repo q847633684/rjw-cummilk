@@ -647,9 +647,9 @@ public static class FluidInfusionUtility
         if (pawn == null) return 0f;
         return chamber switch
         {
-            FluidInfusionChamber.Womb => LatexAssimilationSystem.GetPortAssimilationProgress(pawn, AccessGatePart.Genitals),
-            FluidInfusionChamber.Bladder => LatexAssimilationSystem.GetPortAssimilationProgress(pawn, AccessGatePart.Urethra),
-            FluidInfusionChamber.Anus => LatexAssimilationSystem.GetPortAssimilationProgress(pawn, AccessGatePart.Anus),
+            FluidInfusionChamber.Womb => LatexAssimilationSystem.GetPortAssimilationProgress(pawn, MilkCum.Milk.Data.UnifiedBodyPort.Genitals),
+            FluidInfusionChamber.Bladder => LatexAssimilationSystem.GetPortAssimilationProgress(pawn, MilkCum.Milk.Data.UnifiedBodyPort.Urethra),
+            FluidInfusionChamber.Anus => LatexAssimilationSystem.GetPortAssimilationProgress(pawn, MilkCum.Milk.Data.UnifiedBodyPort.Anus),
             _ => GetOverallAssimilation(pawn),
         };
     }
@@ -661,13 +661,13 @@ public static class FluidInfusionUtility
         return Mathf.Clamp01(assim.cachedOverallProgress);
     }
 
-    public static float GetPartAssimilation(Pawn pawn, AccessGatePart part)
+    public static float GetPartAssimilation(Pawn pawn, MilkCum.Milk.Data.UnifiedBodyPort part)
     {
         if (pawn == null) return 0f;
         return LatexAssimilationSystem.GetPortAssimilationProgress(pawn, part);
     }
 
-    public static bool IsPartFullyAssimilated(Pawn pawn, AccessGatePart part)
+    public static bool IsPartFullyAssimilated(Pawn pawn, MilkCum.Milk.Data.UnifiedBodyPort part)
         => GetPartAssimilation(pawn, part) >= 0.999f;
 
     static HediffComp_LatexAssimilation GetAssim(Pawn pawn)

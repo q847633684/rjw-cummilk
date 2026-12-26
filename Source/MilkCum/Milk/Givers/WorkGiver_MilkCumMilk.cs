@@ -88,7 +88,7 @@ public class WorkGiver_MilkCumMilk : WorkGiver_Milk
             // 持钥强行：右键强制；囚犯/奴隶意愿关已由 AccessGate 绕开。自由殖民者不自动强挤。
             bool keyForce = MilkCum.Milk.Permissions.BodyPortResolver.HasBreastAccessGate(target)
                 && AccessGate.CanReachBreasts(pawn, target, out _)
-                && AccessGate.IsKeyholderForPart(pawn, target, AccessGatePart.Breasts)
+                && AccessGate.IsKeyholderForPart(pawn, target, MilkCum.Milk.Data.UnifiedBodyPort.Breasts)
                 && forced;
             if (keyForce)
             {

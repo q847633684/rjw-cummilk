@@ -7,20 +7,9 @@ namespace MilkCum.Milk.SiblingBond;
 /// <summary>与原版关系追踪器同步：不覆盖血缘，记录伴侣变动并更新可逆状态。</summary>
 public static class RelationSyncGuard
 {
-    [ThreadStatic] static int _syncDepth;
-
-    public static bool InSync => _syncDepth > 0;
-
-    public static void RunGuarded(System.Action action)
-    {
-        _syncDepth++;
-        try { action(); }
-        finally { _syncDepth--; }
-    }
-
     public static void OnDirectRelationAdded(Pawn pawn, Pawn other, PawnRelationDef def)
     {
-        if (InSync || pawn == null || other == null || def == null) return;
+        if (pawn == null || other == null || def == null) return;
         if (!SiblingBondUtility.IsSiblingRelation(pawn, other)) return;
         if (def != PawnRelationDefOf.Lover && def != PawnRelationDefOf.Spouse && def != PawnRelationDefOf.Fiance) return;
         if (!SiblingBondUtility.IsAdultHumanlike(pawn) || !SiblingBondUtility.IsAdultHumanlike(other)) return;
@@ -36,7 +25,7 @@ public static class RelationSyncGuard
 
     public static void OnDirectRelationRemoved(Pawn pawn, Pawn other, PawnRelationDef def)
     {
-        if (InSync || pawn == null || other == null) return;
+        if (pawn == null || other == null) return;
         if (!SiblingBondUtility.IsSiblingRelation(pawn, other)) return;
         if (def != PawnRelationDefOf.Lover && def != PawnRelationDefOf.Spouse && def != PawnRelationDefOf.Fiance) return;
         var gc = GameComponent_SiblingBond.Ensure();

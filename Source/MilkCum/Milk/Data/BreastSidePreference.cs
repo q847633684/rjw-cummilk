@@ -25,9 +25,6 @@ public struct DrainSideOptions
 
     public static DrainSideOptions Default => default;
 
-    public static DrainSideOptions FromSidePreference(BreastSidePreference prefer)
-        => new() { SidePreference = prefer };
-
     /// <summary>玩家挤奶偏好 + 同对健侧优先（自动/手挤共用）。</summary>
       public static DrainSideOptions ForMilking(BreastSidePreference prefer)
         => new() { SidePreference = prefer, PreferHealthy = true, SingleSideOnly = true };

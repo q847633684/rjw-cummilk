@@ -218,10 +218,6 @@ public static class Lang
                 return Fed;
         }
     }
-    public static string Of(this string noun, string adj)
-    {
-        return "ThingMadeOfStuffLabel".Translate(adj, noun);
-    }
     public static string GiveTo(string from, string to)
     {
         string translated = "GiveItemsTo".Translate();

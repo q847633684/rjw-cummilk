@@ -32,16 +32,10 @@ public static class PawnMilkQueryExtensions
         };
     }
 
-    public static float BaseNutritionPerDay(this Pawn p)
-    {
-        return p.ageTracker.CurLifeStage.hungerRateFactor * p.RaceProps.baseHungerRate * 2.6666667E-05f * 60000f;
-    }
-
     public static bool IsMilkable(this Pawn pawn) => MilkCumSettings.IsMilkable(pawn);
     // RISK-03：MilkDef() 可能返回 null，判空后再读 ingestible。
     public static bool HasNutritiousMilk(this Pawn pawn) => pawn.IsMilkable() && (pawn.MilkDef()?.ingestible?.CachedNutrition ?? 0) > 0;
     public static bool HasDrugMilk(this Pawn pawn) => pawn.IsMilkable() && ((pawn.MilkDef()?.ingestible?.drugCategory ?? DrugCategory.None) != DrugCategory.None);
-    public static bool HasEdibleMilk(this Pawn pawn) => pawn.HasNutritiousMilk() || pawn.HasDrugMilk();
     public static bool IsLactating(this Pawn pawn) => pawn?.health?.hediffSet?.HasHediff(HediffDefOf.Lactating) ?? false;
 
     /// <summary>
@@ -129,7 +123,6 @@ public static class PawnMilkQueryExtensions
         return MilkCumSettings.GetMilkProductDef(pawn);
     }
     public static float MilkAmount(this Pawn pawn) => MilkCumSettings.GetMilkAmount(pawn);
-    public static float MilkMarketValue(this Pawn pawn) => pawn.MilkDef()?.BaseMarketValue ?? 0;
     public static bool MilkTypeCanBreastfeed(this Pawn mom) => MilkCumSettings.MilkTypeCanBreastfeed(mom);
     public static bool CanBreastfeedEver(this Pawn mom, Pawn baby) => MilkCumSettings.CanBreastfeedEver(mom, baby);
 }

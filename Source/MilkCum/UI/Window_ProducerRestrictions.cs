@@ -533,11 +533,11 @@ public partial class Window_ProducerRestrictions : Window
 
             float boxX = row.xMax - checksW + (CheckColW - 24f) / 2f;
             bool sealPresent = BodyPortResolver.HasBreastAccessGate(producer);
-            bool breastLock = AccessGate.HasPartWhitelistLock(producer, AccessGatePart.Breasts);
-            bool genitalLock = AccessGate.HasPartWhitelistLock(producer, AccessGatePart.Genitals);
+            bool breastLock = AccessGate.HasPartWhitelistLock(producer, MilkCum.Milk.Data.UnifiedBodyPort.Breasts);
+            bool genitalLock = AccessGate.HasPartWhitelistLock(producer, MilkCum.Milk.Data.UnifiedBodyPort.Genitals);
             bool isProducerRow = p == producer;
-            bool breastKey = AccessGate.IsKeyholderForPart(p, producer, AccessGatePart.Breasts);
-            bool genitalKey = AccessGate.IsKeyholderForPart(p, producer, AccessGatePart.Genitals);
+            bool breastKey = AccessGate.IsKeyholderForPart(p, producer, MilkCum.Milk.Data.UnifiedBodyPort.Breasts);
+            bool genitalKey = AccessGate.IsKeyholderForPart(p, producer, MilkCum.Milk.Data.UnifiedBodyPort.Genitals);
             bool forceLockOn = breastLock && (breastKey || isProducerRow);
             bool forceClosed = breastLock && !forceLockOn;
             bool cumForceOn = genitalLock && (genitalKey || isProducerRow);

@@ -141,7 +141,6 @@ public static class MilkCumDefOf
     public static JobDef MilkCum_KeyholderAdjustGear;
     public static WorkGiverDef MilkCum_MilkEntity;
     public static PawnColumnDef Milk_Fullness;
-    public static PawnColumnDef Milk_ProducerRestrictions;
     // 成瘾系统新增定义
     public static HediffDef MilkCum_Prolactin_Tolerance;
     public static ThoughtDef MilkCum_Prolactin_Joy;
@@ -188,7 +187,6 @@ public static class MilkCumDefOf
     public static RecipeDef MilkCum_MakeDonorSyringe;
     public static RecipeDef MilkCum_MakeDonorSyringeFromStraw;
     public static RecipeDef MilkCum_BottleHumanMilkToVanillaMilk;
-    public static ThingDef MilkCum_CryoSemenBank;
     /// <summary>健康页左乳状态（非 SexPart）。</summary>
     public static HediffDef MilkCum_BreastSideLeft;
     /// <summary>健康页右乳状态（非 SexPart）。</summary>
@@ -293,9 +291,6 @@ public static class MilkCumDefOf
     public static HediffDef MilkCum_TwinContractMark;
     public static HediffDef MilkCum_TwinBondEmpathy;
     public static HediffDef MilkCum_TwinNearDeathAnguish;
-    public static ThoughtDef MilkCum_SiblingSelfAcceptance;
-    public static ThoughtDef MilkCum_SiblingPartnerMutual;
-    public static ThoughtDef MilkCum_SiblingColonyWhisper;
     public static ThoughtDef MilkCum_SiblingMemorialGrief;
     public static ThoughtDef MilkCum_SiblingMealFavor;
     public static ThoughtDef MilkCum_SiblingMealTogether;

@@ -83,12 +83,6 @@ public static class BreastDrainMath
     }
 
     /// <summary>
-    /// 多对排序键：unhealthy 越大越后；同档 totalFullness 越大越前。
-    /// </summary>
-    public static (int unhealthyRank, float negTotalFullness) PairDrainSortKey(bool unhealthy, float totalFullness)
-        => (unhealthy ? 1 : 0, -totalFullness);
-
-    /// <summary>
     /// 单侧排奶优先级档位：护理/指定优先侧(-1) &lt; 健康普通侧(0) &lt; 乳腺炎侧(1，仅在 preferHealthy 时后置)。
     /// </summary>
     public static int SideDrainPriorityTier(bool isPriority, bool isInflamed, bool preferHealthy)

@@ -142,27 +142,6 @@ public partial class HediffComp_MilkCumLactating : HediffComp_Lactating
         public List<(string key, float weight, float flowMult)> SideWeights;
     }
 
-    /// <summary>健康页乳房行悬停：构建单侧（左或右）产奶效率的因子拆解行；状态、压力、喷乳反射按该侧显示（null 时用总览 b 的值）。</summary>
-    public static string BuildBreastEfficiencyFactorLine(FlowBreakdown b, float sideMult, bool leftSide, float? letdownForSide = null, float? pressureForSide = null, float? conditionsForSide = null)
-    {
-        float letdown = letdownForSide ?? b.Letdown;
-        float pressure = pressureForSide ?? b.Pressure;
-        float conditions = conditionsForSide ?? b.Conditions;
-        var parts = new List<string>();
-        parts.Add("MilkCum.MilkFlowFactorItem".Translate("MilkCum.MilkFlowDrive".Translate(), FormatFlowFactor(b.Drive)));
-        parts.Add("MilkCum.MilkFlowFactorItem".Translate("MilkCum.MilkFlowHunger".Translate(), FormatFlowFactor(b.Hunger)));
-        parts.Add("MilkCum.MilkFlowFactorItem".Translate("MilkCum.MilkFlowConditions".Translate(), FormatFlowFactor(conditions)));
-        parts.Add("MilkCum.MilkFlowFactorItem".Translate("MilkCum.MilkFlowGenes".Translate(), FormatFlowFactor(b.Genes)));
-        parts.Add("MilkCum.MilkFlowFactorItem".Translate("MilkCum.MilkFlowSetting".Translate(), FormatFlowFactor(b.Setting)));
-        parts.Add("MilkCum.MilkFlowFactorItem".Translate("MilkCum.MilkFlowMenstruation".Translate(), FormatFlowFactor(b.Menstruation)));
-        parts.Add("MilkCum.MilkFlowFactorItem".Translate("MilkCum.MilkFlowGonadz".Translate(), FormatFlowFactor(b.Gonadz)));
-        parts.Add("MilkCum.MilkFlowFactorItem".Translate("MilkCum.MilkFlowEnvironment".Translate(), FormatFlowFactor(b.Environment)));
-        parts.Add("MilkCum.MilkFlowFactorItem".Translate(leftSide ? "MilkCum.PoolLeftBreast".Translate() : "MilkCum.PoolRightBreast".Translate(), FormatFlowFactor(sideMult)));
-        parts.Add("MilkCum.MilkFlowFactorItem".Translate("MilkCum.MilkFlowPressure".Translate(), FormatFlowFactor(pressure)));
-        parts.Add("MilkCum.MilkFlowFactorItem".Translate("MilkCum.MilkFlowLetdown".Translate(), FormatFlowFactor(letdown)));
-        return string.Join(" ", parts);
-    }
-
     /// <summary>健康页乳房悬停 DevMode：返回「生产机制」顺序的因子行（乳房体积、基因、设置、月经、Gonadz、状态、驱动、饥饿、压力、喷乳反射）。</summary>
     public static System.Collections.Generic.List<string> BuildBreastEfficiencyFactorLinesForDevMode(FlowBreakdown b, float sideMult, bool leftSide, float? letdownForSide = null, float? pressureForSide = null, float? conditionsForSide = null)
     {

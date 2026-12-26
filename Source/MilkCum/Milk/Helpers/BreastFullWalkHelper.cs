@@ -20,7 +20,7 @@ public static class BreastFullWalkHelper
         float offset = PoolModelConstants.BreastFullWalkMoveSpeedOffset * MilkCum.Compat.RjwGenesCompat.InflationMoveFactor(pawn);
         if (BreastPoolExtensions.HasNanoBreastSupport(pawn))
         {
-            if (MilkCum.Milk.Fluids.FluidInfusionUtility.GetPartAssimilation(pawn, AccessGatePart.Breasts) >= 0.999f)
+            if (MilkCum.Milk.Fluids.FluidInfusionUtility.GetPartAssimilation(pawn, UnifiedBodyPort.Breasts) >= 0.999f)
                 return 0f;
             offset *= 0.30f;
         }

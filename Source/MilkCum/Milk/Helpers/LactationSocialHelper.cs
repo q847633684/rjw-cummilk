@@ -702,10 +702,6 @@ public static class LactationSocialHelper
         BodyFluid
     }
 
-    /// <summary>兼容旧签名：isSuckle ? DirectSuckle : BottledMilk。</summary>
-    public static bool TryMilkEthicsAwkward(Pawn producer, Pawn other, bool isSuckle)
-        => EvaluateKinshipFluidEthics(producer, other, isSuckle ? FluidEthicsAction.DirectSuckle : FluidEthicsAction.BottledMilk);
-
     /// <summary>
     /// 统一三轴（亲属层级 × 文化立场 × 行为强度）体液伦理判定：
     /// 含 ACI 血缘覆写、乳母怀念/家的味道（点子 B）、以及受虐/享乐/冷漠特质反转（点子 D）。
@@ -891,10 +887,6 @@ public static class LactationSocialHelper
         thought.SetForcedStage(stage);
         memories.TryGainMemory(thought, other);
     }
-
-    public static bool IsInLactationDistress(Pawn p)
-        => IsRefusingMilking(p) || IsUncontrolledVenting(p)
-            || p?.MentalStateDef == MilkCumDefOf.MilkCum_LactationDistress;
 
     static void ApplySoftLetdown(Pawn p, float mult)
     {

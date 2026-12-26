@@ -37,14 +37,6 @@ public static class MilkQualityHelper
         return BaseQualityForGather(milked, drainedKeys);
     }
 
-    /// <summary>单侧排空深度调制后的盖章质量（gameplay 前奶/后奶）。</summary>
-    public static float QualityForGatherAtDepth(Pawn milked, System.Collections.Generic.List<string> drainedKeys, float depth01)
-    {
-        float q = BaseQualityForGather(milked, drainedKeys);
-        if (q < 0f) return -1f;
-        return ModulateQuality(q, depth01);
-    }
-
     static float BaseQualityForGather(Pawn milked, System.Collections.Generic.List<string> drainedKeys)
     {
         if (!MilkCumSettings.enableMilkQuality || milked == null) return -1f;

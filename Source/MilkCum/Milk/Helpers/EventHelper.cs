@@ -28,11 +28,4 @@ public static class EventHelper
     {
         OnSettingsChanged?.Invoke();
     }
-    public delegate void ReloadHandler(bool hotReload);
-    public static event ReloadHandler OnDefsReloaded;
-
-    public static void TriggerDefsReloaded(bool hotReload)
-    {
-        OnDefsReloaded?.Invoke(hotReload);
-    }
 }

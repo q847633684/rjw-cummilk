@@ -22,10 +22,4 @@ public static class LactatingAddedNutrition
         if (PawnUtility.BodyResourceGrowthSpeed(lact.Pawn) <= 0f) return 0f;
         return Mathf.Max(0f, vanillaBase) * basis;
     }
-
-    /// <summary>与 Need_Food 同源：走实例 AddedNutritionPerDay（含 Postfix），勿手写原版公式。</summary>
-    public static float GetEffectivePerDay(HediffComp_MilkCumLactating lact)
-    {
-        return lact?.AddedNutritionPerDay() ?? 0f;
-    }
 }

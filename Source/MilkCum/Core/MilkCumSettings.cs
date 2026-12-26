@@ -41,7 +41,7 @@ internal partial class MilkCumSettings : ModSettings
     public static bool showMiscOptions = true;
     /// <summary>强制启用中式精细家庭称谓（非中文语言也可开）。中文语言下即使关闭本项也会自动启用。</summary>
     public static bool forceChineseKinshipLabels = false;
-    /// <summary>人形成年线：生物年龄满此值才算成人。默认跟 ACI 恋爱线 18。动物、机械体仍看各自婴儿年龄。</summary>
+    /// <summary>人形成年线：生物年龄满此值才算成人。默认 16，滑条 16–25。动物、机械体仍看各自婴儿年龄。</summary>
     public static float adultMinYears = 16f;
     public const float AdultMinYearsFloor = 16f;
     public const float AdultMinYearsCeil = 25f;

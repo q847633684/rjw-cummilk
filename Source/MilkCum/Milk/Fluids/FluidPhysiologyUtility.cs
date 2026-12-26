@@ -272,9 +272,6 @@ public static class FluidPhysiologyUtility
         pawn.needs.mood.thoughts.memories.TryGainMemory(def);
     }
 
-    /// <summary>半同化舒适区：30%~80%。低于下限且解锁时触发自主补给倾向。</summary>
-    public static bool IsInSemiAssimZone(float progress) => progress >= 0.30f && progress <= 0.80f;
-
     public static bool NeedsAssimResupply(Pawn pawn, out float progress)
     {
         progress = 0f;

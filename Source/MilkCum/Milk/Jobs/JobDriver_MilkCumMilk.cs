@@ -174,6 +174,8 @@ public class JobDriver_MilkCumMilk : JobDriver_Milk
                 var milkCompSpeed = Target?.CompMilkCumMilkable();
                 if (milkCompSpeed != null && milkCompSpeed.maxFullness > 0.01f && milkCompSpeed.Fullness > milkCompSpeed.maxFullness)
                     gatherSpeedCache *= 1.20f;
+                if (Target != null)
+                    gatherSpeedCache *= MilkCum.Compat.RjwGenesCompat.OrgasmRushDrainFactor(Target);
             }
             gatherProgress += gatherSpeedCache + (MilkBuilding?.SpeedOffset() ?? 0f);
             if (MilkBuilding != null && (MilkBuilding.def == MilkCumDefOf.MilkCum_MilkingElectric

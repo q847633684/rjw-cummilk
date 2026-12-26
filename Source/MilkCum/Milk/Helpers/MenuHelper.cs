@@ -112,7 +112,7 @@ public static class MenuHelper
             && (!pawn.RaceProps.Humanlike || pawn.IsAdult())
             && (!actor.RaceProps.Humanlike || actor.IsAdult())
             && !LactationSocialHelper.IsRefusingMilking(pawn)
-            && AccessGate.Can(AccessGateAction.Suckle, actor, pawn, out _, AccessGatePart.Breasts))
+            && AccessGate.Can(AccessGateAction.Suckle, actor, pawn, out _, MilkCum.Milk.Data.UnifiedBodyPort.Breasts))
         {
             yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(
                 "MilkCum.KeyholderReliefSuckle".Translate(pawn.LabelShort),

@@ -181,12 +181,6 @@ public static class NanoBodysuitUtility
         return n.Contains("LivingLatexUnderwear") || n == "RDF_Underwear";
     }
 
-    public static bool IsWrapped(Pawn pawn)
-    {
-        Comp_NanoBodysuit comp = GetWornComp(pawn);
-        return comp != null && comp.BodyForm == NanoBodyForm.Suit;
-    }
-
     public static bool MouthCovered(Pawn pawn)
     {
         Comp_NanoBodysuit comp = GetWornComp(pawn);
@@ -255,42 +249,6 @@ public static class NanoBodysuitUtility
         Comp_NanoBodysuit comp = GetWornComp(wearer);
         if (comp == null || comp.BodyForm == NanoBodyForm.None) return true;
         return comp.OpenGenitals || !comp.GenitalsLocked;
-    }
-
-    /// <summary>亲喂等胸部访问：只看胸部位锁，忽略整衣主锁；可开时打开胸部开口。</summary>
-    public static bool TryOpenBreastOpeningForAccess(Pawn wearer, out string failKey)
-    {
-        failKey = null;
-        Comp_NanoBodysuit comp = GetWornComp(wearer);
-        if (comp == null || comp.BodyForm == NanoBodyForm.None) return true;
-        if (comp.OpenBreasts) return true;
-        // 调用方已做过权限判定（持钥人可开锁着的部位），这里按持钥开口
-        return comp.SetOpening(breasts: true, byKeyholder: true);
-    }
-
-    /// <summary>取精手术等私处访问：只看私处部位锁，忽略整衣主锁；可开时打开私处开口。</summary>
-    public static bool TryOpenGenitalOpeningForAccess(Pawn wearer, out string failKey)
-    {
-        failKey = null;
-        Comp_NanoBodysuit comp = GetWornComp(wearer);
-        if (comp == null || comp.BodyForm == NanoBodyForm.None) return true;
-        if (comp.OpenGenitals) return true;
-        // 调用方已做过权限判定（持钥人可开锁着的部位），这里按持钥开口
-        return comp.SetOpening(genitals: true, byKeyholder: true);
-    }
-
-    /// <summary>查询用（厕所等）。忽略整衣主锁：私处或后庭部位锁着且对应开口未开时才拒绝。</summary>
-    public static bool CanQueryBodyAccess(Pawn wearer, out string failKey)
-    {
-        failKey = null;
-        Comp_NanoBodysuit comp = GetWornComp(wearer);
-        if (comp != null && comp.BodyForm != NanoBodyForm.None
-            && ((comp.GenitalsLocked && !comp.OpenGenitals) || (comp.AnusLocked && !comp.OpenAnus)))
-        {
-            failKey = "MilkCum.NanoSuitBodyLocked";
-            return false;
-        }
-        return true;
     }
 
     /// <summary>工单开始时调用。按子锁决定是否自动局部开口或切换形态。</summary>

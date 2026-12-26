@@ -535,7 +535,10 @@ public class Recipe_ForceRemoveLockedApparel : Recipe_Surgery
         }
         if (target == null) return;
 
-        if (!pawn.Dead && billDoer != null && CheckSurgeryFail(billDoer, pawn, ingredients, part, bill))
+        if (!pawn.Dead && billDoer != null
+            && (CheckSurgeryFail(billDoer, pawn, ingredients, part, bill)
+                || (MilkCum.Compat.RjwGenesCompat.UnbreakableKeepsLock(pawn)
+                    && CheckSurgeryFail(billDoer, pawn, ingredients, part, bill))))
             return;
 
         Comp_LockableApparel lockComp = target.TryGetComp<Comp_LockableApparel>();

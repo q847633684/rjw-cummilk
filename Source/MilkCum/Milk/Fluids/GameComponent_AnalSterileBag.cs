@@ -27,14 +27,6 @@ public class GameComponent_AnalSterileBag : GameComponent
         return plugged != null && pawn.health?.hediffSet?.HasHediff(plugged) == true;
     }
 
-    public static bool IsControlLocked(Pawn pawn)
-    {
-        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornCompForPart(pawn, NanoBodysuitQueryPart.Anus);
-        if (nano != null && nano.AnusLocked) return true;
-        Apparel plug = FindWornAnalPlugApparel(pawn);
-        return Comp_LockableApparel.IsLockedApparel(plug);
-    }
-
     public static bool TryGetPort(Pawn pawn, out Thing bag, out BagHangPosition hang)
     {
         bag = null;

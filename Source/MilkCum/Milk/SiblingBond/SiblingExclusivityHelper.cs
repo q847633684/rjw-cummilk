@@ -65,11 +65,4 @@ public static class SiblingExclusivityHelper
         var gc = GameComponent_SiblingBond.Instance;
         return gc == null || gc.TryConsumeJobRetrySlot(pawnId, cooldownTicks);
     }
-
-    public static int ProducerIdFromProduct(Thing product)
-    {
-        if (product == null) return -1;
-        CompShowProducer c = product.TryGetComp<CompShowProducer>();
-        return c?.producer?.thingIDNumber ?? -1;
-    }
 }

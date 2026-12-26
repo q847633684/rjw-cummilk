@@ -171,8 +171,6 @@ public class CompHediffApparel : ThingComp
 
         if (apparel.Wearer.DestroyedOrNull()) return;
         UpdateSeverity(apparel.Wearer, HediffApparelSeverityMode.Durability);
-        if (apparel.TryGetComp<Comp_VibratorPhysiology>() == null)
-            VibratorPhysiologyMaintainHelper.TickFromHediffApparel(apparel.Wearer, Props.hediffDef);
     }
 
     public override void PostExposeData()

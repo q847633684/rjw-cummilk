@@ -11,14 +11,6 @@ namespace MilkCum.Milk.Helpers;
 
 public static class PawnBodyUtilExtensions
 {
-    /// <summary>床的分配对象（床主）。兼容无 AssigningPawn 的 RimWorld 版本，通过 CompAssignableToPawn 获取。</summary>
-    public static Pawn GetBedOwner(this Building_Bed bed)
-    {
-        if (bed == null) return null;
-        var c = bed.GetComp<CompAssignableToPawn>();
-        return c?.AssignedPawns?.FirstOrDefault();
-    }
-
     /// <summary>双人床等全部床主（复审 C2）。</summary>
     public static IEnumerable<Pawn> GetBedOwners(this Building_Bed bed)
     {
@@ -30,12 +22,6 @@ public static class PawnBodyUtilExtensions
             if (p != null && !p.Destroyed)
                 yield return p;
         }
-    }
-
-    public static bool IsBedOwner(this Building_Bed bed, Pawn pawn)
-    {
-        if (bed == null || pawn == null) return false;
-        return bed.GetBedOwners().Contains(pawn);
     }
 
     /// <summary>分娩后首次泌乳成就类记忆；仅当尚未拥有该记忆时发放，供原版/RJW 分娩入口统一调用。</summary>

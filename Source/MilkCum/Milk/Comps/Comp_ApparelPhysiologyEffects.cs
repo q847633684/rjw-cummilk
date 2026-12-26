@@ -43,20 +43,6 @@ public class CompProperties_NippleCoverEffects : CompProperties
 
 public class Comp_NippleCoverEffects : ThingComp
 {
-    public static float GetLeakReductionSum(Pawn pawn)
-    {
-        float sum = 0f;
-        var worn = pawn?.apparel?.WornApparel;
-        if (worn == null) return 0f;
-        for (int i = 0; i < worn.Count; i++)
-        {
-            var c = worn[i]?.TryGetComp<Comp_NippleCoverEffects>();
-            if (c != null) sum += c.Props.leakReduction;
-        }
-        return sum;
-    }
-
-    CompProperties_NippleCoverEffects Props => (CompProperties_NippleCoverEffects)props;
 }
 
 /// <summary>内裤 / 拘束链乳胶兼容与渗漏盾（#18.4）。</summary>

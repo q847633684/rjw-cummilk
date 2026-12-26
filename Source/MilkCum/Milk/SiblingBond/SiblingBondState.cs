@@ -20,15 +20,6 @@ public static class SiblingBondState
         return GetStage(a, b) >= minStage;
     }
 
-    public static bool PassesBehaviorGate(Pawn actor, Pawn subject, SiblingBondStage minStage = SiblingBondStage.Basic)
-        => PassesEventGate(actor, subject, minStage) || PassesEventGate(subject, actor, minStage);
-
-    public static bool PassesUiGate(Pawn viewer, Pawn subject)
-    {
-        if (!PassesGlobalSwitch || viewer == null || subject == null) return false;
-        return PassesRelationGate(viewer, subject);
-    }
-
     public static SiblingBondStage GetStage(Pawn a, Pawn b)
     {
         if (!PassesRelationGate(a, b)) return SiblingBondStage.None;

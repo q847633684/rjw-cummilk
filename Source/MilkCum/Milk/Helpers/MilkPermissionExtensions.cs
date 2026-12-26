@@ -41,25 +41,6 @@ public static class MilkPermissionExtensions
         return MilkCum.Milk.Permissions.AccessPolicy.CanSelfMachineMilk(pawn, out _);
     }
 
-    public static bool SetAllowSelfHand(this Pawn pawn, bool allow)
-    {
-        MilkSettings milkSettings = pawn.CompMilkCumMilkable()?.MilkSettings;
-        if (milkSettings == null) return false;
-        milkSettings.allowSelfHand = allow;
-        return true;
-    }
-
-    public static bool SetAllowSelfMachine(this Pawn pawn, bool allow)
-    {
-        MilkSettings milkSettings = pawn.CompMilkCumMilkable()?.MilkSettings;
-        if (milkSettings == null) return false;
-        milkSettings.allowSelfMachine = allow;
-        return true;
-    }
-
-    /// <summary>任一手挤或机挤开启，即视为允许自己挤奶。</summary>
-    public static bool AllowMilkingSelf(this Pawn pawn) => pawn.AllowSelfHand() || pawn.AllowSelfMachine();
-
     /// <summary>指定“谁可以使用我的奶”：产奶者名单；吸奶与挤奶均按此名单。ignoreSucklerList=持钥强行跳过名单。</summary>
     public static bool AllowedToBreastFeed(this Pawn pawn, Pawn baby, bool ignoreSucklerList = false)
     {

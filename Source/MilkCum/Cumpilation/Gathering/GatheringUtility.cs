@@ -62,6 +62,10 @@ public class GatheringUtility
             {
                 FluidGatheringDef fgDef = LookupFluidGatheringDef(fluid);
                 float fluidAmount = sexPartHediff.GetPartComp().FluidAmount / shareN;
+                if (props.partner != null)
+                    fluidAmount *= MilkCum.Milk.SiblingBond.SiblingPhysiologyHelper.SexFluidAmountMultiplier(props.pawn, props.partner);
+                if (fluid == DefOfs.Cum || fluid?.defName == "Cum")
+                    fluidAmount *= MilkCum.Compat.AciLactationCompat.GetSemenOutputMultiplier(props.pawn);
 
                 // Case 1: There is a FluidGatheringDef - This will have highest Priority
                 if (fgDef != null) {

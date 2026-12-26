@@ -132,15 +132,6 @@ public static class CatheterLinkUtility
         return true;
     }
 
-    public static string LinkStatusLabel(Pawn pawn)
-    {
-        if (IsAutoLinkPaused(pawn))
-            return "MilkCum.CatheterLinkPaused".Translate();
-        if (!TryGetActiveLink(pawn, out Pawn partner) || partner == null)
-            return null;
-        return "MilkCum.CatheterLinkActive".Translate(partner.LabelShort);
-    }
-
     public static float GetLinkDays(Pawn pawn)
     {
         if (pawn == null || !LinkTicksAccum.TryGetValue(pawn.thingIDNumber, out int ticks))
@@ -594,13 +585,6 @@ public static class CatheterLinkUtility
         {
             Log.WarningOnce("[MilkCum] CatheterLink thirst add failed: " + ex.Message, 0x4D434C54);
         }
-    }
-
-    public static bool TryDepositFromPump(Pawn wearer, Pawn partner, InfusedFluidKind kind, float amount, Pawn source)
-    {
-        if (partner == null || amount <= 0f) return false;
-        float added = FluidInfusionUtility.AddFluid(partner, FluidInfusionChamber.Bladder, kind, amount, source);
-        return added > 0f;
     }
 
     /// <summary>互绑完全乳胶体互挂对方活性乳胶袋：共鸣 ×2 + 跨房微量饱腹。</summary>

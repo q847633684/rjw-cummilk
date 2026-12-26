@@ -20,14 +20,6 @@ public enum FuckMachineOrifice : byte
 /// <summary>孔位可用性：男默认肛；女阴/肛可选；塞具/贞操/封精拦对应孔。</summary>
 public static class FuckMachineAccess
 {
-    public static FuckMachineOrifice DefaultOrifice(Pawn pawn)
-    {
-        if (pawn == null) return FuckMachineOrifice.Anus;
-        if (Genital_Helper.has_vagina(pawn) && !VaginaBlocked(pawn))
-            return FuckMachineOrifice.Vagina;
-        return FuckMachineOrifice.Anus;
-    }
-
     public static bool CanUseMachine(Pawn pawn, Building_FuckMachine machine, out string failKey)
     {
         failKey = null;

@@ -109,4 +109,12 @@ static class Patch_SiblingBondExpansion
             __instance.Title = "MilkCum.SiblingBond.ArtTitleSuffix".Translate(__instance.Title);
     }
 
+    [HarmonyPatch(typeof(Need_Rest), nameof(Need_Rest.TickResting))]
+    [HarmonyPrefix]
+    static void CoSleepRestBoost(Pawn ___pawn, ref float restEffectiveness)
+    {
+        if (___pawn == null || restEffectiveness <= 0f) return;
+        restEffectiveness *= SiblingBondEnvironmentHelper.CoSleepRestMultiplier(___pawn);
+    }
+
 }

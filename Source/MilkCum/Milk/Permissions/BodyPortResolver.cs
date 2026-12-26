@@ -423,19 +423,7 @@ public static class BodyPortResolver
     }
 
     static bool IsPortFullyAssimilated(Pawn target, UnifiedBodyPort port)
-    {
-        AccessGatePart legacy = port switch
-        {
-            UnifiedBodyPort.LeftBreast or UnifiedBodyPort.RightBreast => AccessGatePart.Breasts,
-            UnifiedBodyPort.Penis or UnifiedBodyPort.Vagina => AccessGatePart.Genitals,
-            UnifiedBodyPort.Urethra => AccessGatePart.Urethra,
-            UnifiedBodyPort.Anus => AccessGatePart.Anus,
-            UnifiedBodyPort.Head => AccessGatePart.Head,
-            _ => AccessGatePart.None
-        };
-        if (legacy == AccessGatePart.None) return false;
-        return FluidInfusionUtility.IsPartFullyAssimilated(target, legacy);
-    }
+        => port != UnifiedBodyPort.None && FluidInfusionUtility.IsPartFullyAssimilated(target, port);
 
     static bool IsActorRemoteCapable(Pawn actor, Pawn target, UnifiedBodyPort port)
     {
@@ -454,16 +442,6 @@ public static class BodyPortResolver
         UnifiedBodyPort.Urethra => AccessPolicyCore.FailUrethraLocked,
         UnifiedBodyPort.Head => AccessPolicyCore.FailMouthBlocked,
         _ => AccessPolicyCore.FailBreastLocked
-    };
-
-    public static UnifiedBodyPort FromLegacyPart(AccessGatePart part) => part switch
-    {
-        AccessGatePart.Breasts => UnifiedBodyPort.Breasts,
-        AccessGatePart.Genitals => UnifiedBodyPort.Genitals,
-        AccessGatePart.Anus => UnifiedBodyPort.Anus,
-        AccessGatePart.Urethra => UnifiedBodyPort.Urethra,
-        AccessGatePart.Head => UnifiedBodyPort.Head,
-        _ => UnifiedBodyPort.None
     };
 
     public static bool IsPortLocked(Pawn target, UnifiedBodyPort port)

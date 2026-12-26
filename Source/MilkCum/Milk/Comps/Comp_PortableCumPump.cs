@@ -68,6 +68,6 @@ public class Comp_PortableCumPump : Comp_PortableGenitalPumpBase
                 primaryFluid = fluid;
             }
         }
-        return sum;
+        return sum * MilkCum.Compat.AciLactationCompat.GetSemenOutputMultiplier(wearer);
     }
 }

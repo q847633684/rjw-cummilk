@@ -14,27 +14,6 @@ public static class MilkTableCellFormat
         return milk != null ? milk.LabelCap : "-";
     }
 
-    public static string LactatingShort(Pawn pawn)
-    {
-        if (pawn == null || !pawn.IsLactating()) return "-";
-        var lact = pawn.LactatingHediffComp();
-        if (lact == null) return Lang.Lactating;
-        if (lact.IsPermanentLactation) return Lang.Permanent;
-        lact.EnsureReserveInitialized();
-        if (lact.RemainingDays > 0f)
-            return lact.RemainingDays.ToString("F1") + "d";
-        return Lang.Lactating;
-    }
-
-    public static string FullnessText(Pawn pawn)
-    {
-        if (pawn == null || !pawn.IsLactating()) return "-";
-        var milk = pawn.CompMilkCumMilkable();
-        if (milk == null) return "-";
-        float maxF = Mathf.Max(0.01f, milk.maxFullness);
-        return (milk.Fullness / maxF).ToStringPercent();
-    }
-
     public static string RemainingDaysText(Pawn pawn)
     {
         var lact = pawn?.LactatingHediffComp();
