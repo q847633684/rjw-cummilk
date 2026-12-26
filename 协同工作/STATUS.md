@@ -1,17 +1,17 @@
-HEAD: 6dd77818 | 更新时间: 2026-12-26 04:15 (北京时间)
+HEAD: 21a68ea2 | 更新时间: 2026-12-26 15:06 (北京时间)
 
 # rjw-cummilk 巡检状态（STATUS）
 
-- **基准 Commit（`origin/main`）**: `6dd77818c453c25219a203cee70c73c113bd3548`（`未完成1`，`2026-12-26 03:49:43 +0800`）
-- **上次 STATUS 基准**: `c4ff92f6`（2026-12-26 02:20）
-- **巡检区间**: `5667dca9..6dd77818`（共 27 个提交；重点核验 `cfb75e05`、`c4ff92f6`、`f9cf2e5d`、`6dd77818`）
+- **基准 Commit（`main`）**: `21a68ea2d712530423ed56c3d825078123dee720`（工作区含未提交改动：批次 F–I）
+- **上次 STATUS 基准**: `6dd77818`（2026-12-26 04:15）
+- **巡检区间**: `6dd77818..21a68ea2` + 本地未提交批次 F–I
 - **其他远端分支**: `origin/cursor/fix-patch-replace-value-wrappers-a361`（`6db58401`，`2026-12-24 08:49:57 +0800`，仍未删除）
 - **目标版本**: RimWorld 1.7（`net10.0` / Waylith），不做旧存档迁移，不引入重型框架
 - **RJW 引用策略**: 日常构建与实机测试继续用本机 **RJW 1.6 程序集回退** 编译；待附属模组普遍支持 RJW 1.7 后，再单独放入 RJW 1.7 DLL 并跑一次 `-p:RequireRjw17=true` 探路。
-- **验证状态**: **静态代码推断，未经游戏内验证**。本沙箱无 `dotnet` SDK，未执行编译与单测；`Versions/1.7/Assemblies/` 下 DLL 已核对存在且随 `6dd77818` 更新（`MilkCum.dll` 1,640,448 B / `MilkCum_Onahole.dll` 4,608 B / `MilkCum_PipeSystem.dll` 16,896 B）。
-- **现行架构**: 6 个通用真实 `BodyPartDef` + XML `AnatomyNodeDef` + `BodyPortResolver` / `AccessPolicy` / `AccessExecutor`。唯一膀胱，权限走三模块。
+- **验证状态**: **已本地执行构建与单测，尚未游戏内实机验证**。`dotnet build Source\MilkCum\MilkCum.csproj -c 1.7 --no-restore` **0 警告 / 0 错误**；`dotnet test Source\MilkCum.Tests\MilkCum.Tests.csproj --no-restore` **100 / 100 通过**（RJW 1.6 程序集回退）。
+- **现行架构**: 6 个通用真实 `BodyPartDef` + XML `AnatomyNodeDef` + `BodyPortResolver` / `AccessPolicy` / `AccessExecutor`（全仓已统一使用 `[Flags] UnifiedBodyPort`，移除 `AccessGatePart` 与 `FromLegacyPart`）。唯一膀胱，权限走三模块。
 
-## 全量静态审计指标（`6dd77818`）
+## 全量静态审计指标（`21a68ea2` + 未提交改动）
 
 - XML 校验（含 `Defs/`、`Patches/`、`Integrations/`、`Mods/`、`About/`、`Languages/`、`LoadFolders.xml`，排除 `其他模组/`）：`503 / 503` 通过，`0` 错误
 - UTF-8 / `U+FFFD` 校验：`0` 错误
@@ -19,12 +19,14 @@ HEAD: 6dd77818 | 更新时间: 2026-12-26 04:15 (北京时间)
 - `About.xml` `supportedVersions`：`['1.7']`；`modDependencies`：`['brrainz.harmony', 'Ludeon.RimWorld.Biotech', 'rim.job.world']`
 - `LoadFolders.xml` `IfModActive` 相对 `About.xml` `<loadAfter>` 缺失：仅 `rim.job.world.onahole`（已知 Won't-Do，不报）
 - `MilkCumDefOf` 非 `MayRequire` 缺失（计入 `Patches/` 注入）：`0`
-- Keyed 本地化 1:1 校验：`ZH=1350 / EN=1350 / ZHDUP=0 / ENDUP=0 / ZH_ONLY=0 / EN_ONLY=0`
-- 非测试 `.cs` 文件数：`622`
-- 废弃符号残留（`TickIndependentCharge`、`pendingAddedNutritionCredit`、`TransferChargeToBreastPools`、`DrainChargeNutrition`、`Hediff_ProlactinTolerance`、`DeepReservePoolEq`）：`0` 命中
+- Keyed 本地化 1:1 校验：`ZH=1475 / EN=1475 / DIFF=0`
+- 非测试 `.cs` 文件数：`603`
+- 废弃符号残留（`TickIndependentCharge`、`pendingAddedNutritionCredit`、`TransferChargeToBreastPools`、`DrainChargeNutrition`、`Hediff_ProlactinTolerance`、`DeepReservePoolEq`、`AccessGatePart`、`FromLegacyPart`、`OptionalModuleHub`、`TickFromHediffApparel`、`TryMilkEthicsAwkward`）：`0` 命中
 - 空 `CompPostTick` / `Tick` / `PostTick` 覆写：`0` 命中
 
 ## 已落地摘要
+
+- **本地未提交（基于 `21a68ea2`，批次 F–I）**：① 拆解 `IsBabyForNursing()` 与全局成年线（`adultMinYears` 默认 16，16–25），补齐 5 处 `IsAdult()` 遗漏门禁并将喂奶方收口至 `MilkCumSettings.CanBreastfeedEver`，删除 13 处纯下游冗余调用（现存 26 行 / 27 次），修复 `RJWLustIntegration` 与 `BabyAge` 默认值；② 按 `25a9c980.md` 清理死文件 `OptionalModuleHub.cs`、5 个未引用 `MilkCumDefOf` 字段（保留 3 个挂有 `ThoughtWorker` 的同胞 XML）、孤立 `MilkCum_RecoveringFromLactationDistress`（XML+简中）、51 个 0 引用方法/空壳、`TryMilkEthicsAwkward` 旧转发、S16 震动器旧分流，并修正 2 处过时注释；③ 7 个半成品小玩法上线生效（`NotifyOutsiderMeddle`、`NoteForcedBypass`、`CoSleepRestMultiplier`、`SexFluidAmountMultiplier`、`GetSemenOutputMultiplier`、`UnbreakableKeepsLock`、`OrgasmRushDrainFactor`，不破坏乳池营养 1:1）；④ `AccessGatePart` 全仓 12 文件迁移到 `[Flags] UnifiedBodyPort` 并删旧枚举与 `FromLegacyPart`。详见 `协同工作/02-设计提案与待办/来自Gemini.md`。
 
 - `6dd77818`（`未完成1`）& `f9cf2e5d`（`修改年龄限制滑条`）：新增 `IsBabyForNursing()` 解耦婴儿亲喂与全局成年线；`MilkQualityHelper.cs` 改为仅对婴儿阻断劣质奶与施加负心情；`CompMilkCumMilkable.cs` 区分 `active` 与 `producing` 以便已泌乳角色正常进水；`ChildcareHelper.cs`、`WorkGiver_MilkCumMilk.cs`、`Recipe_Vasectomy.cs` 对齐判定；新增 `Patch_RomanceAgeGate.cs`、`Patch_AdultPlayAgeGate.cs`、`Patch_AdultSurgeryAgeGate.cs`、`Patch_RjwSexAgeGate.cs` 并同步补全 `HarmonyPatchSelfCheck.cs`；清理 `Patch_NanoSuitExclusiveGear.cs` 内多余的 `IsAdultOnlyApparel`；更新三泵及阴道塞无 SAR 穿戴贴图。
 - `cfb75e05`：普通动物分轨回原版 `CompMilkable`（`UseVanillaAnimalTrack`）；乳池唯一主库 + `Charge` 单向只读镜像 + 单轨扣粮；胃容量迁至 `StatDefOf.MaxNutrition` 的 `StatPart_LactationMaxNutrition`（XML + C# 已核对）；耐受恢复天数改 XML `<showDaysToRecover>true</showDaysToRecover>` 并删除 `Hediff_ProlactinTolerance.cs`。
