@@ -613,6 +613,9 @@
     <MilkCum.RiskAdviceHygiene>改善卫生</MilkCum.RiskAdviceHygiene>
     <MilkCum.RiskAdviceInjury>处理伤口</MilkCum.RiskAdviceInjury>
     <MilkCum.RiskAdviceSalve>使用乳腺炎药膏</MilkCum.RiskAdviceSalve>
+  <MilkCum.RiskCauseMissingNipples>双侧乳头缺失（无法常规挤奶或亲喂）</MilkCum.RiskCauseMissingNipples>
+  <MilkCum.RiskAdviceMissingNipples>手动胸部护理泄压或进活体乳胶培养仓再生乳头</MilkCum.RiskAdviceMissingNipples>
+  <MilkCum.AlertMissingNipplesHint>双侧乳头缺失（仅可手动护理泄压，需培养仓再生）</MilkCum.AlertMissingNipplesHint>
     <MilkCum.WeirdMilkPressureLetterLabel>诡秘乳压</MilkCum.WeirdMilkPressureLetterLabel>
     <MilkCum.WeirdMilkPressureLetterText>{PAWN_nameDef} 因长期胀满且未治乳腺炎，出现了诡异的压迫感。</MilkCum.WeirdMilkPressureLetterText>
     <MilkCum.AlertNearOverflowLine>{0}：满度 {1}，风险 {2}</MilkCum.AlertNearOverflowLine>

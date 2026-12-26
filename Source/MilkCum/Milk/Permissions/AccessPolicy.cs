@@ -22,6 +22,7 @@ public struct AccessRequest
     public bool WhitelistRequired;
     public bool ListedOnWhitelist;
     public bool CheckMedicalExclusivity;
+    public bool RequireMasterLockKey;
 }
 
 /// <summary>
@@ -111,7 +112,8 @@ public static class AccessPolicy
             actorMouthCheck,
             actorMouthBlocked,
             actorMouthFail,
-            portFacts);
+            portFacts,
+            req.RequireMasterLockKey);
 
         return AccessPolicyCore.EvaluatePure(input);
     }

@@ -178,6 +178,7 @@ public readonly struct AccessPolicyInput
     public readonly bool ActorMouthBlocked;
     public readonly string ActorMouthFailKey;
     public readonly PortLockFacts[] TargetPortFacts;
+    public readonly bool RequireMasterLockKey;
 
     public AccessPolicyInput(
         AccessIntent intent,
@@ -197,7 +198,8 @@ public readonly struct AccessPolicyInput
         bool actorMouthCheckRequired,
         bool actorMouthBlocked,
         string actorMouthFailKey,
-        PortLockFacts[] targetPortFacts)
+        PortLockFacts[] targetPortFacts,
+        bool requireMasterLockKey = false)
     {
         Intent = intent;
         IsSelf = isSelf;
@@ -217,6 +219,7 @@ public readonly struct AccessPolicyInput
         ActorMouthBlocked = actorMouthBlocked;
         ActorMouthFailKey = actorMouthFailKey;
         TargetPortFacts = targetPortFacts;
+        RequireMasterLockKey = requireMasterLockKey;
     }
 }
 
@@ -237,6 +240,7 @@ public static class AccessPolicyCore
     public const string FailGenitalLocked = "MilkCum.FailGenitalChastityLocked";
     public const string FailAnusBlocked = "MilkCum.AnusBlocked";
     public const string FailUrethraLocked = "MilkCum.UrethraLocked";
+    public const string FailMasterLock = "MilkCum.NanoSuitBodyLocked";
 
     public static AccessDecision EvaluateConsumablePure(ConsumablePolicyInput input)
     {
@@ -323,7 +327,8 @@ public static class AccessPolicyCore
             }
             else if (input.Intent == AccessIntent.Configure)
             {
-                if (f.HasAnyPartOrInnerLock)
+                bool needLockCheck = f.HasAnyPartOrInnerLock || (input.RequireMasterLockKey && f.HasMasterLock);
+                if (needLockCheck)
                 {
                     if (f.BlockedBySiblingMutualLock)
                     {
@@ -333,7 +338,9 @@ public static class AccessPolicyCore
                     else if (!f.ActorHoldsAllKeys && !canRemote)
                     {
                         portAllowed = false;
-                        portFail = DefaultFailForPort(f);
+                        portFail = (input.RequireMasterLockKey && f.HasMasterLock && !f.HasAnyPartOrInnerLock)
+                            ? FailMasterLock
+                            : DefaultFailForPort(f);
                     }
                 }
             }

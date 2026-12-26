@@ -1293,6 +1293,8 @@ public static partial class LatexAssimilationSystem
         if (missing == null || missing.Count == 0) return null;
 
         BodyPartRecord best = null;
+        bool lactating = pawn.IsLactating();
+        bool bestPriorityNipple = false;
         int bestDepth = int.MaxValue;
         float bestDays = 0f;
         float bestCost = float.MaxValue;
@@ -1309,15 +1311,21 @@ public static partial class LatexAssimilationSystem
             if (!TryGetRegrowthSpec(bpr.def, layer2Done, layer3Done, layer4Done, out float days, out float cost))
                 continue;
 
+            bool priorityNipple = lactating
+                && ((MilkCumDefOf.MilkCum_LeftNipple != null && bpr.def == MilkCumDefOf.MilkCum_LeftNipple)
+                    || (MilkCumDefOf.MilkCum_RightNipple != null && bpr.def == MilkCumDefOf.MilkCum_RightNipple));
             int depth = PartDepthFromCore(bpr);
             bool isBetter = best == null
-                || depth < bestDepth
-                || (depth == bestDepth && cost < bestCost)
-                || (depth == bestDepth && Mathf.Approximately(cost, bestCost)
-                    && string.Compare(bpr.def.defName, best.def.defName, StringComparison.Ordinal) < 0);
+                || (priorityNipple && !bestPriorityNipple)
+                || (priorityNipple == bestPriorityNipple
+                    && (depth < bestDepth
+                        || (depth == bestDepth && cost < bestCost)
+                        || (depth == bestDepth && Mathf.Approximately(cost, bestCost)
+                            && string.Compare(bpr.def.defName, best.def.defName, StringComparison.Ordinal) < 0)));
             if (isBetter)
             {
                 best = bpr;
+                bestPriorityNipple = priorityNipple;
                 bestDepth = depth;
                 bestDays = days;
                 bestCost = cost;

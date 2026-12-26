@@ -525,23 +525,15 @@ public static class AccessGate
             failKey = "MilkCum.SterileBagLocked";
             return false;
         }
-        if (part == UnifiedBodyPort.None)
-        {
-            Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(target);
-            if (nano != null && nano.IsHololocked && !IsKeyholderForPart(actor, target, UnifiedBodyPort.None)
-                && !LatexAssimilationSystem.CanProducerRemoteControl(actor, target))
-            {
-                failKey = "MilkCum.NanoSuitBodyLocked";
-                return false;
-            }
-        }
+        bool wholeSuit = part == UnifiedBodyPort.None;
         AccessDecision dec = MilkCum.Milk.Permissions.AccessPolicy.Evaluate(new MilkCum.Milk.Permissions.AccessRequest
         {
             Actor = actor,
             Target = target,
-            TargetPorts = part == UnifiedBodyPort.None ? UnifiedBodyPort.All : part,
+            TargetPorts = wholeSuit ? UnifiedBodyPort.All : part,
             Intent = AccessIntent.Configure,
-            NeedsHands = actor != target
+            NeedsHands = actor != target,
+            RequireMasterLockKey = wholeSuit
         });
         if (!dec.Allowed)
         {

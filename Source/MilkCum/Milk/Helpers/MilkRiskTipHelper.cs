@@ -85,8 +85,11 @@ public static class MilkRiskTipHelper
         float hyg = GetHygieneRisk(pawn);
         bool injury = HasBreastInjury(pawn);
         bool highInflammation = false;
+        bool missingAllNipples = pawn.HasRealBreastLeafParts() && !pawn.HasAnyIntactNipple();
 
         var causes = new List<string>();
+        if (missingAllNipples)
+            causes.Add("MilkCum.RiskCauseMissingNipples".Translate());
         if (longProg >= 0.01f)
             causes.Add("MilkCum.RiskCauseLongFull".Translate(longProg.ToStringPercent()));
         if (hyg >= 0.15f)
@@ -128,11 +131,13 @@ public static class MilkRiskTipHelper
             foreach (string c in causes)
                 sb.AppendLine("  · " + c);
 
-        // 风险 < 30% 且未患乳腺炎时不显示建议；触发时仅拼实际命中原因
-        if (risk >= 0.3f || hasMastitis)
+        // 风险 < 30% 且未患乳腺炎且未双乳头缺失时不显示建议；触发时仅拼实际命中原因
+        if (risk >= 0.3f || hasMastitis || missingAllNipples)
         {
             var advice = new List<string>();
-            if (longProg >= 0.01f)
+            if (missingAllNipples)
+                advice.Add("MilkCum.RiskAdviceMissingNipples".Translate());
+            else if (longProg >= 0.01f)
                 advice.Add("MilkCum.RiskAdviceMilk".Translate());
             if (hyg >= 0.15f)
                 advice.Add("MilkCum.RiskAdviceHygiene".Translate());
@@ -186,9 +191,12 @@ public static class MilkRiskTipHelper
         float maxF = Mathf.Max(0.01f, comp?.maxFullness ?? 1f);
         float ratio = (comp?.Fullness ?? 0f) / maxF;
         float risk = EstimateRisk01(p, comp, p.LactatingHediffComp());
-        return "MilkCum.AlertNearOverflowLine".Translate(
+        string line = "MilkCum.AlertNearOverflowLine".Translate(
             p.LabelShortCap,
             ratio.ToStringPercent(),
             risk.ToStringPercent());
+        if (p != null && p.HasRealBreastLeafParts() && !p.HasAnyIntactNipple())
+            line += " · " + "MilkCum.AlertMissingNipplesHint".Translate();
+        return line;
     }
 }

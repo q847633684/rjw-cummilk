@@ -75,19 +75,21 @@ public static class BodyPortResolver
         return false;
     }
 
-    public static bool IsPortBlocked(Pawn target, UnifiedBodyPort port)
+    public static bool IsPortBlocked(Pawn target, UnifiedBodyPort port, bool blockWhenMissing = false)
     {
         if (target == null || port == UnifiedBodyPort.None) return false;
-        var list = new List<UnifiedBodyPort>(4);
-        ExpandSinglePorts(port, list);
-        for (int i = 0; i < list.Count; i++)
+        bool anyActive = false;
+        for (int i = 0; i < SinglePortOrder.Length; i++)
         {
-            PortLockFacts f = GetPortFacts(target, list[i], actor: null);
+            UnifiedBodyPort single = SinglePortOrder[i];
+            if ((port & single) == 0) continue;
+            PortLockFacts f = GetPortFacts(target, single, actor: null);
             if (!f.IsActive) continue;
+            anyActive = true;
             if (f.IsOpen && !f.HasInnerLock)
                 return false;
         }
-        return true;
+        return anyActive || blockWhenMissing;
     }
 
     public static PortLockFacts GetPortFacts(Pawn target, UnifiedBodyPort singlePort, Pawn actor = null, bool physicalKeysOnly = false)
@@ -210,11 +212,11 @@ public static class BodyPortResolver
     public static bool HoldsAllRequiredKeys(Pawn actor, Pawn target, UnifiedBodyPort port, bool physicalOnly = false)
     {
         if (actor == null || target == null) return false;
-        var singles = new List<UnifiedBodyPort>(4);
-        ExpandSinglePorts(port, singles);
-        for (int i = 0; i < singles.Count; i++)
+        for (int i = 0; i < SinglePortOrder.Length; i++)
         {
-            PortLockFacts f = GetPortFacts(target, singles[i], actor, physicalOnly);
+            UnifiedBodyPort single = SinglePortOrder[i];
+            if ((port & single) == 0) continue;
+            PortLockFacts f = GetPortFacts(target, single, actor, physicalOnly);
             if (!f.HasAnyLock) continue;
             if (physicalOnly ? !f.ActorHoldsPhysicalKeys : !f.ActorHoldsAllKeys)
                 return false;
@@ -476,41 +478,24 @@ public static class BodyPortResolver
     public static bool IsPortLocked(Pawn target, UnifiedBodyPort port)
     {
         if (target == null || port == UnifiedBodyPort.None) return false;
-        var singles = new List<UnifiedBodyPort>(4);
-        ExpandSinglePorts(port, singles);
-        for (int i = 0; i < singles.Count; i++)
+        for (int i = 0; i < SinglePortOrder.Length; i++)
         {
-            if (GetPortFacts(target, singles[i], actor: null).HasAnyPartOrInnerLock)
+            UnifiedBodyPort single = SinglePortOrder[i];
+            if ((port & single) == 0) continue;
+            if (GetPortFacts(target, single, actor: null).HasAnyPartOrInnerLock)
                 return true;
         }
         return false;
-    }
-
-    public static bool IsPortPhysicallyBlocked(Pawn target, UnifiedBodyPort port)
-    {
-        if (target == null || port == UnifiedBodyPort.None) return false;
-        var singles = new List<UnifiedBodyPort>(4);
-        ExpandSinglePorts(port, singles);
-        bool anyActive = false;
-        for (int i = 0; i < singles.Count; i++)
-        {
-            PortLockFacts f = GetPortFacts(target, singles[i], actor: null);
-            if (!f.IsActive) continue;
-            anyActive = true;
-            if (f.IsOpen && !f.HasInnerLock)
-                return false;
-        }
-        return anyActive;
     }
 
     public static bool AnyPortLockedOrBlocked(Pawn pawn)
     {
         if (pawn == null) return false;
         return IsPortLocked(pawn, UnifiedBodyPort.Head)
-            || IsPortPhysicallyBlocked(pawn, UnifiedBodyPort.Breasts)
-            || IsPortPhysicallyBlocked(pawn, UnifiedBodyPort.Genitals)
+            || IsPortBlocked(pawn, UnifiedBodyPort.Breasts)
+            || IsPortBlocked(pawn, UnifiedBodyPort.Genitals)
             || IsPortLocked(pawn, UnifiedBodyPort.Urethra)
-            || IsPortPhysicallyBlocked(pawn, UnifiedBodyPort.Anus);
+            || IsPortBlocked(pawn, UnifiedBodyPort.Anus);
     }
 
     public static bool HasBreastAccessGate(Pawn wearer)
@@ -526,7 +511,7 @@ public static class BodyPortResolver
 
     public static bool HasGenitalAccessGate(Pawn wearer)
         => wearer != null && (RjwBondageHelper.GetWornLockedGenitalPump(wearer) != null
-            || IsPortPhysicallyBlocked(wearer, UnifiedBodyPort.Genitals));
+            || IsPortBlocked(wearer, UnifiedBodyPort.Genitals));
 
     public static bool IsCatheterLocked(Pawn target)
         => CatheterUtility.TryGetActiveCatheter(target, out _, out bool cathLocked, out _, out _) && cathLocked;

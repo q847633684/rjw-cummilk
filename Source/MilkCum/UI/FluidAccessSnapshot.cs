@@ -904,7 +904,7 @@ public sealed class FluidAccessSnapshot
                         ? "MilkCum.FluidAccessPumpForced".Translate()
                         : "MilkCum.FluidAccessPumpBasic".Translate();
             }
-            contactBlocked = MilkCum.Milk.Permissions.BodyPortResolver.IsPortPhysicallyBlocked(pawn, MilkCum.Milk.Data.UnifiedBodyPort.Breasts);
+            contactBlocked = MilkCum.Milk.Permissions.BodyPortResolver.IsPortBlocked(pawn, MilkCum.Milk.Data.UnifiedBodyPort.Breasts);
         }
         else if (part == FluidAccessNanoPartKind.Genitals)
         {
@@ -940,7 +940,7 @@ public sealed class FluidAccessSnapshot
                 if (pumpOn)
                     mode = Comp_NanoBodysuit.PumpModeLabel(nano.GenitalPumpMode);
             }
-            contactBlocked = MilkCum.Milk.Permissions.BodyPortResolver.IsPortPhysicallyBlocked(pawn, MilkCum.Milk.Data.UnifiedBodyPort.Genitals);
+            contactBlocked = MilkCum.Milk.Permissions.BodyPortResolver.IsPortBlocked(pawn, MilkCum.Milk.Data.UnifiedBodyPort.Genitals);
         }
         else if (part == FluidAccessNanoPartKind.Anus)
         {
@@ -962,7 +962,7 @@ public sealed class FluidAccessSnapshot
                     ? "MilkCum.FluidAccessDevActive".Translate()
                     : "MilkCum.FluidAccessDevInactive".Translate();
             }
-            contactBlocked = MilkCum.Milk.Permissions.BodyPortResolver.IsPortPhysicallyBlocked(pawn, MilkCum.Milk.Data.UnifiedBodyPort.Anus);
+            contactBlocked = MilkCum.Milk.Permissions.BodyPortResolver.IsPortBlocked(pawn, MilkCum.Milk.Data.UnifiedBodyPort.Anus);
         }
 
         if (device.NullOrEmpty())

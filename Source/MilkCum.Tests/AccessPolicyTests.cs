@@ -242,4 +242,44 @@ public class AccessPolicyTests
             new[] { InactivePort(UnifiedBodyPort.Penis, hasMasterLock: true, holdsPhys: true), LockedPort(UnifiedBodyPort.Vagina, isOpen: false, holdsAll: true, holdsPhys: true) }));
         Assert.True(lockedWithKey.Allowed);
     }
+
+    [Fact]
+    public void Evaluate_ConfigureMasterLockOnlyEnforcedWhenRequested()
+    {
+        static PortLockFacts MasterOnly(UnifiedBodyPort port, bool holdsAll)
+            => new(port, isActive: true, isOpen: true, hasMasterLock: true, hasPartLock: false, hasInnerLock: false,
+                isAssimilated100: false, actorHoldsAllKeys: holdsAll, actorHoldsPhysicalKeys: holdsAll,
+                actorCanRemoteControl: false, blockedBySiblingMutualLock: false);
+
+        var singlePortAllowed = AccessPolicyCore.EvaluatePure(new AccessPolicyInput(
+            AccessIntent.Configure, isSelf: false, actorIsVisitorOrAlly: false, targetIsVisitorOrAlly: false,
+            targetIsPrisonerOrSlave: false, targetIsDownedOrSurgery: false, actorWearingArmbinder: false,
+            needsHands: true, bypassWillingness: false, targetRefusingMilking: false, isVoluntaryMilkingOrSuckle: false,
+            whitelistRequired: false, listedOnWhitelist: false, blockedByMedicalExclusivity: false,
+            actorMouthCheckRequired: false, actorMouthBlocked: false, actorMouthFailKey: null,
+            new[] { MasterOnly(UnifiedBodyPort.LeftBreast, holdsAll: false) },
+            requireMasterLockKey: false));
+        Assert.True(singlePortAllowed.Allowed);
+
+        var wholeSuitDenied = AccessPolicyCore.EvaluatePure(new AccessPolicyInput(
+            AccessIntent.Configure, isSelf: false, actorIsVisitorOrAlly: false, targetIsVisitorOrAlly: false,
+            targetIsPrisonerOrSlave: false, targetIsDownedOrSurgery: false, actorWearingArmbinder: false,
+            needsHands: true, bypassWillingness: false, targetRefusingMilking: false, isVoluntaryMilkingOrSuckle: false,
+            whitelistRequired: false, listedOnWhitelist: false, blockedByMedicalExclusivity: false,
+            actorMouthCheckRequired: false, actorMouthBlocked: false, actorMouthFailKey: null,
+            new[] { MasterOnly(UnifiedBodyPort.LeftBreast, holdsAll: false) },
+            requireMasterLockKey: true));
+        Assert.False(wholeSuitDenied.Allowed);
+        Assert.Equal(AccessPolicyCore.FailMasterLock, wholeSuitDenied.FailReasonKey);
+
+        var wholeSuitAllowed = AccessPolicyCore.EvaluatePure(new AccessPolicyInput(
+            AccessIntent.Configure, isSelf: false, actorIsVisitorOrAlly: false, targetIsVisitorOrAlly: false,
+            targetIsPrisonerOrSlave: false, targetIsDownedOrSurgery: false, actorWearingArmbinder: false,
+            needsHands: true, bypassWillingness: false, targetRefusingMilking: false, isVoluntaryMilkingOrSuckle: false,
+            whitelistRequired: false, listedOnWhitelist: false, blockedByMedicalExclusivity: false,
+            actorMouthCheckRequired: false, actorMouthBlocked: false, actorMouthFailKey: null,
+            new[] { MasterOnly(UnifiedBodyPort.LeftBreast, holdsAll: true) },
+            requireMasterLockKey: true));
+        Assert.True(wholeSuitAllowed.Allowed);
+    }
 }

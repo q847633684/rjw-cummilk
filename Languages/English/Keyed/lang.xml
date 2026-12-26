@@ -613,6 +613,9 @@
     <MilkCum.RiskAdviceHygiene>improve hygiene</MilkCum.RiskAdviceHygiene>
     <MilkCum.RiskAdviceInjury>treat injury</MilkCum.RiskAdviceInjury>
     <MilkCum.RiskAdviceSalve>apply mastitis salve</MilkCum.RiskAdviceSalve>
+  <MilkCum.RiskCauseMissingNipples>Both nipples missing (cannot milk or breastfeed normally)</MilkCum.RiskCauseMissingNipples>
+  <MilkCum.RiskAdviceMissingNipples>use manual breast care relief or regrow nipples in a living latex tube</MilkCum.RiskAdviceMissingNipples>
+  <MilkCum.AlertMissingNipplesHint>Both nipples missing (manual relief only; regrow in latex tube)</MilkCum.AlertMissingNipplesHint>
     <MilkCum.WeirdMilkPressureLetterLabel>Uncanny milk pressure</MilkCum.WeirdMilkPressureLetterLabel>
     <MilkCum.WeirdMilkPressureLetterText>{PAWN_nameDef} developed an uncanny pressure after prolonged engorgement with untreated mastitis.</MilkCum.WeirdMilkPressureLetterText>
     <MilkCum.AlertNearOverflowLine>{0}: fullness {1}, risk {2}</MilkCum.AlertNearOverflowLine>

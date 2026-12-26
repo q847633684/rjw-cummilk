@@ -106,7 +106,7 @@ public static class FuckMachineAccess
             && pawn.apparel.WornApparel.Any(a => a.def == DefOfs.Cumpilation_Apparel_Plug))
             return true;
         if (!checkBondageSeal) return false;
-        if (MilkCum.Milk.Permissions.BodyPortResolver.IsPortBlocked(pawn, MilkCum.Milk.Data.UnifiedBodyPort.Vagina))
+        if (MilkCum.Milk.Permissions.BodyPortResolver.IsPortBlocked(pawn, MilkCum.Milk.Data.UnifiedBodyPort.Vagina, blockWhenMissing: true))
             return true;
         foreach (Apparel a in pawn.apparel.WornApparel)
         {
@@ -130,7 +130,7 @@ public static class FuckMachineAccess
             return checkBondageSeal && Genital_Helper.anus_blocked(pawn);
         if (checkBondageSeal)
         {
-            if (MilkCum.Milk.Permissions.BodyPortResolver.IsPortBlocked(pawn, MilkCum.Milk.Data.UnifiedBodyPort.Anus))
+            if (MilkCum.Milk.Permissions.BodyPortResolver.IsPortBlocked(pawn, MilkCum.Milk.Data.UnifiedBodyPort.Anus, blockWhenMissing: true))
                 return true;
             foreach (Apparel a in pawn.apparel.WornApparel)
             {
