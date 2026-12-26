@@ -91,4 +91,17 @@ public class DualCultivationMathTests
         Assert.Equal(0.002f, AnatomyRoutingMath.ComputeNutritionForMl(5f, 5f, 0.002f), precision: 5);
         Assert.Equal(-24f, DualCultivationMath.ComputeFluidYinYangDelta(0f, 2, 500f), precision: 4);
     }
+
+    [Fact]
+    public void ComputeHoseBalanceTransfer_ConservesAndRespectsDeadzone()
+    {
+        DualCultivationMath.ComputeHoseBalanceTransfer(10f, 0f, out float d0A, out float d0B);
+        Assert.Equal(0f, d0A);
+        Assert.Equal(0f, d0B);
+
+        DualCultivationMath.ComputeHoseBalanceTransfer(40f, -20f, out float dA, out float dB);
+        Assert.True(dA < 0f && dB > 0f);
+        Assert.Equal(0f, dA + dB, precision: 5);
+        Assert.InRange(dB, 0.5f, 3.5f);
+    }
 }

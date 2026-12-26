@@ -1331,11 +1331,14 @@ public sealed class FluidAccessSnapshot
                     if (inf) hasMastitisAny = true;
                     if (breastForced && full / sideCap < 0.15f) anyLowForced = true;
                     float stretchCap = Mathf.Max(sideCap, sideCap * e.StretchCapFactor);
+                    ThingDef sideMilkDef = comp.ResolveMilkDefForSide(e.Key);
                     s.BreastSides.Add(new BreastSideVm
                     {
                         Key = e.Key,
                         Label = e.IsLeft ? "MilkCum.PoolLeftBreast".Translate() : "MilkCum.PoolRightBreast".Translate(),
-                        MilkLabel = comp.ResolveMilkDefForSide(e.Key)?.LabelCap ?? "",
+                        MilkLabel = sideMilkDef?.LabelCap ?? "",
+                        MilkDefName = sideMilkDef?.defName,
+                        MilkTint = sideMilkDef?.graphicData?.color ?? Color.white,
                         IsLeft = e.IsLeft,
                         HasMastitis = inf,
                         Fullness = full,
@@ -1587,7 +1590,7 @@ public sealed class FluidAccessSnapshot
         if (BreastPoolExtensions.AreBreastsHiddenByRjwPrivacy(pawn))
             return "MilkCum.UiBreastPrivacyHidden".Translate();
 
-        var list = pawn.GetBreastList();
+        var list = pawn.GetBreastsCached();
         if (list == null || list.Count == 0) return null;
 
         Hediff primary = null;

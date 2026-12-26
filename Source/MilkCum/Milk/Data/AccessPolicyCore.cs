@@ -416,6 +416,19 @@ public static class AccessPolicyCore
         return new AccessDecision(true, mode, allowedPorts, null, anyTempOpen, keepOpenAfter);
     }
 
+    public static string ResolveFixHintKey(string failReasonKey) => failReasonKey switch
+    {
+        FailArmbinderHands => "MilkCum.AccessFixArmbinder",
+        FailMouthBlocked => "MilkCum.AccessFixMouth",
+        FailVisitorProtected => "MilkCum.AccessFixVisitor",
+        FailRefusingMilking => "MilkCum.AccessFixRefusing",
+        FailMedicalExclusivity => "MilkCum.AccessFixExclusive",
+        FailMutualLock => "MilkCum.AccessFixMutual",
+        FailBreastLocked or FailGenitalLocked or FailAnusBlocked or FailUrethraLocked or FailMasterLock => "MilkCum.AccessFixKeyholder",
+        FailNotOnMilkList => "MilkCum.AccessFixWhitelist",
+        _ => "MilkCum.AccessFixGeneric"
+    };
+
     static string DefaultFailForPort(PortLockFacts f)
     {
         if (!string.IsNullOrEmpty(f.FailReasonKey))

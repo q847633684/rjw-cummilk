@@ -8,13 +8,16 @@
   </supportedVersions>
   <modDependencies>
     <li>
-      <packageId>TianTian.MilkCum</packageId>
-      <displayName>乳井 (MilkCum)</displayName>
+      <packageId>rim.job.world</packageId>
+      <displayName>RimJobWorld</displayName>
     </li>
   </modDependencies>
   <loadAfter>
-    <li>TianTian.MilkCum</li>
+    <li>rim.job.world</li>
   </loadAfter>
+  <loadBefore>
+    <li>TianTian.MilkCum</li>
+  </loadBefore>
   <description>
 空壳兼容桥：packageId 为 vegapnk.cumpilation，仅用于满足其它模组的硬依赖检测。
 真实 Cumpilation 逻辑已合并进「乳井」(TianTian.MilkCum)。请勿与独立 Cumpilation 同装。

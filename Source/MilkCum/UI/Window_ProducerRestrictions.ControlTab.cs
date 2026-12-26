@@ -239,7 +239,7 @@ public partial class Window_ProducerRestrictions
             {
                 string openLab = open ? "MilkCum.FluidAccessOpenShortOn".Translate() : "MilkCum.FluidAccessOpenShortOff".Translate();
                 if (flow.Button(openLab, open ? UiBtnTone.Active : UiBtnTone.Base, canCtrl,
-                        canCtrl ? null : "MilkCum.FluidAccessLockedNeedKeyholder".Translate()))
+                        canCtrl ? null : (AccessPolicy.ExplainDenial3Part(actor, producer, UnifiedBodyPort.Genitals) ?? "MilkCum.FluidAccessLockedNeedKeyholder".Translate())))
                 {
                     bool next = !open;
                     AccessExecutor.TryDispatchPartControl(actor, producer, partLocked, () =>
@@ -255,7 +255,7 @@ public partial class Window_ProducerRestrictions
             {
                 string pLab = pumpOn ? "MilkCum.FluidAccessBreastPumpOnShort".Translate() : "MilkCum.FluidAccessBreastPumpOffShort".Translate();
                 string pTip = open ? "MilkCum.FluidAccessPumpBlockedByOpenTip".Translate()
-                    : (!canCtrl ? "MilkCum.FluidAccessLockedNeedKeyholder".Translate() : null);
+                    : (!canCtrl ? (AccessPolicy.ExplainDenial3Part(actor, producer, UnifiedBodyPort.Genitals) ?? "MilkCum.FluidAccessLockedNeedKeyholder".Translate()) : null);
                 if (flow.Button(pLab, pumpOn ? UiBtnTone.Active : UiBtnTone.Base, !open && canCtrl, pTip))
                 {
                     AccessExecutor.TryDispatchPartControl(actor, producer, partLocked, () =>
@@ -365,7 +365,7 @@ public partial class Window_ProducerRestrictions
             {
                 string openLab = open ? "MilkCum.FluidAccessOpenShortOn".Translate() : "MilkCum.FluidAccessOpenShortOff".Translate();
                 if (flow.Button(openLab, open ? UiBtnTone.Active : UiBtnTone.Base, canCtrl,
-                        canCtrl ? null : "MilkCum.FluidAccessLockedNeedKeyholder".Translate()))
+                        canCtrl ? null : (AccessPolicy.ExplainDenial3Part(actor, producer, UnifiedBodyPort.Genitals) ?? "MilkCum.FluidAccessLockedNeedKeyholder".Translate())))
                 {
                     bool next = !open;
                     AccessExecutor.TryDispatchPartControl(actor, producer, partLocked, () =>
@@ -384,7 +384,7 @@ public partial class Window_ProducerRestrictions
                 bool forced = nano.GenitalPumpMode == NanoPumpMode.Forced;
                 string pLab = pumpOn ? "MilkCum.FluidAccessGenitalPumpOnShort".Translate() : "MilkCum.FluidAccessGenitalPumpOffShort".Translate();
                 string pTip = open ? "MilkCum.FluidAccessPumpBlockedByOpenTip".Translate()
-                    : (!canCtrl ? "MilkCum.FluidAccessLockedNeedKeyholder".Translate() : null);
+                    : (!canCtrl ? (AccessPolicy.ExplainDenial3Part(actor, producer, UnifiedBodyPort.Genitals) ?? "MilkCum.FluidAccessLockedNeedKeyholder".Translate()) : null);
                 if (flow.Button(pLab, pumpOn ? UiBtnTone.Active : UiBtnTone.Base, !open && canCtrl, pTip))
                 {
                     AccessExecutor.TryDispatchPartControl(actor, producer, partLocked, () =>
@@ -485,7 +485,7 @@ public partial class Window_ProducerRestrictions
             {
                 string openLab = urethraOpen ? "MilkCum.FluidAccessOpenShortOn".Translate() : "MilkCum.FluidAccessOpenShortOff".Translate();
                 if (flow.Button(openLab, urethraOpen ? UiBtnTone.Active : UiBtnTone.Base, canCtrl,
-                        canCtrl ? null : "MilkCum.FluidAccessLockedNeedKeyholder".Translate()))
+                        canCtrl ? null : (AccessPolicy.ExplainDenial3Part(actor, producer, UnifiedBodyPort.Urethra) ?? "MilkCum.FluidAccessLockedNeedKeyholder".Translate())))
                 {
                     bool next = !urethraOpen;
                     AccessExecutor.TryDispatchPartControl(actor, producer, partLocked, () =>
@@ -803,8 +803,18 @@ public partial class Window_ProducerRestrictions
         if (nodes != null && nodes.Count > 0)
         {
             y += 6f;
-            if (UiFlowLayout.DrawCollapsibleHeader(new Rect(0f, y, innerW, 22f),
-                    "MilkCum.UiAnatomyDrawerTitle".Translate(nodes.Count), anatomyDrawerExpanded))
+            int intactCount = 0;
+            int abnormalCount = 0;
+            for (int i = 0; i < nodes.Count; i++)
+            {
+                var st = nodes[i];
+                if (!st.Intact || st.Vasectomized) abnormalCount++;
+                else intactCount++;
+            }
+            string drawerHdr = abnormalCount > 0
+                ? "MilkCum.UiAnatomyDrawerSummary".Translate(nodes.Count, intactCount, abnormalCount)
+                : "MilkCum.UiAnatomyDrawerSummaryOk".Translate(nodes.Count);
+            if (UiFlowLayout.DrawCollapsibleHeader(new Rect(0f, y, innerW, 22f), drawerHdr, anatomyDrawerExpanded))
                 anatomyDrawerExpanded = !anatomyDrawerExpanded;
             y += 24f;
             if (anatomyDrawerExpanded)
@@ -817,11 +827,10 @@ public partial class Window_ProducerRestrictions
                             : (!n.CanRegrow ? "MilkCum.UiNodeNoRegrow".Translate() : "MilkCum.UiNodeIntact".Translate()));
                     Color c = !n.Intact || n.Vasectomized ? UiFlowLayout.DetailOrange : UiFlowLayout.DetailGreen;
                     GUI.color = UiFlowLayout.DetailText;
-                    Widgets.Label(new Rect(6f, y, innerW * 0.50f, 18f), n.Label);
-                    GUI.color = c;
-                    Widgets.Label(new Rect(innerW * 0.50f, y, innerW * 0.25f, 18f), state);
+                    Widgets.Label(new Rect(6f, y, innerW * 0.44f, 18f), n.Label);
+                    UiFlowLayout.DrawPill(new Rect(innerW * 0.45f, y + 1f, innerW * 0.27f, 16f), state, c);
                     GUI.color = UiFlowLayout.DetailKey;
-                    Widgets.Label(new Rect(innerW * 0.75f, y, innerW * 0.25f, 18f), $"{n.Sensitivity:0.0}× · {n.AssimProgress01:P0}");
+                    Widgets.Label(new Rect(innerW * 0.74f, y, innerW * 0.26f, 18f), $"{n.Sensitivity:0.0}× · {n.AssimProgress01:P0}");
                     GUI.color = Color.white;
                     y += 20f;
                 }

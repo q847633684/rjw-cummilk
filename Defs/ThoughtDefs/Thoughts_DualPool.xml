@@ -27,4 +27,35 @@
     </stages>
   </ThoughtDef>
 
+  <ThoughtDef>
+    <defName>MilkCum_MissingNippleEngorged</defName>
+    <workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_MissingNippleEngorged</workerClass>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>sealed breast discomfort</label>
+        <description>Milk keeps forming, but with a missing nipple it has no natural outlet. It aches faintly.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+      <li>
+        <label>severely trapped engorgement</label>
+        <description>The milk behind a missing nipple is painfully backed up and swollen. I desperately need manual relief or regrowth.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>MilkCum_NippleRegrownRelief</defName>
+    <durationDays>2.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>breast tissue restored</label>
+        <description>My chest is whole again and the trapped pressure can finally release naturally. What an incredible relief.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
 </Defs>

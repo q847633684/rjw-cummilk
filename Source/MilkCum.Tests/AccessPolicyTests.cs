@@ -282,4 +282,16 @@ public class AccessPolicyTests
             requireMasterLockKey: true));
         Assert.True(wholeSuitAllowed.Allowed);
     }
+
+    [Fact]
+    public void ResolveFixHintKey_MapsMajorDenialReasons()
+    {
+        Assert.Equal("MilkCum.AccessFixArmbinder", AccessPolicyCore.ResolveFixHintKey(AccessPolicyCore.FailArmbinderHands));
+        Assert.Equal("MilkCum.AccessFixMouth", AccessPolicyCore.ResolveFixHintKey(AccessPolicyCore.FailMouthBlocked));
+        Assert.Equal("MilkCum.AccessFixVisitor", AccessPolicyCore.ResolveFixHintKey(AccessPolicyCore.FailVisitorProtected));
+        Assert.Equal("MilkCum.AccessFixKeyholder", AccessPolicyCore.ResolveFixHintKey(AccessPolicyCore.FailBreastLocked));
+        Assert.Equal("MilkCum.AccessFixKeyholder", AccessPolicyCore.ResolveFixHintKey(AccessPolicyCore.FailMasterLock));
+        Assert.Equal("MilkCum.AccessFixWhitelist", AccessPolicyCore.ResolveFixHintKey(AccessPolicyCore.FailNotOnMilkList));
+        Assert.Equal("MilkCum.AccessFixGeneric", AccessPolicyCore.ResolveFixHintKey("unknown_key"));
+    }
 }

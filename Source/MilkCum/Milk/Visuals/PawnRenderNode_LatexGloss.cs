@@ -1,5 +1,8 @@
 using System.Collections.Generic;
+using MilkCum.Compat;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Cultivation;
+using MilkCum.Milk.Data;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -76,14 +79,31 @@ public class PawnRenderNode_LatexGloss : PawnRenderNode
         return mat;
     }
 
-    internal Color GlossColor()
+    internal Color GlossColor(bool animate = true)
     {
+        Pawn p = hediff?.pawn;
         HediffComp_LatexAssimilation ctrl = (hediff as HediffWithComps)?.TryGetComp<HediffComp_LatexAssimilation>()
-            ?? LatexAssimilationSystem.GetController(hediff?.pawn);
+            ?? LatexAssimilationSystem.GetController(p);
         if (ctrl == null) return new Color(0f, 0f, 0f, 0f);
         Color tint = Comp_LivingLatexFluid.LineageColor(ctrl.lineage);
         float progress = Mathf.Clamp01(ctrl.cachedOverallProgress);
-        tint.a = Mathf.Lerp(0.05f, 0.24f, progress);
+        float alpha = Mathf.Lerp(0.05f, 0.24f, progress);
+
+        if (animate && p != null && progress >= 0.50f)
+        {
+            float amp = (progress >= 0.99f || RimworldAnimationsCompat.IsPawnAnimating(p)) ? 0.050f : 0.025f;
+            float wave = Mathf.Sin(Time.realtimeSinceStartup * 2.4f + (p.thingIDNumber & 255) * 0.37f);
+            alpha = Mathf.Clamp(alpha + wave * amp, 0.04f, 0.34f);
+
+            if (progress >= 0.99f
+                && BioTaijiResonanceSystem.TryGetRecord(p, out var rec)
+                && DualCultivationMath.ClassifyZone(rec.yinYang) == YinYangZone.Equilibrium)
+            {
+                tint = Color.Lerp(tint, new Color(0.98f, 0.86f, 0.48f, 1f), 0.18f);
+            }
+        }
+
+        tint.a = alpha;
         return tint;
     }
 }
@@ -134,7 +154,7 @@ public class PawnRenderNodeWorker_LatexGloss : PawnRenderNodeWorker
     {
         if (node is PawnRenderNode_LatexGloss gloss)
         {
-            node.MatPropBlock.SetColor(ShaderPropertyIDs.Color, parms.tint * gloss.GlossColor());
+            node.MatPropBlock.SetColor(ShaderPropertyIDs.Color, parms.tint * gloss.GlossColor(animate: !parms.Portrait));
             return;
         }
         base.PreDraw(node, mat, parms);

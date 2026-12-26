@@ -1254,6 +1254,15 @@ public static partial class LatexAssimilationSystem
             {
                 string regrownLabel = target.Label;
                 occupant.health.RestorePart(target);
+                if (target.def != null
+                    && (target.def.defName == "MilkCum_LeftNipple"
+                        || target.def.defName == "MilkCum_RightNipple"
+                        || target.def.defName == "MilkCum_LeftBreast"
+                        || target.def.defName == "MilkCum_RightBreast")
+                    && MilkCumDefOf.MilkCum_NippleRegrownRelief != null)
+                {
+                    occupant.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_NippleRegrownRelief);
+                }
                 ctrl.regrowthProgress = 0f;
                 ctrl.regrowthTargetLabel = null;
                 Messages.Message(

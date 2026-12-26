@@ -161,6 +161,7 @@ public partial class Window_ProducerRestrictions : Window
             if (windows[i] is Window_ProducerRestrictions w && w.producer == pawn)
                 w.snapDirty = true;
         }
+        Window_AnatomyXRay.NotifyStateChanged(pawn);
     }
 
     FluidAccessSnapshot Snap()
@@ -273,6 +274,22 @@ public partial class Window_ProducerRestrictions : Window
                 tooltip: "MilkCum.UiSwitchOperatorTip".Translate()))
         {
             OpenOperatorSwitcherMenu();
+        }
+        rx -= 6f;
+
+        string xrayBtnLab = "MilkCum.UiOpenXRayBtn".Translate();
+        GameFont xf = Text.Font;
+        Text.Font = GameFont.Tiny;
+        float xw = Mathf.Max(46f, Text.CalcSize(xrayBtnLab).x + 14f);
+        Text.Font = xf;
+        rx -= xw;
+        if (UiFlowLayout.DrawButton(new Rect(rx, r.y + 15f, xw, 24f), xrayBtnLab, UiBtnTone.Active,
+                tooltip: "MilkCum.UiOpenXRayTip".Translate()))
+        {
+            AnatomyXRayTab tab = focus == FluidAccessPartFocus.Breasts
+                ? AnatomyXRayTab.Mammary
+                : AnatomyXRayTab.Pelvic;
+            Window_AnatomyXRay.Open(producer, tab, actor);
         }
         rx -= 6f;
 

@@ -215,6 +215,14 @@ public static class NiceHealthTabCompat
                 Window_ProducerRestrictions.OpenFocused(pawn, focus);
             }
             y += 20f;
+            if (Widgets.ButtonText(new Rect(x, y, 70f, 18f), "MilkCum.NhtOpenXRayBtn".Translate()))
+            {
+                AnatomyXRayTab tab = pawn.IsLactating()
+                    ? AnatomyXRayTab.Mammary
+                    : AnatomyXRayTab.Pelvic;
+                Window_AnatomyXRay.Open(pawn, tab);
+            }
+            y += 20f;
 
             var levels = BodyFluidVisualHelper.Read(pawn);
             if (levels.Max01 < 0.05f

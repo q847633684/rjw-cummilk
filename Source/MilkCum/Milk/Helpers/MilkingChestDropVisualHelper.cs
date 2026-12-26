@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using RimWorld;
@@ -10,7 +11,12 @@ namespace MilkCum.Milk.Helpers;
 public static class MilkingChestDropVisualHelper
 {
     const int IntervalTicks = 12;
+    const int ThrustCooldownTicks = 24;
     const float MinNutrition = 0.02f;
+
+    internal static readonly Dictionary<int, int> LastThrustDropTick = new();
+
+    internal static void ClearTransientCaches() => LastThrustDropTick.Clear();
 
     public static bool ShouldShow(Pawn producer)
     {
@@ -27,6 +33,30 @@ public static class MilkingChestDropVisualHelper
         if (sessionTick % IntervalTicks != 0) return;
         if (!Rand.Chance(0.7f)) return;
         SpawnDrop(producer, Rand.Bool);
+    }
+
+    /// <summary>Rimworld Animations 抽插节拍微粒：充盈度 ≥ 45% 且至少一侧乳头完好时偶发轻溅奶滴。</summary>
+    public static void TrySpawnThrustDrop(Pawn producer)
+    {
+        if (!ShouldShow(producer)) return;
+        if (!producer.HasAnyIntactNipple()) return;
+        CompMilkCumMilkable comp = producer.CompMilkCumMilkable();
+        if (comp == null || comp.GetCombinedFill01() < 0.45f) return;
+
+        int id = producer.thingIDNumber;
+        int now = Find.TickManager?.TicksGame ?? 0;
+        if (id != 0 && LastThrustDropTick.TryGetValue(id, out int last) && now >= last && now - last < ThrustCooldownTicks)
+            return;
+        if (!Rand.Chance(0.65f)) return;
+
+        bool side = Rand.Bool;
+        if (producer.HasRealBreastLeafParts() && producer.IsNippleSideMissing(side))
+            side = !side;
+        if (producer.HasRealBreastLeafParts() && producer.IsNippleSideMissing(side))
+            return;
+
+        if (id != 0) LastThrustDropTick[id] = now;
+        SpawnDrop(producer, side);
     }
 
     static void SpawnDrop(Pawn producer, bool leftSide)

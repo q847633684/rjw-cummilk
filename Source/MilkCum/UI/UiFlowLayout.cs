@@ -36,6 +36,8 @@ public sealed class BreastSideVm
     public string Key;
     public string Label;
     public string MilkLabel;
+    public string MilkDefName;
+    public Color MilkTint = Color.white;
     public bool IsLeft;
     public bool HasMastitis;
     public float Fullness;

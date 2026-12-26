@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
+using MilkCum.RJW;
 using RimWorld;
 using rjw;
 using rjwex;
@@ -412,7 +413,7 @@ public static class NanoBodysuitUtility
     static int BreastIndex(Pawn pawn)
     {
         if (pawn?.health?.hediffSet == null || !pawn.HasAnyIntactBreast()) return 0;
-        var list = pawn.GetBreastList();
+        var list = pawn.GetBreastsCached();
         if (list == null || list.Count == 0) return 3;
         float sev = 0f;
         for (int i = 0; i < list.Count; i++)

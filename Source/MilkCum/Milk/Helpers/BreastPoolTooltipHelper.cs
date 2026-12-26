@@ -5,6 +5,7 @@ using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Data;
 using MilkCum.Milk.Helpers;
+using MilkCum.RJW;
 using RimWorld;
 using rjw;
 using UnityEngine;
@@ -302,8 +303,15 @@ public static class BreastPoolTooltipHelper
         }
         Hediff breast = pawn.FindBreastHediffBySideKey(poolKey + "_L");
         if (breast == null) return;
-        var list = pawn.GetBreastList();
-        int idx = list != null ? list.IndexOf(breast) : -1;
+        var list = pawn.GetBreastsCached();
+        int idx = -1;
+        if (list != null)
+        {
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i] == breast) { idx = i; break; }
+            }
+        }
         if (!BreastPoolExtensions.TryGetSingleBreastCurrentMetrics(pawn, breast, idx, avgSideMilkMl, out _, out float restG, out float curG, out var restBs, out var curBs))
             return;
         string rCup = restBs.ToString();

@@ -442,4 +442,12 @@ public static class HarmonyPatchSelfCheck
                 $"[MilkCum] Optional mod is active but bridge API missing: {label}. Soft bridge disabled until signatures match.",
                 Gen.HashCombineInt(label.GetHashCode(), 0x4F505442));
     }
+
+    static readonly bool _auditQueued = TryHookAudit();
+    static bool TryHookAudit()
+    {
+        try { MilkCum.Milk.Helpers.AnatomyRaceAudit.LogHumanlikeBodyCoverage(); }
+        catch { /* ignore */ }
+        return true;
+    }
 }

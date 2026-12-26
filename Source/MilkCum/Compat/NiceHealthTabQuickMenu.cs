@@ -32,6 +32,13 @@ internal static class NiceHealthTabQuickMenu
             AddHeadOptions(opts, actor, target, nano);
 
         opts.Add(new FloatMenuOption(
+            "MilkCum.NhtMenuOpenXRay".Translate(),
+            () => Window_AnatomyXRay.Open(
+                target,
+                (port & UnifiedBodyPort.Breasts) != 0 ? AnatomyXRayTab.Mammary : AnatomyXRayTab.Pelvic,
+                actor)));
+
+        opts.Add(new FloatMenuOption(
             "MilkCum.NhtMenuOpenOverview".Translate(),
             () => Window_ProducerRestrictions.OpenFocused(target, FluidAccessPartFocus.Wear, actor)));
 
@@ -201,15 +208,15 @@ internal static class NiceHealthTabQuickMenu
 
     static NanoPumpMode NextPumpMode(NanoPumpMode current) => current switch
     {
-        NanoPumpMode.Off => NanoPumpMode.Gentle,
-        NanoPumpMode.Gentle => NanoPumpMode.Force,
+        NanoPumpMode.Off => NanoPumpMode.Basic,
+        NanoPumpMode.Basic => NanoPumpMode.Forced,
         _ => NanoPumpMode.Off
     };
 
     static string PumpModeLabel(NanoPumpMode mode) => mode switch
     {
         NanoPumpMode.Off => "MilkCum.NhtPumpModeOff".Translate(),
-        NanoPumpMode.Gentle => "MilkCum.NhtPumpModeGentle".Translate(),
+        NanoPumpMode.Basic => "MilkCum.NhtPumpModeGentle".Translate(),
         _ => "MilkCum.NhtPumpModeForce".Translate()
     };
 }

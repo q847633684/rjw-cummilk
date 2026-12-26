@@ -275,6 +275,9 @@ public static class MilkCumDefOf
     public static ThoughtDef MilkCum_HindmilkSatisfied;
     /// <summary>双池玩法 5：母性应激喷乳记忆。</summary>
     public static ThoughtDef MilkCum_MaternalEmergencyLetdown;
+    /// <summary>Option B：乳头缺失憋胀与再生舒畅。</summary>
+    public static ThoughtDef MilkCum_MissingNippleEngorged;
+    public static ThoughtDef MilkCum_NippleRegrownRelief;
     public static ThoughtDef MilkCum_SiblingReunion;
     public static ThoughtDef MilkCum_SiblingCrisisCare;
     public static ThoughtDef MilkCum_SiblingIntimateAfterglow;

@@ -215,6 +215,29 @@ public static class LactationPhysiologyHelper
             pawn.health.RemoveHediff(h);
     }
 
+    /// <summary>温暖舒适房间（26–40°C）缓慢缓解轻中度乳腺炎。</summary>
+    public static void TryWarmRoomMastitisRelief(Pawn pawn)
+    {
+        if (!MilkCumSettings.enableWeatherLactationMods) return;
+        if (pawn == null || !pawn.Spawned || MilkCumDefOf.MilkCum_Mastitis == null || pawn.health?.hediffSet == null) return;
+        float temp = pawn.AmbientTemperature;
+        if (temp < 26f || temp > 40f) return;
+
+        var hediffs = pawn.health.hediffSet.hediffs;
+        bool changed = false;
+        for (int i = hediffs.Count - 1; i >= 0; i--)
+        {
+            Hediff m = hediffs[i];
+            if (m?.def != MilkCumDefOf.MilkCum_Mastitis) continue;
+            if (m.Severity <= 0f || m.Severity >= 0.7f) continue;
+            m.Severity = Mathf.Max(0f, m.Severity - 0.0025f);
+            if (m.Severity <= 0.001f) pawn.health.RemoveHediff(m);
+            changed = true;
+        }
+        if (changed)
+            pawn.CompMilkCumMilkable()?.PruneMastitisInflamedSides();
+    }
+
     /// <summary>喷乳刺激外乘：应激压低、Cum 抬高。</summary>
     public static float GetLetdownStimulusMultiplier(Pawn pawn, CompMilkCumMilkable milk)
     {
@@ -232,6 +255,16 @@ public static class LactationPhysiologyHelper
             float sexLevel = RJWSexPartExtensions.GetNeedSexLevel(pawn);
             if (sexLevel >= 0f && sexLevel < 0.25f)
                 m *= 1.15f;
+            if (MilkCumSettings.enableWeatherLactationMods && pawn.Spawned)
+            {
+                string jobName = pawn.CurJobDef?.defName ?? "";
+                bool inWarmBath = jobName.IndexOf("Bath", System.StringComparison.OrdinalIgnoreCase) >= 0
+                    || jobName.IndexOf("HotTub", System.StringComparison.OrdinalIgnoreCase) >= 0
+                    || jobName.IndexOf("Shower", System.StringComparison.OrdinalIgnoreCase) >= 0
+                    || jobName.IndexOf("Sauna", System.StringComparison.OrdinalIgnoreCase) >= 0
+                    || jobName.IndexOf("HotSpring", System.StringComparison.OrdinalIgnoreCase) >= 0;
+                m *= LactationPhysiologyMath.AmbientTempLetdownMult(pawn.AmbientTemperature, inWarmBath);
+            }
         }
         return Mathf.Clamp(m, 0.25f, 1.75f);
     }

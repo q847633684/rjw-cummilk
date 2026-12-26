@@ -65,6 +65,7 @@ public static class RJWSexAndFertility
         }
         if (!string.IsNullOrEmpty(best))
             comp.AddLetdownReflexStimulus(best, stimulusMult * quirkBoost);
+        RjwClimaxCompat.NotifyLactationOrLatexClimax(pawn, isLatexOverload: false);
         for (int i = 0; i < entries.Count; i++)
         {
             string key = entries[i].Key;

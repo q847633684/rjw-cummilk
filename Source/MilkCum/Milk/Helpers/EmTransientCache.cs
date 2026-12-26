@@ -75,6 +75,8 @@ public static class EmTransientCache
         RJWLustIntegration.PruneTransientCaches(now);
         DubsBadHygieneCompat.PruneTransientCaches(now);
         MilkCum.Milk.Jobs.JobDriver_KeyholderAdjustGear.PruneOrphanedActions();
+        PruneByLastTick(MilkingChestDropVisualHelper.LastThrustDropTick, now, PruneIntervalTicks);
+        RjwPartListCache.Prune(now);
     }
 
     /// <summary>新开局 / 读档：清空全部会话静态表，防止跨档串 tick 或残留 Pawn/Map 引用。</summary>
@@ -104,6 +106,8 @@ public static class EmTransientCache
         MilkCum.Milk.Visuals.PawnRenderNode_LatexGloss.ClearCache();
         MilkCum.Milk.Comps.PawnAnatomyUtility.ClearTransientCaches();
         MilkCum.Milk.Fluids.FluidInfusionUtility.ClearTransientCaches();
+        MilkingChestDropVisualHelper.ClearTransientCaches();
+        RjwPartListCache.Clear();
         Window_ProducerRestrictions.ClearTransientCaches();
     }
 

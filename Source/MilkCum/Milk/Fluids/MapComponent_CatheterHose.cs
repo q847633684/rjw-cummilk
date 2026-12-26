@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using MilkCum.Milk.Helpers;
 using MilkCum.Milk.SiblingBond;
+using MilkCum.UI;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -78,7 +79,32 @@ public class MapComponent_CatheterHose : MapComponent
 
             float phase = ticks * 0.05f + a.thingIDNumber * 0.13f;
             MilkCumMapVisualHelper.DrawArcHose(pa, pb, alt, sag, phase, width, tint);
+
+            if (isRetreating)
+            {
+                AnatomyXRayTextures.EnsureInitialized();
+                Texture2D glow = AnatomyXRayTextures.SoftGlow;
+                if (glow != null)
+                {
+                    Vector3 control = 0.5f * (pa + pb) + new Vector3(0f, 0f, -sag);
+                    control.y = alt + 0.01f;
+                    float u1 = Mathf.Repeat(Time.realtimeSinceStartup * 0.45f, 1f);
+                    float u2 = 1f - u1;
+                    Vector3 pos1 = EvalQuadBezier(pa, control, pb, u1);
+                    Vector3 pos2 = EvalQuadBezier(pa, control, pb, u2);
+                    pos1.y = alt + 0.01f;
+                    pos2.y = alt + 0.01f;
+                    MilkCumMapVisualHelper.DrawBillboardPublic(glow, pos1, new Vector2(0.14f, 0.14f), 0f, TaijiGoldTint, alt + 0.01f);
+                    MilkCumMapVisualHelper.DrawBillboardPublic(glow, pos2, new Vector2(0.14f, 0.14f), 0f, TaijiPurpleTint, alt + 0.01f);
+                }
+            }
         }
+    }
+
+    static Vector3 EvalQuadBezier(Vector3 p0, Vector3 p1, Vector3 p2, float t)
+    {
+        float omt = 1f - t;
+        return omt * omt * p0 + 2f * omt * t * p1 + t * t * p2;
     }
 
     static Color ResolveFluidTint(Pawn a, Pawn b)

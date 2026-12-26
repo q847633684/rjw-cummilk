@@ -115,4 +115,15 @@ public class LactationPhysiologyMathTests
         Assert.Equal(0.06f, LactationPhysiologyMath.HighPressureLustDecayPerDay(1.0f), precision: 4);
         Assert.Equal(0.06f, LactationPhysiologyMath.HighPressureLustDecayPerDay(1.2f), precision: 4);
     }
+
+    [Fact]
+    public void AmbientTempLetdownMult_CoversColdWarmBathAndExtremeHeat()
+    {
+        Assert.Equal(1.18f, LactationPhysiologyMath.AmbientTempLetdownMult(20f, inWarmBath: true), precision: 4);
+        Assert.Equal(0.78f, LactationPhysiologyMath.AmbientTempLetdownMult(-20f, inWarmBath: false), precision: 4);
+        Assert.Equal(1.0f, LactationPhysiologyMath.AmbientTempLetdownMult(20f, inWarmBath: false), precision: 4);
+        Assert.InRange(LactationPhysiologyMath.AmbientTempLetdownMult(32f, inWarmBath: false), 1.05f, 1.12f);
+        Assert.Equal(1.12f, LactationPhysiologyMath.AmbientTempLetdownMult(42f, inWarmBath: false), precision: 4);
+        Assert.Equal(0.94f, LactationPhysiologyMath.AmbientTempLetdownMult(65f, inWarmBath: false), precision: 4);
+    }
 }

@@ -131,8 +131,8 @@ public static class RJWSexPartExtensions
     public static Hediff FindPrimaryPart(Pawn pawn, GenitalFamily family)
     {
         if (pawn?.health?.hediffSet == null) return null;
-        List<Hediff> parts;
-        try { parts = Genital_Helper.get_AllPartsHediffList(pawn); }
+        IReadOnlyList<Hediff> parts;
+        try { parts = pawn.GetAllSexPartsCached(); }
         catch { return null; }
         if (parts == null || parts.Count == 0) return null;
 
@@ -238,7 +238,7 @@ public static class RJWSexPartExtensions
                 return vf;
             if (kind == InfusedFluidKind.Milk)
             {
-                var breasts = source.GetBreastList();
+                var breasts = source.GetBreastsCached();
                 if (breasts != null)
                 {
                     for (int i = 0; i < breasts.Count; i++)
@@ -403,8 +403,8 @@ public static class RJWSexPartExtensions
     public static bool HasAnyFertilityTogglePart(Pawn pawn)
     {
         if (pawn?.health?.hediffSet == null) return false;
-        List<Hediff> parts;
-        try { parts = Genital_Helper.get_AllPartsHediffList(pawn); }
+        IReadOnlyList<Hediff> parts;
+        try { parts = pawn.GetAllSexPartsCached(); }
         catch { return false; }
         if (parts == null) return false;
         for (int i = 0; i < parts.Count; i++)
@@ -460,7 +460,7 @@ public static class RJWSexPartExtensions
 
     public static bool HasGlowingBreast(Pawn pawn)
     {
-        var list = pawn?.GetBreastList();
+        var list = pawn?.GetBreastsCached();
         if (list == null) return false;
         for (int i = 0; i < list.Count; i++)
         {
@@ -473,8 +473,8 @@ public static class RJWSexPartExtensions
     public static void DiscoverParts(Pawn pawn, GenitalFamily family)
     {
         if (pawn?.health?.hediffSet == null) return;
-        List<Hediff> parts;
-        try { parts = Genital_Helper.get_AllPartsHediffList(pawn); }
+        IReadOnlyList<Hediff> parts;
+        try { parts = pawn.GetAllSexPartsCached(); }
         catch { return; }
         if (parts == null) return;
         for (int i = 0; i < parts.Count; i++)
@@ -501,8 +501,8 @@ public static class RJWSexPartExtensions
         if (RJWSettings.ShowRjwParts == RJWSettings.ShowParts.Hide) return true;
         if (RJWSettings.ShowRjwParts != RJWSettings.ShowParts.Known) return false;
         if (pawn.IsDesignatedHero() && pawn.IsHeroOwner()) return false;
-        List<Hediff> parts;
-        try { parts = Genital_Helper.get_AllPartsHediffList(pawn); }
+        IReadOnlyList<Hediff> parts;
+        try { parts = pawn.GetAllSexPartsCached(); }
         catch { return false; }
         if (parts == null || parts.Count == 0) return false;
         bool anyPart = false;

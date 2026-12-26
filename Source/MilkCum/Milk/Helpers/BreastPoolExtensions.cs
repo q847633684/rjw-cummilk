@@ -5,6 +5,7 @@ using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Data;
 using MilkCum.Milk.Fluids;
+using MilkCum.RJW;
 using RimWorld;
 using rjw;
 using UnityEngine;
@@ -240,7 +241,7 @@ public static class BreastPoolExtensions
     /// <summary>触发 RJW 隐私“已发现”标记（挤奶/吸奶/穿戴或操作泵/纳米衣）。</summary>
     public static void DiscoverBreasts(Pawn pawn)
     {
-        var list = pawn?.GetBreastList();
+        var list = pawn?.GetBreastsCached();
         if (list == null || list.Count == 0) return;
         for (int i = 0; i < list.Count; i++)
         {
@@ -256,7 +257,7 @@ public static class BreastPoolExtensions
         if (RJWSettings.ShowRjwParts == RJWSettings.ShowParts.Hide) return true;
         if (RJWSettings.ShowRjwParts != RJWSettings.ShowParts.Known) return false;
         if (pawn.IsDesignatedHero() && pawn.IsHeroOwner()) return false;
-        var list = pawn.GetBreastList();
+        var list = pawn.GetBreastsCached();
         if (list == null || list.Count == 0) return false;
         bool anyPart = false;
         for (int i = 0; i < list.Count; i++)
@@ -349,7 +350,7 @@ public static class BreastPoolExtensions
         if (pawn == null || result == null) return;
         try
         {
-            var list = pawn.GetBreastList();
+            var list = pawn.GetBreastsCached();
             if (list == null || list.Count == 0) return;
             var milk = pawn.CompMilkCumMilkable();
             bool missingLeft = pawn.IsBreastSideMissing(isLeft: true);
@@ -529,7 +530,7 @@ public static class BreastPoolExtensions
     public static Hediff FindBreastHediffBySideKey(this Pawn pawn, string sideKey)
     {
         if (pawn == null || string.IsNullOrEmpty(sideKey)) return null;
-        var list = pawn.GetBreastList();
+        var list = pawn.GetBreastsCached();
         if (list == null || list.Count == 0) return null;
         if (TryParseParentLoadId(sideKey, out int loadId))
         {
@@ -747,9 +748,13 @@ public static class BreastPoolExtensions
     public static string GetPoolKeyForBreastHediff(this Pawn pawn, Hediff breastHediff)
     {
         if (pawn == null || breastHediff == null) return null;
-        var list = pawn.GetBreastList();
+        var list = pawn.GetBreastsCached();
         if (list == null || list.Count == 0) return null;
-        int i = list.IndexOf(breastHediff);
+        int i = -1;
+        for (int k = 0; k < list.Count; k++)
+        {
+            if (list[k] == breastHediff) { i = k; break; }
+        }
         if (i < 0)
         {
             int found = -1;

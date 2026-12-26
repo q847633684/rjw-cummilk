@@ -1079,6 +1079,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         // 如厕泄精、淋浴清覆盖与奶污卫生与是否正在泌乳无关。
         if (p.IsHashIntervalTick(250, delta))
             DubsBadHygieneCompat.OnPawnRareTick(p, this);
+        LactationPhysiologyHelper.TryWarmRoomMastitisRelief(p);
         // OPT-03：塞子×胀奶两档 Hediff 维护（与泌乳无关；未塞时直接摘除，开销极小）。
         if (p.IsHashIntervalTick(250, delta))
             PlugEngorgementHelper.UpdatePlugEngorgedHediff(p);

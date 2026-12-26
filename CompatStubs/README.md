@@ -4,6 +4,7 @@
 其它模组若在 About 里写死依赖 `vegapnk.cumpilation` / `akaster.equalmilking`，模组管理器仍会报缺依赖。
 
 空壳**只占 packageId**，**不**恢复旧 `EM_*` Def，也**不**提供 Equal\* 类型 API。月经 Fluids 等应继续认稳定的 `Cumpilation_CumBucket` 等旧名（由主模提供）。
+注意：`MilkCum.Stub.Cumpilation` 必须排在 `TianTian.MilkCum` **之前**（`loadBefore`），以免与 `RJW.GonadzReloaded`（加载在 `TianTian.MilkCum` 之前、且可选排在 `vegapnk.cumpilation` 之后）形成 `vegapnk.cumpilation -> RJW.GonadzReloaded -> TianTian.MilkCum -> vegapnk.cumpilation` 循环依赖。修改后请重新复制到上级 `Mods` 目录。
 
 ## 用法
 

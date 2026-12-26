@@ -297,6 +297,7 @@ public class Widget_AdvancedSettings
     {
         SettingsUi.SectionHeader(list, "MilkCum.SectionModules", "MilkCum.SectionModulesDesc");
         SettingsUi.Checkbox(list, "MilkCum.Settings.EnableBioTaiji", ref MilkCumSettings.enableBioTaijiResonance, "MilkCum.Settings.EnableBioTaijiDesc");
+        SettingsUi.Checkbox(list, "MilkCum.Settings.EnableMiniXRayHud", ref MilkCumSettings.enableMiniXRayHud, "MilkCum.Settings.EnableMiniXRayHudDesc");
         SettingsUi.Checkbox(list, "MilkCum.EnablePressureFactor", ref MilkCumSettings.enablePressureFactor, "MilkCum.EnablePressureFactorDesc");
         if (MilkCumSettings.enablePressureFactor)
         {

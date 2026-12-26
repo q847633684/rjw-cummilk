@@ -1389,5 +1389,68 @@
   <MilkCum.UiRjwDesigComfort>慰藉</MilkCum.UiRjwDesigComfort>
   <MilkCum.UiRjwDesigService>侍奉</MilkCum.UiRjwDesigService>
   <MilkCum.UiRjwDesigBreeding>繁育</MilkCum.UiRjwDesigBreeding>
+  <MilkCum.NhtOpenXRayBtn>X光</MilkCum.NhtOpenXRayBtn>
+  <MilkCum.NhtMenuOpenXRay>打开动态 X 光透视...</MilkCum.NhtMenuOpenXRay>
+  <MilkCum.UiOpenXRayBtn>X光</MilkCum.UiOpenXRayBtn>
+  <MilkCum.UiOpenXRayTip>打开独立非阻塞高清动态 2D X 光四腔室透视窗</MilkCum.UiOpenXRayTip>
+  <MilkCum.XRaySubtitle>实时 2D 动态 X 光四腔室剖面透视</MilkCum.XRaySubtitle>
+  <MilkCum.XRayFollowSelected>跟随选中</MilkCum.XRayFollowSelected>
+  <MilkCum.XRayOpenConsole>乳井控制台</MilkCum.XRayOpenConsole>
+  <MilkCum.XRayTabMammary>左右双乳 X 光</MilkCum.XRayTabMammary>
+  <MilkCum.XRayTabPelvic>骨盆三腔室 X 光</MilkCum.XRayTabPelvic>
+  <MilkCum.XRayMissing>已缺失</MilkCum.XRayMissing>
+  <MilkCum.XRayRegrowHint>可于活体乳胶培养仓再生</MilkCum.XRayRegrowHint>
+  <MilkCum.XRayNippleSealed>乳头缺失·闭锁</MilkCum.XRayNippleSealed>
+  <MilkCum.XRayPumping>泵吸中</MilkCum.XRayPumping>
+  <MilkCum.XRayLatex>乳胶同化</MilkCum.XRayLatex>
+  <MilkCum.XRayLegendHindmilk>后奶（深层高脂）</MilkCum.XRayLegendHindmilk>
+  <MilkCum.XRayLegendForemilk>前奶（表层）</MilkCum.XRayLegendForemilk>
+  <MilkCum.XRayBreastLegendSummary>前后奶分层水位实时显示；虚线代表舒适容量上限</MilkCum.XRayBreastLegendSummary>
+  <MilkCum.XRayPelvicOrientation>← 前位 (Anterior)   |   骨盆矢状纵切面   |   后位 (Posterior) →</MilkCum.XRayPelvicOrientation>
+  <MilkCum.XRayUrethraMale>男性弯曲尿道 · {0}×</MilkCum.XRayUrethraMale>
+  <MilkCum.XRayUrethraFemale>女性直短尿道 · {0}×</MilkCum.XRayUrethraFemale>
+  <MilkCum.XRayNoReproChamber>无生殖腔室</MilkCum.XRayNoReproChamber>
+  <MilkCum.XRayHymenIntact>处女膜完整</MilkCum.XRayHymenIntact>
+  <MilkCum.XRayPlugged>已塞封</MilkCum.XRayPlugged>
+  <MilkCum.XRayPregnant>妊娠中</MilkCum.XRayPregnant>
+  <MilkCum.XRayVasectomized>已结扎（活力 0%）</MilkCum.XRayVasectomized>
+  <MilkCum.XRaySpermVitality>精子活力 {0}</MilkCum.XRaySpermVitality>
+  <MilkCum.XRayAnalPlugged>肛塞封堵</MilkCum.XRayAnalPlugged>
+  <MilkCum.XRayPelvicSummary>膀胱 {0}/{1} mL · 子宫 {2}/{3} mL · 直肠 {4}/{5} mL</MilkCum.XRayPelvicSummary>
+  <MilkCum.AccessExplain3Part>{0} → {1} [{2}]：{3}\n解除方式：{4}</MilkCum.AccessExplain3Part>
+  <MilkCum.AccessFixArmbinder>请先脱除拘束衣以恢复手部操作。</MilkCum.AccessFixArmbinder>
+  <MilkCum.AccessFixMouth>请先打开头套开口或摘除口塞。</MilkCum.AccessFixMouth>
+  <MilkCum.AccessFixVisitor>访客与盟友受保护，无法强行修改。</MilkCum.AccessFixVisitor>
+  <MilkCum.AccessFixRefusing>目标正在抗拒挤奶，请先安抚情绪。</MilkCum.AccessFixRefusing>
+  <MilkCum.AccessFixExclusive>目标已建立排他医疗契约，仅契约伴侣可操作。</MilkCum.AccessFixExclusive>
+  <MilkCum.AccessFixMutual>目标已与伴侣互锁，仅互锁伴侣可解。</MilkCum.AccessFixMutual>
+  <MilkCum.AccessFixKeyholder>请切换为持钥人，或让持钥人携带实体钥匙走近解锁。</MilkCum.AccessFixKeyholder>
+  <MilkCum.AccessFixWhitelist>请先在「意愿与白名单」页签勾选该角色。</MilkCum.AccessFixWhitelist>
+  <MilkCum.AccessFixGeneric>请检查装备锁状态与操作权限。</MilkCum.AccessFixGeneric>
+  <MilkCum.UiAnatomyDrawerSummary>精细解剖节点 ({0}) · 完好 {1} / 异常 {2}</MilkCum.UiAnatomyDrawerSummary>
+  <MilkCum.UiAnatomyDrawerSummaryOk>精细解剖节点 ({0}) · 全部完好</MilkCum.UiAnatomyDrawerSummaryOk>
+  <MilkCum.BioTaiji.MedallionTip>阴阳太极谐振\n当前区间：{0}（{1}）\n五区同化完满：{2}/5</MilkCum.BioTaiji.MedallionTip>
+  <MilkCum.Settings.EnableMiniXRayHud>场景迷你 X 光自动浮窗</MilkCum.Settings.EnableMiniXRayHud>
+  <MilkCum.Settings.EnableMiniXRayHudDesc>选中正在挤奶、亲喂、上机、导尿、泵吸或培养仓中的人形角色时，在右下角弹出半透明动态四腔室迷你 X 光片。</MilkCum.Settings.EnableMiniXRayHudDesc>
+  <MilkCum.MiniXRayTube>培养仓</MilkCum.MiniXRayTube>
+  <MilkCum.MiniXRayMilking>泌乳中</MilkCum.MiniXRayMilking>
+  <MilkCum.MiniXRayIntimate>交互中</MilkCum.MiniXRayIntimate>
+  <MilkCum.MiniXRayCatheter>导尿中</MilkCum.MiniXRayCatheter>
+  <MilkCum.MiniXRayPumping>泵吸中</MilkCum.MiniXRayPumping>
+  <MilkCum.MiniXRayBladder>膀胱</MilkCum.MiniXRayBladder>
+  <MilkCum.MiniXRayWomb>子宫</MilkCum.MiniXRayWomb>
+  <MilkCum.MiniXRayAnus>直肠</MilkCum.MiniXRayAnus>
+  <MilkCum.MiniXRayClickTip>点击打开完整高清动态 X 光四腔室透视窗</MilkCum.MiniXRayClickTip>
+  <MilkCum.XRayParasiteCount>寄生 {0}</MilkCum.XRayParasiteCount>
+  <MilkCum.XRayDualColorMilk>双色鸳鸯乳</MilkCum.XRayDualColorMilk>
+  <MilkCum.XRayDominantSide>优势侧</MilkCum.XRayDominantSide>
+  <MilkCum.TopoHead>头/口</MilkCum.TopoHead>
+  <MilkCum.TopoRightBreast>右乳</MilkCum.TopoRightBreast>
+  <MilkCum.TopoLeftBreast>左乳</MilkCum.TopoLeftBreast>
+  <MilkCum.TopoBladder>膀胱</MilkCum.TopoBladder>
+  <MilkCum.TopoGenitals>私处</MilkCum.TopoGenitals>
+  <MilkCum.TopoAnus>后庭</MilkCum.TopoAnus>
+  <MilkCum.TopoWear>总览</MilkCum.TopoWear>
+  <MilkCum.LivingLatexTube.NipplePriorityHint>{0} 处于泌乳期且乳头缺失，培养仓将优先再生乳头以恢复自然排乳。</MilkCum.LivingLatexTube.NipplePriorityHint>
 </LanguageData>
 

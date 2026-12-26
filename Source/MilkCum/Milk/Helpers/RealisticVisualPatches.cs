@@ -171,7 +171,7 @@ public static class PortablePumpVisualHelper
         float sev = -1f;
         try
         {
-            List<Hediff> breasts = wearer.GetBreastList();
+            var breasts = wearer.GetBreastsCached();
             if (breasts != null)
             {
                 for (int i = 0; i < breasts.Count; i++)

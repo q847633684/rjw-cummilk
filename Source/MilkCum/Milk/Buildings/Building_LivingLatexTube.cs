@@ -4,6 +4,7 @@ using Cumpilation.Bukkake;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Helpers;
+using MilkCum.UI;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -194,6 +195,17 @@ public class Building_LivingLatexTube : Building_LatexOccupantPod, IProducerFlui
             ApplyStasisHediff(pawn);
         else
             RemoveStasisHediff(pawn);
+
+        if (pawn.IsLactating()
+            && pawn.HasRealBreastLeafParts()
+            && (pawn.IsNippleSideMissing(true) || pawn.IsNippleSideMissing(false)))
+        {
+            Messages.Message(
+                "MilkCum.LivingLatexTube.NipplePriorityHint".Translate(pawn.LabelShort),
+                this,
+                MessageTypeDefOf.NeutralEvent,
+                false);
+        }
     }
 
     public void EjectContents(bool interrupted = false)
@@ -600,6 +612,27 @@ public class Building_LivingLatexTube : Building_LatexOccupantPod, IProducerFlui
             Vector3 pawnPos = drawLoc;
             pawnPos.y = baseY + 0.04f;
             occ.Drawer.renderer.RenderPawnAt(pawnPos, Rot4.South, neverAimWeapon: true);
+
+            if (storedAmount > 0.01f)
+            {
+                var ctrl = LatexAssimilationSystem.GetController(occ);
+                if (ctrl != null && ctrl.regrowthProgress > 0.001f)
+                {
+                    AnatomyXRayTextures.EnsureInitialized();
+                    if (AnatomyXRayTextures.SoftGlow != null)
+                    {
+                        float pulse = 0.22f + 0.16f * Mathf.Sin(Time.realtimeSinceStartup * 3.2f);
+                        Color rgCol = new(0.45f, 0.96f, 0.78f, pulse);
+                        MilkCumMapVisualHelper.DrawBillboardPublic(
+                            AnatomyXRayTextures.SoftGlow,
+                            drawLoc + new Vector3(0f, 0f, 0.06f),
+                            new Vector2(1.4f, 1.4f),
+                            0f,
+                            rgCol,
+                            baseY + 0.16f);
+                    }
+                }
+            }
         }
 
         if (storedAmount > 0.01f)

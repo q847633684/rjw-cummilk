@@ -3,6 +3,7 @@ using System.Linq;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Data;
+using MilkCum.RJW;
 using RimWorld;
 using rjw;
 using Verse;
@@ -186,7 +187,7 @@ public static class PawnBodyUtilExtensions
         if (pawn?.health?.hediffSet == null) return false;
         if (pawn.HasRealBreastLeafParts())
             return !pawn.IsBreastSideMissing(isLeft: true) || !pawn.IsBreastSideMissing(isLeft: false);
-        var list = pawn.GetBreastList();
+        var list = pawn.GetBreastsCached();
         return list != null && list.Count > 0;
     }
 

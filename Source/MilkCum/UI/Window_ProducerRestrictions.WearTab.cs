@@ -186,7 +186,7 @@ public partial class Window_ProducerRestrictions
 
     float DrawBioTaijiCard(float w, float y, FluidAccessSnapshot s)
     {
-        float h = 114f;
+        float h = 118f;
         Rect card = new(0f, y, w, h);
         UiFlowLayout.DrawBox(card, UiFlowLayout.ColCardBg, UiFlowLayout.ColCardBorder);
         float x = card.x + 8f;
@@ -201,20 +201,9 @@ public partial class Window_ProducerRestrictions
         hdrFlow.Pill(MilkCum.Milk.Cultivation.BioTaijiResonanceSystem.TierLabel(s.BioTier, isTwin), UiFlowLayout.DetailBlue);
         if (s.BioTransitionReady)
             hdrFlow.Pill("MilkCum.BioTaiji.TransitionReady".Translate(), UiFlowLayout.DetailGold);
-        cy += 22f;
+        cy += 24f;
 
-        // 阶位经验条
-        UiFlowLayout.DrawMiniBar(new Rect(x, cy, iw, 18f), s.BioTierXp01, UiFlowLayout.DetailPurple,
-            "MilkCum.BioTaiji.XpLabel".Translate(), s.BioTier >= ResonanceTier.FullUnion ? "MAX" : s.BioTierXp01.ToStringPercent());
-        cy += 22f;
-
-        // 阴阳平衡条（-100 .. 0 .. +100）
-        Rect bar = new(x, cy, iw, 18f);
-        UiFlowLayout.DrawBox(bar, new Color(0.11f, 0.12f, 0.15f), UiFlowLayout.ColCardBorder);
-        // 黄金谐振区 [-25, +25]
-        Rect eqZone = new(bar.x + bar.width * 0.375f, bar.y + 1f, bar.width * 0.25f, bar.height - 2f);
-        Widgets.DrawBoxSolid(eqZone, new Color(0.96f, 0.86f, 0.45f, 0.22f));
-        float norm01 = Mathf.Clamp01((s.BioYinYang + 100f) / 200f);
+        // 左侧程序化旋转阴阳太极徽章
         Color markerCol = s.BioZone switch
         {
             YinYangZone.Equilibrium => UiFlowLayout.DetailGold,
@@ -222,6 +211,59 @@ public partial class Window_ProducerRestrictions
             YinYangZone.YinStasis => UiFlowLayout.DetailBlue,
             _ => UiFlowLayout.DetailPurple,
         };
+        Rect medRect = new(x + 2f, cy + 8f, 54f, 54f);
+        AnatomyXRayTextures.EnsureInitialized();
+        var prevColor = GUI.color;
+        var prevMatrix = GUI.matrix;
+        try
+        {
+            if (AnatomyXRayTextures.SoftGlow != null)
+            {
+                float glowA = s.BioZone == YinYangZone.Equilibrium ? 0.42f : 0.24f;
+                GUI.color = new Color(markerCol.r, markerCol.g, markerCol.b, glowA);
+                GUI.DrawTexture(medRect.ExpandedBy(8f), AnatomyXRayTextures.SoftGlow);
+            }
+            if (AnatomyXRayTextures.TaijiMedallion != null)
+            {
+                float speedDeg = s.BioZone == YinYangZone.Equilibrium ? 28f : 12f;
+                float angle = Mathf.Repeat(Time.realtimeSinceStartup * speedDeg, 360f);
+                GUIUtility.RotateAroundPivot(angle, medRect.center);
+                GUI.color = Color.white;
+                GUI.DrawTexture(medRect, AnatomyXRayTextures.TaijiMedallion);
+            }
+        }
+        finally
+        {
+            GUI.matrix = prevMatrix;
+            GUI.color = prevColor;
+        }
+        int masteredCount = 0;
+        if ((s.BioOrifices & OrificeMasteryFlags.Breasts) != 0) masteredCount++;
+        if ((s.BioOrifices & OrificeMasteryFlags.Genitals) != 0) masteredCount++;
+        if ((s.BioOrifices & OrificeMasteryFlags.Urethra) != 0) masteredCount++;
+        if ((s.BioOrifices & OrificeMasteryFlags.Mouth) != 0) masteredCount++;
+        if ((s.BioOrifices & OrificeMasteryFlags.Anus) != 0) masteredCount++;
+        TooltipHandler.TipRegion(medRect, "MilkCum.BioTaiji.MedallionTip".Translate(
+            MilkCum.Milk.Cultivation.BioTaijiResonanceSystem.ZoneLabel(s.BioZone),
+            (s.BioYinYang >= 0f ? "+" : "") + Mathf.RoundToInt(s.BioYinYang),
+            masteredCount));
+
+        // 右侧数据区
+        float rx = x + 64f;
+        float rw = Mathf.Max(120f, iw - 64f);
+
+        // 阶位经验条
+        UiFlowLayout.DrawMiniBar(new Rect(rx, cy, rw, 18f), s.BioTierXp01, UiFlowLayout.DetailPurple,
+            "MilkCum.BioTaiji.XpLabel".Translate(), s.BioTier >= ResonanceTier.FullUnion ? "MAX" : s.BioTierXp01.ToStringPercent());
+        cy += 22f;
+
+        // 阴阳平衡条（-100 .. 0 .. +100）
+        Rect bar = new(rx, cy, rw, 18f);
+        UiFlowLayout.DrawBox(bar, new Color(0.11f, 0.12f, 0.15f), UiFlowLayout.ColCardBorder);
+        // 黄金谐振区 [-25, +25]
+        Rect eqZone = new(bar.x + bar.width * 0.375f, bar.y + 1f, bar.width * 0.25f, bar.height - 2f);
+        Widgets.DrawBoxSolid(eqZone, new Color(0.96f, 0.86f, 0.45f, 0.22f));
+        float norm01 = Mathf.Clamp01((s.BioYinYang + 100f) / 200f);
         float mx = bar.x + bar.width * norm01;
         Widgets.DrawBoxSolid(new Rect(mx - 2f, bar.y, 4f, bar.height), markerCol);
         Text.Font = GameFont.Tiny;
@@ -234,7 +276,7 @@ public partial class Window_ProducerRestrictions
         cy += 22f;
 
         // 五区完全同化 & 环境/穿孔徽章
-        var f = UiFlowLayout.FlowCursor.Init(new Rect(x, cy, iw, 20f), itemH: 18f, gapX: 5f, gapY: 2f);
+        var f = UiFlowLayout.FlowCursor.Init(new Rect(rx, cy, rw, 22f), itemH: 18f, gapX: 5f, gapY: 2f);
         DrawOrificePill(ref f, "MilkCum.BioTaiji.OrificeBreasts".Translate(), (s.BioOrifices & OrificeMasteryFlags.Breasts) != 0);
         DrawOrificePill(ref f, "MilkCum.BioTaiji.OrificeGenitals".Translate(), (s.BioOrifices & OrificeMasteryFlags.Genitals) != 0);
         DrawOrificePill(ref f, "MilkCum.BioTaiji.OrificeUrethra".Translate(), (s.BioOrifices & OrificeMasteryFlags.Urethra) != 0);

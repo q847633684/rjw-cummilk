@@ -92,4 +92,13 @@ public class RjwOrificeMathTests
         Assert.Equal(1.50f, RjwOrificeMath.ComputeSlimeChamberCapacityMult(true), precision: 4);
         Assert.Equal(1f, RjwOrificeMath.ComputeSlimeChamberCapacityMult(false), precision: 4);
     }
+
+    [Fact]
+    public void ComputeExternalStretchCapacityMult_ClampsCleanly()
+    {
+        Assert.Equal(1.0f, RjwOrificeMath.ComputeExternalStretchCapacityMult(0f), precision: 4);
+        Assert.Equal(1.0f, RjwOrificeMath.ComputeExternalStretchCapacityMult(-0.5f), precision: 4);
+        Assert.Equal(1.125f, RjwOrificeMath.ComputeExternalStretchCapacityMult(0.5f), precision: 4);
+        Assert.Equal(1.25f, RjwOrificeMath.ComputeExternalStretchCapacityMult(1.5f), precision: 4);
+    }
 }

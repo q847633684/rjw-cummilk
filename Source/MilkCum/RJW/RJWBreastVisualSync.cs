@@ -36,7 +36,7 @@ public static class RJWBreastVisualSync
             return;
         }
 
-        var list = pawn.GetBreastList();
+        var list = pawn.GetBreastsCached();
         if (list == null || list.Count == 0)
         {
             ClearOwnedForces(milk, dirty: true);
@@ -191,7 +191,7 @@ public static class RJWBreastVisualSync
             milk.visualLastAppliedDelta?.Clear();
             return;
         }
-        var list = pawn.GetBreastList();
+        var list = pawn.GetBreastsCached();
         foreach (int id in milk.visualForcedBreastIds)
             TryUnforceById(pawn, id, list);
         milk.visualForcedBreastIds.Clear();
@@ -200,9 +200,9 @@ public static class RJWBreastVisualSync
             DirtyGraphics(pawn);
     }
 
-    static void TryUnforceById(Pawn pawn, int id, List<Hediff> list = null)
+    static void TryUnforceById(Pawn pawn, int id, IReadOnlyList<Hediff> list = null)
     {
-        list ??= pawn.GetBreastList();
+        list ??= pawn.GetBreastsCached();
         if (list == null) return;
         for (int i = 0; i < list.Count; i++)
         {

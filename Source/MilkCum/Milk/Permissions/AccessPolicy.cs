@@ -172,4 +172,36 @@ public static class AccessPolicy
         }
         return CanUsePort(pawn, pawn, UnifiedBodyPort.Breasts, out failKey, needsHands: true);
     }
+
+    /// <summary>生成三段式权限拒绝说明：[谁→对谁的哪个部位] · [原因] · [怎么解除]。允许时返回 null。</summary>
+    public static string ExplainDenial3Part(Pawn actor, Pawn target, UnifiedBodyPort port, AccessIntent intent = AccessIntent.Configure)
+    {
+        if (actor == null || target == null) return null;
+        AccessDecision dec = Evaluate(new AccessRequest
+        {
+            Actor = actor,
+            Target = target,
+            TargetPorts = port,
+            Intent = intent
+        });
+        if (dec.Allowed || string.IsNullOrEmpty(dec.FailReasonKey))
+            return null;
+
+        string portKey = port switch
+        {
+            UnifiedBodyPort.LeftBreast or UnifiedBodyPort.RightBreast or UnifiedBodyPort.Breasts => "MilkCum.FluidAccessFuncBreasts",
+            UnifiedBodyPort.Penis or UnifiedBodyPort.Vagina or UnifiedBodyPort.Genitals => "MilkCum.FluidAccessFuncGenitals",
+            UnifiedBodyPort.Urethra => "MilkCum.FluidAccessFuncBladder",
+            UnifiedBodyPort.Anus => "MilkCum.FluidAccessFuncAnus",
+            UnifiedBodyPort.Head => "MilkCum.UiPartHead",
+            _ => "MilkCum.FluidAccessFuncGenitals"
+        };
+        string fixKey = AccessPolicyCore.ResolveFixHintKey(dec.FailReasonKey);
+        return "MilkCum.AccessExplain3Part".Translate(
+            actor.LabelShort,
+            target.LabelShort,
+            portKey.Translate(),
+            dec.FailReasonKey.Translate(),
+            fixKey.Translate());
+    }
 }

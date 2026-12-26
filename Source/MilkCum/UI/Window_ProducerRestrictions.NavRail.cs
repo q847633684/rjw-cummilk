@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using MilkCum.Milk.Comps;
+using MilkCum.Milk.Data;
 using MilkCum.Milk.Fluids;
 using MilkCum.Milk.Helpers;
+using MilkCum.Milk.Permissions;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -76,7 +78,14 @@ public partial class Window_ProducerRestrictions
 
         const float itemH = 52f;
         const float gap = 5f;
-        Rect inner = r.ContractedBy(6f);
+        Rect outerInner = r.ContractedBy(6f);
+
+        // 顶部 7 区人体拓扑交互剪影图
+        const float topoH = 128f;
+        Rect topoRect = new(outerInner.x, outerInner.y, outerInner.width, topoH);
+        DrawTopologyMap(topoRect, s);
+
+        Rect inner = new(outerInner.x, topoRect.yMax + 6f, outerInner.width, Mathf.Max(60f, outerInner.yMax - topoRect.yMax - 6f));
         Rect viewRect = new(0f, 0f, inner.width - (items.Count * (itemH + gap) > inner.height ? 14f : 0f), items.Count * (itemH + gap));
         Widgets.BeginScrollView(inner, ref navScroll, viewRect);
         float y = 0f;
@@ -135,5 +144,125 @@ public partial class Window_ProducerRestrictions
             y += itemH + gap;
         }
         Widgets.EndScrollView();
+    }
+
+    void DrawTopologyMap(Rect rect, FluidAccessSnapshot s)
+    {
+        AnatomyXRayTextures.EnsureInitialized();
+        UiFlowLayout.DrawBox(rect, AnatomyXRayTextures.ColCardBg, UiFlowLayout.ColCardBorder);
+
+        var prevColor = GUI.color;
+        var prevFont = Text.Font;
+        var prevAnchor = Text.Anchor;
+        try
+        {
+            Text.Font = GameFont.Tiny;
+            Text.Anchor = TextAnchor.MiddleCenter;
+
+            float cx = rect.center.x;
+            float topY = rect.y + 8f;
+
+            // 人体轮廓连接线
+            Vector2 pHead = new(cx, topY + 12f);
+            Vector2 pChest = new(cx, topY + 42f);
+            Vector2 pPelvis = new(cx, topY + 82f);
+            GUI.color = new Color(0.32f, 0.44f, 0.56f, 0.55f);
+            Widgets.DrawLine(pHead, pChest, GUI.color, 2f);
+            Widgets.DrawLine(pChest, pPelvis, GUI.color, 2f);
+            Widgets.DrawLine(new Vector2(cx - 46f, pChest.y), new Vector2(cx + 46f, pChest.y), GUI.color, 1.5f);
+            Widgets.DrawLine(new Vector2(cx - 46f, pPelvis.y + 18f), new Vector2(cx + 46f, pPelvis.y + 18f), GUI.color, 1.5f);
+            GUI.color = Color.white;
+
+            // 7 个可点击拓扑热区
+            DrawTopoNode(new Rect(cx - 26f, topY, 52f, 22f),
+                "MilkCum.TopoHead".Translate(), UnifiedBodyPort.Head,
+                s.ShowHead ? FluidAccessPartFocus.Head : FluidAccessPartFocus.Wear,
+                isMissing: false);
+
+            bool realLeaf = producer.HasRealBreastLeafParts();
+            DrawTopoNode(new Rect(cx - 82f, topY + 30f, 54f, 22f),
+                "MilkCum.TopoRightBreast".Translate(), UnifiedBodyPort.RightBreast,
+                FluidAccessPartFocus.Breasts,
+                isMissing: realLeaf && producer.IsBreastSideMissing(false));
+            DrawTopoNode(new Rect(cx + 28f, topY + 30f, 54f, 22f),
+                "MilkCum.TopoLeftBreast".Translate(), UnifiedBodyPort.LeftBreast,
+                FluidAccessPartFocus.Breasts,
+                isMissing: realLeaf && producer.IsBreastSideMissing(true));
+
+            DrawTopoNode(new Rect(cx - 28f, topY + 59f, 56f, 22f),
+                "MilkCum.TopoBladder".Translate(), UnifiedBodyPort.Urethra,
+                s.ShowBladder ? FluidAccessPartFocus.Bladder : FluidAccessPartFocus.Wear,
+                isMissing: !BodyPortResolver.IsPortPhysicallyPresent(producer, UnifiedBodyPort.Urethra));
+
+            FluidAccessPartFocus genFocus = (s.ShowGenitalsSemen && !s.ShowGenitalsVagina)
+                ? FluidAccessPartFocus.GenitalsSemen
+                : FluidAccessPartFocus.GenitalsVagina;
+            DrawTopoNode(new Rect(cx - 28f, topY + 89f, 56f, 22f),
+                "MilkCum.TopoGenitals".Translate(), UnifiedBodyPort.Genitals,
+                genFocus,
+                isMissing: !s.ShowGenitalsSemen && !s.ShowGenitalsVagina);
+
+            DrawTopoNode(new Rect(cx + 32f, topY + 89f, 50f, 22f),
+                "MilkCum.TopoAnus".Translate(), UnifiedBodyPort.Anus,
+                s.ShowAnus ? FluidAccessPartFocus.Anus : FluidAccessPartFocus.Wear,
+                isMissing: !BodyPortResolver.IsPortPhysicallyPresent(producer, UnifiedBodyPort.Anus));
+
+            Rect wearBtn = new(cx - 82f, topY + 89f, 50f, 22f);
+            bool wearActive = focus == FluidAccessPartFocus.Wear;
+            UiFlowLayout.DrawBox(wearBtn, new Color(0.16f, 0.14f, 0.24f, 0.94f),
+                wearActive ? UiFlowLayout.ColActiveBorder : UiFlowLayout.DetailPurple);
+            GUI.color = UiFlowLayout.DetailPurple;
+            Widgets.Label(wearBtn, "MilkCum.TopoWear".Translate());
+            if (Widgets.ButtonInvisible(wearBtn))
+            {
+                focus = FluidAccessPartFocus.Wear;
+                activeTab = WindowMainTab.Control;
+                InvalidateRows();
+                SoundDefOf.Click.PlayOneShotOnCamera();
+            }
+        }
+        finally
+        {
+            GUI.color = prevColor;
+            Text.Font = prevFont;
+            Text.Anchor = prevAnchor;
+        }
+    }
+
+    void DrawTopoNode(Rect r, string label, UnifiedBodyPort port, FluidAccessPartFocus targetFocus, bool isMissing)
+    {
+        Color stateCol = ResolveTopoColor(port, isMissing);
+        bool active = focus == targetFocus;
+        Color bg = new(stateCol.r * 0.22f, stateCol.g * 0.22f, stateCol.b * 0.22f, 0.92f);
+        Color border = active ? UiFlowLayout.ColActiveBorder : stateCol;
+        UiFlowLayout.DrawBox(r, bg, border);
+
+        GUI.color = stateCol;
+        Widgets.Label(r, isMissing ? (label + "×") : label);
+        GUI.color = Color.white;
+
+        float assim = LatexAssimilationSystem.GetPortAssimilationProgress(producer, port);
+        string tip = isMissing
+            ? $"{label}: {"MilkCum.XRayMissing".Translate()}"
+            : $"{label} · {"MilkCum.XRayLatex".Translate()} {assim:P0}";
+        TooltipHandler.TipRegion(r, tip);
+
+        if (Widgets.ButtonInvisible(r))
+        {
+            focus = targetFocus;
+            if (targetFocus == FluidAccessPartFocus.Wear || targetFocus == FluidAccessPartFocus.Head)
+                activeTab = WindowMainTab.Control;
+            InvalidateRows();
+            SoundDefOf.Click.PlayOneShotOnCamera();
+        }
+    }
+
+    Color ResolveTopoColor(UnifiedBodyPort port, bool isMissing)
+    {
+        if (isMissing) return Color.gray;
+        if (BodyPortResolver.IsPortLocked(producer, port)) return UiFlowLayout.DetailRed;
+        if (LatexAssimilationSystem.GetPortAssimilationProgress(producer, port) >= 0.99f) return UiFlowLayout.DetailPurple;
+        if (BodyPortResolver.IsPortBlocked(producer, port)) return UiFlowLayout.DetailGold;
+        return UiFlowLayout.DetailGreen;
     }
 }

@@ -74,9 +74,11 @@ public static class FluidInfusionUtility
                 return MilkCum.Milk.Data.RjwOrificeMath.ComputeBladderCapacityMl(bodySize)
                     * MilkCum.Milk.Data.RjwOrificeMath.ComputeSlimeChamberCapacityMult(RJWSexPartExtensions.IsSlimePawn(pawn));
             case FluidInfusionChamber.Anus:
-                return RJWSexPartExtensions.GetDynamicRectumCapacityMl(pawn);
+                return RJWSexPartExtensions.GetDynamicRectumCapacityMl(pawn)
+                    * MilkCum.Compat.RjwStretchingCompat.GetChamberStretchCapacityMult(pawn, FluidInfusionChamber.Anus);
             case FluidInfusionChamber.Womb:
-                return RJWSexPartExtensions.GetDynamicWombCapacityMl(pawn, GetPregnancyProgress01(pawn));
+                return RJWSexPartExtensions.GetDynamicWombCapacityMl(pawn, GetPregnancyProgress01(pawn))
+                    * MilkCum.Compat.RjwStretchingCompat.GetChamberStretchCapacityMult(pawn, FluidInfusionChamber.Womb);
             default:
                 return MilkCum.Milk.Data.RjwOrificeMath.ComputeBladderCapacityMl(bodySize);
         }

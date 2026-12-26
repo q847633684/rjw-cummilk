@@ -7,4 +7,12 @@
   <MilkCum_MaternalEmergencyLetdown.stages.emergency_maternal_letdown.label>母性应激喷乳</MilkCum_MaternalEmergencyLetdown.stages.emergency_maternal_letdown.label>
   <MilkCum_MaternalEmergencyLetdown.stages.emergency_maternal_letdown.description>为了让饿着的孩子撑过去，身体强行榨出了救急奶。虽然疲惫，心里却无比安心。</MilkCum_MaternalEmergencyLetdown.stages.emergency_maternal_letdown.description>
 
+  <MilkCum_MissingNippleEngorged.stages.sealed_breast_discomfort.label>闭锁胀奶不适</MilkCum_MissingNippleEngorged.stages.sealed_breast_discomfort.label>
+  <MilkCum_MissingNippleEngorged.stages.sealed_breast_discomfort.description>乳汁仍在分泌，但乳头缺失导致没有自然出口，胸口隐隐发胀。</MilkCum_MissingNippleEngorged.stages.sealed_breast_discomfort.description>
+  <MilkCum_MissingNippleEngorged.stages.severely_trapped_engorgement.label>严重闭锁憋胀</MilkCum_MissingNippleEngorged.stages.severely_trapped_engorgement.label>
+  <MilkCum_MissingNippleEngorged.stages.severely_trapped_engorgement.description>缺失乳头一侧的乳汁严重淤积，肿痛难忍，急需手动泄压或培养仓再生。</MilkCum_MissingNippleEngorged.stages.severely_trapped_engorgement.description>
+
+  <MilkCum_NippleRegrownRelief.stages.breast_tissue_restored.label>胸部组织再生</MilkCum_NippleRegrownRelief.stages.breast_tissue_restored.label>
+  <MilkCum_NippleRegrownRelief.stages.breast_tissue_restored.description>缺失的胸部/乳头终于完整长回，积压的胀痛得以自然释放，身心无比舒畅。</MilkCum_NippleRegrownRelief.stages.breast_tissue_restored.description>
+
 </LanguageData>

@@ -154,6 +154,13 @@ public static class RjwOrificeMath
         return Clamp(metabolismLevel, 0.60f, 1.40f);
     }
 
+    /// <summary>外部扩张/松弛 Hediff（如 rjw-elt-stretching）提供的弹性腔室容量倍率（最高 +25%）。</summary>
+    public static float ComputeExternalStretchCapacityMult(float stretchSeverity)
+    {
+        if (!float.IsFinite(stretchSeverity) || stretchSeverity <= 0f) return 1f;
+        return 1f + 0.25f * Clamp(stretchSeverity, 0f, 1f);
+    }
+
     /// <summary>原版肾脏过滤能力缩放（膀胱产尿/引流速度）：非有限/≤0 返回 1，钳至 [0.50, 1.50]。</summary>
     public static float ComputeBloodFiltrationScale(float filtrationLevel)
     {

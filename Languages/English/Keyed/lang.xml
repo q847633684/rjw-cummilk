@@ -1389,5 +1389,68 @@
   <MilkCum.UiRjwDesigComfort>Comfort</MilkCum.UiRjwDesigComfort>
   <MilkCum.UiRjwDesigService>Service</MilkCum.UiRjwDesigService>
   <MilkCum.UiRjwDesigBreeding>Breeding</MilkCum.UiRjwDesigBreeding>
+  <MilkCum.NhtOpenXRayBtn>X-Ray</MilkCum.NhtOpenXRayBtn>
+  <MilkCum.NhtMenuOpenXRay>Open dynamic X-Ray view...</MilkCum.NhtMenuOpenXRay>
+  <MilkCum.UiOpenXRayBtn>X-Ray</MilkCum.UiOpenXRayBtn>
+  <MilkCum.UiOpenXRayTip>Open the non-blocking 2D dynamic 4-chamber X-Ray cutaway window</MilkCum.UiOpenXRayTip>
+  <MilkCum.XRaySubtitle>Live 2D dynamic 4-chamber X-Ray cutaway</MilkCum.XRaySubtitle>
+  <MilkCum.XRayFollowSelected>Follow selected</MilkCum.XRayFollowSelected>
+  <MilkCum.XRayOpenConsole>MilkCum Console</MilkCum.XRayOpenConsole>
+  <MilkCum.XRayTabMammary>Mammary X-Ray (L/R)</MilkCum.XRayTabMammary>
+  <MilkCum.XRayTabPelvic>Pelvic 3-Chamber X-Ray</MilkCum.XRayTabPelvic>
+  <MilkCum.XRayMissing>Missing</MilkCum.XRayMissing>
+  <MilkCum.XRayRegrowHint>Regrowable in living latex tube</MilkCum.XRayRegrowHint>
+  <MilkCum.XRayNippleSealed>Nipple missing · sealed</MilkCum.XRayNippleSealed>
+  <MilkCum.XRayPumping>Pumping</MilkCum.XRayPumping>
+  <MilkCum.XRayLatex>Latex</MilkCum.XRayLatex>
+  <MilkCum.XRayLegendHindmilk>Hindmilk (deep rich)</MilkCum.XRayLegendHindmilk>
+  <MilkCum.XRayLegendForemilk>Foremilk (upper)</MilkCum.XRayLegendForemilk>
+  <MilkCum.XRayBreastLegendSummary>Layered foremilk/hindmilk fill; dashed line marks comfort capacity</MilkCum.XRayBreastLegendSummary>
+  <MilkCum.XRayPelvicOrientation>← Anterior   |   Pelvic Sagittal Cutaway   |   Posterior →</MilkCum.XRayPelvicOrientation>
+  <MilkCum.XRayUrethraMale>Male curved urethra · {0}×</MilkCum.XRayUrethraMale>
+  <MilkCum.XRayUrethraFemale>Female straight urethra · {0}×</MilkCum.XRayUrethraFemale>
+  <MilkCum.XRayNoReproChamber>No reproductive chamber</MilkCum.XRayNoReproChamber>
+  <MilkCum.XRayHymenIntact>Intact hymen</MilkCum.XRayHymenIntact>
+  <MilkCum.XRayPlugged>Plugged</MilkCum.XRayPlugged>
+  <MilkCum.XRayPregnant>Pregnant</MilkCum.XRayPregnant>
+  <MilkCum.XRayVasectomized>Vasectomized (0% vitality)</MilkCum.XRayVasectomized>
+  <MilkCum.XRaySpermVitality>Sperm vitality {0}</MilkCum.XRaySpermVitality>
+  <MilkCum.XRayAnalPlugged>Anal plug</MilkCum.XRayAnalPlugged>
+  <MilkCum.XRayPelvicSummary>Bladder {0}/{1} mL · Womb {2}/{3} mL · Rectum {4}/{5} mL</MilkCum.XRayPelvicSummary>
+  <MilkCum.AccessExplain3Part>{0} → {1} [{2}]: {3}\nHow to unlock: {4}</MilkCum.AccessExplain3Part>
+  <MilkCum.AccessFixArmbinder>Remove the armbinder first to restore hand access.</MilkCum.AccessFixArmbinder>
+  <MilkCum.AccessFixMouth>Open the hood opening or remove the gag first.</MilkCum.AccessFixMouth>
+  <MilkCum.AccessFixVisitor>Visitors and allies are protected from forced adjustments.</MilkCum.AccessFixVisitor>
+  <MilkCum.AccessFixRefusing>The target is refusing milking; soothe them first.</MilkCum.AccessFixRefusing>
+  <MilkCum.AccessFixExclusive>Protected by an exclusive medical pact; only the pact partner may act.</MilkCum.AccessFixExclusive>
+  <MilkCum.AccessFixMutual>Mutually locked with a partner; only the bonded partner can unlock.</MilkCum.AccessFixMutual>
+  <MilkCum.AccessFixKeyholder>Switch to the keyholder or have them approach with the physical key.</MilkCum.AccessFixKeyholder>
+  <MilkCum.AccessFixWhitelist>Allow this pawn in the Whitelist tab first.</MilkCum.AccessFixWhitelist>
+  <MilkCum.AccessFixGeneric>Check gear lock state and operator permissions.</MilkCum.AccessFixGeneric>
+  <MilkCum.UiAnatomyDrawerSummary>Anatomy Nodes ({0}) · {1} Intact / {2} Abnormal</MilkCum.UiAnatomyDrawerSummary>
+  <MilkCum.UiAnatomyDrawerSummaryOk>Anatomy Nodes ({0}) · All Intact</MilkCum.UiAnatomyDrawerSummaryOk>
+  <MilkCum.BioTaiji.MedallionTip>Bio-Taiji Resonance\nZone: {0} ({1})\nMastered orifices: {2}/5</MilkCum.BioTaiji.MedallionTip>
+  <MilkCum.Settings.EnableMiniXRayHud>Auto mini X-Ray HUD overlay</MilkCum.Settings.EnableMiniXRayHud>
+  <MilkCum.Settings.EnableMiniXRayHudDesc>Shows a compact translucent 4-chamber mini X-Ray card at the bottom-right when selecting a humanlike pawn who is milking, nursing, animating, catheterized, pumping, or inside a latex growth tube.</MilkCum.Settings.EnableMiniXRayHudDesc>
+  <MilkCum.MiniXRayTube>Growth tube</MilkCum.MiniXRayTube>
+  <MilkCum.MiniXRayMilking>Lactating</MilkCum.MiniXRayMilking>
+  <MilkCum.MiniXRayIntimate>Active</MilkCum.MiniXRayIntimate>
+  <MilkCum.MiniXRayCatheter>Catheter</MilkCum.MiniXRayCatheter>
+  <MilkCum.MiniXRayPumping>Pumping</MilkCum.MiniXRayPumping>
+  <MilkCum.MiniXRayBladder>Bladder</MilkCum.MiniXRayBladder>
+  <MilkCum.MiniXRayWomb>Womb</MilkCum.MiniXRayWomb>
+  <MilkCum.MiniXRayAnus>Rectum</MilkCum.MiniXRayAnus>
+  <MilkCum.MiniXRayClickTip>Click to open the full dynamic 2D X-Ray cutaway window</MilkCum.MiniXRayClickTip>
+  <MilkCum.XRayParasiteCount>Parasites: {0}</MilkCum.XRayParasiteCount>
+  <MilkCum.XRayDualColorMilk>Dual-color</MilkCum.XRayDualColorMilk>
+  <MilkCum.XRayDominantSide>Dominant</MilkCum.XRayDominantSide>
+  <MilkCum.TopoHead>Head</MilkCum.TopoHead>
+  <MilkCum.TopoRightBreast>R-Breast</MilkCum.TopoRightBreast>
+  <MilkCum.TopoLeftBreast>L-Breast</MilkCum.TopoLeftBreast>
+  <MilkCum.TopoBladder>Bladder</MilkCum.TopoBladder>
+  <MilkCum.TopoGenitals>Genitals</MilkCum.TopoGenitals>
+  <MilkCum.TopoAnus>Anus</MilkCum.TopoAnus>
+  <MilkCum.TopoWear>Suit</MilkCum.TopoWear>
+  <MilkCum.LivingLatexTube.NipplePriorityHint>{0} is lactating with a missing nipple; the living latex tube will prioritize regrowing the nipple first.</MilkCum.LivingLatexTube.NipplePriorityHint>
 </LanguageData>
 

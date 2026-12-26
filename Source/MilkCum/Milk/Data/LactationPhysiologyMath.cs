@@ -154,6 +154,17 @@ public static class LactationPhysiologyMath
         return Lerp(0f, 0.06f, t);
     }
 
+    /// <summary>环境温度 / 温水浴对喷乳反射刺激的系数。</summary>
+    public static float AmbientTempLetdownMult(float tempC, bool inWarmBath)
+    {
+        if (inWarmBath) return 1.18f;
+        if (tempC < 5f) return Lerp(0.78f, 1.0f, Clamp01((tempC + 15f) / 20f));
+        if (tempC >= 26f && tempC <= 40f) return Lerp(1.0f, 1.12f, Clamp01((tempC - 26f) / 10f));
+        if (tempC > 40f && tempC <= 45f) return 1.12f;
+        if (tempC > 45f) return Lerp(1.12f, 0.94f, Clamp01((tempC - 45f) / 15f));
+        return 1.0f;
+    }
+
     static float Clamp01(float value)
     {
         if (value < 0f) return 0f;

@@ -68,6 +68,7 @@ public static class PatchBootstrap
         SiblingGenesCompat.ApplyPatches(harmony);
         SexperienceCompat.ApplyPatches(harmony);
         GonadzCompat.ApplyPatches(harmony);
+        MilkCum.UI.MiniXRayHudOverlay.ApplyPatches(harmony);
         // 5) RJW（含需挂的类型；统一用主 Harmony id）
         RjwPatchBootstrap.Apply(harmony, asmTypes);
 

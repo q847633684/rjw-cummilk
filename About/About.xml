@@ -58,8 +58,6 @@
     <li>rjw.shiny.expansion</li>
     <!-- Gonadz Reloaded 先向 Pelvis 写入 ReproductiveOrgans，本模组后加载以 PatchOperationConditional 无冲突追加 MilkCum_Bladder -->
     <li>RJW.GonadzReloaded</li>
-    <li>Andromeda.NiceHealthTab</li>
-    <li>zoc2k.nicehealthtab.rjwgenitalia</li>
   </loadAfter>
   <loadBefore>
     <!-- Fluids 会按 vegapnk.cumpilation 加载其补丁，而空壳又排在本模之后。本模若再排到 Fluids 之后会形成循环。 -->

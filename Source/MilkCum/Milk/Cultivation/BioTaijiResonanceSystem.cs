@@ -276,6 +276,23 @@ public static class BioTaijiResonanceSystem
                     pRec.yinYang = Mathf.Lerp(pRec.yinYang, mid, 0.03f);
                 }
 
+                // 2b. 互绑软管物理阴阳平衡桥：高阳方经导管向高阴方自动输液平衡
+                if (contract != DualContractKind.None && partner != null
+                    && p.thingIDNumber < partner.thingIDNumber
+                    && CatheterLinkUtility.TryGetActiveLink(p, out Pawn linkedPartner)
+                    && linkedPartner == partner
+                    && TryGetRecord(partner, out var linkRec))
+                {
+                    DualCultivationMath.ComputeHoseBalanceTransfer(rec.yinYang, linkRec.yinYang, out float dA, out float dB);
+                    if (Math.Abs(dA) > 0.01f)
+                    {
+                        rec.yinYang = DualCultivationMath.ClampYinYang(rec.yinYang + dA);
+                        linkRec.yinYang = DualCultivationMath.ClampYinYang(linkRec.yinYang + dB);
+                        AwardXp(p, rec, 0.35f);
+                        AwardXp(partner, linkRec, 0.35f);
+                    }
+                }
+
                 // 3. 五区完全同化：口区完满 = 活体膜低代谢维生（封口不饿死）
                 OrificeMasteryFlags orifices = GetOrificeMastery(p);
                 if ((orifices & OrificeMasteryFlags.Mouth) != 0
@@ -385,6 +402,7 @@ public static class BioTaijiResonanceSystem
     {
         if (MilkCumDefOf.MilkCum_YinYang_ResonanceOverload != null && p.health != null)
             p.health.AddHediff(MilkCumDefOf.MilkCum_YinYang_ResonanceOverload);
+        MilkCum.Compat.RjwClimaxCompat.NotifyLactationOrLatexClimax(p, isLatexOverload: true);
 
         Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(p);
         if (nano != null)

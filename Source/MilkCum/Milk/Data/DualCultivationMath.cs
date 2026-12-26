@@ -148,6 +148,29 @@ public static class DualCultivationMath
         return diff > 0f ? 1 : -1;
     }
 
+    /// <summary>互绑软管物理阴阳平衡传输：守恒移液（deltaA + deltaB == 0），温差不足 12 不传输。</summary>
+    public static void ComputeHoseBalanceTransfer(float yinYangA, float yinYangB, out float deltaA, out float deltaB)
+    {
+        float diff = yinYangA - yinYangB;
+        if (Math.Abs(diff) < 12f)
+        {
+            deltaA = 0f;
+            deltaB = 0f;
+            return;
+        }
+        float step = Math.Clamp(Math.Abs(diff) * 0.08f, 0.5f, 3.5f);
+        if (diff > 0f)
+        {
+            deltaA = -step;
+            deltaB = step;
+        }
+        else
+        {
+            deltaA = step;
+            deltaB = -step;
+        }
+    }
+
     public static int CountMasteredOrifices(OrificeMasteryFlags flags)
     {
         int count = 0;

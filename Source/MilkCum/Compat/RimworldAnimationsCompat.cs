@@ -143,6 +143,7 @@ public static class RimworldAnimationsCompat
         if (pawn == null || !pawn.Spawned || !pawn.RaceProps.Humanlike) return;
         if (!IsThrustBeat(__instance, pawn)) return;
         BodyFluidVisualHelper.PulseActivityRemindExistingMilkCum(pawn);
+        MilkingChestDropVisualHelper.TrySpawnThrustDrop(pawn);
     }
 
     static bool IsThrustBeat(object animator, Pawn pawn)
