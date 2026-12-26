@@ -83,10 +83,11 @@ public static class BodyPortResolver
         for (int i = 0; i < list.Count; i++)
         {
             PortLockFacts f = GetPortFacts(target, list[i], actor: null);
-            if (!f.IsOpen || f.HasInnerLock)
-                return true;
+            if (!f.IsActive) continue;
+            if (f.IsOpen && !f.HasInnerLock)
+                return false;
         }
-        return false;
+        return true;
     }
 
     public static PortLockFacts GetPortFacts(Pawn target, UnifiedBodyPort singlePort, Pawn actor = null, bool physicalKeysOnly = false)
@@ -103,6 +104,7 @@ public static class BodyPortResolver
 
         bool actorHasAllKeys = true;
         bool actorHasPhysicalKeys = true;
+        bool checkedWornCatheter = false;
 
         var worn = target.apparel?.WornApparel;
         if (worn != null)
@@ -149,7 +151,11 @@ public static class BodyPortResolver
                 }
 
                 if (gearLocked)
+                {
                     CheckKeyForGear(actor, ap, ref actorHasAllKeys, ref actorHasPhysicalKeys);
+                    if (singlePort == UnifiedBodyPort.Urethra && ap.TryGetComp<Comp_Catheter>() != null)
+                        checkedWornCatheter = true;
+                }
             }
         }
 
@@ -162,9 +168,12 @@ public static class BodyPortResolver
                     hasInnerLock = true;
                     allOpen = false;
                     failKey ??= AccessPolicyCore.FailUrethraLocked;
-                    Comp_Catheter cath = CatheterUtility.GetWornCatheterComp(target);
-                    if (cath?.Apparel != null)
-                        CheckKeyForGear(actor, cath.Apparel, ref actorHasAllKeys, ref actorHasPhysicalKeys);
+                    if (!checkedWornCatheter)
+                    {
+                        Comp_Catheter cath = CatheterUtility.GetWornCatheterComp(target);
+                        if (cath?.Apparel != null)
+                            CheckKeyForGear(actor, cath.Apparel, ref actorHasAllKeys, ref actorHasPhysicalKeys);
+                    }
                 }
             }
         }
@@ -230,40 +239,30 @@ public static class BodyPortResolver
         return true;
     }
 
-    static bool IsPortPhysicallyPresent(Pawn target, UnifiedBodyPort port)
+    public static bool IsPortPhysicallyPresent(Pawn target, UnifiedBodyPort port)
     {
         if (target?.health?.hediffSet == null) return false;
         return port switch
         {
             UnifiedBodyPort.LeftBreast => target.GetBreastSidePart(isLeft: true) != null || target.HasRealBreastLeafParts() == false,
             UnifiedBodyPort.RightBreast => target.GetBreastSidePart(isLeft: false) != null || target.HasRealBreastLeafParts() == false,
+            UnifiedBodyPort.Breasts => IsPortPhysicallyPresent(target, UnifiedBodyPort.LeftBreast) || IsPortPhysicallyPresent(target, UnifiedBodyPort.RightBreast),
             UnifiedBodyPort.Penis => Genital_Helper.has_penis_fertile(target) || Genital_Helper.has_penis_infertile(target),
             UnifiedBodyPort.Vagina => Genital_Helper.has_vagina(target),
-            UnifiedBodyPort.Urethra => HasBodyPartDefInRace(target, MilkCum.Milk.Fluids.RjwBodyPartLookup.Bladder)
+            UnifiedBodyPort.Genitals => IsPortPhysicallyPresent(target, UnifiedBodyPort.Penis) || IsPortPhysicallyPresent(target, UnifiedBodyPort.Vagina),
+            UnifiedBodyPort.Urethra => target.HasBodyPartDefInRace(MilkCum.Milk.Fluids.RjwBodyPartLookup.Bladder)
                 ? HasIntactBodyPart(target, MilkCum.Milk.Fluids.RjwBodyPartLookup.Bladder)
-                : (HasBodyPartDefInRace(target, DefDatabase<BodyPartDef>.GetNamedSilentFail("Pelvis"))
-                    ? HasIntactBodyPart(target, DefDatabase<BodyPartDef>.GetNamedSilentFail("Pelvis"))
+                : (target.HasBodyPartDefInRace(MilkCum.Milk.Fluids.RjwBodyPartLookup.Pelvis)
+                    ? HasIntactBodyPart(target, MilkCum.Milk.Fluids.RjwBodyPartLookup.Pelvis)
                     : true),
-            UnifiedBodyPort.Anus => HasBodyPartDefInRace(target, MilkCum.Milk.Fluids.RjwBodyPartLookup.Rectum)
+            UnifiedBodyPort.Anus => target.HasBodyPartDefInRace(MilkCum.Milk.Fluids.RjwBodyPartLookup.Rectum)
                 ? HasIntactBodyPart(target, MilkCum.Milk.Fluids.RjwBodyPartLookup.Rectum)
-                : (HasBodyPartDefInRace(target, MilkCum.Milk.Fluids.RjwBodyPartLookup.Anus)
+                : (target.HasBodyPartDefInRace(MilkCum.Milk.Fluids.RjwBodyPartLookup.Anus)
                     ? HasIntactBodyPart(target, MilkCum.Milk.Fluids.RjwBodyPartLookup.Anus)
                     : true),
             UnifiedBodyPort.Head => true,
             _ => true
         };
-    }
-
-    static bool HasBodyPartDefInRace(Pawn target, BodyPartDef def)
-    {
-        if (def == null) return false;
-        var all = target?.RaceProps?.body?.AllParts;
-        if (all == null) return false;
-        for (int i = 0; i < all.Count; i++)
-        {
-            if (all[i]?.def == def) return true;
-        }
-        return false;
     }
 
     static bool HasIntactBodyPart(Pawn target, BodyPartDef def)
@@ -492,14 +491,16 @@ public static class BodyPortResolver
         if (target == null || port == UnifiedBodyPort.None) return false;
         var singles = new List<UnifiedBodyPort>(4);
         ExpandSinglePorts(port, singles);
-        if (singles.Count == 0) return false;
+        bool anyActive = false;
         for (int i = 0; i < singles.Count; i++)
         {
             PortLockFacts f = GetPortFacts(target, singles[i], actor: null);
+            if (!f.IsActive) continue;
+            anyActive = true;
             if (f.IsOpen && !f.HasInnerLock)
                 return false;
         }
-        return true;
+        return anyActive;
     }
 
     public static bool AnyPortLockedOrBlocked(Pawn pawn)

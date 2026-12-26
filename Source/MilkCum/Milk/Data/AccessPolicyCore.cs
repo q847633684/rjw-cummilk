@@ -323,7 +323,7 @@ public static class AccessPolicyCore
             }
             else if (input.Intent == AccessIntent.Configure)
             {
-                if (f.HasAnyPartOrInnerLock || (f.HasMasterLock && f.Port == UnifiedBodyPort.None))
+                if (f.HasAnyPartOrInnerLock)
                 {
                     if (f.BlockedBySiblingMutualLock)
                     {

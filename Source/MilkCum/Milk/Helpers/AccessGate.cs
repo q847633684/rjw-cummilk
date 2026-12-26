@@ -145,7 +145,7 @@ public static class AccessGate
     public static bool IsKeyholderForPart(Pawn actor, Pawn target, UnifiedBodyPort port)
     {
         if (actor == null || target == null) return false;
-        if (LatexAssimilationSystem.CanProducerRemoteControl(actor, target)) return true;
+        if (MilkCum.Milk.Permissions.BodyPortResolver.IsRemoteControlAllowed(actor, target, port)) return true;
         bool matchedAny = false;
         Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(target);
         if (nano?.Suit != null && IsGearLocked(nano.Suit))
@@ -330,6 +330,9 @@ public static class AccessGate
     public static bool PassesCapability(AccessGateAction action, Pawn actor, Pawn target, out string failKey)
     {
         failKey = null;
+        if (action == AccessGateAction.Suckle
+            && MilkCum.Milk.Permissions.BodyPortResolver.IsMouthBlocked(actor, out failKey))
+            return false;
         // 产主远程操控：豁免绑手检查
         if (LatexAssimilationSystem.CanProducerRemoteControl(actor, target)) return true;
         // 吸奶不用手；手挤、押送/操作挤奶机、护理、穿脱与换设备要求手部自由（产主远程已豁免）
@@ -388,7 +391,7 @@ public static class AccessGate
         => action is AccessGateAction.Suckle or AccessGateAction.HandMilk or AccessGateAction.MachineMilk
             or AccessGateAction.MilkOther or AccessGateAction.BreastCare or AccessGateAction.Contact;
 
-    /// <summary>胸部接触：部位锁无钥则不过；有钥或未锁则可继续（清障在 Prepare）。</summary>
+    /// <summary>胸部接触：委托统一权限层 AccessPolicy（支持聚合 Breasts 单侧缺失放行）+ 便携泵关停检查。</summary>
     public static bool CanReachBreasts(Pawn actor, Pawn wearer, out string failKey)
     {
         failKey = null;
@@ -397,19 +400,19 @@ public static class AccessGate
             failKey = "MilkCum.FailBreastChastityLocked";
             return false;
         }
-        var st = MilkCum.Milk.Permissions.BodyPortResolver.GetPortFacts(wearer, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, actor);
-        if ((!st.IsOpen || st.HasInnerLock) && !CanUnlockPart(actor, wearer, UnifiedBodyPort.Breasts))
+        AccessDecision dec = MilkCum.Milk.Permissions.AccessPolicy.Evaluate(new MilkCum.Milk.Permissions.AccessRequest
         {
-            failKey = st.FailReasonKey ?? "MilkCum.FailBreastChastityLocked";
+            Actor = actor,
+            Target = wearer,
+            TargetPorts = UnifiedBodyPort.Breasts,
+            Intent = AccessIntent.Use,
+            BypassWillingness = true
+        });
+        if (!dec.Allowed)
+        {
+            failKey = dec.FailReasonKey ?? "MilkCum.FailBreastChastityLocked";
             return false;
         }
-        if (!NanoBodysuitUtility.CanQueryBreastAccess(wearer) && !CanUnlockPart(actor, wearer, UnifiedBodyPort.Breasts))
-        {
-            failKey = "MilkCum.NanoSuitBodyLocked";
-            return false;
-        }
-        if (!RjwBondageHelper.CanAccessBreasts(actor, wearer, out failKey))
-            return false;
         if (!Comp_PortableBreastPump.CanActorStopPumpForAccess(wearer, actor))
         {
             failKey = "MilkCum.FailBreastChastityLocked";
@@ -418,7 +421,7 @@ public static class AccessGate
         return true;
     }
 
-    /// <summary>私处/后庭开口检查忽略整衣主锁；整衣脱卸与乳胶床真空释放仍走主锁。</summary>
+    /// <summary>私处开口检查：委托统一权限层 AccessPolicy + 便携泵关停检查；可选整衣主锁检查。</summary>
     public static bool CanReachGenitals(Pawn actor, Pawn wearer, bool ignoreMasterLock, out string failKey)
     {
         failKey = null;
@@ -427,33 +430,27 @@ public static class AccessGate
             failKey = "MilkCum.FailGenitalChastityLocked";
             return false;
         }
-        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(wearer);
-        if (nano != null && nano.BodyForm != NanoBodyForm.None)
+        AccessDecision dec = MilkCum.Milk.Permissions.AccessPolicy.Evaluate(new MilkCum.Milk.Permissions.AccessRequest
         {
-            bool partLocked = nano.GenitalsLocked && !nano.OpenGenitals;
-            if (partLocked && !CanUnlockPart(actor, wearer, UnifiedBodyPort.Genitals))
-            {
-                failKey = "MilkCum.FailGenitalChastityLocked";
-                return false;
-            }
-            // 忽略主锁：即使 IsHololocked，只要部位未锁或持钥即可
-            if (!ignoreMasterLock && nano.IsHololocked && !nano.OpenGenitals && !CanUnlockPart(actor, wearer, UnifiedBodyPort.Genitals))
+            Actor = actor,
+            Target = wearer,
+            TargetPorts = UnifiedBodyPort.Genitals,
+            Intent = AccessIntent.Use,
+            BypassWillingness = true
+        });
+        if (!dec.Allowed)
+        {
+            failKey = dec.FailReasonKey ?? "MilkCum.FailGenitalChastityLocked";
+            return false;
+        }
+        if (!ignoreMasterLock)
+        {
+            Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(wearer);
+            if (nano != null && nano.IsHololocked && !nano.OpenGenitals && !CanUnlockPart(actor, wearer, UnifiedBodyPort.Genitals))
             {
                 failKey = "MilkCum.NanoSuitBodyLocked";
                 return false;
             }
-        }
-        else if (!NanoBodysuitUtility.CanQueryGenitalAccess(wearer)
-                 && !CanUnlockPart(actor, wearer, UnifiedBodyPort.Genitals))
-        {
-            failKey = "MilkCum.NanoSuitBodyLocked";
-            return false;
-        }
-        if (RjwBondageHelper.WearingVaginaChastity(wearer)
-            && !RjwBondageHelper.CanUnlockAllGenitalSeals(actor, wearer))
-        {
-            failKey = "MilkCum.FailGenitalChastityLocked";
-            return false;
         }
         if (!Comp_PortableGenitalPumpBase.CanActorStopGenitalPumpForAccess(wearer, actor))
         {
@@ -466,18 +463,32 @@ public static class AccessGate
     public static bool CanReachAnus(Pawn actor, Pawn wearer, bool ignoreMasterLock, out string failKey)
     {
         failKey = null;
-        var st = MilkCum.Milk.Permissions.BodyPortResolver.GetPortFacts(wearer, MilkCum.Milk.Data.UnifiedBodyPort.Anus, actor);
-        if ((!st.IsOpen || st.HasInnerLock) && !CanUnlockPart(actor, wearer, UnifiedBodyPort.Anus))
+        if (actor == null || wearer == null)
         {
-            failKey = st.FailReasonKey ?? "MilkCum.AnusBlocked";
+            failKey = "MilkCum.AnusBlocked";
             return false;
         }
-        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(wearer);
-        if (!ignoreMasterLock && nano != null && nano.IsHololocked && !nano.OpenAnus
-            && !CanUnlockPart(actor, wearer, UnifiedBodyPort.Anus))
+        AccessDecision dec = MilkCum.Milk.Permissions.AccessPolicy.Evaluate(new MilkCum.Milk.Permissions.AccessRequest
         {
-            failKey = "MilkCum.NanoSuitBodyLocked";
+            Actor = actor,
+            Target = wearer,
+            TargetPorts = UnifiedBodyPort.Anus,
+            Intent = AccessIntent.Use,
+            BypassWillingness = true
+        });
+        if (!dec.Allowed)
+        {
+            failKey = dec.FailReasonKey ?? "MilkCum.AnusBlocked";
             return false;
+        }
+        if (!ignoreMasterLock)
+        {
+            Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(wearer);
+            if (nano != null && nano.IsHololocked && !nano.OpenAnus && !CanUnlockPart(actor, wearer, UnifiedBodyPort.Anus))
+            {
+                failKey = "MilkCum.NanoSuitBodyLocked";
+                return false;
+            }
         }
         return true;
     }
@@ -485,10 +496,22 @@ public static class AccessGate
     public static bool CanReachUrethra(Pawn actor, Pawn wearer, out string failKey)
     {
         failKey = null;
-        var st = MilkCum.Milk.Permissions.BodyPortResolver.GetPortFacts(wearer, MilkCum.Milk.Data.UnifiedBodyPort.Urethra, actor);
-        if (st.HasAnyPartOrInnerLock && !CanUnlockPart(actor, wearer, UnifiedBodyPort.Urethra))
+        if (actor == null || wearer == null)
         {
-            failKey = st.FailReasonKey ?? "MilkCum.UrethraLocked";
+            failKey = "MilkCum.UrethraLocked";
+            return false;
+        }
+        AccessDecision dec = MilkCum.Milk.Permissions.AccessPolicy.Evaluate(new MilkCum.Milk.Permissions.AccessRequest
+        {
+            Actor = actor,
+            Target = wearer,
+            TargetPorts = UnifiedBodyPort.Urethra,
+            Intent = AccessIntent.Use,
+            BypassWillingness = true
+        });
+        if (!dec.Allowed)
+        {
+            failKey = dec.FailReasonKey ?? "MilkCum.UrethraLocked";
             return false;
         }
         return true;
@@ -497,7 +520,12 @@ public static class AccessGate
     public static bool CanControlPart(Pawn actor, Pawn target, UnifiedBodyPort part, out string failKey)
     {
         failKey = null;
-        if (part == UnifiedBodyPort.None || part == UnifiedBodyPort.Head)
+        if (actor == null || target == null)
+        {
+            failKey = "MilkCum.SterileBagLocked";
+            return false;
+        }
+        if (part == UnifiedBodyPort.None)
         {
             Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(target);
             if (nano != null && nano.IsHololocked && !IsKeyholderForPart(actor, target, UnifiedBodyPort.None)
@@ -506,12 +534,21 @@ public static class AccessGate
                 failKey = "MilkCum.NanoSuitBodyLocked";
                 return false;
             }
-            return true;
         }
-        if (CanUnlockPart(actor, target, part) || !PartIsLocked(target, part))
-            return true;
-        failKey = "MilkCum.SterileBagLocked";
-        return false;
+        AccessDecision dec = MilkCum.Milk.Permissions.AccessPolicy.Evaluate(new MilkCum.Milk.Permissions.AccessRequest
+        {
+            Actor = actor,
+            Target = target,
+            TargetPorts = part == UnifiedBodyPort.None ? UnifiedBodyPort.All : part,
+            Intent = AccessIntent.Configure,
+            NeedsHands = actor != target
+        });
+        if (!dec.Allowed)
+        {
+            failKey = dec.FailReasonKey ?? "MilkCum.SterileBagLocked";
+            return false;
+        }
+        return true;
     }
 
     public static bool PartIsLocked(Pawn target, UnifiedBodyPort part)

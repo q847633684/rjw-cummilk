@@ -88,7 +88,8 @@ public static class CatheterUtility
             return false;
         if (!vOpen || bag == null || hangPos == BagHangPosition.None)
             return false;
-        if (IsBuiltInHiddenByOpenUrethra(pawn))
+        if (IsBuiltInHiddenByOpenUrethra(pawn)
+            || FluidInfusionUtility.FindPart(pawn, FluidInfusionChamber.Bladder) == null)
         {
             hangPos = BagHangPosition.None;
             return false;
@@ -163,6 +164,12 @@ public static class CatheterUtility
         if (!hasUrinary && !hasPump && !hasAnalPort)
         {
             failReason = "MilkCum.SterileBagNeedCatheter".Translate();
+            return false;
+        }
+        if (hasUrinary && !hasPump && !hasAnalPort
+            && !MilkCum.Milk.Permissions.BodyPortResolver.IsPortPhysicallyPresent(pawn, MilkCum.Milk.Data.UnifiedBodyPort.Urethra))
+        {
+            failReason = "MilkCum.UrethraLocked".Translate();
             return false;
         }
         if (hasUrinary && !byKeyholder && locked)

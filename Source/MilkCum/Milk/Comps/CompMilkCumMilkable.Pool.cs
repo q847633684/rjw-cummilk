@@ -202,10 +202,16 @@ public partial class CompMilkCumMilkable : CompMilkable
     public bool HasSuckleSource()
     {
         if (Pawn == null) return false;
+        if (Pawn.HasRealBreastLeafParts() && !Pawn.HasAnyIntactNipple())
+            return false;
         var entries = OpBreastPoolEntries();
         float cap = 0f;
         for (int i = 0; i < entries.Count; i++)
+        {
+            if (Pawn.HasRealBreastLeafParts() && Pawn.IsNippleSideMissing(entries[i].IsLeft))
+                continue;
             cap += Mathf.Max(0f, entries[i].Capacity);
+        }
         return cap > 1e-4f;
     }
 

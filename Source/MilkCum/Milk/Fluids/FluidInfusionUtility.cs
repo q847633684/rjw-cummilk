@@ -142,10 +142,11 @@ public static class FluidInfusionUtility
                 return null;
             case FluidInfusionChamber.Bladder:
                 BodyPartDef bladder = RjwBodyPartLookup.Bladder;
-                if (bladder != null)
+                if (bladder != null && pawn.HasBodyPartDefInRace(bladder))
                 {
                     foreach (var p in parts)
                         if (p?.def == bladder) return p;
+                    return null;
                 }
                 BodyPartDef bladderGenitals = RjwBodyPartLookup.Genitals;
                 if (bladderGenitals != null)
@@ -162,10 +163,18 @@ public static class FluidInfusionUtility
                 return null;
             case FluidInfusionChamber.Anus:
                 BodyPartDef rectum = RjwBodyPartLookup.Rectum;
-                if (rectum != null)
+                if (rectum != null && pawn.HasBodyPartDefInRace(rectum))
                 {
                     foreach (var p in parts)
                         if (p?.def == rectum) return p;
+                    return null;
+                }
+                BodyPartDef anusDef = RjwBodyPartLookup.Anus;
+                if (anusDef != null && pawn.HasBodyPartDefInRace(anusDef))
+                {
+                    foreach (var p in parts)
+                        if (p?.def == anusDef) return p;
+                    return null;
                 }
                 foreach (var p in parts)
                     if (p?.def?.defName != null && p.def.defName.IndexOf("Anus", System.StringComparison.OrdinalIgnoreCase) >= 0)

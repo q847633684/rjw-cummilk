@@ -43,6 +43,17 @@ public static class CatheterFlowUtility
             TickInfuse(pawn, bagThing, InfusePerRare * scale);
     }
 
+    static float ResolveUrethraFlowCoeff(Pawn pawn)
+    {
+        Comp_PawnAnatomy anat = pawn?.GetAnatomyComp();
+        if (anat == null) return 1f;
+        if (!anat.HasActiveNodes && pawn.RaceProps?.Humanlike == true && !pawn.Dead)
+            anat.SyncFromRjwParts();
+        if (!anat.HasActiveNodes) return 1f;
+        float coeff = anat.GetActiveUrethraFlowCoeff();
+        return coeff > 0.01f ? coeff : 1f;
+    }
+
     static void TickDrain(Pawn pawn, Thing bagThing, float amount)
     {
         if (amount <= 0f) return;
@@ -71,7 +82,7 @@ public static class CatheterFlowUtility
         }
 
         float left = amount;
-        float urethraFlowCoeff = pawn.TryGetComp<Comp_PawnAnatomy>()?.GetActiveUrethraFlowCoeff() ?? 1f;
+        float urethraFlowCoeff = ResolveUrethraFlowCoeff(pawn);
         for (int c = 0; c < drainChambers.Count && left > 0.0001f; c++)
         {
             var (ch, chComp) = drainChambers[c];
@@ -189,7 +200,7 @@ public static class CatheterFlowUtility
         if (targetChambers.Count == 0) return;
 
         float perChamber = amount / targetChambers.Count;
-        float urethraFlowCoeff = pawn.TryGetComp<Comp_PawnAnatomy>()?.GetActiveUrethraFlowCoeff() ?? 1f;
+        float urethraFlowCoeff = ResolveUrethraFlowCoeff(pawn);
         for (int t = 0; t < targetChambers.Count; t++)
         {
             if (bag.IsEmpty) break;

@@ -79,9 +79,12 @@ public class anal_plug_soul : bondage_gear_soul
                 if (plug > 3) plug = 3;
 
                 HediffDef pluggedDef = PluggedHediffUtil.Def;
-                if (pluggedDef != null)
+                if (pluggedDef != null
+                    && MilkCum.Milk.Permissions.BodyPortResolver.IsPortPhysicallyPresent(wearer, MilkCum.Milk.Data.UnifiedBodyPort.Anus))
                 {
-                    Hediff plugged = wearer.health.AddHediff(pluggedDef, anusHd.Part);
+                    BodyPartRecord targetPart = MilkCum.Milk.Fluids.FluidInfusionUtility.FindPart(
+                        wearer, MilkCum.Milk.Fluids.FluidInfusionChamber.Anus) ?? anusHd.Part;
+                    Hediff plugged = wearer.health.AddHediff(pluggedDef, targetPart);
                     plugged.Severity = SeverityTable[plug, aSize];
                 }
             }

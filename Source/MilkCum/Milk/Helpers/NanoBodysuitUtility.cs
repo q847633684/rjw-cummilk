@@ -235,22 +235,6 @@ public static class NanoBodysuitUtility
             : !HasDedicatedGenitalPump(wearer, apparel);
     }
 
-    /// <summary>查询用。胸部开口打开或胸部未上锁时可接触。</summary>
-    public static bool CanQueryBreastAccess(Pawn wearer)
-    {
-        Comp_NanoBodysuit comp = GetWornComp(wearer);
-        if (comp == null || comp.BodyForm == NanoBodyForm.None) return true;
-        return comp.OpenBreasts || !comp.BreastsLocked;
-    }
-
-    /// <summary>查询用。下体开口打开或下体未上锁时可接触。</summary>
-    public static bool CanQueryGenitalAccess(Pawn wearer)
-    {
-        Comp_NanoBodysuit comp = GetWornComp(wearer);
-        if (comp == null || comp.BodyForm == NanoBodyForm.None) return true;
-        return comp.OpenGenitals || !comp.GenitalsLocked;
-    }
-
     /// <summary>工单开始时调用。按子锁决定是否自动局部开口或切换形态。</summary>
     public static bool TryOpenBodyForAccess(Pawn wearer, out string failKey)
         => TryOpenBodyForAccess(wearer, null, out failKey);
@@ -296,14 +280,6 @@ public static class NanoBodysuitUtility
         }
         if (openAs == NanoBodyForm.Suit) openAs = NanoBodyForm.Robe;
         return comp.SetBodyForm(openAs, ai: true);
-    }
-
-    /// <summary>查询用。头套盖住嘴且上锁时不能进食或说话。</summary>
-    public static bool CanQueryMouth(Pawn pawn)
-    {
-        Comp_NanoBodysuit comp = GetWornComp(pawn);
-        if (comp == null || !comp.MouthCovered) return true;
-        return !comp.HoodLocked;
     }
 
     /// <summary>工单或社交开始时调用。未上锁则换到露嘴或不戴。查询路径不要调用。</summary>

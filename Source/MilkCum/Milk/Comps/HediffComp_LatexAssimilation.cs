@@ -1171,7 +1171,9 @@ public static partial class LatexAssimilationSystem
         if ((port & MilkCum.Milk.Data.UnifiedBodyPort.Head) != 0)
         {
             float hDyn = GetDynamicAverage(pawn, ctrl, "Head");
-            return hDyn >= 0f ? hDyn : 0f;
+            float jawSev = GetPartSeverityOfDef(pawn, MilkCumDefOf.MilkCum_LatexPart_Extremity, JawDef);
+            float brainSev = GetPartSeverityOfDef(pawn, MilkCumDefOf.MilkCum_LatexPart_Brain, BrainDef);
+            return Mathf.Max(hDyn >= 0f ? hDyn : 0f, Mathf.Max(jawSev, brainSev));
         }
         return ctrl != null ? Mathf.Clamp01(ctrl.cachedOverallProgress) : 0f;
     }
@@ -1521,6 +1523,14 @@ public static partial class LatexAssimilationSystem
             || (FootDef != null && bd == FootDef)
             || bd == BodyPartDefOf.Eye
             || string.Equals(dn, "Anus", StringComparison.Ordinal))
+            return 1.70f;
+        if ((MilkCumDefOf.MilkCum_LeftNipple != null && bd == MilkCumDefOf.MilkCum_LeftNipple)
+            || (MilkCumDefOf.MilkCum_RightNipple != null && bd == MilkCumDefOf.MilkCum_RightNipple))
+            return 0.85f;
+        if ((MilkCumDefOf.MilkCum_LeftBreast != null && bd == MilkCumDefOf.MilkCum_LeftBreast)
+            || (MilkCumDefOf.MilkCum_RightBreast != null && bd == MilkCumDefOf.MilkCum_RightBreast)
+            || (MilkCumDefOf.MilkCum_Bladder != null && bd == MilkCumDefOf.MilkCum_Bladder)
+            || (MilkCumDefOf.MilkCum_Rectum != null && bd == MilkCumDefOf.MilkCum_Rectum))
             return 1.70f;
         if ((JawDef != null && bd == JawDef)
             || MatchesAnyDefName(dn, BreastPartDefNames)

@@ -67,12 +67,17 @@ public static class Patch_NanoSuitExclusiveGear_Wear
         }
         if (conflicts.Count == 0) return true;
 
-        // 3b. 11.3 修复：剥离冲突锁具仅认物理钥匙（不接受脑波钥匙/远程或未知来源 actor == null）。
+        // 3b. 11.3 修复：剥离冲突锁具仅认物理钥匙（不接受脑波钥匙/远程或未知来源 actor == null），并受兄妹互锁约束。
         bool helpless = AccessGate.IsDownedOrSurgery(pawn);
         for (int i = 0; i < conflicts.Count; i++)
         {
             Apparel ap = conflicts[i];
             if (!AccessGate.IsGearLocked(ap)) continue;
+            if (MilkCum.Milk.Permissions.BodyPortResolver.IsBlockedBySiblingMutualLock(actor, pawn, isEmergency: false))
+            {
+                Reject(pawn, actor, MilkCum.Milk.Data.AccessPolicyCore.FailMutualLock.Translate());
+                return false;
+            }
             bool allowed = actor != null && RjwBondageHelper.HasMatchingPhysicalHolokey(actor, ap);
             if (!allowed)
             {

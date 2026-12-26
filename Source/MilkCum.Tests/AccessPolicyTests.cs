@@ -223,4 +223,23 @@ public class AccessPolicyTests
             new[] { InactivePort(UnifiedBodyPort.LeftBreast, hasMasterLock: true, holdsPhys: true), InactivePort(UnifiedBodyPort.RightBreast, hasMasterLock: true, holdsPhys: true) }));
         Assert.True(lockedWithKey.Allowed);
     }
+
+    [Fact]
+    public void Evaluate_WearOrRemoveGenitalsFemaleUnaffectedByInactivePenis()
+    {
+        var unlocked = AccessPolicyCore.EvaluatePure(BaseInput(
+            AccessIntent.WearOrRemove,
+            new[] { InactivePort(UnifiedBodyPort.Penis), OpenPort(UnifiedBodyPort.Vagina) }));
+        Assert.True(unlocked.Allowed);
+
+        var lockedNoKey = AccessPolicyCore.EvaluatePure(BaseInput(
+            AccessIntent.WearOrRemove,
+            new[] { InactivePort(UnifiedBodyPort.Penis, hasMasterLock: true, holdsPhys: false), LockedPort(UnifiedBodyPort.Vagina, isOpen: false, holdsAll: false, holdsPhys: false) }));
+        Assert.False(lockedNoKey.Allowed);
+
+        var lockedWithKey = AccessPolicyCore.EvaluatePure(BaseInput(
+            AccessIntent.WearOrRemove,
+            new[] { InactivePort(UnifiedBodyPort.Penis, hasMasterLock: true, holdsPhys: true), LockedPort(UnifiedBodyPort.Vagina, isOpen: false, holdsAll: true, holdsPhys: true) }));
+        Assert.True(lockedWithKey.Allowed);
+    }
 }

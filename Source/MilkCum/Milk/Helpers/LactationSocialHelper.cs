@@ -535,7 +535,7 @@ public static class LactationSocialHelper
                     waste,
                     countAsEmptying: false,
                     wantIsNutrition: false,
-                    sideOptions: DrainSideOptions.WithPriorityKeys(careKeys));
+                    sideOptions: DrainSideOptions.ForManualRelief(careKeys));
             }
             if (hitInflamed)
                 milk.ApplyClogRelief(careKeys, durationTicks: 15000); // ~6h

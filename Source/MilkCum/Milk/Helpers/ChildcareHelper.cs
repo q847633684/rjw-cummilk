@@ -19,6 +19,7 @@ public static class ChildcareHelper
     public static bool CanBreastfeedNow(this Pawn mom, Pawn baby, out BreastfeedFailReason? reason, bool ignoreSucklerList = false)
     {
         if (!mom.CanBreastfeedEver(baby)) { reason = null; return false; }
+        if (!mom.HasAnyIntactNipple()) { reason = BreastfeedFailReason.MomNotEnoughMilk; return false; }
         // 锁具权限不在此判断：哺乳/吸奶由菜单/JobGiver/`CanMomBreastfeedBabyNow` 走统一权限层。
         // 原版 JobDriver_Breastfeed 经 Breastfeed toil 内临时开锁（有钥才能扣池）。
         if (baby.IsBabyForNursing())

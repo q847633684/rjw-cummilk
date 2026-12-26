@@ -23,6 +23,9 @@ public struct DrainSideOptions
     /// <summary>工单挤奶：仅扣优先一侧，余量留在对侧。</summary>
     public bool SingleSideOnly;
 
+    /// <summary>护理手动排压：允许对乳头缺失侧执行低效（25%）手动排压以缓解胀痛。</summary>
+    public bool AllowMissingNippleManualRelief;
+
     public static DrainSideOptions Default => default;
 
     /// <summary>玩家挤奶偏好 + 同对健侧优先（自动/手挤共用）。</summary>
@@ -34,4 +37,7 @@ public struct DrainSideOptions
 
     public static DrainSideOptions WithPriorityKeys(System.Collections.Generic.ICollection<string> keys)
         => new() { PriorityKeys = keys };
+
+    public static DrainSideOptions ForManualRelief(System.Collections.Generic.ICollection<string> keys)
+        => new() { PriorityKeys = keys, AllowMissingNippleManualRelief = true };
 }

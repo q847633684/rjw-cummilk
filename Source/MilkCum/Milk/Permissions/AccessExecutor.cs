@@ -152,6 +152,7 @@ public static class AccessExecutor
         if (session == null || session.KeepOpenAfter) return;
         if (session.Target == null || session.Target.Dead || session.Target.Destroyed) return;
 
+        // 按设计仅关闭活体衣临时开口；RemovedAnalPlug / RemovedVaginalPlug 拔除的塞具不自动回塞。
         for (int i = 0; i < session.OpenedSuits.Count; i++)
         {
             var rec = session.OpenedSuits[i];
@@ -221,7 +222,8 @@ public static class AccessExecutor
         }, session, out _);
 
     /// <summary>
-    /// 统一部位开关调度（13.7 #1：未同化满时非本人无论是否上锁均走实体 1.5s 走近 Job）。
+    /// 统一部位开关调度：全部转发至 TryExecuteConfigure，走唯一权限核心 AccessPolicy.Evaluate
+    /// （访客保护、兄妹互锁、按部位 100% 同化远控、绑手校验、1.5s 走近 Job）。
     /// </summary>
     public static bool TryDispatchPartControl(
         Pawn actor,
@@ -243,38 +245,21 @@ public static class AccessExecutor
         }
 
         UnifiedBodyPort checkPort = port == UnifiedBodyPort.None ? UnifiedBodyPort.All : port;
-        if (controlLocked && (!BodyPortResolver.IsAuthorizedKeyholder(actor, target, checkPort)
-            || BodyPortResolver.IsBlockedBySiblingMutualLock(actor, target, isEmergency: false)))
+        if (controlLocked && checkPort == UnifiedBodyPort.All && !BodyPortResolver.IsAuthorizedKeyholder(actor, target, UnifiedBodyPort.All))
         {
             Messages.Message("MilkCum.FluidAccessLockedNeedKeyholder".Translate(), target, MessageTypeDefOf.RejectInput, false);
             return false;
         }
 
-        if (actor == target)
+        var req = new AccessRequest
         {
-            applyAction();
-            return true;
-        }
-
-        if (BodyPortResolver.IsRemoteControlAllowed(actor, target, port))
-        {
-            applyAction();
-            return true;
-        }
-
-        if (BodyPortResolver.IsWearingArmbinder(actor))
-        {
-            Messages.Message(AccessPolicyCore.FailArmbinderHands.Translate(), actor, MessageTypeDefOf.RejectInput, false);
-            return false;
-        }
-
-        if (!JobDriver_KeyholderAdjustGear.QueueAction(actor, target, applyAction))
-        {
-            Messages.Message("MilkCum.NanoUnreachable".Translate(), target, MessageTypeDefOf.RejectInput, false);
-            return false;
-        }
-        Messages.Message("MilkCum.FluidAccessQueuedKeyholder".Translate(actor.LabelShort), target, MessageTypeDefOf.NeutralEvent, false);
-        return true;
+            Actor = actor,
+            Target = target,
+            TargetPorts = checkPort,
+            Intent = AccessIntent.Configure,
+            NeedsHands = actor != target
+        };
+        return TryExecuteConfigure(req, applyAction, out _);
     }
 }
 

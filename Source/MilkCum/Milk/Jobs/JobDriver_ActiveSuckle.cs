@@ -25,7 +25,7 @@ public class JobDriver_ActiveSuckle : JobDriver
         this.FailOnDestroyedOrNull(TargetIndex.A);
         this.FailOn(() => TargetUnavailableOrTooFar());
         this.FailOn(() => !MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(pawn, Target, MilkCum.Milk.Data.UnifiedBodyPort.Breasts, out _, actorPort: MilkCum.Milk.Data.UnifiedBodyPort.Head));
-        this.FailOn(() => !NanoBodysuitUtility.CanQueryMouth(pawn));
+        this.FailOn(() => MilkCum.Milk.Permissions.BodyPortResolver.IsMouthBlocked(pawn, out _));
         if (HasPrivateSpot)
         {
             yield return SendPartnerToPrivateSpot();

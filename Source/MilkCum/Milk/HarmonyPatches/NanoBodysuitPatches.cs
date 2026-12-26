@@ -41,7 +41,7 @@ public static class Patch_NanoBodysuitWillEatThing
     public static void Postfix(Pawn p, ref bool __result)
     {
         if (!__result || p == null) return;
-        if (BodyPortResolver.IsMouthBlocked(p, out _) || !NanoBodysuitUtility.CanQueryMouth(p))
+        if (BodyPortResolver.IsMouthBlocked(p, out _))
             __result = false;
     }
 }
@@ -52,7 +52,7 @@ public static class Patch_NanoBodysuitWillEatDef
     public static void Postfix(Pawn p, ref bool __result)
     {
         if (!__result || p == null) return;
-        if (BodyPortResolver.IsMouthBlocked(p, out _) || !NanoBodysuitUtility.CanQueryMouth(p))
+        if (BodyPortResolver.IsMouthBlocked(p, out _))
             __result = false;
     }
 }

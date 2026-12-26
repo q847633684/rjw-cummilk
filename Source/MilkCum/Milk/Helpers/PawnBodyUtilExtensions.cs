@@ -137,6 +137,49 @@ public static class PawnBodyUtilExtensions
         return pawn.health.hediffSet.PartIsMissing(record);
     }
 
+    /// <summary>该种族 BodyDef 是否定义并挂载了指定 BodyPartDef（无论当前是否缺失）。</summary>
+    public static bool HasBodyPartDefInRace(this Pawn pawn, BodyPartDef def)
+    {
+        if (def == null) return false;
+        var all = pawn?.RaceProps?.body?.AllParts;
+        if (all == null) return false;
+        for (int i = 0; i < all.Count; i++)
+        {
+            if (all[i]?.def == def) return true;
+        }
+        return false;
+    }
+
+    /// <summary>指定侧真实乳头叶节点是否被毁/缺失（仅当种族 BodyDef 含该节点时才判缺失）。</summary>
+    public static bool IsNippleSideMissing(this Pawn pawn, bool isLeft)
+    {
+        if (pawn?.health?.hediffSet == null) return false;
+        BodyPartDef targetDef = isLeft ? MilkCumDefOf.MilkCum_LeftNipple : MilkCumDefOf.MilkCum_RightNipple;
+        if (targetDef == null) return false;
+        var all = pawn.RaceProps?.body?.AllParts;
+        if (all == null) return false;
+        BodyPartRecord record = null;
+        for (int i = 0; i < all.Count; i++)
+        {
+            if (all[i]?.def == targetDef)
+            {
+                record = all[i];
+                break;
+            }
+        }
+        if (record == null) return false;
+        return pawn.health.hediffSet.PartIsMissing(record);
+    }
+
+    /// <summary>是否至少有一侧未缺失的真实乳头；无真实乳叶节点种族回退 HasAnyIntactBreast()。</summary>
+    public static bool HasAnyIntactNipple(this Pawn pawn)
+    {
+        if (pawn?.health?.hediffSet == null) return false;
+        if (pawn.HasRealBreastLeafParts())
+            return !pawn.IsNippleSideMissing(isLeft: true) || !pawn.IsNippleSideMissing(isLeft: false);
+        return pawn.HasAnyIntactBreast();
+    }
+
     /// <summary>是否至少有一侧未缺失的真实乳房；无真实叶节点种族沿用 RJW GetBreastList().Count &gt; 0。</summary>
     public static bool HasAnyIntactBreast(this Pawn pawn)
     {

@@ -15,14 +15,45 @@ namespace MilkCum.Milk.Comps;
 
 public partial class CompMilkCumMilkable : CompMilkable
 {
+    const float MissingNippleManualReliefScale = 0.25f;
     static readonly List<BreastPoolEntry> GatherYieldPoolScratch = new(8);
 
-    /// <summary>合计池当量是否达到工单可挤阈值（与 <see cref="ActiveAndFull"/> 同口径）。</summary>
+    bool CanDrainSideOutlet(BreastPoolEntry entry, DrainSideOptions opts)
+    {
+        if (Pawn == null || !Pawn.HasRealBreastLeafParts()) return true;
+        if (!Pawn.IsNippleSideMissing(entry.IsLeft)) return true;
+        return opts.AllowMissingNippleManualRelief;
+    }
+
+    float ComputeSideDrainLimit(BreastPoolEntry entry, float rawTake, DrainSideOptions opts)
+    {
+        if (rawTake <= 0f || Pawn == null || !Pawn.HasRealBreastLeafParts()) return rawTake;
+        if (opts.AllowMissingNippleManualRelief && Pawn.IsNippleSideMissing(entry.IsLeft))
+            return rawTake * MissingNippleManualReliefScale;
+        return rawTake;
+    }
+
+    /// <summary>合计池当量是否达到工单可挤阈值（与 <see cref="ActiveAndFull"/> 同口径；真乳头缺失侧不计入）。</summary>
     public bool IsMilkReadyToGather()
     {
         float maxF = Mathf.Max(0f, maxFullness);
         if (maxF < 1E-4f) return false;
-        float cur = TotalPoolEquivalent();
+        float cur;
+        if (Pawn != null && Pawn.HasRealBreastLeafParts())
+        {
+            if (!Pawn.HasAnyIntactNipple()) return false;
+            var entries = OpBreastPoolEntries();
+            cur = 0f;
+            for (int i = 0; i < entries.Count; i++)
+            {
+                if (!Pawn.IsNippleSideMissing(entries[i].IsLeft))
+                    cur += GetFullnessForKey(entries[i].Key);
+            }
+        }
+        else
+        {
+            cur = TotalPoolEquivalent();
+        }
         float minG = PoolModelConstants.MinGatherablePool;
         if (cur < minG) return false;
 
@@ -165,9 +196,9 @@ public partial class CompMilkCumMilkable : CompMilkable
             {
                 if (remaining <= 0f) break;
                 var e = entries[order[oi]];
-                if (string.IsNullOrEmpty(e.Key)) continue;
+                if (string.IsNullOrEmpty(e.Key) || !CanDrainSideOutlet(e, sideOptions)) continue;
                 float f = GetFullnessForKey(e.Key);
-                float take = Mathf.Min(remaining, f);
+                float take = ComputeSideDrainLimit(e, Mathf.Min(remaining, f), sideOptions);
                 if (take > 0f)
                 {
                     breastFullness[e.Key] = Mathf.Max(0f, f - take);
@@ -213,6 +244,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         {
             BreastPoolEntry e = entries[i];
             if (string.IsNullOrEmpty(e.Key)) continue;
+            if (Pawn.HasRealBreastLeafParts() && Pawn.IsNippleSideMissing(e.IsLeft)) continue;
             if (onlyKeys != null && onlyKeys.Count > 0 && !onlyKeys.Contains(e.Key)) continue;
             float cur = GetFullnessForKey(e.Key);
             float baseCap = e.Capacity * adaptMult;
@@ -299,36 +331,42 @@ public partial class CompMilkCumMilkable : CompMilkable
             }
             bool drainLeftFirst = BreastDrainMath.PreferLeftFirst(
                 leftF, rightF, sideOptions.SidePreference, leftInf, rightInf, sideOptions.PreferHealthy, forceLeft);
-            string firstKey = drainLeftFirst ? leftE.Key : rightE.Key;
-            string secondKey = drainLeftFirst ? rightE.Key : leftE.Key;
+            BreastPoolEntry firstE = drainLeftFirst ? leftE : rightE;
+            BreastPoolEntry secondE = drainLeftFirst ? rightE : leftE;
             float firstF = drainLeftFirst ? leftF : rightF;
             float secondF = drainLeftFirst ? rightF : leftF;
-            float take1 = Mathf.Min(remaining, firstF);
-            if (take1 > 0f)
+            if (CanDrainSideOutlet(firstE, sideOptions))
             {
-                breastFullness[firstKey] = Mathf.Max(0f, firstF - take1);
-                RecordDrain(firstKey, take1, drainedKeys, drainedAmounts);
-                qualityKeysThisDrain?.Add(firstKey);
-                if (recordSessionDrain) RecordSessionDrain(firstKey, take1);
-                remaining -= take1;
+                float take1 = ComputeSideDrainLimit(firstE, Mathf.Min(remaining, firstF), sideOptions);
+                if (take1 > 0f)
+                {
+                    breastFullness[firstE.Key] = Mathf.Max(0f, firstF - take1);
+                    RecordDrain(firstE.Key, take1, drainedKeys, drainedAmounts);
+                    qualityKeysThisDrain?.Add(firstE.Key);
+                    if (recordSessionDrain) RecordSessionDrain(firstE.Key, take1);
+                    remaining -= take1;
+                }
             }
-            if (remaining > 0f && secondF > 0f)
+            if (remaining > 0f && secondF > 0f && CanDrainSideOutlet(secondE, sideOptions))
             {
-                float take2 = Mathf.Min(remaining, secondF);
-                breastFullness[secondKey] = Mathf.Max(0f, secondF - take2);
-                RecordDrain(secondKey, take2, drainedKeys, drainedAmounts);
-                qualityKeysThisDrain?.Add(secondKey);
-                if (recordSessionDrain) RecordSessionDrain(secondKey, take2);
-                remaining -= take2;
+                float take2 = ComputeSideDrainLimit(secondE, Mathf.Min(remaining, secondF), sideOptions);
+                if (take2 > 0f)
+                {
+                    breastFullness[secondE.Key] = Mathf.Max(0f, secondF - take2);
+                    RecordDrain(secondE.Key, take2, drainedKeys, drainedAmounts);
+                    qualityKeysThisDrain?.Add(secondE.Key);
+                    if (recordSessionDrain) RecordSessionDrain(secondE.Key, take2);
+                    remaining -= take2;
+                }
             }
             return remaining;
         }
         for (int i = 0; i < list.Count; i++)
         {
             var e = list[i];
-            if (remaining <= 0f || string.IsNullOrEmpty(e.Key)) continue;
+            if (remaining <= 0f || string.IsNullOrEmpty(e.Key) || !CanDrainSideOutlet(e, sideOptions)) continue;
             float f = GetFullnessForKey(e.Key);
-            float take = Mathf.Min(remaining, f);
+            float take = ComputeSideDrainLimit(e, Mathf.Min(remaining, f), sideOptions);
             if (take > 0f)
             {
                 breastFullness[e.Key] = Mathf.Max(0f, f - take);
@@ -402,11 +440,27 @@ public partial class CompMilkCumMilkable : CompMilkable
         Dictionary<string, float> drainedAmounts,
         bool countAsEmptying,
         bool recordSessionDrain,
-        DrainSideOptions _)
+        DrainSideOptions sideOptions)
     {
         float fullnessBefore = Fullness;
+        var entries = OpBreastPoolEntries();
+        BreastPoolEntry targetEntry = default;
+        bool hasEntry = false;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            if (entries[i].Key == sideKey)
+            {
+                targetEntry = entries[i];
+                hasEntry = true;
+                break;
+            }
+        }
+        if (hasEntry && !CanDrainSideOutlet(targetEntry, sideOptions))
+            return 0f;
         float f = GetFullnessForKey(sideKey);
-        float take = Mathf.Min(amount, f);
+        float take = hasEntry
+            ? ComputeSideDrainLimit(targetEntry, Mathf.Min(amount, f), sideOptions)
+            : Mathf.Min(amount, f);
         DrainQualityKeysScratch.Clear();
         bool recordSession = countAsEmptying || recordSessionDrain;
         if (take > 0f)
@@ -458,7 +512,7 @@ public partial class CompMilkCumMilkable : CompMilkable
         for (int oi = 0; oi < order.Length; oi++)
         {
             var e = entries[order[oi]];
-            if (string.IsNullOrEmpty(e.Key)) continue;
+            if (string.IsNullOrEmpty(e.Key) || !CanDrainSideOutlet(e, sideOptions)) continue;
             float cap = e.Capacity * adaptMult;
             if (cap <= 0f) continue;
             float f = GetFullnessForKey(e.Key);
@@ -526,25 +580,30 @@ public partial class CompMilkCumMilkable : CompMilkable
             bool drainLeftFirst = BreastDrainMath.PreferLeftFirst(
                 leftF, rightF, sideOptions.SidePreference, leftInf, rightInf, sideOptions.PreferHealthy, forceLeft);
             BreastPoolEntry chosen = drainLeftFirst ? leftE : rightE;
-            sideKey = chosen.Key;
-            fullness = drainLeftFirst ? leftF : rightF;
-            if (sideOptions.SingleSideOnly && fullness <= DualMilkStoreMath.Epsilon)
+            BreastPoolEntry alt = drainLeftFirst ? rightE : leftE;
+            float chosenF = drainLeftFirst ? leftF : rightF;
+            float altF = drainLeftFirst ? rightF : leftF;
+            bool chosenOk = CanDrainSideOutlet(chosen, sideOptions);
+            bool altOk = CanDrainSideOutlet(alt, sideOptions);
+            if (!chosenOk && !altOk) return false;
+            if (!chosenOk && altOk)
             {
-                BreastPoolEntry alt = drainLeftFirst ? rightE : leftE;
-                float altF = drainLeftFirst ? rightF : leftF;
-                if (altF > fullness)
-                {
-                    chosen = alt;
-                    sideKey = alt.Key;
-                    fullness = altF;
-                }
+                chosen = alt;
+                chosenF = altF;
             }
+            else if (chosenOk && altOk && sideOptions.SingleSideOnly && chosenF <= DualMilkStoreMath.Epsilon && altF > chosenF)
+            {
+                chosen = alt;
+                chosenF = altF;
+            }
+            sideKey = chosen.Key;
+            fullness = chosenF;
             sideCapacity = chosen.Capacity * adaptMult;
             return !string.IsNullOrEmpty(sideKey) && sideCapacity > 0f;
         }
 
         var e0 = list[0];
-        if (string.IsNullOrEmpty(e0.Key)) return false;
+        if (string.IsNullOrEmpty(e0.Key) || !CanDrainSideOutlet(e0, sideOptions)) return false;
         sideKey = e0.Key;
         fullness = GetFullnessForKey(sideKey);
         sideCapacity = e0.Capacity * adaptMult;
