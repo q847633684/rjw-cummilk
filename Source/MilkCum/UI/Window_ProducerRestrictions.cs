@@ -92,6 +92,34 @@ public partial class Window_ProducerRestrictions : Window
 
     public static void ClearTransientCaches() { }
 
+    /// <summary>打开或复用指定角色的乳井控制台并直接聚焦到目标部位页签。</summary>
+    public static void OpenFocused(Pawn target, FluidAccessPartFocus targetFocus, Pawn operatorPawn = null)
+    {
+        if (target == null || target.Destroyed || Find.WindowStack == null) return;
+        IList<Window> windows = Find.WindowStack.Windows;
+        if (windows != null)
+        {
+            for (int i = 0; i < windows.Count; i++)
+            {
+                if (windows[i] is Window_ProducerRestrictions w && w.producer == target)
+                {
+                    w.focus = targetFocus;
+                    w.activeTab = WindowMainTab.Control;
+                    if (operatorPawn != null) w.actor = operatorPawn;
+                    w.snapDirty = true;
+                    return;
+                }
+            }
+        }
+        var created = new Window_ProducerRestrictions(target, operatorPawn)
+        {
+            focus = targetFocus,
+            activeTab = WindowMainTab.Control,
+            snapDirty = true
+        };
+        Find.WindowStack.Add(created);
+    }
+
     void InvalidateRows()
     {
         cachedRows = null;

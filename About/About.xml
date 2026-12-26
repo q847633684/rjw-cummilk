@@ -56,6 +56,10 @@
     <li>rjw.sexperience.ideology</li>
     <li>Nekonomicon.Latex</li>
     <li>rjw.shiny.expansion</li>
+    <!-- Gonadz Reloaded 先向 Pelvis 写入 ReproductiveOrgans，本模组后加载以 PatchOperationConditional 无冲突追加 MilkCum_Bladder -->
+    <li>RJW.GonadzReloaded</li>
+    <li>Andromeda.NiceHealthTab</li>
+    <li>zoc2k.nicehealthtab.rjwgenitalia</li>
   </loadAfter>
   <loadBefore>
     <!-- Fluids 会按 vegapnk.cumpilation 加载其补丁，而空壳又排在本模之后。本模若再排到 Fluids 之后会形成循环。 -->
@@ -84,9 +88,8 @@
     <li>kcd.piercings</li>
     <!-- S16 内裤/内衣层已内置（Integrations/S16）；与 Euclidean.s16.core 勿同开 -->
     <li>Euclidean.s16.core</li>
-    <!-- 04 真实腔室 + 精细生殖解剖树（AnatomyNodeDef）已内置；与下列生殖器官扩展互斥 -->
+    <!-- 04 真实腔室 + 精细生殖解剖树（AnatomyNodeDef）已内置；与旧生殖器官扩展互斥（RJW.GonadzReloaded 已改为软桥共存） -->
     <li>teheeitsme525.rjwgenderorgansmod</li>
-    <li>RJW.GonadzReloaded</li>
   </incompatibleWith>
   <description>
 MilkCum (TianTian.MilkCum) — RimWorld 1.7 lactation, semen/girl-cum fluid ecosystem (Cumpilation merged), living latex assimilation, hololock access control, Bio-Taiji living resonance, and sibling origin bonds. Requires Harmony, Biotech, and RJW.

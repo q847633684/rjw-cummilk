@@ -835,6 +835,38 @@
     <MilkCum.NhtGirl>girl-cum {0}</MilkCum.NhtGirl>
     <MilkCum.NhtFill>breast fill {0}</MilkCum.NhtFill>
     <MilkCum.NhtPump>breast pump on</MilkCum.NhtPump>
+  <MilkCum.NhtOpenControlBtn>MilkCum</MilkCum.NhtOpenControlBtn>
+  <MilkCum.NhtMenuOpenOverview>Open MilkCum overview &amp; whitelist...</MilkCum.NhtMenuOpenOverview>
+  <MilkCum.NhtMenuOpenBreasts>Open breast access</MilkCum.NhtMenuOpenBreasts>
+  <MilkCum.NhtMenuCloseBreasts>Close breast access</MilkCum.NhtMenuCloseBreasts>
+  <MilkCum.NhtMenuCycleBreastPump>Cycle built-in breast pump → {0}</MilkCum.NhtMenuCycleBreastPump>
+  <MilkCum.NhtMenuOpenPanelBreasts>Open MilkCum console (Breasts)</MilkCum.NhtMenuOpenPanelBreasts>
+  <MilkCum.NhtMenuOpenUrethra>Open urethra access</MilkCum.NhtMenuOpenUrethra>
+  <MilkCum.NhtMenuCloseUrethra>Close urethra access</MilkCum.NhtMenuCloseUrethra>
+  <MilkCum.NhtMenuCatheterOpen>Open catheter valve</MilkCum.NhtMenuCatheterOpen>
+  <MilkCum.NhtMenuCatheterClose>Close catheter valve</MilkCum.NhtMenuCatheterClose>
+  <MilkCum.NhtMenuCatheterHang>Switch sterile bag hang → {0}</MilkCum.NhtMenuCatheterHang>
+  <MilkCum.NhtMenuOpenPanelBladder>Open MilkCum console (Bladder)</MilkCum.NhtMenuOpenPanelBladder>
+  <MilkCum.NhtMenuOpenGenitals>Open genital access</MilkCum.NhtMenuOpenGenitals>
+  <MilkCum.NhtMenuCloseGenitals>Close genital access</MilkCum.NhtMenuCloseGenitals>
+  <MilkCum.NhtMenuCycleGenitalPump>Cycle built-in genital pump → {0}</MilkCum.NhtMenuCycleGenitalPump>
+  <MilkCum.NhtMenuOpenPanelGenitals>Open MilkCum console (Genitals)</MilkCum.NhtMenuOpenPanelGenitals>
+  <MilkCum.NhtMenuOpenAnus>Open anal access</MilkCum.NhtMenuOpenAnus>
+  <MilkCum.NhtMenuCloseAnus>Close anal access</MilkCum.NhtMenuCloseAnus>
+  <MilkCum.NhtMenuOpenPanelAnus>Open MilkCum console (Rectum)</MilkCum.NhtMenuOpenPanelAnus>
+  <MilkCum.NhtMenuOpenMouth>Open mouth access</MilkCum.NhtMenuOpenMouth>
+  <MilkCum.NhtMenuCloseMouth>Close mouth access</MilkCum.NhtMenuCloseMouth>
+  <MilkCum.NhtMenuOpenPanelHead>Open MilkCum console (Head/Mouth)</MilkCum.NhtMenuOpenPanelHead>
+  <MilkCum.NhtPumpModeOff>Off</MilkCum.NhtPumpModeOff>
+  <MilkCum.NhtPumpModeGentle>Gentle</MilkCum.NhtPumpModeGentle>
+  <MilkCum.NhtPumpModeForce>Force</MilkCum.NhtPumpModeForce>
+  <MilkCum.NhtTipMissing>missing</MilkCum.NhtTipMissing>
+  <MilkCum.NhtTipNippleMissing>nipple missing</MilkCum.NhtTipNippleMissing>
+  <MilkCum.NhtTipMastitis>mastitis</MilkCum.NhtTipMastitis>
+  <MilkCum.NhtTipLocked>locked</MilkCum.NhtTipLocked>
+  <MilkCum.NhtTipBlocked>blocked</MilkCum.NhtTipBlocked>
+  <MilkCum.NhtTipMouth>Mouth</MilkCum.NhtTipMouth>
+  <MilkCum.NhtTipRightClick>Right-click for quick controls</MilkCum.NhtTipRightClick>
     <MilkCum.TipParity>Completed births (lactation): {0}</MilkCum.TipParity>
     <MilkCum.AbsorbFill>Pad soaked {0} / {1}</MilkCum.AbsorbFill>
     <MilkCum.AbsorbSwapPad>Swap nursing pads</MilkCum.AbsorbSwapPad>

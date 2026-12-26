@@ -1660,7 +1660,7 @@ public sealed class FluidAccessSnapshot
         return a + " · " + b;
     }
 
-    static Color FluidColor(InfusedFluidKind kind, Pawn source = null)
+    internal static Color FluidColor(InfusedFluidKind kind, Pawn source = null)
     {
         Color fallback = kind switch
         {

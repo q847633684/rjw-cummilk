@@ -49,6 +49,8 @@ public class Comp_PawnAnatomy : ThingComp
     public const string NodeHymen = "MilkCum_Node_Hymen";
     public const string NodeLeftTestis = "MilkCum_Node_LeftTestis";
     public const string NodeRightTestis = "MilkCum_Node_RightTestis";
+    public const string NodeLeftOvary = "MilkCum_Node_LeftOvary";
+    public const string NodeRightOvary = "MilkCum_Node_RightOvary";
     public const string NodeUrethraMale = "MilkCum_Node_UrethraMale";
     public const string NodeUrethraFemale = "MilkCum_Node_UrethraFemale";
 
@@ -200,6 +202,7 @@ public class Comp_PawnAnatomy : ThingComp
                 nodes.RemoveAt(i);
         }
         SyncHymenFromExternal();
+        SyncGonadsFromExternal();
     }
 
     int FindNodeIndex(int parentLoadId, string defName)
@@ -272,6 +275,31 @@ public class Comp_PawnAnatomy : ThingComp
             var n = nodes[i];
             if (n != null && n.nodeDefName == NodeHymen)
                 n.intact = extIntact.Value;
+        }
+    }
+
+    public void SyncGonadsFromExternal()
+    {
+        if (nodes == null || Pawn == null) return;
+        if (GonadzCompat.TryGetTestisIntactStates(Pawn, out bool lt, out bool rt))
+        {
+            for (int i = 0; i < nodes.Count; i++)
+            {
+                var n = nodes[i];
+                if (n == null) continue;
+                if (n.nodeDefName == NodeLeftTestis) n.intact = lt;
+                else if (n.nodeDefName == NodeRightTestis) n.intact = rt;
+            }
+        }
+        if (GonadzCompat.TryGetOvaryIntactStates(Pawn, out bool lo, out bool ro))
+        {
+            for (int i = 0; i < nodes.Count; i++)
+            {
+                var n = nodes[i];
+                if (n == null) continue;
+                if (n.nodeDefName == NodeLeftOvary) n.intact = lo;
+                else if (n.nodeDefName == NodeRightOvary) n.intact = ro;
+            }
         }
     }
 

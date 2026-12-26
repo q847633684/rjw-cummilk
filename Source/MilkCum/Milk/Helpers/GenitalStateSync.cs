@@ -3,6 +3,7 @@ using System.Text;
 using Cumpilation;
 using Cumpilation.Cumflation;
 using HarmonyLib;
+using MilkCum.Compat;
 using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Data;
@@ -174,6 +175,8 @@ public static class GenitalStateSync
     {
         if (pawn?.health?.hediffSet == null) return 0f;
         if (IsVasectomized(pawn)) return 0f;
+        if (GonadzCompat.IsNeutered(pawn)) return 0f;
+        if (GonadzCompat.IsActive && GonadzCompat.GetOrganFertilityFactor(pawn, asFather: true) <= 0.001f) return 0f;
 
         bool fertile = false;
         try { fertile = Genital_Helper.has_penis_fertile(pawn); }
