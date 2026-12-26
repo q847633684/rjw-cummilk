@@ -13,8 +13,7 @@ public class HediffComp_TwinBond : HediffComp
         if (!SiblingBondUtility.TryGetAdultSiblingPartner(p, out Pawn partner) || partner == null || partner.Dead || !partner.Spawned) return;
         if (!SiblingBondEnvironmentHelper.SameRoom(p, partner)) return;
 
-        float kinWeight = p.relations?.DirectRelationExists(PawnRelationDefOf.Sibling, partner) == true ? 1.0f
-            : (p.relations?.DirectRelationExists(PawnRelationDefOf.HalfSibling, partner) == true ? 0.65f : 0.35f);
+        float kinWeight = ResolveKinWeight(p, partner);
 
         // 13.6 #1：痛感分担（深度共感开关开启时）
         if (SiblingBondState.DeepEmpathyEnabled(p, partner))
@@ -46,6 +45,26 @@ public class HediffComp_TwinBond : HediffComp
                 }
             }
         }
+    }
+
+    static float ResolveKinWeight(Pawn a, Pawn b)
+    {
+        if (a == null || b == null) return 0.35f;
+        Pawn momA = a.GetMother();
+        Pawn momB = b.GetMother();
+        Pawn dadA = a.GetFather();
+        Pawn dadB = b.GetFather();
+        bool sameMom = momA != null && momA == momB;
+        bool sameDad = dadA != null && dadA == dadB;
+        if (sameMom && sameDad) return 1.0f;
+        if (a.relations?.DirectRelationExists(PawnRelationDefOf.Sibling, b) == true
+            || b.relations?.DirectRelationExists(PawnRelationDefOf.Sibling, a) == true)
+            return 1.0f;
+        if (sameMom || sameDad) return 0.65f;
+        if (a.relations?.DirectRelationExists(PawnRelationDefOf.HalfSibling, b) == true
+            || b.relations?.DirectRelationExists(PawnRelationDefOf.HalfSibling, a) == true)
+            return 0.65f;
+        return 0.35f;
     }
 }
 
