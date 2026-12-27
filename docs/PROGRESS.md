@@ -27,6 +27,15 @@
 
 无（0 项；静态核验，未经游戏内验证）。
 
+### 月经系统深度联动（X-Ray 动图与数据全对齐）代码待办
+
+- [ ] **排卵 / 受精 3 帧动画 / 分裂 / 着床序列帧播放器与卵巢 3 态切换**（接入 `MenstruationCompat` 状态与 `Overlays/` / `Assets/XRayV2/` 动图）。
+- [ ] **人类孕期动态增强与多胎视觉**：胎动/胎心搏动呼吸微动、临产宫缩入盆切换；对接 `Hediff_MultiplePregnancy` 多胎（2–5 胎）视觉及逐胎物种/生父侧栏展示。
+- [ ] **经期出血子宫壁动效与虫卵寄生多阶段渐进填充渲染**（大卵 3 档 / 小卵 5 档 / 塞满 5 档）。
+- [ ] **异种/动物/机械/植物/史莱姆胎儿软桥**：装有 `rjw_menstruation` / `rjw-menstruation-resources` 时自动回退复用对方 `Fetus/*` 或走 `XRayOverlayDef`。
+- [ ] **侧栏补齐 Menstruation 信息项**：生育次数统计（人/兽/卵）、`OvulationChance`/`ImplantChance` 条、性频率/易损度可选展示。
+- [ ] **乳房孕期乳晕/乳头变化与仿生胸/多乳头切面切换钩子**。
+
 ### 风格问题 / 值得改进
 
 - [x] **P3-1 `OnGUI` 贴图逐帧查找缓存**：`Source/MilkCum/Compat/NiceHealthTabDollOverlay.cs:865-895` — 已为 `DrawNursingPad` / `DrawPump` 增设静态路径字典缓存（`SouthTexCache`、`WetPathCache`）并接入 `EmTransientCache.ClearAll()`（切档清空）。

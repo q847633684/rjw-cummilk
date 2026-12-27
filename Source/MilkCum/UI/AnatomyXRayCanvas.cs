@@ -1521,7 +1521,7 @@ internal static class AnatomyXRayCanvas
         else
         {
             // 男性结扎夹（精确定位输精管中段）
-            if (GenitalStateSync.IsVasectomized(pawn))
+            if (GenitalStateSync.IsVasectomized(pawn) && AnatomyXRayTextures.ClampRing != null)
             {
                 Vector2 vc = Pt(imgRect, 0.335f, 0.565f);
                 GUI.color = Color.white;
@@ -1622,7 +1622,7 @@ internal static class AnatomyXRayCanvas
             float vac = pumpAutoActive ? (1f + 0.03f * Mathf.Sin(t * 5.8f)) : 1f;
             if (vac != 1f) sleeveRect = sleeveRect.ExpandedBy(sleeveRect.height * (vac - 1f) * 0.4f);
             GUI.color = pumpAutoActive ? new Color(0.84f, 0.96f, 1.00f, 0.96f) : new Color(0.76f, 0.86f, 0.94f, 0.68f);
-            Texture2D sTex = AnatomyXRayTextures.DeviceCumPumpSleeve ?? AnatomyXRayTextures.DeviceGenitalPumpCup;
+            Texture2D sTex = AnatomyXRayTextures.DeviceCumPumpSleeve;
             if (sTex != null) GUI.DrawTexture(sleeveRect, sTex);
             if (pumpAutoActive)
                 DrawVibRipple(Pt(imgRect, 0.285f, 0.640f), t * 0.8f, new Color(0.45f, 0.88f, 1.00f, 0.48f));
@@ -1633,7 +1633,7 @@ internal static class AnatomyXRayCanvas
             Vector2 vp = Pt(imgRect, 0.502f + cupShiftU, 0.785f);
             float cw = imgRect.width * 0.115f, ch = imgRect.height * 0.135f;
             float vac = pumpAutoActive ? (1f + 0.04f * Mathf.Sin(t * 5.6f)) : 1f;
-            Texture2D vTex = AnatomyXRayTextures.DeviceVaginaPumpCup ?? AnatomyXRayTextures.DeviceGenitalPumpCup;
+            Texture2D vTex = AnatomyXRayTextures.DeviceVaginaPumpCup;
             Color col = pumpAutoActive ? new Color(0.84f, 0.96f, 1.00f, 0.96f) : new Color(0.76f, 0.86f, 0.94f, 0.68f);
             DrawRotatedTexture(new Rect(vp.x - cw * 0.5f * vac, vp.y - ch * 0.5f * vac, cw * vac, ch * vac), vp, 15f, vTex, col);
             if (pumpAutoActive)

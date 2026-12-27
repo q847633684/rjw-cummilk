@@ -896,6 +896,14 @@ static class NiceHealthTabDollOverlay
                 GUI.color = Color.white;
                 GUI.DrawTexture(rect, AnatomyXRayTextures.TaijiMedallion);
             }
+            else
+            {
+                UiFlowLayout.DrawBox(rect, AnatomyXRayTextures.ColCardBg, glowCol);
+                Text.Font = GameFont.Small;
+                Text.Anchor = TextAnchor.MiddleCenter;
+                GUI.color = glowCol;
+                Widgets.Label(rect, "☯");
+            }
         }
         finally
         {

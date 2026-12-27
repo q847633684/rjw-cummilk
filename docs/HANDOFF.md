@@ -15,6 +15,16 @@
 
 ## 最近交接
 
+## [2026-12-28 00:22] Antigravity | Domain: UI 与 X-Ray / 本地化与工具 | Base: a6ef254c -> WIP（未提交）
+- **完成内容**：
+  1. **移除 12 个 Overlay 与废弃 `Doll*` 的 C# 程序画兜底**：`AnatomyXRayTextures.cs` 中 12 个 Overlay（`Overlay_*` / `UI_TaijiMedallion`）改为仅读真实 PNG（缺图保持 `null`）；删除 `PlugSilhouette`、`DeviceGenitalPumpCup`、11 个 `Doll*` 属性及 23 个对应 `Build*` 死方法；`AnatomyXRayCanvas.cs` 补齐 `ClampRing` 空判并去掉 `DeviceGenitalPumpCup` 回退；`NiceHealthTabDollOverlay.cs` 太极按钮在缺图时临时显示 `☯` 框。
+  2. **裁制正向双乳缩略图入包**：从 `协同工作/RawXRay/正面双侧G罩杯解刨图.jpeg` 去白底羽化裁成 256×256 透明 RGBA PNG → `Textures/UI/XRay/UI_Thumb_BreastsFront.png`（已目视确认居中无白边）。
+  3. **更新美术与代码待办**：在 `docs/ART_BACKLOG.md` 补全 X-Ray 主图缺失（4 项）、Overlays 缺失（16 项：4 空缺 + 12 去程序画待补）及对照本地 `rjw_menstruation` 1.7 的全功能动图/可视化美术清单（6 大类）；在 `docs/PROGRESS.md` 新增月经系统深度联动代码待办（6 项）。
+- **改动文件**：`Source/MilkCum/UI/{AnatomyXRayTextures,AnatomyXRayCanvas}.cs`、`Source/MilkCum/Compat/NiceHealthTabDollOverlay.cs`、`Textures/UI/XRay/UI_Thumb_BreastsFront.png`、`docs/{ART_BACKLOG,PROGRESS,HANDOFF}.md`。
+- **验证证据**：`dotnet build Source/MilkCum.sln -c 1.7 -m:1` **0 警告 0 错误**；`PrePushCheck.ps1` 见最终输出。
+- **遗留 / 交给下一棒**：按 `docs/ART_BACKLOG.md` 补图及按 `docs/PROGRESS.md` 推进月经动图联动代码；待用户决定是否提交/推送。
+- **待实机验证**：NHT 右下角 `UI_Thumb_BreastsFront.png` 显示效果、太极微章缺图占位框、Overlay 缺图时不绘制简笔画。
+
 ## [2026-12-28 00:05] Antigravity | Domain: UI 与 X-Ray / 部位与权限 / 本地化 | Base: a6ef254c -> WIP（未提交）
 - **完成内容**（按用户确认的模拟定案落地交互重构 + 修复编译残留）：
   1. **清理 `AnatomyXRayTextures.cs` 残留死方法**：删除已废弃的 6 个未引用方法（`BuildDetailIUD`、`BuildDetailOvum`、`BuildDetailEgg`、`BuildExoticPenis`、`BuildExoticVulva`、`BuildBionicBreastCurve`）；同时修复 `AnatomyXRayCanvas.cs` 中 `mSnap` 作用域与 `MenstruationCompat.cs` 中 `UnifiedBodyPort` 命名空间。
@@ -38,20 +48,3 @@
 - **验证证据**：见本轮 `Scripts/PrePushCheck.ps1` 运行输出。
 - **遗留 / 交给下一棒**：待用户进游戏核对 6 项实机效果并决定是否提交/推送。
 - **待实机验证**：见 `docs/QA_CHECKLIST.md`（NHT 右侧双按钮位置、对方 3 面板已清、无液位条、X-Ray 右键操控、Menstruation 深度联动）。
-
-## [2026-12-27 22:35] Antigravity | Domain: UI 与 X-Ray / 外部兼容 / 纯计算 | Base: a6ef254c -> WIP（未提交）
-- **完成内容**：
-  - **全部 9 项进阶补齐**（在 NHT 10 修 + 第一/二批 + X-Ray 扩展架构之上继续叠加）：
-    1. X-Ray 2.0 补画肛塞/阴道塞/肛门震动棒/吸精吸阴泵，接通 `HasWornVaginalDilator` 与肛交状态切换（`sexState.IsAnal`）。
-    2. 接通 `XRayOverlaySlot.PelvisBase` 槽位（支持整张骨盆底图替换与叠加）。
-    3. 新增 `XRayRaceThemeDef`（`mucosaTint` / `dollSkinTint` / `dollNippleTint` / `dollOrganTint` / `preferredGenitalStyle`），并在 `XRayOverlayRegistry` 提供缓存索引 `ResolveRaceTheme`。
-    4. NHT 纸娃娃外层支持多对乳房基因（最多 3 对纵向排布）。
-    5. 扩展 `MenstruationCompat.MenstruationVisualSnapshot`（`StageProgress01`/`CurStageTicks`/`CurStageIntervalTicks`/`IsDangerDay`/`IsEggFertilizing`/`EggFertilizedTime`/`NumOfEggs`），并在 X-Ray 侧边栏绘制 4 段月经周期进度条、实时游标、Tooltip 与易孕/受精/活精胶囊。
-    6. X-Ray 2.0 支持人类孕期（按孕周扩张 `F_Womb1..F_All3Belly` + 羊水光学层 `Amniotic` + 腔内动态胎儿与胎心搏动，右上角支持 `切面`/`2.0` 互切）。
-    7. 乳腺 X-Ray 2.0 光学合成上线（`XRayV2Renderer.RenderMammary` + `Hindmilk`/`Foremilk` Beer-Lambert 分层，支持 `Assets/XRayV2/Mammary/` 专图及现有 10 档镂空 PNG 自动转换）。
-    8. 新增 11 款异形生殖器/仿生乳房独立纸娃娃轮廓（`Bionic`/`Canine`/`Equine`/`Demon`/`Slime`/`Insect`，支持 `ContentFinder` 同名覆盖）并接入 `NiceHealthTabDollOverlay`。
-    9. 接入 NHT **左键部位筛选联动**（反射挂接 `NiceHealthTab.DollWidget.get_HoverFilterPart`，左键高亮并过滤右侧对应部位，左上提供 `×` 清除按钮；同步加入 `HarmonyPatchSelfCheck`）。
-- **改动文件**：`Source/MilkCum/Milk/Data/{XRayOverlayMatchMath,XRayV2OpticalMath}.cs`、`Source/MilkCum/Milk/Defs/XRayRaceThemeDef.cs`、`Source/MilkCum/Compat/{MenstruationCompat,NiceHealthTabDollOverlay}.cs`、`Source/MilkCum/Milk/HarmonyPatches/HarmonyPatchSelfCheck.cs`、`Source/MilkCum/UI/{XRayOverlayRegistry,AnatomyXRayTextures,XRayV2Renderer,AnatomyXRayCanvas}.cs`、`Source/MilkCum.Tests/{XRayOverlayMatchMathTests,XRayV2OpticalMathTests}.cs`、`Defs/XRayOverlayDefs/XRayOverlays_Core.xml`、`docs/{HANDOFF,reference/mod-compat}.md`。
-- **验证证据**：见本轮 `Scripts/PrePushCheck.ps1` 运行输出。
-- **遗留 / 交给下一棒**：`docs/PROGRESS.md` 无活跃代码待办；仅余美术挂起项（`docs/ART_BACKLOG.md`）、RJW 1.7 真 DLL 验证与实机验收（`docs/QA_CHECKLIST.md`）。待用户确认是否提交/推送。
-- **待实机验证**：见 `docs/QA_CHECKLIST.md`（重点抽查 NHT 左键筛选、多对乳房、异形轮廓、乳腺 2.0、孕期 2.0/切面切换与月经周期条）。
