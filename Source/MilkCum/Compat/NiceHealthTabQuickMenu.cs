@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using MilkCum.Core;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Data;
 using MilkCum.Milk.Fluids;
@@ -21,6 +22,80 @@ namespace MilkCum.Compat;
 /// </summary>
 internal static class NiceHealthTabQuickMenu
 {
+    static readonly Dictionary<int, int> _actorOverrideByTargetId = new(16);
+
+    internal static void ClearTransientCaches() => _actorOverrideByTargetId.Clear();
+
+    static Pawn ResolveActor(Pawn target, Pawn explicitActor = null)
+    {
+        if (target == null) return null;
+        if (explicitActor != null && !explicitActor.Dead && !explicitActor.Destroyed)
+        {
+            _actorOverrideByTargetId[target.thingIDNumber] = explicitActor.thingIDNumber;
+            return explicitActor;
+        }
+        if (_actorOverrideByTargetId.TryGetValue(target.thingIDNumber, out int savedId))
+        {
+            if (target.thingIDNumber == savedId) return target;
+            Map map = target.MapHeld ?? Find.CurrentMap;
+            var colonists = map?.mapPawns?.FreeColonists;
+            if (colonists != null)
+            {
+                for (int i = 0; i < colonists.Count; i++)
+                {
+                    Pawn c = colonists[i];
+                    if (c != null && !c.Dead && !c.Destroyed && c.thingIDNumber == savedId)
+                        return c;
+                }
+            }
+            _actorOverrideByTargetId.Remove(target.thingIDNumber);
+        }
+        return (Find.Selector?.SingleSelectedThing as Pawn) ?? target;
+    }
+
+    static void AddActorSwitcherOption(List<FloatMenuOption> opts, Pawn target, Pawn currentActor, Action<Pawn> reopen)
+    {
+        if (target == null || currentActor == null) return;
+        bool hasKey = BodyPortResolver.IsAuthorizedKeyholder(currentActor, target, UnifiedBodyPort.All);
+        string actorTag = (hasKey ? "🔑 " : "") + currentActor.LabelShort + (currentActor == target ? " (" + "MilkCum.UiSelfTag".Translate() + ")" : "");
+        string label = "MilkCum.UiSwitchOperator".Translate() + " " + actorTag;
+        opts.Add(new FloatMenuOption(label, () =>
+        {
+            var candidates = new List<Pawn> { target };
+            Map map = target.MapHeld ?? Find.CurrentMap;
+            var colonists = map?.mapPawns?.FreeColonists;
+            if (colonists != null)
+            {
+                for (int i = 0; i < colonists.Count; i++)
+                {
+                    Pawn p = colonists[i];
+                    if (p != null && !p.Dead && !p.Destroyed && p != target && !candidates.Contains(p))
+                        candidates.Add(p);
+                }
+            }
+            candidates.Sort((a, b) =>
+            {
+                bool ka = BodyPortResolver.IsAuthorizedKeyholder(a, target, UnifiedBodyPort.All);
+                bool kb = BodyPortResolver.IsAuthorizedKeyholder(b, target, UnifiedBodyPort.All);
+                if (ka != kb) return ka ? -1 : 1;
+                return string.Compare(a.LabelShort, b.LabelShort, StringComparison.Ordinal);
+            });
+            var sub = new List<FloatMenuOption>(candidates.Count);
+            for (int i = 0; i < candidates.Count; i++)
+            {
+                Pawn cand = candidates[i];
+                bool ck = BodyPortResolver.IsAuthorizedKeyholder(cand, target, UnifiedBodyPort.All);
+                string cl = (ck ? "🔑 " : "") + cand.LabelShort + (cand == target ? " (" + "MilkCum.UiSelfTag".Translate() + ")" : "");
+                sub.Add(new FloatMenuOption(cl, () =>
+                {
+                    _actorOverrideByTargetId[target.thingIDNumber] = cand.thingIDNumber;
+                    reopen(cand);
+                }));
+            }
+            Find.WindowStack?.Add(new FloatMenu(sub));
+        }));
+    }
+
     static void DispatchConfigure(Pawn actor, Pawn target, UnifiedBodyPort port, bool requireMasterLockKey, Action applyAction)
     {
         AccessExecutor.TryExecuteConfigure(new AccessRequest
@@ -33,12 +108,15 @@ internal static class NiceHealthTabQuickMenu
             RequireMasterLockKey = requireMasterLockKey
         }, applyAction, out _);
     }
-    public static void OpenForPort(Pawn target, UnifiedBodyPort port)
+
+    public static void OpenForPort(Pawn target, UnifiedBodyPort port, Pawn explicitActor = null)
     {
         if (target == null || target.Destroyed || !target.RaceProps.Humanlike) return;
-        Pawn actor = (Find.Selector?.SingleSelectedThing as Pawn) ?? target;
+        Pawn actor = ResolveActor(target, explicitActor);
         Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(target);
-        var opts = new List<FloatMenuOption>(12);
+        var opts = new List<FloatMenuOption>(14);
+
+        AddActorSwitcherOption(opts, target, actor, nextActor => OpenForPort(target, port, nextActor));
 
         if ((port & UnifiedBodyPort.Breasts) != 0)
             AddBreastOptions(opts, actor, target, nano);
@@ -65,12 +143,29 @@ internal static class NiceHealthTabQuickMenu
         Find.WindowStack?.Add(new FloatMenu(opts));
     }
 
-    public static void OpenOverview(Pawn target)
+    public static void OpenOverview(Pawn target, Pawn explicitActor = null)
     {
         if (target == null || target.Destroyed || !target.RaceProps.Humanlike) return;
-        Pawn actor = (Find.Selector?.SingleSelectedThing as Pawn) ?? target;
+        Pawn actor = ResolveActor(target, explicitActor);
         Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(target);
-        var opts = new List<FloatMenuOption>(14);
+        var opts = new List<FloatMenuOption>(24);
+
+        AddActorSwitcherOption(opts, target, actor, nextActor => OpenOverview(target, nextActor));
+
+        float overallAssim = FluidInfusionUtility.GetOverallAssimilation(target);
+        if (overallAssim > 0.01f)
+        {
+            opts.Add(new FloatMenuOption(
+                "MilkCum.FluidAccessWearColAssim".Translate() + ": " + overallAssim.ToStringPercent(),
+                null));
+        }
+
+        // 5 大部位快捷子菜单入口（装/未装 NHT 均可直达全部部位操作）
+        opts.Add(new FloatMenuOption("▸ " + "MilkCum.FluidAccessFuncBreasts".Translate(), () => OpenForPort(target, UnifiedBodyPort.Breasts, actor)));
+        opts.Add(new FloatMenuOption("▸ " + "MilkCum.FluidAccessFuncBladder".Translate(), () => OpenForPort(target, UnifiedBodyPort.Urethra, actor)));
+        opts.Add(new FloatMenuOption("▸ " + "MilkCum.FluidAccessFuncGenitals".Translate(), () => OpenForPort(target, UnifiedBodyPort.Genitals, actor)));
+        opts.Add(new FloatMenuOption("▸ " + "MilkCum.FluidAccessFuncAnus".Translate(), () => OpenForPort(target, UnifiedBodyPort.Anus, actor)));
+        opts.Add(new FloatMenuOption("▸ " + "MilkCum.NhtTipMouth".Translate(), () => OpenForPort(target, UnifiedBodyPort.Head, actor)));
 
         if (nano != null && nano.BodyForm != NanoBodyForm.None)
         {
@@ -160,6 +255,7 @@ internal static class NiceHealthTabQuickMenu
             }
         }
 
+        AddSterileBagOptions(opts, actor, target, nano);
         AddContractOptions(opts, target);
         opts.Add(new FloatMenuOption("MilkCum.NhtMenuOpenXRay".Translate(), () =>
             Window_AnatomyXRay.Open(target, target.IsLactating() ? AnatomyXRayTab.Mammary : AnatomyXRayTab.Pelvic, actor)));
@@ -169,10 +265,10 @@ internal static class NiceHealthTabQuickMenu
         Find.WindowStack?.Add(new FloatMenu(opts));
     }
 
-    public static void OpenContractMenu(Pawn target)
+    public static void OpenContractMenu(Pawn target, Pawn explicitActor = null)
     {
         if (target == null || target.Destroyed || !target.RaceProps.Humanlike) return;
-        Pawn actor = (Find.Selector?.SingleSelectedThing as Pawn) ?? target;
+        Pawn actor = ResolveActor(target, explicitActor);
         var opts = new List<FloatMenuOption>(8);
         AddContractOptions(opts, target);
 
@@ -270,6 +366,18 @@ internal static class NiceHealthTabQuickMenu
                         Window_ProducerRestrictions.NotifyStateChanged(target);
                     }, UnifiedBodyPort.Breasts);
                 }));
+                if (pc.IsLockedPump && pc.AutoPump)
+                {
+                    bool nextForced = !pc.ForcedMode;
+                    opts.Add(new FloatMenuOption((nextForced ? "MilkCum.FluidAccessPumpForced" : "MilkCum.FluidAccessPumpBasic").Translate(), () =>
+                    {
+                        AccessExecutor.TryDispatchPartControl(actor, target, pc.IsLockedPump, () =>
+                        {
+                            pc.SetForcedMode(nextForced, byKeyholder: true);
+                            Window_ProducerRestrictions.NotifyStateChanged(target);
+                        }, UnifiedBodyPort.Breasts);
+                    }));
+                }
             }
         }
 
@@ -297,7 +405,7 @@ internal static class NiceHealthTabQuickMenu
         }
 
         // 更换溢乳垫
-        Apparel pad = NiceHealthTabDollOverlay.GetWornNursingPad(target);
+        Apparel pad = FindAbsorbApparel(target, genital: false);
         var absorb = pad?.TryGetComp<Comp_ApparelFluidAbsorb>();
         if (absorb != null && absorb.FillRatio >= 0.75f)
         {
@@ -368,6 +476,32 @@ internal static class NiceHealthTabQuickMenu
                 }));
             }
         }
+
+        if (CatheterLinkUtility.TryGetActiveLink(target, out Pawn linkPartner) && linkPartner != null)
+        {
+            bool cathLocked = BodyPortResolver.IsCatheterLocked(target);
+            string fLab = CatheterLinkUtility.FlowModeLabel(target, linkPartner);
+            opts.Add(new FloatMenuOption(fLab, () =>
+            {
+                AccessExecutor.TryDispatchPartControl(actor, target, cathLocked, () =>
+                {
+                    CatheterLinkUtility.CycleFlowMode(target, linkPartner);
+                    Window_ProducerRestrictions.NotifyStateChanged(target);
+                }, UnifiedBodyPort.Urethra);
+            }));
+            bool paused = CatheterLinkUtility.IsAutoLinkPaused(target);
+            string lLab = (paused ? "MilkCum.CatheterLinkPaused" : "MilkCum.CatheterLinkToggle").Translate();
+            opts.Add(new FloatMenuOption(lLab, () =>
+            {
+                AccessExecutor.TryDispatchPartControl(actor, target, cathLocked, () =>
+                {
+                    CatheterLinkUtility.SetAutoLinkPaused(target, !paused);
+                    Window_ProducerRestrictions.NotifyStateChanged(target);
+                }, UnifiedBodyPort.Urethra);
+            }));
+        }
+
+        AddSterileBagOptions(opts, actor, target, nano);
     }
 
     static void AddGenitalOptions(List<FloatMenuOption> opts, Pawn actor, Pawn target, Comp_NanoBodysuit nano)
@@ -442,6 +576,19 @@ internal static class NiceHealthTabQuickMenu
                             Window_ProducerRestrictions.NotifyStateChanged(target);
                         }, pumpPort);
                     }));
+                    if (pc.IsLockedPump && pc.AutoPump)
+                    {
+                        bool nextForced = !pc.ForcedMode;
+                        string modeLab = (nextForced ? "MilkCum.FluidAccessPumpForced" : "MilkCum.FluidAccessPumpBasic").Translate();
+                        opts.Add(new FloatMenuOption($"{ap.LabelCap}: {modeLab}", () =>
+                        {
+                            AccessExecutor.TryDispatchPartControl(actor, target, pc.IsLockedPump, () =>
+                            {
+                                pc.SetForcedMode(nextForced, byKeyholder: true);
+                                Window_ProducerRestrictions.NotifyStateChanged(target);
+                            }, pumpPort);
+                        }));
+                    }
                 }
             }
         }
@@ -452,6 +599,21 @@ internal static class NiceHealthTabQuickMenu
             {
                 RJWSexPartExtensions.CycleFertilityToggle(target);
                 Window_ProducerRestrictions.NotifyStateChanged(target);
+            }));
+        }
+
+        Apparel underwear = FindAbsorbApparel(target, genital: true);
+        var uAbsorb = underwear?.TryGetComp<Comp_ApparelFluidAbsorb>();
+        if (uAbsorb != null && uAbsorb.FillRatio >= 0.75f)
+        {
+            opts.Add(new FloatMenuOption("MilkCum.AbsorbSwapUnderwear".Translate(), () =>
+            {
+                AccessExecutor.TryDispatchPartControl(actor, target, BodyPortResolver.IsPortLocked(target, UnifiedBodyPort.Genitals), () =>
+                {
+                    uAbsorb.ClearStored();
+                    RealisticOverflowWetHelper.OnPadSwap(target);
+                    Window_ProducerRestrictions.NotifyStateChanged(target);
+                }, UnifiedBodyPort.Genitals);
             }));
         }
 
@@ -504,7 +666,148 @@ internal static class NiceHealthTabQuickMenu
                     }, UnifiedBodyPort.Anus);
                 }));
             }
+            if (!nano.OpenAnus && nano.HasPlugCapability(NanoPlugFlags.Anus) && NanoBodysuitUtility.PluggedDef != null)
+            {
+                bool nextPlug = !nano.PlugWorn;
+                string plugLab = (nano.PlugWorn ? "MilkCum.NanoPlugRemoveBtn" : "MilkCum.NanoPlugWearBtn").Translate();
+                opts.Add(new FloatMenuOption(plugLab, () =>
+                {
+                    AccessExecutor.TryDispatchPartControl(actor, target, nano.AnusLocked, () =>
+                    {
+                        nano.SetPlugWorn(nextPlug, byKeyholder: true);
+                        Window_ProducerRestrictions.NotifyStateChanged(target);
+                    }, UnifiedBodyPort.Anus);
+                }));
+            }
         }
+    }
+
+    static void AddSterileBagOptions(List<FloatMenuOption> opts, Pawn actor, Pawn target, Comp_NanoBodysuit nano)
+    {
+        bool hung = HasSterileBagHung(target, nano, out Thing bag);
+        if (!hung)
+        {
+            bool allowAttach = GameComponent_AnalSterileBag.HasInterface(target)
+                || CatheterUtility.TryGetActiveCatheter(target, out _, out _, out _, out _)
+                || Comp_PortableBreastPump.GetWornBreastPump(target) != null
+                || Comp_PortableGenitalPumpBase.GetWornGenitalPump(target, lockedOnly: false) != null
+                || (nano != null && nano.BodyForm != NanoBodyForm.None);
+            if (!allowAttach) return;
+            opts.Add(new FloatMenuOption(
+                "MilkCum.PumpExtSterileBag".Translate() + ": " + "MilkCum.FluidAccessBagHangShort".Translate(),
+                () =>
+                {
+                    AccessExecutor.TryDispatchPartControl(actor, target, false, () =>
+                    {
+                        Thing empty = FindEmptySterileBag(target, actor);
+                        if (empty == null)
+                        {
+                            Messages.Message("MilkCum.SterileBagNoneAvailable".Translate(), target, MessageTypeDefOf.RejectInput, false);
+                            return;
+                        }
+                        if (!CatheterUtility.TryAttachBag(target, empty, byKeyholder: true, out string fail))
+                            Messages.Message(fail ?? "MilkCum.SterileBagNeedCatheter".Translate(), target, MessageTypeDefOf.RejectInput, false);
+                        Window_ProducerRestrictions.NotifyStateChanged(target);
+                    }, UnifiedBodyPort.Urethra);
+                }));
+            return;
+        }
+
+        Comp_SterileBag bagComp = bag?.TryGetComp<Comp_SterileBag>();
+        string capText = bagComp == null ? "-" : "MilkCum.FluidAccessBagCapacity".Translate(bagComp.Amount.ToString("0.##"), bagComp.Capacity.ToString("0.##")).ToString();
+        Thing emptySwap = FindEmptySterileBag(target, actor);
+        if (emptySwap != null)
+        {
+            opts.Add(new FloatMenuOption(
+                "MilkCum.PumpExtSterileBag".Translate() + ": " + "MilkCum.FluidAccessBagSwapEmpty".Translate() + $" ({capText})",
+                () =>
+                {
+                    AccessExecutor.TryDispatchPartControl(actor, target, false, () =>
+                    {
+                        Thing fresh = FindEmptySterileBag(target, actor);
+                        if (fresh == null)
+                        {
+                            Messages.Message("MilkCum.SterileBagNoneAvailable".Translate(), target, MessageTypeDefOf.RejectInput, false);
+                            return;
+                        }
+                        Thing detached = CatheterUtility.TryDetachBag(target, byKeyholder: true);
+                        if (detached == null && nano?.AttachedSterileBag != null)
+                            detached = nano.DetachSterileBag();
+                        if (detached != null)
+                            CatheterUtility.MoveBagToWearerInventory(target, detached, dropNearIfFull: true);
+                        if (!CatheterUtility.TryAttachBag(target, fresh, byKeyholder: true, out string fail))
+                            Messages.Message(fail ?? "MilkCum.SterileBagNeedCatheter".Translate(), target, MessageTypeDefOf.RejectInput, false);
+                        Window_ProducerRestrictions.NotifyStateChanged(target);
+                    }, UnifiedBodyPort.Urethra);
+                }));
+        }
+        opts.Add(new FloatMenuOption(
+            "MilkCum.PumpExtSterileBag".Translate() + ": " + "MilkCum.FluidAccessBagDetachShort".Translate() + $" ({capText})",
+            () =>
+            {
+                AccessExecutor.TryDispatchPartControl(actor, target, false, () =>
+                {
+                    Thing detached = CatheterUtility.TryDetachBag(target, byKeyholder: true);
+                    if (detached == null && nano?.AttachedSterileBag != null)
+                        detached = nano.DetachSterileBag();
+                    if (detached != null)
+                        CatheterUtility.MoveBagToWearerInventory(target, detached, dropNearIfFull: true);
+                    Window_ProducerRestrictions.NotifyStateChanged(target);
+                }, UnifiedBodyPort.Urethra);
+            }));
+    }
+
+    static bool HasSterileBagHung(Pawn pawn, Comp_NanoBodysuit nano, out Thing bag)
+    {
+        bag = null;
+        if (CatheterUtility.TryGetActiveCatheter(pawn, out _, out _, out Thing cathBag, out _) && cathBag != null)
+        {
+            bag = cathBag;
+            return true;
+        }
+        if (nano?.AttachedSterileBag != null)
+        {
+            bag = nano.AttachedSterileBag;
+            return true;
+        }
+        return false;
+    }
+
+    static Thing FindEmptySterileBag(Pawn pawn, Pawn actor)
+    {
+        ThingDef bagDef = MilkCumDefOf.MilkCum_SterileBag;
+        if (bagDef == null) return null;
+        if (pawn?.inventory?.innerContainer != null)
+        {
+            for (int i = 0; i < pawn.inventory.innerContainer.Count; i++)
+            {
+                Thing t = pawn.inventory.innerContainer[i];
+                if (t?.def == bagDef && t.TryGetComp<Comp_SterileBag>() is { IsEmpty: true }) return t;
+            }
+        }
+        if (actor != null && actor != pawn && actor.inventory?.innerContainer != null)
+        {
+            for (int i = 0; i < actor.inventory.innerContainer.Count; i++)
+            {
+                Thing t = actor.inventory.innerContainer[i];
+                if (t?.def == bagDef && t.TryGetComp<Comp_SterileBag>() is { IsEmpty: true }) return t;
+            }
+        }
+        return null;
+    }
+
+    static Apparel FindAbsorbApparel(Pawn pawn, bool genital)
+    {
+        var worn = pawn?.apparel?.WornApparel;
+        if (worn == null) return null;
+        for (int i = 0; i < worn.Count; i++)
+        {
+            Apparel ap = worn[i];
+            Comp_ApparelFluidAbsorb absorb = ap?.TryGetComp<Comp_ApparelFluidAbsorb>();
+            if (absorb == null) continue;
+            if (genital ? absorb.AbsorbsGenital : absorb.AbsorbsMilk) return ap;
+        }
+        return null;
     }
 
     static void AddHeadOptions(List<FloatMenuOption> opts, Pawn actor, Pawn target, Comp_NanoBodysuit nano)

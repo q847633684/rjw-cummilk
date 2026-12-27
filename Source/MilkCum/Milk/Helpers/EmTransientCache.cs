@@ -110,6 +110,7 @@ public static class EmTransientCache
         RjwPartListCache.Clear();
         Window_ProducerRestrictions.ClearTransientCaches();
         NiceHealthTabDollOverlay.ClearTransientCaches();
+        NiceHealthTabQuickMenu.ClearTransientCaches();
         SexXRayStateTracker.ClearTransientCaches();
     }
 

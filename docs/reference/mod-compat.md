@@ -156,3 +156,44 @@ Harmony：主入口 `PatchBootstrap.ApplyAll`（固定顺序）；废除全程�
 `Cumpilation.Settings` 转到 `MilkCumSettings`。第三方作者：探测请认 `TianTian.MilkCum`；打补丁请用 `MilkCum_*` Def 与新类型名。
 
 Gonadz 用 `IsActive("vegapnk.cumpilation")` 再反射 `CumflationUtility`。它的 Postfix 只声明 `(Pawn, ref float)`，原方法还有 `SexFluidDef`，签名偏松，一般仍能挂上。
+
+## X-Ray & 纸娃娃扩展协议（`XRayOverlayDef`）
+
+本模参考 RJW Menstruation 的「分层 XML + 透明 PNG」可扩展设计，提供 **`MilkCum.Milk.Defs.XRayOverlayDef`**（基类见 `Defs/XRayOverlayDefs/XRayOverlays_Core.xml`），第三方种族、胎儿、避孕环、器官或寄生虫模组**无需编写任何 C#**，只需新增 XML 与透明 PNG 即可挂接到 X-Ray 2.0/经典视图与 Nice Health Tab 纸娃娃：
+
+| 字段 | 说明 |
+|------|------|
+| `slot` | 目标槽位：`PelvisBase` / `WombFetus` / `WombOvum` / `WombDevice` / `WombParasite` / `BladderDevice` / `RectumDevice` / `MammaryDetail` / `DollOuter` / `DollOrgan` |
+| `sexFilter` | `Any` / `FemaleOnly` / `MaleOnly` |
+| `raceDefNames` / `xenotypeDefNames` | 按种族 `ThingDef` 或 Biotech 异种过滤（留空=不限） |
+| `requiredHediffDefNames` / `requiredGeneDefNames` | 命中列表任意一项即可（留空=不限） |
+| `onlyEggPregnancy` / `excludeEggPregnancy` | 区分卵生/虫卵妊娠与胎生妊娠 |
+| `minProgress` / `maxProgress` | 进度区间（妊娠传孕期 `0..1`，否则取匹配 Hediff `Severity`；默认 `-1..2` 不限） |
+| `texPath` / `assetRelPath` | `texPath` 走 `Textures/`（`ContentFinder`）；`assetRelPath` 直读定义模组 `Assets/` 无损 RGBA32 PNG |
+| `uvX, uvY, uvW, uvH` | 归一化中心坐标与宽高；可选 `rotationDeg`、`tint`、`layerOrder`、`priority` |
+| `scaleWithProgress` / `minScale` / `maxScale` | 是否随进度动态缩放（如胎儿随孕周长大） |
+| `repeatForMultiCount` / `multiSpreadX, multiSpreadY` | 多胎/多卵/多寄生虫对称排布 |
+| `pulseSpeed` / `pulseAmplitude` | 透明度呼吸脉冲动画 |
+| `replaceSlotDefault` | 设为 `true` 时替代该槽位内置默认图（如自定义种族胎儿替换人类孕期切面，保留 X-Ray 2.0 渲染） |
+| `sidebarBadge` / `sidebarBadgeColor` | 在 X-Ray 侧边栏追加自定义胶囊标签 |
+
+```xml
+<Defs>
+    <MilkCum.Milk.Defs.XRayOverlayDef ParentName="MilkCum_XRayOverlayBase">
+        <defName>MyRace_CustomFetus</defName>
+        <slot>WombFetus</slot>
+        <sexFilter>FemaleOnly</sexFilter>
+        <raceDefNames><li>MyRace_ThingDef</li></raceDefNames>
+        <excludeEggPregnancy>true</excludeEggPregnancy>
+        <minProgress>0.01</minProgress>
+        <maxProgress>1.0</maxProgress>
+        <assetRelPath>MyRace/Fetus.png</assetRelPath>
+        <uvX>0.515</uvX><uvY>0.450</uvY><uvW>0.18</uvW><uvH>0.18</uvH>
+        <scaleWithProgress>true</scaleWithProgress>
+        <minScale>0.35</minScale><maxScale>1.05</maxScale>
+        <repeatForMultiCount>true</repeatForMultiCount>
+        <replaceSlotDefault>true</replaceSlotDefault>
+        <sidebarBadge>MyRace Fetus</sidebarBadge>
+    </MilkCum.Milk.Defs.XRayOverlayDef>
+</Defs>
+```

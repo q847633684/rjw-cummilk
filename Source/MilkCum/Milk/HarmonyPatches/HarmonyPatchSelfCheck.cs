@@ -22,6 +22,7 @@ public static class HarmonyPatchSelfCheck
         RunCore(harmony);
         RunRjw(harmony);
         RunMenstruationBridges();
+        RunNiceHealthTabBridges();
     }
 
     public static void RunCore(Harmony harmony)
@@ -376,6 +377,55 @@ public static class HarmonyPatchSelfCheck
         catch (Exception ex)
         {
             Log.Warning($"[MilkCum] Menstruation self-check failed: {ex.Message}");
+        }
+    }
+
+    static void RunNiceHealthTabBridges()
+    {
+        try
+        {
+            string[] nhtPkg = { "Andromeda.NiceHealthTab" };
+            WarnOptionalBridge(
+                nhtPkg,
+                () =>
+                {
+                    var r = GenTypes.GetTypeInAnyAssembly("NiceHealthTab.DollPartRenderer");
+                    var d = GenTypes.GetTypeInAnyAssembly("NiceHealthTab.DollDrawer");
+                    return (r != null ? AccessTools.Method(r, "DrawPart") : null)
+                        ?? (d != null ? AccessTools.Method(d, "DrawPart") : null);
+                },
+                "NiceHealthTab DollPartRenderer/DollDrawer.DrawPart");
+
+            WarnOptionalBridge(
+                nhtPkg,
+                () =>
+                {
+                    var w = GenTypes.GetTypeInAnyAssembly("NiceHealthTab.DollWidget");
+                    return w != null ? AccessTools.Method(w, "DrawOverlay") : null;
+                },
+                "NiceHealthTab.DollWidget.DrawOverlay");
+
+            WarnOptionalBridge(
+                nhtPkg,
+                () =>
+                {
+                    var t = AccessTools.TypeByName("NiceHealthTab.BodyPartIndexesRemapDefaultHuman");
+                    return t?.GetMethod("Get", BindingFlags.Instance | BindingFlags.Public | BindingFlags.DeclaredOnly, null, new[] { typeof(int) }, null);
+                },
+                "NiceHealthTab.BodyPartIndexesRemapDefaultHuman.Get(int)");
+
+            if (ModsConfig.IsActive("Andromeda.NiceHealthTab"))
+            {
+                var cache = AccessTools.TypeByName("NiceHealthTab.HediffCache");
+                if (cache == null || AccessTools.Field(cache, "IgnoreHediffs") == null)
+                    Log.WarningOnce(
+                        "[MilkCum] Optional mod is active but field missing: NiceHealthTab.HediffCache.IgnoreHediffs. Benign Hediff hiding disabled.",
+                        Gen.HashCombineInt("NiceHealthTab.HediffCache.IgnoreHediffs".GetHashCode(), 0x4F505442));
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.Warning($"[MilkCum] Nice Health Tab self-check failed: {ex.Message}");
         }
     }
 

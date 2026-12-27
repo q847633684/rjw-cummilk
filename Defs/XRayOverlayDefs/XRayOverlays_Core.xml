@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <!--
+        数据驱动 X-Ray / 纸娃娃扩展图层基类（无需 C# 即可扩展种族胎儿、避孕环、卵泡、寄生虫或自定义器官贴图）。
+        第三方模组只需继承 MilkCum_XRayOverlayBase 并提供 PNG（Textures/ 下的 texPath 或 Assets/ 下的无损 assetRelPath）。
+
+        可用 slot 枚举：
+          PelvisBase | WombFetus | WombOvum | WombDevice | WombParasite
+          BladderDevice | RectumDevice | MammaryDetail | DollOuter | DollOrgan
+
+        示例（自定义种族胎儿覆盖默认人类孕期底图）：
+        <MilkCum.Milk.Defs.XRayOverlayDef ParentName="MilkCum_XRayOverlayBase">
+            <defName>MyRace_CustomFetus</defName>
+            <slot>WombFetus</slot>
+            <sexFilter>FemaleOnly</sexFilter>
+            <raceDefNames>
+                <li>MyRace_ThingDef</li>
+            </raceDefNames>
+            <excludeEggPregnancy>true</excludeEggPregnancy>
+            <minProgress>0.01</minProgress>
+            <maxProgress>1.0</maxProgress>
+            <assetRelPath>MyRace/Fetus_Overlay.png</assetRelPath>
+            <uvX>0.515</uvX>
+            <uvY>0.450</uvY>
+            <uvW>0.18</uvW>
+            <uvH>0.18</uvH>
+            <scaleWithProgress>true</scaleWithProgress>
+            <minScale>0.35</minScale>
+            <maxScale>1.05</maxScale>
+            <repeatForMultiCount>true</repeatForMultiCount>
+            <replaceSlotDefault>true</replaceSlotDefault>
+            <sidebarBadge>MyRace Fetus</sidebarBadge>
+        </MilkCum.Milk.Defs.XRayOverlayDef>
+    -->
+    <MilkCum.Milk.Defs.XRayOverlayDef Name="MilkCum_XRayOverlayBase" Abstract="True">
+        <sexFilter>Any</sexFilter>
+        <minProgress>-1</minProgress>
+        <maxProgress>2</maxProgress>
+        <uvX>0.50</uvX>
+        <uvY>0.45</uvY>
+        <uvW>0.22</uvW>
+        <uvH>0.22</uvH>
+        <tint>(1, 1, 1, 1)</tint>
+        <layerOrder>0</layerOrder>
+        <priority>0</priority>
+    </MilkCum.Milk.Defs.XRayOverlayDef>
+</Defs>

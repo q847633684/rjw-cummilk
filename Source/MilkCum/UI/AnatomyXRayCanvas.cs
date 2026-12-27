@@ -34,6 +34,26 @@ internal static class AnatomyXRayCanvas
 
     static readonly StringBuilder TipSb = new(256);
     static readonly List<BreastPoolEntry> CompactScratch = new(8);
+    static readonly List<(Color color, string label, float ml)> DonorBreakdownScratch = new(8);
+    static readonly List<(string label, Color color)> CustomBadgeScratch = new(4);
+    static HediffDef _iudDef;
+    static bool _iudDefChecked;
+
+    static HediffDef GetIudDef()
+    {
+        if (!_iudDefChecked)
+        {
+            _iudDefChecked = true;
+            _iudDef = DefDatabase<HediffDef>.GetNamedSilentFail("ImplantedIUD");
+        }
+        return _iudDef;
+    }
+
+    static bool HasImplantedIUD(Pawn pawn)
+    {
+        HediffDef def = GetIudDef();
+        return def != null && pawn?.health?.hediffSet?.HasHediff(def) == true;
+    }
     static readonly Dictionary<(int pawnId, int channel), FluidFlowChannelState> FlowStates = new();
     static bool _pelvisPreferMale;
     static bool _pelvisShowLinked = true;
@@ -495,6 +515,7 @@ internal static class AnatomyXRayCanvas
             DrawMammaryDevices(artRect, apex, isLeft, pawn, pumpingActive, overflowLeak);
             DrawMammaryFlowEffects(glandBox, apex, isLeft, pawn, stretchFill01, milkTint, pumpingActive, overflowLeak, letdownMult);
         }
+        XRayOverlayRegistry.DrawSlotOverlays(artRect, pawn, XRayOverlaySlot.MammaryDetail, pawn?.gender == Gender.Male, stretchFill01, false);
         GUI.color = Color.white;
     }
 
@@ -1142,8 +1163,10 @@ internal static class AnatomyXRayCanvas
         bool hasCath = CatheterUtility.TryGetActiveCatheter(pawn, out bool cathValveOpen, out _, out _, out BagHangPosition cathHang);
         bool cathInfusing = cathHang == BagHangPosition.HighInfuse;
 
-        // ─── X-Ray 2.0 真实透明黏膜渲染管线（非妊娠/非排卵态优先走 2.0：25 档扩张 + 像素锁死导尿管 + V7 24帧单向抽插）───
-        bool useLegacyPregOrOvul = !showMale && ((!isEgg && pregProg > 0.005f) || (mSnap.IsOvulating && !hasLiveSex && bFill01 < 0.25f && wFill01 < 0.25f && rFill01 < 0.35f));
+        // ─── X-Ray 2.0 真实透明黏膜渲染管线（非妊娠/排卵/卵生/自定义种族胎儿均走 2.0：25 档扩张 + 像素锁死导尿管 + V7 24帧单向抽插）───
+        bool hasCustomRaceFetus = !showMale && pregProg > 0.005f
+            && XRayOverlayRegistry.HasReplacingOverlay(pawn, XRayOverlaySlot.WombFetus, false, pregProg, isEgg);
+        bool useLegacyPregOrOvul = !showMale && !isEgg && pregProg > 0.005f && !hasCustomRaceFetus;
         if (!useLegacyPregOrOvul && XRayV2Renderer.IsAvailable)
         {
             XRayV2ThrustKind thrustKind = showMale
@@ -1173,8 +1196,69 @@ internal static class AnatomyXRayCanvas
                             GUI.DrawTexture(new Rect(hy.x - 10f, hy.y - 5f, 20f, 10f), AnatomyXRayTextures.DetailHymen);
                         }
                     }
+
+                    // 排卵 / 卵子叠加（支持 XRayOverlayDef 覆写）
+                    bool ovumReplaced = XRayOverlayRegistry.DrawSlotOverlays(
+                        v2Rect, pawn, XRayOverlaySlot.WombOvum, false, mSnap.IsOvulating ? 1f : 0f, false, Mathf.Max(1, mSnap.EggStack));
+                    if (!ovumReplaced && (mSnap.IsOvulating || mSnap.EggStack > 0) && AnatomyXRayTextures.DetailOvum != null)
+                    {
+                        int eggCount = Mathf.Clamp(Mathf.Max(mSnap.EggStack, 1), 1, 5);
+                        float ovSz = Mathf.Clamp(v2Rect.width * 0.046f, 10f, 18f);
+                        GUI.color = new Color(1f, 1f, 1f, 0.72f + 0.28f * pulse);
+                        for (int i = 0; i < eggCount; i++)
+                        {
+                            XRayOverlayMatchMath.ComputeMultiInstanceOffset(i, eggCount, 0.036f, 0.024f, out float ox, out float oy);
+                            Vector2 op = Pt(v2Rect, 0.495f + ox, 0.395f + oy);
+                            GUI.DrawTexture(new Rect(op.x - ovSz * 0.5f, op.y - ovSz * 0.5f, ovSz, ovSz), AnatomyXRayTextures.DetailOvum);
+                        }
+                    }
+
+                    // 避孕环（IUD）叠加（支持 XRayOverlayDef 覆写）
+                    bool wombDevReplaced = XRayOverlayRegistry.DrawSlotOverlays(
+                        v2Rect, pawn, XRayOverlaySlot.WombDevice, false, HasImplantedIUD(pawn) ? 1f : 0f, false);
+                    if (!wombDevReplaced && HasImplantedIUD(pawn) && AnatomyXRayTextures.DetailIUD != null)
+                    {
+                        float iudSz = Mathf.Clamp(v2Rect.width * 0.085f, 16f, 34f);
+                        Vector2 ip = Pt(v2Rect, 0.515f, 0.455f);
+                        GUI.color = new Color(1f, 1f, 1f, 0.94f);
+                        GUI.DrawTexture(new Rect(ip.x - iudSz * 0.5f, ip.y - iudSz * 0.5f, iudSz, iudSz), AnatomyXRayTextures.DetailIUD);
+                    }
+
+                    // 卵生妊娠 / 自定义种族胎儿（支持 XRayOverlayDef 覆写）
+                    bool fetusReplaced = XRayOverlayRegistry.DrawSlotOverlays(
+                        v2Rect, pawn, XRayOverlaySlot.WombFetus, false, pregProg, isEgg, Mathf.Max(1, babyCount));
+                    if (!fetusReplaced && pregProg > 0.005f)
+                    {
+                        if (isEgg && AnatomyXRayTextures.DetailEgg != null)
+                        {
+                            int cnt = Mathf.Clamp(babyCount, 1, 6);
+                            float eSz = Mathf.Lerp(14f, 26f, pregProg) * Mathf.Clamp(v2Rect.width / 260f, 0.7f, 1.35f);
+                            GUI.color = new Color(1f, 1f, 1f, 0.92f);
+                            for (int i = 0; i < cnt; i++)
+                            {
+                                XRayOverlayMatchMath.ComputeMultiInstanceOffset(i, cnt, 0.042f, 0.028f, out float ex, out float ey);
+                                Vector2 ep = Pt(v2Rect, 0.515f + ex, 0.450f + ey);
+                                GUI.DrawTexture(new Rect(ep.x - eSz * 0.5f, ep.y - eSz * 0.5f, eSz, eSz), AnatomyXRayTextures.DetailEgg);
+                            }
+                        }
+                        else
+                        {
+                            Texture2D fTex = pregProg < 0.35f
+                                ? AnatomyXRayTextures.FetusEarly
+                                : (pregProg < 0.72f ? AnatomyXRayTextures.FetusMid : AnatomyXRayTextures.FetusLate);
+                            float fSz = Mathf.Lerp(18f, 52f, pregProg) * Mathf.Clamp(v2Rect.width / 260f, 0.65f, 1.3f);
+                            Vector2 fp = Pt(v2Rect, 0.515f, 0.450f);
+                            GUI.color = fTex != null ? Color.white : new Color(1f, 0.86f, 0.50f, 0.35f + 0.2f * pulse);
+                            GUI.DrawTexture(new Rect(fp.x - fSz * 0.5f, fp.y - fSz * 0.5f, fSz, fSz), fTex ?? AnatomyXRayTextures.SoftGlow);
+                        }
+                        if (!compact && babyCount > 1)
+                            UiFlowLayout.DrawPill(new Rect(v2Rect.x + v2Rect.width * 0.48f, v2Rect.y + v2Rect.height * 0.30f, 30f, 15f), $"×{babyCount}", UiFlowLayout.DetailGold);
+                    }
+
                     int parasitesV2 = GonadzCompat.CountWombOrGonadParasites(pawn);
-                    if (parasitesV2 > 0)
+                    bool parReplaced = XRayOverlayRegistry.DrawSlotOverlays(
+                        v2Rect, pawn, XRayOverlaySlot.WombParasite, false, parasitesV2 > 0 ? 1f : 0f, false, Mathf.Max(1, parasitesV2));
+                    if (!parReplaced && parasitesV2 > 0)
                     {
                         float pp = 0.72f + 0.28f * Mathf.Sin(Time.realtimeSinceStartup * 4.5f);
                         int dots = Mathf.Min(4, parasitesV2);
@@ -1203,6 +1287,9 @@ internal static class AnatomyXRayCanvas
                     if (hasLiveSex && sexState.EjacActive)
                         DrawLiveIntercourseAndEjaculation(v2Rect, default, default, pawn, sexState, showMale: true, compact);
                 }
+
+                XRayOverlayRegistry.DrawSlotOverlays(v2Rect, pawn, XRayOverlaySlot.BladderDevice, showMale, hasCath ? 1f : 0f, false);
+                XRayOverlayRegistry.DrawSlotOverlays(v2Rect, pawn, XRayOverlaySlot.RectumDevice, showMale, FluidInfusionUtility.IsChamberSealed(pawn, FluidInfusionChamber.Anus) ? 1f : 0f, false);
 
                 // 乳胶同化微光
                 float uAssimV2 = LatexAssimilationSystem.GetPortAssimilationProgress(pawn, UnifiedBodyPort.Urethra);
@@ -1344,8 +1431,28 @@ internal static class AnatomyXRayCanvas
             }
 
             // 寄生虫孢子（优先使用真实 Overlay_Parasite.png，Gonadz）
+            bool ovumLegReplaced = XRayOverlayRegistry.DrawSlotOverlays(
+                imgRect, pawn, XRayOverlaySlot.WombOvum, false, mSnap.IsOvulating ? 1f : 0f, false, Mathf.Max(1, mSnap.EggStack));
+            if (!ovumLegReplaced && (mSnap.IsOvulating || mSnap.EggStack > 0) && AnatomyXRayTextures.DetailOvum != null && !IsPregState(fResolved))
+            {
+                Vector2 ov = Pt(imgRect, 0.475f, 0.275f);
+                GUI.color = new Color(1f, 1f, 1f, 0.75f + 0.25f * pulse);
+                GUI.DrawTexture(new Rect(ov.x - 7f, ov.y - 7f, 14f, 14f), AnatomyXRayTextures.DetailOvum);
+            }
+            bool iudLegReplaced = XRayOverlayRegistry.DrawSlotOverlays(
+                imgRect, pawn, XRayOverlaySlot.WombDevice, false, HasImplantedIUD(pawn) ? 1f : 0f, false);
+            if (!iudLegReplaced && HasImplantedIUD(pawn) && AnatomyXRayTextures.DetailIUD != null)
+            {
+                float iudSz = Mathf.Clamp(imgRect.width * 0.08f, 16f, 30f);
+                Vector2 ip = uterusBox.center;
+                GUI.color = new Color(1f, 1f, 1f, 0.94f);
+                GUI.DrawTexture(new Rect(ip.x - iudSz * 0.5f, ip.y - iudSz * 0.5f, iudSz, iudSz), AnatomyXRayTextures.DetailIUD);
+            }
+
             int parasites = GonadzCompat.CountWombOrGonadParasites(pawn);
-            if (parasites > 0)
+            bool parLegReplaced = XRayOverlayRegistry.DrawSlotOverlays(
+                imgRect, pawn, XRayOverlaySlot.WombParasite, false, parasites > 0 ? 1f : 0f, false, Mathf.Max(1, parasites));
+            if (!parLegReplaced && parasites > 0)
             {
                 float pp = 0.72f + 0.28f * Mathf.Sin(Time.realtimeSinceStartup * 4.5f);
                 int dots = Mathf.Min(4, parasites);
@@ -1378,6 +1485,8 @@ internal static class AnatomyXRayCanvas
 
         // 5) 全套骨盆设备轮廓（导尿管管壁+Foley球囊 / 肛塞与肛门震动棒 / 阴道塞与阴道震动棒 / 吸精泵与吸阴泵 + 导尿共存分流）
         DrawPelvicDevices(imgRect, pawn, showMale, hasRealCatheterArt: (!showMale && fResolved == FemalePelvisState.Catheter) || (showMale && mResolved == MalePelvisState.Catheter));
+        XRayOverlayRegistry.DrawSlotOverlays(imgRect, pawn, XRayOverlaySlot.BladderDevice, showMale, hasCath ? 1f : 0f, false);
+        XRayOverlayRegistry.DrawSlotOverlays(imgRect, pawn, XRayOverlaySlot.RectumDevice, showMale, FluidInfusionUtility.IsChamberSealed(pawn, FluidInfusionChamber.Anus) ? 1f : 0f, false);
 
         // 6) 三腔室动态液体流入/流出特效（输尿管滴尿、导尿双向流、阴道/肛门灌入与排空、经期出血、吸精/吸阴泵抽流）
         DrawPelvicFlowEffects(imgRect, bladderBox, uterusBox, rectumBox, pawn, snap, mSnap, showMale);
@@ -1812,6 +1921,7 @@ internal static class AnatomyXRayCanvas
         float x = card.x + 8f;
         float w = card.width - 16f;
         float y = card.y + 8f;
+        float maxY = card.yMax - 6f;
 
         // 膀胱
         var bVm = snap?.BladderChamber;
@@ -1819,32 +1929,43 @@ internal static class AnatomyXRayCanvas
         float bCap = Mathf.Max(1f, bVm?.CapacityMl ?? 1000f);
         Rect bBarRect = new(x, y, w, 18f);
         DrawChamberSidebarBar(bBarRect, bVm, "MilkCum.FluidAccessChamberBladder".Translate(), bOcc, bCap, UiFlowLayout.FluidUrineColor, PeekFlowDirection(pawn, 2));
-        y += 22f;
+        y += 20f;
+        DrawChamberDonorBreakdown(ref y, x, w, maxY, bVm);
         Text.Font = GameFont.Tiny;
         GUI.color = UiFlowLayout.DetailKey;
         var anat = pawn.GetAnatomyComp();
         float uCoeff = (anat != null && anat.HasActiveNodes && anat.GetActiveUrethraFlowCoeff() > 0.01f) ? anat.GetActiveUrethraFlowCoeff() : 1f;
-        Widgets.Label(new Rect(x, y, w, 16f), (showMale ? "MilkCum.XRayUrethraMale" : "MilkCum.XRayUrethraFemale").Translate(uCoeff.ToString("0.0#")));
-        y += 22f;
+        if (y + 16f <= maxY)
+            Widgets.Label(new Rect(x, y, w, 16f), (showMale ? "MilkCum.XRayUrethraMale" : "MilkCum.XRayUrethraFemale").Translate(uCoeff.ToString("0.0#")));
+        y += 20f;
 
         // 子宫 / 月经 / 妊娠
+        float preg = 0f;
+        bool isEgg = false;
         if (!showMale && snap?.ShowGenitalsVagina == true)
         {
             var wVm = snap.WombChamber;
             float wOcc = wVm?.OccupiedMl ?? 0f;
             float wCap = Mathf.Max(1f, wVm?.CapacityMl ?? 100f);
             DrawChamberSidebarBar(new Rect(x, y, w, 18f), wVm, "MilkCum.FluidAccessChamberWomb".Translate(), wOcc, wCap, UiFlowLayout.FluidGirlCumColor, PeekFlowDirection(pawn, 3));
-            y += 22f;
+            y += 20f;
+            DrawChamberDonorBreakdown(ref y, x, w, maxY, wVm);
 
-            if (mSnap.Available)
+            if (mSnap.Available && y + 16f <= maxY)
             {
                 GUI.color = mSnap.IsBleeding ? UiFlowLayout.DetailRed : (mSnap.IsOvulating ? UiFlowLayout.DetailGold : UiFlowLayout.DetailText);
-                Widgets.Label(new Rect(x, y, w, 16f), $"{mSnap.StageLabel} · {mSnap.TotalCumMl:0.#}/{mSnap.CumCapacityMl:0} mL");
+                string ovSuffix = (mSnap.IsOvulating || mSnap.EggStack > 0) ? $" · ×{Mathf.Max(1, mSnap.EggStack)}" : "";
+                Widgets.Label(new Rect(x, y, w, 16f), $"{mSnap.StageLabel}{ovSuffix} · {mSnap.TotalCumMl:0.#}/{mSnap.CumCapacityMl:0} mL");
                 y += 17f;
             }
-            float preg = GetPregnancyInfo(pawn, out int babies, out bool isEgg);
+            if (HasImplantedIUD(pawn) && y + 17f <= maxY)
+            {
+                UiFlowLayout.DrawPill(new Rect(x, y, Mathf.Min(w, 96f), 15f), GetIudDef().LabelCap.ToString(), UiFlowLayout.DetailBlue);
+                y += 18f;
+            }
+            preg = GetPregnancyInfo(pawn, out int babies, out isEgg);
             bool isWombInf = isEgg || (wCap > 0.01f && wOcc / wCap >= 0.35f) || wOcc >= 120f;
-            if (preg > 0.005f)
+            if (preg > 0.005f && y + 16f <= maxY)
             {
                 string pregLbl;
                 if (isEgg)
@@ -1866,12 +1987,12 @@ internal static class AnatomyXRayCanvas
                 Widgets.Label(new Rect(x, y, w, 16f), pregLbl + (babies > 1 ? $" ×{babies}" : ""));
                 y += 17f;
             }
-            if (isWombInf)
+            if (isWombInf && y + 18f <= maxY)
             {
                 UiFlowLayout.DrawPill(new Rect(x, y, 64f, 15f), "子宫撑大", UiFlowLayout.DetailOrange);
                 y += 18f;
             }
-            if (SexXRayStateTracker.TryGetLiveState(pawn, out LiveSexXRayState sexSide))
+            if (SexXRayStateTracker.TryGetLiveState(pawn, out LiveSexXRayState sexSide) && y + 16f <= maxY)
             {
                 if (sexSide.EjacActive)
                 {
@@ -1885,43 +2006,55 @@ internal static class AnatomyXRayCanvas
                     y += 17f;
                 }
             }
-            if (anat?.HasIntactHymen() == true)
+            if (anat?.HasIntactHymen() == true && y + 16f <= maxY)
             {
                 GUI.color = ColHymen;
                 Widgets.Label(new Rect(x, y, w, 16f), "MilkCum.XRayHymenIntact".Translate());
                 y += 17f;
             }
             int par = GonadzCompat.CountWombOrGonadParasites(pawn);
-            if (par > 0)
+            if (par > 0 && y + 16f <= maxY)
             {
                 GUI.color = UiFlowLayout.DetailRed;
                 Widgets.Label(new Rect(x, y, w, 16f), "MilkCum.XRayParasiteCount".Translate(par));
                 y += 17f;
             }
-            y += 6f;
+            y += 4f;
         }
 
         // 男性睾丸活力 / 结扎
-        if (showMale || snap?.ShowGenitalsSemen == true)
+        if ((showMale || snap?.ShowGenitalsSemen == true) && y + 20f <= maxY)
         {
             bool vas = GenitalStateSync.IsVasectomized(pawn);
             float vit = Mathf.Clamp01(GenitalStateSync.ComputeSpermVitality(pawn));
             UiFlowLayout.DrawMiniBar(new Rect(x, y, w, 18f), vit, vas ? UiFlowLayout.DetailRed : UiFlowLayout.DetailBlue,
                 "", vas ? "MilkCum.XRayVasectomized".Translate().ToString() : "MilkCum.XRaySpermVitality".Translate(vit.ToStringPercent()).ToString());
-            y += 24f;
+            y += 22f;
         }
 
         // 直肠
         var rVm = snap?.RectumChamber;
         float rOcc = rVm?.OccupiedMl ?? 0f;
         float rCap = Mathf.Max(1f, rVm?.CapacityMl ?? 500f);
-        DrawChamberSidebarBar(new Rect(x, y, w, 18f), rVm, "MilkCum.FluidAccessChamberAnusCum".Translate(), rOcc, rCap, UiFlowLayout.DetailPurple, PeekFlowDirection(pawn, 4));
-        y += 22f;
+        if (y + 18f <= maxY)
+        {
+            DrawChamberSidebarBar(new Rect(x, y, w, 18f), rVm, "MilkCum.FluidAccessChamberAnusCum".Translate(), rOcc, rCap, UiFlowLayout.DetailPurple, PeekFlowDirection(pawn, 4));
+            y += 20f;
+            DrawChamberDonorBreakdown(ref y, x, w, maxY, rVm);
+        }
 
-        if (FluidInfusionUtility.IsChamberSealed(pawn, FluidInfusionChamber.Anus))
+        if (FluidInfusionUtility.IsChamberSealed(pawn, FluidInfusionChamber.Anus) && y + 16f <= maxY)
         {
             GUI.color = UiFlowLayout.DetailGold;
             Widgets.Label(new Rect(x, y, w, 16f), "MilkCum.XRayAnalPlugged".Translate());
+            y += 17f;
+        }
+
+        XRayOverlayRegistry.CollectSidebarBadges(pawn, showMale, preg, isEgg, CustomBadgeScratch);
+        for (int i = 0; i < CustomBadgeScratch.Count && y + 18f <= maxY; i++)
+        {
+            UiFlowLayout.DrawPill(new Rect(x, y, w, 15f), CustomBadgeScratch[i].label, CustomBadgeScratch[i].color);
+            y += 18f;
         }
         GUI.color = Color.white;
     }
@@ -2180,21 +2313,84 @@ internal static class AnatomyXRayCanvas
             for (int i = vm.Segments.Count - 1; i >= 0; i--)
             {
                 FluidSegmentVm seg = vm.Segments[i];
-                string kindLbl = seg.IsBlood ? "经血" : seg.Kind switch
-                {
-                    InfusedFluidKind.Urine => "尿液",
-                    InfusedFluidKind.Milk => "乳汁",
-                    InfusedFluidKind.Cum => "精液",
-                    InfusedFluidKind.GirlCum => "潮吹液",
-                    InfusedFluidKind.LivingLatex => "活性乳胶",
-                    _ => seg.Kind.ToString(),
-                };
-                string who = seg.IsSelf ? "自己" : (string.IsNullOrEmpty(seg.SourceLabel) ? "他人" : seg.SourceLabel);
+                string kindLbl = FluidSegmentKindLabel(seg);
+                string who = FluidSegmentDonorLabel(seg);
                 float ml = Mathf.Clamp01(seg.Fraction) * capMl;
                 TipSb.AppendLine().Append($"• {kindLbl} ({who}) · {ml:0.#} mL · {seg.DensityGPerMl:0.000} g/mL");
             }
             TooltipHandler.TipRegion(r, TipSb.ToString());
         }
+    }
+
+    static string FluidSegmentKindLabel(FluidSegmentVm seg)
+    {
+        return seg.IsBlood ? "经血" : seg.Kind switch
+        {
+            InfusedFluidKind.Urine => "尿液",
+            InfusedFluidKind.Milk => "乳汁",
+            InfusedFluidKind.Cum => "精液",
+            InfusedFluidKind.GirlCum => "潮吹液",
+            InfusedFluidKind.LivingLatex => "活性乳胶",
+            _ => seg.Kind.ToString(),
+        };
+    }
+
+    static string FluidSegmentDonorLabel(FluidSegmentVm seg)
+        => seg.IsSelf ? "自己" : (string.IsNullOrEmpty(seg.SourceLabel) ? "他人" : seg.SourceLabel);
+
+    static void DrawChamberDonorBreakdown(ref float y, float x, float w, float maxY, ChamberVm vm)
+    {
+        if (vm?.Segments == null || vm.Segments.Count == 0 || vm.OccupiedMl <= 0.5f || y + 14f > maxY)
+            return;
+
+        float capMl = Mathf.Max(1f, vm.CapacityMl);
+        DonorBreakdownScratch.Clear();
+        for (int i = 0; i < vm.Segments.Count; i++)
+        {
+            FluidSegmentVm seg = vm.Segments[i];
+            float ml = Mathf.Clamp01(seg.Fraction) * capMl;
+            if (ml < 0.05f) continue;
+            string lbl = $"{FluidSegmentDonorLabel(seg)}·{FluidSegmentKindLabel(seg)}";
+            int found = -1;
+            for (int j = 0; j < DonorBreakdownScratch.Count; j++)
+            {
+                if (string.Equals(DonorBreakdownScratch[j].label, lbl, StringComparison.Ordinal))
+                {
+                    found = j;
+                    break;
+                }
+            }
+            if (found >= 0)
+            {
+                var cur = DonorBreakdownScratch[found];
+                DonorBreakdownScratch[found] = (cur.color, cur.label, cur.ml + ml);
+            }
+            else
+            {
+                DonorBreakdownScratch.Add((seg.Color, lbl, ml));
+            }
+        }
+        if (DonorBreakdownScratch.Count == 0) return;
+
+        DonorBreakdownScratch.Sort(static (a, b) => b.ml.CompareTo(a.ml));
+        int showCount = Mathf.Min(3, DonorBreakdownScratch.Count);
+        Text.Font = GameFont.Tiny;
+        Text.Anchor = TextAnchor.MiddleLeft;
+        for (int i = 0; i < showCount && y + 14f <= maxY; i++)
+        {
+            var entry = DonorBreakdownScratch[i];
+            Widgets.DrawBoxSolid(new Rect(x + 2f, y + 4f, 6f, 6f), entry.color);
+            GUI.color = UiFlowLayout.DetailText;
+            Widgets.Label(new Rect(x + 11f, y, w - 11f, 14f), $"{entry.label} {entry.ml:0.#}mL");
+            y += 14f;
+        }
+        if (DonorBreakdownScratch.Count > showCount && y + 13f <= maxY)
+        {
+            GUI.color = UiFlowLayout.DetailKey;
+            Widgets.Label(new Rect(x + 11f, y, w - 11f, 13f), $"… +{DonorBreakdownScratch.Count - showCount}");
+            y += 13f;
+        }
+        GUI.color = Color.white;
     }
 
     static void DrawMammaryRealisticMilk(Rect glandBox, bool isLeft, float stretchFill01, float hindmilkRatio, Color milkTint)

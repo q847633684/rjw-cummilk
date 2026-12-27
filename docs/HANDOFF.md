@@ -15,6 +15,38 @@
 
 ## 最近交接
 
+## [2026-12-27 22:20] Antigravity | Domain: UI 与 X-Ray / 外部兼容 / 纯计算 | Base: a6ef254c -> WIP（未提交）
+- **完成内容**：
+  - **Part 1 — Nice Health Tab 第二批 + `NHT - RJW Genitalia` 对齐**：
+    1. `NiceHealthTabCompat.cs`：扩充 `TryIgnoreBenignHediffs()` 覆盖全部良性乳胶/同化/体液/双修/兄妹契约 Hediff（保留乳腺炎/排异/过载等真实负面）；未装 NHT 的原版 Health Tab 回退按钮改为底部右对齐横排并接入 `pawn.IsAdult()` 全局门控。
+    2. `NiceHealthTabDollOverlay.cs`：全部叠加/热区/快捷菜单/展开面板接入全局门控 `pawn.IsAdult()`；新增 `NhtPartScope`/`PartVisualHealth` 为外层与内脏器官提供受伤/出血/感染/STD/仿生/异种染色与角标微点；悬停 Tooltip 补充部位级 Hediff 摘要（RJW 器官规格、穿孔、仿生、伤病、STD）；并挂接 `DollOuter` / `DollOrgan` 可扩展图层槽位。
+    3. `HarmonyPatchSelfCheck.cs`：新增 `RunNiceHealthTabBridges()` 启动自检。
+  - **Part 2 — X-Ray 2.0 月经功能对齐 + 类 Menstruation XML/PNG 可扩展架构**：
+    1. 新增 `XRayOverlayMatchMath.cs`（纯公式 + xUnit 单测）、`XRayOverlayDef.cs`、`XRayOverlayRegistry.cs`、`Defs/XRayOverlayDefs/XRayOverlays_Core.xml`（仅含抽象基类与注释示例，零缺图警告），支持按种族/异种/Hediff/基因/进度/多胎/无损 `Assets/` PNG 纯 XML 扩展。
+    2. `AnatomyXRayTextures.cs`：新增程序化 `DetailIUD`（T 形铜环）、`DetailOvum`（卵子）、`DetailEgg`（卵生胚胎胶囊）。
+    3. `AnatomyXRayCanvas.cs`：X-Ray 2.0 支持直接渲染排卵卵子、IUD 避孕环、卵生胶囊及自定义种族胎儿（无需回退旧底图）；侧边栏新增每腔室按供体聚合的体液明细（色块+来源+液体名+mL）、IUD 胶囊、排卵枚数及自定义 `sidebarBadge`。
+- **改动文件**：`Source/MilkCum/Compat/{NiceHealthTabCompat,NiceHealthTabDollOverlay}.cs`、`Source/MilkCum/Milk/HarmonyPatches/HarmonyPatchSelfCheck.cs`、`Source/MilkCum/Milk/Data/XRayOverlayMatchMath.cs`、`Source/MilkCum/Milk/Defs/XRayOverlayDef.cs`、`Source/MilkCum/UI/{XRayOverlayRegistry,AnatomyXRayTextures,AnatomyXRayCanvas}.cs`、`Source/MilkCum.Tests/{MilkCum.Tests.csproj,XRayOverlayMatchMathTests.cs}`、`Defs/XRayOverlayDefs/XRayOverlays_Core.xml`、`docs/{HANDOFF,reference/mod-compat}.md`。
+- **验证证据**：见本轮 `Scripts/PrePushCheck.ps1` 运行输出。
+- **遗留 / 交给下一棒**：`docs/PROGRESS.md` 无活跃待办；待用户确认是否提交/推送。
+- **待实机验证**：见 `docs/QA_CHECKLIST.md`（NHT 未成年门控、伤病/STD 染色、IUD/卵子/供体明细、自定义 `XRayOverlayDef` 扩展）。
+
+## [2026-12-27 21:15] Antigravity | Domain: UI 与 X-Ray / 外部兼容 | Base: a6ef254c -> WIP（未提交）
+- **完成内容**：
+  - **第一批 Nice Health Tab 完整性补齐**（未动第二批，等待用户实测）：
+    1. `NiceHealthTabQuickMenu.cs`：新增 `_actorOverrideByTargetId` 与操作者切换器（持钥人 `🔑` 排最前）；升级 `OpenOverview` 为装/未装 NHT 通用总控入口（含全身同化进度只读展示、5 大部位快捷子菜单、活体衣总控、无菌袋挂/卸/换空袋）。
+    2. 补齐 5 个漏迁孤儿功能：活体衣内置肛塞（`AddAnusOptions`）、独立便携泵强榨档（`AddBreastOptions` & `AddGenitalOptions`）、吸收内裤满 75% 更换（统一 `FindAbsorbApparel`）、互绑导尿管流向切换与暂停/恢复自动对连（`AddUrethraOptions`）、无菌袋挂/卸/换空袋（`AddSterileBagOptions`）。
+    3. `NiceHealthTabDollOverlay.cs`：在纸娃娃左上 `y + 26f, h = 19f`（完全位于展开面板 `y + 48f` 之外）补上「控制▾」总览入口按钮；展开解剖面板时隐藏太极微章防穿帮。
+    4. `FloatMenuOptionProvider_NanoControl.cs`：持钥人地图右键他人时增加带 `actor` 参数的「控制▾」直达总览项。
+    5. `Window_AnatomyXRay.cs`：顶栏补齐 `乳腺 X-Ray` / `骨盆 X-Ray` 双向切页按钮。
+    6. `EmTransientCache.cs`：接入 `NiceHealthTabQuickMenu.ClearTransientCaches()`。
+- **改动文件**：`About/About.xml`、`Source/MilkCum/Compat/{NiceHealthTabCompat,NiceHealthTabDollOverlay,NiceHealthTabQuickMenu}.cs`、`Source/MilkCum/UI/{FloatMenuOptionProvider_NanoControl,Window_AnatomyXRay}.cs`、`Source/MilkCum/Milk/Helpers/EmTransientCache.cs`、`Versions/1.7/Assemblies/*.dll`、`docs/HANDOFF.md`。
+- **验证证据**：`Scripts/PrePushCheck.ps1` → **PrePushCheck OK**：
+  - `dotnet build Source\MilkCum.sln -c 1.7 -m:1`：**0 警告 / 0 错误**（6.23s，RJW 1.6 回退）
+  - `dotnet test Source\MilkCum.Tests\MilkCum.Tests.csproj -c 1.7`：**144 / 144 通过**（52 ms）
+  - Keyed EN/ZH 1:1：`1586` 键零差异；XML 解析 0 错误；无 `Versions/Assemblies/` 幽灵目录。
+- **遗留 / 交给下一棒**：用户先实测第一批效果；第二批未成年门控已明确采用项目全局门控（`pawn.IsAdult()`），待用户确认后推进。
+- **待实机验证**：见 `docs/QA_CHECKLIST.md`。
+
 ## [2026-12-27 20:54] Antigravity | Domain: UI 与 X-Ray / 外部兼容与 XML | Base: a6ef254c -> WIP（未提交）
 - **完成内容**：
   - 全面审计并修复 Nice Health Tab 兼容层 10 项已核实问题：
@@ -26,27 +58,3 @@
 - **验证证据**：`Scripts/PrePushCheck.ps1` 运行结果见本轮汇报。
 - **遗留 / 交给下一棒**：`docs/PROGRESS.md` 仍无活跃代码待办；按 `docs/QA_CHECKLIST.md` 进游戏验收即可。
 - **待实机验证**：见 `docs/QA_CHECKLIST.md`（重点抽查 NHT 纸娃娃右键菜单与原地展开防穿透）。
-
-## [2026-12-27 20:42] Antigravity | Domain: 核心配置 / 仓库卫生 | Base: e9908461 -> main（已推送）
-- **完成内容**：
-  - 推送 `bd6a7f2f`（文档/Skills 重组）与 `e9908461`（X-Ray 2.0 + P3-1/P3-2 修复）至 `origin/main`。
-  - 收口 `P3-3`：删除 12 个过期本地 `cursor/*` 分支及远端 `origin/cursor/fix-patch-replace-value-wrappers-a361`（`hawk-xray-soft-hook-53bd` 已 prune）；将 `协同工作/{RawXRay,xray,图库}/` 加入 `.gitignore` 并通过 `git rm -r --cached` 脱离 Git 跟踪（本地 409 个文件完整保留）。
-  - 至此 `docs/PROGRESS.md` 活跃待办全部清零，仅余 `docs/QA_CHECKLIST.md` 进游戏目视验收与 `docs/ART_BACKLOG.md` 挂起美术项。
-- **改动文件**：`.gitignore`、`docs/PROGRESS.md`、`docs/HANDOFF.md`（及索引移除 `协同工作/{RawXRay,xray,图库}/`）。
-- **验证证据**：`git status -sb` 干净同步 `origin/main`；`git branch -a` 仅剩 `main` 与 `remotes/origin/main`；本地 `协同工作/{RawXRay,xray,图库}` 实测 `409` 文件零丢失。
-- **遗留 / 交给下一棒**：按 `docs/QA_CHECKLIST.md` 进 RimWorld 1.7 实机抽查；并在 Antigravity 插件管理中按需禁用与 RimWorld 无关的全局插件以进一步省 Token。
-- **待实机验证**：见 `docs/QA_CHECKLIST.md`。
-
-## [2026-12-27 20:36] Antigravity | Domain: UI 与 X-Ray | Base: 1482ec4f -> WIP（未提交）
-- **完成内容**：
-  - 修复 `P3-1`：`NiceHealthTabDollOverlay.cs` 为 `DrawNursingPad` / `DrawPump` 增设 `SouthTexCache`、`WetPathCache` 静态缓存，消除 `OnGUI` 热路径逐帧字符串分配与 `ContentFinder.Get`。
-  - 修复 `P3-2`：`SexXRayStateTracker.cs` 将 `PruneIfNeeded()` 改为超时淘汰（>64 条按 120s 剔除、>128 条兜底），并顺手修复 `RecordEjaculation` 先覆盖 `EjacStartTime` 导致 `SessionCumMl` 永不重置的顺位 bug。
-  - 统一清理入口：将 `NiceHealthTabDollOverlay.ClearTransientCaches()` 与 `SexXRayStateTracker.ClearTransientCaches()` 接入 `EmTransientCache.ClearAll()`。
-  - 同步更新 `docs/PROGRESS.md`（`P3-1` / `P3-2` 标 `[x]`，记录最新预检结果）。
-- **改动文件**：`Source/MilkCum/Compat/NiceHealthTabDollOverlay.cs`、`Source/MilkCum/UI/SexXRayStateTracker.cs`、`Source/MilkCum/Milk/Helpers/EmTransientCache.cs`、`Versions/1.7/Assemblies/*.dll`（重编产出）、`docs/PROGRESS.md`、`docs/HANDOFF.md`。
-- **验证证据**：`powershell -ExecutionPolicy Bypass -File Scripts\PrePushCheck.ps1` → **PrePushCheck OK**：
-  - `dotnet build Source\MilkCum.sln -c 1.7 -m:1`：**0 个警告 / 0 个错误**（5.90s，RJW 1.6 程序集回退）
-  - `dotnet test Source\MilkCum.Tests\MilkCum.Tests.csproj -c 1.7`：**144 / 144 通过**（0 失败，0 跳过）
-  - Keyed EN/ZH 1:1：`1586` 键零差异；XML 全量解析 0 错误；无 `Versions/Assemblies/` 幽灵目录。
-- **遗留 / 交给下一棒**：按提交建议将「文档/Skill/规范重组」与「X-Ray 2.0 WIP + P3 修复」拆成两个独立 commit；仓库卫生见 `P3-3`。
-- **待实机验证**：见 `docs/QA_CHECKLIST.md`。

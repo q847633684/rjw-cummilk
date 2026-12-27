@@ -40,6 +40,11 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
         if (!canReach)
             yield return new FloatMenuOption("MilkCum.NanoOpenFluidAccessUnreachable".Translate(label, "MilkCum.NanoUnreachable".Translate()), null);
         else
+        {
+            yield return new FloatMenuOption(
+                "MilkCum.NhtOpenQuickCtrlBtn".Translate() + " (" + target.LabelShort + ")",
+                () => MilkCum.Compat.NiceHealthTabQuickMenu.OpenOverview(target, actor));
             yield return new FloatMenuOption(label, () => Find.WindowStack.Add(new Window_ProducerRestrictions(target, actor)));
+        }
     }
 }

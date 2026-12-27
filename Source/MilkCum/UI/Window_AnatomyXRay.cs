@@ -157,6 +157,34 @@ public class Window_AnatomyXRay : Window
         Widgets.CheckboxLabeled(new Rect(rx, r.y + 14f, fw, 22f), followLbl, ref followSelected);
         rx -= 8f;
 
+        string pelvicLbl = "MilkCum.XRayTabPelvic".Translate();
+        float pelW = Mathf.Max(78f, Text.CalcSize(pelvicLbl).x + 14f);
+        rx -= pelW;
+        if (UiFlowLayout.DrawButton(
+                new Rect(rx, r.y + 13f, pelW, 24f),
+                pelvicLbl,
+                activeTab == AnatomyXRayTab.Pelvic ? UiBtnTone.Active : UiBtnTone.Base)
+            && activeTab != AnatomyXRayTab.Pelvic)
+        {
+            activeTab = AnatomyXRayTab.Pelvic;
+            snapDirty = true;
+        }
+        rx -= 6f;
+
+        string mamLbl = "MilkCum.XRayTabMammary".Translate();
+        float mamW = Mathf.Max(78f, Text.CalcSize(mamLbl).x + 14f);
+        rx -= mamW;
+        if (UiFlowLayout.DrawButton(
+                new Rect(rx, r.y + 13f, mamW, 24f),
+                mamLbl,
+                activeTab == AnatomyXRayTab.Mammary ? UiBtnTone.Active : UiBtnTone.Base)
+            && activeTab != AnatomyXRayTab.Mammary)
+        {
+            activeTab = AnatomyXRayTab.Mammary;
+            snapDirty = true;
+        }
+        rx -= 8f;
+
         float leftX = portrait.xMax + 8f;
         float leftW = Mathf.Max(100f, rx - leftX);
         Text.Font = GameFont.Medium;

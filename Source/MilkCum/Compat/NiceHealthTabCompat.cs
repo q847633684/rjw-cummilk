@@ -69,6 +69,72 @@ public static class NiceHealthTabCompat
             AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_GenitalPenisState);
             AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_GenitalVulva);
             AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_GenitalVagina);
+
+            // 同化与活体乳胶（良性进度/状态节点）
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_LatexAssimilationController);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_LatexPart_Skin);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_LatexPart_Arm);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_LatexPart_Leg);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_LatexPart_Eye);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_LatexPart_Jaw);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_LatexPart_Extremity);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_LatexPart_Breasts);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_LatexPart_Genitals);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_LatexPart_Stomach);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_LatexPart_Lung);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_LatexPart_Kidney);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_LatexPart_Liver);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_LatexPart_Heart);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_LatexPart_Spine);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_LatexPart_MinorBone);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_LatexPart_Brain);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_LivingLatexEntity);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_LivingLatexState);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_LivingLatexLineage_HumanMilk);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_LivingLatexLineage_Cum);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_LivingLatexLineage_GirlCum);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_LatexInfusion_HumanMilk);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_LatexInfusion_Cum);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_LatexInfusion_GirlCum);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_LatexGlossCoating);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_SlipperyLatexResidue);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_LatexBedRested);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_LatexStageResonance);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_LatexMutualAfterglow);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_LatexRecPodSoothe);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_LatexRecPodResonance);
+
+            // 良性体液/激素/增益/活体衣/双修/兄妹契约 Hediff
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_FluidCatalystBuff);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_BioTaiji_Tier);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_YinYang_Equilibrium);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_CatheterLinkQualityBuff);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_ColostrumImmunity);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_Lubricated);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_LactatingGain);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_AbsorptionDelay);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_OxytocinLetdown);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_RitualLetdownBoost);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_FluidWomb);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_MilkBladder);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_MilkStuffed);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_NanoSuitWrapped);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_NanoHoodMouth);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_NanoHoodEars);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_NeuralKeyring);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_Prolactin_High);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_SiblingCoSleepEase);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_SiblingAfterglowBed);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_SiblingBattleBuddy);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_SiblingRushRescue);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_TwinContractMark);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_TwinBondEmpathy);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_SiblingTraitEcho);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_SiblingIdeoBedroom);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_SiblingCoWorkMirror);
+            AddIgnoreDef(addTarget, MilkCumDefOf.MilkCum_SiblingRescueDrive);
+            AddIgnoreDef(addTarget, MilkCumDefOf.Cumpilation_ActiveMammaries);
+            AddIgnoreDef(addTarget, MilkCumDefOf.Cumpilation_ActiveCowpersGland);
         }
         catch { /* optional */ }
     }
@@ -203,37 +269,49 @@ public static class NiceHealthTabCompat
     public static void DrawHealthCard_Postfix(Rect rect, Pawn pawn)
     {
         // 安装 Nice Health Tab 时，全部入口/太极微章/原地解剖图均已收口在纸娃娃 dollRect 内（零遮挡右侧 Hediff 列表）
-        if (Installed || pawn == null || !pawn.RaceProps.Humanlike) return;
+        if (Installed || pawn == null || !pawn.RaceProps.Humanlike || !pawn.IsAdult()) return;
 
-        float x = rect.xMax - 74f;
-        float y = rect.y + 6f;
         var prevFont = Text.Font;
         var prev = GUI.color;
         try
         {
             Text.Font = GameFont.Tiny;
-            if (Widgets.ButtonText(new Rect(x, y, 68f, 18f), "MilkCum.NhtOpenWhitelistBtn".Translate()))
-            {
-                FluidAccessPartFocus focus = pawn.IsLactating()
-                    ? FluidAccessPartFocus.Breasts
-                    : FluidAccessPartFocus.All;
-                Window_ProducerRestrictions.OpenFocused(pawn, focus);
-            }
-            y += 20f;
-            if (Widgets.ButtonText(new Rect(x, y, 68f, 18f), "MilkCum.NhtOpenXRayBtn".Translate()))
+            const float btnH = 20f;
+            const float gap = 4f;
+            float y = rect.yMax - btnH - 6f;
+            float curX = rect.xMax - 6f;
+
+            string ctrlLbl = "MilkCum.NhtOpenQuickCtrlBtn".Translate();
+            float ctrlW = Mathf.Max(54f, Text.CalcSize(ctrlLbl).x + 10f);
+            curX -= ctrlW;
+            if (Widgets.ButtonText(new Rect(curX, y, ctrlW, btnH), ctrlLbl))
+                NiceHealthTabQuickMenu.OpenOverview(pawn);
+
+            curX -= gap;
+            string xrayLbl = "MilkCum.NhtOpenXRayBtn".Translate();
+            float xrayW = Mathf.Max(54f, Text.CalcSize(xrayLbl).x + 10f);
+            curX -= xrayW;
+            if (Widgets.ButtonText(new Rect(curX, y, xrayW, btnH), xrayLbl))
             {
                 AnatomyXRayTab tab = pawn.IsLactating()
                     ? AnatomyXRayTab.Mammary
                     : AnatomyXRayTab.Pelvic;
                 Window_AnatomyXRay.Open(pawn, tab);
             }
-            y += 20f;
-            if (Widgets.ButtonText(new Rect(x, y, 68f, 18f), "MilkCum.NhtOpenQuickCtrlBtn".Translate()))
+
+            curX -= gap;
+            string wlLbl = "MilkCum.NhtOpenWhitelistBtn".Translate();
+            float wlW = Mathf.Max(54f, Text.CalcSize(wlLbl).x + 10f);
+            curX -= wlW;
+            if (Widgets.ButtonText(new Rect(curX, y, wlW, btnH), wlLbl))
             {
-                NiceHealthTabQuickMenu.OpenOverview(pawn);
+                FluidAccessPartFocus focus = pawn.IsLactating()
+                    ? FluidAccessPartFocus.Breasts
+                    : FluidAccessPartFocus.All;
+                Window_ProducerRestrictions.OpenFocused(pawn, focus);
             }
-            y += 24f;
-            NiceHealthTabDollOverlay.DrawTaijiMedallionIfRelevant(new Rect(x + 17f, y, 34f, 34f), pawn);
+
+            NiceHealthTabDollOverlay.DrawTaijiMedallionIfRelevant(new Rect(curX - 30f, y - 3f, 26f, 26f), pawn);
         }
         finally
         {
