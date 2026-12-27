@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Data;
@@ -20,6 +21,18 @@ namespace MilkCum.Compat;
 /// </summary>
 internal static class NiceHealthTabQuickMenu
 {
+    static void DispatchConfigure(Pawn actor, Pawn target, UnifiedBodyPort port, bool requireMasterLockKey, Action applyAction)
+    {
+        AccessExecutor.TryExecuteConfigure(new AccessRequest
+        {
+            Actor = actor,
+            Target = target,
+            TargetPorts = port,
+            Intent = AccessIntent.Configure,
+            NeedsHands = actor != target,
+            RequireMasterLockKey = requireMasterLockKey
+        }, applyAction, out _);
+    }
     public static void OpenForPort(Pawn target, UnifiedBodyPort port)
     {
         if (target == null || target.Destroyed || !target.RaceProps.Humanlike) return;
@@ -61,7 +74,7 @@ internal static class NiceHealthTabQuickMenu
 
         if (nano != null && nano.BodyForm != NanoBodyForm.None)
         {
-            bool anyLocked = nano.BreastsLocked || nano.GenitalsLocked || nano.AnusLocked || nano.UrethraLocked;
+            bool anyLocked = nano.BreastsLocked || nano.GenitalsLocked || nano.AnusLocked || nano.UrethraLocked || nano.HoodLocked;
             opts.Add(new FloatMenuOption("MilkCum.NhtMenuQuickOpenAll".Translate(), () =>
             {
                 AccessExecutor.TryDispatchPartControl(actor, target, anyLocked, () =>
@@ -96,30 +109,54 @@ internal static class NiceHealthTabQuickMenu
             NanoBodyForm nextForm = NextBodyForm(nano.BodyForm);
             opts.Add(new FloatMenuOption("MilkCum.NhtMenuCycleBodyForm".Translate(Comp_NanoBodysuit.BodyLabel(nextForm)), () =>
             {
-                AccessExecutor.TryDispatchPartControl(actor, target, nano.IsHololocked, () =>
+                DispatchConfigure(actor, target, UnifiedBodyPort.All, nano.IsHololocked, () =>
                 {
                     nano.SetBodyForm(nextForm, false, true);
                     Window_ProducerRestrictions.NotifyStateChanged(target);
-                }, UnifiedBodyPort.All);
+                });
             }));
 
             NanoVisualStyle nextStyle = NextStyle(nano.BodyStyle);
             opts.Add(new FloatMenuOption("MilkCum.NhtMenuCycleBodyStyle".Translate(Comp_NanoBodysuit.StyleLabel(nextStyle)), () =>
             {
-                AccessExecutor.TryDispatchPartControl(actor, target, nano.IsHololocked, () =>
+                DispatchConfigure(actor, target, UnifiedBodyPort.All, nano.IsHololocked, () =>
                 {
                     nano.SetBodyStyle(nextStyle, true);
                     Window_ProducerRestrictions.NotifyStateChanged(target);
-                }, UnifiedBodyPort.All);
+                });
             }));
 
             if (nano.IsHololocked && nano.Suit != null && RjwBondageHelper.HasMatchingPhysicalHolokey(actor, nano.Suit))
             {
-                opts.Add(new FloatMenuOption("MilkCum.FluidAccessMasterUnlock".Translate(), () =>
+                if (BodyPortResolver.IsWearingArmbinder(actor))
                 {
-                    if (nano.Suit.TryGetComp<Comp_LockableApparel>()?.UnlockAndReturnLock(actor, usedPhysicalKey: null, dropApparel: false, allowNeuralKey: false) == true)
-                        Window_ProducerRestrictions.NotifyStateChanged(target);
-                }));
+                    opts.Add(new FloatMenuOption(
+                        "MilkCum.FluidAccessMasterUnlock".Translate() + " (" + "MilkCum.FailArmbinderHolokey".Translate() + ")",
+                        null));
+                }
+                else
+                {
+                    opts.Add(new FloatMenuOption("MilkCum.FluidAccessMasterUnlock".Translate(), () =>
+                    {
+                        Action doUnlock = () =>
+                        {
+                            if (nano.Suit.TryGetComp<Comp_LockableApparel>()?.UnlockAndReturnLock(actor, usedPhysicalKey: null, dropApparel: false, allowNeuralKey: false) == true)
+                                Window_ProducerRestrictions.NotifyStateChanged(target);
+                        };
+                        if (actor == target)
+                        {
+                            doUnlock();
+                        }
+                        else if (MilkCum.Milk.Jobs.JobDriver_KeyholderAdjustGear.QueueAction(actor, target, doUnlock))
+                        {
+                            Messages.Message("MilkCum.FluidAccessQueuedKeyholder".Translate(actor.LabelShort), target, MessageTypeDefOf.NeutralEvent, false);
+                        }
+                        else
+                        {
+                            Messages.Message("MilkCum.NanoUnreachable".Translate(), target, MessageTypeDefOf.RejectInput, false);
+                        }
+                    }));
+                }
             }
         }
 
@@ -189,11 +226,11 @@ internal static class NiceHealthTabQuickMenu
                 string lockLab = (nano.BreastsLocked ? "MilkCum.NhtMenuUnlockPart" : "MilkCum.NhtMenuLockPart").Translate("MilkCum.FluidAccessFuncBreasts".Translate());
                 opts.Add(new FloatMenuOption(lockLab, () =>
                 {
-                    AccessExecutor.TryDispatchPartControl(actor, target, nano.BreastsLocked, () =>
+                    DispatchConfigure(actor, target, UnifiedBodyPort.Breasts, requireMasterLockKey: true, () =>
                     {
                         nano.SetBreastsLocked(!nano.BreastsLocked);
                         Window_ProducerRestrictions.NotifyStateChanged(target);
-                    }, UnifiedBodyPort.Breasts);
+                    });
                 }));
             }
             if (nano.HasOpeningCapability(NanoOpeningFlags.Breasts))
@@ -266,9 +303,12 @@ internal static class NiceHealthTabQuickMenu
         {
             opts.Add(new FloatMenuOption("MilkCum.AbsorbSwapPad".Translate(), () =>
             {
-                absorb.ClearStored();
-                RealisticOverflowWetHelper.OnPadSwap(target);
-                Window_ProducerRestrictions.NotifyStateChanged(target);
+                AccessExecutor.TryDispatchPartControl(actor, target, BodyPortResolver.IsPortLocked(target, UnifiedBodyPort.Breasts), () =>
+                {
+                    absorb.ClearStored();
+                    RealisticOverflowWetHelper.OnPadSwap(target);
+                    Window_ProducerRestrictions.NotifyStateChanged(target);
+                }, UnifiedBodyPort.Breasts);
             }));
         }
     }
@@ -282,11 +322,11 @@ internal static class NiceHealthTabQuickMenu
                 string lockLab = (nano.UrethraLocked ? "MilkCum.NhtMenuUnlockPart" : "MilkCum.NhtMenuLockPart").Translate("MilkCum.FluidAccessFuncBladder".Translate());
                 opts.Add(new FloatMenuOption(lockLab, () =>
                 {
-                    AccessExecutor.TryDispatchPartControl(actor, target, nano.UrethraLocked, () =>
+                    DispatchConfigure(actor, target, UnifiedBodyPort.Urethra, requireMasterLockKey: true, () =>
                     {
                         nano.SetUrethraLocked(!nano.UrethraLocked);
                         Window_ProducerRestrictions.NotifyStateChanged(target);
-                    }, UnifiedBodyPort.Urethra);
+                    });
                 }));
             }
             if (nano.HasOpeningCapability(NanoOpeningFlags.Urethra))
@@ -339,11 +379,11 @@ internal static class NiceHealthTabQuickMenu
                 string lockLab = (nano.GenitalsLocked ? "MilkCum.NhtMenuUnlockPart" : "MilkCum.NhtMenuLockPart").Translate("MilkCum.FluidAccessFuncGenitals".Translate());
                 opts.Add(new FloatMenuOption(lockLab, () =>
                 {
-                    AccessExecutor.TryDispatchPartControl(actor, target, nano.GenitalsLocked, () =>
+                    DispatchConfigure(actor, target, UnifiedBodyPort.Genitals, requireMasterLockKey: true, () =>
                     {
                         nano.SetGenitalsLocked(!nano.GenitalsLocked);
                         Window_ProducerRestrictions.NotifyStateChanged(target);
-                    }, UnifiedBodyPort.Genitals);
+                    });
                 }));
             }
             if (nano.HasOpeningCapability(NanoOpeningFlags.Genitals))
@@ -380,6 +420,31 @@ internal static class NiceHealthTabQuickMenu
                 }));
             }
         }
+        else
+        {
+            var worn = target.apparel?.WornApparel;
+            if (worn != null)
+            {
+                for (int i = 0; i < worn.Count; i++)
+                {
+                    Apparel ap = worn[i];
+                    if (ap == null || NanoBodysuitUtility.IsNanoSuit(ap)) continue;
+                    var pc = ap.TryGetComp<Comp_PortableGenitalPumpBase>();
+                    if (pc == null) continue;
+                    bool nextOn = !pc.AutoPump;
+                    UnifiedBodyPort pumpPort = pc is Comp_PortableVaginaPump ? UnifiedBodyPort.Vagina : UnifiedBodyPort.Penis;
+                    string stateLab = (nextOn ? "MilkCum.FluidAccessGenitalPumpOnShort" : "MilkCum.FluidAccessGenitalPumpOffShort").Translate();
+                    opts.Add(new FloatMenuOption($"{ap.LabelCap}: {stateLab}", () =>
+                    {
+                        AccessExecutor.TryDispatchPartControl(actor, target, pc.IsLockedPump, () =>
+                        {
+                            pc.SetAutoPump(nextOn, byKeyholder: true);
+                            Window_ProducerRestrictions.NotifyStateChanged(target);
+                        }, pumpPort);
+                    }));
+                }
+            }
+        }
 
         if (RJWSexPartExtensions.HasAnyFertilityTogglePart(target))
         {
@@ -396,14 +461,17 @@ internal static class NiceHealthTabQuickMenu
         {
             opts.Add(new FloatMenuOption("MilkCum.ChastityCage.SizeGizmo".Translate(Comp_ChastityCageSize.SizeLabel(sizeComp.Size)), () =>
             {
-                ChastityCageSize next = sizeComp.Size switch
+                AccessExecutor.TryDispatchPartControl(actor, target, Comp_LockableApparel.IsLockedApparel(cage), () =>
                 {
-                    ChastityCageSize.Standard => ChastityCageSize.Small,
-                    ChastityCageSize.Small => ChastityCageSize.Micro,
-                    _ => ChastityCageSize.Standard
-                };
-                sizeComp.SetSize(next);
-                Window_ProducerRestrictions.NotifyStateChanged(target);
+                    ChastityCageSize next = sizeComp.Size switch
+                    {
+                        ChastityCageSize.Standard => ChastityCageSize.Small,
+                        ChastityCageSize.Small => ChastityCageSize.Micro,
+                        _ => ChastityCageSize.Standard
+                    };
+                    sizeComp.SetSize(next);
+                    Window_ProducerRestrictions.NotifyStateChanged(target);
+                }, UnifiedBodyPort.Genitals);
             }));
         }
     }
@@ -417,11 +485,11 @@ internal static class NiceHealthTabQuickMenu
                 string lockLab = (nano.AnusLocked ? "MilkCum.NhtMenuUnlockPart" : "MilkCum.NhtMenuLockPart").Translate("MilkCum.FluidAccessFuncAnus".Translate());
                 opts.Add(new FloatMenuOption(lockLab, () =>
                 {
-                    AccessExecutor.TryDispatchPartControl(actor, target, nano.AnusLocked, () =>
+                    DispatchConfigure(actor, target, UnifiedBodyPort.Anus, requireMasterLockKey: true, () =>
                     {
                         nano.SetAnusLocked(!nano.AnusLocked);
                         Window_ProducerRestrictions.NotifyStateChanged(target);
-                    }, UnifiedBodyPort.Anus);
+                    });
                 }));
             }
             if (nano.HasOpeningCapability(NanoOpeningFlags.Anus))
@@ -442,6 +510,18 @@ internal static class NiceHealthTabQuickMenu
     static void AddHeadOptions(List<FloatMenuOption> opts, Pawn actor, Pawn target, Comp_NanoBodysuit nano)
     {
         if (nano == null) return;
+        if (nano.IsHololocked)
+        {
+            string lockLab = (nano.HoodLocked ? "MilkCum.NhtMenuUnlockPart" : "MilkCum.NhtMenuLockPart").Translate("MilkCum.FluidAccessLockNameHood".Translate());
+            opts.Add(new FloatMenuOption(lockLab, () =>
+            {
+                DispatchConfigure(actor, target, UnifiedBodyPort.Head, requireMasterLockKey: true, () =>
+                {
+                    nano.SetHoodLocked(!nano.HoodLocked);
+                    Window_ProducerRestrictions.NotifyStateChanged(target);
+                });
+            }));
+        }
         if (nano.HasOpeningCapability(NanoOpeningFlags.Head))
         {
             bool nextOpen = !nano.OpenMouth;

@@ -53,12 +53,16 @@ static class NiceHealthTabDollOverlay
     static Texture2D _wetFront;
     static readonly Dictionary<string, Texture2D> SouthTexCache = new(32);
     static readonly Dictionary<string, string> WetPathCache = new(8);
+    static readonly List<(float frac, Color col, float density, bool isSelf, int srcId)> BladderLayerScratch = new(8);
+    static Rect _activeZoomPanelRect;
     static FieldInfo _widgetCtxField;
 
     internal static void ClearTransientCaches()
     {
         SouthTexCache.Clear();
         WetPathCache.Clear();
+        BladderLayerScratch.Clear();
+        _activeZoomPanelRect = default;
         _zoomMode = InPlaceZoomMode.None;
         _zoomPawnId = -1;
     }
@@ -86,7 +90,8 @@ static class NiceHealthTabDollOverlay
     static bool _zoomLeftBreast = true;
     static bool _zoomPreferMale;
 
-    static bool HasNhtGenitalia => ModsConfig.IsActive("zoc2k.nicehealthtab.rjwgenitalia");
+    static bool? _hasNhtGenitalia;
+    static bool HasNhtGenitalia => _hasNhtGenitalia ??= ModsConfig.IsActive("zoc2k.nicehealthtab.rjwgenitalia");
 
     public static void TryInstall(Harmony harmony)
     {
@@ -238,9 +243,8 @@ static class NiceHealthTabDollOverlay
         }
         catch (Exception ex)
         {
-            _ready = false;
             GUI.color = Color.white;
-            Log.Warning($"[MilkCum] Nice Health Tab doll overlay disabled: {ex.Message}");
+            Log.WarningOnce($"[MilkCum] Nice Health Tab doll overlay frame error: {ex.Message}", 0x4E485433);
         }
     }
 
@@ -602,7 +606,8 @@ static class NiceHealthTabDollOverlay
         Widgets.DrawBoxSolid(rect, new Color(0.06f, 0.08f, 0.12f, 0.72f));
         float availH = Mathf.Max(0f, rect.height - 2f);
         float curY = rect.yMax - 1f;
-        var bladderLayers = new List<(float frac, Color col, float density, bool isSelf, int srcId)>(8);
+        var bladderLayers = BladderLayerScratch;
+        bladderLayers.Clear();
         if (dbhUrine01 > 0.005f)
             bladderLayers.Add((dbhUrine01, UiFlowLayout.FluidUrineColor, FluidStratificationMath.GetDensityGPerMl(FluidStratumKind.Urine), true, pawn.thingIDNumber));
         if (comp?.entries != null)
@@ -757,6 +762,15 @@ static class NiceHealthTabDollOverlay
 
     static void HandleZoneInteraction(Pawn pawn, Rect rect, UnifiedBodyPort port, string tip)
     {
+        if (_zoomMode != InPlaceZoomMode.None
+            && pawn != null
+            && _zoomPawnId == pawn.thingIDNumber
+            && _activeZoomPanelRect.width > 1f
+            && Event.current != null
+            && _activeZoomPanelRect.Contains(Event.current.mousePosition))
+        {
+            return;
+        }
         if (!string.IsNullOrEmpty(tip))
             TooltipHandler.TipRegion(rect, tip);
         Event e = Event.current;
@@ -1068,6 +1082,7 @@ static class NiceHealthTabDollOverlay
             {
                 _zoomPawnId = pawn.thingIDNumber;
                 _zoomMode = InPlaceZoomMode.None;
+                _activeZoomPanelRect = default;
             }
 
             var prevColor = GUI.color;
@@ -1089,6 +1104,7 @@ static class NiceHealthTabDollOverlay
                 {
                     float ph = Mathf.Clamp(dollRect.height - 148f, 154f, 240f);
                     Rect panel = new(dollRect.x + 2f, dollRect.y + 48f, dollRect.width - 4f, ph);
+                    _activeZoomPanelRect = panel;
                     UiFlowLayout.DrawBox(panel, AnatomyXRayTextures.ColCardBg, UiFlowLayout.ColActiveBorder);
 
                     Rect hdr = new(panel.x + 4f, panel.y + 2f, panel.width - 8f, 20f);
@@ -1133,6 +1149,10 @@ static class NiceHealthTabDollOverlay
                         Event.current.Use();
                         NiceHealthTabQuickMenu.OpenForPort(pawn, _zoomMode == InPlaceZoomMode.Mammary ? UnifiedBodyPort.Breasts : UnifiedBodyPort.Genitals);
                     }
+                }
+                else
+                {
+                    _activeZoomPanelRect = default;
                 }
             }
             finally

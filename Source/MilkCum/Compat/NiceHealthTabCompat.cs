@@ -19,8 +19,10 @@ public static class NiceHealthTabCompat
     static bool _applied;
     static MethodInfo _drawHealthCard;
 
+    static bool? _installed;
+
     public static bool Installed =>
-        ModLister.AnyFromListActive(new System.Collections.Generic.List<string> { "Andromeda.NiceHealthTab" });
+        _installed ??= ModsConfig.IsActive("Andromeda.NiceHealthTab");
 
     public static void ApplyPatches(Harmony harmony)
     {

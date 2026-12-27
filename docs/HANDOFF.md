@@ -15,6 +15,18 @@
 
 ## 最近交接
 
+## [2026-12-27 20:54] Antigravity | Domain: UI 与 X-Ray / 外部兼容与 XML | Base: a6ef254c -> WIP（未提交）
+- **完成内容**：
+  - 全面审计并修复 Nice Health Tab 兼容层 10 项已核实问题：
+    1. `About/About.xml` `<loadAfter>` 补齐 `Andromeda.NiceHealthTab` 与 `zoc2k.nicehealthtab.rjwgenitalia`。
+    2. `NiceHealthTabCompat.Installed` 与 `NiceHealthTabDollOverlay.HasNhtGenitalia` 改为惰性 `bool?` 缓存，消除 `OnGUI` 每帧 `new List<string>` 与 `ModLister` 扫描。
+    3. `NiceHealthTabDollOverlay`：膀胱分层列表改复用 `BladderLayerScratch`；记录 `_activeZoomPanelRect` 并在 `HandleZoneInteraction` 拦截穿透，修复展开解剖框时底层热区吃掉右键/Tooltip；`DrawPartPostfix` 异常改为 `Log.WarningOnce` 跳过当前帧，不再 `_ready = false` 一错永停。
+    4. `NiceHealthTabQuickMenu`：部位加/解锁改走 `DispatchConfigure(..., requireMasterLockKey: true)` 防无钥匙越权上锁，并补齐 `AddHeadOptions` 的 `HoodLocked` 切换；`OpenOverview` 一键全开/全关补算 `nano.HoodLocked`、活体衣形态/样式改走 `requireMasterLockKey: nano.IsHololocked`、解总锁补齐束臂禁用与 1.5s 走近排队；更换溢乳垫与贞操笼改尺码统一走 `AccessExecutor.TryDispatchPartControl`；`AddGenitalOptions` 补齐独立便携吸精泵 / 吸阴泵开关。
+- **改动文件**：`About/About.xml`、`Source/MilkCum/Compat/{NiceHealthTabCompat,NiceHealthTabDollOverlay,NiceHealthTabQuickMenu}.cs`、`Versions/1.7/Assemblies/*.dll`、`docs/HANDOFF.md`。
+- **验证证据**：`Scripts/PrePushCheck.ps1` 运行结果见本轮汇报。
+- **遗留 / 交给下一棒**：`docs/PROGRESS.md` 仍无活跃代码待办；按 `docs/QA_CHECKLIST.md` 进游戏验收即可。
+- **待实机验证**：见 `docs/QA_CHECKLIST.md`（重点抽查 NHT 纸娃娃右键菜单与原地展开防穿透）。
+
 ## [2026-12-27 20:42] Antigravity | Domain: 核心配置 / 仓库卫生 | Base: e9908461 -> main（已推送）
 - **完成内容**：
   - 推送 `bd6a7f2f`（文档/Skills 重组）与 `e9908461`（X-Ray 2.0 + P3-1/P3-2 修复）至 `origin/main`。
@@ -37,21 +49,4 @@
   - `dotnet test Source\MilkCum.Tests\MilkCum.Tests.csproj -c 1.7`：**144 / 144 通过**（0 失败，0 跳过）
   - Keyed EN/ZH 1:1：`1586` 键零差异；XML 全量解析 0 错误；无 `Versions/Assemblies/` 幽灵目录。
 - **遗留 / 交给下一棒**：按提交建议将「文档/Skill/规范重组」与「X-Ray 2.0 WIP + P3 修复」拆成两个独立 commit；仓库卫生见 `P3-3`。
-- **待实机验证**：见 `docs/QA_CHECKLIST.md`。
-
-## [2026-12-27 20:30] Antigravity | Domain: 本地化与工具 / 文档与规范架构 | Base: 1482ec4f -> WIP（未提交）
-- **完成内容**：
-  - 按「降 Token + 清晰分工」方案完成文档、规则、Skills 与多 AI 协同体系分层重组：
-    1. 新建根目录常驻总纲 `AGENTS.md`（≤ 150 行）。
-    2. 新建 5 个按需 Skills（`.agents/skills/{csharp-harmony-arch,rimworld-xml-defs,balance-and-mechanics,localization-and-art,multi-ai-handoff}/`）及配套 `references/`。
-    3. 建立 `docs/{PROGRESS,HANDOFF,QA_CHECKLIST,ART_BACKLOG}.md`、`docs/reference/`（7 份真源并修正 Gonadz/sln/CompatStubs/Languages 漂移）及 `docs/archive/{batches,proposals,reviews}/`。
-    4. 清理旧 `协同工作/00-*`、`来自*`、`04-ChatGPT/`、`99-待手动删除/` 及根目录 `游戏内检查清单.md`；原地保留 `协同工作/{RawXRay,xray,图库}/` 408 个媒体文件。
-    5. 收敛 `.cursor/` 为单条薄指针 `.cursor/rules/agents-guide.mdc`（删除重复 `.mdc`、`.cursor/skills/`、`.cursor/agents/`）。
-    6. 修复 `Scripts/PrePushCheck.ps1`：新增可选 `-RequireRjw17` 开关，默认沿用日常 RJW 1.6 程序集回退并加 `-m:1`。
-- **改动文件**：`AGENTS.md`、`.agents/skills/**`、`.cursor/rules/agents-guide.mdc`、`docs/**`、`Scripts/PrePushCheck.ps1`、`协同工作/README.md`（及清理已替代的旧 Markdown 与 `.cursor` 旧目录）。
-- **保护项核对**：未触碰任何未提交业务代码、`Versions/1.7/Assemblies/MilkCum.dll`、`Assets/XRayV2/` 或 `协同工作/{RawXRay,xray,图库}/` 原始素材。
-- **验证证据**：已通过 `AGENTS.md` 行数、Skills 完整度、`.cursor/` 瘦身、文档死链、保护清单、PowerShell 语法与 XML/Keyed 校验（具体输出见本轮汇报）。
-- **遗留 / 交给下一棒**：
-  - 当前工作区同时存在上一轮的 **X-Ray 2.0 未提交 WIP**（登记于 `docs/PROGRESS.md` §1），提交前请按模块分开 commit。
-  - 可顺手处理 `docs/PROGRESS.md` §2 的 `P3-1`（`NiceHealthTabDollOverlay` 贴图缓存）与 `P3-2`（`SexXRayStateTracker` 淘汰与读档清理）。
 - **待实机验证**：见 `docs/QA_CHECKLIST.md`。
