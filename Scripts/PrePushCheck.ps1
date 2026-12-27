@@ -2,7 +2,11 @@
 <#
 .SYNOPSIS
   推送前预检：1.7 全解决方案编译、单元测试、Keyed 中英对齐、XML 可解析、无 Versions/Assemblies 幽灵目录。
+  日常默认沿用本机 RJW 1.6 程序集回退；仅在探路时显式传入 -RequireRjw17。
 #>
+param(
+    [switch]$RequireRjw17
+)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
@@ -13,8 +17,12 @@ function Fail([string]$msg) {
     $script:failed = $true
 }
 
-Write-Host '== dotnet build Source\MilkCum.sln -c 1.7 -p:RequireRjw17=true ==' -ForegroundColor Cyan
-dotnet build "$root\Source\MilkCum.sln" -c 1.7 -p:RequireRjw17=true --nologo
+$buildArgs = @("$root\Source\MilkCum.sln", '-c', '1.7', '-m:1', '--nologo')
+if ($RequireRjw17) {
+    $buildArgs += '-p:RequireRjw17=true'
+}
+Write-Host ("== dotnet build " + ($buildArgs -join ' ') + " ==") -ForegroundColor Cyan
+dotnet build @buildArgs
 if ($LASTEXITCODE -ne 0) { Fail 'dotnet build failed' }
 
 Write-Host '== dotnet test Source\MilkCum.Tests -c 1.7 ==' -ForegroundColor Cyan

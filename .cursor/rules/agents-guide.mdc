@@ -1,0 +1,10 @@
+---
+description: 全局红线、目录边界与按需 Skill 路由的唯一真源在根目录 AGENTS.md
+alwaysApply: true
+---
+
+# rjw-cummilk 唯一规则入口
+
+- 所有全局红线（仅支持 RimWorld 1.7、禁旧档兼容、不重复造轮子、构建/单测规范）与路由表以根目录 **`AGENTS.md`** 为唯一真源，不再在此重复维护。
+- 按需技能统一在 **`.agents/skills/`**（按任务加载对应 `SKILL.md`）。
+- 进度、交接与专题参考文档统一在 **`docs/`**（`PROGRESS.md` / `HANDOFF.md` / `QA_CHECKLIST.md` / `ART_BACKLOG.md` / `reference/`）。
