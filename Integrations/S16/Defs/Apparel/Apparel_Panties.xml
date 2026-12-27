@@ -25,7 +25,7 @@
             <SexSatisfaction>0.2</SexSatisfaction>
         </equippedStatOffsets>
         <thingCategories>
-            <li>BeltsOnSkinBondage</li>
+            <li>S16_Underwear</li>
         </thingCategories>
         <apparel>
             <countsAsClothingForNudity>false</countsAsClothingForNudity>
@@ -83,7 +83,7 @@
             <SexSatisfaction>0.1</SexSatisfaction>
         </equippedStatOffsets>
         <thingCategories>
-            <li>BeltsOnSkinBondage</li>
+            <li>S16_Underwear</li>
         </thingCategories>
         <apparel>
             <bodyPartGroups>
@@ -140,7 +140,7 @@
             <SexSatisfaction>0.1</SexSatisfaction>
         </equippedStatOffsets>
         <thingCategories>
-            <li>BeltsOnSkinBondage</li>
+            <li>S16_Underwear</li>
         </thingCategories>
         <apparel>
             <bodyPartGroups>
@@ -197,7 +197,7 @@
             <SexSatisfaction>0.1</SexSatisfaction>
         </equippedStatOffsets>
         <thingCategories>
-            <li>BeltsOnSkinBondage</li>
+            <li>S16_Underwear</li>
         </thingCategories>
         <apparel>
             <countsAsClothingForNudity>false</countsAsClothingForNudity>

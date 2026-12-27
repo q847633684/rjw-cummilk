@@ -1,22 +1,24 @@
 # 乳井（rjw-cummilk）总进度与状态（PROGRESS）
 
-> HEAD: `1482ec4f` (+ 工作区未提交 WIP：X-Ray 2.0 & 7 项修改) | 更新时间: 2026-12-27 20:30 (北京时间)
+> HEAD: `main`（已提交） | 更新时间: 2026-12-27 20:38 (北京时间)
 > 本文件是唯一活跃进度与状态真源。历史记录见 `docs/archive/`，多 AI 交接见 `docs/HANDOFF.md`，实机人工验收见 `docs/QA_CHECKLIST.md`，挂起贴图见 `docs/ART_BACKLOG.md`。
 
-## 1. 当前工作区 WIP（未提交，切勿覆盖）
+## 1. 近期落地（已入库）
 
-- **X-Ray 2.0 光学合成管线（新增未跟踪）**：
+- **X-Ray 2.0 光学合成管线**：
   - `Source/MilkCum/UI/XRayV2Renderer.cs`
   - `Source/MilkCum/Milk/Data/XRayV2OpticalMath.cs`
   - `Source/MilkCum.Tests/XRayV2OpticalMathTests.cs`
   - `Assets/XRayV2/`（131 张无损 PNG，22.27 MB，运行时按需直读）
-- **未提交修改（7 文件）**：
+- **同批业务修改与 P3 缓存修复（9 文件）**：
   - `Integrations/S16/Defs/Apparel/Apparel_Panties.xml`
   - `Source/MilkCum.Tests/MilkCum.Tests.csproj`
   - `Source/MilkCum/Compat/NiceHealthTabDollOverlay.cs`
   - `Source/MilkCum/Compat/RjwGenesCompat.cs`
   - `Source/MilkCum/Milk/SiblingBond/Patch_SiblingBondExpansion.cs`
   - `Source/MilkCum/UI/AnatomyXRayCanvas.cs`
+  - `Source/MilkCum/UI/SexXRayStateTracker.cs`
+  - `Source/MilkCum/Milk/Helpers/EmTransientCache.cs`
   - `Versions/1.7/Assemblies/MilkCum.dll`
 
 ## 2. 活跃待办与已知问题

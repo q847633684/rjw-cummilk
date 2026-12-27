@@ -15,13 +15,14 @@ static class Patch_SiblingBondExpansion
 {
     [HarmonyPatch(typeof(GenRecipe), nameof(GenRecipe.MakeRecipeProducts))]
     [HarmonyPostfix]
-    static void RecipeProducts(IEnumerable<Thing> __result, Pawn worker)
+    static IEnumerable<Thing> RecipeProducts(IEnumerable<Thing> __result, Pawn worker)
     {
-        if (worker == null || __result == null) return;
+        if (__result == null) yield break;
         foreach (Thing t in __result)
         {
-            if (t?.def?.IsNutritionGivingIngestible == true)
+            if (worker != null && t?.def?.IsNutritionGivingIngestible == true)
                 SiblingBondMealHelper.OnMealProduced(worker, t);
+            yield return t;
         }
     }
 
@@ -99,13 +100,13 @@ static class Patch_SiblingBondExpansion
 
     [HarmonyPatch(typeof(CompArt), nameof(CompArt.JustCreatedBy))]
     [HarmonyPostfix]
-    static void ArtCreated(Pawn creator, CompArt __instance)
+    static void ArtCreated(Pawn pawn, CompArt __instance)
     {
-        if (creator == null || __instance == null) return;
-        if (!SiblingBondUtility.TryGetAdultSiblingPartner(creator, out Pawn partner)) return;
-        if (!SiblingBondEnvironmentHelper.SameRoom(creator, partner)) return;
-        creator.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_SiblingArtBond, partner);
-        if (Rand.Chance(0.45f) && !__instance.Title.NullOrEmpty())
+        if (pawn == null || __instance == null) return;
+        if (!SiblingBondUtility.TryGetAdultSiblingPartner(pawn, out Pawn partner)) return;
+        if (!SiblingBondEnvironmentHelper.SameRoom(pawn, partner)) return;
+        pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(MilkCumDefOf.MilkCum_SiblingArtBond, partner);
+        if (__instance.Active && __instance.CanShowArt && Rand.Chance(0.45f) && !__instance.Title.NullOrEmpty())
             __instance.Title = "MilkCum.SiblingBond.ArtTitleSuffix".Translate(__instance.Title);
     }
 

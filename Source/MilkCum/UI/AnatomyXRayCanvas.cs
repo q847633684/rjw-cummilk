@@ -36,6 +36,48 @@ internal static class AnatomyXRayCanvas
     static readonly List<BreastPoolEntry> CompactScratch = new(8);
     static readonly Dictionary<(int pawnId, int channel), FluidFlowChannelState> FlowStates = new();
     static bool _pelvisPreferMale;
+    static bool _pelvisShowLinked = true;
+    static int _partnerSnapPawnId;
+    static int _partnerSnapTick = -99999;
+    static FluidAccessSnapshot _partnerSnapCache;
+
+    static FluidAccessSnapshot GetPartnerSnapshotCached(Pawn partner)
+    {
+        if (partner == null || partner.Destroyed) return null;
+        int now = Find.TickManager?.TicksGame ?? 0;
+        if (_partnerSnapCache == null || _partnerSnapPawnId != partner.thingIDNumber || now - _partnerSnapTick >= 15)
+        {
+            _partnerSnapCache = FluidAccessSnapshot.Build(partner, partner.CompMilkCumMilkable());
+            _partnerSnapPawnId = partner.thingIDNumber;
+            _partnerSnapTick = now;
+        }
+        return _partnerSnapCache;
+    }
+
+    static Rect FitAspectRect(Rect container, float aspectWOverH)
+    {
+        float w = container.width;
+        float h = w / Mathf.Max(0.1f, aspectWOverH);
+        if (h > container.height)
+        {
+            h = container.height;
+            w = h * aspectWOverH;
+        }
+        return new Rect(container.center.x - w * 0.5f, container.center.y - h * 0.5f, w, h);
+    }
+
+    static bool HasWornVaginalVibrator(Pawn pawn)
+    {
+        var worn = pawn?.apparel?.WornApparel;
+        if (worn == null) return false;
+        for (int i = 0; i < worn.Count; i++)
+        {
+            if (worn[i]?.TryGetComp<Comp_VibratorPhysiology>() is { props: CompProperties_VibratorPhysiology vpp }
+                && vpp.lubricationBoost > 0f && !vpp.plugAnus)
+                return true;
+        }
+        return false;
+    }
 
     static sbyte SampleFlow(Pawn pawn, int channel, float currentMl, out float intensity01)
     {
@@ -628,32 +670,50 @@ internal static class AnatomyXRayCanvas
         {
             UiFlowLayout.DrawBox(artCard, AnatomyXRayTextures.ColCardBg, ColCardBorder);
 
-            // 方向引导 & 双性视角切换按钮
-            Text.Font = GameFont.Tiny;
-            Text.Anchor = TextAnchor.MiddleLeft;
-            GUI.color = UiFlowLayout.DetailKey;
-            Widgets.Label(new Rect(artCard.x + 8f, artCard.y + 4f, artCard.width - 108f, 18f), "MilkCum.XRayPelvicOrientation".Translate());
+            // 方向引导 & 互联双人 / 双性视角切换按钮
+            Pawn linkPartner = null;
+            bool hasLink = XRayV2Renderer.IsAvailable && CatheterLinkUtility.TryGetActiveLink(pawn, out linkPartner) && linkPartner != null;
+            float btnRx = artCard.xMax - 8f;
 
             if (hasVagina && hasPenis)
             {
                 string toggleLab = (showMale ? "MilkCum.XRayPelvicViewMale" : "MilkCum.XRayPelvicViewFemale").Translate();
-                if (UiFlowLayout.DrawButton(new Rect(artCard.xMax - 92f, artCard.y + 3f, 84f, 20f), toggleLab, UiBtnTone.Purple))
+                btnRx -= 84f;
+                if (UiFlowLayout.DrawButton(new Rect(btnRx, artCard.y + 3f, 84f, 20f), toggleLab, UiBtnTone.Purple))
                     _pelvisPreferMale = !_pelvisPreferMale;
+                btnRx -= 4f;
+            }
+            if (hasLink)
+            {
+                string linkBtn = _pelvisShowLinked ? "单人透视" : "互联双人";
+                btnRx -= 68f;
+                if (UiFlowLayout.DrawButton(new Rect(btnRx, artCard.y + 3f, 68f, 20f), linkBtn, _pelvisShowLinked ? UiBtnTone.Active : UiBtnTone.Base))
+                    _pelvisShowLinked = !_pelvisShowLinked;
+                btnRx -= 4f;
             }
 
-            // 4:3 保持真实医学解剖比例居中绘制
-            float maxW = artCard.width - 12f;
-            float maxH = artCard.height - 28f;
-            float w = maxW;
-            float h = w * 0.75f;
-            if (h > maxH) { h = maxH; w = h * (4f / 3f); }
-            Rect imgRect = new(artCard.center.x - w * 0.5f, artCard.y + 24f + (maxH - h) * 0.5f, w, h);
+            Text.Font = GameFont.Tiny;
+            Text.Anchor = TextAnchor.MiddleLeft;
+            GUI.color = UiFlowLayout.DetailKey;
+            Widgets.Label(new Rect(artCard.x + 8f, artCard.y + 4f, Mathf.Max(60f, btnRx - (artCard.x + 8f)), 18f),
+                (hasLink && _pelvisShowLinked)
+                    ? $"互联导尿 · {pawn.LabelShort} ⇄ {linkPartner.LabelShort}"
+                    : "MilkCum.XRayPelvicOrientation".Translate().ToString());
+
+            Rect artArea = new(artCard.x + 6f, artCard.y + 24f, artCard.width - 12f, artCard.height - 28f);
 
             MenstruationCompat.MenstruationVisualSnapshot mSnap = hasVagina
                 ? MenstruationCompat.ReadVisualSnapshot(pawn)
                 : default;
 
-            DrawRealPelvicArtwork(imgRect, pawn, snap, mSnap, showMale, compact: false);
+            if (hasLink && _pelvisShowLinked && TryDrawLinkedTransferArtwork(artArea, pawn, snap, linkPartner, compact: false))
+            {
+                // 双人互联实时输液 X-Ray 已完成绘制
+            }
+            else
+            {
+                DrawRealPelvicArtwork(artArea, pawn, snap, mSnap, showMale, compact: false);
+            }
 
             // 右侧三腔室数值侧栏
             DrawPelvicSidebar(sideCard, pawn, snap, mSnap, showMale);
@@ -681,14 +741,8 @@ internal static class AnatomyXRayCanvas
             ? MenstruationCompat.ReadVisualSnapshot(pawn)
             : default;
 
-        float maxW = rect.width;
-        float maxH = rect.height - 18f;
-        float w = maxW;
-        float h = w * 0.75f;
-        if (h > maxH) { h = maxH; w = h * (4f / 3f); }
-        Rect imgRect = new(rect.center.x - w * 0.5f, rect.y + (maxH - h) * 0.5f, w, h);
-
-        DrawRealPelvicArtwork(imgRect, pawn, snap, mSnap, showMale, compact: true);
+        Rect artArea = new(rect.x, rect.y, rect.width, rect.height - 18f);
+        DrawRealPelvicArtwork(artArea, pawn, snap, mSnap, showMale, compact: true);
 
         Text.Font = GameFont.Tiny;
         Text.Anchor = TextAnchor.MiddleCenter;
@@ -697,6 +751,45 @@ internal static class AnatomyXRayCanvas
             ? $"{mSnap.StageLabel} · {mSnap.TotalCumMl:0.#} mL"
             : $"B:{snap.BladderChamber.OccupiedMl:0} · W:{snap.WombChamber.OccupiedMl:0} · R:{snap.RectumChamber.OccupiedMl:0}";
         Widgets.Label(new Rect(rect.x, rect.yMax - 18f, rect.width, 18f), footer);
+    }
+
+    static bool TryDrawLinkedTransferArtwork(Rect artArea, Pawn pawn, FluidAccessSnapshot snap, Pawn partner, bool compact)
+    {
+        if (pawn == null || partner == null) return false;
+        FluidAccessSnapshot partnerSnap = GetPartnerSnapshotCached(partner);
+        if (partnerSnap == null) return false;
+
+        // 左侧解剖图固定为男性侧，右侧固定为女性侧；按真实性器官排布左右角色
+        bool pawnIsMaleSide = (snap.ShowGenitalsSemen && !snap.ShowGenitalsVagina)
+            || (!(partnerSnap.ShowGenitalsSemen && !partnerSnap.ShowGenitalsVagina) && pawn.thingIDNumber < partner.thingIDNumber);
+        Pawn leftPawn = pawnIsMaleSide ? pawn : partner;
+        FluidAccessSnapshot leftSnap = pawnIsMaleSide ? snap : partnerSnap;
+        Pawn rightPawn = pawnIsMaleSide ? partner : pawn;
+        FluidAccessSnapshot rightSnap = pawnIsMaleSide ? partnerSnap : snap;
+
+        int mode = CatheterLinkUtility.GetFlowModeFor(leftPawn, rightPawn);
+        int flowDir = mode == 1 ? 1 : (mode == 2 ? -1 : 0);
+
+        Texture2D tex = XRayV2Renderer.RenderLinkedTransfer(leftPawn, leftSnap, rightPawn, rightSnap, flowDir, compact);
+        if (tex == null) return false;
+
+        Rect imgRect = FitAspectRect(artArea, tex.width / (float)Mathf.Max(1, tex.height));
+        GUI.color = Color.white;
+        GUI.DrawTexture(imgRect, tex);
+
+        if (!compact)
+        {
+            Text.Font = GameFont.Tiny;
+            Text.Anchor = TextAnchor.UpperLeft;
+            GUI.color = new Color(0.86f, 0.94f, 1f, 0.92f);
+            Widgets.Label(new Rect(imgRect.x + 6f, imgRect.y + 4f, imgRect.width * 0.45f, 18f),
+                $"{leftPawn.LabelShort} ({leftSnap.BladderChamber.OccupiedMl:0} mL)");
+            Text.Anchor = TextAnchor.UpperRight;
+            Widgets.Label(new Rect(imgRect.x + imgRect.width * 0.55f, imgRect.y + 4f, imgRect.width * 0.45f - 6f, 18f),
+                $"{rightPawn.LabelShort} ({rightSnap.BladderChamber.OccupiedMl:0} mL)");
+            GUI.color = Color.white;
+        }
+        return true;
     }
 
     enum FemalePelvisState : byte
@@ -1020,7 +1113,7 @@ internal static class AnatomyXRayCanvas
     }
 
     static void DrawRealPelvicArtwork(
-        Rect imgRect,
+        Rect artArea,
         Pawn pawn,
         FluidAccessSnapshot snap,
         MenstruationCompat.MenstruationVisualSnapshot mSnap,
@@ -1046,7 +1139,84 @@ internal static class AnatomyXRayCanvas
             ? Mathf.Lerp(0.68f, 1.0f, sexState.EjacFillBlend01)
             : 1.0f;
 
-        bool hasCath = CatheterUtility.TryGetActiveCatheter(pawn, out _, out _, out _, out _);
+        bool hasCath = CatheterUtility.TryGetActiveCatheter(pawn, out bool cathValveOpen, out _, out _, out BagHangPosition cathHang);
+        bool cathInfusing = cathHang == BagHangPosition.HighInfuse;
+
+        // ─── X-Ray 2.0 真实透明黏膜渲染管线（非妊娠/非排卵态优先走 2.0：25 档扩张 + 像素锁死导尿管 + V7 24帧单向抽插）───
+        bool useLegacyPregOrOvul = !showMale && ((!isEgg && pregProg > 0.005f) || (mSnap.IsOvulating && !hasLiveSex && bFill01 < 0.25f && wFill01 < 0.25f && rFill01 < 0.35f));
+        if (!useLegacyPregOrOvul && XRayV2Renderer.IsAvailable)
+        {
+            XRayV2ThrustKind thrustKind = showMale
+                ? XRayV2ThrustKind.None
+                : XRayV2StateSelector.SelectThrustKind(hasLiveSex && sexState.IsVaginal, hasLiveSex && sexState.IsMachine, HasWornVaginalVibrator(pawn), hasDilator: false);
+
+            Texture2D v2Tex = thrustKind != XRayV2ThrustKind.None
+                ? XRayV2Renderer.RenderFemaleThrustAnimation(pawn, snap, thrustKind, hasLiveSex && sexState.EjacActive, hasLiveSex && sexState.IsMachine, mSnap.IsBleeding, compact, liveFillScale)
+                : XRayV2Renderer.RenderSinglePelvis(pawn, snap, showMale, mSnap.IsBleeding, hasCath, cathValveOpen, cathInfusing, compact, liveFillScale);
+
+            if (v2Tex != null)
+            {
+                Rect v2Rect = FitAspectRect(artArea, v2Tex.width / (float)Mathf.Max(1, v2Tex.height));
+                GUI.color = Color.white;
+                GUI.DrawTexture(v2Rect, v2Tex);
+
+                // 轻量化生理状态与特殊叠加（绝不叠加旧版蓝线假导尿管或旧版假阴影矩形！）
+                if (!showMale)
+                {
+                    var anatV2 = pawn.GetAnatomyComp();
+                    if (anatV2?.HasIntactHymen() == true && thrustKind == XRayV2ThrustKind.None)
+                    {
+                        Vector2 hy = Pt(v2Rect, 0.495f, 0.675f);
+                        if (AnatomyXRayTextures.DetailHymen != null)
+                        {
+                            GUI.color = new Color(1f, 1f, 1f, 0.90f);
+                            GUI.DrawTexture(new Rect(hy.x - 10f, hy.y - 5f, 20f, 10f), AnatomyXRayTextures.DetailHymen);
+                        }
+                    }
+                    int parasitesV2 = GonadzCompat.CountWombOrGonadParasites(pawn);
+                    if (parasitesV2 > 0)
+                    {
+                        float pp = 0.72f + 0.28f * Mathf.Sin(Time.realtimeSinceStartup * 4.5f);
+                        int dots = Mathf.Min(4, parasitesV2);
+                        for (int i = 0; i < dots; i++)
+                        {
+                            Vector2 sp = Pt(v2Rect, 0.495f + (i - (dots - 1) * 0.5f) * 0.03f, 0.43f + (i % 2 == 0 ? -0.02f : 0.02f));
+                            GUI.color = new Color(1f, 1f, 1f, pp);
+                            GUI.DrawTexture(new Rect(sp.x - 9f, sp.y - 9f, 18f, 18f), AnatomyXRayTextures.DetailParasite ?? AnatomyXRayTextures.SoftGlow);
+                        }
+                    }
+                    if (hasLiveSex && sexState.IsVaginal && sexState.EjacActive)
+                    {
+                        Rect v2Uterus = SubRect(v2Rect, 0.43f, 0.36f, 0.60f, 0.54f);
+                        Rect v2Vagina = SubRect(v2Rect, 0.45f, 0.52f, 0.60f, 0.72f);
+                        DrawLiveIntercourseAndEjaculation(v2Rect, v2Uterus, v2Vagina, pawn, sexState, showMale: false, compact);
+                    }
+                }
+                else
+                {
+                    if (GenitalStateSync.IsVasectomized(pawn) && AnatomyXRayTextures.ClampRing != null)
+                    {
+                        Vector2 vc = Pt(v2Rect, 0.275f, 0.575f);
+                        GUI.color = Color.white;
+                        GUI.DrawTexture(new Rect(vc.x - 10f, vc.y - 10f, 20f, 20f), AnatomyXRayTextures.ClampRing);
+                    }
+                    if (hasLiveSex && sexState.EjacActive)
+                        DrawLiveIntercourseAndEjaculation(v2Rect, default, default, pawn, sexState, showMale: true, compact);
+                }
+
+                // 乳胶同化微光
+                float uAssimV2 = LatexAssimilationSystem.GetPortAssimilationProgress(pawn, UnifiedBodyPort.Urethra);
+                float gAssimV2 = LatexAssimilationSystem.GetPortAssimilationProgress(pawn, UnifiedBodyPort.Genitals);
+                float aAssimV2 = LatexAssimilationSystem.GetPortAssimilationProgress(pawn, UnifiedBodyPort.Anus);
+                if (uAssimV2 > 0.05f) { GUI.color = new Color(ColLatexGlow.r, ColLatexGlow.g, ColLatexGlow.b, uAssimV2 * 0.20f); GUI.DrawTexture(SubRect(v2Rect, 0.28f, 0.44f, 0.56f, 0.60f), AnatomyXRayTextures.SoftGlow); }
+                if (!showMale && gAssimV2 > 0.05f) { GUI.color = new Color(ColLatexGlow.r, ColLatexGlow.g, ColLatexGlow.b, gAssimV2 * 0.20f); GUI.DrawTexture(SubRect(v2Rect, 0.42f, 0.36f, 0.62f, 0.56f), AnatomyXRayTextures.SoftGlow); }
+                if (aAssimV2 > 0.05f) { GUI.color = new Color(ColLatexGlow.r, ColLatexGlow.g, ColLatexGlow.b, aAssimV2 * 0.20f); GUI.DrawTexture(SubRect(v2Rect, 0.58f, 0.40f, 0.74f, 0.68f), AnatomyXRayTextures.SoftGlow); }
+                GUI.color = Color.white;
+                return;
+            }
+        }
+
+        Rect imgRect = FitAspectRect(artArea, 4f / 3f);
         FemalePelvisState fDesired = FemalePelvisState.Base;
         FemalePelvisState fResolved = FemalePelvisState.Base;
         MalePelvisState mResolved = MalePelvisState.Base;
@@ -1910,6 +2080,18 @@ internal static class AnatomyXRayCanvas
 
             float rowY = footer.y + 27f;
             float rx = footer.xMax - 8f;
+            if (CatheterLinkUtility.TryGetActiveLink(pawn, out Pawn footerLinkPartner) && footerLinkPartner != null)
+            {
+                string fmLbl = CatheterLinkUtility.FlowModeLabel(pawn, footerLinkPartner);
+                float fw = Mathf.Max(88f, Text.CalcSize(fmLbl).x + 14f);
+                rx -= fw;
+                if (UiFlowLayout.DrawButton(new Rect(rx, rowY, fw, 22f), fmLbl, UiBtnTone.Purple))
+                {
+                    CatheterLinkUtility.CycleFlowMode(pawn, footerLinkPartner);
+                    snapDirty = true;
+                }
+                rx -= 6f;
+            }
             if (CatheterUtility.TryGetActiveCatheter(pawn, out bool vOpen, out bool cLocked, out Thing bag, out BagHangPosition hang))
             {
                 if (bag != null)

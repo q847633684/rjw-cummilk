@@ -323,17 +323,18 @@ public static class RjwGenesCompat
         return MilkCum.Milk.Permissions.AccessPolicy.CanUsePort(consumer, source, MilkCum.Milk.Data.UnifiedBodyPort.Genitals, out _);
     }
 
-    public static bool TransferFertilin_Prefix(Pawn pawn, Pawn partner)
+    public static bool TransferFertilin_Prefix(SexProps props)
     {
-        if (!LifeForceDrainAllowed(partner, pawn) && !LifeForceDrainAllowed(pawn, partner))
+        if (props?.pawn == null || props.partner == null) return true;
+        if (!LifeForceDrainAllowed(props.partner, props.pawn) && !LifeForceDrainAllowed(props.pawn, props.partner))
             return false;
         return true;
     }
 
-    public static bool SatisfyPersonalLifeForceGain_Postfix_Prefix(Pawn pawn, Pawn partner)
+    public static bool SatisfyPersonalLifeForceGain_Postfix_Prefix(SexProps props)
     {
-        if (pawn == null || partner == null) return true;
-        if (!LifeForceDrainAllowed(partner, pawn) && !LifeForceDrainAllowed(pawn, partner))
+        if (props?.pawn == null || props.partner == null) return true;
+        if (!LifeForceDrainAllowed(props.partner, props.pawn) && !LifeForceDrainAllowed(props.pawn, props.partner))
             return false;
         return true;
     }

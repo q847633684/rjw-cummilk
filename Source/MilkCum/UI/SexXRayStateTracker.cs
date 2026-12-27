@@ -49,7 +49,11 @@ internal static class SexXRayStateTracker
         public bool IsMaleDonor;
     }
 
+    const float StaleRecordMaxAgeSec = 120f;
     static readonly Dictionary<int, BurstRecord> Records = new(32);
+    static readonly List<int> StaleKeysScratch = new(32);
+
+    internal static void ClearTransientCaches() => Records.Clear();
 
     static bool _reflReady;
     static Type _sexDriverType;
@@ -72,8 +76,20 @@ internal static class SexXRayStateTracker
         _sexPropsField = AccessTools.Field(_sexDriverType, "Sexprops");
     }
 
-    static void PruneIfNeeded()
+    static void PruneIfNeeded(float now)
     {
+        if (Records.Count <= 64) return;
+        StaleKeysScratch.Clear();
+        foreach (var kv in Records)
+        {
+            BurstRecord r = kv.Value;
+            float lastActivity = Mathf.Max(r.LastStrokeTime, r.EjacStartTime + r.EjacDurationSec);
+            if (now < lastActivity || now - lastActivity > StaleRecordMaxAgeSec)
+                StaleKeysScratch.Add(kv.Key);
+        }
+        for (int i = 0; i < StaleKeysScratch.Count; i++)
+            Records.Remove(StaleKeysScratch[i]);
+        StaleKeysScratch.Clear();
         if (Records.Count > 128)
             Records.Clear();
     }
@@ -81,8 +97,8 @@ internal static class SexXRayStateTracker
     public static void RecordStroke(Pawn pawn, Pawn partner)
     {
         if (pawn == null) return;
-        PruneIfNeeded();
         float now = Time.realtimeSinceStartup;
+        PruneIfNeeded(now);
         Records.TryGetValue(pawn.thingIDNumber, out BurstRecord rec);
         rec.LastStrokeTime = now;
         if (partner != null) rec.PartnerId = partner.thingIDNumber;
@@ -92,19 +108,20 @@ internal static class SexXRayStateTracker
     public static void RecordEjaculation(Pawn donor, Pawn receiver, xxx.rjwSextype sexType, float amountMl, bool usedCondom)
     {
         if (amountMl <= 0.01f) return;
-        PruneIfNeeded();
         float now = Time.realtimeSinceStartup;
+        PruneIfNeeded(now);
         float dur = FluidFlowDeltaMath.ComputeBurstDurationSec(amountMl);
 
         if (receiver != null)
         {
             Records.TryGetValue(receiver.thingIDNumber, out BurstRecord rec);
+            float prevEjac = rec.EjacStartTime;
             rec.LastStrokeTime = now;
             if (donor != null) rec.PartnerId = donor.thingIDNumber;
             rec.EjacStartTime = now;
             rec.EjacDurationSec = dur;
             rec.LastEjacMl = amountMl;
-            rec.SessionCumMl = (now - rec.EjacStartTime < 90f ? rec.SessionCumMl : 0f) + amountMl;
+            rec.SessionCumMl = (prevEjac > 0f && now - prevEjac < 90f ? rec.SessionCumMl : 0f) + amountMl;
             rec.SexType = sexType;
             rec.UsedCondom = usedCondom;
             rec.IsMaleDonor = false;
@@ -114,12 +131,13 @@ internal static class SexXRayStateTracker
         if (donor != null)
         {
             Records.TryGetValue(donor.thingIDNumber, out BurstRecord rec);
+            float prevEjac = rec.EjacStartTime;
             rec.LastStrokeTime = now;
             if (receiver != null) rec.PartnerId = receiver.thingIDNumber;
             rec.EjacStartTime = now;
             rec.EjacDurationSec = dur;
             rec.LastEjacMl = amountMl;
-            rec.SessionCumMl = (now - rec.EjacStartTime < 90f ? rec.SessionCumMl : 0f) + amountMl;
+            rec.SessionCumMl = (prevEjac > 0f && now - prevEjac < 90f ? rec.SessionCumMl : 0f) + amountMl;
             rec.SexType = sexType;
             rec.UsedCondom = usedCondom;
             rec.IsMaleDonor = true;

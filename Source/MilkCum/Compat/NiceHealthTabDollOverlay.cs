@@ -51,7 +51,34 @@ static class NiceHealthTabDollOverlay
     static Func<object, Rect> _dollBboxGetter;
     static Func<Def, Rect, Rect, Vector2, Rect> _partRectGetter;
     static Texture2D _wetFront;
+    static readonly Dictionary<string, Texture2D> SouthTexCache = new(32);
+    static readonly Dictionary<string, string> WetPathCache = new(8);
     static FieldInfo _widgetCtxField;
+
+    internal static void ClearTransientCaches()
+    {
+        SouthTexCache.Clear();
+        WetPathCache.Clear();
+        _zoomMode = InPlaceZoomMode.None;
+        _zoomPawnId = -1;
+    }
+
+    static Texture2D GetSouthTexCached(string basePath)
+    {
+        if (basePath.NullOrEmpty()) return null;
+        if (SouthTexCache.TryGetValue(basePath, out var cached)) return cached;
+        var tex = ContentFinder<Texture2D>.Get($"{basePath}_south", reportFailure: false);
+        SouthTexCache[basePath] = tex;
+        return tex;
+    }
+
+    static string GetWetPathCached(string root)
+    {
+        if (WetPathCache.TryGetValue(root, out var wetPath)) return wetPath;
+        wetPath = root.Replace("_Dry", "_Wet");
+        WetPathCache[root] = wetPath;
+        return wetPath;
+    }
 
     enum InPlaceZoomMode : byte { None = 0, Mammary = 1, Pelvic = 2 }
     static InPlaceZoomMode _zoomMode;
@@ -863,10 +890,8 @@ static class NiceHealthTabDollOverlay
         if (root.NullOrEmpty()) return;
         var absorb = pad.TryGetComp<Comp_ApparelFluidAbsorb>();
         bool wet = absorb != null && absorb.FillRatio > 0.05f;
-        string path = wet ? root.Replace("_Dry", "_Wet") : root;
-        var tex = ContentFinder<Texture2D>.Get($"{path}_south", reportFailure: false);
-        if (tex == null)
-            tex = ContentFinder<Texture2D>.Get($"{root}_south", reportFailure: false);
+        string path = wet ? GetWetPathCached(root) : root;
+        var tex = GetSouthTexCached(path) ?? GetSouthTexCached(root);
         if (tex == null) return;
         Color c = Color.white;
         if (wet && absorb != null)
@@ -885,9 +910,9 @@ static class NiceHealthTabDollOverlay
         int level = PortablePumpVisualHelper.OrganSizeTier(pump);
         string worn = pump.def.apparel.wornGraphicPath;
         string path = PortablePumpVisualHelper.ResolvePumpGraphicPath(pump, worn, level);
-        var tex = ContentFinder<Texture2D>.Get($"{path}_south", reportFailure: false);
+        var tex = GetSouthTexCached(path);
         if (tex == null && !worn.NullOrEmpty())
-            tex = ContentFinder<Texture2D>.Get($"{worn}_Thin_south", reportFailure: false);
+            tex = GetSouthTexCached($"{worn}_Thin");
         if (tex == null) return;
         GUI.color = Color.white;
         var r = new Rect(chest.x - chest.width * 0.02f, chest.y, chest.width * 1.04f, chest.height * 1.05f);
@@ -1152,7 +1177,8 @@ static class NiceHealthTabDollOverlay
             }
             bool hasV = false;
             try { hasV = Genital_Helper.has_vagina(pawn); } catch { }
-            Texture2D tex = hasV ? AnatomyXRayTextures.RealPelvisFemaleCutout : AnatomyXRayTextures.RealPelvisMaleCutout;
+            Texture2D tex = (XRayV2Renderer.IsAvailable ? XRayV2Renderer.GetStaticPreviewTexture(isMale: !hasV) : null)
+                ?? (hasV ? AnatomyXRayTextures.RealPelvisFemaleCutout : AnatomyXRayTextures.RealPelvisMaleCutout);
             GUI.color = Color.white;
             if (tex != null) GUI.DrawTexture(r.ContractedBy(2f), tex);
         }
