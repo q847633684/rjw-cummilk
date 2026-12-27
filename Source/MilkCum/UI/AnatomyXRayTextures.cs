@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using Verse;
 
@@ -34,14 +35,18 @@ internal static class AnatomyXRayTextures
     static Texture2D _realPelvisFOvulation1;
     static Texture2D _realPelvisFOvulation2;
     static Texture2D _realPelvisFSexVaginal;
+    static Texture2D _realPelvisFSexVaginalFlaccid;
     static Texture2D _realPelvisFSexVaginalInflated;
     static Texture2D _realPelvisFSexAnal;
+    static Texture2D[] _realPelvisFSexVaginalFrames = System.Array.Empty<Texture2D>();
     static readonly Texture2D[] _realPelvisFPregW = new Texture2D[4];  // index 1..3
     static readonly Texture2D[] _realPelvisFPreg = new Texture2D[11];  // index 1..10
 
     static Texture2D _realPelvisM;
     static Texture2D _realPelvisMCatheter;
-    static Texture2D _realPelvisMBladderFull;
+    static Texture2D _realPelvisMBladderFull1;
+    static Texture2D _realPelvisMBladderFull2;
+    static Texture2D _realPelvisMBladderFull3;
     static Texture2D _realPelvisMRectumFull;
     static Texture2D _realPelvisMErectEjac;
     static Texture2D _realPelvisMSexAnal;
@@ -71,6 +76,8 @@ internal static class AnatomyXRayTextures
     public static Texture2D RealPelvisFemaleOvulation1 { get { EnsureRealTextures(); return _realPelvisFOvulation1; } }
     public static Texture2D RealPelvisFemaleOvulation2 { get { EnsureRealTextures(); return _realPelvisFOvulation2; } }
     public static Texture2D RealPelvisFemaleSexVaginal { get { EnsureRealTextures(); return _realPelvisFSexVaginal; } }
+    public static Texture2D RealPelvisFemaleSexVaginalFlaccid { get { EnsureRealTextures(); return _realPelvisFSexVaginalFlaccid; } }
+    public static Texture2D[] RealPelvisFemaleSexVaginalFrames { get { EnsureRealTextures(); return _realPelvisFSexVaginalFrames; } }
     public static Texture2D RealPelvisFemaleSexVaginalInflated { get { EnsureRealTextures(); return _realPelvisFSexVaginalInflated; } }
     public static Texture2D RealPelvisFemaleSexAnal { get { EnsureRealTextures(); return _realPelvisFSexAnal; } }
 
@@ -90,7 +97,10 @@ internal static class AnatomyXRayTextures
 
     public static Texture2D RealPelvisMaleCutout { get { EnsureRealTextures(); return _realPelvisM; } }
     public static Texture2D RealPelvisMaleCatheter { get { EnsureRealTextures(); return _realPelvisMCatheter; } }
-    public static Texture2D RealPelvisMaleBladderFull { get { EnsureRealTextures(); return _realPelvisMBladderFull; } }
+    public static Texture2D RealPelvisMaleBladderFull1 { get { EnsureRealTextures(); return _realPelvisMBladderFull1; } }
+    public static Texture2D RealPelvisMaleBladderFull2 { get { EnsureRealTextures(); return _realPelvisMBladderFull2; } }
+    public static Texture2D RealPelvisMaleBladderFull3 { get { EnsureRealTextures(); return _realPelvisMBladderFull3; } }
+    public static Texture2D RealPelvisMaleBladderFull { get { EnsureRealTextures(); return _realPelvisMBladderFull3 ?? _realPelvisMBladderFull2 ?? _realPelvisMBladderFull1; } }
     public static Texture2D RealPelvisMaleRectumFull { get { EnsureRealTextures(); return _realPelvisMRectumFull; } }
     public static Texture2D RealPelvisMaleErectEjac { get { EnsureRealTextures(); return _realPelvisMErectEjac; } }
     public static Texture2D RealPelvisMaleSexAnal { get { EnsureRealTextures(); return _realPelvisMSexAnal; } }
@@ -119,6 +129,8 @@ internal static class AnatomyXRayTextures
         _realPelvisFOvulation1 = ContentFinder<Texture2D>.Get("UI/XRay/XRay_Pelvis_Female_Ovulation1_Cutout", reportFailure: false);
         _realPelvisFOvulation2 = ContentFinder<Texture2D>.Get("UI/XRay/XRay_Pelvis_Female_Ovulation2_Cutout", reportFailure: false);
         _realPelvisFSexVaginal = ContentFinder<Texture2D>.Get("UI/XRay/XRay_Pelvis_Female_SexVaginal_Cutout", reportFailure: false);
+        _realPelvisFSexVaginalFlaccid = ContentFinder<Texture2D>.Get("UI/XRay/XRay_Pelvis_Female_SexVaginal_Flaccid", reportFailure: false);
+        _realPelvisFSexVaginalFrames = LoadFrameSequence("UI/XRay/Frames/SexVaginal_F");
         _realPelvisFSexVaginalInflated = ContentFinder<Texture2D>.Get("UI/XRay/XRay_Pelvis_Female_SexVaginalInflated_Cutout", reportFailure: false);
         _realPelvisFSexAnal = ContentFinder<Texture2D>.Get("UI/XRay/XRay_Pelvis_Female_SexAnal_Cutout", reportFailure: false);
         for (int w = 1; w <= 3; w++)
@@ -128,7 +140,9 @@ internal static class AnatomyXRayTextures
 
         _realPelvisM = ContentFinder<Texture2D>.Get("UI/XRay/XRay_Pelvis_Male_Cutout", reportFailure: false);
         _realPelvisMCatheter = ContentFinder<Texture2D>.Get("UI/XRay/XRay_Pelvis_Male_Catheter_Cutout", reportFailure: false);
-        _realPelvisMBladderFull = ContentFinder<Texture2D>.Get("UI/XRay/XRay_Pelvis_Male_BladderFull_Cutout", reportFailure: false);
+        _realPelvisMBladderFull1 = ContentFinder<Texture2D>.Get("UI/XRay/XRay_Pelvis_Male_BladderFull1_Cutout", reportFailure: false);
+        _realPelvisMBladderFull2 = ContentFinder<Texture2D>.Get("UI/XRay/XRay_Pelvis_Male_BladderFull2_Cutout", reportFailure: false);
+        _realPelvisMBladderFull3 = ContentFinder<Texture2D>.Get("UI/XRay/XRay_Pelvis_Male_BladderFull3_Cutout", reportFailure: false);
         _realPelvisMRectumFull = ContentFinder<Texture2D>.Get("UI/XRay/XRay_Pelvis_Male_RectumFull_Cutout", reportFailure: false);
         _realPelvisMErectEjac = ContentFinder<Texture2D>.Get("UI/XRay/XRay_Pelvis_Male_ErectEjac_Cutout", reportFailure: false);
         _realPelvisMSexAnal = ContentFinder<Texture2D>.Get("UI/XRay/XRay_Pelvis_Male_SexAnal_Cutout", reportFailure: false);
@@ -185,6 +199,11 @@ internal static class AnatomyXRayTextures
     public static Texture2D MeniscusSubShadow { get; private set; }
     public static Texture2D CavityInnerAo { get; private set; }
     public static Texture2D DeviceAnalPlug { get; private set; }
+    public static Texture2D DeviceVaginalPlug { get; private set; }
+    public static Texture2D DetailHymen { get; private set; }
+    public static Texture2D DetailParasite { get; private set; }
+    public static Texture2D DetailCondomBulb { get; private set; }
+    public static Texture2D DetailNippleScar { get; private set; }
     public static Texture2D DeviceVibrator { get; private set; }
     public static Texture2D DeviceFoleyBalloon { get; private set; }
     public static Texture2D DeviceBreastPumpCupL { get; private set; }
@@ -263,7 +282,70 @@ internal static class AnatomyXRayTextures
         DeviceGenitalPumpCup = BuildDeviceGenitalPumpCup(64);
         DeviceCumPumpSleeve = BuildDeviceCumPumpSleeve(96, 64);
         DeviceVaginaPumpCup = BuildDeviceVaginaPumpCup(72, 64);
-        RippleRing = BuildRippleRing(48);
+        RippleRing = ContentFinder<Texture2D>.Get("UI/XRay/Fluids/Fluid_Ripple", reportFailure: false) ?? BuildRippleRing(48);
+        FluidTexMilk = LoadFluidRepeat("UI/XRay/Fluids/Fluid_Milk") ?? FluidTexMilk;
+        FluidTexUrine = LoadFluidRepeat("UI/XRay/Fluids/Fluid_Urine") ?? FluidTexUrine;
+        FluidTexCum = LoadFluidRepeat("UI/XRay/Fluids/Fluid_Cum") ?? FluidTexCum;
+        FluidTexGirlCum = LoadFluidRepeat("UI/XRay/Fluids/Fluid_GirlCum") ?? FluidTexGirlCum;
+        FluidTexBlood = LoadFluidRepeat("UI/XRay/Fluids/Fluid_Blood") ?? FluidTexBlood;
+        FluidTexLatex = LoadFluidRepeat("UI/XRay/Fluids/Fluid_Latex") ?? FluidTexLatex;
+        MeniscusSheen = ContentFinder<Texture2D>.Get("UI/XRay/Fluids/Fluid_Meniscus", reportFailure: false) ?? MeniscusSheen;
+        MeniscusSubShadow = ContentFinder<Texture2D>.Get("UI/XRay/Fluids/Fluid_SubShadow", reportFailure: false) ?? MeniscusSubShadow;
+        CavityInnerAo = ContentFinder<Texture2D>.Get("UI/XRay/Fluids/Cavity_InnerAo", reportFailure: false) ?? CavityInnerAo;
+        SoftGlow = ContentFinder<Texture2D>.Get("UI/XRay/Fluids/FX_SoftGlow", reportFailure: false) ?? SoftGlow;
+        Droplet = ContentFinder<Texture2D>.Get("UI/XRay/Fluids/Fluid_Droplet", reportFailure: false) ?? Droplet;
+
+        DeviceAnalPlug = ContentFinder<Texture2D>.Get("UI/XRay/Overlays/Overlay_AnalPlug", reportFailure: false) ?? DeviceAnalPlug;
+        DeviceVaginalPlug = ContentFinder<Texture2D>.Get("UI/XRay/Overlays/Overlay_VaginalPlug", reportFailure: false) ?? DeviceAnalPlug;
+        DeviceVibrator = ContentFinder<Texture2D>.Get("UI/XRay/Overlays/Overlay_Vibrator", reportFailure: false) ?? DeviceVibrator;
+        DeviceFoleyBalloon = ContentFinder<Texture2D>.Get("UI/XRay/Overlays/Overlay_FoleyBalloon", reportFailure: false) ?? DeviceFoleyBalloon;
+        DeviceBreastPumpCupL = ContentFinder<Texture2D>.Get("UI/XRay/Overlays/Overlay_BreastPump_L", reportFailure: false) ?? DeviceBreastPumpCupL;
+        DeviceBreastPumpCupR = ContentFinder<Texture2D>.Get("UI/XRay/Overlays/Overlay_BreastPump_R", reportFailure: false) ?? DeviceBreastPumpCupR;
+        DeviceNippleRing = ContentFinder<Texture2D>.Get("UI/XRay/Overlays/Overlay_NippleRing", reportFailure: false) ?? DeviceNippleRing;
+        DeviceNursingPad = ContentFinder<Texture2D>.Get("UI/XRay/Overlays/Overlay_NursingPad", reportFailure: false) ?? DeviceNursingPad;
+        DeviceCumPumpSleeve = ContentFinder<Texture2D>.Get("UI/XRay/Overlays/Overlay_CumPump_Sleeve", reportFailure: false) ?? DeviceCumPumpSleeve;
+        DeviceVaginaPumpCup = ContentFinder<Texture2D>.Get("UI/XRay/Overlays/Overlay_VaginaPump_Cup", reportFailure: false) ?? DeviceVaginaPumpCup;
+        ClampRing = ContentFinder<Texture2D>.Get("UI/XRay/Overlays/Overlay_VasectomyClamp", reportFailure: false) ?? ClampRing;
+        DetailHymen = ContentFinder<Texture2D>.Get("UI/XRay/Overlays/Overlay_Hymen", reportFailure: false);
+        DetailParasite = ContentFinder<Texture2D>.Get("UI/XRay/Overlays/Overlay_Parasite", reportFailure: false);
+        DetailCondomBulb = ContentFinder<Texture2D>.Get("UI/XRay/Overlays/Overlay_CondomBulb", reportFailure: false);
+        DetailNippleScar = ContentFinder<Texture2D>.Get("UI/XRay/Overlays/Overlay_NippleScar", reportFailure: false);
+        TaijiMedallion = ContentFinder<Texture2D>.Get("UI/XRay/Overlays/UI_TaijiMedallion", reportFailure: false) ?? TaijiMedallion;
+
+        DollBreastCurve = ContentFinder<Texture2D>.Get("UI/XRay/Doll/Doll_BreastCurve", reportFailure: false) ?? DollBreastCurve;
+        DollBreastCup = DollBreastCurve;
+        DollNipple = ContentFinder<Texture2D>.Get("UI/XRay/Doll/Doll_Nipple", reportFailure: false) ?? DollNipple;
+        DollVulva = ContentFinder<Texture2D>.Get("UI/XRay/Doll/Doll_Vulva", reportFailure: false) ?? DollVulva;
+        DollPenis = ContentFinder<Texture2D>.Get("UI/XRay/Doll/Doll_Penis", reportFailure: false) ?? DollPenis;
+        DollTestes = ContentFinder<Texture2D>.Get("UI/XRay/Doll/Doll_Testes", reportFailure: false) ?? DollTestes;
+        DollSwollenBelly = ContentFinder<Texture2D>.Get("UI/XRay/Doll/Doll_SwollenBelly", reportFailure: false) ?? DollSwollenBelly;
+        DollOrganUterusOvaries = ContentFinder<Texture2D>.Get("UI/XRay/Doll/Doll_Organ_UterusOvaries", reportFailure: false) ?? DollOrganUterusOvaries;
+        DollOrganBladder = ContentFinder<Texture2D>.Get("UI/XRay/Doll/Doll_Organ_Bladder", reportFailure: false) ?? DollOrganBladder;
+        DollOrganRectum = ContentFinder<Texture2D>.Get("UI/XRay/Doll/Doll_Organ_Rectum", reportFailure: false) ?? DollOrganRectum;
+        DollOrganTestes = ContentFinder<Texture2D>.Get("UI/XRay/Doll/Doll_Organ_Testes", reportFailure: false) ?? DollOrganTestes;
+    }
+
+    static Texture2D LoadFluidRepeat(string path)
+    {
+        Texture2D tex = ContentFinder<Texture2D>.Get(path, reportFailure: false);
+        if (tex != null)
+        {
+            tex.wrapMode = TextureWrapMode.Repeat;
+            tex.filterMode = FilterMode.Bilinear;
+        }
+        return tex;
+    }
+
+    static Texture2D[] LoadFrameSequence(string prefix, int maxFrames = 16)
+    {
+        var list = new List<Texture2D>(maxFrames);
+        for (int i = 0; i < maxFrames; i++)
+        {
+            Texture2D tex = ContentFinder<Texture2D>.Get($"{prefix}{i:00}", reportFailure: false);
+            if (tex == null) break;
+            list.Add(tex);
+        }
+        return list.ToArray();
     }
 
     static Texture2D CreateTex(int w, int h, Color32[] pixels)

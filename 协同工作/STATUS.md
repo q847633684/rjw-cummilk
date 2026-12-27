@@ -1,37 +1,38 @@
-HEAD: 21a68ea2 | 更新时间: 2026-12-26 15:06 (北京时间)
+HEAD: e9ef5975 | 更新时间: 2026-12-27 04:10 (北京时间)
 
 # rjw-cummilk 巡检状态（STATUS）
 
-- **基准 Commit（`main`）**: `21a68ea2d712530423ed56c3d825078123dee720`（工作区含未提交改动：批次 F–I）
-- **上次 STATUS 基准**: `6dd77818`（2026-12-26 04:15）
-- **巡检区间**: `6dd77818..21a68ea2` + 本地未提交批次 F–I
+- **基准 Commit（`origin/main`）**: `e9ef5975`（`添加动画效果`，`2026-12-27 00:21:05 +0800`）
+- **上次 STATUS 基准**: `21a68ea2`（2026-12-26 15:06，含本地未提交批次 F–I）
+- **巡检区间**: `6dd77818..e9ef5975`（共 13 个提交；重点核验 `21a68ea2`、`b3862226`、`4626af51`、`b36bbec4`、`330143a8`、`e3e69b39`、`e9ef5975`）
 - **其他远端分支**: `origin/cursor/fix-patch-replace-value-wrappers-a361`（`6db58401`，`2026-12-24 08:49:57 +0800`，仍未删除）
 - **目标版本**: RimWorld 1.7（`net10.0` / Waylith），不做旧存档迁移，不引入重型框架
 - **RJW 引用策略**: 日常构建与实机测试继续用本机 **RJW 1.6 程序集回退** 编译；待附属模组普遍支持 RJW 1.7 后，再单独放入 RJW 1.7 DLL 并跑一次 `-p:RequireRjw17=true` 探路。
-- **验证状态**: **已本地执行构建与单测，尚未游戏内实机验证**。`dotnet build Source\MilkCum\MilkCum.csproj -c 1.7 --no-restore` **0 警告 / 0 错误**；`dotnet test Source\MilkCum.Tests\MilkCum.Tests.csproj --no-restore` **100 / 100 通过**（RJW 1.6 程序集回退）。
-- **现行架构**: 6 个通用真实 `BodyPartDef` + XML `AnatomyNodeDef` + `BodyPortResolver` / `AccessPolicy` / `AccessExecutor`（全仓已统一使用 `[Flags] UnifiedBodyPort`，移除 `AccessGatePart` 与 `FromLegacyPart`）。唯一膀胱，权限走三模块。
+- **验证状态**: **静态代码推断，未经游戏内验证**。本沙箱无 `dotnet` SDK，未执行编译与单测；`Versions/1.7/Assemblies/` 下 DLL 已核对随 `e9ef5975` 更新（`MilkCum.dll` 1,753,600 B / `MilkCum_Onahole.dll` 4,608 B / `MilkCum_PipeSystem.dll` 16,896 B）。
+- **现行架构**: 6 个通用真实 `BodyPartDef` + XML `AnatomyNodeDef` + `BodyPortResolver` / `AccessPolicy` / `AccessExecutor`（已统一 `[Flags] UnifiedBodyPort`，移除 `AccessGatePart` 与 `FromLegacyPart`）。唯一膀胱，权限走三模块。
 
-## 全量静态审计指标（`21a68ea2` + 未提交改动）
+## 全量静态审计指标（`e9ef5975`）
 
 - XML 校验（含 `Defs/`、`Patches/`、`Integrations/`、`Mods/`、`About/`、`Languages/`、`LoadFolders.xml`，排除 `其他模组/`）：`503 / 503` 通过，`0` 错误
 - UTF-8 / `U+FFFD` 校验：`0` 错误
 - 重复 `defName`（按 DefType）：`0`
-- `About.xml` `supportedVersions`：`['1.7']`；`modDependencies`：`['brrainz.harmony', 'Ludeon.RimWorld.Biotech', 'rim.job.world']`
+- `About.xml` `supportedVersions`：`['1.7']`；`incompatibleWith` 已解除 `RJW.GonadzReloaded`（`b36bbec4`）
 - `LoadFolders.xml` `IfModActive` 相对 `About.xml` `<loadAfter>` 缺失：仅 `rim.job.world.onahole`（已知 Won't-Do，不报）
 - `MilkCumDefOf` 非 `MayRequire` 缺失（计入 `Patches/` 注入）：`0`
-- Keyed 本地化 1:1 校验：`ZH=1475 / EN=1475 / DIFF=0`
-- 非测试 `.cs` 文件数：`603`
+- Keyed 本地化 1:1 校验：`ZH=1461 / EN=1461 / ZHDUP=0 / ENDUP=0 / ZH_ONLY=0 / EN_ONLY=0`
+- 非测试 `.cs` 文件数：`632`
 - 废弃符号残留（`TickIndependentCharge`、`pendingAddedNutritionCredit`、`TransferChargeToBreastPools`、`DrainChargeNutrition`、`Hediff_ProlactinTolerance`、`DeepReservePoolEq`、`AccessGatePart`、`FromLegacyPart`、`OptionalModuleHub`、`TickFromHediffApparel`、`TryMilkEthicsAwkward`）：`0` 命中
 - 空 `CompPostTick` / `Tick` / `PostTick` 覆写：`0` 命中
+- `Source/RawXRay/` 原始素材体积：`41` 个文件，合计 `61.53 MB`
 
 ## 已落地摘要
 
-- **本地未提交（基于 `21a68ea2`，批次 F–I + `05` / `13.9` 收口）**：① 拆解 `IsBabyForNursing()` 与全局成年线（`adultMinYears` 默认 16，16–25），补齐 5 处 `IsAdult()` 遗漏门禁并将喂奶方收口至 `MilkCumSettings.CanBreastfeedEver`，删除 13 处纯下游冗余调用（现存 26 行 / 27 次），修复 `RJWLustIntegration` 与 `BabyAge` 默认值；② 按 `25a9c980.md` 清理死文件 `OptionalModuleHub.cs`、5 个未引用 `MilkCumDefOf` 字段（保留 3 个挂有 `ThoughtWorker` 的同胞 XML）、孤立 `MilkCum_RecoveringFromLactationDistress`（XML+简中）、51 个 0 引用方法/空壳、`TryMilkEthicsAwkward` 旧转发、S16 震动器旧分流，并修正 2 处过时注释；③ 7 个半成品小玩法上线生效（`NotifyOutsiderMeddle`、`NoteForcedBypass`、`CoSleepRestMultiplier`、`SexFluidAmountMultiplier`、`GetSemenOutputMultiplier`、`UnbreakableKeepsLock`、`OrgasmRushDrainFactor`，不破坏乳池营养 1:1）；④ `AccessGatePart` 全仓 12 文件迁移到 `[Flags] UnifiedBodyPort` 并删旧枚举与 `FromLegacyPart`；⑤ 补齐 `05` 的 `3.2` / `6.2` / `7.1` 全部代码缺口（地面无菌袋走近读条去硬编码 `byKeyholder: true`、3 处束臂拦截、乳胶床鉴权收口、偷奶口部 `FailOn`、自动机精确端口与共享 XML `mL` 腔室上限）与 `13.9` 方案 B（修复 `HediffComp_TwinBond` 共同父母 `kinWeight` 判定）；⑥ 加固 `Patch_AdultSurgeryAgeGate.ReplaceAgeSixteen` IL 上下文锚定（清零唯一 P3 风格问题）、补齐 `04` 步骤 5（`Comp_PawnAnatomy` 摘除清残液/读档清理、`FindNextRegrowablePart` 不可再生防护），并完成 `01`（`15.1–15.13`）与 `03` 细项全量核验。详见 `协同工作/02-设计提案与待办/来自Gemini.md`。
-
-- `6dd77818`（`未完成1`）& `f9cf2e5d`（`修改年龄限制滑条`）：新增 `IsBabyForNursing()` 解耦婴儿亲喂与全局成年线；`MilkQualityHelper.cs` 改为仅对婴儿阻断劣质奶与施加负心情；`CompMilkCumMilkable.cs` 区分 `active` 与 `producing` 以便已泌乳角色正常进水；`ChildcareHelper.cs`、`WorkGiver_MilkCumMilk.cs`、`Recipe_Vasectomy.cs` 对齐判定；新增 `Patch_RomanceAgeGate.cs`、`Patch_AdultPlayAgeGate.cs`、`Patch_AdultSurgeryAgeGate.cs`、`Patch_RjwSexAgeGate.cs` 并同步补全 `HarmonyPatchSelfCheck.cs`；清理 `Patch_NanoSuitExclusiveGear.cs` 内多余的 `IsAdultOnlyApparel`；更新三泵及阴道塞无 SAR 穿戴贴图。
-- `cfb75e05`：普通动物分轨回原版 `CompMilkable`（`UseVanillaAnimalTrack`）；乳池唯一主库 + `Charge` 单向只读镜像 + 单轨扣粮；胃容量迁至 `StatDefOf.MaxNutrition` 的 `StatPart_LactationMaxNutrition`（XML + C# 已核对）；耐受恢复天数改 XML `<showDaysToRecover>true</showDaysToRecover>` 并删除 `Hediff_ProlactinTolerance.cs`。
-- `HediffComp_TwinBond.cs`：已确认将原空 `CompPostTick` 替换为带 `IsHashIntervalTick(250, delta)` 节流与空值防护的 `CompPostTickInterval`（上轮唯一 P3 风格问题已关闭）。
-- `4bc7cdce`、`2acfe5da`、`3359bbf8`、`3ab88912`、`2c8cf7e4`、`a6a2b1ae`、`a666b634`、`7a6835bf`：详见历史提交记录（双池路线 A、三腔室 1:1:1、两档互绑与死锁维生、`Window_ProducerRestrictions` 模块化 UI、世代公式统一、`15.1`–`15.13`）。
+- `e9ef5975`（`添加动画效果`）：新增 `FluidFlowDeltaMath`、`FluidStratificationMath`（含单测）、`SexXRayStateTracker`（使用 `int` 键，无 `Pawn` 引用泄漏）与 `AnatomyXRayCanvas` / `AnatomyXRayTextures` 动画与贴图资源；同步更新 `NiceHealthTabDollOverlay` 与 `Versions/1.7/Assemblies/MilkCum.dll`。
+- `e3e69b39` & `330143a8`：接入 Nice Health Tab（`NiceHealthTabCompat` / `NiceHealthTabDollOverlay` / `NiceHealthTabQuickMenu`）、`MenstruationCompat`、`RjwClimaxCompat`、`RjwStretchingCompat`；精简重构 `Window_ProducerRestrictions`（移除旧 `ControlTab` / `NavRail` / `WearTab` 分片）。
+- `b36bbec4`：解除 `RJW.GonadzReloaded` 互斥，打通 `RimJobWorld - Parasite` 软反射桥（`GonadzCompat`）。
+- `4626af51` & `a4503d68`：合并 `IsPortBlocked` / `IsPortPhysicallyBlocked` + 零分配位掩码遍历；`CatheterFlowUtility` 膀胱静默停流 `0f` 兜底。
+- `b3862226`：为 `Patch_AdultSurgeryAgeGate.ReplaceAgeSixteen` 补齐 `IsAgeSixteenContext` IL 上下文锚定（关闭上轮唯一 P3 风格问题）；`Comp_PawnAnatomy` 摘除清残液与读档清理；`FindNextRegrowablePart` 跳过不可再生节点。
+- `21a68ea2` & `cc5214e7`：清理 `OptionalModuleHub.cs`、5 个未引用 `MilkCumDefOf` 字段、51 个零引用方法；7 个小玩法上线生效；`HediffComp_TwinBond.ResolveKinWeight` 修复共同父母判定，`13.9` 裁剪项归入 `Won't-Do`。
 
 ## 当前活跃问题（三分类）
 
@@ -41,13 +42,14 @@ HEAD: 21a68ea2 | 更新时间: 2026-12-26 15:06 (北京时间)
 
 ### 风格问题
 
-无（0 项）。（`Patch_AdultSurgeryAgeGate.ReplaceAgeSixteen` 已补齐年龄比较 / `CannotMustBeAge` IL 上下文锚定）
+- `Source/MilkCum/Compat/NiceHealthTabDollOverlay.cs:867-890` | P3 | `DrawNursingPad`（:867/:869）与 `DrawPump`（:888/:890）在 `OnGUI` 绘制路径内每次都执行字符串插值与 `ContentFinder<Texture2D>.Get($"{path}_south", false)`，未做字典缓存（对比同文件 :853 的 `DrawWet` 已用 `_wetFront ??=` 缓存） | 添加 `static readonly Dictionary<string, Texture2D>` 路径缓存（并在瞬态缓存清理入口清空），消除逐帧插值与资源表查找。
 
 ### 值得但非必需
 
-- `其他模组/`（未接入 `LoadFolders.xml` 的参考目录，含大量未引用文件） | P3 | 仍在仓库根目录跟踪 | 建议移出仓库或加入 `.gitignore` 以保持审计与搜索清爽。
+- `Source/RawXRay/` | P3 | `41` 个原始 JPEG/参考图共 `61.53 MB` 直接提交进主仓库，未被 RimWorld 运行时加载，显著拖慢克隆与差异检索 | 建议将原始美术源图迁至网盘 / Git LFS / 独立素材仓库，主仓仅保留导出后的 `Textures/UI/XRay/*.png`。
+- `Source/MilkCum/UI/SexXRayStateTracker.cs:76-80` | P3 | `PruneIfNeeded()` 在 `Records.Count > 128` 时会一次性清空全部记录，且未接入读档清理钩子；跨存档同会话下理论上可能复用相同 `thingIDNumber`（仅影响短时动画表现） | 改为在读档/清理瞬态缓存时调用 `Records.Clear()`，或按超时条目淘汰而非全表清空。
+- `其他模组/`（未接入 `LoadFolders.xml` 的参考目录） | P3 | 仍在仓库根目录跟踪 | 建议移出仓库或加入 `.gitignore`。
 - `origin/cursor/fix-patch-replace-value-wrappers-a361`（`6db58401`） | P3 | 远端分支自 `2026-12-24` 未再更新，功能已被 `main` 覆盖 | 确认无需保留后可删除该远端旧分支。
-- `6dd77818`（提交标题为 `未完成1`） | P3 | 提交信息标注尚未收口，且 `Patch_AdultSurgeryAgeGate.cs` 的 Transpiler 未经游戏内实机日志验证 | 后续补完后更新提交信息并在本地执行 `dotnet build Source/MilkCum/MilkCum.csproj -c 1.7` 与实机进游戏检查 Harmony 自检日志。
 
 ## 明确不做（Won't-Do）
 

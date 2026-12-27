@@ -714,7 +714,7 @@ internal static class AnatomyXRayCanvas
         SexVaginalInflated
     }
 
-    enum MalePelvisState : byte { Base, Catheter, BladderFull, RectumFull, ErectEjac, SexAnal }
+    enum MalePelvisState : byte { Base, Catheter, BladderFull1, BladderFull2, BladderFull3, RectumFull, ErectEjac, SexAnal }
 
     static bool IsPregState(FemalePelvisState s) => s >= FemalePelvisState.PregW1 && s <= FemalePelvisState.PregM10;
     static bool IsPregMonthFetusState(FemalePelvisState s) => s >= FemalePelvisState.PregM2 && s <= FemalePelvisState.PregM10;
@@ -772,7 +772,9 @@ internal static class AnatomyXRayCanvas
             if (sexSt.IsAnal) return MalePelvisState.SexAnal;
             if (sexSt.EjacActive || sexSt.IsActive) return MalePelvisState.ErectEjac;
         }
-        if (bladderFill01 >= 0.75f) return MalePelvisState.BladderFull;
+        if (bladderFill01 >= 0.85f) return MalePelvisState.BladderFull3;
+        if (bladderFill01 >= 0.65f) return MalePelvisState.BladderFull2;
+        if (bladderFill01 >= 0.45f) return MalePelvisState.BladderFull1;
         if (hasCatheter) return MalePelvisState.Catheter;
         if (rectumFill01 >= 0.65f) return MalePelvisState.RectumFull;
         return MalePelvisState.Base;
@@ -786,8 +788,16 @@ internal static class AnatomyXRayCanvas
             if (AnatomyXRayTextures.RealPelvisFemaleSexVaginal is { } sv) { resolved = FemalePelvisState.SexVaginal; return sv; }
             if (AnatomyXRayTextures.RealPelvisFemaleWombInflated3 is { } wi3) { resolved = FemalePelvisState.WombInflated3; return wi3; }
         }
-        else if (desired == FemalePelvisState.SexVaginal && AnatomyXRayTextures.RealPelvisFemaleSexVaginal is { } sv)
-        { resolved = desired; return sv; }
+        else if (desired == FemalePelvisState.SexVaginal)
+        {
+            Texture2D[] frames = AnatomyXRayTextures.RealPelvisFemaleSexVaginalFrames;
+            if (frames != null && frames.Length >= 2)
+            {
+                resolved = desired;
+                return frames[frames.Length - 1];
+            }
+            if (AnatomyXRayTextures.RealPelvisFemaleSexVaginal is { } sv) { resolved = desired; return sv; }
+        }
         else if (desired == FemalePelvisState.SexAnal && AnatomyXRayTextures.RealPelvisFemaleSexAnal is { } sa)
         { resolved = desired; return sa; }
         else if (desired == FemalePelvisState.WombInflated3 && AnatomyXRayTextures.RealPelvisFemaleWombInflated3 is { } wi3)
@@ -830,8 +840,12 @@ internal static class AnatomyXRayCanvas
         { resolved = desired; return ee; }
         if (desired == MalePelvisState.Catheter && AnatomyXRayTextures.RealPelvisMaleCatheter is { } mc)
         { resolved = desired; return mc; }
-        if (desired == MalePelvisState.BladderFull && AnatomyXRayTextures.RealPelvisMaleBladderFull is { } bf)
-        { resolved = desired; return bf; }
+        if (desired == MalePelvisState.BladderFull3 && AnatomyXRayTextures.RealPelvisMaleBladderFull3 is { } bf3)
+        { resolved = desired; return bf3; }
+        if (desired == MalePelvisState.BladderFull2 && AnatomyXRayTextures.RealPelvisMaleBladderFull2 is { } bf2)
+        { resolved = desired; return bf2; }
+        if (desired == MalePelvisState.BladderFull1 && AnatomyXRayTextures.RealPelvisMaleBladderFull1 is { } bf1)
+        { resolved = desired; return bf1; }
         if (desired == MalePelvisState.RectumFull && AnatomyXRayTextures.RealPelvisMaleRectumFull is { } rf)
         { resolved = desired; return rf; }
         resolved = MalePelvisState.Base;
@@ -850,10 +864,10 @@ internal static class AnatomyXRayCanvas
         switch (state)
         {
             case FemalePelvisState.SexVaginal:
-                bladder = SubRect(imgRect, 0.408f, 0.365f, 0.537f, 0.492f);
-                uterus  = SubRect(imgRect, 0.517f, 0.269f, 0.622f, 0.442f);
-                vagina  = SubRect(imgRect, 0.533f, 0.417f, 0.655f, 0.552f);
-                rectum  = SubRect(imgRect, 0.616f, 0.344f, 0.741f, 0.692f);
+                bladder = SubRect(imgRect, 0.400f, 0.350f, 0.541f, 0.525f);
+                uterus  = SubRect(imgRect, 0.519f, 0.246f, 0.631f, 0.440f);
+                vagina  = SubRect(imgRect, 0.525f, 0.408f, 0.667f, 0.621f);
+                rectum  = SubRect(imgRect, 0.625f, 0.329f, 0.759f, 0.727f);
                 return;
             case FemalePelvisState.Catheter:
                 bladder = SubRect(imgRect, 0.344f, 0.515f, 0.497f, 0.629f);
@@ -862,16 +876,22 @@ internal static class AnatomyXRayCanvas
                 rectum  = SubRect(imgRect, 0.570f, 0.379f, 0.706f, 0.752f);
                 return;
             case FemalePelvisState.BladderFull1:
-                bladder = SubRect(imgRect, 0.273f, 0.360f, 0.491f, 0.681f);
-                uterus  = SubRect(imgRect, 0.489f, 0.365f, 0.603f, 0.581f);
-                vagina  = SubRect(imgRect, 0.469f, 0.540f, 0.603f, 0.771f);
-                rectum  = SubRect(imgRect, 0.570f, 0.379f, 0.705f, 0.752f);
+                bladder = SubRect(imgRect, 0.291f, 0.379f, 0.509f, 0.742f);
+                uterus  = SubRect(imgRect, 0.489f, 0.365f, 0.603f, 0.592f);
+                vagina  = SubRect(imgRect, 0.459f, 0.540f, 0.603f, 0.781f);
+                rectum  = SubRect(imgRect, 0.570f, 0.379f, 0.705f, 0.760f);
                 return;
             case FemalePelvisState.BladderFull2:
-                bladder = SubRect(imgRect, 0.239f, 0.319f, 0.491f, 0.681f);
-                uterus  = SubRect(imgRect, 0.489f, 0.365f, 0.603f, 0.581f);
-                vagina  = SubRect(imgRect, 0.469f, 0.540f, 0.603f, 0.771f);
-                rectum  = SubRect(imgRect, 0.570f, 0.379f, 0.705f, 0.752f);
+                bladder = SubRect(imgRect, 0.252f, 0.271f, 0.509f, 0.742f);
+                uterus  = SubRect(imgRect, 0.489f, 0.365f, 0.603f, 0.592f);
+                vagina  = SubRect(imgRect, 0.459f, 0.540f, 0.603f, 0.781f);
+                rectum  = SubRect(imgRect, 0.570f, 0.379f, 0.705f, 0.760f);
+                return;
+            case FemalePelvisState.RectumFull:
+                bladder = SubRect(imgRect, 0.344f, 0.517f, 0.495f, 0.702f);
+                uterus  = SubRect(imgRect, 0.441f, 0.392f, 0.589f, 0.581f);
+                vagina  = SubRect(imgRect, 0.459f, 0.529f, 0.589f, 0.781f);
+                rectum  = SubRect(imgRect, 0.567f, 0.373f, 0.714f, 0.781f);
                 return;
             case FemalePelvisState.WombInflated1:
                 bladder = SubRect(imgRect, 0.342f, 0.540f, 0.494f, 0.731f);
@@ -931,6 +951,37 @@ internal static class AnatomyXRayCanvas
                 uterus  = SubRect(imgRect, 0.441f, 0.392f, 0.600f, 0.581f);
                 vagina  = SubRect(imgRect, 0.469f, 0.529f, 0.600f, 0.771f);
                 rectum  = SubRect(imgRect, 0.570f, 0.379f, 0.706f, 0.752f);
+                return;
+        }
+    }
+
+    static void GetMaleUvBoxes(MalePelvisState state, Rect imgRect, out Rect bladder, out Rect rectum)
+    {
+        switch (state)
+        {
+            case MalePelvisState.Catheter:
+                bladder = SubRect(imgRect, 0.378f, 0.392f, 0.547f, 0.510f);
+                rectum = SubRect(imgRect, 0.553f, 0.350f, 0.683f, 0.688f);
+                return;
+            case MalePelvisState.BladderFull1:
+                bladder = SubRect(imgRect, 0.378f, 0.392f, 0.547f, 0.535f);
+                rectum = SubRect(imgRect, 0.552f, 0.350f, 0.683f, 0.692f);
+                return;
+            case MalePelvisState.BladderFull2:
+                bladder = SubRect(imgRect, 0.356f, 0.300f, 0.553f, 0.535f);
+                rectum = SubRect(imgRect, 0.553f, 0.350f, 0.683f, 0.690f);
+                return;
+            case MalePelvisState.BladderFull3:
+                bladder = SubRect(imgRect, 0.347f, 0.279f, 0.555f, 0.535f);
+                rectum = SubRect(imgRect, 0.553f, 0.350f, 0.683f, 0.685f);
+                return;
+            case MalePelvisState.RectumFull:
+                bladder = SubRect(imgRect, 0.378f, 0.392f, 0.542f, 0.527f);
+                rectum = SubRect(imgRect, 0.552f, 0.348f, 0.689f, 0.688f);
+                return;
+            default:
+                bladder = SubRect(imgRect, 0.378f, 0.392f, 0.545f, 0.519f);
+                rectum = SubRect(imgRect, 0.553f, 0.350f, 0.681f, 0.679f);
                 return;
         }
     }
@@ -1009,22 +1060,29 @@ internal static class AnatomyXRayCanvas
         {
             fDesired = SelectFemalePelvisState(hasLiveSex, sexState, pregProg, isEgg, hasCath, mSnap.IsOvulating, bFill01, wFill01, wOcc, rFill01);
             cutout = ResolveFemalePelvisTexture(fDesired, out fResolved);
+            // 实时序列帧播放（Frames/SexVaginal_F00..F02）：零穿模、零黑洞，按抽插节拍或射精微搏动选帧
+            if (fResolved == FemalePelvisState.SexVaginal)
+            {
+                Texture2D[] frames = AnatomyXRayTextures.RealPelvisFemaleSexVaginalFrames;
+                if (frames != null && frames.Length >= 2)
+                {
+                    float speed = sexState.IsMachine ? 3.8f : (sexState.EjacActive ? 3.2f : 2.1f);
+                    float raw = 0.5f + 0.5f * Mathf.Sin(Time.realtimeSinceStartup * speed);
+                    int idx;
+                    if (sexState.EjacActive)
+                        idx = raw >= 0.45f ? frames.Length - 1 : Mathf.Max(0, frames.Length - 2);
+                    else
+                        idx = Mathf.Clamp(Mathf.RoundToInt(raw * (frames.Length - 1)), 0, frames.Length - 1);
+                    if (frames[idx] != null) cutout = frames[idx];
+                }
+            }
         }
 
         // 1) 根据“实际解析到的真实底图”使用对应像素校准 UV 盒，确保液体绝不溢出腔室
         Rect bladderBox, uterusBox, vaginaCanalBox, rectumBox;
         if (showMale)
         {
-            if (mResolved == MalePelvisState.Catheter)
-            {
-                bladderBox = SubRect(imgRect, 0.378f, 0.392f, 0.547f, 0.510f);
-                rectumBox = SubRect(imgRect, 0.553f, 0.350f, 0.683f, 0.688f);
-            }
-            else
-            {
-                bladderBox = SubRect(imgRect, 0.378f, 0.392f, 0.545f, 0.519f);
-                rectumBox = SubRect(imgRect, 0.553f, 0.350f, 0.681f, 0.679f);
-            }
+            GetMaleUvBoxes(mResolved, imgRect, out bladderBox, out rectumBox);
             uterusBox = default;
             vaginaCanalBox = default;
         }
@@ -1099,25 +1157,41 @@ internal static class AnatomyXRayCanvas
                     UiFlowLayout.DrawPill(new Rect(fCenter.x + fSize * 0.5f, fCenter.y - fSize * 0.5f, 30f, 15f), $"×{babyCount}", UiFlowLayout.DetailGold);
             }
 
-            // 处女膜指示条（同步 rjw-sexperience）
+            // 处女膜指示条（优先使用真实 Overlay_Hymen.png，同步 rjw-sexperience）
             var anat = pawn.GetAnatomyComp();
             if (anat?.HasIntactHymen() == true)
             {
                 Vector2 hy = Pt(imgRect, 0.515f, 0.708f);
-                Widgets.DrawBoxSolid(new Rect(hy.x - 8f, hy.y - 1.5f, 16f, 3f), ColHymen);
+                if (AnatomyXRayTextures.DetailHymen != null)
+                {
+                    GUI.color = new Color(1f, 1f, 1f, 0.92f);
+                    GUI.DrawTexture(new Rect(hy.x - 10f, hy.y - 5f, 20f, 10f), AnatomyXRayTextures.DetailHymen);
+                }
+                else
+                {
+                    Widgets.DrawBoxSolid(new Rect(hy.x - 8f, hy.y - 1.5f, 16f, 3f), ColHymen);
+                }
             }
 
-            // 寄生虫孢子（Gonadz）
+            // 寄生虫孢子（优先使用真实 Overlay_Parasite.png，Gonadz）
             int parasites = GonadzCompat.CountWombOrGonadParasites(pawn);
             if (parasites > 0)
             {
-                float pp = 0.60f + 0.35f * Mathf.Sin(Time.realtimeSinceStartup * 4.5f);
-                GUI.color = new Color(0.92f, 0.14f, 0.18f, pp);
+                float pp = 0.72f + 0.28f * Mathf.Sin(Time.realtimeSinceStartup * 4.5f);
                 int dots = Mathf.Min(4, parasites);
                 for (int i = 0; i < dots; i++)
                 {
                     Vector2 sp = Pt(imgRect, 0.475f + (i - (dots - 1) * 0.5f) * 0.025f, 0.44f + (i % 2 == 0 ? -0.02f : 0.02f));
-                    GUI.DrawTexture(new Rect(sp.x - 5f, sp.y - 5f, 10f, 10f), AnatomyXRayTextures.SoftGlow);
+                    if (AnatomyXRayTextures.DetailParasite != null)
+                    {
+                        GUI.color = new Color(1f, 1f, 1f, pp);
+                        GUI.DrawTexture(new Rect(sp.x - 9f, sp.y - 9f, 18f, 18f), AnatomyXRayTextures.DetailParasite);
+                    }
+                    else
+                    {
+                        GUI.color = new Color(0.92f, 0.14f, 0.18f, pp);
+                        GUI.DrawTexture(new Rect(sp.x - 5f, sp.y - 5f, 10f, 10f), AnatomyXRayTextures.SoftGlow);
+                    }
                 }
             }
         }
@@ -1138,7 +1212,7 @@ internal static class AnatomyXRayCanvas
         // 6) 三腔室动态液体流入/流出特效（输尿管滴尿、导尿双向流、阴道/肛门灌入与排空、经期出血、吸精/吸阴泵抽流）
         DrawPelvicFlowEffects(imgRect, bladderBox, uterusBox, rectumBox, pawn, snap, mSnap, showMale);
 
-        // 7) 实时性交动态：绝不在闭合常态阴道上硬贴假阴茎；仅在专用一体化底图就绪或纯腔内流动时叠加射精与宫腔喷射
+        // 7) 实时性交射精束叠加（序列帧底图已完成零穿模抽插；此处仅叠加射精光流与宫颈喷射）
         if (hasLiveSex)
             DrawLiveIntercourseAndEjaculation(imgRect, uterusBox, vaginaCanalBox, pawn, sexState, showMale, compact);
 
@@ -1188,11 +1262,11 @@ internal static class AnatomyXRayCanvas
                 DrawRotatedTexture(new Rect(piv.x - vw * 0.5f, piv.y - vh * 0.55f, vw, vh), piv, 26f, AnatomyXRayTextures.DeviceVibrator, Color.white);
                 DrawVibRipple(piv, t, new Color(1f, 0.55f, 0.85f, 0.65f));
             }
-            else if (hasVagPlug && AnatomyXRayTextures.DeviceAnalPlug != null)
+            else if (hasVagPlug && (AnatomyXRayTextures.DeviceVaginalPlug ?? AnatomyXRayTextures.DeviceAnalPlug) is { } vpTex)
             {
                 Vector2 vp = Pt(imgRect, 0.530f, 0.688f);
                 float vw = imgRect.width * 0.046f, vh = imgRect.height * 0.095f;
-                DrawRotatedTexture(new Rect(vp.x - vw * 0.5f, vp.y - vh * 0.62f, vw, vh), vp, 26f, AnatomyXRayTextures.DeviceAnalPlug, Color.white);
+                DrawRotatedTexture(new Rect(vp.x - vw * 0.5f, vp.y - vh * 0.62f, vw, vh), vp, 26f, vpTex, Color.white);
             }
         }
 
