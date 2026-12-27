@@ -1469,5 +1469,29 @@
   <MilkCum.WhitelistScopeAll>全部</MilkCum.WhitelistScopeAll>
   <MilkCum.WhitelistScopeMilk>乳房/乳汁</MilkCum.WhitelistScopeMilk>
   <MilkCum.WhitelistScopeCum>私处/精液</MilkCum.WhitelistScopeCum>
+  <MilkCum.MapLockMenuSelf>🔑 锁具管理（自己）▸</MilkCum.MapLockMenuSelf>
+  <MilkCum.MapLockMenuOther>🔑 锁具管理（{0}）▸</MilkCum.MapLockMenuOther>
+  <MilkCum.MapLockUnlockGear>解锁：{0}</MilkCum.MapLockUnlockGear>
+  <MilkCum.MapLockModeRemote>远程</MilkCum.MapLockModeRemote>
+  <MilkCum.MapLockModeWalk>跑过去</MilkCum.MapLockModeWalk>
+  <MilkCum.XRayMenuLockedNeedUnlock>🔒 已锁定 — 需要 {0} 解锁</MilkCum.XRayMenuLockedNeedUnlock>
+  <MilkCum.XRayMenuNoControls>当前部位无可用操控</MilkCum.XRayMenuNoControls>
+  <MilkCum.KeyholderFallback>持钥人</MilkCum.KeyholderFallback>
+  <MilkCum.XRayFolderPump>吸乳泵挡位</MilkCum.XRayFolderPump>
+  <MilkCum.XRayFolderLactationCare>泌乳护理</MilkCum.XRayFolderLactationCare>
+  <MilkCum.XRayFolderCatheter>导尿管与连管</MilkCum.XRayFolderCatheter>
+  <MilkCum.XRayFolderSterileBag>无菌袋管理</MilkCum.XRayFolderSterileBag>
+  <MilkCum.XRayFolderGenitalGear>私处器具与泵</MilkCum.XRayFolderGenitalGear>
+  <MilkCum.XRayFolderMenstruationCare>月经与清洁护理</MilkCum.XRayFolderMenstruationCare>
+  <MilkCum.XRayFolderHood>头套形态与外观</MilkCum.XRayFolderHood>
+  <MilkCum.XRayFolderSuitMaster>活体衣总控</MilkCum.XRayFolderSuitMaster>
+  <MilkCum.XRayFolderContract>契约与共情</MilkCum.XRayFolderContract>
+  <MilkCum.XRayRightClickHint>右键器官操控</MilkCum.XRayRightClickHint>
+  <MilkCum.XRayMenstruationWindowBtn>月经窗</MilkCum.XRayMenstruationWindowBtn>
+  <MilkCum.XRayCleanWombOn>清洗</MilkCum.XRayCleanWombOn>
+  <MilkCum.XRayCleanWombOff>取消清洗</MilkCum.XRayCleanWombOff>
+  <MilkCum.XRayMenuCleanWombOn>标记阴道清洗</MilkCum.XRayMenuCleanWombOn>
+  <MilkCum.XRayMenuCleanWombOff>取消阴道清洗</MilkCum.XRayMenuCleanWombOff>
+  <MilkCum.XRayMenuOpenWombWindow>打开月经子宫窗</MilkCum.XRayMenuOpenWombWindow>
 </LanguageData>
 

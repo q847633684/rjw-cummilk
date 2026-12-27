@@ -42,6 +42,19 @@ public static class MenstruationCompat
     static PropertyInfo _pEggHealth;
     static PropertyInfo _pStageLabel;
     static FieldInfo _fEggStack;
+    static PropertyInfo _pStageProgress;
+    static FieldInfo _fCurStageTicks;
+    static PropertyInfo _pCurStageIntervalTicks;
+    static PropertyInfo _pIsDangerDay;
+    static PropertyInfo _pIsEggFertilizing;
+    static PropertyInfo _pEggFertilizedTime;
+    static PropertyInfo _pGetNumOfEggs;
+    static PropertyInfo _pStageDesc;
+    static PropertyInfo _pFertilizingInfo;
+    static PropertyInfo _pGetCumsInfo;
+    static MethodInfo _mGetFertilityChance;
+    static FieldInfo _fDoCleanWomb;
+    static MethodInfo _mToggleWombWindow;
 
     // OPT-05：放气/漏精路径（60Hz 热路径）的反射一次性解析缓存。
     static bool _drainResolved;
@@ -150,6 +163,18 @@ public static class MenstruationCompat
         public int EggStack;
         public bool IsOvulating;
         public bool IsBleeding;
+        public float StageProgress01;
+        public int CurStageTicks;
+        public int CurStageIntervalTicks;
+        public bool IsDangerDay;
+        public bool IsEggFertilizing;
+        public int EggFertilizedTime;
+        public int NumOfEggs;
+        public string StageDesc;
+        public string FertilizingInfo;
+        public float FertilityChance;
+        public bool DoCleanWomb;
+        public List<string> CumsInfoLines;
     }
 
     static void EnsureVisualProps()
@@ -169,6 +194,70 @@ public static class MenstruationCompat
         _pEggHealth = AccessTools.Property(compType, "EggHealth");
         _pStageLabel = AccessTools.Property(compType, "GetCurStageLabel");
         _fEggStack = AccessTools.Field(compType, "eggstack");
+        _pStageProgress = AccessTools.Property(compType, "StageProgress");
+        _fCurStageTicks = AccessTools.Field(compType, "curStageTicks");
+        _pCurStageIntervalTicks = AccessTools.Property(compType, "CurStageIntervalTicks");
+        _pIsDangerDay = AccessTools.Property(compType, "IsDangerDay");
+        _pIsEggFertilizing = AccessTools.Property(compType, "IsEggFertilizing");
+        _pEggFertilizedTime = AccessTools.Property(compType, "EggFertilizedTime");
+        _pGetNumOfEggs = AccessTools.Property(compType, "GetNumOfEggs");
+        _pStageDesc = AccessTools.Property(compType, "GetCurStageDesc");
+        _pFertilizingInfo = AccessTools.Property(compType, "GetFertilizingInfo");
+        _pGetCumsInfo = AccessTools.Property(compType, "GetCumsInfo");
+        _mGetFertilityChance = AccessTools.Method(compType, "GetFertilityChance");
+        _fDoCleanWomb = AccessTools.Field(compType, "DoCleanWomb");
+        var dialogType = AccessTools.TypeByName("RJW_Menstruation.Dialog_WombStatus");
+        _mToggleWombWindow = dialogType != null
+            ? AccessTools.Method(dialogType, "ToggleWindow", new[] { typeof(Pawn), compType })
+            : null;
+    }
+
+    public static bool TryToggleWombWindow(Pawn pawn)
+    {
+        if (pawn == null || !ModsConfig.IsActive("rjw.menstruation")) return false;
+        EnsureVisualProps();
+        if (_getFirstComp == null || _mToggleWombWindow == null) return false;
+        try
+        {
+            object comp = _getFirstCompDelegate != null
+                ? _getFirstCompDelegate(pawn)
+                : _getFirstComp.Invoke(null, new object[] { pawn });
+            if (comp == null) return false;
+            _mToggleWombWindow.Invoke(null, new object[] { pawn, comp });
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Log.WarningOnce($"[MilkCum] Menstruation ToggleWindow failed: {ex.Message}", 0x4D454E61);
+            return false;
+        }
+    }
+
+    public static bool TryToggleCleanWomb(Pawn pawn)
+    {
+        if (pawn == null || !ModsConfig.IsActive("rjw.menstruation")) return false;
+        if (MilkCum.Milk.Permissions.BodyPortResolver.IsPortBlocked(pawn, MilkCum.Milk.Data.UnifiedBodyPort.Genitals))
+        {
+            Messages.Message("MilkCum.MenstruationWashBlocked".Translate(), pawn, MessageTypeDefOf.RejectInput, false);
+            return false;
+        }
+        EnsureVisualProps();
+        if (_getFirstComp == null || _fDoCleanWomb == null) return false;
+        try
+        {
+            object comp = _getFirstCompDelegate != null
+                ? _getFirstCompDelegate(pawn)
+                : _getFirstComp.Invoke(null, new object[] { pawn });
+            if (comp == null) return false;
+            bool cur = Convert.ToBoolean(_fDoCleanWomb.GetValue(comp));
+            _fDoCleanWomb.SetValue(comp, !cur);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Log.WarningOnce($"[MilkCum] Menstruation DoCleanWomb toggle failed: {ex.Message}", 0x4D454E62);
+            return false;
+        }
     }
 
     public static MenstruationVisualSnapshot ReadVisualSnapshot(Pawn pawn)
@@ -208,6 +297,31 @@ public static class MenstruationCompat
             if (_pImplantChance != null) snap.ImplantChance = Mathf.Clamp01(Convert.ToSingle(_pImplantChance.GetValue(comp, null)));
             if (_pEggHealth != null) snap.EggHealth = Mathf.Clamp01(Convert.ToSingle(_pEggHealth.GetValue(comp, null)));
             if (_fEggStack != null) snap.EggStack = Convert.ToInt32(_fEggStack.GetValue(comp));
+            if (_pStageProgress != null) snap.StageProgress01 = Mathf.Clamp01(Convert.ToSingle(_pStageProgress.GetValue(comp, null)));
+            if (_fCurStageTicks != null) snap.CurStageTicks = Convert.ToInt32(_fCurStageTicks.GetValue(comp));
+            if (_pCurStageIntervalTicks != null) snap.CurStageIntervalTicks = Convert.ToInt32(_pCurStageIntervalTicks.GetValue(comp, null));
+            if (_pIsDangerDay != null) snap.IsDangerDay = Convert.ToBoolean(_pIsDangerDay.GetValue(comp, null));
+            if (_pIsEggFertilizing != null) snap.IsEggFertilizing = Convert.ToBoolean(_pIsEggFertilizing.GetValue(comp, null));
+            if (_pEggFertilizedTime != null) snap.EggFertilizedTime = Convert.ToInt32(_pEggFertilizedTime.GetValue(comp, null));
+            if (_pGetNumOfEggs != null) snap.NumOfEggs = Convert.ToInt32(_pGetNumOfEggs.GetValue(comp, null));
+            if (snap.NumOfEggs > snap.EggStack) snap.EggStack = snap.NumOfEggs;
+            if (_pStageDesc != null) snap.StageDesc = _pStageDesc.GetValue(comp, null) as string;
+            if (_pFertilizingInfo != null) snap.FertilizingInfo = _pFertilizingInfo.GetValue(comp, null) as string;
+            if (_mGetFertilityChance != null) snap.FertilityChance = Mathf.Clamp01(Convert.ToSingle(_mGetFertilityChance.Invoke(comp, null)));
+            if (_fDoCleanWomb != null) snap.DoCleanWomb = Convert.ToBoolean(_fDoCleanWomb.GetValue(comp));
+            if (_pGetCumsInfo != null && _pGetCumsInfo.GetValue(comp, null) is System.Collections.IEnumerable lines)
+            {
+                var list = new List<string>(6);
+                foreach (object item in lines)
+                {
+                    if (item is string str && !string.IsNullOrEmpty(str))
+                    {
+                        list.Add(str);
+                        if (list.Count >= 6) break;
+                    }
+                }
+                if (list.Count > 0) snap.CumsInfoLines = list;
+            }
 
             snap.IsBleeding = string.Equals(snap.StageName, "Bleeding", StringComparison.OrdinalIgnoreCase);
             snap.IsOvulating = string.Equals(snap.StageName, "Ovulatory", StringComparison.OrdinalIgnoreCase) || snap.EggStack > 0;

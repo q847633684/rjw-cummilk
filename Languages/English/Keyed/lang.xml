@@ -1469,5 +1469,29 @@
   <MilkCum.WhitelistScopeAll>All</MilkCum.WhitelistScopeAll>
   <MilkCum.WhitelistScopeMilk>Milk</MilkCum.WhitelistScopeMilk>
   <MilkCum.WhitelistScopeCum>Semen</MilkCum.WhitelistScopeCum>
+  <MilkCum.MapLockMenuSelf>🔑 Lock management (Self) ▸</MilkCum.MapLockMenuSelf>
+  <MilkCum.MapLockMenuOther>🔑 Lock management ({0}) ▸</MilkCum.MapLockMenuOther>
+  <MilkCum.MapLockUnlockGear>Unlock: {0}</MilkCum.MapLockUnlockGear>
+  <MilkCum.MapLockModeRemote>Remote</MilkCum.MapLockModeRemote>
+  <MilkCum.MapLockModeWalk>Walk</MilkCum.MapLockModeWalk>
+  <MilkCum.XRayMenuLockedNeedUnlock>🔒 Locked — requires {0} to unlock</MilkCum.XRayMenuLockedNeedUnlock>
+  <MilkCum.XRayMenuNoControls>No controls available for this part</MilkCum.XRayMenuNoControls>
+  <MilkCum.KeyholderFallback>the keyholder</MilkCum.KeyholderFallback>
+  <MilkCum.XRayFolderPump>Breast pump mode</MilkCum.XRayFolderPump>
+  <MilkCum.XRayFolderLactationCare>Lactation care</MilkCum.XRayFolderLactationCare>
+  <MilkCum.XRayFolderCatheter>Catheter &amp; link</MilkCum.XRayFolderCatheter>
+  <MilkCum.XRayFolderSterileBag>Sterile bag</MilkCum.XRayFolderSterileBag>
+  <MilkCum.XRayFolderGenitalGear>Genital gear &amp; pump</MilkCum.XRayFolderGenitalGear>
+  <MilkCum.XRayFolderMenstruationCare>Menstruation &amp; hygiene</MilkCum.XRayFolderMenstruationCare>
+  <MilkCum.XRayFolderHood>Hood form &amp; style</MilkCum.XRayFolderHood>
+  <MilkCum.XRayFolderSuitMaster>Living suit controls</MilkCum.XRayFolderSuitMaster>
+  <MilkCum.XRayFolderContract>Contract &amp; empathy</MilkCum.XRayFolderContract>
+  <MilkCum.XRayRightClickHint>Right-click organs to control</MilkCum.XRayRightClickHint>
+  <MilkCum.XRayMenstruationWindowBtn>Cycle</MilkCum.XRayMenstruationWindowBtn>
+  <MilkCum.XRayCleanWombOn>Clean</MilkCum.XRayCleanWombOn>
+  <MilkCum.XRayCleanWombOff>Stop clean</MilkCum.XRayCleanWombOff>
+  <MilkCum.XRayMenuCleanWombOn>Mark vaginal cleaning</MilkCum.XRayMenuCleanWombOn>
+  <MilkCum.XRayMenuCleanWombOff>Cancel vaginal cleaning</MilkCum.XRayMenuCleanWombOff>
+  <MilkCum.XRayMenuOpenWombWindow>Open menstruation womb window</MilkCum.XRayMenuOpenWombWindow>
 </LanguageData>
 

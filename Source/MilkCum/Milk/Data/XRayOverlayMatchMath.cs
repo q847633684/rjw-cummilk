@@ -117,4 +117,21 @@ public static class XRayOverlayMatchMath
         if (alpha > 1f) return 1f;
         return alpha;
     }
+
+    public static float ComputeCycleTimelinePos01(string stageName, float stageProgress01)
+    {
+        float p = stageProgress01 < 0f ? 0f : (stageProgress01 > 1f ? 1f : stageProgress01);
+        if (string.IsNullOrEmpty(stageName))
+            return p;
+
+        if (string.Equals(stageName, "Bleeding", StringComparison.OrdinalIgnoreCase))
+            return 0.00f + 0.18f * p;
+        if (string.Equals(stageName, "Follicular", StringComparison.OrdinalIgnoreCase))
+            return 0.18f + 0.32f * p;
+        if (string.Equals(stageName, "Ovulatory", StringComparison.OrdinalIgnoreCase))
+            return 0.50f + 0.12f * p;
+        if (string.Equals(stageName, "Luteal", StringComparison.OrdinalIgnoreCase))
+            return 0.62f + 0.38f * p;
+        return p;
+    }
 }

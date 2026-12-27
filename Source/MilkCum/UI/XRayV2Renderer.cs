@@ -76,7 +76,19 @@ internal static class XRayV2Renderer
     static readonly Dictionary<XRayV2ThrustKind, ThrustAssetPack> ThrustCache = new();
     static readonly HashSet<XRayV2ThrustKind> ThrustMissing = new();
 
-    static readonly RenderSlot[] Slots = new RenderSlot[6];
+    sealed class MammaryAssetPack
+    {
+        public int W, H;
+        public Color32[] BasePixels;
+        public XRayV2CavityIndex Gland;
+        public Texture2D StaticPreviewTex;
+    }
+
+    static readonly Dictionary<int, MammaryAssetPack> MammaryCache = new();
+    static readonly HashSet<int> MammaryMissing = new();
+    static readonly List<XRayV2FluidLayer> ScratchMammary = new(4);
+
+    static readonly RenderSlot[] Slots = new RenderSlot[8];
     static readonly List<XRayV2FluidLayer> ScratchBladder = new(8);
     static readonly List<XRayV2FluidLayer> ScratchWomb = new(8);
     static readonly List<XRayV2FluidLayer> ScratchRectum = new(8);
@@ -112,13 +124,18 @@ internal static class XRayV2Renderer
         pixels = null; w = 0; h = 0;
         string root = ResolveRootDir();
         if (root == null) return false;
-        string full = Path.Combine(root, relPath);
-        if (!File.Exists(full)) return false;
+        return TryLoadAbsolutePngPixels(Path.Combine(root, relPath), out pixels, out w, out h);
+    }
+
+    static bool TryLoadAbsolutePngPixels(string fullPath, out Color32[] pixels, out int w, out int h)
+    {
+        pixels = null; w = 0; h = 0;
+        if (string.IsNullOrEmpty(fullPath) || !File.Exists(fullPath)) return false;
 
         Texture2D tmp = null;
         try
         {
-            byte[] bytes = File.ReadAllBytes(full);
+            byte[] bytes = File.ReadAllBytes(fullPath);
             tmp = new Texture2D(2, 2, TextureFormat.RGBA32, mipChain: false)
             {
                 hideFlags = HideFlags.HideAndDontSave
@@ -132,7 +149,7 @@ internal static class XRayV2Renderer
         }
         catch (Exception ex)
         {
-            Log.WarningOnce($"[MilkCum] XRayV2 PNG load failed ({relPath}): {ex.Message}", relPath.GetHashCode());
+            Log.WarningOnce($"[MilkCum] XRayV2 PNG load failed ({Path.GetFileName(fullPath)}): {ex.Message}", fullPath.GetHashCode());
             return false;
         }
         finally
@@ -373,7 +390,10 @@ internal static class XRayV2Renderer
         bool catheterValveOpen,
         bool catheterInfusing,
         bool compact,
-        float liveWombFillScale = 1f)
+        float liveWombFillScale = 1f,
+        float pregProg = 0f,
+        bool isEggPreg = false,
+        Color? mucosaTint = null)
     {
         if (pawn == null || !IsAvailable) return null;
 
@@ -387,9 +407,12 @@ internal static class XRayV2Renderer
         float bFill01 = Mathf.Clamp01(bOcc / bCap);
         float wFill01 = showMale ? 0f : Mathf.Clamp01((wOcc / wCap) * liveWombFillScale);
         float rFill01 = Mathf.Clamp01(rOcc / rCap);
-        bool bellyDistended = !showMale && (bOcc + wOcc + rOcc >= 1350f);
+        float effWombFill = (!showMale && pregProg > 0.005f)
+            ? Mathf.Max(wFill01, Mathf.Clamp01(pregProg * 1.05f))
+            : wFill01;
+        bool bellyDistended = !showMale && (bOcc + wOcc + rOcc >= 1350f || pregProg >= 0.48f);
 
-        XRayV2PelvisState state = XRayV2StateSelector.SelectPelvisState(showMale, bFill01, wFill01, rFill01, bellyDistended);
+        XRayV2PelvisState state = XRayV2StateSelector.SelectPelvisState(showMale, bFill01, effWombFill, rFill01, bellyDistended);
         PelvisAssetPack pack = GetPelvisPack(state) ?? GetPelvisPack(showMale ? XRayV2PelvisState.M_Base : XRayV2PelvisState.F_Base);
         if (pack == null) return null;
 
@@ -404,12 +427,16 @@ internal static class XRayV2Renderer
         if (!showMale)
         {
             FillLayersFromChamber(snap?.WombChamber, liveWombFillScale, ScratchWomb);
+            if (!isEggPreg && pregProg > 0.04f && !ContainsKind(ScratchWomb, XRayV2FluidKind.Amniotic))
+                ScratchWomb.Add(new XRayV2FluidLayer(XRayV2FluidKind.Amniotic, Mathf.Lerp(0.18f, 0.72f, pregProg)));
             if (isBleeding && !ContainsKind(ScratchWomb, XRayV2FluidKind.Blood))
                 ScratchWomb.Add(new XRayV2FluidLayer(XRayV2FluidKind.Blood, 0.14f));
         }
 
         Color32[] dst = slot.Scratch;
         Array.Copy(pack.BasePixels, dst, dst.Length);
+        if (mucosaTint.HasValue)
+            XRayV2OpticalBlender.ApplyMucosaTint(dst, mucosaTint.Value);
 
         if (!showMale && ScratchWomb.Count > 0)
             XRayV2OpticalBlender.BlendCavity(dst, pack.Womb, ScratchWomb, phase + 0.9f);
@@ -572,5 +599,132 @@ internal static class XRayV2Renderer
         for (int i = 0; i < list.Count; i++)
             if (list[i].Kind == kind) return true;
         return false;
+    }
+
+    static MammaryAssetPack GetMammaryPack(int cupIndex, bool isLeft, float g0, float g1, float g2, float g3)
+    {
+        int key = (Mathf.Clamp(cupIndex, 0, 9) << 1) | (isLeft ? 1 : 0);
+        if (MammaryCache.TryGetValue(key, out MammaryAssetPack cached)) return cached;
+        if (MammaryMissing.Contains(key)) return null;
+
+        string side = isLeft ? "L" : "R";
+        string tag = AnatomyXRayTextures.MammaryCupTags[Mathf.Clamp(cupIndex, 0, 9)];
+        MammaryAssetPack pack = null;
+
+        // 1) 优先直读 Assets/XRayV2/Mammary/ 下的无损专门资产
+        if (TryLoadPngPixels(Path.Combine("Mammary", $"Cup{tag}_{side}.png"), out Color32[] bPx, out int bw, out int bh)
+            && TryLoadPngPixels(Path.Combine("Mammary", $"Cup{tag}_{side}_Mask.png"), out Color32[] mPx, out int mw, out int mh)
+            && mw == bw && mh == bh)
+        {
+            pack = new MammaryAssetPack
+            {
+                W = bw,
+                H = bh,
+                BasePixels = bPx,
+                Gland = XRayV2CavityIndex.Build(bPx, mPx, bw, bh, channel: 0),
+            };
+        }
+
+        // 2) 回退：直读 10 档乳腺镂空 PNG 并自动转为 X-Ray 2.0 光学腺体底图与蒙版
+        if (pack == null)
+        {
+            string modRoot = MilkCumMod.milkCumMod?.RootDir;
+            if (!string.IsNullOrEmpty(modRoot))
+            {
+                string cupPath = Path.Combine(modRoot, "Textures", "UI", "XRay", $"XRay_Mammary_Cup{tag}_Cutout_{side}.png");
+                string fallbackPath = Path.Combine(modRoot, "Textures", "UI", "XRay", $"XRay_Mammary_Cutout_{side}.png");
+                string chosen = File.Exists(cupPath) ? cupPath : (File.Exists(fallbackPath) ? fallbackPath : null);
+                if (chosen != null && TryLoadAbsolutePngPixels(chosen, out Color32[] cPx, out int cw, out int ch))
+                {
+                    var baseOut = new Color32[cw * ch];
+                    float u0 = isLeft ? g0 : (1f - g2);
+                    float u1 = isLeft ? g2 : (1f - g0);
+                    XRayV2CavityIndex cav = XRayV2CavityIndex.BuildFromAlphaCutout(cPx, baseOut, cw, ch, u0, g1, u1, g3);
+                    if (cav.IsValid)
+                    {
+                        pack = new MammaryAssetPack { W = cw, H = ch, BasePixels = baseOut, Gland = cav };
+                    }
+                }
+            }
+        }
+
+        if (pack == null)
+        {
+            MammaryMissing.Add(key);
+            return null;
+        }
+        MammaryCache[key] = pack;
+        return pack;
+    }
+
+    /// <summary>获取静态乳腺 2.0 预览图（用于 Nice Health Tab 缩略图标）。</summary>
+    public static Texture2D GetStaticMammaryPreviewTexture(int cupIndex, bool isLeft)
+    {
+        MammaryAssetPack pack = GetMammaryPack(cupIndex, isLeft, 0.22f, 0.26f, 0.72f, 0.74f);
+        if (pack == null) return null;
+        if (pack.StaticPreviewTex == null)
+        {
+            var tex = new Texture2D(pack.W, pack.H, TextureFormat.RGBA32, mipChain: false)
+            {
+                filterMode = FilterMode.Bilinear,
+                wrapMode = TextureWrapMode.Clamp,
+                hideFlags = HideFlags.HideAndDontSave,
+            };
+            tex.SetPixels32(pack.BasePixels);
+            tex.Apply(updateMipmaps: false, makeNoLongerReadable: true);
+            pack.StaticPreviewTex = tex;
+        }
+        return pack.StaticPreviewTex;
+    }
+
+    /// <summary>乳腺 X-Ray 2.0 Beer-Lambert 前后奶光学合成。</summary>
+    public static Texture2D RenderMammary(
+        Pawn pawn,
+        int cupIndex,
+        bool isLeft,
+        float g0,
+        float g1,
+        float g2,
+        float g3,
+        float stretchFill01,
+        float hindmilkRatio,
+        Color milkTint,
+        bool hasMastitis,
+        Color mucosaTint,
+        bool compact)
+    {
+        if (pawn == null) return null;
+        MammaryAssetPack pack = GetMammaryPack(cupIndex, isLeft, g0, g1, g2, g3);
+        if (pack == null) return null;
+
+        int slotKey = (pawn.thingIDNumber * 43) ^ (isLeft ? 0x1101 : 0x1202) ^ (cupIndex << 4) ^ (compact ? 0x33 : 0x77);
+        RenderSlot slot = AcquireSlot(slotKey, pack.W, pack.H, compact ? 0.095f : 0.060f, out bool needsUpdate);
+        if (!needsUpdate) return slot.Tex;
+
+        Color32[] dst = slot.Scratch;
+        Array.Copy(pack.BasePixels, dst, dst.Length);
+        XRayV2OpticalBlender.ApplyMucosaTint(dst, mucosaTint);
+        if (hasMastitis)
+            XRayV2OpticalBlender.ApplyMucosaTint(dst, new Color(1.00f, 0.78f, 0.76f, 1f));
+
+        ScratchMammary.Clear();
+        float fill = Mathf.Clamp01(stretchFill01);
+        if (fill > 0.005f)
+        {
+            float hr = Mathf.Clamp(hindmilkRatio, 0.05f, 0.95f);
+            bool customTint = Mathf.Abs(milkTint.r - 1f) + Mathf.Abs(milkTint.g - 1f) + Mathf.Abs(milkTint.b - 1f) > 0.15f;
+            float hindF = fill * hr;
+            float foreF = fill * (1f - hr);
+            if (hindF > 0.003f)
+                ScratchMammary.Add(new XRayV2FluidLayer(XRayV2FluidKind.Hindmilk, hindF, customTint, milkTint));
+            if (foreF > 0.003f)
+                ScratchMammary.Add(new XRayV2FluidLayer(XRayV2FluidKind.Foremilk, foreF, customTint, milkTint));
+            XRayV2OpticalBlender.BlendCavity(dst, pack.Gland, ScratchMammary, Time.realtimeSinceStartup * 1.9f + (isLeft ? 1.1f : 0f));
+        }
+
+        slot.Tex.SetPixels32(dst);
+        slot.Tex.Apply(updateMipmaps: false, makeNoLongerReadable: false);
+        slot.LastUpdateRealtime = Time.realtimeSinceStartup;
+        return slot.Tex;
     }
 }

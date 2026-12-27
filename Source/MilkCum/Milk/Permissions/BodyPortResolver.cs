@@ -535,4 +535,96 @@ public static class BodyPortResolver
         return IsRemoteControlAllowed(actor, target, port)
             || HoldsAllRequiredKeys(actor, target, port, physicalOnly: false);
     }
+
+    public static bool HasAnyLockedGear(Pawn target)
+    {
+        var worn = target?.apparel?.WornApparel;
+        if (worn == null) return false;
+        for (int i = 0; i < worn.Count; i++)
+        {
+            Apparel ap = worn[i];
+            if (ap == null) continue;
+            Comp_NanoBodysuit nano = ap.TryGetComp<Comp_NanoBodysuit>();
+            if (nano != null && nano.IsHololocked) return true;
+            if (IsGearLocked(ap)) return true;
+        }
+        return false;
+    }
+
+    public static string ResolveLockKeyholderDisplay(Pawn target, UnifiedBodyPort port)
+    {
+        if (target == null) return "MilkCum.KeyholderFallback".Translate();
+
+        if (SiblingBondUtility.TryGetAdultSiblingPartner(target, out Pawn partner) && partner != null)
+        {
+            var gc = GameComponent_SiblingBond.Instance;
+            if (gc != null && gc.TryGet(target, partner, out GameComponent_SiblingBond.PairRecord rec)
+                && (rec.twinMutualLock || SiblingBondState.GetStage(target, partner) >= SiblingBondStage.Contracted))
+            {
+                return partner.LabelShort;
+            }
+        }
+
+        var names = new List<string>(3);
+        void TryAddCandidate(Pawn cand)
+        {
+            if (names.Count >= 3 || cand == null || cand.Dead || cand.Destroyed || !cand.RaceProps.Humanlike) return;
+            if (!IsAuthorizedKeyholder(cand, target, port)) return;
+            string n = cand.LabelShort;
+            if (!string.IsNullOrEmpty(n) && !names.Contains(n))
+                names.Add(n);
+        }
+
+        TryAddCandidate(target);
+        Map map = target.MapHeld ?? Find.CurrentMap;
+        if (map?.mapPawns != null)
+        {
+            var colonists = map.mapPawns.FreeColonistsSpawned;
+            if (colonists != null)
+            {
+                for (int i = 0; i < colonists.Count && names.Count < 3; i++)
+                    TryAddCandidate(colonists[i]);
+            }
+            var all = map.mapPawns.AllPawnsSpawned;
+            if (all != null)
+            {
+                for (int i = 0; i < all.Count && names.Count < 3; i++)
+                    TryAddCandidate(all[i]);
+            }
+        }
+        if (names.Count > 0)
+            return string.Join(", ", names);
+
+        var worn = target.apparel?.WornApparel;
+        if (worn != null)
+        {
+            for (int i = 0; i < worn.Count; i++)
+            {
+                Apparel ap = worn[i];
+                if (ap == null) continue;
+                Comp_LockableApparel lc = ap.TryGetComp<Comp_LockableApparel>();
+                if (lc == null || !lc.IsLocked) continue;
+                Comp_NanoBodysuit nano = ap.TryGetComp<Comp_NanoBodysuit>();
+                bool covers = nano != null || GearCoversPort(ap, port);
+                if (!covers)
+                {
+                    for (int s = 0; s < SinglePortOrder.Length; s++)
+                    {
+                        if ((port & SinglePortOrder[s]) != 0 && GearCoversPort(ap, SinglePortOrder[s]))
+                        {
+                            covers = true;
+                            break;
+                        }
+                    }
+                }
+                if (!covers) continue;
+                if (lc.LockProducer != null && !string.IsNullOrEmpty(lc.LockProducer.LabelShort))
+                    return lc.LockProducer.LabelShort;
+                if (!string.IsNullOrEmpty(lc.LockName))
+                    return lc.LockName;
+            }
+        }
+
+        return "MilkCum.KeyholderFallback".Translate();
+    }
 }

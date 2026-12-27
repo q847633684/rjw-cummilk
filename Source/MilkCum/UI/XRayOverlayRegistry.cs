@@ -77,16 +77,67 @@ internal static class XRayOverlayRegistry
         float progress01,
         bool isEggPregnancy)
     {
-        if (pawn == null) return false;
+        return TryResolveSlotTexture(pawn, slot, isMale, progress01, isEggPregnancy, out XRayOverlayDef def) != null
+            && def.replaceSlotDefault;
+    }
+
+    public static Texture2D TryResolveSlotTexture(
+        Pawn pawn,
+        XRayOverlaySlot slot,
+        bool isMale,
+        float progress01,
+        bool isEggPregnancy,
+        out XRayOverlayDef matchedDef)
+    {
+        matchedDef = null;
+        if (pawn == null) return null;
         EnsureIndex();
         if (!_bySlot.TryGetValue(slot, out var list) || list.Count == 0)
-            return false;
-        for (int i = 0; i < list.Count; i++)
+            return null;
+        for (int i = list.Count - 1; i >= 0; i--)
         {
             XRayOverlayDef def = list[i];
             if (!def.replaceSlotDefault) continue;
             if (!Matches(def, pawn, isMale, progress01, isEggPregnancy, out _)) continue;
-            if (ResolveTexture(def) != null)
+            Texture2D tex = ResolveTexture(def);
+            if (tex != null)
+            {
+                matchedDef = def;
+                return tex;
+            }
+        }
+        return null;
+    }
+
+    static bool HasAnyHediff(Pawn pawn, List<string> defNames, out float maxSeverity)
+    {
+        maxSeverity = 0f;
+        var hediffs = pawn?.health?.hediffSet?.hediffs;
+        if (hediffs == null) return false;
+        bool found = false;
+        for (int i = 0; i < hediffs.Count; i++)
+        {
+            Hediff h = hediffs[i];
+            if (h?.def?.defName == null) continue;
+            if (XRayOverlayMatchMath.MatchesStringList(defNames, h.def.defName))
+            {
+                found = true;
+                if (h.Severity > maxSeverity) maxSeverity = h.Severity;
+            }
+        }
+        return found;
+    }
+
+    static bool HasAnyGene(Pawn pawn, List<string> defNames)
+    {
+        if (!ModsConfig.BiotechActive || pawn?.genes == null) return false;
+        var genes = pawn.genes.GenesListForReading;
+        if (genes == null) return false;
+        for (int i = 0; i < genes.Count; i++)
+        {
+            Gene g = genes[i];
+            if (g?.def?.defName == null) continue;
+            if (XRayOverlayMatchMath.MatchesStringList(defNames, g.def.defName))
                 return true;
         }
         return false;

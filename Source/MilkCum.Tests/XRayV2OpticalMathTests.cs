@@ -137,4 +137,34 @@ public class XRayV2OpticalMathTests
         // Active drainage stem pixel receives golden urine pulse!
         Assert.True(dst[5 * W + 5].r > dst[5 * W + 5].b + 10, "Active stem pixel should receive fluid pulse tint");
     }
+
+    [Fact]
+    public void ExtendedFluidSpecs_HaveExpectedDensityOrder()
+    {
+        var hind = XRayV2OpticalBlender.GetSpec(XRayV2FluidKind.Hindmilk);
+        var fore = XRayV2OpticalBlender.GetSpec(XRayV2FluidKind.Foremilk);
+        var amnio = XRayV2OpticalBlender.GetSpec(XRayV2FluidKind.Amniotic);
+
+        Assert.True(hind.Density > fore.Density);
+        Assert.True(fore.Density > amnio.Density);
+        Assert.True(amnio.Clarity > hind.Clarity);
+    }
+
+    [Fact]
+    public void BuildFromAlphaCutout_ExtractsOpeningAndBuildsMucosalBackdrop()
+    {
+        const int W = 32, H = 32;
+        var cutout = new Color32[W * H];
+        var outBase = new Color32[W * H];
+        for (int i = 0; i < cutout.Length; i++) cutout[i] = new Color32(180, 140, 140, 255);
+        for (int y = 8; y < 24; y++)
+            for (int x = 8; x < 24; x++)
+                cutout[y * W + x] = new Color32(0, 0, 0, 0);
+
+        XRayV2CavityIndex cav = XRayV2CavityIndex.BuildFromAlphaCutout(cutout, outBase, W, H, 0.2f, 0.2f, 0.8f, 0.8f);
+        Assert.True(cav.IsValid);
+        Assert.Equal(256f, cav.TotalArea, 1);
+        Assert.Equal(255, outBase[16 * W + 16].a);
+        Assert.True(outBase[16 * W + 16].r > 40);
+    }
 }

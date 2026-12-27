@@ -204,9 +204,6 @@ internal static class AnatomyXRayTextures
     public static Texture2D DetailParasite { get; private set; }
     public static Texture2D DetailCondomBulb { get; private set; }
     public static Texture2D DetailNippleScar { get; private set; }
-    public static Texture2D DetailIUD { get; private set; }
-    public static Texture2D DetailOvum { get; private set; }
-    public static Texture2D DetailEgg { get; private set; }
     public static Texture2D DeviceVibrator { get; private set; }
     public static Texture2D DeviceFoleyBalloon { get; private set; }
     public static Texture2D DeviceBreastPumpCupL { get; private set; }
@@ -250,9 +247,6 @@ internal static class AnatomyXRayTextures
         Droplet = BuildDroplet(24);
         PlugSilhouette = BuildPlugSilhouette(48, 64);
         ClampRing = BuildClampRing(32);
-        DetailIUD = BuildDetailIUD(32);
-        DetailOvum = BuildDetailOvum(32);
-        DetailEgg = BuildDetailEgg(32);
         TaijiMedallion = BuildTaijiMedallion(96);
         FetusEarly = BuildFetusSprite(64, stage: 0);
         FetusMid = BuildFetusSprite(96, stage: 1);
@@ -1746,105 +1740,6 @@ internal static class AnatomyXRayTextures
                 float r = Vector2.Distance(new Vector2(u, v), new Vector2(0.5f, 0.5f));
                 float a = 1f - Smoothstep(0.03f, 0.09f, Mathf.Abs(r - 0.38f));
                 px[y * size + x] = new Color(1f, 1f, 1f, a);
-            }
-        }
-        return CreateTex(size, size, px);
-    }
-
-    static Texture2D BuildDetailIUD(int size)
-    {
-        var px = new Color32[size * size];
-        Color stemCol = new(0.84f, 0.90f, 0.96f, 0.95f);
-        Color copperCol = new(0.88f, 0.54f, 0.28f, 0.98f);
-        Color stringCol = new(0.75f, 0.88f, 1.00f, 0.65f);
-        for (int y = 0; y < size; y++)
-        {
-            float v = (y + 0.5f) / size;
-            for (int x = 0; x < size; x++)
-            {
-                float u = (x + 0.5f) / size;
-                float dTop = SdSegment(u, v, 0.20f, 0.78f, 0.80f, 0.78f) - 0.055f;
-                float dStem = SdSegment(u, v, 0.50f, 0.28f, 0.50f, 0.78f) - 0.048f;
-                float dString = SdSegment(u, v, 0.50f, 0.08f, 0.50f, 0.28f) - 0.018f;
-                float dBallL = Vector2.Distance(new Vector2(u, v), new Vector2(0.20f, 0.78f)) - 0.068f;
-                float dBallR = Vector2.Distance(new Vector2(u, v), new Vector2(0.80f, 0.78f)) - 0.068f;
-                float dBody = Mathf.Min(Mathf.Min(dTop, dStem), Mathf.Min(dBallL, dBallR));
-
-                if (dBody <= 0.03f)
-                {
-                    float a = 1f - Smoothstep(-0.01f, 0.03f, dBody);
-                    bool coilBand = dStem < 0.015f && v > 0.36f && v < 0.68f && (Mathf.FloorToInt(v * 28f) % 2 == 0);
-                    Color c = coilBand ? copperCol : stemCol;
-                    c.a *= a;
-                    px[y * size + x] = c;
-                }
-                else if (dString <= 0.02f)
-                {
-                    float a = 1f - Smoothstep(-0.008f, 0.02f, dString);
-                    Color c = stringCol;
-                    c.a *= a;
-                    px[y * size + x] = c;
-                }
-                else
-                {
-                    px[y * size + x] = new Color32(0, 0, 0, 0);
-                }
-            }
-        }
-        return CreateTex(size, size, px);
-    }
-
-    static Texture2D BuildDetailOvum(int size)
-    {
-        var px = new Color32[size * size];
-        Color haloCol = new(1.00f, 0.90f, 0.55f, 0.50f);
-        Color bodyCol = new(1.00f, 0.96f, 0.76f, 0.88f);
-        Color nucleusCol = new(1.00f, 0.82f, 0.34f, 0.98f);
-        for (int y = 0; y < size; y++)
-        {
-            float v = (y + 0.5f) / size;
-            for (int x = 0; x < size; x++)
-            {
-                float u = (x + 0.5f) / size;
-                float r = Vector2.Distance(new Vector2(u, v), new Vector2(0.50f, 0.50f));
-                float rNuc = Vector2.Distance(new Vector2(u, v), new Vector2(0.46f, 0.54f));
-                if (r > 0.48f) { px[y * size + x] = new Color32(0, 0, 0, 0); continue; }
-                float haloA = 1f - Smoothstep(0.26f, 0.48f, r);
-                float bodyA = 1f - Smoothstep(0.24f, 0.32f, r);
-                float nucA = 1f - Smoothstep(0.08f, 0.14f, rNuc);
-                Color c = Color.Lerp(haloCol, bodyCol, bodyA);
-                c = Color.Lerp(c, nucleusCol, nucA);
-                c.a = Mathf.Clamp01(Mathf.Max(haloA * 0.45f, Mathf.Max(bodyA * 0.88f, nucA)));
-                px[y * size + x] = c;
-            }
-        }
-        return CreateTex(size, size, px);
-    }
-
-    static Texture2D BuildDetailEgg(int size)
-    {
-        var px = new Color32[size * size];
-        Color shellCol = new(0.84f, 0.95f, 0.62f, 0.92f);
-        Color coreCol = new(0.54f, 0.80f, 0.36f, 0.86f);
-        Color hiCol = new(1.00f, 1.00f, 0.90f, 0.92f);
-        for (int y = 0; y < size; y++)
-        {
-            float v = (y + 0.5f) / size;
-            for (int x = 0; x < size; x++)
-            {
-                float u = (x + 0.5f) / size;
-                float rx = (u - 0.50f) / 0.30f;
-                float ry = (v - 0.50f) / 0.40f;
-                float r = Mathf.Sqrt(rx * rx + ry * ry);
-                if (r > 1.08f) { px[y * size + x] = new Color32(0, 0, 0, 0); continue; }
-                float bodyA = 1f - Smoothstep(0.88f, 1.05f, r);
-                float rimA = 1f - Smoothstep(0.0f, 0.22f, Mathf.Abs(r - 0.92f));
-                float rHi = Vector2.Distance(new Vector2(u, v), new Vector2(0.40f, 0.64f));
-                float hiA = (1f - Smoothstep(0.03f, 0.14f, rHi)) * 0.7f;
-                Color c = Color.Lerp(coreCol, shellCol, Mathf.Clamp01(r * 0.75f + rimA * 0.5f));
-                c = Color.Lerp(c, hiCol, hiA);
-                c.a = Mathf.Clamp01(Mathf.Max(bodyA * 0.86f, rimA * 0.94f));
-                px[y * size + x] = c;
             }
         }
         return CreateTex(size, size, px);

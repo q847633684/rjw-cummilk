@@ -90,4 +90,22 @@ public class XRayOverlayMatchMathTests
         Assert.Equal(1f, hi, 4);
         Assert.Equal(0f, lo, 4);
     }
+
+    [Fact]
+    public void ComputeCycleTimelinePos01_IsMonotonicAcrossStages()
+    {
+        float bStart = XRayOverlayMatchMath.ComputeCycleTimelinePos01("Bleeding", 0f);
+        float bEnd = XRayOverlayMatchMath.ComputeCycleTimelinePos01("Bleeding", 1f);
+        float fMid = XRayOverlayMatchMath.ComputeCycleTimelinePos01("Follicular", 0.5f);
+        float oMid = XRayOverlayMatchMath.ComputeCycleTimelinePos01("Ovulatory", 0.5f);
+        float lMid = XRayOverlayMatchMath.ComputeCycleTimelinePos01("Luteal", 0.5f);
+        float lEnd = XRayOverlayMatchMath.ComputeCycleTimelinePos01("Luteal", 1.5f);
+
+        Assert.Equal(0f, bStart, 4);
+        Assert.True(bEnd > bStart);
+        Assert.True(fMid > bEnd);
+        Assert.True(oMid > fMid);
+        Assert.True(lMid > oMid);
+        Assert.Equal(1f, lEnd, 4);
+    }
 }

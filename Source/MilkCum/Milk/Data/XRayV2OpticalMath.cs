@@ -54,6 +54,9 @@ public enum XRayV2FluidKind : byte
     OtherUrine = 4,
     Urine = 5,
     GirlCum = 6,
+    Hindmilk = 7,
+    Foremilk = 8,
+    Amniotic = 9,
 }
 
 /// <summary>单个液层条目（分数占腔室总容积 [0..1]，可选自定义染色覆盖）。</summary>
@@ -288,6 +291,79 @@ public sealed class XRayV2CavityIndex
         1 => c.g,
         _ => c.b,
     };
+
+    /// <summary>
+    /// 将现有镂空切面图（例如 10 档乳腺镂空 PNG）在指定腺体矩形内转换为 X-Ray 2.0 合成底图与腔室索引。
+    /// 矩形内透明像素视为腺泡腔室并填充温润暗玫瑰腺体背底；矩形外像素保留原图不透明组织。
+    /// </summary>
+    public static XRayV2CavityIndex BuildFromAlphaCutout(
+        Color32[] cutoutPixels,
+        Color32[] outBasePixels,
+        int w,
+        int h,
+        float u0,
+        float v0TopDown,
+        float u1,
+        float v1TopDown)
+    {
+        if (cutoutPixels == null || outBasePixels == null || w <= 0 || h <= 0
+            || cutoutPixels.Length < w * h || outBasePixels.Length < w * h)
+            return Empty(w, h);
+
+        var maskPx = new Color32[w * h];
+        float invW = 1f / w;
+        float invH = 1f / h;
+        for (int y = 0; y < h; y++)
+        {
+            float vTop = 1f - (y + 0.5f) * invH;
+            bool inV = vTop >= v0TopDown && vTop <= v1TopDown;
+            int row = y * w;
+            for (int x = 0; x < w; x++)
+            {
+                float u = (x + 0.5f) * invW;
+                int idx = row + x;
+                Color32 cp = cutoutPixels[idx];
+                bool inGland = inV && u >= u0 && u <= u1;
+
+                if (inGland && cp.a < 248)
+                {
+                    float open01 = (255 - cp.a) * (1f / 255f);
+                    // 细腻腺泡暗红背底：微弱明暗纹理让 Beer-Lambert 乳汁呈现自然体积感
+                    float n = 0.5f + 0.5f * Mathf.Sin(x * 0.22f + y * 0.17f) * Mathf.Cos(x * 0.13f - y * 0.26f);
+                    float bgR = 52f + 18f * n;
+                    float bgG = 34f + 12f * n;
+                    float bgB = 42f + 14f * n;
+                    float ca = cp.a * (1f / 255f);
+                    float inv = 1f - ca;
+                    outBasePixels[idx] = new Color32(
+                        (byte)Mathf.Clamp((int)(cp.r * ca + bgR * inv + 0.5f), 0, 255),
+                        (byte)Mathf.Clamp((int)(cp.g * ca + bgG * inv + 0.5f), 0, 255),
+                        (byte)Mathf.Clamp((int)(cp.b * ca + bgB * inv + 0.5f), 0, 255),
+                        255);
+                    maskPx[idx] = new Color32((byte)Mathf.Clamp((int)(open01 * 255f + 0.5f), 0, 255), 0, 0, 255);
+                }
+                else
+                {
+                    // 背景镂空外保持卡片深蓝底色，不透明组织原样保留
+                    if (cp.a < 255)
+                    {
+                        float ca = cp.a * (1f / 255f);
+                        float inv = 1f - ca;
+                        outBasePixels[idx] = new Color32(
+                            (byte)Mathf.Clamp((int)(cp.r * ca + 16f * inv + 0.5f), 0, 255),
+                            (byte)Mathf.Clamp((int)(cp.g * ca + 20f * inv + 0.5f), 0, 255),
+                            (byte)Mathf.Clamp((int)(cp.b * ca + 27f * inv + 0.5f), 0, 255),
+                            255);
+                    }
+                    else
+                    {
+                        outBasePixels[idx] = cp;
+                    }
+                }
+            }
+        }
+        return Build(outBasePixels, maskPx, w, h, channel: 0);
+    }
 }
 
 /// <summary>X-Ray 2.0 多档形态与抽插类型纯决策器（无游戏引用，全单测覆盖）。</summary>
@@ -400,7 +476,36 @@ public static class XRayV2OpticalBlender
         new(1.022f, 208f, 152f,  42f, 248f, 214f, 118f, 0.58f, 0.72f, 0.04f), // OtherUrine
         new(1.015f, 234f, 194f,  68f, 255f, 238f, 165f, 0.52f, 0.78f, 0.03f), // Urine
         new(1.005f, 162f, 220f, 244f, 228f, 248f, 255f, 0.44f, 0.84f, 0.03f), // GirlCum
+        new(1.036f, 246f, 214f, 114f, 255f, 246f, 192f, 0.86f, 0.28f, 0.16f), // Hindmilk
+        new(1.028f, 244f, 247f, 252f, 255f, 255f, 255f, 0.78f, 0.36f, 0.12f), // Foremilk
+        new(1.008f, 188f, 224f, 246f, 232f, 248f, 255f, 0.42f, 0.78f, 0.06f), // Amniotic
     };
+
+    /// <summary>对底图像素施加原位乘算黏膜/种族染色（接近白色时零开销跳过）。</summary>
+    public static void ApplyMucosaTint(Color32[] pixels, Color tint)
+    {
+        if (pixels == null) return;
+        float dr = Mathf.Abs(tint.r - 1f);
+        float dg = Mathf.Abs(tint.g - 1f);
+        float db = Mathf.Abs(tint.b - 1f);
+        if (dr + dg + db < 0.02f) return;
+        float tr = Mathf.Clamp01(tint.r);
+        float tg = Mathf.Clamp01(tint.g);
+        float tb = Mathf.Clamp01(tint.b);
+        for (int i = 0; i < pixels.Length; i++)
+        {
+            Color32 p = pixels[i];
+            if (p.a == 0) continue;
+            // 仅轻度染深中亮组织，保护卡片纯暗底 (#10141B) 不偏色
+            int maxC = p.r > p.g ? (p.r > p.b ? p.r : p.b) : (p.g > p.b ? p.g : p.b);
+            if (maxC <= 36) continue;
+            pixels[i] = new Color32(
+                (byte)Mathf.Clamp((int)(p.r * tr + 0.5f), 0, 255),
+                (byte)Mathf.Clamp((int)(p.g * tg + 0.5f), 0, 255),
+                (byte)Mathf.Clamp((int)(p.b * tb + 0.5f), 0, 255),
+                p.a);
+        }
+    }
 
     public static XRayV2FluidOpticalSpec GetSpec(XRayV2FluidKind kind)
     {

@@ -4,6 +4,7 @@ using System.Text;
 using MilkCum.Compat;
 using MilkCum.Milk.Comps;
 using MilkCum.Milk.Data;
+using MilkCum.Milk.Defs;
 using MilkCum.Milk.Fluids;
 using MilkCum.Milk.Helpers;
 using MilkCum.Milk.Permissions;
@@ -99,6 +100,21 @@ internal static class AnatomyXRayCanvas
         return false;
     }
 
+    static bool HasWornVaginalDilator(Pawn pawn)
+    {
+        var worn = pawn?.apparel?.WornApparel;
+        if (worn == null) return false;
+        for (int i = 0; i < worn.Count; i++)
+        {
+            string dn = worn[i]?.def?.defName;
+            if (string.IsNullOrEmpty(dn)) continue;
+            if (dn.IndexOf("Dilator", StringComparison.OrdinalIgnoreCase) >= 0
+                || dn.IndexOf("Speculum", StringComparison.OrdinalIgnoreCase) >= 0)
+                return true;
+        }
+        return false;
+    }
+
     static sbyte SampleFlow(Pawn pawn, int channel, float currentMl, out float intensity01)
     {
         intensity01 = 0f;
@@ -137,6 +153,26 @@ internal static class AnatomyXRayCanvas
 
         DrawSingleBreastCard(rightCard, pawn, comp, snap, isLeft: false);
         DrawSingleBreastCard(leftCard, pawn, comp, snap, isLeft: true);
+
+        Event ev = Event.current;
+        if (ev != null && ev.type == EventType.MouseDown && ev.button == 1)
+        {
+            if (Mouse.IsOver(rightCard))
+            {
+                ev.Use();
+                NiceHealthTabQuickMenu.OpenForPort(pawn, UnifiedBodyPort.RightBreast, actor, fromXRay: true);
+            }
+            else if (Mouse.IsOver(leftCard))
+            {
+                ev.Use();
+                NiceHealthTabQuickMenu.OpenForPort(pawn, UnifiedBodyPort.LeftBreast, actor, fromXRay: true);
+            }
+            else if (Mouse.IsOver(footerRect))
+            {
+                ev.Use();
+                NiceHealthTabQuickMenu.OpenOverview(pawn, actor, fromXRay: true);
+            }
+        }
 
         DrawMammaryFooter(footerRect, pawn, actor, snap, ref snapDirty);
     }
@@ -443,18 +479,31 @@ internal static class AnatomyXRayCanvas
             ? new Rect(artRect.x + artRect.width * spec.G0, artRect.y + artRect.height * spec.G1, artRect.width * (spec.G2 - spec.G0), artRect.height * (spec.G3 - spec.G1))
             : new Rect(artRect.x + artRect.width * (1f - spec.G2), artRect.y + artRect.height * spec.G1, artRect.width * (spec.G2 - spec.G0), artRect.height * (spec.G3 - spec.G1));
 
-        // 1) 腺体暗底
-        Widgets.DrawBoxSolid(glandBox, AnatomyXRayTextures.ColCavityVoid);
-
-        // 2) 真实前后奶分层乳汁体积渲染（底部金黄浓后奶 + 上层珍珠白前奶，高度严格按实际满度显示）
-        DrawMammaryRealisticMilk(glandBox, isLeft, stretchFill01, hindmilkRatio, milkTint);
-
-        // 3) 真实乳腺解剖 PNG 镂空层（务必 Color.white 确保无缝）
-        GUI.color = Color.white;
-        if (realTex != null)
-            GUI.DrawTexture(artRect, realTex);
+        // 乳腺 X-Ray 2.0：优先走 Beer-Lambert 前后奶光学合成
+        Texture2D mamV2 = XRayV2Renderer.RenderMammary(
+            pawn, cupIdx, isLeft, spec.G0, spec.G1, spec.G2, spec.G3,
+            stretchFill01, hindmilkRatio, milkTint, hasMastitis,
+            Color.white, compact: artRect.width < 140f);
+        if (mamV2 != null)
+        {
+            GUI.color = Color.white;
+            GUI.DrawTexture(artRect, mamV2);
+        }
         else
-            GUI.DrawTexture(artRect, isLeft ? AnatomyXRayTextures.BreastCutoutLeft : AnatomyXRayTextures.BreastCutoutRight);
+        {
+            // 1) 腺体暗底
+            Widgets.DrawBoxSolid(glandBox, AnatomyXRayTextures.ColCavityVoid);
+
+            // 2) 真实前后奶分层乳汁体积渲染（底部金黄浓后奶 + 上层珍珠白前奶，高度严格按实际满度显示）
+            DrawMammaryRealisticMilk(glandBox, isLeft, stretchFill01, hindmilkRatio, milkTint);
+
+            // 3) 真实乳腺解剖 PNG 镂空层（务必 Color.white 确保无缝）
+            GUI.color = Color.white;
+            if (realTex != null)
+                GUI.DrawTexture(artRect, realTex);
+            else
+                GUI.DrawTexture(artRect, isLeft ? AnatomyXRayTextures.BreastCutoutLeft : AnatomyXRayTextures.BreastCutoutRight);
+        }
 
         // 弹性撑大张力暖金光晕
         if (engorged && AnatomyXRayTextures.SoftGlow != null)
@@ -684,6 +733,10 @@ internal static class AnatomyXRayCanvas
         Rect artCard = new(canvasRect.x, canvasRect.y, canvasRect.width - sideW - gap, canvasRect.height);
         Rect sideCard = new(artCard.xMax + gap, canvasRect.y, sideW, canvasRect.height);
 
+        MenstruationCompat.MenstruationVisualSnapshot mSnap = hasVagina
+            ? MenstruationCompat.ReadVisualSnapshot(pawn)
+            : default;
+
         var prevColor = GUI.color;
         var prevFont = Text.Font;
         var prevAnchor = Text.Anchor;
@@ -723,10 +776,6 @@ internal static class AnatomyXRayCanvas
 
             Rect artArea = new(artCard.x + 6f, artCard.y + 24f, artCard.width - 12f, artCard.height - 28f);
 
-            MenstruationCompat.MenstruationVisualSnapshot mSnap = hasVagina
-                ? MenstruationCompat.ReadVisualSnapshot(pawn)
-                : default;
-
             if (hasLink && _pelvisShowLinked && TryDrawLinkedTransferArtwork(artArea, pawn, snap, linkPartner, compact: false))
             {
                 // 双人互联实时输液 X-Ray 已完成绘制
@@ -737,7 +786,30 @@ internal static class AnatomyXRayCanvas
             }
 
             // 右侧三腔室数值侧栏
-            DrawPelvicSidebar(sideCard, pawn, snap, mSnap, showMale);
+            DrawPelvicSidebar(sideCard, pawn, actor, snap, mSnap, showMale);
+
+            // X 光骨盆主图 & 底部栏右键直达权限/设备快捷操控菜单
+            Event ev = Event.current;
+            if (ev != null && ev.type == EventType.MouseDown && ev.button == 1)
+            {
+                if (Mouse.IsOver(artArea))
+                {
+                    ev.Use();
+                    float u = Mathf.Clamp01((ev.mousePosition.x - artArea.x) / Mathf.Max(1f, artArea.width));
+                    float v = Mathf.Clamp01((ev.mousePosition.y - artArea.y) / Mathf.Max(1f, artArea.height));
+                    UnifiedBodyPort port;
+                    if (showMale)
+                        port = u > 0.56f ? UnifiedBodyPort.Anus : (v > 0.54f && u < 0.48f ? UnifiedBodyPort.Genitals : UnifiedBodyPort.Urethra);
+                    else
+                        port = u < 0.44f ? UnifiedBodyPort.Urethra : (u > 0.58f ? UnifiedBodyPort.Anus : UnifiedBodyPort.Genitals);
+                    NiceHealthTabQuickMenu.OpenForPort(pawn, port, actor, fromXRay: true);
+                }
+                else if (Mouse.IsOver(footerRect))
+                {
+                    ev.Use();
+                    NiceHealthTabQuickMenu.OpenOverview(pawn, actor, fromXRay: true);
+                }
+            }
         }
         finally
         {
@@ -746,7 +818,7 @@ internal static class AnatomyXRayCanvas
             Text.Anchor = prevAnchor;
         }
 
-        DrawPelvicFooter(footerRect, pawn, actor, snap, ref snapDirty);
+        DrawPelvicFooter(footerRect, pawn, actor, snap, mSnap, ref snapDirty);
     }
 
     // ─── Nice Health Tab 原地紧凑面板：真实骨盆矢状图 ──────────────────────
@@ -1163,27 +1235,53 @@ internal static class AnatomyXRayCanvas
         bool hasCath = CatheterUtility.TryGetActiveCatheter(pawn, out bool cathValveOpen, out _, out _, out BagHangPosition cathHang);
         bool cathInfusing = cathHang == BagHangPosition.HighInfuse;
 
-        // ─── X-Ray 2.0 真实透明黏膜渲染管线（非妊娠/排卵/卵生/自定义种族胎儿均走 2.0：25 档扩张 + 像素锁死导尿管 + V7 24帧单向抽插）───
+        // 0) 接通 XRayOverlaySlot.PelvisBase：允许第三方种族包直接替换整张骨盆底图
+        Texture2D customBaseTex = XRayOverlayRegistry.TryResolveSlotTexture(
+            pawn, XRayOverlaySlot.PelvisBase, showMale, pregProg, isEgg, out XRayOverlayDef customBaseDef);
+        if (customBaseTex != null && customBaseDef != null && customBaseDef.replaceSlotDefault)
+        {
+            Rect cbRect = FitAspectRect(artArea, customBaseTex.width / (float)Mathf.Max(1, customBaseTex.height));
+            GUI.color = customBaseDef.tint;
+            GUI.DrawTexture(cbRect, customBaseTex);
+            GUI.color = Color.white;
+            if (!showMale)
+            {
+                XRayOverlayRegistry.DrawSlotOverlays(cbRect, pawn, XRayOverlaySlot.WombOvum, false, mSnap.IsOvulating ? 1f : 0f, false, Mathf.Max(1, mSnap.EggStack));
+                XRayOverlayRegistry.DrawSlotOverlays(cbRect, pawn, XRayOverlaySlot.WombDevice, false, HasImplantedIUD(pawn) ? 1f : 0f, false);
+                XRayOverlayRegistry.DrawSlotOverlays(cbRect, pawn, XRayOverlaySlot.WombFetus, false, pregProg, isEgg, Mathf.Max(1, babyCount));
+                XRayOverlayRegistry.DrawSlotOverlays(cbRect, pawn, XRayOverlaySlot.WombParasite, false, GonadzCompat.CountWombOrGonadParasites(pawn) > 0 ? 1f : 0f, false);
+            }
+            DrawPelvicDevices(cbRect, pawn, showMale, hasRealCatheterArt: false);
+            XRayOverlayRegistry.DrawSlotOverlays(cbRect, pawn, XRayOverlaySlot.BladderDevice, showMale, hasCath ? 1f : 0f, false);
+            XRayOverlayRegistry.DrawSlotOverlays(cbRect, pawn, XRayOverlaySlot.RectumDevice, showMale, FluidInfusionUtility.IsChamberSealed(pawn, FluidInfusionChamber.Anus) ? 1f : 0f, false);
+            GUI.color = Color.white;
+            return;
+        }
+
+        // ─── X-Ray 2.0 真实透明黏膜渲染管线（非妊娠/排卵/自定义种族胎儿走 2.0；人类孕期直接回归真实 W1..W3 / M1..M10 医学 PNG 切面，绝不叠丑程序胎儿）───
         bool hasCustomRaceFetus = !showMale && pregProg > 0.005f
             && XRayOverlayRegistry.HasReplacingOverlay(pawn, XRayOverlaySlot.WombFetus, false, pregProg, isEgg);
-        bool useLegacyPregOrOvul = !showMale && !isEgg && pregProg > 0.005f && !hasCustomRaceFetus;
-        if (!useLegacyPregOrOvul && XRayV2Renderer.IsAvailable)
+        bool useAnalCutout = hasLiveSex && sexState.IsAnal
+            && (showMale ? AnatomyXRayTextures.RealPelvisMaleSexAnal : AnatomyXRayTextures.RealPelvisFemaleSexAnal) != null;
+        bool useRealHumanPregCutout = !showMale && !isEgg && pregProg > 0.005f && !hasCustomRaceFetus;
+        if (!useAnalCutout && !useRealHumanPregCutout && XRayV2Renderer.IsAvailable)
         {
             XRayV2ThrustKind thrustKind = showMale
                 ? XRayV2ThrustKind.None
-                : XRayV2StateSelector.SelectThrustKind(hasLiveSex && sexState.IsVaginal, hasLiveSex && sexState.IsMachine, HasWornVaginalVibrator(pawn), hasDilator: false);
+                : XRayV2StateSelector.SelectThrustKind(hasLiveSex && sexState.IsVaginal, hasLiveSex && sexState.IsMachine, HasWornVaginalVibrator(pawn), HasWornVaginalDilator(pawn));
 
             Texture2D v2Tex = thrustKind != XRayV2ThrustKind.None
                 ? XRayV2Renderer.RenderFemaleThrustAnimation(pawn, snap, thrustKind, hasLiveSex && sexState.EjacActive, hasLiveSex && sexState.IsMachine, mSnap.IsBleeding, compact, liveFillScale)
-                : XRayV2Renderer.RenderSinglePelvis(pawn, snap, showMale, mSnap.IsBleeding, hasCath, cathValveOpen, cathInfusing, compact, liveFillScale);
+                : XRayV2Renderer.RenderSinglePelvis(pawn, snap, showMale, mSnap.IsBleeding, hasCath, cathValveOpen, cathInfusing, compact, liveFillScale, 0f, isEgg, null);
 
             if (v2Tex != null)
             {
                 Rect v2Rect = FitAspectRect(artArea, v2Tex.width / (float)Mathf.Max(1, v2Tex.height));
                 GUI.color = Color.white;
                 GUI.DrawTexture(v2Rect, v2Tex);
+                XRayOverlayRegistry.DrawSlotOverlays(v2Rect, pawn, XRayOverlaySlot.PelvisBase, showMale, pregProg, isEgg);
 
-                // 轻量化生理状态与特殊叠加（绝不叠加旧版蓝线假导尿管或旧版假阴影矩形！）
+                // 轻量化生理状态与特殊叠加（绝不叠加旧版蓝线假导尿管或程序几何假图形！）
                 if (!showMale)
                 {
                     var anatV2 = pawn.GetAnatomyComp();
@@ -1197,63 +1295,21 @@ internal static class AnatomyXRayCanvas
                         }
                     }
 
-                    // 排卵 / 卵子叠加（支持 XRayOverlayDef 覆写）
+                    // 排卵柔光 / 自定义 XRayOverlayDef 真图（零 C# 几何假卵子/IUD/虫卵）
                     bool ovumReplaced = XRayOverlayRegistry.DrawSlotOverlays(
                         v2Rect, pawn, XRayOverlaySlot.WombOvum, false, mSnap.IsOvulating ? 1f : 0f, false, Mathf.Max(1, mSnap.EggStack));
-                    if (!ovumReplaced && (mSnap.IsOvulating || mSnap.EggStack > 0) && AnatomyXRayTextures.DetailOvum != null)
+                    if (!ovumReplaced && (mSnap.IsOvulating || mSnap.EggStack > 0) && AnatomyXRayTextures.SoftGlow != null)
                     {
-                        int eggCount = Mathf.Clamp(Mathf.Max(mSnap.EggStack, 1), 1, 5);
-                        float ovSz = Mathf.Clamp(v2Rect.width * 0.046f, 10f, 18f);
-                        GUI.color = new Color(1f, 1f, 1f, 0.72f + 0.28f * pulse);
-                        for (int i = 0; i < eggCount; i++)
-                        {
-                            XRayOverlayMatchMath.ComputeMultiInstanceOffset(i, eggCount, 0.036f, 0.024f, out float ox, out float oy);
-                            Vector2 op = Pt(v2Rect, 0.495f + ox, 0.395f + oy);
-                            GUI.DrawTexture(new Rect(op.x - ovSz * 0.5f, op.y - ovSz * 0.5f, ovSz, ovSz), AnatomyXRayTextures.DetailOvum);
-                        }
+                        Vector2 op = Pt(v2Rect, 0.495f, 0.395f);
+                        GUI.color = new Color(1.00f, 0.90f, 0.52f, 0.42f + 0.30f * pulse);
+                        GUI.DrawTexture(new Rect(op.x - 10f, op.y - 10f, 20f, 20f), AnatomyXRayTextures.SoftGlow);
                     }
 
-                    // 避孕环（IUD）叠加（支持 XRayOverlayDef 覆写）
-                    bool wombDevReplaced = XRayOverlayRegistry.DrawSlotOverlays(
+                    XRayOverlayRegistry.DrawSlotOverlays(
                         v2Rect, pawn, XRayOverlaySlot.WombDevice, false, HasImplantedIUD(pawn) ? 1f : 0f, false);
-                    if (!wombDevReplaced && HasImplantedIUD(pawn) && AnatomyXRayTextures.DetailIUD != null)
-                    {
-                        float iudSz = Mathf.Clamp(v2Rect.width * 0.085f, 16f, 34f);
-                        Vector2 ip = Pt(v2Rect, 0.515f, 0.455f);
-                        GUI.color = new Color(1f, 1f, 1f, 0.94f);
-                        GUI.DrawTexture(new Rect(ip.x - iudSz * 0.5f, ip.y - iudSz * 0.5f, iudSz, iudSz), AnatomyXRayTextures.DetailIUD);
-                    }
 
-                    // 卵生妊娠 / 自定义种族胎儿（支持 XRayOverlayDef 覆写）
-                    bool fetusReplaced = XRayOverlayRegistry.DrawSlotOverlays(
+                    XRayOverlayRegistry.DrawSlotOverlays(
                         v2Rect, pawn, XRayOverlaySlot.WombFetus, false, pregProg, isEgg, Mathf.Max(1, babyCount));
-                    if (!fetusReplaced && pregProg > 0.005f)
-                    {
-                        if (isEgg && AnatomyXRayTextures.DetailEgg != null)
-                        {
-                            int cnt = Mathf.Clamp(babyCount, 1, 6);
-                            float eSz = Mathf.Lerp(14f, 26f, pregProg) * Mathf.Clamp(v2Rect.width / 260f, 0.7f, 1.35f);
-                            GUI.color = new Color(1f, 1f, 1f, 0.92f);
-                            for (int i = 0; i < cnt; i++)
-                            {
-                                XRayOverlayMatchMath.ComputeMultiInstanceOffset(i, cnt, 0.042f, 0.028f, out float ex, out float ey);
-                                Vector2 ep = Pt(v2Rect, 0.515f + ex, 0.450f + ey);
-                                GUI.DrawTexture(new Rect(ep.x - eSz * 0.5f, ep.y - eSz * 0.5f, eSz, eSz), AnatomyXRayTextures.DetailEgg);
-                            }
-                        }
-                        else
-                        {
-                            Texture2D fTex = pregProg < 0.35f
-                                ? AnatomyXRayTextures.FetusEarly
-                                : (pregProg < 0.72f ? AnatomyXRayTextures.FetusMid : AnatomyXRayTextures.FetusLate);
-                            float fSz = Mathf.Lerp(18f, 52f, pregProg) * Mathf.Clamp(v2Rect.width / 260f, 0.65f, 1.3f);
-                            Vector2 fp = Pt(v2Rect, 0.515f, 0.450f);
-                            GUI.color = fTex != null ? Color.white : new Color(1f, 0.86f, 0.50f, 0.35f + 0.2f * pulse);
-                            GUI.DrawTexture(new Rect(fp.x - fSz * 0.5f, fp.y - fSz * 0.5f, fSz, fSz), fTex ?? AnatomyXRayTextures.SoftGlow);
-                        }
-                        if (!compact && babyCount > 1)
-                            UiFlowLayout.DrawPill(new Rect(v2Rect.x + v2Rect.width * 0.48f, v2Rect.y + v2Rect.height * 0.30f, 30f, 15f), $"×{babyCount}", UiFlowLayout.DetailGold);
-                    }
 
                     int parasitesV2 = GonadzCompat.CountWombOrGonadParasites(pawn);
                     bool parReplaced = XRayOverlayRegistry.DrawSlotOverlays(
@@ -1288,6 +1344,9 @@ internal static class AnatomyXRayCanvas
                         DrawLiveIntercourseAndEjaculation(v2Rect, default, default, pawn, sexState, showMale: true, compact);
                 }
 
+                // 在 X-Ray 2.0 上补画塞具/震动棒/吸精吸阴泵（跳过已由 V2 管线内绘的导尿管与阴道震动棒）
+                DrawPelvicDevices(v2Rect, pawn, showMale, hasRealCatheterArt: true,
+                    skipVaginalVibrator: thrustKind == XRayV2ThrustKind.Vibrator, skipCatheterDroplets: true);
                 XRayOverlayRegistry.DrawSlotOverlays(v2Rect, pawn, XRayOverlaySlot.BladderDevice, showMale, hasCath ? 1f : 0f, false);
                 XRayOverlayRegistry.DrawSlotOverlays(v2Rect, pawn, XRayOverlaySlot.RectumDevice, showMale, FluidInfusionUtility.IsChamberSealed(pawn, FluidInfusionChamber.Anus) ? 1f : 0f, false);
 
@@ -1431,23 +1490,10 @@ internal static class AnatomyXRayCanvas
             }
 
             // 寄生虫孢子（优先使用真实 Overlay_Parasite.png，Gonadz）
-            bool ovumLegReplaced = XRayOverlayRegistry.DrawSlotOverlays(
+            XRayOverlayRegistry.DrawSlotOverlays(
                 imgRect, pawn, XRayOverlaySlot.WombOvum, false, mSnap.IsOvulating ? 1f : 0f, false, Mathf.Max(1, mSnap.EggStack));
-            if (!ovumLegReplaced && (mSnap.IsOvulating || mSnap.EggStack > 0) && AnatomyXRayTextures.DetailOvum != null && !IsPregState(fResolved))
-            {
-                Vector2 ov = Pt(imgRect, 0.475f, 0.275f);
-                GUI.color = new Color(1f, 1f, 1f, 0.75f + 0.25f * pulse);
-                GUI.DrawTexture(new Rect(ov.x - 7f, ov.y - 7f, 14f, 14f), AnatomyXRayTextures.DetailOvum);
-            }
-            bool iudLegReplaced = XRayOverlayRegistry.DrawSlotOverlays(
+            XRayOverlayRegistry.DrawSlotOverlays(
                 imgRect, pawn, XRayOverlaySlot.WombDevice, false, HasImplantedIUD(pawn) ? 1f : 0f, false);
-            if (!iudLegReplaced && HasImplantedIUD(pawn) && AnatomyXRayTextures.DetailIUD != null)
-            {
-                float iudSz = Mathf.Clamp(imgRect.width * 0.08f, 16f, 30f);
-                Vector2 ip = uterusBox.center;
-                GUI.color = new Color(1f, 1f, 1f, 0.94f);
-                GUI.DrawTexture(new Rect(ip.x - iudSz * 0.5f, ip.y - iudSz * 0.5f, iudSz, iudSz), AnatomyXRayTextures.DetailIUD);
-            }
 
             int parasites = GonadzCompat.CountWombOrGonadParasites(pawn);
             bool parLegReplaced = XRayOverlayRegistry.DrawSlotOverlays(
@@ -1505,7 +1551,7 @@ internal static class AnatomyXRayCanvas
         GUI.color = Color.white;
     }
 
-    static void DrawPelvicDevices(Rect imgRect, Pawn pawn, bool showMale, bool hasRealCatheterArt = false)
+    static void DrawPelvicDevices(Rect imgRect, Pawn pawn, bool showMale, bool hasRealCatheterArt = false, bool skipVaginalVibrator = false, bool skipCatheterDroplets = false)
     {
         float t = Time.realtimeSinceStartup;
         bool hasAnalVib = false, hasVagVib = false;
@@ -1531,7 +1577,7 @@ internal static class AnatomyXRayCanvas
         if (!showMale)
         {
             bool hasVagPlug = FluidInfusionUtility.HasVaginalPlug(pawn);
-            if (hasVagVib && AnatomyXRayTextures.DeviceVibrator != null)
+            if (!skipVaginalVibrator && hasVagVib && AnatomyXRayTextures.DeviceVibrator != null)
             {
                 Vector2 vp = Pt(imgRect, 0.528f, 0.678f);
                 float jx = Mathf.Sin(t * 42f) * 1.1f;
@@ -1639,7 +1685,7 @@ internal static class AnatomyXRayCanvas
                     GUI.DrawTexture(new Rect(p0.x - bs * 0.5f, p0.y - bs * 0.5f, bs, bs), AnatomyXRayTextures.DeviceFoleyBalloon);
                 }
             }
-            if (vOpen && activeHang != BagHangPosition.None)
+            if (!skipCatheterDroplets && vOpen && activeHang != BagHangPosition.None)
             {
                 bool reverse = activeHang == BagHangPosition.HighInfuse;
                 DrawAnimatedDropletsAlongPath(p0, p1, p2, showMale ? 4 : 3, 1.15f, ColCatheter, reverse);
@@ -1913,6 +1959,7 @@ internal static class AnatomyXRayCanvas
     static void DrawPelvicSidebar(
         Rect card,
         Pawn pawn,
+        Pawn actor,
         FluidAccessSnapshot snap,
         MenstruationCompat.MenstruationVisualSnapshot mSnap,
         bool showMale)
@@ -1924,6 +1971,7 @@ internal static class AnatomyXRayCanvas
         float maxY = card.yMax - 6f;
 
         // 膀胱
+        float bStartY = y;
         var bVm = snap?.BladderChamber;
         float bOcc = bVm?.OccupiedMl ?? 0f;
         float bCap = Mathf.Max(1f, bVm?.CapacityMl ?? 1000f);
@@ -1938,8 +1986,15 @@ internal static class AnatomyXRayCanvas
         if (y + 16f <= maxY)
             Widgets.Label(new Rect(x, y, w, 16f), (showMale ? "MilkCum.XRayUrethraMale" : "MilkCum.XRayUrethraFemale").Translate(uCoeff.ToString("0.0#")));
         y += 20f;
+        if (Event.current != null && Event.current.type == EventType.MouseDown && Event.current.button == 1
+            && Mouse.IsOver(new Rect(card.x, bStartY, card.width, y - bStartY)))
+        {
+            Event.current.Use();
+            NiceHealthTabQuickMenu.OpenForPort(pawn, UnifiedBodyPort.Urethra, actor, fromXRay: true);
+        }
 
         // 子宫 / 月经 / 妊娠
+        float wStartY = y;
         float preg = 0f;
         bool isEgg = false;
         if (!showMale && snap?.ShowGenitalsVagina == true)
@@ -1957,13 +2012,85 @@ internal static class AnatomyXRayCanvas
                 string ovSuffix = (mSnap.IsOvulating || mSnap.EggStack > 0) ? $" · ×{Mathf.Max(1, mSnap.EggStack)}" : "";
                 Widgets.Label(new Rect(x, y, w, 16f), $"{mSnap.StageLabel}{ovSuffix} · {mSnap.TotalCumMl:0.#}/{mSnap.CumCapacityMl:0} mL");
                 y += 17f;
+
+                if (y + 12f <= maxY)
+                {
+                    Rect bar = new(x, y, w, 9f);
+                    Widgets.DrawBoxSolid(bar, new Color(0.10f, 0.12f, 0.16f, 0.92f));
+                    Widgets.DrawBoxSolid(new Rect(bar.x, bar.y, bar.width * 0.18f, bar.height), new Color(0.76f, 0.18f, 0.24f, 0.85f));
+                    Widgets.DrawBoxSolid(new Rect(bar.x + bar.width * 0.18f, bar.y, bar.width * 0.32f, bar.height), new Color(0.92f, 0.56f, 0.68f, 0.72f));
+                    Widgets.DrawBoxSolid(new Rect(bar.x + bar.width * 0.50f, bar.y, bar.width * 0.12f, bar.height), new Color(0.98f, 0.82f, 0.30f, 0.92f));
+                    Widgets.DrawBoxSolid(new Rect(bar.x + bar.width * 0.62f, bar.y, bar.width * 0.38f, bar.height), new Color(0.62f, 0.50f, 0.84f, 0.78f));
+                    float cursor01 = XRayOverlayMatchMath.ComputeCycleTimelinePos01(mSnap.StageName, mSnap.StageProgress01);
+                    float cx = bar.x + Mathf.Clamp(bar.width * cursor01, 1f, bar.width - 1f);
+                    Widgets.DrawBoxSolid(new Rect(cx - 1f, bar.y - 1f, 2f, bar.height + 2f), Color.white);
+                    if (Mouse.IsOver(bar))
+                    {
+                        TipSb.Clear();
+                        TipSb.Append($"{mSnap.StageLabel} · {mSnap.StageProgress01:P0}");
+                        if (mSnap.CurStageIntervalTicks > 0 && mSnap.CurStageIntervalTicks > mSnap.CurStageTicks)
+                        {
+                            float remDays = (mSnap.CurStageIntervalTicks - mSnap.CurStageTicks) / 60000f;
+                            TipSb.Append($" ({remDays:0.0}d)");
+                        }
+                        if (!string.IsNullOrEmpty(mSnap.StageDesc)) TipSb.AppendLine().Append(mSnap.StageDesc);
+                        if (mSnap.OvulationChance > 0f) TipSb.AppendLine().Append($"排卵率: {mSnap.OvulationChance:P0}");
+                        if (mSnap.ImplantChance > 0f) TipSb.AppendLine().Append($"着床率: {mSnap.ImplantChance:P0}");
+                        if (mSnap.FertilityChance > 0f) TipSb.AppendLine().Append($"受孕率: {mSnap.FertilityChance:P0}");
+                        if (mSnap.FertileCumMl > 0.05f) TipSb.AppendLine().Append($"活性精液: {mSnap.FertileCumMl:0.#} mL");
+                        if (mSnap.EggStack > 0) TipSb.AppendLine().Append($"卵子数: {mSnap.EggStack} · 活性 {mSnap.EggHealth:P0}");
+                        TooltipHandler.TipRegion(bar, TipSb.ToString());
+                    }
+                    y += 12f;
+                }
+
+                if (y + 16f <= maxY)
+                {
+                    float px = x;
+                    if (mSnap.IsDangerDay && px + 44f <= x + w)
+                    {
+                        UiFlowLayout.DrawPill(new Rect(px, y, 42f, 14f), "易孕期", UiFlowLayout.DetailGold);
+                        px += 45f;
+                    }
+                    if (mSnap.IsEggFertilizing && px + 44f <= x + w)
+                    {
+                        UiFlowLayout.DrawPill(new Rect(px, y, 42f, 14f), "受精中", UiFlowLayout.DetailGreen);
+                        px += 45f;
+                    }
+                    if (mSnap.DoCleanWomb && px + 44f <= x + w)
+                    {
+                        UiFlowLayout.DrawPill(new Rect(px, y, 42f, 14f), "待清洗", UiFlowLayout.DetailBlue);
+                        px += 45f;
+                    }
+                    if (mSnap.FertileCumMl > 0.1f && px + 56f <= x + w)
+                    {
+                        UiFlowLayout.DrawPill(new Rect(px, y, Mathf.Min(x + w - px, 66f), 14f), $"活精{mSnap.FertileCumMl:0.#}", UiFlowLayout.FluidCumColor);
+                        px += 69f;
+                    }
+                    if (px > x) y += 16f;
+                }
+                if (!string.IsNullOrEmpty(mSnap.FertilizingInfo) && y + 15f <= maxY)
+                {
+                    GUI.color = UiFlowLayout.DetailGold;
+                    Widgets.Label(new Rect(x, y, w, 15f), mSnap.FertilizingInfo);
+                    y += 15f;
+                }
+                if (mSnap.CumsInfoLines != null)
+                {
+                    for (int i = 0; i < mSnap.CumsInfoLines.Count && i < 3 && y + 14f <= maxY; i++)
+                    {
+                        GUI.color = UiFlowLayout.DetailKey;
+                        Widgets.Label(new Rect(x, y, w, 14f), mSnap.CumsInfoLines[i]);
+                        y += 14f;
+                    }
+                }
             }
             if (HasImplantedIUD(pawn) && y + 17f <= maxY)
             {
                 UiFlowLayout.DrawPill(new Rect(x, y, Mathf.Min(w, 96f), 15f), GetIudDef().LabelCap.ToString(), UiFlowLayout.DetailBlue);
                 y += 18f;
             }
-            preg = GetPregnancyInfo(pawn, out int babies, out isEgg);
+            preg = GetPregnancyDetails(pawn, out int babies, out isEgg, out string speciesLbl, out string fatherLbl);
             bool isWombInf = isEgg || (wCap > 0.01f && wOcc / wCap >= 0.35f) || wOcc >= 120f;
             if (preg > 0.005f && y + 16f <= maxY)
             {
@@ -1985,7 +2112,14 @@ internal static class AnatomyXRayCanvas
                 }
                 GUI.color = isEgg ? UiFlowLayout.DetailGreen : UiFlowLayout.DetailGold;
                 Widgets.Label(new Rect(x, y, w, 16f), pregLbl + (babies > 1 ? $" ×{babies}" : ""));
-                y += 17f;
+                y += 16f;
+                if ((!string.IsNullOrEmpty(speciesLbl) || !string.IsNullOrEmpty(fatherLbl)) && y + 15f <= maxY)
+                {
+                    GUI.color = UiFlowLayout.DetailKey;
+                    string meta = string.IsNullOrEmpty(fatherLbl) ? speciesLbl : (string.IsNullOrEmpty(speciesLbl) ? $"父:{fatherLbl}" : $"{speciesLbl} · 父:{fatherLbl}");
+                    Widgets.Label(new Rect(x, y, w, 15f), meta);
+                    y += 15f;
+                }
             }
             if (isWombInf && y + 18f <= maxY)
             {
@@ -1994,12 +2128,18 @@ internal static class AnatomyXRayCanvas
             }
             if (SexXRayStateTracker.TryGetLiveState(pawn, out LiveSexXRayState sexSide) && y + 16f <= maxY)
             {
-                if (sexSide.EjacActive)
+                string actLbl = sexSide.IsMachine ? "榨精机运行中" : (sexSide.IsAnal ? "肛交中" : (sexSide.IsVaginal ? "阴道性交中" : null));
+                if (!string.IsNullOrEmpty(actLbl))
+                {
+                    UiFlowLayout.DrawPill(new Rect(x, y, w, 15f), actLbl + (sexSide.UsedCondom ? " · 套" : ""), UiFlowLayout.DetailPurple);
+                    y += 17f;
+                }
+                if (sexSide.EjacActive && y + 17f <= maxY)
                 {
                     UiFlowLayout.DrawPill(new Rect(x, y, w, 16f), $"射精中 +{sexSide.LastEjacMl:0.#} mL", UiFlowLayout.DetailGold);
-                    y += 19f;
+                    y += 18f;
                 }
-                else if (sexSide.SessionCumMl > 0.1f)
+                else if (sexSide.SessionCumMl > 0.1f && y + 16f <= maxY)
                 {
                     GUI.color = UiFlowLayout.DetailGold;
                     Widgets.Label(new Rect(x, y, w, 16f), $"累计 +{sexSide.SessionCumMl:0.#} mL");
@@ -2031,8 +2171,15 @@ internal static class AnatomyXRayCanvas
                 "", vas ? "MilkCum.XRayVasectomized".Translate().ToString() : "MilkCum.XRaySpermVitality".Translate(vit.ToStringPercent()).ToString());
             y += 22f;
         }
+        if (y > wStartY + 1f && Event.current != null && Event.current.type == EventType.MouseDown && Event.current.button == 1
+            && Mouse.IsOver(new Rect(card.x, wStartY, card.width, y - wStartY)))
+        {
+            Event.current.Use();
+            NiceHealthTabQuickMenu.OpenForPort(pawn, UnifiedBodyPort.Genitals, actor, fromXRay: true);
+        }
 
-        // 直肠
+        // 直肠（吸收原 NHT-RJW-Genitalia 肛门窗口读数）
+        float rStartY = y;
         var rVm = snap?.RectumChamber;
         float rOcc = rVm?.OccupiedMl ?? 0f;
         float rCap = Mathf.Max(1f, rVm?.CapacityMl ?? 500f);
@@ -2043,11 +2190,28 @@ internal static class AnatomyXRayCanvas
             DrawChamberDonorBreakdown(ref y, x, w, maxY, rVm);
         }
 
+        if (y + 15f <= maxY)
+        {
+            string anusLbl = TryGetAnusPartSummary(pawn);
+            if (!string.IsNullOrEmpty(anusLbl))
+            {
+                GUI.color = UiFlowLayout.DetailKey;
+                Widgets.Label(new Rect(x, y, w, 15f), anusLbl);
+                y += 15f;
+            }
+        }
+
         if (FluidInfusionUtility.IsChamberSealed(pawn, FluidInfusionChamber.Anus) && y + 16f <= maxY)
         {
             GUI.color = UiFlowLayout.DetailGold;
             Widgets.Label(new Rect(x, y, w, 16f), "MilkCum.XRayAnalPlugged".Translate());
             y += 17f;
+        }
+        if (y > rStartY + 1f && Event.current != null && Event.current.type == EventType.MouseDown && Event.current.button == 1
+            && Mouse.IsOver(new Rect(card.x, rStartY, card.width, y - rStartY)))
+        {
+            Event.current.Use();
+            NiceHealthTabQuickMenu.OpenForPort(pawn, UnifiedBodyPort.Anus, actor, fromXRay: true);
         }
 
         XRayOverlayRegistry.CollectSidebarBadges(pawn, showMale, preg, isEgg, CustomBadgeScratch);
@@ -2073,10 +2237,12 @@ internal static class AnatomyXRayCanvas
         }
     }
 
-    static float GetPregnancyInfo(Pawn pawn, out int babyCount, out bool isEgg)
+    static float GetPregnancyDetails(Pawn pawn, out int babyCount, out bool isEgg, out string speciesLabel, out string fatherLabel)
     {
         babyCount = 0;
         isEgg = false;
+        speciesLabel = null;
+        fatherLabel = null;
         var list = pawn?.health?.hediffSet?.hediffs;
         if (list == null) return 0f;
         float max = 0f;
@@ -2088,20 +2254,43 @@ internal static class AnatomyXRayCanvas
                 max = hp.Severity;
                 babyCount = 1;
                 isEgg = false;
+                speciesLabel = hp.Mother?.def?.label ?? pawn.def?.label;
+                fatherLabel = hp.Father?.LabelShort;
             }
             else if (h is Hediff_BasePregnancy bp && bp.Severity > max)
             {
                 max = bp.Severity;
                 babyCount = Mathf.Max(1, bp.babies?.Count ?? 1);
                 isEgg = false;
+                speciesLabel = bp.babies != null && bp.babies.Count > 0 ? bp.babies[0]?.def?.label : pawn.def?.label;
+                fatherLabel = bp.is_parent_known ? bp.father?.LabelShort : null;
             }
             else if (h is Hediff_InsectEgg egg)
             {
                 float p = Mathf.Clamp01(egg.GestationProgress);
-                if (p > max) { max = p; babyCount = Mathf.Max(1, babyCount + 1); isEgg = true; }
+                if (p > max) { max = p; babyCount = Mathf.Max(1, babyCount + 1); isEgg = true; speciesLabel = egg.LabelCap; }
             }
         }
         return Mathf.Clamp01(max);
+    }
+
+    static float GetPregnancyInfo(Pawn pawn, out int babyCount, out bool isEgg)
+        => GetPregnancyDetails(pawn, out babyCount, out isEgg, out _, out _);
+
+    static string TryGetAnusPartSummary(Pawn pawn)
+    {
+        var list = pawn?.health?.hediffSet?.hediffs;
+        if (list == null) return null;
+        for (int i = 0; i < list.Count; i++)
+        {
+            Hediff h = list[i];
+            if (h?.def == null) continue;
+            bool isAnus = false;
+            try { isAnus = Genital_Helper.is_anus(h); } catch { }
+            if (isAnus)
+                return h.LabelCap.ToString();
+        }
+        return null;
     }
 
     static bool IsBreastPumpActive(Pawn pawn, bool missingBreast, bool missingNipple, bool lactating)
@@ -2113,8 +2302,37 @@ internal static class AnatomyXRayCanvas
         return nano != null && nano.BreastPumpMode != NanoPumpMode.Off && !nano.OpenBreasts;
     }
 
+    static bool DrawLockAwareFooterButton(
+        Rect rect,
+        Pawn pawn,
+        UnifiedBodyPort port,
+        string label,
+        UiBtnTone unlockedTone,
+        Action onUnlockedClick)
+    {
+        bool locked = BodyPortResolver.IsPortLocked(pawn, port);
+        if (locked)
+        {
+            string holders = BodyPortResolver.ResolveLockKeyholderDisplay(pawn, port);
+            string tip = "MilkCum.XRayMenuLockedNeedUnlock".Translate(holders);
+            TooltipHandler.TipRegion(rect, tip);
+            if (UiFlowLayout.DrawButton(rect, "🔒 " + label, UiBtnTone.Base))
+            {
+                Messages.Message(tip, pawn, MessageTypeDefOf.RejectInput, false);
+            }
+            return false;
+        }
+        if (UiFlowLayout.DrawButton(rect, label, unlockedTone))
+        {
+            onUnlockedClick?.Invoke();
+            return true;
+        }
+        return false;
+    }
+
     static void DrawMammaryFooter(Rect footer, Pawn pawn, Pawn actor, FluidAccessSnapshot snap, ref bool snapDirty)
     {
+        _ = actor;
         var prevColor = GUI.color;
         var prevFont = Text.Font;
         var prevAnchor = Text.Anchor;
@@ -2140,32 +2358,40 @@ internal static class AnatomyXRayCanvas
             {
                 NanoPumpMode nextMode = NextPumpMode(nano.BreastPumpMode);
                 string pumpBtn = "MilkCum.NhtMenuCycleBreastPump".Translate(PumpModeLabel(nextMode));
-                float pw = Mathf.Max(88f, Text.CalcSize(pumpBtn).x + 14f);
+                float pw = Mathf.Max(88f, Text.CalcSize(pumpBtn).x + 22f);
                 rx -= pw;
-                if (UiFlowLayout.DrawButton(new Rect(rx, rowY, pw, 22f), pumpBtn,
-                        nano.BreastPumpMode != NanoPumpMode.Off ? UiBtnTone.Active : UiBtnTone.Base))
+                if (DrawLockAwareFooterButton(
+                        new Rect(rx, rowY, pw, 22f),
+                        pawn,
+                        UnifiedBodyPort.Breasts,
+                        pumpBtn,
+                        nano.BreastPumpMode != NanoPumpMode.Off ? UiBtnTone.Active : UiBtnTone.Base,
+                        () =>
+                        {
+                            nano.SetBreastPumpMode(nextMode, byKeyholder: true);
+                            Window_ProducerRestrictions.NotifyStateChanged(pawn);
+                        }))
                 {
-                    AccessExecutor.TryDispatchPartControl(actor, pawn, nano.BreastsLocked, () =>
-                    {
-                        nano.SetBreastPumpMode(nextMode, byKeyholder: true);
-                        Window_ProducerRestrictions.NotifyStateChanged(pawn);
-                    }, UnifiedBodyPort.Breasts);
                     snapDirty = true;
                 }
                 rx -= 6f;
 
                 bool nextOpen = !nano.OpenBreasts;
                 string openBtn = (nextOpen ? "MilkCum.NhtMenuOpenBreasts" : "MilkCum.NhtMenuCloseBreasts").Translate();
-                float ow = Mathf.Max(74f, Text.CalcSize(openBtn).x + 14f);
+                float ow = Mathf.Max(74f, Text.CalcSize(openBtn).x + 22f);
                 rx -= ow;
-                if (UiFlowLayout.DrawButton(new Rect(rx, rowY, ow, 22f), openBtn,
-                        nano.OpenBreasts ? UiBtnTone.Active : UiBtnTone.Base))
+                if (DrawLockAwareFooterButton(
+                        new Rect(rx, rowY, ow, 22f),
+                        pawn,
+                        UnifiedBodyPort.Breasts,
+                        openBtn,
+                        nano.OpenBreasts ? UiBtnTone.Active : UiBtnTone.Base,
+                        () =>
+                        {
+                            nano.SetOpening(breasts: nextOpen, byKeyholder: true);
+                            Window_ProducerRestrictions.NotifyStateChanged(pawn);
+                        }))
                 {
-                    AccessExecutor.TryDispatchPartControl(actor, pawn, nano.BreastsLocked, () =>
-                    {
-                        nano.SetOpening(breasts: nextOpen, byKeyholder: true, actor: actor);
-                        Window_ProducerRestrictions.NotifyStateChanged(pawn);
-                    }, UnifiedBodyPort.Breasts);
                     snapDirty = true;
                 }
             }
@@ -2176,15 +2402,20 @@ internal static class AnatomyXRayCanvas
                 {
                     bool nextOn = !pc.AutoPump;
                     string lbl = nextOn ? "MilkCum.FluidAccessBreastPumpToOn".Translate() : "MilkCum.FluidAccessBreastPumpOff".Translate();
-                    float w = Mathf.Max(80f, Text.CalcSize(lbl).x + 14f);
+                    float w = Mathf.Max(80f, Text.CalcSize(lbl).x + 22f);
                     rx -= w;
-                    if (UiFlowLayout.DrawButton(new Rect(rx, rowY, w, 22f), lbl, pc.AutoPump ? UiBtnTone.Active : UiBtnTone.Base))
+                    if (DrawLockAwareFooterButton(
+                            new Rect(rx, rowY, w, 22f),
+                            pawn,
+                            UnifiedBodyPort.Breasts,
+                            lbl,
+                            pc.AutoPump ? UiBtnTone.Active : UiBtnTone.Base,
+                            () =>
+                            {
+                                pc.SetAutoPump(nextOn, byKeyholder: true);
+                                Window_ProducerRestrictions.NotifyStateChanged(pawn);
+                            }))
                     {
-                        AccessExecutor.TryDispatchPartControl(actor, pawn, pc.IsLockedPump, () =>
-                        {
-                            pc.SetAutoPump(nextOn, byKeyholder: true);
-                            Window_ProducerRestrictions.NotifyStateChanged(pawn);
-                        }, UnifiedBodyPort.Breasts);
                         snapDirty = true;
                     }
                 }
@@ -2193,8 +2424,9 @@ internal static class AnatomyXRayCanvas
         finally { GUI.color = prevColor; Text.Font = prevFont; Text.Anchor = prevAnchor; }
     }
 
-    static void DrawPelvicFooter(Rect footer, Pawn pawn, Pawn actor, FluidAccessSnapshot snap, ref bool snapDirty)
+    static void DrawPelvicFooter(Rect footer, Pawn pawn, Pawn actor, FluidAccessSnapshot snap, MenstruationCompat.MenstruationVisualSnapshot mSnap, ref bool snapDirty)
     {
+        _ = actor;
         var prevColor = GUI.color;
         var prevFont = Text.Font;
         var prevAnchor = Text.Anchor;
@@ -2209,52 +2441,99 @@ internal static class AnatomyXRayCanvas
                 (snap?.BladderChamber?.OccupiedMl ?? 0f).ToString("0"), (snap?.BladderChamber?.CapacityMl ?? 0f).ToString("0"),
                 (snap?.WombChamber?.OccupiedMl ?? 0f).ToString("0"), (snap?.WombChamber?.CapacityMl ?? 0f).ToString("0"),
                 (snap?.RectumChamber?.OccupiedMl ?? 0f).ToString("0"), (snap?.RectumChamber?.CapacityMl ?? 0f).ToString("0"));
-            Widgets.Label(new Rect(footer.x + 8f, footer.y + 4f, footer.width - 16f, 20f), line);
+            Widgets.Label(new Rect(footer.x + 8f, footer.y + 4f, footer.width - 16f, 20f), line + " · " + "MilkCum.XRayRightClickHint".Translate());
 
             float rowY = footer.y + 27f;
             float rx = footer.xMax - 8f;
-            if (CatheterLinkUtility.TryGetActiveLink(pawn, out Pawn footerLinkPartner) && footerLinkPartner != null)
+            if (mSnap.Available)
             {
-                string fmLbl = CatheterLinkUtility.FlowModeLabel(pawn, footerLinkPartner);
-                float fw = Mathf.Max(88f, Text.CalcSize(fmLbl).x + 14f);
-                rx -= fw;
-                if (UiFlowLayout.DrawButton(new Rect(rx, rowY, fw, 22f), fmLbl, UiBtnTone.Purple))
+                string winLbl = "MilkCum.XRayMenstruationWindowBtn".Translate();
+                float ww = Mathf.Max(54f, Text.CalcSize(winLbl).x + 14f);
+                rx -= ww;
+                if (UiFlowLayout.DrawButton(new Rect(rx, rowY, ww, 22f), winLbl, UiBtnTone.Purple))
+                    MenstruationCompat.TryToggleWombWindow(pawn);
+                rx -= 6f;
+
+                string washLbl = (mSnap.DoCleanWomb ? "MilkCum.XRayCleanWombOff" : "MilkCum.XRayCleanWombOn").Translate();
+                float sw = Mathf.Max(54f, Text.CalcSize(washLbl).x + 22f);
+                rx -= sw;
+                if (DrawLockAwareFooterButton(
+                        new Rect(rx, rowY, sw, 22f),
+                        pawn,
+                        UnifiedBodyPort.Genitals,
+                        washLbl,
+                        mSnap.DoCleanWomb ? UiBtnTone.Active : UiBtnTone.Base,
+                        () =>
+                        {
+                            MenstruationCompat.TryToggleCleanWomb(pawn);
+                            Window_ProducerRestrictions.NotifyStateChanged(pawn);
+                        }))
                 {
-                    CatheterLinkUtility.CycleFlowMode(pawn, footerLinkPartner);
                     snapDirty = true;
                 }
                 rx -= 6f;
             }
-            if (CatheterUtility.TryGetActiveCatheter(pawn, out bool vOpen, out bool cLocked, out Thing bag, out BagHangPosition hang))
+            if (CatheterLinkUtility.TryGetActiveLink(pawn, out Pawn footerLinkPartner) && footerLinkPartner != null)
+            {
+                string fmLbl = CatheterLinkUtility.FlowModeLabel(pawn, footerLinkPartner);
+                float fw = Mathf.Max(88f, Text.CalcSize(fmLbl).x + 22f);
+                rx -= fw;
+                if (DrawLockAwareFooterButton(
+                        new Rect(rx, rowY, fw, 22f),
+                        pawn,
+                        UnifiedBodyPort.Urethra,
+                        fmLbl,
+                        UiBtnTone.Purple,
+                        () =>
+                        {
+                            CatheterLinkUtility.CycleFlowMode(pawn, footerLinkPartner);
+                            Window_ProducerRestrictions.NotifyStateChanged(pawn);
+                        }))
+                {
+                    snapDirty = true;
+                }
+                rx -= 6f;
+            }
+            if (CatheterUtility.TryGetActiveCatheter(pawn, out bool vOpen, out _, out Thing bag, out BagHangPosition hang))
             {
                 if (bag != null)
                 {
                     BagHangPosition nextHang = hang == BagHangPosition.HighInfuse ? BagHangPosition.LowDrain : BagHangPosition.HighInfuse;
                     string hLab = "MilkCum.NhtMenuCatheterHang".Translate(Comp_Catheter.HangLabel(nextHang));
-                    float hw = Mathf.Max(82f, Text.CalcSize(hLab).x + 14f);
+                    float hw = Mathf.Max(82f, Text.CalcSize(hLab).x + 22f);
                     rx -= hw;
-                    if (UiFlowLayout.DrawButton(new Rect(rx, rowY, hw, 22f), hLab, UiBtnTone.Active))
+                    if (DrawLockAwareFooterButton(
+                            new Rect(rx, rowY, hw, 22f),
+                            pawn,
+                            UnifiedBodyPort.Urethra,
+                            hLab,
+                            UiBtnTone.Active,
+                            () =>
+                            {
+                                CatheterUtility.TrySetHang(pawn, nextHang, byKeyholder: true);
+                                Window_ProducerRestrictions.NotifyStateChanged(pawn);
+                            }))
                     {
-                        AccessExecutor.TryDispatchPartControl(actor, pawn, cLocked, () =>
-                        {
-                            CatheterUtility.TrySetHang(pawn, nextHang, byKeyholder: true);
-                            Window_ProducerRestrictions.NotifyStateChanged(pawn);
-                        }, UnifiedBodyPort.Urethra);
                         snapDirty = true;
                     }
                     rx -= 6f;
                 }
                 bool nextValve = !vOpen;
                 string vLab = (nextValve ? "MilkCum.NhtMenuCatheterOpen" : "MilkCum.NhtMenuCatheterClose").Translate();
-                float vw = Mathf.Max(78f, Text.CalcSize(vLab).x + 14f);
+                float vw = Mathf.Max(78f, Text.CalcSize(vLab).x + 22f);
                 rx -= vw;
-                if (UiFlowLayout.DrawButton(new Rect(rx, rowY, vw, 22f), vLab, vOpen ? UiBtnTone.Active : UiBtnTone.Base))
+                if (DrawLockAwareFooterButton(
+                        new Rect(rx, rowY, vw, 22f),
+                        pawn,
+                        UnifiedBodyPort.Urethra,
+                        vLab,
+                        vOpen ? UiBtnTone.Active : UiBtnTone.Base,
+                        () =>
+                        {
+                            CatheterUtility.TrySetValve(pawn, nextValve, byKeyholder: true);
+                            Window_ProducerRestrictions.NotifyStateChanged(pawn);
+                        }))
                 {
-                    AccessExecutor.TryDispatchPartControl(actor, pawn, cLocked, () =>
-                    {
-                        CatheterUtility.TrySetValve(pawn, nextValve, byKeyholder: true);
-                        Window_ProducerRestrictions.NotifyStateChanged(pawn);
-                    }, UnifiedBodyPort.Urethra);
                     snapDirty = true;
                 }
                 rx -= 6f;
@@ -2262,30 +2541,35 @@ internal static class AnatomyXRayCanvas
             Comp_NanoBodysuit nano = snap?.Nano;
             if (nano != null && nano.BodyForm != NanoBodyForm.None)
             {
-                rx = TryAddOpeningButton(rx, rowY, pawn, actor, nano, NanoOpeningFlags.Anus, nano.OpenAnus, nano.AnusLocked, UnifiedBodyPort.Anus, "MilkCum.NhtMenuOpenAnus", "MilkCum.NhtMenuCloseAnus", ref snapDirty);
-                rx = TryAddOpeningButton(rx, rowY, pawn, actor, nano, NanoOpeningFlags.Genitals, nano.OpenGenitals, nano.GenitalsLocked, UnifiedBodyPort.Genitals, "MilkCum.NhtMenuOpenGenitals", "MilkCum.NhtMenuCloseGenitals", ref snapDirty);
-                TryAddOpeningButton(rx, rowY, pawn, actor, nano, NanoOpeningFlags.Urethra, nano.OpenUrethra, nano.UrethraLocked, UnifiedBodyPort.Urethra, "MilkCum.NhtMenuOpenUrethra", "MilkCum.NhtMenuCloseUrethra", ref snapDirty);
+                rx = TryAddOpeningButton(rx, rowY, pawn, nano, NanoOpeningFlags.Anus, nano.OpenAnus, UnifiedBodyPort.Anus, "MilkCum.NhtMenuOpenAnus", "MilkCum.NhtMenuCloseAnus", ref snapDirty);
+                rx = TryAddOpeningButton(rx, rowY, pawn, nano, NanoOpeningFlags.Genitals, nano.OpenGenitals, UnifiedBodyPort.Genitals, "MilkCum.NhtMenuOpenGenitals", "MilkCum.NhtMenuCloseGenitals", ref snapDirty);
+                TryAddOpeningButton(rx, rowY, pawn, nano, NanoOpeningFlags.Urethra, nano.OpenUrethra, UnifiedBodyPort.Urethra, "MilkCum.NhtMenuOpenUrethra", "MilkCum.NhtMenuCloseUrethra", ref snapDirty);
             }
         }
         finally { GUI.color = prevColor; Text.Font = prevFont; Text.Anchor = prevAnchor; }
     }
 
-    static float TryAddOpeningButton(float rx, float rowY, Pawn pawn, Pawn actor, Comp_NanoBodysuit nano, NanoOpeningFlags flag, bool isOpen, bool isLocked, UnifiedBodyPort port, string openKey, string closeKey, ref bool snapDirty)
+    static float TryAddOpeningButton(float rx, float rowY, Pawn pawn, Comp_NanoBodysuit nano, NanoOpeningFlags flag, bool isOpen, UnifiedBodyPort port, string openKey, string closeKey, ref bool snapDirty)
     {
         if (!nano.HasOpeningCapability(flag)) return rx;
         bool nextOpen = !isOpen;
         string lbl = (nextOpen ? openKey : closeKey).Translate();
-        float w = Mathf.Max(70f, Text.CalcSize(lbl).x + 12f);
+        float w = Mathf.Max(70f, Text.CalcSize(lbl).x + 22f);
         rx -= w;
-        if (UiFlowLayout.DrawButton(new Rect(rx, rowY, w, 22f), lbl, isOpen ? UiBtnTone.Active : UiBtnTone.Base))
+        if (DrawLockAwareFooterButton(
+                new Rect(rx, rowY, w, 22f),
+                pawn,
+                port,
+                lbl,
+                isOpen ? UiBtnTone.Active : UiBtnTone.Base,
+                () =>
+                {
+                    if (flag == NanoOpeningFlags.Anus) nano.SetOpening(anus: nextOpen, byKeyholder: true);
+                    else if (flag == NanoOpeningFlags.Genitals) nano.SetOpening(genitals: nextOpen, byKeyholder: true);
+                    else if (flag == NanoOpeningFlags.Urethra) nano.SetOpening(urethra: nextOpen, byKeyholder: true);
+                    Window_ProducerRestrictions.NotifyStateChanged(pawn);
+                }))
         {
-            AccessExecutor.TryDispatchPartControl(actor, pawn, isLocked, () =>
-            {
-                if (flag == NanoOpeningFlags.Anus) nano.SetOpening(anus: nextOpen, byKeyholder: true, actor: actor);
-                else if (flag == NanoOpeningFlags.Genitals) nano.SetOpening(genitals: nextOpen, byKeyholder: true, actor: actor);
-                else if (flag == NanoOpeningFlags.Urethra) nano.SetOpening(urethra: nextOpen, byKeyholder: true, actor: actor);
-                Window_ProducerRestrictions.NotifyStateChanged(pawn);
-            }, port);
             snapDirty = true;
         }
         return rx - 6f;
