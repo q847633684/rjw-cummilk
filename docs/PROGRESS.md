@@ -31,7 +31,7 @@
 
 - [x] **P3-1 `OnGUI` 贴图逐帧查找缓存**：`Source/MilkCum/Compat/NiceHealthTabDollOverlay.cs:865-895` — 已为 `DrawNursingPad` / `DrawPump` 增设静态路径字典缓存（`SouthTexCache`、`WetPathCache`）并接入 `EmTransientCache.ClearAll()`（切档清空）。
 - [x] **P3-2 `SexXRayStateTracker` 缓存淘汰与顺位修复**：`Source/MilkCum/UI/SexXRayStateTracker.cs:76-140` — 改为按超时淘汰（>64 条按 120s 清理、>128 条兜底）并接入 `EmTransientCache.ClearAll()`；同时修复 `RecordEjaculation` 先覆盖 `EjacStartTime` 导致 `SessionCumMl` 永不重置的顺位 bug。
-- [ ] **P3-3 仓库卫生**：清理 12 个已合并的历史本地 `cursor/*` 分支与 2 个过期远端 `origin/cursor/*` 分支；择机将 `协同工作/{RawXRay,xray,图库}/`（408 文件，160.48 MB 原始未入包素材）迁出主仓或改用 LFS。
+- [x] **P3-3 仓库卫生**：已删除 12 个过期本地 `cursor/*` 分支与 2 个过期远端 `origin/cursor/*` 分支；`协同工作/{RawXRay,xray,图库}/` 已加入 `.gitignore` 并通过 `git rm -r --cached` 脱离 Git 跟踪（本地 409 个文件完整保留）。
 
 ### 进度收口说明
 

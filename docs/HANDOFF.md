@@ -15,6 +15,16 @@
 
 ## 最近交接
 
+## [2026-12-27 20:42] Antigravity | Domain: 核心配置 / 仓库卫生 | Base: e9908461 -> main（已推送）
+- **完成内容**：
+  - 推送 `bd6a7f2f`（文档/Skills 重组）与 `e9908461`（X-Ray 2.0 + P3-1/P3-2 修复）至 `origin/main`。
+  - 收口 `P3-3`：删除 12 个过期本地 `cursor/*` 分支及远端 `origin/cursor/fix-patch-replace-value-wrappers-a361`（`hawk-xray-soft-hook-53bd` 已 prune）；将 `协同工作/{RawXRay,xray,图库}/` 加入 `.gitignore` 并通过 `git rm -r --cached` 脱离 Git 跟踪（本地 409 个文件完整保留）。
+  - 至此 `docs/PROGRESS.md` 活跃待办全部清零，仅余 `docs/QA_CHECKLIST.md` 进游戏目视验收与 `docs/ART_BACKLOG.md` 挂起美术项。
+- **改动文件**：`.gitignore`、`docs/PROGRESS.md`、`docs/HANDOFF.md`（及索引移除 `协同工作/{RawXRay,xray,图库}/`）。
+- **验证证据**：`git status -sb` 干净同步 `origin/main`；`git branch -a` 仅剩 `main` 与 `remotes/origin/main`；本地 `协同工作/{RawXRay,xray,图库}` 实测 `409` 文件零丢失。
+- **遗留 / 交给下一棒**：按 `docs/QA_CHECKLIST.md` 进 RimWorld 1.7 实机抽查；并在 Antigravity 插件管理中按需禁用与 RimWorld 无关的全局插件以进一步省 Token。
+- **待实机验证**：见 `docs/QA_CHECKLIST.md`。
+
 ## [2026-12-27 20:36] Antigravity | Domain: UI 与 X-Ray | Base: 1482ec4f -> WIP（未提交）
 - **完成内容**：
   - 修复 `P3-1`：`NiceHealthTabDollOverlay.cs` 为 `DrawNursingPad` / `DrawPump` 增设 `SouthTexCache`、`WetPathCache` 静态缓存，消除 `OnGUI` 热路径逐帧字符串分配与 `ContentFinder.Get`。

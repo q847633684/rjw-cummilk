@@ -30,3 +30,8 @@ Versions/**/Assemblies/EqualMilking.*
 
 # 其他杂项
 协同工作/99-待手动删除
+
+# 未入包原始美术素材（保留在本地磁盘，不纳入 Git 跟踪）
+协同工作/RawXRay/
+协同工作/xray/
+协同工作/图库/
