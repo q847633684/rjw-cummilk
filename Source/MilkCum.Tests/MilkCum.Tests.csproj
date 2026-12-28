@@ -36,6 +36,7 @@
     <Compile Include="..\MilkCum\Milk\Data\FluidFlowDeltaMath.cs" Link="FluidFlowDeltaMath.cs" />
     <Compile Include="..\MilkCum\Milk\Data\XRayV2OpticalMath.cs" Link="XRayV2OpticalMath.cs" />
     <Compile Include="..\MilkCum\Milk\Data\XRayOverlayMatchMath.cs" Link="XRayOverlayMatchMath.cs" />
+    <Compile Include="..\MilkCum\Milk\Data\XRayToolAnimMatchMath.cs" Link="XRayToolAnimMatchMath.cs" />
     <Compile Include="..\MilkCum\ACI\Core\Utilities\BloodlineGenerationMath.cs" Link="BloodlineGenerationMath.cs" />
   </ItemGroup>
 

@@ -78,6 +78,23 @@ public class XRayOverlayDef : Def
     public float multiSpreadX = 0.045f;
     public float multiSpreadY = 0.025f;
 
+    /// <summary>最小/最大实例数量筛选（0 = 不限；用于区分单胎 vs 专用双胞胎 3D 构图 vs 3+ 平铺）。</summary>
+    public int minMultiCount = 0;
+    public int maxMultiCount = 0;
+
+    /// <summary>是否按所在腔室 Mask 像素级裁切透明叠加层（防穿模越出宫腔/膀胱/直肠）。</summary>
+    public bool clipToChamberMask = false;
+
+    /// <summary>当 clipToChamberMask 为 true 时，是否按当前帧腔室 Mask 的真实包围盒自动居中并自适应缩放（解决 15 档骨盆扩张后固定 UV 漂出子宫被裁空的问题）。</summary>
+    public bool anchorToClipMask = true;
+
+    /// <summary>轻动画帧数与播放帧率（&lt;= 1 为静态单张；推荐 6–8 帧轻动画）。</summary>
+    public int frameCount = 1;
+    public float fps = 6f;
+
+    /// <summary>限定正在使用或连接的建筑 ThingDef（空 = 不限；如挤奶台、FuckMachine、Building_LatexBed）。</summary>
+    public List<string> buildingDefNames;
+
     /// <summary>透明度脉冲速度与幅度（pulseSpeed &lt;= 0 关闭）。</summary>
     public float pulseSpeed = 0f;
     public float pulseAmplitude = 0f;

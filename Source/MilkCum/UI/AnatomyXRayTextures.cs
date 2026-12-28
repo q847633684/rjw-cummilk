@@ -23,6 +23,7 @@ internal static class AnatomyXRayTextures
     static readonly Texture2D[] _realMamCupL = new Texture2D[10];
     static readonly Texture2D[] _realMamCupR = new Texture2D[10];
     static Texture2D _realMamL, _realMamR;
+    static Texture2D _realMamBionicL, _realMamBionicR;
 
     static Texture2D _realPelvisF;
     static Texture2D _realPelvisFCatheter;
@@ -50,6 +51,40 @@ internal static class AnatomyXRayTextures
     static Texture2D _realPelvisMRectumFull;
     static Texture2D _realPelvisMErectEjac;
     static Texture2D _realPelvisMSexAnal;
+
+    // 月经系统全功能医学图谱资产（0 软桥复用）
+    static readonly Texture2D[] _menstOvary = new Texture2D[3];
+    static Texture2D _menstEggOvum;
+    static readonly Texture2D[] _menstEggFertilizing = new Texture2D[3];
+    static readonly Texture2D[] _menstEggFertilized = new Texture2D[3];
+    static Texture2D _menstEggImplanted;
+    static Texture2D _menstWombBleedingOverlay;
+    static readonly Texture2D[] _menstInsectEgged = new Texture2D[4];
+
+    // 多胎 / 临产 / 非人胚胎医学图谱资产
+    static Texture2D _fetusTwinsEarly, _fetusTwinsMid, _fetusTwinsLate;
+    static Texture2D _fetusLaborEngaged;
+    static Texture2D _fetusCanine, _fetusFeline, _fetusBovine, _fetusInsect, _fetusMechanoid, _fetusSlime;
+
+    public static Texture2D RealMammaryBionicL { get { EnsureRealTextures(); return _realMamBionicL; } }
+    public static Texture2D RealMammaryBionicR { get { EnsureRealTextures(); return _realMamBionicR; } }
+    public static Texture2D GetMenstOvary(int stage) { EnsureRealTextures(); return (stage >= 0 && stage < _menstOvary.Length) ? _menstOvary[stage] : null; }
+    public static Texture2D MenstEggOvum { get { EnsureRealTextures(); return _menstEggOvum; } }
+    public static Texture2D GetMenstEggFertilizing(int frame) { EnsureRealTextures(); return (frame >= 0 && frame < _menstEggFertilizing.Length) ? _menstEggFertilizing[frame] : null; }
+    public static Texture2D GetMenstEggFertilized(int stage) { EnsureRealTextures(); return (stage >= 0 && stage < _menstEggFertilized.Length) ? _menstEggFertilized[stage] : null; }
+    public static Texture2D MenstEggImplanted { get { EnsureRealTextures(); return _menstEggImplanted; } }
+    public static Texture2D MenstWombBleedingOverlay { get { EnsureRealTextures(); return _menstWombBleedingOverlay; } }
+    public static Texture2D GetMenstInsectEgged(int stage) { EnsureRealTextures(); return (stage >= 0 && stage < _menstInsectEgged.Length) ? _menstInsectEgged[stage] : null; }
+    public static Texture2D FetusTwinsEarly { get { EnsureRealTextures(); return _fetusTwinsEarly; } }
+    public static Texture2D FetusTwinsMid { get { EnsureRealTextures(); return _fetusTwinsMid; } }
+    public static Texture2D FetusTwinsLate { get { EnsureRealTextures(); return _fetusTwinsLate; } }
+    public static Texture2D FetusLaborEngaged { get { EnsureRealTextures(); return _fetusLaborEngaged; } }
+    public static Texture2D FetusCanine { get { EnsureRealTextures(); return _fetusCanine; } }
+    public static Texture2D FetusFeline { get { EnsureRealTextures(); return _fetusFeline; } }
+    public static Texture2D FetusBovine { get { EnsureRealTextures(); return _fetusBovine; } }
+    public static Texture2D FetusInsect { get { EnsureRealTextures(); return _fetusInsect; } }
+    public static Texture2D FetusMechanoid { get { EnsureRealTextures(); return _fetusMechanoid; } }
+    public static Texture2D FetusSlime { get { EnsureRealTextures(); return _fetusSlime; } }
 
     public static Texture2D RealMammaryCutoutL { get { EnsureRealTextures(); return _realMamL; } }
     public static Texture2D RealMammaryCutoutR { get { EnsureRealTextures(); return _realMamR; } }
@@ -146,6 +181,32 @@ internal static class AnatomyXRayTextures
         _realPelvisMRectumFull = ContentFinder<Texture2D>.Get("UI/XRay/XRay_Pelvis_Male_RectumFull_Cutout", reportFailure: false);
         _realPelvisMErectEjac = ContentFinder<Texture2D>.Get("UI/XRay/XRay_Pelvis_Male_ErectEjac_Cutout", reportFailure: false);
         _realPelvisMSexAnal = ContentFinder<Texture2D>.Get("UI/XRay/XRay_Pelvis_Male_SexAnal_Cutout", reportFailure: false);
+
+        _realMamBionicL = ContentFinder<Texture2D>.Get("UI/XRay/XRay_Mammary_Bionic_Cutout_L", reportFailure: false);
+        _realMamBionicR = ContentFinder<Texture2D>.Get("UI/XRay/XRay_Mammary_Bionic_Cutout_R", reportFailure: false);
+
+        for (int i = 0; i < 3; i++)
+        {
+            _menstOvary[i] = ContentFinder<Texture2D>.Get($"UI/XRay/Menstruation/Ovary_{i:00}", reportFailure: false);
+            _menstEggFertilizing[i] = ContentFinder<Texture2D>.Get($"UI/XRay/Menstruation/Egg_Fertilizing_{i:00}", reportFailure: false);
+            _menstEggFertilized[i] = ContentFinder<Texture2D>.Get($"UI/XRay/Menstruation/Egg_Fertilized_{i:00}", reportFailure: false);
+        }
+        _menstEggOvum = ContentFinder<Texture2D>.Get("UI/XRay/Menstruation/Egg_Ovum", reportFailure: false);
+        _menstEggImplanted = ContentFinder<Texture2D>.Get("UI/XRay/Menstruation/Egg_Implanted", reportFailure: false);
+        _menstWombBleedingOverlay = ContentFinder<Texture2D>.Get("UI/XRay/Menstruation/Womb_Bleeding_Overlay", reportFailure: false);
+        for (int i = 0; i < 4; i++)
+            _menstInsectEgged[i] = ContentFinder<Texture2D>.Get($"UI/XRay/Menstruation/Insect_Egged_{i:00}", reportFailure: false);
+
+        _fetusTwinsEarly = ContentFinder<Texture2D>.Get("UI/XRay/Fetus/Fetus_Twins_Early", reportFailure: false);
+        _fetusTwinsMid = ContentFinder<Texture2D>.Get("UI/XRay/Fetus/Fetus_Twins_Mid", reportFailure: false);
+        _fetusTwinsLate = ContentFinder<Texture2D>.Get("UI/XRay/Fetus/Fetus_Twins_Late", reportFailure: false);
+        _fetusLaborEngaged = ContentFinder<Texture2D>.Get("UI/XRay/Fetus/Fetus_Labor_Engaged", reportFailure: false);
+        _fetusCanine = ContentFinder<Texture2D>.Get("UI/XRay/Fetus/Fetus_Canine", reportFailure: false);
+        _fetusFeline = ContentFinder<Texture2D>.Get("UI/XRay/Fetus/Fetus_Feline", reportFailure: false);
+        _fetusBovine = ContentFinder<Texture2D>.Get("UI/XRay/Fetus/Fetus_Bovine", reportFailure: false);
+        _fetusInsect = ContentFinder<Texture2D>.Get("UI/XRay/Fetus/Fetus_Insect", reportFailure: false);
+        _fetusMechanoid = ContentFinder<Texture2D>.Get("UI/XRay/Fetus/Fetus_Mechanoid", reportFailure: false);
+        _fetusSlime = ContentFinder<Texture2D>.Get("UI/XRay/Fetus/Fetus_Slime", reportFailure: false);
     }
 
     public static Texture2D BreastCutoutLeft { get; private set; }

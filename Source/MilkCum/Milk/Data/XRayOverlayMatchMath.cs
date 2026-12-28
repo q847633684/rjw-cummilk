@@ -16,6 +16,8 @@ public enum XRayOverlaySlot : byte
     MammaryDetail = 7,
     DollOuter = 8,
     DollOrgan = 9,
+    MammaryFront = 10,
+    HeadOral = 11,
 }
 
 /// <summary>图层性别筛选。</summary>
@@ -65,12 +67,51 @@ public static class XRayOverlayMatchMath
         return false;
     }
 
+    public static bool MatchesMultiCount(int multiCount, int minMultiCount, int maxMultiCount)
+    {
+        if (minMultiCount > 0 && multiCount < minMultiCount)
+            return false;
+        if (maxMultiCount > 0 && multiCount > maxMultiCount)
+            return false;
+        return true;
+    }
+
+    public static int ComputeAnimFrameIndex(int frameCount, float fps, float realtimeSeconds, bool pingPong = false)
+    {
+        if (frameCount <= 1 || fps <= 0.001f)
+            return 0;
+        double rawD = Math.Floor(Math.Max(0.0, realtimeSeconds * fps));
+        if (!pingPong)
+        {
+            int raw = (int)(rawD % frameCount);
+            return raw < 0 ? 0 : raw;
+        }
+        int period = (frameCount - 1) * 2;
+        int step = (int)(rawD % period);
+        if (step < 0) step = 0;
+        return step < frameCount ? step : period - step;
+    }
+
     public static int ComputeSpecificityScore(bool hasRace, bool hasXenotype, bool hasHediff, bool hasGene, int priority)
+    {
+        return ComputeSpecificityScore(hasRace, hasXenotype, hasHediff, hasGene, false, false, priority);
+    }
+
+    public static int ComputeSpecificityScore(
+        bool hasRace,
+        bool hasXenotype,
+        bool hasHediff,
+        bool hasGene,
+        bool hasBuilding,
+        bool hasMultiBounds,
+        int priority)
     {
         return (hasXenotype ? 40 : 0)
             + (hasRace ? 30 : 0)
+            + (hasBuilding ? 25 : 0)
             + (hasHediff ? 20 : 0)
             + (hasGene ? 15 : 0)
+            + (hasMultiBounds ? 10 : 0)
             + priority;
     }
 
@@ -80,6 +121,33 @@ public static class XRayOverlayMatchMath
             return 1f;
         float t = progress01 < 0f ? 0f : (progress01 > 1f ? 1f : progress01);
         return minScale + (maxScale - minScale) * t;
+    }
+
+    /// <summary>
+    /// 按当前帧腔室 Mask 归一化包围盒（top-down UV）自动锚定中心并自适应尺寸，防止多档扩张后叠层偏离腔室被裁空。
+    /// </summary>
+    public static void ComputeClipAnchoredPlacement(
+        float cavMinU,
+        float cavMinVTop,
+        float cavMaxU,
+        float cavMaxVTop,
+        float scale,
+        float offsetU,
+        float offsetV,
+        out float outCenterU,
+        out float outCenterVTop,
+        out float outUvW,
+        out float outUvH)
+    {
+        float cavW = Math.Max(0.01f, cavMaxU - cavMinU);
+        float cavH = Math.Max(0.01f, cavMaxVTop - cavMinVTop);
+        outCenterU = (cavMinU + cavMaxU) * 0.5f + offsetU;
+        outCenterVTop = (cavMinVTop + cavMaxVTop) * 0.5f + offsetV;
+        float s = scale < 0.05f ? 0.05f : scale;
+        float fit = Math.Min(cavW, cavH);
+        float target = fit * s;
+        outUvW = Math.Min(cavW * 1.05f, Math.Max(target, cavW * s * 0.88f));
+        outUvH = Math.Min(cavH * 1.05f, Math.Max(target, cavH * s * 0.88f));
     }
 
     public static void ComputeMultiInstanceOffset(

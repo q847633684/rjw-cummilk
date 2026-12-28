@@ -1,0 +1,259 @@
+# 审阅素材：乳井（TianTian.MilkCum）深度系统性审阅
+
+> 本文件为报告唯一事实来源。全部条目来自本次会话对本地仓库的只读核查与实际命令执行结果。
+> 仓库根目录：C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\rjw-cummilk-main
+> 审阅执行时间：2026-12-28 11:38–11:48（北京时间）
+> 本次审阅为只读审阅：未修改任何源码、Def、XML、本地化或文档；仅执行编译/单测（产出编译产物）与新建报告目录。
+
+## 一、基线与 Git 真实状态（四步核验法第 1 步）
+
+- 分支：`## main...origin/main`（无 ahead/behind 标记）。
+- HEAD：`a86c8bec`，提交标题「0.32提交」。
+- 前序提交（git log -n 8 --oneline 摘要）：
+  - `a86c8bec` 0.32提交
+  - `74627474` 清理编译残留 / MenstruationCompat 命名空间修正 / BodyPortResolver 新增 HasAnyLockedGear 与 ResolveLockKeyholderDisplay / 地图右键收纳为唯一锁具入口 / X-Ray 与部位右键锁态门控 / 中英文 Keyed 成对新增 24 键
+  - `ddb2ea82` Nice Health Tab 第二批与 NHT-RJW Genitalia 对齐、全局未成年门控、X-Ray 2.0 月经对齐与数据驱动扩展系统
+  - `3df6665b` About loadAfter 补齐 NHT、NiceHealthTabCompat 惰性缓存、纸娃娃穿透修复、requireMasterLockKey 防越权上锁
+  - `a6ef254c` chore: 清理过期分支、原始素材移出 Git 跟踪并收口 P3-3
+  - `e9908461` feat(ui): X-Ray 2.0 光学管线、修复 P3 贴图/状态缓存并更新 1.7 程序集
+  - `bd6a7f2f` docs: 分层重组 AGENTS.md、按需 Skills、docs 体系与 PrePushCheck 脚本
+  - `1482ec4f` 待办未更新
+- **工作区未提交（25 个已跟踪文件被修改，3378 insertions / 472 deletions）**：
+  - `Defs/XRayOverlayDefs/XRayOverlays_Core.xml`（31 行变更）
+  - `Languages/ChineseSimplified/Keyed/lang.xml`（+27）、`Languages/English/Keyed/lang.xml`（+27）
+  - `Source/MilkCum.Tests/MilkCum.Tests.csproj`（+1）、`XRayOverlayMatchMathTests.cs`（+65）、`XRayV2OpticalMathTests.cs`（+206）
+  - `Source/MilkCum/Compat/MenstruationCompat.cs`（+9）
+  - `Source/MilkCum/Core/MilkCumBootstrap.cs`（+5）、`MilkCumSettings.cs`（+2）
+  - `Source/MilkCum/Milk/Data/XRayOverlayMatchMath.cs`（+68）、`XRayV2OpticalMath.cs`（+685）
+  - `Source/MilkCum/Milk/Defs/XRayOverlayDef.cs`（+17）
+  - `Source/MilkCum/Milk/Helpers/EmTransientCache.cs`（+2）
+  - `Source/MilkCum/UI/AnatomyXRayCanvas.cs`（+883）、`AnatomyXRayTextures.cs`（+61）、`MiniXRayHudOverlay.cs`（2 行）、`Window_AnatomyXRay.cs`（+136）、`XRayOverlayRegistry.cs`（+446）、`XRayV2Renderer.cs`（+1033）
+  - 三个二进制：`Versions/1.7/Assemblies/MilkCum.dll`（1800192 → 1848320 字节）、`MilkCum_Onahole.dll`（4608 → 4608）、`MilkCum_PipeSystem.dll`（16896 → 16896）
+  - `docs/ART_BACKLOG.md`（58 行）、`docs/HANDOFF.md`（63 行）、`docs/PROGRESS.md`（23 行）
+- **未跟踪新增**：`Assets/XRayV2/{Areolas,FX,FullBody,Head,Mammary,Nipples,Overlays,Tools}/`、`Assets/XRayV2/Pelvis/{F_Base_Growth,Futa_Base,Futa_Base_Growth,Futa_Base_Mask,M_Base_Growth}.png`、`Defs/XRayOverlayDefs/XRayOverlays_V2Assets.xml`。
+- **Git 归属校验**：直接 `git status` 报 `fatal: detected dubious ownership`（目录属主 BUILTIN/Administrators，当前用户 樾樾ROG/21061）。本次以单次调用参数 `git -c safe.directory=<repo>` 绕过，**未写入任何全局 git 配置**。
+- Git 提示大量 `LF will be replaced by CRLF`（工作区 LF、autocrlf 生效），涉及全部改动文本文件。
+- 本次审阅开始时 `.git/index.lock` 存在，执行记录显示其已被移入回收站（非本次审阅主动删除源码）。
+
+## 二、工程规模实测（find + wc）
+
+- `.cs` 文件总数：**643**
+- 分目录（文件数 / 行数）：
+  - `Source/MilkCum/Core` 13 / 2430
+  - `Source/MilkCum/UI` 38 / 14967
+  - `Source/MilkCum/Compat` 24 / 6068
+  - `Source/MilkCum/Milk` 321 / 53181
+  - `Source/MilkCum/Cumpilation` 97 / 6713
+  - `Source/MilkCum/RJW` 36 / 6171
+  - `Source/MilkCum/ACI` 62 / 5986
+  - `Source/MilkCum/KCD` 27 / 3159
+  - `Source/PipeSystem` 2 / 350
+  - `Source/OnaholeIntegration` 1 / 16
+  - `Source/MilkCum.Tests` 22 / 2164
+- 最大文件（行）：`UI/AnatomyXRayCanvas.cs` 3595；`Milk/Comps/HediffComp_LatexAssimilation.cs` 1922；`UI/FluidAccessSnapshot.cs` 1841；`Milk/Data/XRayV2OpticalMath.cs` 1604；`UI/XRayV2Renderer.cs` 1511；`Milk/Comps/CompMilkCumMilkable.cs` 1206；`Milk/Helpers/ChineseKinshipHelper.cs` 1157；`UI/AnatomyXRayTextures.cs` 1115；`CompMilkCumMilkable.Gather.cs` 1062；`CompMilkCumMilkable.Pool.cs` 1057；`Milk/Fluids/CatheterLinkUtility.cs` 994；`Milk/Helpers/LactationSocialHelper.cs` 952；`Compat/NiceHealthTabDollOverlay.cs` 931；`Milk/Helpers/BreastPoolExtensions.cs` 821；`Milk/Helpers/FluidRecipeExtender.cs` 806；`Milk/Comps/Comp_NanoBodysuit.cs` 806；`Milk/Buildings/Building_LivingLatexTube.cs` 804；`Milk/Fluids/FluidInfusionUtility.cs` 708。
+- 权限层规模：`Milk/Permissions/AccessExecutor.cs` 286、`AccessPolicy.cs` 207、`BodyPortResolver.cs` 630；`Milk/Helpers/AccessGate.cs` 604。
+- `UI/XRayOverlayRegistry.cs` 663（读取时显示 664 行含尾空行）、`Milk/Data/XRayOverlayMatchMath.cs` 205、`Milk/Defs/XRayOverlayDef.cs` 105。
+- Core 目录清单：Building_Milking.cs、MilkCumBootstrap.cs、MilkCumDefOf.cs、MilkCumLog.cs、MilkCumMod.cs、MilkCumSettings.Fingerprint.cs、MilkCumSettings.RaceMilk.cs、MilkCumSettings.Ui.cs、MilkCumSettings.cs、PatchBootstrap.cs、StartupProfiler.cs、StartupThingDefScan.cs、StatWorker_PawnOnlySafe.cs。
+- `Assets/XRayV2/`：**284 个文件，du -sh 41M**；子目录 Areolas、Catheter、FX、Frames、FullBody、Head、Linked、Mammary、Nipples、Overlays、Pelvis、Tools。
+- `docs/` 现有：ART_BACKLOG.md、HANDOFF.md、PROGRESS.md、QA_CHECKLIST.md、archive/、reference/。
+- `docs/reference/` 现有 7 份：drugs.md、lactation-math.md、mechanics-notes.md、mod-compat.md、permissions-and-anatomy.md、settings-params.md、vanilla-rjw-owned.md。
+
+## 三、实际验证证据（本次亲自执行）
+
+### 3.1 编译
+- 环境：`dotnet --version` = **10.0.404**，路径 `/c/Program Files/dotnet/dotnet`。
+- 首次 `dotnet build Source/MilkCum.sln -c 1.7 -m:1`（含隐式 restore）后台运行 >5 分钟无任何输出，`Build/` 无新写入；已终止该进程。
+  - 相关环境事实：`~/.nuget/packages` 目录不存在/为空；`Build/MilkCum/obj/project.assets.json` 时间戳为 Dec 19 16:30（陈旧还原产物）；仓库内无 nuget.config。
+- 改用 `dotnet build Source/MilkCum.sln -c 1.7 -m:1 --no-restore -v:m -nologo`：**成功，0 个警告，0 个错误，用时 00:00:03.13**，4 个工程全部产出：
+  - `MilkCum -> Versions/1.7/Assemblies/MilkCum.dll`
+  - `PipeSystem -> Versions/1.7/Integrations/PipeSystem/Assemblies/MilkCum_PipeSystem.dll`
+  - `OnaholeIntegration -> Versions/1.7/Integrations/Onahole/Assemblies/MilkCum_Onahole.dll`
+  - `MilkCum.Tests -> Build/MilkCum.Tests/bin/MilkCum.Tests.dll`
+  - 每个工程编译前均输出高可见提示：`[MilkCum] RJW 1.7 DLL not found; compiling against RJW 1.6 assembly (API drift risk). Install RJW 1.7 for accurate verification.`（共 4 次）
+- 结论：日常编译沿用 RJW 1.6 回退，符合 AGENTS.md 约定；但**发布前 RJW 1.7 API 漂移风险未被消除**。
+
+### 3.2 单元测试
+- 沙箱内 `dotnet test ... --no-build --no-restore`：失败，`Testhost 进程已退出`，测试运行中止。
+- 追加 `--diag` 诊断日志（临时目录）关键行：
+  - `Testhost processId: 25688 exited with exitcode: -1073741502`（即 0xC0000142，DLL 初始化失败）
+  - `Test host failed to start Test host launched:True test host exited: True`
+  - 另有 vstest 插件加载告警 `Could not load file or assembly 'Microsoft.Bcl.AsyncInterfaces, Version=9.0.0.8'`（属 vstest 自身插件发现告警）
+  - 附带提示 `VSTEST_ARTIFACTS_DIRECTORY environment variable was not found ... outdated Microsoft.NET.Test.Sdk package reference`
+- 联网允许后重跑仍同样失败（排除网络/还原原因为直接根因）。
+- **在沙箱外执行同一命令：`已通过! - 失败: 0，通过: 179，已跳过: 0，总计: 179，持续时间: 83 ms - MilkCum.Tests.dll (net10.0)`**。
+- 结论：179/179 全通过；沙箱内失败是执行环境对测试子进程初始化的限制，**不是代码缺陷**。
+- 测试工程 `MilkCum.Tests.csproj`：`Microsoft.NET.Test.Sdk` 17.14.1、`xunit` 2.9.3、`xunit.runner.visualstudio` 3.1.4；仅 `<Compile Include>` 链接 24 个纯计算文件（23 个 `Milk/Data/*.cs` + `ACI/Core/Utilities/BloodlineGenerationMath.cs`），显式 `Reference Remove` 掉 0Harmony / Assembly-CSharp / Waylith / Krafs.Publicizer，UnityStubs 改为 `Private=True` 拷贝到输出；`OutDir` 指向 `Build/MilkCum.Tests/bin/`，不落 Versions。
+
+### 3.3 XML 与本地化（Python ElementTree 全量解析）
+- 全仓 XML（排除 .git/obj/Build/node_modules）：**510 个文件，0 个解析错误**。
+- 主包 Keyed：`Languages/English/Keyed` **1637 键**，`Languages/ChineseSimplified/Keyed` **1637 键**，onlyEN=0、onlyZH=0（1:1 零差异）。
+
+### 3.4 资产引用完整性
+- `Defs/XRayOverlayDefs/*.xml` 中 `assetRelPath`/`texPath` 字面路径共 4 处，按字面拼接检查有 1 处「缺失」：`XRayOverlays_V2Assets.xml` 的 `XRayV2/Overlays/Insect_Egg.png`。
+  - **反误报核实**：该 Def `frameCount=6`，磁盘实际存在 `Insect_Egg_00.png` … `Insect_Egg_05.png` 共 6 帧；`XRayOverlayRegistry.FormatFrameRelPath` 会在扩展名前插入 `_00` 序号，故运行时可正确加载。**这不是缺图 bug**，但字面基名文件不存在会让静态校验脚本误报。
+- `Defs/XRayToolAnimDefs/*.xml` 帧与动态 Mask 引用（含 Abstract 基类继承字段合并）：**144 处引用，144 处命中，0 缺失**。
+- `Assets/XRayV2/Tools/` 实有 3 组：Anal_Plug、BreastPump_L、Uterine_Probe；`Assets/XRayV2/Frames/` 存在。
+- `Assets/XRayV2/Overlays/` 实有 22 张：AnalPlug_Sphincter、Catheter_Balloon、Endometrium_{Bleeding,Follicular,Luteal,Ovulatory}、Fetus_{Early,Late,Mid,Twins}、Hymen_{Broken,Intact}、IUD、Insect_Egg_00..05、Oral_Gag、Ovum、Vasectomy_Clip。
+
+## 四、硬红线合规核查（逐条）
+
+1. **仅 1.7 / net10.0**：`About.xml` `<supportedVersions>` 只有 `1.7`；`LoadFolders.xml` 只有 `<v1.7>` 节点；`Directory.Build.props` `<Configurations>1.7</Configurations>`、`<TargetFramework>net10.0</TargetFramework>`。全仓 `.cs` 检索 `#if|#elif|#endif|NETFRAMEWORK|NET48|v1.5|v1.6` 仅命中 `Source/MilkCum/RJW/RjwBondageGlobalUsings.cs:2/9` 的 `#if RJW_BONDAGE_IN_MODULES`（功能开关，非版本分支）。**合规**。
+2. **Harmony 唯一主入口**：全仓仅两处 `new Harmony(...)`：`Core/MilkCumMod.cs:18` = `com.akaster.rimworld.mod.milkcum`；`Source/PipeSystem/PipeSystem.cs:25` = `com.akaster.rimworld.mod.milkcum.pipe`（AGENTS.md 明确豁免的独立 DLL）。其余 40+ 处 `harmony.Patch(...)` 均接收传入的同一实例。**无第二个主 Harmony ID、无全程序集盲扫**。
+   - `Core/PatchBootstrap.cs:20 ApplyAll(Harmony)` 顺序：PackageIdAlias（构造期 ApplyEarly）→ 命名空间受限属性补丁（`MilkCum.Milk.HarmonyPatches/Comps/Helpers/SiblingBond`，skip `CompMilkable_Patch`）→ 显式 Jobs/CompMilkable/Ingest/Prolactin → `Cumpilation.*`（try/catch 降级 Log.Error 继续）→ `MilkCum.Compat.*` + 11 个 Compat 显式 Apply + `MilkCum.UI.MiniXRayHudOverlay.ApplyPatches` → `RjwPatchBootstrap.Apply` → `KCDsPiercings` → ACI（仅 `ModsConfig.BiotechActive`）→ `HarmonyPatchSelfCheck.RunAll`。
+   - `ApplyNamespaceBounded` 用 `type.GetCustomAttributes(typeof(HarmonyPatch), false)` 判定；`AmbiguousMatchException` 时 Log.Warning 跳过该类型；其他异常 Log.Error 但不中断整体。`GetAssemblyTypes` 对 `ReflectionTypeLoadException` 返回 `rtle.Types`（可能含 null，循环内已 `if (type == null) continue`）。
+3. **不做旧存档兼容**：新增设置为 `MilkCumSettings.cs:176 public static XRayColorFilterPreset xrayColorFilter = XRayColorFilterPreset.ColdCyanMedical;` + `:353 Scribe_Values.Look(ref xrayColorFilter, "MilkCum.XRayColorFilter", XRayColorFilterPreset.ColdCyanMedical);`——只读写当前键、缺键给默认值，无双写旧键、无回填。**合规**。
+4. **不生成 .patch**：`.gitignore` 已忽略 `*.patch`；本次审阅未生成任何 patch。**合规**。
+5. **目录与命名空间 1:1 及历史例外**：`PatchBootstrap` 显式按 `Cumpilation.*`、`KCDsPiercings`、`MilkCum.RJW`、`MilkCum.ACI` 分段处理，与 AGENTS.md 的例外表一致。
+6. **LoadFolders 条件加载**：`Mods/Biotech` 无条件加载；Ideology/Royalty/Anomaly/DBH/Achievements/Outposts/VRE/VCE 按 `IfModActive`；`Mods/Not-Semen-Processor` 用 `IfModNotActive="winderig.processor"`；`Integrations/Latex` 用 `IfModNotActive="Nekonomicon.Latex,rjw.shiny.expansion"`；RJW/S16/KCD/GirlCum 按 `rim.job.world`；`Integrations/RjwExBondage` 需 `IfModActive="rim.job.world" IfModNotActive="rimworld.ekss.rjwex"`；ACI 需 Biotech；PipeSystem/Onahole 同时加载 `Integrations/*` 与 `Versions/1.7/Integrations/*`。
+7. **About 依赖与互斥**：`modDependencies` = brrainz.harmony / Ludeon.RimWorld.Biotech / rim.job.world；`loadAfter` 含 Andromeda.NiceHealthTab、zoc2k.nicehealthtab.rjwgenitalia、RJW.GonadzReloaded 等；`loadBefore` 显式规避三处循环（eltoro.rjw.menstruation.fluids、Vegapnk.rjw.genes、rjw.parasite，均有注释说明原因）；`incompatibleWith` 含 rimworld.ekss.rjwex、ROBTRG.RJWGirlCumPlus、kcd.piercings、Euclidean.s16.core 等内置模块的原版；注释说明真·独立 Cumpilation 同 packageId 不能写 incompatibleWith。`loadAfter` 未含 `rim.job.world.onahole`（Won't-Do 明确不做）。
+
+## 五、权限三模块审阅要点
+
+- 链路：`BodyPortResolver`（纯事实）→ `AccessPolicy`（纯裁决，委托 `AccessPolicyCore` 纯函数）→ `AccessExecutor`（唯一副作用）。`AccessPolicyCore.cs` 已被测试工程链接，属可单测纯计算。
+- `AccessRequest` 结构体字段：Actor/Target/TargetPorts/ActorPort/Intent/NeedsHands/BypassWillingness/IsVoluntaryMilkingOrSuckle/WhitelistRequired/ListedOnWhitelist/CheckMedicalExclusivity/RequireMasterLockKey。
+- `AccessPolicy.Evaluate`（AccessPolicy.cs:59-119）：Actor/Target 为空即 Deny；采集 isSelf、访客/盟友、囚犯奴隶、倒地/手术、绑手、拒挤奶精神状态、兄妹医疗排他；`ActorPort & Head` 时才查口部封堵；对 TargetPorts 逐单端口取 `PortLockFacts`，`physicalKeysOnly: req.Intent == AccessIntent.WearOrRemove`。
+- `AccessPolicy.EvaluateConsumable`（:34-57）：瓶装轻路径跳过产主身体与锁，但仍查饮用者口部；`ResolveConsumableKind` 按 defName 含 "GirlCum"/"Cum" 归类（字符串匹配，非 Def 标记）。
+- `AccessExecutor.TryExecuteConfigure`（:39-67）：先 Evaluate，拒绝时 `Messages.Message(...RejectInput)`；`RemoteInstant` 或 Actor==Target 直接 applyAction，否则 `JobDriver_KeyholderAdjustGear.QueueAction` 派走近 Job，失败提示 `MilkCum.NanoUnreachable`。
+- `TryPrepareUseOrSurgery`（:69-148）：按 AllowedPorts 逐件活体衣开口/拔塞，记录 `OpenedSuitRecord`；`Restore`（:150-176）仅关闭临时开口，**按设计不自动回塞**（注释明示）。
+- `PrepareToils`（:178-190）：`Toils_General.Do` 内失败 `EndJobWith(Incompletable)`，`driver.AddFinishAction` 挂 Restore。
+- **观察点 A（需判定）**：`TryDispatchPartControl`（:228-263）当 `actor == null && !controlLocked` 时**直接 applyAction() 返回 true，不经 AccessPolicy.Evaluate**；`actor == null && controlLocked` 才提示需持钥人。属无操作者上下文（系统/AI）的旁路。
+- **观察点 B**：同方法仅当 `controlLocked && checkPort == UnifiedBodyPort.All` 时额外查 `IsAuthorizedKeyholder`；指定具体部位时把授权判定完全交给 Policy。
+- **观察点 C（设计而非缺陷）**：`Comp_NanoBodysuit` 的 `SetOpening`（:384）、`SetOpenMouth`（:130）、`SetPlugWorn`（:565）、`SetVaginalPlugWorn`（:141）内部各自校验部位锁，`byKeyholder: true` 显式跳过锁校验；`ai: true` 时把该部位参数置 null（跳过而非整体失败）。
+- 直接调用这些 setter 的文件与次数：`UI/AnatomyXRayCanvas.cs` 4、`Compat/NiceHealthTabQuickMenu.cs` 11、`Milk/Comps/Comp_NanoBodysuit.cs` 5（自身）、`Milk/Permissions/AccessExecutor.cs` 9、`Milk/Givers/JobGiver_CatheterAutonomy.cs` 1、`Milk/Helpers/LatexDualResonanceHelper.cs` 2、`Milk/Helpers/NanoBodysuitUtility.cs` 2。
+  - `JobGiver_CatheterAutonomy.cs:151-152`：`if (nano != null && !nano.UrethraLocked) nano.SetOpening(urethra: true, ai: true, actor: pawn);` else 关阀。
+  - `NanoBodysuitUtility.TryOpenBodyForAccess`（:243-270）：乳腺需求查 `BreastsLocked`；如厕/身体需求注释「私处/后庭开口忽略整衣主锁；仅看部位锁」，查 `GenitalsLocked || AnusLocked`。
+  - `LatexDualResonanceHelper.ApplyEmergencyPartnerDead`（:340-379）与 `ApplyEmergencyLifeSupport`（:381+）在伴侣死亡/倒地/离图超时、或饥饿<0.35 等条件下以 `byKeyholder: true` 强制开口/停强榨，并发 `MilkCum.MutualEmergencyPartnerDead` 提示——属紧急生命维持设计。
+- 锁 setter（`SetHoodLocked/SetBreastsLocked/SetGenitalsLocked/SetAnusLocked`，:578-605）统一要求 `if (locked && !IsHololocked) return;`（上锁需整衣全息锁前提），并 `Window_ProducerRestrictions.NotifyStateChanged`。
+
+## 六、X-Ray 2.0 本轮改动审阅要点
+
+### 6.1 纯计算 `XRayOverlayMatchMath.cs`（205 行，无 RimWorld/Unity 依赖）
+- 槽位枚举新增 `MammaryFront = 10`、`HeadOral = 11`。
+- `MatchesMultiCount`（:70）：min/max 为 0 表示不限。
+- `ComputeAnimFrameIndex`（:79-93）：`frameCount <= 1 || fps <= 0.001f` 返回 0；`rawD = Floor(Max(0, realtimeSeconds * fps))`；非 pingPong 取 `rawD % frameCount`；pingPong `period = (frameCount-1)*2`，`step < frameCount ? step : period - step`。**frameCount==1 已提前返回，period 不会为 0**。
+- `ComputeSpecificityScore`（:100-116）权重：xenotype 40、race 30、building 25、hediff 20、gene 15、multiBounds 10，再加 priority；保留 5 参旧重载转发。
+- `ComputeClipAnchoredPlacement`（:129-151，本轮新增）：
+  - `cavW/cavH = Max(0.01f, max-min)`；中心 = 包围盒中点 + offset；`s = scale < 0.05f ? 0.05f : scale`；`fit = Min(cavW, cavH)`；`target = fit * s`；
+  - `outUvW = Min(cavW*1.05f, Max(target, cavW*s*0.88f))`，`outUvH = Min(cavH*1.05f, Max(target, cavH*s*0.88f))`。
+  - 含义：以短边为基准等比目标，再按各轴 0.88 下限与 1.05 上限夹取；**不保持贴图原始宽高比**，长宽比差异大时会拉伸；上限 1.05 允许略微超出腔室包围盒（依赖 Mask 裁切兜底）。
+- `ComputeMultiInstanceOffset`：count<=1 归零；count==2 左右 ±spreadX*0.5、±spreadY*0.25；3+ 按圆周均布。
+- `ComputePulseAlpha` 夹取 [0,1]；`ComputeProgressScale` 把 progress 夹到 [0,1]；`ComputeCycleTimelinePos01` 四阶段时间轴 Bleeding 0–0.18、Follicular 0.18–0.50、Ovulatory 0.50–0.62、Luteal 0.62–1.00。
+- `MatchesProgress`（:46-53）：`minProgress >= 0f` 才判下限；**`maxProgress <= 1.5f` 才判上限**——即 maxProgress>1.5 等价「不限上限」（`OralGag3D` 配 2.0 即走此分支）。
+
+### 6.2 `XRayOverlayDef.cs` 新增字段（+17）
+`minMultiCount=0`、`maxMultiCount=0`、`clipToChamberMask=false`、`anchorToClipMask=true`、`frameCount=1`、`fps=6f`、`List<string> buildingDefNames`。注释说明 anchorToClipMask 用于解决「15 档骨盆扩张后固定 UV 漂出子宫被裁空」。
+
+### 6.3 `XRayOverlayRegistry.cs`（663 行）
+- 新增 `FrameAsset{Tex,Pixels,W,H,Owned}`、`ClippedCacheEntry{Def,FrameIdx,Mask,UvHash,Tex,Scratch,LastUsedRealtime}`、`MaxClippedCacheEntries = 16`、`FrameCache`（按 Def）、`ClippedCache[16]`。
+- `ReloadAll()`：销毁 `Owned` 贴图、清 FrameCache/MissingTex、销毁并清 16 个裁切缓存、`_bySlot = null`。ContentFinder 来源 `Owned=false` 不销毁（正确，避免销毁共享资源）。
+- `DrawSlotOverlays`（:180-310）：`canvasRect` 小于 4px 直接返回；保存 `GUI.color`/`GUI.matrix`，**外层 try/finally 恢复**；每个 def 内层 `try/finally` 保证 `GUI.EndClip()` 与 `BeginClip` 配对；旋转分支绘制后立即还原 matrix。
+  - `wantsClip = def.clipToChamberMask && clipMask != null && clipMask.IsValid`；`anchorToMask`  additionally 要求 `FullW>0 && FullH>0`。
+  - 两条裁切路径：`asset.Pixels != null` → `GetOrBuildClippedTexture` 逐像素；`asset.Pixels == null` → `GUI.BeginClip(腔室包围盒矩形)` 粗裁（ContentFinder 压缩贴图不可读时的回退）。
+  - `count = def.repeatForMultiCount ? Clamp(multiCount,1,6) : 1`。
+- `GetOrBuildClippedTexture`（:312-380）：`uvHash = HashCode.Combine(RoundToInt(normX*512), normY*512, normW*512, normH*512)`；线性扫 16 槽找命中（Def 引用相等 + FrameIdx + Mask 引用相等 + UvHash），否则空槽或最久未用槽；尺寸变化才重建 `Texture2D(RGBA32, mipChain:false, HideAndDontSave)` 与 `Scratch`；每次未命中都 `ClipOverlayToMask` + `SetPixels32` + `Apply(false,false)`。
+  - **观察点 D（性能）**：`scaleWithProgress` 让 UV 随进度连续变化，量化步长 1/512；进度持续变化时每帧可能未命中 → 每帧全图 CPU 裁切 + `SetPixels32/Apply` 上传。多胎 `repeatForMultiCount` 时同一 def 同帧多个不同 normX/normY 各占一槽，16 槽在多叠加层场景下可能抖动。
+- `Matches`（:477-550）顺序：性别 → onlyEgg/excludeEgg → multiCount → raceDefNames → buildingDefNames → xenotype（Biotech 门控）→ requiredHediff（取最大 Severity，`effectiveProgress <= 0` 时用 Severity 顶替）→ requiredGene（Biotech 门控）→ MatchesProgress。
+  - **观察点 E**：Hediff Severity 可 >1，顶替 progress 后若 def 的 maxProgress>1.5（上限判定被关闭）则不会因超界被过滤；属可接受但需知晓的语义。
+- `MatchesActiveBuilding`（:422-451）：依次查 `pawn.ParentHolder as Thing`、`CurrentBed()`、`CurJob.targetA/B.Thing`、`Position.GetEdifice(Map)`；仅在 def 配了 buildingDefNames 时调用。
+- `MatchesPatternList`（:453-475）：支持 `*sub*` 通配（OrdinalIgnoreCase 子串）与全等；空列表视为不限。
+- `ResolveFrames`（:552-614）：先 FrameCache，再 MissingTex 负缓存；`assetRelPath` 优先，`frameCount>1` 时逐帧 `FormatFrameRelPath`，**任一帧缺失即 break，已加载的部分帧仍会被采用**（`list.Count > 0` 即 loaded）；失败回退单张；再回退 `texPath`（ContentFinder，`{0}` 或 `_{i:00}`）。
+  - **观察点 F**：部分帧缺失时静默降级为较短动画，无一次性告警；负缓存 `MissingTex` 仅在 ReloadAll 清除，Dev 补图后需手动重载。
+- `FormatFrameRelPath`（:616-624）：含 `{0}` 用 string.Format；否则在最后一个 '.' 前插 `_{idx:00}`；无扩展名则追加后缀。
+- `TryLoadLosslessAsset`（:626-662）：`relPath` 把 '/'、'\\' 统一为 `Path.DirectorySeparatorChar`，与 `def.modContentPack.RootDir/Assets` 组合，不存在再回退本模 RootDir；`File.ReadAllBytes` + `ImageConversion.LoadImage(markNonReadable: !keepPixels)`；失败 Destroy 并返回 null；`keepPixels` 时 `GetPixels32()`；异常 `Log.WarningOnce(..., def.defName.GetHashCode())`。
+  - **观察点 G（健壮性/安全加固）**：未对 `relPath` 做 `..` 规范化或越界校验，第三方 XML 可用相对上跳读到模组目录外的 PNG。属扩展面加固建议，非当前已利用漏洞。
+- `CollectSidebarBadges`：最多 4 条、按 label 去重（Ordinal）。
+
+### 6.4 `XRayV2OpticalMath.cs` 的 `ClipOverlayToMask`（:811-871+）
+- 入参防御：`srcOverlay == null || dstOut == null || srcW<=0 || srcH<=0 || dstOut.Length < srcW*srcH` → **直接 return（不写 dst）**；`mask == null || !mask.IsValid || uvW<=1e-4 || uvH<=1e-4` → `Array.Copy(src, dst)` 原样拷贝。
+  - **观察点 H**：早退分支不清空 dst，而调用方 `GetOrBuildClippedTexture` 随后仍 `SetPixels32(target.Scratch)` 并更新 Def/FrameIdx/UvHash 缓存键 → 理论上可把上一份残留像素当作本次结果缓存。触发前提是 asset.Pixels 为 null 或尺寸不符，而调用点已用 `asset.Pixels != null` 与尺寸重建做前置约束，实际触发面窄。
+- 坐标：Unity y=0 在底 → `localVTop = 1 - (y+0.5)/srcH`，`canvasVTop = vTopMin + localVTop*uvH`，`my = Clamp((int)((1-canvasVTop)*fh), 0, fh-1)`；`lx/ly` 越界或 Mask 值为 0 时把 alpha 置 0；`newA = (byte)((px.a*m + 127)/255)` 做四舍五入混合；`px.a == 0` 直接透传。
+
+### 6.5 `XRayV2Renderer.cs`（1511 行）资源生命周期
+- `ClearTransientCaches()`（:198-202）= `DestroyRenderSlots()` + `LastPelvisMasks.Clear()`。
+- Dev 热重载（:204+）逐个销毁 `PelvisCache/MammaryCache` 的 `StaticPreviewTex`、`_futaPelvisPack.StaticPreviewTex`、`LosslessTexCache` 全部贴图，并清 Missing 集合与 `_cathF/_cathM/_mammaryFrontPack/_headOralPack/_nippleAnchors` 的 tried 标志。
+- `DestroyRenderSlots`（:261-270）遍历 `MaxRenderSlots` 销毁 Tex 并复位 Keys/Widths/Heights/LastUsed/Occupied。
+- 读尺寸探测（:311-334）用临时 `Texture2D` 且 `finally` 中 Destroy（无泄漏）。
+- 无损加载（:460-477）`markNonReadable: true`，失败 Destroy 并记 Missing。
+- 渲染槽（:650-659）尺寸变化才 Destroy 旧 Tex 并新建 RGBA32 + Scratch。
+- 结论：**贴图生命周期管理成对且覆盖切档/热重载**，未发现明显泄漏。
+
+### 6.6 缓存清理接线（本轮新增）
+- `Core/MilkCumBootstrap.cs` 新增 `using MilkCum.UI;` 与 4 行：`EventHelper.OnPostNewGame += XRayV2Renderer.ClearTransientCaches;`、`OnPostLoadGame += XRayV2Renderer.ClearTransientCaches;`、`OnPostNewGame += AnatomyXRayCanvas.ClearTransientCaches;`、`OnPostLoadGame += AnatomyXRayCanvas.ClearTransientCaches;`
+- `Milk/Helpers/EmTransientCache.cs` 的 ClearAll 内也新增同样两行调用。
+  - **观察点 I（冗余非缺陷）**：切档时两条路径都会清同一批缓存，重复但幂等。
+- `AnatomyXRayCanvas.ClearTransientCaches()`（:76-86）清 FlowStates、伴侣快照缓存、乳腺视图模式/所属 pawn/选中乳对索引、`_pelvisPreferFuta`。
+
+### 6.7 `Defs/XRayOverlayDefs/XRayOverlays_V2Assets.xml`（新增，4 个 Def）
+- `MilkCum_XRayOverlay_TwinsFetus3D`：slot WombFetus、FemaleOnly、excludeEggPregnancy、minMultiCount=2/maxMultiCount=2、minProgress 0.08/maxProgress 1.0、asset `XRayV2/Overlays/Fetus_Twins.png`、clipToChamberMask+anchorToClipMask=true、uv 0.50/0.44/0.26/0.26、scaleWithProgress minScale 0.62 maxScale 0.94、replaceSlotDefault、layerOrder 20、priority 10、sidebarBadge "Twins"。
+- `MilkCum_XRayOverlay_InsectEggAnim`：slot WombFetus、FemaleOnly、onlyEggPregnancy、asset `XRayV2/Overlays/Insect_Egg.png`、frameCount 6、fps 4、clip+anchor=true、uv 0.50/0.43/0.22/0.22、minScale 0.68 maxScale 0.86、replaceSlotDefault、layerOrder 25、priority 15、badge "Egg Cluster"。
+- `MilkCum_XRayOverlay_IUD3D`：slot WombDevice、FemaleOnly、requiredHediffDefNames `*IUD*`、asset IUD.png、clip+anchor=true、uv 0.50/0.44/0.12/0.14、minScale 0.55 maxScale 0.70、layerOrder 30。
+- `MilkCum_XRayOverlay_OralGag3D`：slot HeadOral、sexFilter Any、minProgress 0.5、**maxProgress 2.0**、asset Oral_Gag.png、uv 0.36/0.64/0.22/0.22、layerOrder 20（未配 clip）。
+- 注意：`XRayOverlayRegistry.DrawSlotOverlays` 调用 `ComputeAnimFrameIndex(frames.Length, def.fps, now)` **未传 pingPong**，故 Overlay 动画为循环播放；Ping-Pong 由 ToolAnim 侧独立实现。
+- `sidebarBadge` 值 "Twins"/"Egg Cluster" 为英文字面量，直接进徽章列表（未走 Keyed）。属本地化风格问题（中文翻译缺口在 Won't-Do 反误报清单中被豁免，但此处是硬编码英文而非翻译缺口，需区分）。
+
+### 6.8 `XRayToolAnims_Core.xml`
+- 抽象基类 `MilkCum_XRayToolAnimBase`：slot Vaginal、FemaleOnly、framePrefix Frame、frameCount 24、pingPong false、speedHz 0.85、machineSpeedHz 1.45、ejacSpeedHz 1.05、maxTimeScaleCap 1.4、ejacDwellMin01 0.44、ejacDwellMax01 0.56、blockDuringPregnancy false、priority 0。
+- 实例：VaginalDilator（apparelDefNames `*Dilator*`/`*Speculum*`、framesDir Frames、prefix Dilator、staticMask Frames/SexMask_F_Base.png、24 帧、0.75Hz、priority 30）、VaginalVibrator（matchMachineSex/matchVaginalVibrator/suppressesVaginalVibratorOverlay、1.15Hz、priority 20）、VaginalPenis（matchLiveVaginalSex、0.85Hz、priority 10）等。
+- 注释给出 UterineProbe 12 帧 Ping-Pong + 逐帧 Mask 的扩展示例（framesDir Tools/Uterine_Probe、dynamicMaskPrefix Mask、pingPong true、0.95Hz、priority 40）。
+
+## 七、未成年门控覆盖（合规重点）
+
+- 已接入门控的位置（`IsAdult()` 检索）：`UI/MiniXRayHudOverlay.cs:82`、`UI/Window_AnatomyXRay.cs:60/109/116`、`Compat/NiceHealthTabDollOverlay.cs:261/544/558`、`Compat/NiceHealthTabCompat.cs:272`、`UI/Window_ProducerRestrictions.Table.cs:425`、`Milk/Givers/WorkGiver_MilkCumMilk.cs:59`、`JobGiver_ActiveSuckle.cs:23`、`JobGiver_BreastFeedAdult.cs:17`、`Milk/Comps/CompMilkCumMilkable.cs:1045`、`CompMilkCumMilkable.Gather.cs:901`、`CompMilkCumMilkable.LactationMaintain.cs:17`、`Comp_PortableBreastPump.cs:544`、`Milk/MentalStates/MentalBreakWorker_UncontrolledVent.cs:15`、`Milk/HarmonyPatches/Breastfeed.cs:114/163`、`Milk/Helpers/{BreastFullWalkHelper.cs:17, AdultSurgeryAge.cs:10, ChildcareHelper.cs:34, EcoSocialHelper.cs:104, LactationSocialHelper.cs:252/253/737/738, MenuHelper.cs:112/113, MilkQualityHelper.cs:178}`、`Core/MilkCumSettings.RaceMilk.cs:183`、`RJW/RJWLustIntegration.cs:22/30`、`Cumpilation/Common/PartUtility.cs:121`；定义在 `Milk/Helpers/PawnBodyUtilExtensions.cs:36`。
+- **观察点 J（纵深防御）**：`UI/AnatomyXRayCanvas.cs` 的公开绘制入口 `DrawHeadOralXRay`(:114)、`DrawMammaryXRay`(:233)、`DrawPelvicXRay`(:1228)、`DrawCompactMammaryPanel`(:459) 自身未再查 `IsAdult()`，依赖调用方（Window/HUD/NHT）已门控。当前调用链已覆盖，但作为可被第三方或新入口复用的 public API，缺一层自守。
+
+## 八、异常处理与静默失败面
+
+- 空 catch（`catch {}` 或 `catch (X) {}`）按文件计数（multiline 检索，前 20）：`UI/FluidAccessSnapshot.cs` 9、`Compat/MenstruationCompat.cs` 3、`Milk/Fluids/FluidProducerUtility.cs` 3、`UI/SexXRayStateTracker.cs` 2、`Milk/Fluids/PumpExternalConnection.cs` 2、`Milk/Comps/Comp_PortableGenitalPumpBase.cs` 2、`Milk/Cultivation/BioTaijiResonanceSystem.cs` 2、`Milk/Helpers/LatexDualResonanceHelper.cs` 2、`Milk/Helpers/VibratorPhysiologyMaintainHelper.cs` 2，其余 `UI/AnatomyXRayCanvas.cs`、`RJW/RJWSexPartExtensions.cs`、`RJW/RJWSexAndFertility.cs`、`RJW/RJWOrificeVisualSync.cs`、`Compat/NiceHealthTabDollOverlay.cs`、`UI/XRayToolAnimRegistry.cs`、`Milk/Fluids/{FluidPhysiologyUtility,Comp_SterileBag,CatheterFlowUtility}.cs`、`Milk/Comps/{Comp_NanoBodysuit,Comp_PortableBreastPump}.cs` 各 1。
+- 本轮 `MenstruationCompat.cs:331-336` 新增：`if (pawn.records != null) { try { snap.BirthHumanCount = Mathf.RoundToInt(pawn.records.GetValue(rjw.xxx.CountOfBirthHuman)); } catch { } ... }`（三条 Record 各一个空 catch）。属跨 Mod 软桥容错，但失败完全静默、无 WarningOnce。
+- 对比良好实践：`XRayOverlayRegistry.TryLoadLosslessAsset` 用 `Log.WarningOnce`；`NiceHealthTabDollOverlay` 已改为 `Log.WarningOnce` 跳过当前帧而非一错永停（见 3df6665b 提交说明）。
+
+## 九、构建与仓库卫生
+
+- `Directory.Build.props` 关键点：默认 Configuration=1.7（防幽灵目录）；`RimWorldRoot` 默认 `C:\Program Files (x86)\Steam\steamapps\common\RimWorld`；`HarmonyPath` 硬编码 workshop `2009463077\1.7\Assemblies\0Harmony.dll`；`PipeSystemPath` 硬编码 workshop `2023507013\1.7\Assemblies\PipeSystem.dll`；`RJWPath` 优先 `Mods\rjw\1.7\Assemblies\RJW.dll`，不存在则回退 1.6；`MilkCumCheckRjwFallback` 用 `Message Importance=high`（注释说明不能用 warning，因 TreatWarningsAsErrors）；`MilkCumRequireRjw17` 在 `-p:RequireRjw17=true` 且缺 1.7 DLL 时 `Error` 中断。
+- `TreatWarningsAsErrors=true`、`WarningLevel=5`、`NoWarn=MSB3052;1591`、`Optimize=true`、`DebugType=none`、`LangVersion=latest`、`BaseIntermediateOutputPath=..\..\Build\$(MSBuildProjectName)\obj\`、`OutDirBase=../../Versions/$(Configuration)`；引用 Assembly-CSharp / UnityStubs / Waylith / 0Harmony 均 `Private=False`；`Krafs.Publicizer` 2.3.0。
+- **观察点 K（可移植性）**：全部依赖路径为本机绝对路径 + 固定 workshop ID，换机/CI 需逐项传参覆盖；仓库无 nuget.config，`--no-restore` 依赖既有 obj 还原产物（本次首跑挂起即与此相关）。
+- `.gitignore` 覆盖：`Build/`、`**/obj/`、`**/bin/`、`*.patch`、`/Assemblies/`、`Versions/Assemblies/`、`Versions/**/MilkCum*.xml`、`Versions/**/Assemblies/*.xml`、误拷入的 0Harmony/Assembly-CSharp/UnityEngine*/EqualMilking.*、`tools/_cache/`、`协同工作/{RawXRay,xray,图库}/`。
+- **观察点 L（仓库卫生）**：三个 `MilkCum*.dll` 被 Git 跟踪且本轮再次变更（主 DLL +48KB）；`Assets/XRayV2/` 41MB / 284 文件尚未纳入跟踪。发布包体积与 Git 仓库膨胀需权衡（PROGRESS 已把「仓库瘦身」列为值得但非必需）。
+- `Scripts/PrePushCheck.ps1`（73 行，`#Requires -Version 5.1`）：build（可 `-RequireRjw17`）→ test（`--no-build` 失败再带 build 重试）→ Keyed 正则比对 → 全仓 XML `[xml]` 解析（排除 Build/obj/.git）→ 检查 `Versions/Assemblies` 幽灵目录 → 汇总 `PrePushCheck OK/FAILED`。
+  - **观察点 M**：Keyed 校验用正则 `<([^/>\s]+)>` 提取标签，会把注释内示例标签计入；本次以 ElementTree 独立复核得 1637/1637 一致，两法结论相同。
+  - 本次审阅**未运行该 ps1**（改以等效的 dotnet build / dotnet test / Python XML+Keyed 逐项复核，且额外做了资产引用完整性检查，脚本本身不含此项）。
+
+## 十、文档与真实状态一致性（反旧文档误导）
+
+- `docs/PROGRESS.md` 头部写「HEAD: `main`（已提交） | 更新时间: 2026-12-28 04:50」，但真实工作区有 25 个已跟踪文件未提交 + 大量未跟踪资产 → **状态标注落后于真实 HEAD/工作区**。
+- `docs/PROGRESS.md §5 仓库基线指标（2026-12-27 实测）` 与本次实测对比：
+  - 源码 `.cs`：文档 635（612+20+2+1）→ 实测 **643**
+  - Keyed：文档 EN=1586 / ZH=1586 → 实测 **1637 / 1637**
+  - 单测：文档 144/144 → 实测 **179/179**
+  - 资产：文档同一文件内并存「283 张 PNG / 38.51 MB」与「131 张 PNG / 22.27 MB」两处口径 → 实测 **284 文件 / 41M**
+  - 身体架构 6 真实 BodyPartDef + 22 AnatomyNodeDef、外部兼容 11 Mods + 11 Integrations：与 LoadFolders/AGENTS.md 一致（本次未逐一点数 Defs）
+- `docs/PROGRESS.md §2 真 bug` 写「无（0 项；静态核验，未经游戏内验证）」。
+- `docs/HANDOFF.md` 顶部三轮（符合仅留 3 轮）：
+  - `[2026-12-28 08:38] Antigravity | Domain: UI 与 X-Ray / 纯计算 / XML / 工具 | Base: a86c8bec -> WIP（未提交）`：接入 NIH/HuBMAP HRA CC-BY 4.0 女性 3D 模型（10 个 .glb / 40.55 MB，隔离在模组外 `C:\Users\21061\Downloads\XRayV2_Master\HRA_Organs\`）；`VH_F_mammary_gland_L/R` 每侧 443k 顶点（151k 腺叶 / 69k 输乳管 / 23k 输乳窦 / Cooper 韧带）；3×3×3 `Lattice_Breast_L` 支持 Cup_B..L 与 Shape_Round/Perky/Heavy；重渲 Mammary/Pelvis Futa_Base/Head/Tools 12 帧 Ping-Pong/Overlays；根治「扩展骨盆档位下双胞胎被裁空」→ 新增 `anchorToClipMask` + `ComputeClipAnchoredPlacement` + 2 个单测；`Fetus_Twins.png` 512×512 由 `Textures/UI/XRay/Fetus/Fetus_Twins_Mid.png` 提取；模拟器 `xrayv2_showcase.html` 2.43 MB、`node --check` 通过、4 张合成图目视验收。**验证证据自称 PrePushCheck OK / 179/179 / Keyed 1637**（与本次独立实测一致）。遗留：`CupL` 乳头锚点 x=0.0 轻贴左缘；Futa_Base 视觉连贯度可继续精修。
+  - `[2026-12-28 04:50]`：Blender 5.3.1 + MPFB2 + Z-Anatomy 主工程与阶段 1–4 全链路；283 张 PNG / 80 张 1/2 Raw Mask / 13 组锚点 / 38.51 MB；独立只读审阅闭环修复 11 项；EN/ZH 同步至 1637 键。遗留 `Human_Master.blend` 在模组外 Downloads。
+  - `[2026-12-28 02:35]`：44 张自有钢蓝医学图谱入库（Overlays 16/16、Menstruation 16/16、Fetus 10/10、仿生乳腺 2/2）；删除 4 张不合格骨盆残图并留档 ART_BACKLOG；新增 `MilkCum.XRayBirthHistory` 中英键。
+- **待实机验证项（HANDOFF 明列，尚未进游戏确认）**：`F_Womb3`/`F_All3` 下双胞胎居中裁切、HRA 双乳总览⇄侧面剖面、吸奶器 12 帧 Ping-Pong、`Futa_Base` 三腔流体与活体乳胶蔓延、三滤镜即时切换与重启持久化、多对乳按对切换、`*_Mask.png` 像素悬停与右键热区、`Head_Side` 口腔热区与口球、`Growth` 蔓延与 Dev「重载 XRay」。
+- 外部素材许可：HuBMAP HRA 模型标注 **CC-BY 4.0**（需署名），源 `.glb`/`.blend` 隔离在模组包外，包内仅自有重渲 PNG。**观察点 N**：包内/About 描述未见 CC-BY 署名声明落点（本次未逐字通读 About description 全文之外的 LICENSE/README，署名合规性待确认）。
+
+## 十一、Won't-Do 与反误报豁免（审阅必须对照，不得误报）
+
+- Won't-Do：婴儿啼哭/成长缸喂养/年龄回退/尿布；穿刺改产量/繁殖台提纯/四段羞耻；派系收乳任务/商队自动装瓶/酒味留奶；双孔同塞；About 补回 `rim.job.world.onahole` 到 loadAfter；恢复旧 Apparel/Latex 路径或已删 28 件旧乳胶衣；删除 `MilkCum_Nano*` 形态穿戴图；13.9 裁剪项；旧存档兼容/迁移垫片；1.6/1.5 多版本分支。
+- 反误报规则：中文翻译缺口延后不报；`HumanMilk.tex.png` 与 `<texPath>.../Name.tex</texPath>` → `Name.tex.png` 映射；net10.0 下 `foreach (var k in dict.Keys) dict[k]=...` 不抛异常；`ThingComp.PostIngested` Harmony 钩子（CompIngredients 未覆写）；剩余约 40 处低频 `GetBreastPoolEntries()`；`TransformLabel` 缓存 / `FoodOptimality` 装箱 / `Stuffing`/`Bukkake`/`GatheringUtility` 字典缓存；`DBH`/`PrivacyPlease`/`RJWSexAndFertility` 委托编译；`BloodlineMeditationPatches` ACI 计算 / `Stages.cs` 162 阶段 / `hungerFactor = 1f`；`Patches/` 注入的 RecipeDef 不算 `MilkCumDefOf` 缺失；`Languages/English/DefInjected/` 现存 21 个乳胶系 XML 保持现状。
+- 交接规范要求的输出格式：每条含 `文件:行号 | 严重度 | 证据 | 最优修复`；三分类为「真 bug / 风格问题 / 值得但非必需」；未发布阶段「旧档读不了」不算真 bug；仅缺进游戏目视的项转 `docs/QA_CHECKLIST.md`。
+
+## 十二、本次审阅的边界与未覆盖项（必须在报告中显式声明）
+
+- 未做游戏内实机运行，全部结论为静态审阅 + 编译/单测/资产校验层面。
+- 未逐行通读 643 个 .cs（约 10 万行量级）；深读集中在本轮改动面（X-Ray 2.0 光学/叠加层/纯计算/Def/XML）、权限三模块、Harmony 入口、构建配置、门控与异常处理抽样。
+- 未运行 `Scripts/PrePushCheck.ps1`（以等效逐项复核替代，并补了脚本不含的资产引用检查）。
+- 未逐一核对 `Defs/BodyPartDefs/`、`Defs/AnatomyNodeDefs/` 的 6+22 数量、`Integrations/` 11 模块内部 XML、`Languages/*/DefInjected/` 全量、`tools/*.py` 与 Blender 脚本正确性。
+- 未验证 CC-BY 署名落点、未验证 RJW 1.7 真实 API 兼容性（本机无 1.7 DLL）。
+- 未做的事：未修改任何源码/文档、未提交、未推送、未写全局 git 配置、未生成 .patch。
+- 编译副作用：`Versions/1.7/Assemblies/MilkCum.dll` 等三个程序集被本次编译重新生成（内容与本轮源码一致）；`Build/` 下产生中间产物。
+
+## 十三、相关链接（上下文出现的 URL，供报告「相关链接」章节取用）
+
+- Harmony 创意工坊页（About.xml modDependencies）：steam://url/CommunityFilePage/2009463077
+- Harmony 发布下载（About.xml downloadUrl）：https://github.com/pardeike/HarmonyRimWorld/releases/latest
+- RimJobWorld 源码（About.xml downloadUrl）：https://gitgud.io/Ed86/rjw
+- 说明：本次审阅未访问任何外部网络页面（除 dotnet 还原尝试），以上 URL 均为仓库 About.xml 内既有声明。

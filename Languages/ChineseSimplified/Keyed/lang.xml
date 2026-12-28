@@ -1493,5 +1493,40 @@
   <MilkCum.XRayMenuCleanWombOn>标记阴道清洗</MilkCum.XRayMenuCleanWombOn>
   <MilkCum.XRayMenuCleanWombOff>取消阴道清洗</MilkCum.XRayMenuCleanWombOff>
   <MilkCum.XRayMenuOpenWombWindow>打开月经子宫窗</MilkCum.XRayMenuOpenWombWindow>
+  <MilkCum.XRayBirthHistory>生育: 人{0} · 兽{1} · 卵{2}</MilkCum.XRayBirthHistory>
+  <MilkCum.XRayDevReloadBtn>重载 XRay</MilkCum.XRayDevReloadBtn>
+  <MilkCum.XRayDevReloadTip>Dev 模式：清空缓存并免重启热重载 Assets/XRayV2 与扩展 Def 索引</MilkCum.XRayDevReloadTip>
+  <MilkCum.XRayDevReloadDone>已热重载 X-Ray 2.0 资源与扩展索引</MilkCum.XRayDevReloadDone>
+  <MilkCum.XRayBreastViewFront>正面双乳总览</MilkCum.XRayBreastViewFront>
+  <MilkCum.XRayBreastBackToFront>← 返回双乳总览</MilkCum.XRayBreastBackToFront>
+  <MilkCum.XRayBreastClickToInspect>左键切入侧面剖面 · 右键操控</MilkCum.XRayBreastClickToInspect>
+  <MilkCum.XRayBreastSideSwitch>切换至 {0}</MilkCum.XRayBreastSideSwitch>
+  <MilkCum.XRayHotspotBladder>膀胱</MilkCum.XRayHotspotBladder>
+  <MilkCum.XRayHotspotWomb>子宫</MilkCum.XRayHotspotWomb>
+  <MilkCum.XRayHotspotRectum>直肠</MilkCum.XRayHotspotRectum>
+  <MilkCum.XRayHotspotSinus>浅层输乳窦（前奶库）</MilkCum.XRayHotspotSinus>
+  <MilkCum.XRayHotspotAlveoli>深层腺泡群（后奶储备）</MilkCum.XRayHotspotAlveoli>
+  <MilkCum.XRayHotspotDuct>输乳管束</MilkCum.XRayHotspotDuct>
+  <MilkCum.XRayTabHeadOral>头部/口腔</MilkCum.XRayTabHeadOral>
+  <MilkCum.XRayFilterColdCyan>冷青</MilkCum.XRayFilterColdCyan>
+  <MilkCum.XRayFilterBioScan>扫描</MilkCum.XRayFilterBioScan>
+  <MilkCum.XRayFilterWarmPink>暖粉</MilkCum.XRayFilterWarmPink>
+  <MilkCum.XRayFilterCycleTip>切换 X-Ray 滤镜：冷青医学 / 暗黑生物扫描 / 暖粉柔光解剖</MilkCum.XRayFilterCycleTip>
+  <MilkCum.XRayPelvicViewFuta>⚥ 双性合体</MilkCum.XRayPelvicViewFuta>
+  <MilkCum.XRayBreastPairN>第{0}对</MilkCum.XRayBreastPairN>
+  <MilkCum.XRayHotspotOral>口腔</MilkCum.XRayHotspotOral>
+  <MilkCum.XRayHotspotPharynx>咽喉</MilkCum.XRayHotspotPharynx>
+  <MilkCum.XRayHotspotAirway>气管/食道</MilkCum.XRayHotspotAirway>
+  <MilkCum.XRayHeadNoAsset>未找到 Head/Head_Side.png 资产</MilkCum.XRayHeadNoAsset>
+  <MilkCum.XRayMouthBlocked>口部封堵</MilkCum.XRayMouthBlocked>
+  <MilkCum.XRayNonHumanFallback>当前物种无专属解剖底图，已回退为简洁腔室仪表视图</MilkCum.XRayNonHumanFallback>
+  <MilkCum.NhtSwitchToVanilla>切回原版</MilkCum.NhtSwitchToVanilla>
+  <MilkCum.NhtSwitchToAtlas>切到图谱</MilkCum.NhtSwitchToAtlas>
+  <MilkCum.NhtSwitchTip>一键切换 Nice Health Tab 原版纸娃娃（兼容次模组）与乳井全身医学图谱总览</MilkCum.NhtSwitchTip>
+  <MilkCum.XRayTabBladder>膀胱</MilkCum.XRayTabBladder>
+  <MilkCum.XRayTabUterus>子宫阴道</MilkCum.XRayTabUterus>
+  <MilkCum.XRayTabPenis>阴茎前列腺</MilkCum.XRayTabPenis>
+  <MilkCum.XRayTabRectum>直肠肛门</MilkCum.XRayTabRectum>
+  <MilkCum.XRayTabStomach>胃</MilkCum.XRayTabStomach>
 </LanguageData>
 

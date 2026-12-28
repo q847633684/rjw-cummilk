@@ -174,11 +174,11 @@ static class NiceHealthTabDollOverlay
         }
     }
 
-    static bool SuppressNhtRjwPanel_Prefix() => false;
+    static bool SuppressNhtRjwPanel_Prefix() => !MilkCumSettings.nhtUseAtlasOverview;
 
     static bool SuppressStrayAnusPart_Prefix(object[] __args)
     {
-        if (!HasNhtGenitalia || __args == null) return true;
+        if (!MilkCumSettings.nhtUseAtlasOverview || !HasNhtGenitalia || __args == null) return true;
         for (int i = 0; i < __args.Length; i++)
         {
             if (__args[i] is Def d && d.defName != null
@@ -580,22 +580,47 @@ static class NiceHealthTabDollOverlay
             try
             {
                 Text.Font = GameFont.Tiny;
-                // 仅在激活左键部位筛选时于左上角显示清除钮（不再放冗余「操控▾」按钮）
+
+                // 一键切换钮：右上角「切回原版 / 切到图谱」（兼容 NHT 与所有 NHT 次模组）
+                string swLbl = MilkCumSettings.nhtUseAtlasOverview
+                    ? "MilkCum.NhtSwitchToVanilla".Translate().ToString()
+                    : "MilkCum.NhtSwitchToAtlas".Translate().ToString();
+                float swW = Mathf.Clamp(Text.CalcSize(swLbl).x + 12f, 58f, Mathf.Min(110f, dollRect.width * 0.45f));
+                Rect swRect = new(dollRect.xMax - swW - 4f, dollRect.y + 4f, swW, 20f);
+
+                if (MilkCumSettings.nhtUseAtlasOverview)
+                {
+                    DrawFullBodyAtlasViewport(dollRect, pawn, swRect);
+                }
+
+                // 仅在激活左键部位筛选时于左上角显示清除钮
                 if (_pinnedFilterPawnId == pawn.thingIDNumber && _pinnedFilterPart != null)
                 {
                     string fLbl = $"× {_pinnedFilterPart.LabelCap}";
-                    float fw = Mathf.Clamp(Text.CalcSize(fLbl).x + 10f, 44f, dollRect.width * 0.55f);
-                    if (UiFlowLayout.DrawButton(new Rect(dollRect.x + 6f, dollRect.y + 42f, fw, 19f), fLbl, UiBtnTone.Active))
+                    float fw = Mathf.Clamp(Text.CalcSize(fLbl).x + 10f, 44f, dollRect.width * 0.50f);
+                    if (UiFlowLayout.DrawButton(new Rect(dollRect.x + 6f, dollRect.y + 4f, fw, 19f), fLbl, UiBtnTone.Active))
                         _pinnedFilterPart = null;
                 }
 
-                // 右下角：接管原 NHT-RJW-Genitalia 右侧面板槽位（正向双乳 + 骨盆三腔室，左键直开全窗，右键操控）
-                float thumbSz = 44f;
-                float tx = dollRect.xMax - thumbSz - 4f;
-                Rect mamThumb = new(tx, dollRect.yMax - thumbSz * 2f - 10f, thumbSz, thumbSz);
-                Rect pelThumb = new(tx, dollRect.yMax - thumbSz - 4f, thumbSz, thumbSz);
-                DrawDirectXRayButton(mamThumb, pawn, isPelvic: false);
-                DrawDirectXRayButton(pelThumb, pawn, isPelvic: true);
+                // 绘制一键切换按钮在最顶层，确保任何模式下都可立即切换
+                TooltipHandler.TipRegion(swRect, "MilkCum.NhtSwitchTip".Translate());
+                if (UiFlowLayout.DrawButton(swRect, swLbl, MilkCumSettings.nhtUseAtlasOverview ? UiBtnTone.Active : UiBtnTone.Base))
+                {
+                    MilkCumSettings.nhtUseAtlasOverview = !MilkCumSettings.nhtUseAtlasOverview;
+                    LoadedModManager.GetMod<MilkCumMod>()?.WriteSettings();
+                    SoundDefOf.Click.PlayOneShotOnCamera();
+                }
+
+                if (!MilkCumSettings.nhtUseAtlasOverview)
+                {
+                    // 原版 NHT 模式下保留右下角两个直达缩略按钮，不影响原版纸娃娃及次模组面板
+                    float thumbSz = 42f;
+                    float tx = dollRect.xMax - thumbSz - 4f;
+                    Rect mamThumb = new(tx, dollRect.yMax - thumbSz * 2f - 10f, thumbSz, thumbSz);
+                    Rect pelThumb = new(tx, dollRect.yMax - thumbSz - 4f, thumbSz, thumbSz);
+                    DrawDirectXRayButton(mamThumb, pawn, isPelvic: false);
+                    DrawDirectXRayButton(pelThumb, pawn, isPelvic: true);
+                }
 
                 // 左下角太极微章（仅激活双修/兄妹契约时显示）
                 DrawTaijiMedallionIfRelevant(new Rect(dollRect.x + 6f, dollRect.yMax - 40f, 32f, 32f), pawn);
@@ -610,6 +635,113 @@ static class NiceHealthTabDollOverlay
         catch (Exception ex)
         {
             Log.WarningOnce($"[MilkCum] NHT DrawOverlay hook error: {ex.Message}", 0x4E485432);
+        }
+    }
+
+    static void DrawFullBodyAtlasViewport(Rect dollRect, Pawn pawn, Rect toggleRect)
+    {
+        bool hasV = false;
+        bool hasP = false;
+        try { hasV = Genital_Helper.has_vagina(pawn); hasP = Genital_Helper.has_penis_fertile(pawn) || Genital_Helper.has_penis_infertile(pawn); } catch { }
+        bool isFuta = hasV && hasP;
+        bool isMale = !hasV && (hasP || pawn.gender == Gender.Male);
+
+        Texture2D bodyTex = XRayV2Renderer.GetFullBodyTexture(isMale, isFuta);
+        if (bodyTex == null) return;
+
+        UiFlowLayout.DrawBox(dollRect, AnatomyXRayTextures.ColCardBg, new Color(0.24f, 0.34f, 0.44f, 0.90f));
+        Rect imgArea = dollRect.ContractedBy(4f);
+        float texAspect = (float)bodyTex.width / Mathf.Max(1f, bodyTex.height);
+        float areaAspect = imgArea.width / Mathf.Max(1f, imgArea.height);
+        Rect drawRect;
+        if (areaAspect > texAspect)
+        {
+            float dw = imgArea.height * texAspect;
+            drawRect = new Rect(imgArea.center.x - dw * 0.5f, imgArea.y, dw, imgArea.height);
+        }
+        else
+        {
+            float dh = imgArea.width / texAspect;
+            drawRect = new Rect(imgArea.x, imgArea.center.y - dh * 0.5f, imgArea.width, dh);
+        }
+        GUI.color = Color.white;
+        GUI.DrawTexture(drawRect, bodyTex, ScaleMode.StretchToFill);
+
+        // 乳井专属详图热区（左键打开对应单器官高精小窗，右键快捷菜单）
+        DrawAtlasOrganDot(drawRect, 0.50f, 0.175f, new Color(0.96f, 0.45f, 0.72f, 0.92f), "MilkCum.XRayTabHeadOral".Translate(), pawn, AnatomyXRayTab.HeadOral, UnifiedBodyPort.Head);
+        if (!isMale || isFuta)
+        {
+            DrawAtlasOrganDot(drawRect, 0.42f, 0.315f, new Color(0.96f, 0.62f, 0.12f, 0.92f), "MilkCum.XRayTabMammary".Translate(), pawn, AnatomyXRayTab.Mammary, UnifiedBodyPort.LeftBreast);
+            DrawAtlasOrganDot(drawRect, 0.58f, 0.315f, new Color(0.96f, 0.62f, 0.12f, 0.92f), "MilkCum.XRayTabMammary".Translate(), pawn, AnatomyXRayTab.Mammary, UnifiedBodyPort.RightBreast);
+        }
+        DrawAtlasOrganDot(drawRect, 0.54f, 0.390f, new Color(0.92f, 0.76f, 0.34f, 0.92f), "MilkCum.XRayTabStomach".Translate(), pawn, AnatomyXRayTab.Stomach, UnifiedBodyPort.None);
+        DrawAtlasOrganDot(drawRect, 0.50f, 0.505f, new Color(0.92f, 0.72f, 0.12f, 0.92f), "MilkCum.XRayTabBladder".Translate(), pawn, AnatomyXRayTab.Bladder, UnifiedBodyPort.Urethra);
+        if (hasV || isFuta)
+            DrawAtlasOrganDot(drawRect, 0.50f, 0.462f, new Color(0.98f, 0.45f, 0.52f, 0.92f), "MilkCum.XRayTabUterus".Translate(), pawn, AnatomyXRayTab.UterusVagina, UnifiedBodyPort.Genitals);
+        if (hasP || isMale || isFuta)
+            DrawAtlasOrganDot(drawRect, 0.56f, 0.515f, new Color(0.76f, 0.52f, 0.98f, 0.92f), "MilkCum.XRayTabPenis".Translate(), pawn, AnatomyXRayTab.PenisProstate, UnifiedBodyPort.Genitals);
+        DrawAtlasOrganDot(drawRect, 0.44f, 0.480f, new Color(0.98f, 0.46f, 0.12f, 0.92f), "MilkCum.XRayTabRectum".Translate(), pawn, AnatomyXRayTab.Rectum, UnifiedBodyPort.Anus);
+
+        // 原版身体部位筛选热区（左键直接过滤右侧健康栏）
+        DrawAtlasVanillaDot(drawRect, 0.50f, 0.090f, "Brain", pawn);
+        DrawAtlasVanillaDot(drawRect, 0.53f, 0.290f, "Heart", pawn);
+        DrawAtlasVanillaDot(drawRect, 0.45f, 0.270f, "Lung", pawn);
+        DrawAtlasVanillaDot(drawRect, 0.46f, 0.375f, "Liver", pawn);
+        DrawAtlasVanillaDot(drawRect, 0.72f, 0.380f, "Arm", pawn);
+        DrawAtlasVanillaDot(drawRect, 0.42f, 0.740f, "Leg", pawn);
+    }
+
+    static void DrawAtlasOrganDot(Rect imgRect, float u, float v, Color col, string tip, Pawn pawn, AnatomyXRayTab tab, UnifiedBodyPort port)
+    {
+        Rect dot = new(imgRect.x + imgRect.width * u - 5.5f, imgRect.y + imgRect.height * v - 5.5f, 11f, 11f);
+        Widgets.DrawBoxSolid(dot, col);
+        Widgets.DrawBox(dot, 1);
+        if (!Mouse.IsOver(dot)) return;
+        Widgets.DrawHighlight(dot);
+        TooltipHandler.TipRegion(dot, tip);
+        Event e = Event.current;
+        if (e != null && e.type == EventType.MouseDown)
+        {
+            if (e.button == 0)
+            {
+                e.Use();
+                Window_AnatomyXRay.Open(pawn, tab);
+                SoundDefOf.Click.PlayOneShotOnCamera();
+            }
+            else if (e.button == 1 && port != UnifiedBodyPort.None)
+            {
+                e.Use();
+                NiceHealthTabQuickMenu.OpenForPort(pawn, port);
+            }
+        }
+    }
+
+    static void DrawAtlasVanillaDot(Rect imgRect, float u, float v, string partDefName, Pawn pawn)
+    {
+        BodyPartRecord bpr = null;
+        var parts = pawn?.RaceProps?.body?.AllParts;
+        if (parts != null)
+        {
+            for (int i = 0; i < parts.Count; i++)
+            {
+                if (parts[i]?.def?.defName == partDefName) { bpr = parts[i]; break; }
+            }
+        }
+        if (bpr == null) return;
+        Rect dot = new(imgRect.x + imgRect.width * u - 4.5f, imgRect.y + imgRect.height * v - 4.5f, 9f, 9f);
+        bool pinned = _pinnedFilterPawnId == pawn.thingIDNumber && _pinnedFilterPart == bpr;
+        Widgets.DrawBoxSolid(dot, pinned ? Color.white : new Color(0.22f, 0.74f, 0.98f, 0.88f));
+        Widgets.DrawBox(dot, 1);
+        if (!Mouse.IsOver(dot)) return;
+        Widgets.DrawHighlight(dot);
+        TooltipHandler.TipRegion(dot, bpr.LabelCap);
+        Event e = Event.current;
+        if (e != null && e.type == EventType.MouseDown && e.button == 0)
+        {
+            e.Use();
+            if (pinned) _pinnedFilterPart = null;
+            else { _pinnedFilterPart = bpr; _pinnedFilterPawnId = pawn.thingIDNumber; }
+            SoundDefOf.Click.PlayOneShotOnCamera();
         }
     }
 

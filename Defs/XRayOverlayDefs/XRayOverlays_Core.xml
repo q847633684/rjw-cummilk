@@ -6,36 +6,47 @@
 
         可用 slot 枚举：
           PelvisBase | WombFetus | WombOvum | WombDevice | WombParasite
-          BladderDevice | RectumDevice | MammaryDetail | DollOuter | DollOrgan
+          BladderDevice | RectumDevice | MammaryDetail | MammaryFront | HeadOral
+          DollOuter | DollOrgan
 
-        示例（自定义种族胎儿覆盖默认人类孕期底图）：
+        示例（专用双胞胎 3D 构图 + 腔室 Mask 裁切 + 轻动画）：
         <MilkCum.Milk.Defs.XRayOverlayDef ParentName="MilkCum_XRayOverlayBase">
-            <defName>MyRace_CustomFetus</defName>
+            <defName>MyRace_TwinsFetus</defName>
             <slot>WombFetus</slot>
             <sexFilter>FemaleOnly</sexFilter>
             <raceDefNames>
                 <li>MyRace_ThingDef</li>
             </raceDefNames>
             <excludeEggPregnancy>true</excludeEggPregnancy>
-            <minProgress>0.01</minProgress>
+            <minMultiCount>2</minMultiCount>
+            <maxMultiCount>2</maxMultiCount>
+            <minProgress>0.10</minProgress>
             <maxProgress>1.0</maxProgress>
-            <assetRelPath>MyRace/Fetus_Overlay.png</assetRelPath>
+            <assetRelPath>MyRace/Fetus_Twins.png</assetRelPath>
+            <clipToChamberMask>true</clipToChamberMask>
+            <frameCount>6</frameCount>
+            <fps>4</fps>
             <uvX>0.515</uvX>
             <uvY>0.450</uvY>
-            <uvW>0.18</uvW>
-            <uvH>0.18</uvH>
+            <uvW>0.22</uvW>
+            <uvH>0.22</uvH>
             <scaleWithProgress>true</scaleWithProgress>
-            <minScale>0.35</minScale>
+            <minScale>0.45</minScale>
             <maxScale>1.05</maxScale>
-            <repeatForMultiCount>true</repeatForMultiCount>
             <replaceSlotDefault>true</replaceSlotDefault>
-            <sidebarBadge>MyRace Fetus</sidebarBadge>
+            <sidebarBadge>MyRace Twins</sidebarBadge>
         </MilkCum.Milk.Defs.XRayOverlayDef>
+        可选 buildingDefNames 字段用于仅在使用/连接指定建筑时显示外接管路或光效。
     -->
     <MilkCum.Milk.Defs.XRayOverlayDef Name="MilkCum_XRayOverlayBase" Abstract="True">
         <sexFilter>Any</sexFilter>
         <minProgress>-1</minProgress>
         <maxProgress>2</maxProgress>
+        <minMultiCount>0</minMultiCount>
+        <maxMultiCount>0</maxMultiCount>
+        <clipToChamberMask>false</clipToChamberMask>
+        <frameCount>1</frameCount>
+        <fps>6</fps>
         <uvX>0.50</uvX>
         <uvY>0.45</uvY>
         <uvW>0.22</uvW>

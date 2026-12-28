@@ -1493,5 +1493,40 @@
   <MilkCum.XRayMenuCleanWombOn>Mark vaginal cleaning</MilkCum.XRayMenuCleanWombOn>
   <MilkCum.XRayMenuCleanWombOff>Cancel vaginal cleaning</MilkCum.XRayMenuCleanWombOff>
   <MilkCum.XRayMenuOpenWombWindow>Open menstruation womb window</MilkCum.XRayMenuOpenWombWindow>
+  <MilkCum.XRayBirthHistory>Births: H {0} · A {1} · E {2}</MilkCum.XRayBirthHistory>
+  <MilkCum.XRayDevReloadBtn>Reload XRay</MilkCum.XRayDevReloadBtn>
+  <MilkCum.XRayDevReloadTip>Dev mode: clear caches and hot-reload Assets/XRayV2 plus overlay/tool indexes without restarting</MilkCum.XRayDevReloadTip>
+  <MilkCum.XRayDevReloadDone>Hot-reloaded X-Ray 2.0 assets and extension indexes</MilkCum.XRayDevReloadDone>
+  <MilkCum.XRayBreastViewFront>Front Dual-Breast Overview</MilkCum.XRayBreastViewFront>
+  <MilkCum.XRayBreastBackToFront>← Back to Overview</MilkCum.XRayBreastBackToFront>
+  <MilkCum.XRayBreastClickToInspect>Click breast for side cutaway · Right-click to control</MilkCum.XRayBreastClickToInspect>
+  <MilkCum.XRayBreastSideSwitch>Switch to {0}</MilkCum.XRayBreastSideSwitch>
+  <MilkCum.XRayHotspotBladder>Bladder</MilkCum.XRayHotspotBladder>
+  <MilkCum.XRayHotspotWomb>Uterus</MilkCum.XRayHotspotWomb>
+  <MilkCum.XRayHotspotRectum>Rectum</MilkCum.XRayHotspotRectum>
+  <MilkCum.XRayHotspotSinus>Lactiferous Sinus (foremilk)</MilkCum.XRayHotspotSinus>
+  <MilkCum.XRayHotspotAlveoli>Alveolar Lobules (hindmilk)</MilkCum.XRayHotspotAlveoli>
+  <MilkCum.XRayHotspotDuct>Lactiferous Ducts</MilkCum.XRayHotspotDuct>
+  <MilkCum.XRayTabHeadOral>Head / Oral</MilkCum.XRayTabHeadOral>
+  <MilkCum.XRayFilterColdCyan>Cyan</MilkCum.XRayFilterColdCyan>
+  <MilkCum.XRayFilterBioScan>Scan</MilkCum.XRayFilterBioScan>
+  <MilkCum.XRayFilterWarmPink>Warm</MilkCum.XRayFilterWarmPink>
+  <MilkCum.XRayFilterCycleTip>Cycle X-Ray filter: Cold Cyan Medical / Dark Bio-Scan / Warm Pink Soft</MilkCum.XRayFilterCycleTip>
+  <MilkCum.XRayPelvicViewFuta>⚥ Futa</MilkCum.XRayPelvicViewFuta>
+  <MilkCum.XRayBreastPairN>Pair {0}</MilkCum.XRayBreastPairN>
+  <MilkCum.XRayHotspotOral>Oral Cavity</MilkCum.XRayHotspotOral>
+  <MilkCum.XRayHotspotPharynx>Pharynx</MilkCum.XRayHotspotPharynx>
+  <MilkCum.XRayHotspotAirway>Airway / Esophagus</MilkCum.XRayHotspotAirway>
+  <MilkCum.XRayHeadNoAsset>Head/Head_Side.png asset not found</MilkCum.XRayHeadNoAsset>
+  <MilkCum.XRayMouthBlocked>Mouth blocked</MilkCum.XRayMouthBlocked>
+  <MilkCum.XRayNonHumanFallback>No custom anatomical asset for this species; showing compact chamber meters</MilkCum.XRayNonHumanFallback>
+  <MilkCum.NhtSwitchToVanilla>Vanilla NHT</MilkCum.NhtSwitchToVanilla>
+  <MilkCum.NhtSwitchToAtlas>Atlas View</MilkCum.NhtSwitchToAtlas>
+  <MilkCum.NhtSwitchTip>Toggle between vanilla Nice Health Tab doll (compatible with NHT sub-mods) and the MilkCum full-body medical atlas</MilkCum.NhtSwitchTip>
+  <MilkCum.XRayTabBladder>Bladder</MilkCum.XRayTabBladder>
+  <MilkCum.XRayTabUterus>Uterus / Vagina</MilkCum.XRayTabUterus>
+  <MilkCum.XRayTabPenis>Penis / Prostate</MilkCum.XRayTabPenis>
+  <MilkCum.XRayTabRectum>Rectum / Anus</MilkCum.XRayTabRectum>
+  <MilkCum.XRayTabStomach>Stomach</MilkCum.XRayTabStomach>
 </LanguageData>
 

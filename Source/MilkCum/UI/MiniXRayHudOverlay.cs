@@ -79,7 +79,7 @@ public static class MiniXRayHudOverlay
             inTube = true;
         }
 
-        if (pawn == null) return;
+        if (pawn == null || !pawn.IsAdult()) return;
         if (!ResolveActiveBadge(pawn, inTube, out string badgeKey, out AnatomyXRayTab defaultTab))
             return;
 

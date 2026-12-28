@@ -175,6 +175,9 @@ public static class MenstruationCompat
         public float FertilityChance;
         public bool DoCleanWomb;
         public List<string> CumsInfoLines;
+        public int BirthHumanCount;
+        public int BirthAnimalCount;
+        public int BirthEggCount;
     }
 
     static void EnsureVisualProps()
@@ -325,6 +328,12 @@ public static class MenstruationCompat
 
             snap.IsBleeding = string.Equals(snap.StageName, "Bleeding", StringComparison.OrdinalIgnoreCase);
             snap.IsOvulating = string.Equals(snap.StageName, "Ovulatory", StringComparison.OrdinalIgnoreCase) || snap.EggStack > 0;
+            if (pawn.records != null)
+            {
+                try { snap.BirthHumanCount = Mathf.RoundToInt(pawn.records.GetValue(rjw.xxx.CountOfBirthHuman)); } catch { }
+                try { snap.BirthAnimalCount = Mathf.RoundToInt(pawn.records.GetValue(rjw.xxx.CountOfBirthAnimal)); } catch { }
+                try { snap.BirthEggCount = Mathf.RoundToInt(pawn.records.GetValue(rjw.xxx.CountOfBirthEgg)); } catch { }
+            }
         }
         catch (Exception ex)
         {

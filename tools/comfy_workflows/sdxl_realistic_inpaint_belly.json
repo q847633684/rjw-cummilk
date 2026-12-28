@@ -1,0 +1,116 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "sd_xl_base_1.0.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "photorealistic clinical studio photograph, natural adult female rounded distended abdomen skin, smooth realistic human skin texture matching surrounding torso, soft natural frontal studio lighting, subtle shadow under rounded lower belly curve, pure solid white background outside body",
+      "clip": ["1", 1]
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "anime, cartoon, illustration, drawing, painting, lineart, 3d render, plastic, glossy, wet skin, skeleton, bones, organs, text, labels, watermark, blurry, seams, clothing wrinkle artifacts, dark background",
+      "clip": ["1", 1]
+    }
+  },
+  "7": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "{{UPLOAD_BASE}}"
+    }
+  },
+  "8": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "{{UPLOAD_MASK}}"
+    }
+  },
+  "9": {
+    "class_type": "ImageToMask",
+    "inputs": {
+      "image": ["8", 0],
+      "channel": "red"
+    }
+  },
+  "20": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "{{UPLOAD_CN}}"
+    }
+  },
+  "10": {
+    "class_type": "ControlNetLoader",
+    "inputs": {
+      "control_net_name": "controlnet-union-sdxl-1.0-promax.safetensors"
+    }
+  },
+  "11": {
+    "class_type": "SetUnionControlNetType",
+    "inputs": {
+      "control_net": ["10", 0],
+      "type": "tile"
+    }
+  },
+  "12": {
+    "class_type": "ControlNetApplyAdvanced",
+    "inputs": {
+      "positive": ["5", 0],
+      "negative": ["6", 0],
+      "control_net": ["11", 0],
+      "image": ["20", 0],
+      "strength": 0.65,
+      "start_percent": 0.0,
+      "end_percent": 0.78,
+      "vae": ["1", 2]
+    }
+  },
+  "13": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": ["7", 0],
+      "vae": ["1", 2]
+    }
+  },
+  "14": {
+    "class_type": "SetLatentNoiseMask",
+    "inputs": {
+      "samples": ["13", 0],
+      "mask": ["9", 0]
+    }
+  },
+  "15": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": ["1", 0],
+      "seed": 901,
+      "steps": 26,
+      "cfg": 6.5,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "positive": ["12", 0],
+      "negative": ["12", 1],
+      "latent_image": ["14", 0],
+      "denoise": 0.56
+    }
+  },
+  "16": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": ["15", 0],
+      "vae": ["1", 2]
+    }
+  },
+  "17": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": ["16", 0],
+      "filename_prefix": "xrayv2_real_belly"
+    }
+  }
+}

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <!-- X-Ray 2.0 Blender 3D 产出的标准透明贴片与 6 帧轻动画（零外部 Mod 硬引用）。 -->
+    <MilkCum.Milk.Defs.XRayOverlayDef ParentName="MilkCum_XRayOverlayBase">
+        <defName>MilkCum_XRayOverlay_TwinsFetus3D</defName>
+        <slot>WombFetus</slot>
+        <sexFilter>FemaleOnly</sexFilter>
+        <excludeEggPregnancy>true</excludeEggPregnancy>
+        <minMultiCount>2</minMultiCount>
+        <maxMultiCount>2</maxMultiCount>
+        <minProgress>0.08</minProgress>
+        <maxProgress>1.0</maxProgress>
+        <assetRelPath>XRayV2/Overlays/Fetus_Twins.png</assetRelPath>
+        <clipToChamberMask>true</clipToChamberMask>
+        <anchorToClipMask>true</anchorToClipMask>
+        <uvX>0.50</uvX>
+        <uvY>0.44</uvY>
+        <uvW>0.26</uvW>
+        <uvH>0.26</uvH>
+        <scaleWithProgress>true</scaleWithProgress>
+        <minScale>0.62</minScale>
+        <maxScale>0.94</maxScale>
+        <replaceSlotDefault>true</replaceSlotDefault>
+        <layerOrder>20</layerOrder>
+        <priority>10</priority>
+        <sidebarBadge>Twins</sidebarBadge>
+    </MilkCum.Milk.Defs.XRayOverlayDef>
+
+    <MilkCum.Milk.Defs.XRayOverlayDef ParentName="MilkCum_XRayOverlayBase">
+        <defName>MilkCum_XRayOverlay_InsectEggAnim</defName>
+        <slot>WombFetus</slot>
+        <sexFilter>FemaleOnly</sexFilter>
+        <onlyEggPregnancy>true</onlyEggPregnancy>
+        <assetRelPath>XRayV2/Overlays/Insect_Egg.png</assetRelPath>
+        <clipToChamberMask>true</clipToChamberMask>
+        <anchorToClipMask>true</anchorToClipMask>
+        <frameCount>6</frameCount>
+        <fps>4</fps>
+        <uvX>0.50</uvX>
+        <uvY>0.43</uvY>
+        <uvW>0.22</uvW>
+        <uvH>0.22</uvH>
+        <scaleWithProgress>true</scaleWithProgress>
+        <minScale>0.68</minScale>
+        <maxScale>0.86</maxScale>
+        <replaceSlotDefault>true</replaceSlotDefault>
+        <layerOrder>25</layerOrder>
+        <priority>15</priority>
+        <sidebarBadge>Egg Cluster</sidebarBadge>
+    </MilkCum.Milk.Defs.XRayOverlayDef>
+
+    <MilkCum.Milk.Defs.XRayOverlayDef ParentName="MilkCum_XRayOverlayBase">
+        <defName>MilkCum_XRayOverlay_IUD3D</defName>
+        <slot>WombDevice</slot>
+        <sexFilter>FemaleOnly</sexFilter>
+        <requiredHediffDefNames>
+            <li>*IUD*</li>
+        </requiredHediffDefNames>
+        <assetRelPath>XRayV2/Overlays/IUD.png</assetRelPath>
+        <clipToChamberMask>true</clipToChamberMask>
+        <anchorToClipMask>true</anchorToClipMask>
+        <uvX>0.50</uvX>
+        <uvY>0.44</uvY>
+        <uvW>0.12</uvW>
+        <uvH>0.14</uvH>
+        <scaleWithProgress>true</scaleWithProgress>
+        <minScale>0.55</minScale>
+        <maxScale>0.70</maxScale>
+        <layerOrder>30</layerOrder>
+    </MilkCum.Milk.Defs.XRayOverlayDef>
+
+    <MilkCum.Milk.Defs.XRayOverlayDef ParentName="MilkCum_XRayOverlayBase">
+        <defName>MilkCum_XRayOverlay_OralGag3D</defName>
+        <slot>HeadOral</slot>
+        <sexFilter>Any</sexFilter>
+        <minProgress>0.5</minProgress>
+        <maxProgress>2.0</maxProgress>
+        <assetRelPath>XRayV2/Overlays/Oral_Gag.png</assetRelPath>
+        <uvX>0.36</uvX>
+        <uvY>0.64</uvY>
+        <uvW>0.22</uvW>
+        <uvH>0.22</uvH>
+        <layerOrder>20</layerOrder>
+    </MilkCum.Milk.Defs.XRayOverlayDef>
+</Defs>

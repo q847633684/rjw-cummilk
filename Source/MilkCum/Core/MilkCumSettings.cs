@@ -173,6 +173,9 @@ internal partial class MilkCumSettings : ModSettings
     public static bool enableLetdownReflex = true;
     public static bool enableBioTaijiResonance = true;
     public static bool enableMiniXRayHud = true;
+    public static XRayColorFilterPreset xrayColorFilter = XRayColorFilterPreset.ColdCyanMedical;
+    /// <summary>Nice Health Tab 中默认显示乳井全身医学总览图（可一键切换回原版 NHT 纸娃娃以兼容其他次模组）。</summary>
+    public static bool nhtUseAtlasOverview = true;
     /// <summary>喷乳反射衰减率 λ（每分钟）；R_new = R × exp(-λ×Δt)。</summary>
     public static float letdownReflexDecayLambda = 0.03f;
     /// <summary>挤奶/吸奶时 R 的增量 ΔR，Clamp 后 R≤1。</summary>
@@ -349,6 +352,8 @@ internal partial class MilkCumSettings : ModSettings
         Scribe_Values.Look(ref enableLetdownReflex, "MilkCum.EnableLetdownReflex", true);
         Scribe_Values.Look(ref enableBioTaijiResonance, "MilkCum.EnableBioTaijiResonance", true);
         Scribe_Values.Look(ref enableMiniXRayHud, "MilkCum.EnableMiniXRayHud", true);
+        Scribe_Values.Look(ref xrayColorFilter, "MilkCum.XRayColorFilter", XRayColorFilterPreset.ColdCyanMedical);
+        Scribe_Values.Look(ref nhtUseAtlasOverview, "nhtUseAtlasOverview", true);
         Scribe_Values.Look(ref letdownReflexDecayLambda, "MilkCum.LetdownReflexDecayLambda", 0.03f);
         Scribe_Values.Look(ref letdownReflexStimulusDeltaR, "MilkCum.LetdownReflexStimulusDeltaR", 0.45f);
         Scribe_Values.Look(ref letdownReflexMin, "MilkCum.LetdownReflexMin", 0.25f);

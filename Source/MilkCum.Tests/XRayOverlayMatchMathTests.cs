@@ -108,4 +108,69 @@ public class XRayOverlayMatchMathTests
         Assert.True(lMid > oMid);
         Assert.Equal(1f, lEnd, 4);
     }
+
+    [Fact]
+    public void MatchesMultiCount_HandlesOpenAndBoundedRanges()
+    {
+        Assert.True(XRayOverlayMatchMath.MatchesMultiCount(1, 0, 0));
+        Assert.True(XRayOverlayMatchMath.MatchesMultiCount(5, 0, 0));
+        Assert.False(XRayOverlayMatchMath.MatchesMultiCount(1, 2, 2));
+        Assert.True(XRayOverlayMatchMath.MatchesMultiCount(2, 2, 2));
+        Assert.False(XRayOverlayMatchMath.MatchesMultiCount(3, 2, 2));
+        Assert.True(XRayOverlayMatchMath.MatchesMultiCount(4, 3, 0));
+    }
+
+    [Fact]
+    public void ComputeAnimFrameIndex_LoopsAndPingPongs()
+    {
+        Assert.Equal(0, XRayOverlayMatchMath.ComputeAnimFrameIndex(1, 6f, 1.5f));
+        Assert.Equal(0, XRayOverlayMatchMath.ComputeAnimFrameIndex(6, 0f, 1.5f));
+        Assert.Equal(2, XRayOverlayMatchMath.ComputeAnimFrameIndex(6, 4f, 0.55f, pingPong: false));
+        Assert.Equal(1, XRayOverlayMatchMath.ComputeAnimFrameIndex(6, 4f, 1.76f, pingPong: false));
+
+        // 4-frame ping-pong sequence: 0,1,2,3,2,1,0,...
+        Assert.Equal(0, XRayOverlayMatchMath.ComputeAnimFrameIndex(4, 1f, 0.0f, pingPong: true));
+        Assert.Equal(3, XRayOverlayMatchMath.ComputeAnimFrameIndex(4, 1f, 3.0f, pingPong: true));
+        Assert.Equal(2, XRayOverlayMatchMath.ComputeAnimFrameIndex(4, 1f, 4.0f, pingPong: true));
+        Assert.Equal(1, XRayOverlayMatchMath.ComputeAnimFrameIndex(4, 1f, 5.0f, pingPong: true));
+        Assert.Equal(0, XRayOverlayMatchMath.ComputeAnimFrameIndex(4, 1f, 6.0f, pingPong: true));
+    }
+
+    [Fact]
+    public void ComputeSpecificityScore_IncludesBuildingAndMultiBounds()
+    {
+        int baseScore = XRayOverlayMatchMath.ComputeSpecificityScore(false, false, false, false, false, false, 0);
+        int multiScore = XRayOverlayMatchMath.ComputeSpecificityScore(false, false, false, false, false, true, 0);
+        int buildScore = XRayOverlayMatchMath.ComputeSpecificityScore(false, false, false, false, true, false, 0);
+        Assert.True(buildScore > multiScore);
+        Assert.True(multiScore > baseScore);
+    }
+
+    [Fact]
+    public void ComputeClipAnchoredPlacement_CentersAndFitsExpandedWomb3()
+    {
+        // F_Womb3 expanded cavity shifted left/up relative to F_Base
+        XRayOverlayMatchMath.ComputeClipAnchoredPlacement(
+            0.23f, 0.17f, 0.57f, 0.47f, scale: 0.90f, offsetU: 0f, offsetV: 0f,
+            out float cu, out float cv, out float uw, out float uh);
+
+        Assert.Equal(0.40f, cu, 3);
+        Assert.Equal(0.32f, cv, 3);
+        Assert.InRange(uw, 0.25f, 0.36f);
+        Assert.InRange(uh, 0.25f, 0.32f);
+    }
+
+    [Fact]
+    public void ComputeClipAnchoredPlacement_CentersAndConstrainsCompressedAll3()
+    {
+        // F_All3 narrower compressed uterus cavity
+        XRayOverlayMatchMath.ComputeClipAnchoredPlacement(
+            0.38f, 0.17f, 0.60f, 0.49f, scale: 0.85f, offsetU: 0f, offsetV: 0f,
+            out float cu, out float cv, out float uw, out float uh);
+
+        Assert.Equal(0.49f, cu, 3);
+        Assert.Equal(0.33f, cv, 3);
+        Assert.InRange(uw, 0.16f, 0.231f);
+        Assert.InRange(uh, 0.18f, 0.336f);
+    }
 }

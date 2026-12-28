@@ -21,46 +21,43 @@
 - [ ] **16.20 [P2] X 光阴道性交插入/拔出双层拆层穿模** — 当前已恢复静态一体图 `XRay_Pelvis_Female_SexVaginal_Cutout.png`（零黑洞零穿模）。未来如需插入动画，改用专业分层重绘或逐帧序列图。
 - [ ] **16.22 [P2] X-Ray 剩余未生成状态图与外部体液/设备贴图** — 见下方「二、X-Ray 主图缺失」「三、X-Ray Overlays 覆盖贴图缺失」「四、月经系统全功能动图与可视化对齐清单」。
 
-## 二、X-Ray 主图缺失（高优先级，4 项）
+## 二、X-Ray 主图缺失（待精细轮廓蒙版重绘或手绘源图，4 项）
+
+> 注：本轮已严格自检拦截并清理 `FLUX.1-Kontext`（安全软化/畸变）与矩形遮罩 SDXL Inpaint（拼缝明显）的残次稿，仓库中**未保留任何不合格图**；后续需基于精确器官轮廓蒙版或 `协同工作/RawXRay/` 源图精修。
 
 - [ ] **女性肛交**：`Textures/UI/XRay/XRay_Pelvis_Female_SexAnal_Cutout.png`（若做 V2 动态，则补 `Assets/XRayV2/Frames/AnalF_00..23.png`）
 - [ ] **男性肛交**：`Textures/UI/XRay/XRay_Pelvis_Male_SexAnal_Cutout.png`（若做 V2 动态，则补 `Assets/XRayV2/Frames/AnalM_00..23.png`）
 - [ ] **男性勃起 / 射精**：`Textures/UI/XRay/XRay_Pelvis_Male_ErectEjac_Cutout.png`
 - [ ] **女性阴道性交 + 充盈**：`Textures/UI/XRay/XRay_Pelvis_Female_SexVaginalInflated_Cutout.png`
 
-## 三、X-Ray Overlays 覆盖贴图缺失（16 项，已全部移除 C# 程序画兜底）
+## 三、X-Ray Overlays 覆盖贴图（16 / 16 已全部通过审查入库 ✅）
 
-路径：`Textures/UI/XRay/Overlays/`（当前空目录，放同名透明底 PNG 即可自动生效，缺图保持 `null` 不再画简笔画）：
+路径：`Textures/UI/XRay/Overlays/`（全部透明底 RGBA，零 C# 程序画兜底）：
+- [x] `Overlay_AnalPlug.png`（ComfyUI FLUX.1 + RMBG-2.0 + `atlas_grade`）
+- [x] `Overlay_VaginalPlug.png`（**Blender 5.3** Subsurf 3 + Freestyle 医学墨线半透明渲染）
+- [x] `Overlay_Vibrator.png`（ComfyUI 重绘版：含内部马达线圈透视）
+- [x] `Overlay_FoleyBalloon.png`
+- [x] `Overlay_BreastPump_L.png` / `Overlay_BreastPump_R.png`（左右严格镜像对称）
+- [x] `Overlay_NippleRing.png`
+- [x] `Overlay_NursingPad.png`
+- [x] `Overlay_CumPump_Sleeve.png`
+- [x] `Overlay_VaginaPump_Cup.png`（**Blender 5.3** Subsurf 3 + Freestyle 半透明玻璃钟罩）
+- [x] `Overlay_VasectomyClamp.png`
+- [x] `Overlay_Hymen.png`（ComfyUI 重绘版：有机黏膜褶皱）
+- [x] `Overlay_Parasite.png`
+- [x] `Overlay_CondomBulb.png`（**Blender 5.3** Subsurf 3 + Freestyle 半透明乳胶储精囊）
+- [x] `Overlay_NippleScar.png`
+- [x] `UI_TaijiMedallion.png`（ComfyUI 重绘版：经典 S 形阴阳生物太极微章）
 
-**4 张纯空缺（无 C# 兜底）：**
-- [ ] `Overlay_Hymen.png`（处女膜）
-- [ ] `Overlay_Parasite.png`（子宫寄生虫）
-- [ ] `Overlay_CondomBulb.png`（避孕套储精囊）
-- [ ] `Overlay_NippleScar.png`（乳头闭锁疤痕）
+## 四、月经系统全功能动图与特色医学图谱（0 软桥复用，核心 28 张已入库 ✅）
 
-**12 张去程序画待补：**
-- [ ] `Overlay_AnalPlug.png`（肛塞）
-- [ ] `Overlay_VaginalPlug.png`（阴道塞）
-- [ ] `Overlay_Vibrator.png`（震动棒）
-- [ ] `Overlay_FoleyBalloon.png`（导尿管球囊）
-- [ ] `Overlay_BreastPump_L.png` / `Overlay_BreastPump_R.png`（吸乳泵喇叭罩左/右）
-- [ ] `Overlay_NippleRing.png`（乳环 / 乳夹）
-- [ ] `Overlay_NursingPad.png`（溢乳垫）
-- [ ] `Overlay_CumPump_Sleeve.png`（吸精泵套筒）
-- [ ] `Overlay_VaginaPump_Cup.png`（吸阴泵钟罩）
-- [ ] `Overlay_VasectomyClamp.png`（结扎夹）
-- [ ] `UI_TaijiMedallion.png`（NHT 左下太极微章；补图前临时显示 `☯` 文字框）
-
-## 四、月经系统（RJW Menstruation 1.7）全功能动图与可视化对齐清单（美术资产）
-
-对照本地 `rjw_menstruation` 1.7 与 `rjw-menstruation-resources` 盘点，以下动图/贴图需逐项补齐或走软桥复用：
-
-- [ ] **1. 月经周期与卵巢**：经期子宫出血/内膜脱落动图与底图（对应 `Womb_Bleeding`）、卵巢周期 3 态（静息 / 滤泡成熟 / 排卵破口，对应 `Ovary_00..02`）。
-- [ ] **2. 排卵 → 受精 → 着床动画**：排卵卵子（`Egg`）、精子受精 3 帧动图（`Egg_Fertilizing_00..02`）、受精卵分裂 3 阶段（`Egg_Fertilized_00..02`）、单/多胎着床（`Womb_Implanted` / `Multiplet_2..5`）。
-- [ ] **3. 妊娠发育动态与多胎/异种**：人类孕期胎动/心搏呼吸动效与临产宫缩入盆态；多胞胎（2–5 胎）孕期贴图（对应 `Fetus_Default00..05_Multiplet_2`）；异种/动物/机械/植物/真菌/史莱姆/杂交胎儿与流产失败态（可配合 `XRayOverlayDef` 或软桥复用对方 `Fetus/*`）。
-- [ ] **4. 虫卵寄生多阶段动图**：大卵 3 档（`Womb_Egged_L00..02`）、小卵 5 档（`Womb_Egged_S00..04`）、塞满 5 档（`Womb_Egged_Stuffed_00..04`）及蠕动动画。
-- [ ] **5. 乳房周期与形态联动**：孕期乳晕变深扩大（5 档，`Areola00..04`）、乳头形态变化（4 档，`Nipple00..03`）、仿生胸 X-Ray 切面（`Breasts_Artificial`）、多乳头奶牛胸切面（`Breasts_Udder`）。
-- [ ] **6. 仿生骨盆与扩张视觉**：仿生阴道/肛门/子宫 X-Ray 切面与松紧扩张度反馈（对应 `Vagina00..05`、`Anal00..05`、`Bionic*`）。
+- [x] **1. 月经周期与卵巢（`Textures/UI/XRay/Menstruation/`）**：`Ovary_00.png`（**Blender 5.3** 水平卵巢+静息滤泡）、`Ovary_01.png`（成熟滤泡）、`Ovary_02.png`（排卵破口）、`Womb_Bleeding_Overlay.png`（经期出血叠加层）。
+- [x] **2. 排卵 → 受精 3 帧 → 分裂 3 阶段 → 着床（`Textures/UI/XRay/Menstruation/`）**：`Egg_Ovum.png`、`Egg_Fertilizing_00..02.png`（3 FPS 动态循环）、`Egg_Fertilized_00..02.png`（2细胞/4细胞/16细胞桑椹囊胚）、`Egg_Implanted.png`。
+- [x] **3. 虫卵寄生 4 档渐进（`Textures/UI/XRay/Menstruation/`）**：`Insect_Egged_00..03.png`。
+- [x] **4. 双胎 / 临产 / 非人胚胎（`Textures/UI/XRay/Fetus/`）**：`Fetus_Twins_Early.png`、`Fetus_Twins_Mid.png`、`Fetus_Twins_Late.png`、`Fetus_Labor_Engaged.png`、`Fetus_Canine.png`、`Fetus_Feline.png`、`Fetus_Bovine.png`、`Fetus_Insect.png`、`Fetus_Mechanoid.png`、`Fetus_Slime.png`。
+- [x] **5. 仿生乳腺切面（`Textures/UI/XRay/`）**：`XRay_Mammary_Bionic_Cutout_L.png` / `XRay_Mammary_Bionic_Cutout_R.png`（外底精确对齐 `#10141B`）。
+- [x] **6. X-Ray 2.0 核心医学图谱资产（`Assets/XRayV2/`，2026-12-28 完成 ✅）**：基于免费 `Z-Anatomy + HuBMAP HRA（CC-BY 4.0）` 3D 真剖面锁位与 Mask ＋ Netter/Thieme 2D 医学图谱精绘混合管线，已全量升级 `Mammary/`（`Breast_Front` + 13 档罩杯/胸型 + `anchors_nipple.json`）、`Pelvis/`（15 档女性 + 10 档男性 + `Futa_Base` + Growth）、`Head/`（`Head_Side` + Mask + Growth）。
+- [ ] **7. 可选扩展（后续按需增补）**：孕期乳晕/乳头 5 档变化、多乳头奶牛胸（Udder）切面、仿生骨盆/阴道/肛门独立切面及更多种族专属胚胎。
 
 ## 五、已归档结论（自原 `要点.md` 迁入）
 

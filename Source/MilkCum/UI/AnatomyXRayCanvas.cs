@@ -56,11 +56,203 @@ internal static class AnatomyXRayCanvas
         return def != null && pawn?.health?.hediffSet?.HasHediff(def) == true;
     }
     static readonly Dictionary<(int pawnId, int channel), FluidFlowChannelState> FlowStates = new();
+    enum MammaryViewMode : byte
+    {
+        FrontOverview = 0,
+        SideLeft = 1,
+        SideRight = 2,
+    }
+
+    static MammaryViewMode _mammaryViewMode;
+    static int _mammaryViewPawnId = -1;
+    static int _selectedBreastPairIndex;
     static bool _pelvisPreferMale;
+    static bool _pelvisPreferFuta = true;
     static bool _pelvisShowLinked = true;
     static int _partnerSnapPawnId;
     static int _partnerSnapTick = -99999;
     static FluidAccessSnapshot _partnerSnapCache;
+
+    internal static void ClearTransientCaches()
+    {
+        FlowStates.Clear();
+        _partnerSnapCache = null;
+        _partnerSnapPawnId = 0;
+        _partnerSnapTick = -99999;
+        _mammaryViewMode = MammaryViewMode.FrontOverview;
+        _mammaryViewPawnId = -1;
+        _selectedBreastPairIndex = 0;
+        _pelvisPreferFuta = true;
+    }
+
+    static XRayOrganMaterialKind ResolveOrganMaterial(Pawn pawn, float assim01, bool isBionic)
+    {
+        if (assim01 >= 0.45f) return XRayOrganMaterialKind.LivingLatex;
+        if (isBionic) return XRayOrganMaterialKind.BionicMetal;
+        string defName = pawn?.def?.defName ?? "";
+        if (defName.IndexOf("Slime", StringComparison.OrdinalIgnoreCase) >= 0)
+            return XRayOrganMaterialKind.SlimeExotic;
+        return XRayOrganMaterialKind.Organic;
+    }
+
+    static void DrawTwinResonanceBridgeOverlay(Rect rect, FluidAccessSnapshot snap)
+    {
+        if (snap == null || (!snap.SiblingTwinContract && snap.BioTier <= ResonanceTier.None))
+            return;
+        Texture2D bridge = XRayV2Renderer.GetLosslessAssetTexture("FX/Twin_Resonance_Bridge.png");
+        if (bridge == null) return;
+        float bw = Mathf.Min(rect.width * 0.48f, 150f);
+        float bh = bw * (48f / 256f);
+        Rect br = new(rect.center.x - bw * 0.5f, rect.y + 4f, bw, bh);
+        float a = 0.48f + 0.25f * Mathf.Sin(Time.realtimeSinceStartup * 2.6f);
+        GUI.color = new Color(1f, 1f, 1f, a);
+        GUI.DrawTexture(br, bridge);
+        GUI.color = Color.white;
+    }
+
+    static readonly List<XRayV2FluidLayer> SingleOrganLayerScratch = new(6);
+
+    /// <summary>单器官独立高精度剖面渲染入口（膀胱 / 子宫阴道 / 阴茎前列腺 / 直肠肛门 / 胃）。</summary>
+    public static void DrawSingleOrganXRay(
+        Rect canvasRect,
+        Rect footerRect,
+        Pawn pawn,
+        FluidAccessSnapshot snap,
+        string organKey,
+        int maskChannel,
+        string organTitle)
+    {
+        UiFlowLayout.DrawBox(canvasRect, AnatomyXRayTextures.ColCardBg, ColCardBorder);
+        SingleOrganLayerScratch.Clear();
+
+        float occ = 0f, cap = 0f;
+        switch (organKey)
+        {
+            case "Organ_Bladder":
+            case "Organ_PenisProstate":
+                occ = snap?.BladderChamber?.OccupiedMl ?? 0f;
+                cap = snap?.BladderChamber?.CapacityMl ?? 0f;
+                if (cap > 0.01f && occ > 0.01f)
+                    SingleOrganLayerScratch.Add(new XRayV2FluidLayer(XRayV2FluidKind.Urine, Mathf.Clamp01(occ / cap)));
+                break;
+            case "Organ_UterusVagina":
+                occ = snap?.WombChamber?.OccupiedMl ?? 0f;
+                cap = snap?.WombChamber?.CapacityMl ?? 0f;
+                if (cap > 0.01f && occ > 0.01f)
+                    SingleOrganLayerScratch.Add(new XRayV2FluidLayer(XRayV2FluidKind.Cum, Mathf.Clamp01(occ / cap)));
+                break;
+            case "Organ_Rectum":
+                occ = snap?.RectumChamber?.OccupiedMl ?? 0f;
+                cap = snap?.RectumChamber?.CapacityMl ?? 0f;
+                if (cap > 0.01f && occ > 0.01f)
+                    SingleOrganLayerScratch.Add(new XRayV2FluidLayer(XRayV2FluidKind.Latex, Mathf.Clamp01(occ / cap)));
+                break;
+            case "Organ_Stomach":
+                occ = pawn?.needs?.food != null ? pawn.needs.food.CurLevel * 100f : 0f;
+                cap = 100f;
+                if (occ > 0.5f)
+                    SingleOrganLayerScratch.Add(new XRayV2FluidLayer(XRayV2FluidKind.Milk, Mathf.Clamp01(occ / cap)));
+                break;
+        }
+
+        XRayOrganMaterialKind mat = ResolveOrganMaterial(pawn, snap?.AssimProgress ?? 0f, false);
+        Texture2D tex = XRayV2Renderer.RenderSingleOrgan(pawn, organKey, maskChannel, SingleOrganLayerScratch, mat);
+        if (tex != null)
+        {
+            Rect drawRect = canvasRect.ContractedBy(8f);
+            GUI.color = Color.white;
+            GUI.DrawTexture(drawRect, tex, ScaleMode.ScaleToFit);
+        }
+        else
+        {
+            Text.Font = GameFont.Small;
+            Text.Anchor = TextAnchor.MiddleCenter;
+            GUI.color = UiFlowLayout.DetailKey;
+            Widgets.Label(canvasRect, $"{organTitle} ({organKey}.png)");
+        }
+
+        UiFlowLayout.DrawBox(footerRect, UiFlowLayout.ColPanelBg, ColCardBorder);
+        float fill = cap > 0.01f ? Mathf.Clamp01(occ / cap) : 0f;
+        string valTxt = organKey == "Organ_Stomach" ? $"{occ:0}%" : $"{occ:0} / {cap:0} mL";
+        Color barCol = organKey == "Organ_Bladder" || organKey == "Organ_PenisProstate"
+            ? UiFlowLayout.FluidUrineColor
+            : (organKey == "Organ_UterusVagina" ? UiFlowLayout.DetailPurple : UiFlowLayout.DetailOrange);
+        UiFlowLayout.DrawMiniBar(footerRect.ContractedBy(10f), fill, barCol, organTitle, valTxt);
+    }
+
+    /// <summary>全窗入口：头部 / 口腔 / 咽喉剖面 X-Ray（支持活体乳胶 Growth、口球/头套叠层与像素反查热区）。</summary>
+    public static void DrawHeadOralXRay(
+        Rect canvasRect,
+        Rect footerRect,
+        Pawn pawn,
+        Pawn actor,
+        FluidAccessSnapshot snap,
+        ref bool snapDirty)
+    {
+        _ = snapDirty;
+        var prevColor = GUI.color;
+        var prevFont = Text.Font;
+        var prevAnchor = Text.Anchor;
+        try
+        {
+            UiFlowLayout.DrawBox(canvasRect, AnatomyXRayTextures.ColCardBg, ColCardBorder);
+            float hAssim = LatexAssimilationSystem.GetPortAssimilationProgress(pawn, UnifiedBodyPort.Head);
+            Texture2D headTex = XRayV2Renderer.RenderHeadOral(pawn, hAssim, compact: false);
+            if (headTex != null)
+            {
+                Rect imgRect = FitAspectRect(canvasRect.ContractedBy(8f), headTex.width / (float)Mathf.Max(1, headTex.height));
+                GUI.color = Color.white;
+                GUI.DrawTexture(imgRect, headTex);
+                XRayOverlayRegistry.DrawSlotOverlays(imgRect, pawn, XRayOverlaySlot.HeadOral, pawn?.gender == Gender.Male, snap?.HeadMouthBlocked == true ? 1f : 0f, false);
+                DrawTwinResonanceBridgeOverlay(imgRect, snap);
+
+                if (Mouse.IsOver(imgRect))
+                {
+                    Event ev = Event.current;
+                    Vector2 mp = ev != null ? ev.mousePosition : Vector2.zero;
+                    float u = Mathf.Clamp01((mp.x - imgRect.x) / Mathf.Max(1f, imgRect.width));
+                    float v = Mathf.Clamp01((mp.y - imgRect.y) / Mathf.Max(1f, imgRect.height));
+                    XRayMaskHitKind hit = XRayV2Renderer.HitTestHeadOral(u, v);
+                    if (hit != XRayMaskHitKind.None)
+                    {
+                        string lbl = hit switch
+                        {
+                            XRayMaskHitKind.OralCavity => "MilkCum.XRayHotspotOral".Translate(),
+                            XRayMaskHitKind.Pharynx => "MilkCum.XRayHotspotPharynx".Translate(),
+                            _ => "MilkCum.XRayHotspotAirway".Translate(),
+                        };
+                        TooltipHandler.TipRegion(imgRect, $"{lbl}\n{"MilkCum.XRayRightClickHint".Translate()}");
+                    }
+                    if (ev != null && ev.type == EventType.MouseDown && ev.button == 1)
+                    {
+                        ev.Use();
+                        NiceHealthTabQuickMenu.OpenForPort(pawn, UnifiedBodyPort.Head, actor, fromXRay: true);
+                    }
+                }
+            }
+            else
+            {
+                Text.Font = GameFont.Small;
+                Text.Anchor = TextAnchor.MiddleCenter;
+                GUI.color = UiFlowLayout.DetailKey;
+                Widgets.Label(canvasRect, "MilkCum.XRayHeadNoAsset".Translate());
+            }
+
+            UiFlowLayout.DrawBox(footerRect, UiFlowLayout.ColPanelBg, UiFlowLayout.ColCardBorder);
+            Text.Font = GameFont.Tiny;
+            Text.Anchor = TextAnchor.MiddleLeft;
+            GUI.color = UiFlowLayout.DetailText;
+            string headSum = snap?.HeadTitle ?? "MilkCum.XRayTabHeadOral".Translate().ToString();
+            if (snap?.HeadMouthBlocked == true) headSum += " · " + "MilkCum.XRayMouthBlocked".Translate();
+            Widgets.Label(new Rect(footerRect.x + 8f, footerRect.y + 4f, footerRect.width - 16f, footerRect.height - 8f), headSum);
+        }
+        finally
+        {
+            GUI.color = prevColor;
+            Text.Font = prevFont;
+            Text.Anchor = prevAnchor;
+        }
+    }
 
     static FluidAccessSnapshot GetPartnerSnapshotCached(Pawn partner)
     {
@@ -87,33 +279,6 @@ internal static class AnatomyXRayCanvas
         return new Rect(container.center.x - w * 0.5f, container.center.y - h * 0.5f, w, h);
     }
 
-    static bool HasWornVaginalVibrator(Pawn pawn)
-    {
-        var worn = pawn?.apparel?.WornApparel;
-        if (worn == null) return false;
-        for (int i = 0; i < worn.Count; i++)
-        {
-            if (worn[i]?.TryGetComp<Comp_VibratorPhysiology>() is { props: CompProperties_VibratorPhysiology vpp }
-                && vpp.lubricationBoost > 0f && !vpp.plugAnus)
-                return true;
-        }
-        return false;
-    }
-
-    static bool HasWornVaginalDilator(Pawn pawn)
-    {
-        var worn = pawn?.apparel?.WornApparel;
-        if (worn == null) return false;
-        for (int i = 0; i < worn.Count; i++)
-        {
-            string dn = worn[i]?.def?.defName;
-            if (string.IsNullOrEmpty(dn)) continue;
-            if (dn.IndexOf("Dilator", StringComparison.OrdinalIgnoreCase) >= 0
-                || dn.IndexOf("Speculum", StringComparison.OrdinalIgnoreCase) >= 0)
-                return true;
-        }
-        return false;
-    }
 
     static sbyte SampleFlow(Pawn pawn, int channel, float currentMl, out float intensity01)
     {
@@ -134,7 +299,7 @@ internal static class AnatomyXRayCanvas
         return FlowStates.TryGetValue((pawn.thingIDNumber, channel), out FluidFlowChannelState st) ? st.Direction : (sbyte)0;
     }
 
-    // ─── 全窗入口：左右双乳 X 光 ─────────────────────────────────────────
+    // ─── 全窗入口：乳房正面双乳总览 ⇄ 点击左/右乳切入侧面剖面 ─────────────────
     public static void DrawMammaryXRay(
         Rect canvasRect,
         Rect footerRect,
@@ -146,35 +311,218 @@ internal static class AnatomyXRayCanvas
     {
         AnatomyXRayTextures.EnsureInitialized();
 
-        float gap = 10f;
-        float cardW = (canvasRect.width - gap) * 0.5f;
-        Rect rightCard = new(canvasRect.x, canvasRect.y, cardW, canvasRect.height);
-        Rect leftCard = new(canvasRect.x + cardW + gap, canvasRect.y, cardW, canvasRect.height);
-
-        DrawSingleBreastCard(rightCard, pawn, comp, snap, isLeft: false);
-        DrawSingleBreastCard(leftCard, pawn, comp, snap, isLeft: true);
-
-        Event ev = Event.current;
-        if (ev != null && ev.type == EventType.MouseDown && ev.button == 1)
+        if (pawn != null && _mammaryViewPawnId != pawn.thingIDNumber)
         {
-            if (Mouse.IsOver(rightCard))
+            _mammaryViewPawnId = pawn.thingIDNumber;
+            _mammaryViewMode = MammaryViewMode.FrontOverview;
+            _selectedBreastPairIndex = 0;
+        }
+
+        int totalPairs = 1;
+        if (snap?.BreastSides != null && snap.BreastSides.Count > 2)
+            totalPairs = Mathf.Max(1, (snap.BreastSides.Count + 1) / 2);
+        if (_selectedBreastPairIndex >= totalPairs) _selectedBreastPairIndex = 0;
+
+        const float topBarH = 24f;
+        Rect topBar = new(canvasRect.x, canvasRect.y, canvasRect.width, topBarH);
+        Rect bodyRect = new(canvasRect.x, topBar.yMax + 4f, canvasRect.width, Mathf.Max(80f, canvasRect.height - topBarH - 4f));
+        Event ev = Event.current;
+
+        if (_mammaryViewMode == MammaryViewMode.FrontOverview)
+        {
+            Text.Font = GameFont.Tiny;
+            Text.Anchor = TextAnchor.MiddleLeft;
+            GUI.color = UiFlowLayout.DetailKey;
+            Widgets.Label(new Rect(topBar.x + 4f, topBar.y, topBar.width - 8f, topBarH),
+                $"{"MilkCum.XRayBreastViewFront".Translate()} · {"MilkCum.XRayBreastClickToInspect".Translate()}");
+            GUI.color = Color.white;
+
+            if (XRayV2Renderer.HasMammaryFrontAsset)
             {
-                ev.Use();
-                NiceHealthTabQuickMenu.OpenForPort(pawn, UnifiedBodyPort.RightBreast, actor, fromXRay: true);
+                DrawMammaryFrontOverviewAsset(bodyRect, pawn, actor, comp, snap);
             }
-            else if (Mouse.IsOver(leftCard))
+            else
             {
-                ev.Use();
-                NiceHealthTabQuickMenu.OpenForPort(pawn, UnifiedBodyPort.LeftBreast, actor, fromXRay: true);
+                float gap = 10f;
+                float cardW = (bodyRect.width - gap) * 0.5f;
+                Rect rightCard = new(bodyRect.x, bodyRect.y, cardW, bodyRect.height);
+                Rect leftCard = new(bodyRect.x + cardW + gap, bodyRect.y, cardW, bodyRect.height);
+
+                DrawSingleBreastCard(rightCard, pawn, comp, snap, isLeft: false);
+                DrawSingleBreastCard(leftCard, pawn, comp, snap, isLeft: true);
+
+                if (Mouse.IsOver(rightCard)) Widgets.DrawHighlight(rightCard);
+                else if (Mouse.IsOver(leftCard)) Widgets.DrawHighlight(leftCard);
+
+                if (ev != null && ev.type == EventType.MouseDown && ev.button == 0)
+                {
+                    if (Mouse.IsOver(rightCard))
+                    {
+                        ev.Use();
+                        _mammaryViewMode = MammaryViewMode.SideRight;
+                    }
+                    else if (Mouse.IsOver(leftCard))
+                    {
+                        ev.Use();
+                        _mammaryViewMode = MammaryViewMode.SideLeft;
+                    }
+                }
+                else if (ev != null && ev.type == EventType.MouseDown && ev.button == 1)
+                {
+                    if (Mouse.IsOver(rightCard))
+                    {
+                        ev.Use();
+                        NiceHealthTabQuickMenu.OpenForPort(pawn, UnifiedBodyPort.RightBreast, actor, fromXRay: true);
+                    }
+                    else if (Mouse.IsOver(leftCard))
+                    {
+                        ev.Use();
+                        NiceHealthTabQuickMenu.OpenForPort(pawn, UnifiedBodyPort.LeftBreast, actor, fromXRay: true);
+                    }
+                }
             }
-            else if (Mouse.IsOver(footerRect))
+        }
+        else
+        {
+            bool isLeft = _mammaryViewMode == MammaryViewMode.SideLeft;
+            string backLbl = "MilkCum.XRayBreastBackToFront".Translate();
+            float backW = Mathf.Max(88f, Text.CalcSize(backLbl).x + 16f);
+            if (UiFlowLayout.DrawButton(new Rect(topBar.x, topBar.y + 1f, backW, topBarH - 2f), backLbl, UiBtnTone.Base))
+                _mammaryViewMode = MammaryViewMode.FrontOverview;
+
+            string switchLbl = "MilkCum.XRayBreastSideSwitch".Translate((isLeft ? "MilkCum.PoolRightBreast" : "MilkCum.PoolLeftBreast").Translate());
+            float switchW = Mathf.Max(92f, Text.CalcSize(switchLbl).x + 16f);
+            float tabX = topBar.x + backW + 6f;
+            if (UiFlowLayout.DrawButton(new Rect(tabX, topBar.y + 1f, switchW, topBarH - 2f), switchLbl, UiBtnTone.Purple))
+                _mammaryViewMode = isLeft ? MammaryViewMode.SideRight : MammaryViewMode.SideLeft;
+            tabX += switchW + 8f;
+
+            // 多对乳切换胶囊（仅在多对乳时显示）
+            if (totalPairs > 1)
+            {
+                for (int pi = 0; pi < totalPairs && pi < 4; pi++)
+                {
+                    string pLbl = "MilkCum.XRayBreastPairN".Translate(pi + 1);
+                    float pw = Mathf.Max(46f, Text.CalcSize(pLbl).x + 10f);
+                    if (UiFlowLayout.DrawButton(new Rect(tabX, topBar.y + 1f, pw, topBarH - 2f), pLbl,
+                            _selectedBreastPairIndex == pi ? UiBtnTone.Active : UiBtnTone.Base))
+                        _selectedBreastPairIndex = pi;
+                    tabX += pw + 4f;
+                }
+            }
+
+            float sideW = Mathf.Min(bodyRect.width, Mathf.Max(bodyRect.height * 1.15f, bodyRect.width * 0.72f));
+            Rect focusedCard = new(bodyRect.center.x - sideW * 0.5f, bodyRect.y, sideW, bodyRect.height);
+            DrawSingleBreastCard(focusedCard, pawn, comp, snap, isLeft: isLeft, pairFilterIndex: totalPairs > 1 ? _selectedBreastPairIndex : -1);
+
+            if (ev != null && ev.type == EventType.MouseDown && ev.button == 1 && Mouse.IsOver(focusedCard))
             {
                 ev.Use();
-                NiceHealthTabQuickMenu.OpenOverview(pawn, actor, fromXRay: true);
+                NiceHealthTabQuickMenu.OpenForPort(pawn, isLeft ? UnifiedBodyPort.LeftBreast : UnifiedBodyPort.RightBreast, actor, fromXRay: true);
             }
         }
 
+        if (ev != null && ev.type == EventType.MouseDown && ev.button == 1 && Mouse.IsOver(footerRect))
+        {
+            ev.Use();
+            NiceHealthTabQuickMenu.OpenOverview(pawn, actor, fromXRay: true);
+        }
+
         DrawMammaryFooter(footerRect, pawn, actor, snap, ref snapDirty);
+    }
+
+    static void DrawMammaryFrontOverviewAsset(
+        Rect bodyRect,
+        Pawn pawn,
+        Pawn actor,
+        CompMilkCumMilkable comp,
+        FluidAccessSnapshot snap)
+    {
+        UiFlowLayout.DrawBox(bodyRect, AnatomyXRayTextures.ColCardBg, ColCardBorder);
+        SummarizeBreastSide(snap, pawn, comp, isLeft: true, out float lFill, out float lHind, out Color lTint, out bool lMast, out float lMl, out float lCap, out string lCup);
+        SummarizeBreastSide(snap, pawn, comp, isLeft: false, out float rFill, out float rHind, out Color rTint, out bool rMast, out float rMl, out float rCap, out string rCup);
+
+        float frontAssim = Mathf.Max(
+            LatexAssimilationSystem.GetPortAssimilationProgress(pawn, UnifiedBodyPort.LeftBreast),
+            LatexAssimilationSystem.GetPortAssimilationProgress(pawn, UnifiedBodyPort.RightBreast));
+        Texture2D frontTex = XRayV2Renderer.RenderMammaryFront(
+            pawn, lFill, lHind, lTint, lMast, rFill, rHind, rTint, rMast, compact: false, assimProgress01: frontAssim);
+        if (frontTex == null) return;
+
+        Rect imgRect = FitAspectRect(bodyRect.ContractedBy(6f), frontTex.width / (float)Mathf.Max(1, frontTex.height));
+        GUI.color = Color.white;
+        GUI.DrawTexture(imgRect, frontTex);
+        XRayOverlayRegistry.DrawSlotOverlays(imgRect, pawn, XRayOverlaySlot.MammaryFront, pawn?.gender == Gender.Male, Mathf.Max(lFill, rFill), false);
+        DrawTwinResonanceBridgeOverlay(imgRect, snap);
+
+        if (Mouse.IsOver(imgRect))
+        {
+            Event ev = Event.current;
+            Vector2 mp = ev != null ? ev.mousePosition : Vector2.zero;
+            float u = Mathf.Clamp01((mp.x - imgRect.x) / Mathf.Max(1f, imgRect.width));
+            float v = Mathf.Clamp01((mp.y - imgRect.y) / Mathf.Max(1f, imgRect.height));
+            XRayMaskHitKind hit = XRayV2Renderer.HitTestMammaryFront(u, v);
+            if (hit == XRayMaskHitKind.LeftBreast || hit == XRayMaskHitKind.RightBreast)
+            {
+                bool hitLeft = hit == XRayMaskHitKind.LeftBreast;
+                string sideLbl = (hitLeft ? "MilkCum.PoolLeftBreast" : "MilkCum.PoolRightBreast").Translate();
+                string cup = hitLeft ? lCup : rCup;
+                float ml = hitLeft ? lMl : rMl;
+                float cap = hitLeft ? lCap : rCap;
+                TooltipHandler.TipRegion(imgRect, $"{sideLbl}{(string.IsNullOrEmpty(cup) ? "" : " " + cup)} · {ml:0}/{cap:0} mL\n{"MilkCum.XRayBreastClickToInspect".Translate()}");
+
+                if (ev != null && ev.type == EventType.MouseDown && ev.button == 0)
+                {
+                    ev.Use();
+                    _mammaryViewMode = hitLeft ? MammaryViewMode.SideLeft : MammaryViewMode.SideRight;
+                }
+                else if (ev != null && ev.type == EventType.MouseDown && ev.button == 1)
+                {
+                    ev.Use();
+                    NiceHealthTabQuickMenu.OpenForPort(pawn, hitLeft ? UnifiedBodyPort.LeftBreast : UnifiedBodyPort.RightBreast, actor, fromXRay: true);
+                }
+            }
+        }
+    }
+
+    static void SummarizeBreastSide(
+        FluidAccessSnapshot snap,
+        Pawn pawn,
+        CompMilkCumMilkable comp,
+        bool isLeft,
+        out float stretchFill01,
+        out float hindRatio,
+        out Color milkTint,
+        out bool hasMastitis,
+        out float fullMl,
+        out float baseCapMl,
+        out string cupLabel)
+    {
+        fullMl = 0f; baseCapMl = 0f;
+        float stretchCapMl = 0f, hindSum = 0f;
+        int pairs = 0;
+        hasMastitis = false;
+        milkTint = Color.white;
+        cupLabel = null;
+        if (snap?.BreastSides != null)
+        {
+            for (int i = 0; i < snap.BreastSides.Count; i++)
+            {
+                BreastSideVm side = snap.BreastSides[i];
+                if (side == null || side.IsLeft != isLeft) continue;
+                fullMl += side.FullnessMl;
+                baseCapMl += side.BaseCapMl;
+                stretchCapMl += side.StretchCapMl;
+                hindSum += side.HindmilkRatio;
+                if (side.HasMastitis) hasMastitis = true;
+                if (string.IsNullOrEmpty(cupLabel) && !string.IsNullOrEmpty(side.CurrentCup)) cupLabel = side.CurrentCup;
+                if (milkTint == Color.white) milkTint = side.MilkTint;
+                pairs++;
+            }
+        }
+        hindRatio = pairs > 0 ? Mathf.Clamp01(hindSum / pairs) : 0.45f;
+        bool lactating = pawn != null && pawn.IsLactating() && comp != null && baseCapMl > 0.01f;
+        stretchFill01 = lactating ? Mathf.Clamp01(fullMl / Mathf.Max(baseCapMl, stretchCapMl, 1f)) : 0f;
     }
 
     // ─── Nice Health Tab 原地紧凑面板：单侧真实乳腺 ──────────────────────
@@ -234,7 +582,8 @@ internal static class AnatomyXRayCanvas
         Pawn pawn,
         CompMilkCumMilkable comp,
         FluidAccessSnapshot snap,
-        bool isLeft)
+        bool isLeft,
+        int pairFilterIndex = -1)
     {
         bool realLeaf = pawn.HasRealBreastLeafParts();
         bool missingBreast = realLeaf && pawn.IsBreastSideMissing(isLeft);
@@ -246,6 +595,8 @@ internal static class AnatomyXRayCanvas
         float tissueMl = 0f, weightG = 0f, adaptMult = 1f, weanRatio = 1f, letdownMult = 1f, overflowLeak = 0f, hindRatioSum = 0f;
         bool hasMastitis = false;
         int pairCount = 0;
+        int sameSideIdx = 0;
+        int otherSideIdx = 0;
         string milkLabel = null, milkDefName = null, otherMilkDefName = null, cupLabel = null;
         Color milkTint = Color.white;
 
@@ -257,11 +608,21 @@ internal static class AnatomyXRayCanvas
                 if (side == null) continue;
                 if (side.IsLeft != isLeft)
                 {
-                    otherCapMl += side.BaseCapMl;
-                    if (string.IsNullOrEmpty(otherMilkDefName) && !string.IsNullOrEmpty(side.MilkDefName))
-                        otherMilkDefName = side.MilkDefName;
+                    if (pairFilterIndex < 0 || otherSideIdx == pairFilterIndex)
+                    {
+                        otherCapMl += side.BaseCapMl;
+                        if (string.IsNullOrEmpty(otherMilkDefName) && !string.IsNullOrEmpty(side.MilkDefName))
+                            otherMilkDefName = side.MilkDefName;
+                    }
+                    otherSideIdx++;
                     continue;
                 }
+                if (pairFilterIndex >= 0 && sameSideIdx != pairFilterIndex)
+                {
+                    sameSideIdx++;
+                    continue;
+                }
+                sameSideIdx++;
                 fullMl += side.FullnessMl;
                 baseCapMl += side.BaseCapMl;
                 stretchCapMl += side.StretchCapMl;
@@ -438,6 +799,114 @@ internal static class AnatomyXRayCanvas
         return idx;
     }
 
+    static bool HasBionicBreast(Pawn pawn)
+    {
+        var list = pawn?.health?.hediffSet?.hediffs;
+        if (list == null) return false;
+        for (int i = 0; i < list.Count; i++)
+        {
+            Hediff h = list[i];
+            if (h?.def?.defName == null) continue;
+            string pDef = h.Part?.def?.defName;
+            if (pDef != "Chest" && pDef != "MilkCum_LeftBreast" && pDef != "MilkCum_RightBreast") continue;
+            string dn = h.def.defName;
+            if (dn.IndexOf("Bionic", StringComparison.OrdinalIgnoreCase) >= 0
+                || dn.IndexOf("Archotech", StringComparison.OrdinalIgnoreCase) >= 0
+                || dn.IndexOf("Synthetic", StringComparison.OrdinalIgnoreCase) >= 0)
+                return true;
+        }
+        return false;
+    }
+
+    static Texture2D ResolveNonHumanFetusTexture(Pawn pawn, bool isEgg, string speciesLabel)
+    {
+        if (isEgg) return AnatomyXRayTextures.FetusInsect;
+        string s = speciesLabel ?? "";
+        if (s.IndexOf("mechanoid", StringComparison.OrdinalIgnoreCase) >= 0 || s.IndexOf("mech", StringComparison.OrdinalIgnoreCase) >= 0 || s.IndexOf("机械", StringComparison.Ordinal) >= 0)
+            return AnatomyXRayTextures.FetusMechanoid;
+        if (s.IndexOf("slime", StringComparison.OrdinalIgnoreCase) >= 0 || s.IndexOf("史莱姆", StringComparison.Ordinal) >= 0)
+            return AnatomyXRayTextures.FetusSlime;
+        if (s.IndexOf("insect", StringComparison.OrdinalIgnoreCase) >= 0 || s.IndexOf("megaspider", StringComparison.OrdinalIgnoreCase) >= 0 || s.IndexOf("虫", StringComparison.Ordinal) >= 0)
+            return AnatomyXRayTextures.FetusInsect;
+        if (s.IndexOf("dog", StringComparison.OrdinalIgnoreCase) >= 0 || s.IndexOf("wolf", StringComparison.OrdinalIgnoreCase) >= 0 || s.IndexOf("canine", StringComparison.OrdinalIgnoreCase) >= 0 || s.IndexOf("fox", StringComparison.OrdinalIgnoreCase) >= 0 || s.IndexOf("犬", StringComparison.Ordinal) >= 0 || s.IndexOf("狼", StringComparison.Ordinal) >= 0)
+            return AnatomyXRayTextures.FetusCanine;
+        if (s.IndexOf("cat", StringComparison.OrdinalIgnoreCase) >= 0 || s.IndexOf("feline", StringComparison.OrdinalIgnoreCase) >= 0 || s.IndexOf("cougar", StringComparison.OrdinalIgnoreCase) >= 0 || s.IndexOf("猫", StringComparison.Ordinal) >= 0 || s.IndexOf("豹", StringComparison.Ordinal) >= 0)
+            return AnatomyXRayTextures.FetusFeline;
+        if (s.IndexOf("cow", StringComparison.OrdinalIgnoreCase) >= 0 || s.IndexOf("bull", StringComparison.OrdinalIgnoreCase) >= 0 || s.IndexOf("bovine", StringComparison.OrdinalIgnoreCase) >= 0 || s.IndexOf("muffalo", StringComparison.OrdinalIgnoreCase) >= 0 || s.IndexOf("牛", StringComparison.Ordinal) >= 0)
+            return AnatomyXRayTextures.FetusBovine;
+        return null;
+    }
+
+    static void DrawMenstruationCycleOverlays(Rect rect, Pawn pawn, in MenstruationCompat.MenstruationVisualSnapshot mSnap, bool isEgg, int babyCount, float pregProg, float pulse)
+    {
+        if (mSnap.Available)
+        {
+            // 卵巢 3 态指示（左下宫旁角位）：0=静息, 1=成熟滤泡, 2=排卵破口
+            int ovStage = mSnap.IsOvulating ? 2 : (string.Equals(mSnap.StageName, "Follicular", StringComparison.OrdinalIgnoreCase) && mSnap.StageProgress01 > 0.55f ? 1 : 0);
+            Texture2D ovTex = AnatomyXRayTextures.GetMenstOvary(ovStage);
+            if (ovTex != null)
+            {
+                Vector2 op = Pt(rect, 0.355f, 0.395f);
+                GUI.color = new Color(1f, 1f, 1f, mSnap.IsOvulating ? (0.85f + 0.15f * pulse) : 0.80f);
+                GUI.DrawTexture(new Rect(op.x - 16f, op.y - 16f, 32f, 32f), ovTex, ScaleMode.ScaleToFit);
+            }
+
+            // 经期出血 / 内膜脱落透明叠加层
+            if (mSnap.IsBleeding && AnatomyXRayTextures.MenstWombBleedingOverlay != null)
+            {
+                Rect br = SubRect(rect, 0.415f, 0.380f, 0.595f, 0.720f);
+                GUI.color = new Color(1f, 1f, 1f, 0.55f + 0.25f * pulse);
+                GUI.DrawTexture(br, AnatomyXRayTextures.MenstWombBleedingOverlay, ScaleMode.ScaleToFit);
+            }
+
+            // 排卵 → 受精 3 帧动画 → 分裂 3 阶段 → 着床
+            if (pregProg <= 0.005f && !isEgg)
+            {
+                Vector2 ep = Pt(rect, 0.495f, 0.415f);
+                Texture2D eggTex = null;
+                if (mSnap.IsEggFertilizing)
+                {
+                    int frame = Mathf.FloorToInt(Time.realtimeSinceStartup * 2.8f) % 3;
+                    eggTex = AnatomyXRayTextures.GetMenstEggFertilizing(frame);
+                }
+                else if (mSnap.EggFertilizedTime > 0)
+                {
+                    int stage = mSnap.EggFertilizedTime < 12000 ? 0 : (mSnap.EggFertilizedTime < 30000 ? 1 : 2);
+                    eggTex = AnatomyXRayTextures.GetMenstEggFertilized(stage);
+                    if (stage == 2 && mSnap.ImplantChance > 0.35f && AnatomyXRayTextures.MenstEggImplanted != null)
+                        eggTex = AnatomyXRayTextures.MenstEggImplanted;
+                }
+                else if (mSnap.IsOvulating || mSnap.EggStack > 0)
+                {
+                    eggTex = AnatomyXRayTextures.MenstEggOvum;
+                }
+                if (eggTex != null)
+                {
+                    float sz = 24f * (1f + 0.05f * pulse);
+                    GUI.color = new Color(1f, 1f, 1f, 0.94f);
+                    GUI.DrawTexture(new Rect(ep.x - sz * 0.5f, ep.y - sz * 0.5f, sz, sz), eggTex, ScaleMode.ScaleToFit);
+                }
+            }
+        }
+
+        // 虫卵寄生 4 档渐进填充
+        if (isEgg)
+        {
+            int idx = Mathf.Clamp(babyCount >= 12 ? 3 : (babyCount >= 6 ? 2 : (babyCount >= 3 ? 1 : 0)), 0, 3);
+            Texture2D eTex = AnatomyXRayTextures.GetMenstInsectEgged(idx);
+            if (eTex != null)
+            {
+                Rect er = SubRect(rect, 0.395f, 0.320f, 0.615f, 0.560f);
+                float breath = 1f + 0.025f * pulse;
+                Vector2 c = er.center;
+                float ew = er.width * breath, eh = er.height * breath;
+                GUI.color = Color.white;
+                GUI.DrawTexture(new Rect(c.x - ew * 0.5f, c.y - eh * 0.5f, ew, eh), eTex, ScaleMode.ScaleToFit);
+            }
+        }
+        GUI.color = Color.white;
+    }
+
     static void DrawRealMammaryArtwork(
         Rect artRect,
         Pawn pawn,
@@ -459,14 +928,19 @@ internal static class AnatomyXRayCanvas
         string cupLabel)
     {
         int cupIdx = ResolveMammaryCupIndex(cupLabel, liveTotalMl, engorged);
-        Texture2D realTex = AnatomyXRayTextures.GetRealMammaryCup(cupIdx, isLeft);
+        bool isBionicBreast = HasBionicBreast(pawn);
+        Texture2D bionicTex = isBionicBreast
+            ? (isLeft ? AnatomyXRayTextures.RealMammaryBionicL : AnatomyXRayTextures.RealMammaryBionicR)
+            : null;
+        Texture2D realTex = bionicTex ?? AnatomyXRayTextures.GetRealMammaryCup(cupIdx, isLeft);
         MammaryCupSpec spec = CupSpecs[cupIdx];
         float pulse = 0.5f + 0.5f * Mathf.Sin(Time.realtimeSinceStartup * 3.4f + (isLeft ? 1.2f : 0f));
 
         if (missingBreast)
         {
-            GUI.color = new Color(0.55f, 0.58f, 0.65f, 0.25f);
-            GUI.DrawTexture(artRect, realTex ?? (isLeft ? AnatomyXRayTextures.BreastRimLeft : AnatomyXRayTextures.BreastRimRight));
+            Texture2D missDash = XRayV2Renderer.GetLosslessAssetTexture("FX/Missing_Dashed_Breast.png");
+            GUI.color = new Color(0.75f, 0.45f, 0.45f, 0.65f);
+            GUI.DrawTexture(artRect, missDash ?? realTex ?? (isLeft ? AnatomyXRayTextures.BreastRimLeft : AnatomyXRayTextures.BreastRimRight));
             Text.Font = GameFont.Tiny;
             Text.Anchor = TextAnchor.MiddleCenter;
             GUI.color = UiFlowLayout.DetailRed;
@@ -474,16 +948,53 @@ internal static class AnatomyXRayCanvas
             return;
         }
 
-        // 腺泡腔体坐标（按 10 档罩杯真图实测像素校准；右乳水平镜像）
-        Rect glandBox = isLeft
+        // 腺泡腔体坐标（按乳头锚点实际朝向自动适配 Blender 3D 朝左 _L.png 与旧右朝向镂空图）
+        string cupTagEarly = AnatomyXRayTextures.MammaryCupTags[Mathf.Clamp(cupIdx, 0, 9)];
+        bool hasNipAnchorEarly = XRayV2Renderer.TryGetNippleAnchor(cupTagEarly, "Teardrop", isLeft, out float earlyAnchorU, out _, out _);
+        bool glandFacesRight = hasNipAnchorEarly ? (earlyAnchorU >= 0.5f) : isLeft;
+        Rect glandBox = glandFacesRight
             ? new Rect(artRect.x + artRect.width * spec.G0, artRect.y + artRect.height * spec.G1, artRect.width * (spec.G2 - spec.G0), artRect.height * (spec.G3 - spec.G1))
             : new Rect(artRect.x + artRect.width * (1f - spec.G2), artRect.y + artRect.height * spec.G1, artRect.width * (spec.G2 - spec.G0), artRect.height * (spec.G3 - spec.G1));
 
-        // 乳腺 X-Ray 2.0：优先走 Beer-Lambert 前后奶光学合成
-        Texture2D mamV2 = XRayV2Renderer.RenderMammary(
-            pawn, cupIdx, isLeft, spec.G0, spec.G1, spec.G2, spec.G3,
-            stretchFill01, hindmilkRatio, milkTint, hasMastitis,
-            Color.white, compact: artRect.width < 140f);
+        bool compactMam = artRect.width < 140f;
+        XRayOrganMaterialKind mamMat = ResolveOrganMaterial(pawn, assim, isBionicBreast);
+        float flowInt = (pumpingActive || letdownMult > 1.05f || overflowLeak > 0.0005f) ? 0.90f : (stretchFill01 > 0.08f ? 0.28f : 0f);
+        float regenProg = 0f;
+        if (missingNipple && pawn?.health?.hediffSet?.hediffs != null)
+        {
+            var hediffs = pawn.health.hediffSet.hediffs;
+            for (int hi = 0; hi < hediffs.Count; hi++)
+            {
+                var assimComp = hediffs[hi]?.TryGetComp<HediffComp_LatexAssimilation>();
+                if (assimComp != null && assimComp.regrowthProgress > 0.001f)
+                {
+                    regenProg = assimComp.regrowthProgress;
+                    break;
+                }
+            }
+        }
+
+        // 乳腺 X-Ray 2.0：优先数据驱动乳房工具序列（如 12 帧 Ping-Pong 吸奶泵负压拉长），其次三通道光学合成
+        Texture2D mamV2 = null;
+        bool usedPumpAnim = false;
+        if (pumpingActive)
+        {
+            LiveSexXRayState dummySex = default;
+            XRayToolAnimDef pumpAnim = XRayToolAnimRegistry.TryResolveActiveTool(pawn, XRayToolAnimSlot.Mammary, false, in dummySex, false, false);
+            if (pumpAnim != null)
+            {
+                mamV2 = XRayV2Renderer.RenderMammaryToolAnimation(
+                    pawn, pumpAnim, isLeft, stretchFill01, hindmilkRatio, milkTint, hasMastitis, assim, compactMam);
+                usedPumpAnim = mamV2 != null;
+            }
+        }
+        if (mamV2 == null && !(isBionicBreast && bionicTex != null))
+        {
+            mamV2 = XRayV2Renderer.RenderMammary(
+                pawn, cupIdx, isLeft, spec.G0, spec.G1, spec.G2, spec.G3,
+                stretchFill01, hindmilkRatio, milkTint, hasMastitis,
+                Color.white, compactMam, "Teardrop", assim, flowInt, regenProg, mamMat);
+        }
         if (mamV2 != null)
         {
             GUI.color = Color.white;
@@ -537,10 +1048,31 @@ internal static class AnatomyXRayCanvas
             GUI.DrawTexture(glandBox, AnatomyXRayTextures.SoftGlow);
         }
 
-        // 7) 喷乳反射沿输乳管冲涌 + 乳头顶点设备轮廓（按罩杯精确对齐乳头）
+        // 7) 喷乳反射沿输乳管冲涌 + 乳头顶点设备轮廓（优先使用 Blender Anchor_Nipple 自动导出表，缺失回退 CupSpecs）
+        string cupTag = AnatomyXRayTextures.MammaryCupTags[Mathf.Clamp(cupIdx, 0, 9)];
+        float apexU = isLeft ? spec.ApexU : (1f - spec.ApexU);
+        float apexV = spec.ApexV;
+        if (XRayV2Renderer.TryGetNippleAnchor(cupTag, "Teardrop", isLeft, out float aUvX, out float aUvY, out _))
+        {
+            apexU = aUvX;
+            apexV = aUvY;
+        }
         Vector2 apex = new(
-            artRect.x + artRect.width * (isLeft ? spec.ApexU : (1f - spec.ApexU)),
-            artRect.y + artRect.height * spec.ApexV);
+            artRect.x + artRect.width * apexU,
+            artRect.y + artRect.height * apexV);
+
+        if (Mouse.IsOver(artRect) && Event.current != null)
+        {
+            float su = Mathf.Clamp01((Event.current.mousePosition.x - artRect.x) / Mathf.Max(1f, artRect.width));
+            float sv = Mathf.Clamp01((Event.current.mousePosition.y - artRect.y) / Mathf.Max(1f, artRect.height));
+            XRayMaskHitKind mHit = XRayV2Renderer.HitTestMammarySide(cupIdx, isLeft, su, sv);
+            if (mHit == XRayMaskHitKind.MammarySinus)
+                TooltipHandler.TipRegion(artRect, "MilkCum.XRayHotspotSinus".Translate());
+            else if (mHit == XRayMaskHitKind.MammaryAlveoli)
+                TooltipHandler.TipRegion(artRect, "MilkCum.XRayHotspotAlveoli".Translate());
+            else if (mHit == XRayMaskHitKind.MammaryDuct)
+                TooltipHandler.TipRegion(artRect, "MilkCum.XRayHotspotDuct".Translate());
+        }
 
         if (letdownMult > 1.05f && !missingNipple)
         {
@@ -554,15 +1086,58 @@ internal static class AnatomyXRayCanvas
 
         if (missingNipple)
         {
-            GUI.color = new Color(1f, 0.42f, 0.20f, 0.35f + 0.28f * pulse);
-            GUI.DrawTexture(new Rect(apex.x - 18f, apex.y - 18f, 36f, 36f), AnatomyXRayTextures.SoftGlow);
-            GUI.color = new Color(0.95f, 0.24f, 0.22f, 0.95f);
-            Widgets.DrawBoxSolid(new Rect(apex.x - 2f, apex.y - 9f, 4f, 18f), GUI.color);
+            Texture2D nipDash = XRayV2Renderer.GetLosslessAssetTexture("Nipples/Nipple_Missing_Dashed.png");
+            if (nipDash != null)
+            {
+                GUI.color = new Color(1f, 0.65f, 0.65f, 0.72f + 0.25f * pulse);
+                GUI.DrawTexture(new Rect(apex.x - 16f, apex.y - 16f, 32f, 32f), nipDash);
+            }
+            else
+            {
+                GUI.color = new Color(1f, 0.42f, 0.20f, 0.35f + 0.28f * pulse);
+                GUI.DrawTexture(new Rect(apex.x - 18f, apex.y - 18f, 36f, 36f), AnatomyXRayTextures.SoftGlow);
+                GUI.color = new Color(0.95f, 0.24f, 0.22f, 0.95f);
+                Widgets.DrawBoxSolid(new Rect(apex.x - 2f, apex.y - 9f, 4f, 18f), GUI.color);
+            }
         }
         else
         {
-            DrawMammaryDevices(artRect, apex, isLeft, pawn, pumpingActive, overflowLeak);
+            // 在 Anchor_Nipple 处叠加独立乳晕与 5 态乳头（中性 Straight Alpha 按泌乳/同化动态染色）
+            if (!compactMam)
+            {
+                string areolaTag = cupIdx >= 6 ? "Large" : (cupIdx >= 3 ? "Medium" : "Small");
+                Texture2D areolaTex = XRayV2Renderer.GetLosslessAssetTexture($"Areolas/Areola_{areolaTag}.png");
+                if (areolaTex != null)
+                {
+                    Color arCol = assim >= 0.5f ? new Color(0.76f, 0.58f, 0.96f, 0.45f)
+                        : (stretchFill01 > 0.4f ? new Color(0.86f, 0.62f, 0.66f, 0.38f) : new Color(0.92f, 0.80f, 0.82f, 0.30f));
+                    GUI.color = arCol;
+                    float asz = Mathf.Clamp(artRect.width * 0.14f, 22f, 44f);
+                    GUI.DrawTexture(new Rect(apex.x - asz * 0.5f, apex.y - asz * 0.5f, asz, asz), areolaTex);
+                }
+                string nipTag = pumpingActive ? "Protruding" : (engorged ? "Enlarged" : (stretchFill01 > 0.25f ? "Standard" : "Flat"));
+                Texture2D nipTex = XRayV2Renderer.GetLosslessAssetTexture($"Nipples/Nipple_{nipTag}.png");
+                if (nipTex != null)
+                {
+                    GUI.color = new Color(1f, 1f, 1f, 0.72f);
+                    float nsz = Mathf.Clamp(artRect.width * 0.085f, 14f, 26f);
+                    GUI.DrawTexture(new Rect(apex.x - nsz * 0.5f, apex.y - nsz * 0.5f, nsz, nsz), nipTex);
+                }
+            }
+            DrawMammaryDevices(artRect, apex, isLeft, pawn, pumpingActive, overflowLeak, skipPumpCup: usedPumpAnim);
             DrawMammaryFlowEffects(glandBox, apex, isLeft, pawn, stretchFill01, milkTint, pumpingActive, overflowLeak, letdownMult);
+        }
+
+        // 大窗 LOD：神经丛敏感脉冲
+        if (!compactMam && (pumpingActive || hasMastitis || letdownMult > 1.05f))
+        {
+            Texture2D plexus = XRayV2Renderer.GetLosslessAssetTexture("FX/Neural_Plexus_Breast.png");
+            if (plexus != null)
+            {
+                float pa = (hasMastitis ? 0.42f : 0.28f) * (0.65f + 0.35f * pulse);
+                GUI.color = hasMastitis ? new Color(1f, 0.48f, 0.48f, pa) : new Color(0.70f, 0.94f, 1f, pa);
+                GUI.DrawTexture(artRect, plexus);
+            }
         }
         XRayOverlayRegistry.DrawSlotOverlays(artRect, pawn, XRayOverlaySlot.MammaryDetail, pawn?.gender == Gender.Male, stretchFill01, false);
         GUI.color = Color.white;
@@ -591,14 +1166,19 @@ internal static class AnatomyXRayCanvas
         sbyte flowDir = SampleFlow(pawn, isLeft ? 0 : 1, estMl, out float intensity);
         bool lactating = pawn != null && pawn.IsLactating();
 
+        // 根据实际乳头锚点自动判断朝向（同时兼容 Blender 3D 朝左 _L.png 与旧镂空底图）
+        bool facesRight = apex.x >= glandBox.center.x;
+        float outSign = facesRight ? 1f : -1f;
+        float glandBackFrac = facesRight ? 0.14f : 0.86f;
+
         // 1) 流入（乳腺腺泡合成蓄乳微滴）：液量增长时高亮，泌乳未满时维持柔和生理微流
         if (flowDir > 0 || (lactating && stretchFill01 < 0.99f))
         {
             float spd = flowDir > 0 ? Mathf.Lerp(0.85f, 1.45f, intensity) : 0.42f;
             float alpha = flowDir > 0 ? Mathf.Lerp(0.60f, 0.95f, intensity) : 0.32f;
             Color synCol = new(hindCol.r, hindCol.g, hindCol.b, alpha);
-            Vector2 lobTop = new(glandBox.x + glandBox.width * (isLeft ? 0.10f : 0.90f), glandBox.y + glandBox.height * 0.22f);
-            Vector2 lobBot = new(glandBox.x + glandBox.width * (isLeft ? 0.12f : 0.88f), glandBox.y + glandBox.height * 0.78f);
+            Vector2 lobTop = new(glandBox.x + glandBox.width * glandBackFrac, glandBox.y + glandBox.height * 0.22f);
+            Vector2 lobBot = new(glandBox.x + glandBox.width * glandBackFrac, glandBox.y + glandBox.height * 0.78f);
             Vector2 poolMid = new(glandBox.center.x, glandBox.yMax - glandBox.height * Mathf.Max(0.18f, stretchFill01 * 0.65f));
             DrawFlowStream(lobTop, Vector2.Lerp(lobTop, poolMid, 0.4f), poolMid, 2, spd, synCol, 5.5f, reverse: false, withImpactRipple: flowDir > 0);
             DrawFlowStream(lobBot, Vector2.Lerp(lobBot, poolMid, 0.4f), poolMid, 2, spd * 0.9f, synCol, 5.5f, reverse: false, withImpactRipple: false);
@@ -611,34 +1191,35 @@ internal static class AnatomyXRayCanvas
             float spd = pumpingActive ? 1.55f : (flowDir < 0 ? Mathf.Lerp(1.0f, 1.8f, intensity) : 0.88f);
             if (letdownMult <= 1.05f)
             {
-                Vector2 pMid = new(glandBox.x + glandBox.width * (isLeft ? 0.22f : 0.78f), glandBox.y + glandBox.height * 0.52f);
+                Vector2 pMid = new(glandBox.x + glandBox.width * (facesRight ? 0.22f : 0.78f), glandBox.y + glandBox.height * 0.52f);
                 DrawFlowStream(pMid, Vector2.Lerp(pMid, apex, 0.5f), apex, 2, spd * 0.9f, foreCol, 6f, reverse: false, withImpactRipple: false);
             }
             if (pumpingActive)
             {
-                Vector2 p1 = new(apex.x + (isLeft ? 18f : -18f), apex.y + 1f);
-                Vector2 p2 = new(apex.x + (isLeft ? 28f : -28f), apex.y + 22f);
+                Vector2 p1 = new(apex.x + outSign * 18f, apex.y + 1f);
+                Vector2 p2 = new(apex.x + outSign * 28f, apex.y + 22f);
                 DrawFlowStream(apex, p1, p2, 4, spd, foreCol, 7.5f, reverse: false, withImpactRipple: true);
             }
             else if (overflowLeak > 0.0005f)
             {
-                Vector2 d1 = new(apex.x + (isLeft ? 6f : -6f), apex.y + 10f);
-                Vector2 d2 = new(apex.x + (isLeft ? 8f : -8f), apex.y + 34f);
+                Vector2 d1 = new(apex.x + outSign * 6f, apex.y + 10f);
+                Vector2 d2 = new(apex.x + outSign * 8f, apex.y + 34f);
                 DrawFlowStream(apex, d1, d2, 2, 0.85f, foreCol, 6.5f, reverse: false, withImpactRipple: true);
             }
             else
             {
-                Vector2 e1 = new(apex.x + (isLeft ? 14f : -14f), apex.y + 4f);
-                Vector2 e2 = new(apex.x + (isLeft ? 26f : -26f), apex.y + 24f);
+                Vector2 e1 = new(apex.x + outSign * 14f, apex.y + 4f);
+                Vector2 e2 = new(apex.x + outSign * 26f, apex.y + 24f);
                 DrawFlowStream(apex, e1, e2, 3, spd, foreCol, 7f, reverse: false, withImpactRipple: true);
             }
         }
     }
 
-    static void DrawMammaryDevices(Rect artRect, Vector2 apex, bool isLeft, Pawn pawn, bool pumpingActive, float overflowLeak)
+    static void DrawMammaryDevices(Rect artRect, Vector2 apex, bool isLeft, Pawn pawn, bool pumpingActive, float overflowLeak, bool skipPumpCup = false)
     {
         if (pawn?.apparel?.WornApparel == null) return;
         float t = Time.realtimeSinceStartup;
+        bool facesRight = apex.x >= artRect.center.x;
         bool hasPump = false;
         bool hasPad = false;
         float padFill = 0f;
@@ -666,7 +1247,7 @@ internal static class AnatomyXRayCanvas
         if (hasPad && AnatomyXRayTextures.DeviceNursingPad != null)
         {
             float pw = 22f, ph = 34f;
-            float px = isLeft ? apex.x - 4f : apex.x - pw + 4f;
+            float px = facesRight ? apex.x - 4f : apex.x - pw + 4f;
             Color padCol = Color.Lerp(new Color(0.92f, 0.94f, 0.96f, 0.65f), new Color(1f, 0.96f, 0.76f, 0.92f), Mathf.Clamp01(padFill));
             GUI.color = padCol;
             GUI.DrawTexture(new Rect(px, apex.y - ph * 0.5f, pw, ph), AnatomyXRayTextures.DeviceNursingPad);
@@ -692,14 +1273,14 @@ internal static class AnatomyXRayCanvas
             Widgets.DrawBoxSolid(new Rect(apex.x + jx - 4f, apex.y + jy - 6f, 8f, 12f), GUI.color);
         }
 
-        // 4) 吸乳泵半透明喇叭罩（抽吸脉动）
-        Texture2D cupTex = isLeft ? AnatomyXRayTextures.DeviceBreastPumpCupL : AnatomyXRayTextures.DeviceBreastPumpCupR;
-        if (hasPump && cupTex != null)
+        // 4) 吸乳泵半透明喇叭罩（抽吸脉动；若已由 3D BreastPump_L 序列内绘则跳过避免重影）
+        Texture2D cupTex = facesRight ? AnatomyXRayTextures.DeviceBreastPumpCupL : AnatomyXRayTextures.DeviceBreastPumpCupR;
+        if (hasPump && !skipPumpCup && cupTex != null)
         {
             float vac = pumpingActive ? (1f + 0.05f * Mathf.Sin(t * 6.0f)) : 1f;
             float cw = Mathf.Clamp(artRect.width * 0.24f, 30f, 52f) * vac;
             float ch = cw;
-            float cx = isLeft ? apex.x - cw * 0.14f : apex.x - cw * 0.86f;
+            float cx = facesRight ? apex.x - cw * 0.14f : apex.x - cw * 0.86f;
             GUI.color = pumpingActive ? new Color(0.84f, 0.96f, 1.00f, 0.96f) : new Color(0.76f, 0.86f, 0.94f, 0.62f);
             GUI.DrawTexture(new Rect(cx, apex.y - ch * 0.5f, cw, ch), cupTex);
             if (pumpingActive && AnatomyXRayTextures.RippleRing != null)
@@ -751,10 +1332,24 @@ internal static class AnatomyXRayCanvas
 
             if (hasVagina && hasPenis)
             {
-                string toggleLab = (showMale ? "MilkCum.XRayPelvicViewMale" : "MilkCum.XRayPelvicViewFemale").Translate();
-                btnRx -= 84f;
-                if (UiFlowLayout.DrawButton(new Rect(btnRx, artCard.y + 3f, 84f, 20f), toggleLab, UiBtnTone.Purple))
-                    _pelvisPreferMale = !_pelvisPreferMale;
+                bool showingFuta = _pelvisPreferFuta && XRayV2Renderer.HasFutaPelvisAsset;
+                string toggleLab = (showingFuta
+                    ? "MilkCum.XRayPelvicViewFuta"
+                    : (showMale ? "MilkCum.XRayPelvicViewMale" : "MilkCum.XRayPelvicViewFemale")).Translate();
+                btnRx -= 90f;
+                if (UiFlowLayout.DrawButton(new Rect(btnRx, artCard.y + 3f, 90f, 20f), toggleLab, UiBtnTone.Purple))
+                {
+                    if (XRayV2Renderer.HasFutaPelvisAsset)
+                    {
+                        if (_pelvisPreferFuta) { _pelvisPreferFuta = false; _pelvisPreferMale = false; }
+                        else if (!_pelvisPreferMale) { _pelvisPreferMale = true; }
+                        else { _pelvisPreferFuta = true; _pelvisPreferMale = false; }
+                    }
+                    else
+                    {
+                        _pelvisPreferMale = !_pelvisPreferMale;
+                    }
+                }
                 btnRx -= 4f;
             }
             if (hasLink)
@@ -776,39 +1371,62 @@ internal static class AnatomyXRayCanvas
 
             Rect artArea = new(artCard.x + 6f, artCard.y + 24f, artCard.width - 12f, artCard.height - 28f);
 
+            Rect renderedPelvisRect = artArea;
+            bool renderedV2 = false;
             if (hasLink && _pelvisShowLinked && TryDrawLinkedTransferArtwork(artArea, pawn, snap, linkPartner, compact: false))
             {
                 // 双人互联实时输液 X-Ray 已完成绘制
             }
             else
             {
-                DrawRealPelvicArtwork(artArea, pawn, snap, mSnap, showMale, compact: false);
+                DrawRealPelvicArtwork(artArea, pawn, snap, mSnap, showMale, compact: false, out renderedPelvisRect, out renderedV2);
             }
 
             // 右侧三腔室数值侧栏
             DrawPelvicSidebar(sideCard, pawn, actor, snap, mSnap, showMale);
 
-            // X 光骨盆主图 & 底部栏右键直达权限/设备快捷操控菜单
+            // 基于 *_Mask.png 的像素级热区反查（悬停 Tooltip + 右键直达端口控制菜单）
             Event ev = Event.current;
-            if (ev != null && ev.type == EventType.MouseDown && ev.button == 1)
+            if (Mouse.IsOver(renderedPelvisRect))
             {
-                if (Mouse.IsOver(artArea))
+                Vector2 mp = ev != null ? ev.mousePosition : Vector2.zero;
+                float u = Mathf.Clamp01((mp.x - renderedPelvisRect.x) / Mathf.Max(1f, renderedPelvisRect.width));
+                float v = Mathf.Clamp01((mp.y - renderedPelvisRect.y) / Mathf.Max(1f, renderedPelvisRect.height));
+                XRayMaskHitKind maskHit = renderedV2
+                    ? XRayV2Renderer.HitTestPelvis(pawn, showMale, u, v)
+                    : XRayMaskHitKind.None;
+
+                if (maskHit != XRayMaskHitKind.None)
+                {
+                    string hTip = maskHit switch
+                    {
+                        XRayMaskHitKind.Bladder => $"{"MilkCum.XRayHotspotBladder".Translate()} · {snap?.BladderChamber?.OccupiedMl ?? 0f:0}/{snap?.BladderChamber?.CapacityMl ?? 0f:0} mL",
+                        XRayMaskHitKind.Womb => $"{"MilkCum.XRayHotspotWomb".Translate()} · {snap?.WombChamber?.OccupiedMl ?? 0f:0}/{snap?.WombChamber?.CapacityMl ?? 0f:0} mL",
+                        XRayMaskHitKind.Rectum => $"{"MilkCum.XRayHotspotRectum".Translate()} · {snap?.RectumChamber?.OccupiedMl ?? 0f:0}/{snap?.RectumChamber?.CapacityMl ?? 0f:0} mL",
+                        _ => null,
+                    };
+                    if (!string.IsNullOrEmpty(hTip))
+                        TooltipHandler.TipRegion(renderedPelvisRect, $"{hTip}\n{"MilkCum.XRayRightClickHint".Translate()}");
+                }
+
+                if (ev != null && ev.type == EventType.MouseDown && ev.button == 1)
                 {
                     ev.Use();
-                    float u = Mathf.Clamp01((ev.mousePosition.x - artArea.x) / Mathf.Max(1f, artArea.width));
-                    float v = Mathf.Clamp01((ev.mousePosition.y - artArea.y) / Mathf.Max(1f, artArea.height));
                     UnifiedBodyPort port;
-                    if (showMale)
+                    if (maskHit == XRayMaskHitKind.Bladder) port = UnifiedBodyPort.Urethra;
+                    else if (maskHit == XRayMaskHitKind.Womb) port = UnifiedBodyPort.Genitals;
+                    else if (maskHit == XRayMaskHitKind.Rectum) port = UnifiedBodyPort.Anus;
+                    else if (showMale)
                         port = u > 0.56f ? UnifiedBodyPort.Anus : (v > 0.54f && u < 0.48f ? UnifiedBodyPort.Genitals : UnifiedBodyPort.Urethra);
                     else
                         port = u < 0.44f ? UnifiedBodyPort.Urethra : (u > 0.58f ? UnifiedBodyPort.Anus : UnifiedBodyPort.Genitals);
                     NiceHealthTabQuickMenu.OpenForPort(pawn, port, actor, fromXRay: true);
                 }
-                else if (Mouse.IsOver(footerRect))
-                {
-                    ev.Use();
-                    NiceHealthTabQuickMenu.OpenOverview(pawn, actor, fromXRay: true);
-                }
+            }
+            else if (ev != null && ev.type == EventType.MouseDown && ev.button == 1 && Mouse.IsOver(footerRect))
+            {
+                ev.Use();
+                NiceHealthTabQuickMenu.OpenOverview(pawn, actor, fromXRay: true);
             }
         }
         finally
@@ -835,7 +1453,7 @@ internal static class AnatomyXRayCanvas
             : default;
 
         Rect artArea = new(rect.x, rect.y, rect.width, rect.height - 18f);
-        DrawRealPelvicArtwork(artArea, pawn, snap, mSnap, showMale, compact: true);
+        DrawRealPelvicArtwork(artArea, pawn, snap, mSnap, showMale, compact: true, out _, out _);
 
         Text.Font = GameFont.Tiny;
         Text.Anchor = TextAnchor.MiddleCenter;
@@ -1211,8 +1829,12 @@ internal static class AnatomyXRayCanvas
         FluidAccessSnapshot snap,
         MenstruationCompat.MenstruationVisualSnapshot mSnap,
         bool showMale,
-        bool compact)
+        bool compact,
+        out Rect renderedImgRect,
+        out bool renderedV2)
     {
+        renderedImgRect = artArea;
+        renderedV2 = false;
         float pulse = 0.5f + 0.5f * Mathf.Sin(Time.realtimeSinceStartup * 3.0f);
         int babyCount = 0;
         bool isEgg = false;
@@ -1254,38 +1876,66 @@ internal static class AnatomyXRayCanvas
             DrawPelvicDevices(cbRect, pawn, showMale, hasRealCatheterArt: false);
             XRayOverlayRegistry.DrawSlotOverlays(cbRect, pawn, XRayOverlaySlot.BladderDevice, showMale, hasCath ? 1f : 0f, false);
             XRayOverlayRegistry.DrawSlotOverlays(cbRect, pawn, XRayOverlaySlot.RectumDevice, showMale, FluidInfusionUtility.IsChamberSealed(pawn, FluidInfusionChamber.Anus) ? 1f : 0f, false);
+            renderedImgRect = cbRect;
             GUI.color = Color.white;
             return;
         }
 
         // ─── X-Ray 2.0 真实透明黏膜渲染管线（非妊娠/排卵/自定义种族胎儿走 2.0；人类孕期直接回归真实 W1..W3 / M1..M10 医学 PNG 切面，绝不叠丑程序胎儿）───
         bool hasCustomRaceFetus = !showMale && pregProg > 0.005f
-            && XRayOverlayRegistry.HasReplacingOverlay(pawn, XRayOverlaySlot.WombFetus, false, pregProg, isEgg);
+            && XRayOverlayRegistry.HasReplacingOverlay(pawn, XRayOverlaySlot.WombFetus, false, pregProg, isEgg, Mathf.Max(1, babyCount));
         bool useAnalCutout = hasLiveSex && sexState.IsAnal
             && (showMale ? AnatomyXRayTextures.RealPelvisMaleSexAnal : AnatomyXRayTextures.RealPelvisFemaleSexAnal) != null;
         bool useRealHumanPregCutout = !showMale && !isEgg && pregProg > 0.005f && !hasCustomRaceFetus;
         if (!useAnalCutout && !useRealHumanPregCutout && XRayV2Renderer.IsAvailable)
         {
-            XRayV2ThrustKind thrustKind = showMale
-                ? XRayV2ThrustKind.None
-                : XRayV2StateSelector.SelectThrustKind(hasLiveSex && sexState.IsVaginal, hasLiveSex && sexState.IsMachine, HasWornVaginalVibrator(pawn), HasWornVaginalDilator(pawn));
+            bool isPregOrLargeWomb = !showMale && (pregProg > 0.05f || wFill01 > 0.72f);
+            bool useFuta = (snap?.ShowGenitalsVagina == true && snap?.ShowGenitalsSemen == true) && _pelvisPreferFuta && XRayV2Renderer.HasFutaPelvisAsset;
+            float pAssim = Mathf.Max(
+                LatexAssimilationSystem.GetPortAssimilationProgress(pawn, UnifiedBodyPort.Genitals),
+                LatexAssimilationSystem.GetPortAssimilationProgress(pawn, UnifiedBodyPort.Urethra),
+                LatexAssimilationSystem.GetPortAssimilationProgress(pawn, UnifiedBodyPort.Anus));
+            XRayOrganMaterialKind pMat = ResolveOrganMaterial(pawn, pAssim, false);
 
-            Texture2D v2Tex = thrustKind != XRayV2ThrustKind.None
-                ? XRayV2Renderer.RenderFemaleThrustAnimation(pawn, snap, thrustKind, hasLiveSex && sexState.EjacActive, hasLiveSex && sexState.IsMachine, mSnap.IsBleeding, compact, liveFillScale)
-                : XRayV2Renderer.RenderSinglePelvis(pawn, snap, showMale, mSnap.IsBleeding, hasCath, cathValveOpen, cathInfusing, compact, liveFillScale, 0f, isEgg, null);
+            XRayToolAnimDef activeTool = null;
+            if (!showMale && !useFuta)
+            {
+                activeTool = XRayToolAnimRegistry.TryResolveActiveTool(
+                    pawn, XRayToolAnimSlot.Uterine, false, in sexState, hasLiveSex, isPregOrLargeWomb);
+                if (activeTool == null)
+                {
+                    activeTool = XRayToolAnimRegistry.TryResolveActiveTool(
+                        pawn, XRayToolAnimSlot.Vaginal, false, in sexState, hasLiveSex, isPregOrLargeWomb);
+                }
+            }
+            if (activeTool == null && !useFuta)
+            {
+                activeTool = XRayToolAnimRegistry.TryResolveActiveTool(
+                    pawn, XRayToolAnimSlot.Anal, showMale, in sexState, hasLiveSex, isPregOrLargeWomb);
+            }
+
+            Texture2D v2Tex = activeTool != null
+                ? XRayV2Renderer.RenderToolAnimation(pawn, snap, activeTool, hasLiveSex && sexState.EjacActive, hasLiveSex && sexState.IsMachine, mSnap.IsBleeding, compact, liveFillScale)
+                : XRayV2Renderer.RenderSinglePelvis(pawn, snap, showMale, mSnap.IsBleeding, hasCath, cathValveOpen, cathInfusing, compact, liveFillScale, pregProg, isEgg, null, useFuta, pAssim, pMat);
 
             if (v2Tex != null)
             {
                 Rect v2Rect = FitAspectRect(artArea, v2Tex.width / (float)Mathf.Max(1, v2Tex.height));
+                renderedImgRect = v2Rect;
+                renderedV2 = true;
+                XRayV2Renderer.TryGetActivePelvisCavity(pawn, XRayMaskHitKind.Womb, out XRayV2CavityIndex wombMask);
+                XRayV2Renderer.TryGetActivePelvisCavity(pawn, XRayMaskHitKind.Bladder, out XRayV2CavityIndex bladderMask);
+                XRayV2Renderer.TryGetActivePelvisCavity(pawn, XRayMaskHitKind.Rectum, out XRayV2CavityIndex rectumMask);
+
                 GUI.color = Color.white;
                 GUI.DrawTexture(v2Rect, v2Tex);
-                XRayOverlayRegistry.DrawSlotOverlays(v2Rect, pawn, XRayOverlaySlot.PelvisBase, showMale, pregProg, isEgg);
+                XRayOverlayRegistry.DrawSlotOverlays(v2Rect, pawn, XRayOverlaySlot.PelvisBase, showMale, pregProg, isEgg, Mathf.Max(1, babyCount));
 
                 // 轻量化生理状态与特殊叠加（绝不叠加旧版蓝线假导尿管或程序几何假图形！）
                 if (!showMale)
                 {
                     var anatV2 = pawn.GetAnatomyComp();
-                    if (anatV2?.HasIntactHymen() == true && thrustKind == XRayV2ThrustKind.None)
+                    if (anatV2?.HasIntactHymen() == true && activeTool == null)
                     {
                         Vector2 hy = Pt(v2Rect, 0.495f, 0.675f);
                         if (AnatomyXRayTextures.DetailHymen != null)
@@ -1295,25 +1945,34 @@ internal static class AnatomyXRayCanvas
                         }
                     }
 
-                    // 排卵柔光 / 自定义 XRayOverlayDef 真图（零 C# 几何假卵子/IUD/虫卵）
-                    bool ovumReplaced = XRayOverlayRegistry.DrawSlotOverlays(
-                        v2Rect, pawn, XRayOverlaySlot.WombOvum, false, mSnap.IsOvulating ? 1f : 0f, false, Mathf.Max(1, mSnap.EggStack));
-                    if (!ovumReplaced && (mSnap.IsOvulating || mSnap.EggStack > 0) && AnatomyXRayTextures.SoftGlow != null)
+                    // 排卵 / 受精 3 帧动画 / 分裂 / 着床 / 经期出血 / 虫卵寄生 + 自定义 XRayOverlayDef（支持 clipToChamberMask）
+                    bool eggReplaced = isEgg && XRayOverlayRegistry.HasReplacingOverlay(pawn, XRayOverlaySlot.WombFetus, false, pregProg, true, Mathf.Max(1, babyCount));
+                    XRayOverlayRegistry.DrawSlotOverlays(
+                        v2Rect, pawn, XRayOverlaySlot.WombOvum, false, mSnap.IsOvulating ? 1f : 0f, false, Mathf.Max(1, mSnap.EggStack), wombMask);
+                    DrawMenstruationCycleOverlays(v2Rect, pawn, mSnap, isEgg && !eggReplaced, babyCount, pregProg, pulse);
+
+                    XRayOverlayRegistry.DrawSlotOverlays(
+                        v2Rect, pawn, XRayOverlaySlot.WombDevice, false, HasImplantedIUD(pawn) ? 1f : 0f, false, 1, wombMask);
+
+                    bool fetusReplaced = XRayOverlayRegistry.DrawSlotOverlays(
+                        v2Rect, pawn, XRayOverlaySlot.WombFetus, false, pregProg, isEgg, Mathf.Max(1, babyCount), wombMask);
+                    if (!fetusReplaced && isEgg == false && pregProg > 0.005f)
                     {
-                        Vector2 op = Pt(v2Rect, 0.495f, 0.395f);
-                        GUI.color = new Color(1.00f, 0.90f, 0.52f, 0.42f + 0.30f * pulse);
-                        GUI.DrawTexture(new Rect(op.x - 10f, op.y - 10f, 20f, 20f), AnatomyXRayTextures.SoftGlow);
+                        GetPregnancyDetails(pawn, out _, out _, out string spLbl, out _);
+                        Texture2D nhFetus = ResolveNonHumanFetusTexture(pawn, isEgg, spLbl);
+                        if (nhFetus != null)
+                        {
+                            float breath = 1f + 0.03f * pulse;
+                            float sz = Mathf.Lerp(26f, 68f, Mathf.Clamp01(pregProg)) * breath;
+                            Vector2 fc = Pt(v2Rect, 0.495f, 0.415f);
+                            GUI.color = Color.white;
+                            GUI.DrawTexture(new Rect(fc.x - sz * 0.5f, fc.y - sz * 0.5f, sz, sz), nhFetus, ScaleMode.ScaleToFit);
+                        }
                     }
-
-                    XRayOverlayRegistry.DrawSlotOverlays(
-                        v2Rect, pawn, XRayOverlaySlot.WombDevice, false, HasImplantedIUD(pawn) ? 1f : 0f, false);
-
-                    XRayOverlayRegistry.DrawSlotOverlays(
-                        v2Rect, pawn, XRayOverlaySlot.WombFetus, false, pregProg, isEgg, Mathf.Max(1, babyCount));
 
                     int parasitesV2 = GonadzCompat.CountWombOrGonadParasites(pawn);
                     bool parReplaced = XRayOverlayRegistry.DrawSlotOverlays(
-                        v2Rect, pawn, XRayOverlaySlot.WombParasite, false, parasitesV2 > 0 ? 1f : 0f, false, Mathf.Max(1, parasitesV2));
+                        v2Rect, pawn, XRayOverlaySlot.WombParasite, false, parasitesV2 > 0 ? 1f : 0f, false, Mathf.Max(1, parasitesV2), wombMask);
                     if (!parReplaced && parasitesV2 > 0)
                     {
                         float pp = 0.72f + 0.28f * Mathf.Sin(Time.realtimeSinceStartup * 4.5f);
@@ -1344,19 +2003,32 @@ internal static class AnatomyXRayCanvas
                         DrawLiveIntercourseAndEjaculation(v2Rect, default, default, pawn, sexState, showMale: true, compact);
                 }
 
-                // 在 X-Ray 2.0 上补画塞具/震动棒/吸精吸阴泵（跳过已由 V2 管线内绘的导尿管与阴道震动棒）
+                // 在 X-Ray 2.0 上补画塞具/震动棒/吸精吸阴泵（跳过已由工具动画内绘的导尿管与阴道震动棒）
                 DrawPelvicDevices(v2Rect, pawn, showMale, hasRealCatheterArt: true,
-                    skipVaginalVibrator: thrustKind == XRayV2ThrustKind.Vibrator, skipCatheterDroplets: true);
-                XRayOverlayRegistry.DrawSlotOverlays(v2Rect, pawn, XRayOverlaySlot.BladderDevice, showMale, hasCath ? 1f : 0f, false);
-                XRayOverlayRegistry.DrawSlotOverlays(v2Rect, pawn, XRayOverlaySlot.RectumDevice, showMale, FluidInfusionUtility.IsChamberSealed(pawn, FluidInfusionChamber.Anus) ? 1f : 0f, false);
+                    skipVaginalVibrator: activeTool?.suppressesVaginalVibratorOverlay == true, skipCatheterDroplets: true);
+                XRayOverlayRegistry.DrawSlotOverlays(v2Rect, pawn, XRayOverlaySlot.BladderDevice, showMale, hasCath ? 1f : 0f, false, 1, bladderMask);
+                XRayOverlayRegistry.DrawSlotOverlays(v2Rect, pawn, XRayOverlaySlot.RectumDevice, showMale, FluidInfusionUtility.IsChamberSealed(pawn, FluidInfusionChamber.Anus) ? 1f : 0f, false, 1, rectumMask);
 
-                // 乳胶同化微光
+                // 乳胶同化微光 + 大窗 LOD 神经丛敏感脉冲 + 双生共振光桥
                 float uAssimV2 = LatexAssimilationSystem.GetPortAssimilationProgress(pawn, UnifiedBodyPort.Urethra);
                 float gAssimV2 = LatexAssimilationSystem.GetPortAssimilationProgress(pawn, UnifiedBodyPort.Genitals);
                 float aAssimV2 = LatexAssimilationSystem.GetPortAssimilationProgress(pawn, UnifiedBodyPort.Anus);
                 if (uAssimV2 > 0.05f) { GUI.color = new Color(ColLatexGlow.r, ColLatexGlow.g, ColLatexGlow.b, uAssimV2 * 0.20f); GUI.DrawTexture(SubRect(v2Rect, 0.28f, 0.44f, 0.56f, 0.60f), AnatomyXRayTextures.SoftGlow); }
                 if (!showMale && gAssimV2 > 0.05f) { GUI.color = new Color(ColLatexGlow.r, ColLatexGlow.g, ColLatexGlow.b, gAssimV2 * 0.20f); GUI.DrawTexture(SubRect(v2Rect, 0.42f, 0.36f, 0.62f, 0.56f), AnatomyXRayTextures.SoftGlow); }
                 if (aAssimV2 > 0.05f) { GUI.color = new Color(ColLatexGlow.r, ColLatexGlow.g, ColLatexGlow.b, aAssimV2 * 0.20f); GUI.DrawTexture(SubRect(v2Rect, 0.58f, 0.40f, 0.74f, 0.68f), AnatomyXRayTextures.SoftGlow); }
+                if (!compact)
+                {
+                    if (hasLiveSex || pAssim > 0.25f)
+                    {
+                        Texture2D pPlex = XRayV2Renderer.GetLosslessAssetTexture("FX/Neural_Plexus_Pelvis.png");
+                        if (pPlex != null)
+                        {
+                            GUI.color = new Color(0.72f, 0.94f, 1f, (hasLiveSex ? 0.38f : 0.22f) * (0.6f + 0.4f * pulse));
+                            GUI.DrawTexture(v2Rect, pPlex);
+                        }
+                    }
+                    DrawTwinResonanceBridgeOverlay(v2Rect, snap);
+                }
                 GUI.color = Color.white;
                 return;
             }
@@ -1376,6 +2048,18 @@ internal static class AnatomyXRayCanvas
         {
             fDesired = SelectFemalePelvisState(hasLiveSex, sexState, pregProg, isEgg, hasCath, mSnap.IsOvulating, bFill01, wFill01, wOcc, rFill01);
             cutout = ResolveFemalePelvisTexture(fDesired, out fResolved);
+            // 多胞胎 (≥2) / 临产入盆 (≥95%) 切换至专属医学图谱切面
+            if (!isEgg && IsPregState(fResolved))
+            {
+                if (pregProg >= 0.95f && AnatomyXRayTextures.FetusLaborEngaged != null)
+                    cutout = AnatomyXRayTextures.FetusLaborEngaged;
+                else if (babyCount >= 2)
+                {
+                    Texture2D tw = pregProg < 0.38f ? AnatomyXRayTextures.FetusTwinsEarly
+                        : (pregProg < 0.72f ? AnatomyXRayTextures.FetusTwinsMid : AnatomyXRayTextures.FetusTwinsLate);
+                    if (tw != null) cutout = tw;
+                }
+            }
             // 实时序列帧播放（Frames/SexVaginal_F00..F02）：零穿模、零黑洞，按抽插节拍或射精微搏动选帧
             if (fResolved == FemalePelvisState.SexVaginal)
             {
@@ -1452,7 +2136,8 @@ internal static class AnatomyXRayCanvas
                 }
             }
 
-            // 真实妊娠胎心搏动脉冲（M9/其他真孕期底图上不叠加几何假胎儿）
+            // 真实妊娠胎心搏动脉冲 + 月经周期叠加（卵巢3态/受精3帧/经期出血/虫卵4档）
+            DrawMenstruationCycleOverlays(imgRect, pawn, mSnap, isEgg, babyCount, pregProg, pulse);
             if (IsPregState(fResolved))
             {
                 float heartPulse = 0.5f + 0.5f * Mathf.Sin(Time.realtimeSinceStartup * 5.2f);
@@ -2113,13 +2798,25 @@ internal static class AnatomyXRayCanvas
                 GUI.color = isEgg ? UiFlowLayout.DetailGreen : UiFlowLayout.DetailGold;
                 Widgets.Label(new Rect(x, y, w, 16f), pregLbl + (babies > 1 ? $" ×{babies}" : ""));
                 y += 16f;
-                if ((!string.IsNullOrEmpty(speciesLbl) || !string.IsNullOrEmpty(fatherLbl)) && y + 15f <= maxY)
+                if (!string.IsNullOrEmpty(fatherLbl) && y + 15f <= maxY)
                 {
                     GUI.color = UiFlowLayout.DetailKey;
-                    string meta = string.IsNullOrEmpty(fatherLbl) ? speciesLbl : (string.IsNullOrEmpty(speciesLbl) ? $"父:{fatherLbl}" : $"{speciesLbl} · 父:{fatherLbl}");
+                    string meta = string.IsNullOrEmpty(speciesLbl) ? $"父:{fatherLbl}" : $"{speciesLbl} · 父:{fatherLbl}";
                     Widgets.Label(new Rect(x, y, w, 15f), meta);
                     y += 15f;
                 }
+                else if (!string.IsNullOrEmpty(speciesLbl) && y + 15f <= maxY)
+                {
+                    GUI.color = UiFlowLayout.DetailKey;
+                    Widgets.Label(new Rect(x, y, w, 15f), speciesLbl);
+                    y += 15f;
+                }
+            }
+            if (mSnap.Available && (mSnap.BirthHumanCount > 0 || mSnap.BirthAnimalCount > 0 || mSnap.BirthEggCount > 0) && y + 15f <= maxY)
+            {
+                GUI.color = UiFlowLayout.DetailKey;
+                Widgets.Label(new Rect(x, y, w, 15f), "MilkCum.XRayBirthHistory".Translate(mSnap.BirthHumanCount, mSnap.BirthAnimalCount, mSnap.BirthEggCount));
+                y += 15f;
             }
             if (isWombInf && y + 18f <= maxY)
             {

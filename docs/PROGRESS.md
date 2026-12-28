@@ -1,10 +1,17 @@
 # 乳井（rjw-cummilk）总进度与状态（PROGRESS）
 
-> HEAD: `main`（已提交） | 更新时间: 2026-12-27 20:38 (北京时间)
+> HEAD: `main`（已提交） | 更新时间: 2026-12-28 04:50 (北京时间)
 > 本文件是唯一活跃进度与状态真源。历史记录见 `docs/archive/`，多 AI 交接见 `docs/HANDOFF.md`，实机人工验收见 `docs/QA_CHECKLIST.md`，挂起贴图见 `docs/ART_BACKLOG.md`。
 
 ## 1. 近期落地（已入库）
 
+- **X-Ray 2.0 Blender 5.3.1 3D 管线与阶段 1–4 全链路升级**：
+  - `tools/blender_xrayv2/{schema,init_human_master,render_xrayv2}.py`、`manifest_default.json`、`README.md`（源工程 `Human_Master.blend` 隔离存放于模组包外）
+  - `Assets/XRayV2/`（283 张无损 PNG、80 张 1/2 分辨率 Raw Mask、13 组 `Anchor_Nipple` 锚点，38.51 MB）
+  - 数据驱动 `XRayToolAnimDef` / `XRayToolAnimRegistry` / `XRayToolAnimMatchMath` 与 `XRayOverlayDef` 扩展（`minMultiCount`/`maxMultiCount`、`clipToChamberMask`、`frameCount`/`fps`、`buildingDefNames`）
+  - `XRayV2Renderer`（28 槽 LRU、Dev 热重载、三滤镜、四材质、`Growth`/`FlowS`/再生扫描、`Futa_Base`、`Head_Side`、`Breast_Front`、`_L.png` 镜像复用与右乳吸奶泵镜像缓存）
+  - `Window_AnatomyXRay` / `AnatomyXRayCanvas` / `MiniXRayHudOverlay`（全局 `IsAdult` 门控、非人形回退、三滤镜持久化切换、头部选项卡、乳房正面⇄侧面切换、多对乳按对切换、`*_Mask.png` 像素热区与独立审阅 11 项修复）
+  - `Defs/XRayOverlayDefs/XRayOverlays_V2Assets.xml`、`Defs/XRayToolAnimDefs/XRayToolAnims_Core.xml`
 - **X-Ray 2.0 光学合成管线**：
   - `Source/MilkCum/UI/XRayV2Renderer.cs`
   - `Source/MilkCum/Milk/Data/XRayV2OpticalMath.cs`
@@ -27,14 +34,14 @@
 
 无（0 项；静态核验，未经游戏内验证）。
 
-### 月经系统深度联动（X-Ray 动图与数据全对齐）代码待办
+### 月经系统深度联动（X-Ray 动图与数据全对齐，0 软桥复用）
 
-- [ ] **排卵 / 受精 3 帧动画 / 分裂 / 着床序列帧播放器与卵巢 3 态切换**（接入 `MenstruationCompat` 状态与 `Overlays/` / `Assets/XRayV2/` 动图）。
-- [ ] **人类孕期动态增强与多胎视觉**：胎动/胎心搏动呼吸微动、临产宫缩入盆切换；对接 `Hediff_MultiplePregnancy` 多胎（2–5 胎）视觉及逐胎物种/生父侧栏展示。
-- [ ] **经期出血子宫壁动效与虫卵寄生多阶段渐进填充渲染**（大卵 3 档 / 小卵 5 档 / 塞满 5 档）。
-- [ ] **异种/动物/机械/植物/史莱姆胎儿软桥**：装有 `rjw_menstruation` / `rjw-menstruation-resources` 时自动回退复用对方 `Fetus/*` 或走 `XRayOverlayDef`。
-- [ ] **侧栏补齐 Menstruation 信息项**：生育次数统计（人/兽/卵）、`OvulationChance`/`ImplantChance` 条、性频率/易损度可选展示。
-- [ ] **乳房孕期乳晕/乳头变化与仿生胸/多乳头切面切换钩子**。
+- [x] **排卵 / 受精 3 帧动画 / 分裂 / 着床序列帧播放器与卵巢 3 态切换**（`AnatomyXRayTextures` + `AnatomyXRayCanvas.DrawMenstruationCycleOverlays`，V2 与 Cutout 双路径生效）。
+- [x] **人类孕期动态增强与多胎视觉**：临产入盆（≥95% → `Fetus_Labor_Engaged`）、双胎早中晚（`Fetus_Twins_Early/Mid/Late`）。
+- [x] **经期出血叠加层与虫卵寄生 4 档渐进渲染**（`Womb_Bleeding_Overlay`、`Insect_Egged_00..03`）。
+- [x] **非人胚胎自有医学图谱匹配**：`Fetus_Canine/Feline/Bovine/Insect/Mechanoid/Slime`（零外部贴图复用）。
+- [x] **侧栏补齐生育历史统计**（`MilkCum.XRayBirthHistory` 读取 `xxx.CountOfBirthHuman/Animal/Egg`）。
+- [x] **仿生乳腺切面自动切换**（`XRay_Mammary_Bionic_Cutout_{L,R}`）。
 
 ### 风格问题 / 值得改进
 
