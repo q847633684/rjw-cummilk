@@ -87,7 +87,7 @@
     <li>Slug.GIY</li>
     <!-- 真·独立 Cumpilation（vegapnk.cumpilation）与空壳同 packageId，不能写 incompatibleWith；带 DLL 时见启动 Log.Error -->
     <li>dur.cumpilation.visuals</li>
-    <!-- RJW KCD Piercings 已内置（Integrations/KCD + Source/BodyFluid/KCD）；与 kcd.piercings 勿同开 -->
+    <!-- RJW KCD Piercings 已内置（Integrations/KCD + Source/BodyFluid/Modules/KCD）；与 kcd.piercings 勿同开 -->
     <li>kcd.piercings</li>
     <!-- S16 内裤/内衣层已内置（Integrations/S16）；与 Euclidean.s16.core 勿同开 -->
     <li>Euclidean.s16.core</li>
@@ -97,7 +97,7 @@
   <description>
 Body Fluids (TianTian.BodyFluids) — RimWorld 1.7 lactation, semen/girl-cum fluid ecosystem (Cumpilation merged), living latex assimilation, hololock access control, Bio-Taiji living resonance, and sibling origin bonds. Requires Harmony, Biotech, and RJW.
 
-乳井（BodyFluid）：泌乳 + 精液收集合并（已内置 Cumpilation）。packageId：TianTian.BodyFluids。
+体液（Body Fluids）：泌乳 + 精液收集合并（已内置 Cumpilation）。packageId：TianTian.BodyFluids。
   - 牛奶：双池泌乳、泵送、产主/允许的消费者。
   - 精液：膨胀、放气（桶/泵）、收集；产主/消费者规则与奶共用。
   - 设置顶部「简单 / 写实」预设：默认取向为简单；写实一键打开四层模型。
