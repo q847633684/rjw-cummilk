@@ -57,7 +57,7 @@
 2. **7 大 Domain 单写者原则**（并行派工时按域切分，跨区必经接口）：
    - **核心配置**：`Source/MilkCum/Core/`、`Directory.Build.props`、`About/`、`LoadFolders.xml`
    - **纯计算**：`Source/MilkCum/Milk/Data/`、`Source/MilkCum.Tests/`
-   - **部位与权限**：`Defs/BodyPartDefs/`、`Defs/AnatomyNodeDefs/`、`Milk/Permissions/`、`Milk/Helpers/AccessGate.cs`
+   - **部位与权限**：`Defs/BodyPartDefs/`、`Defs/AnatomyNodeDefs/`、`Milk/Permissions/`、`Milk/Helpers/Access/AccessGate.cs`
    - **业务玩法**：`Milk/{Comps,Fluids,Givers,Jobs,Buildings,SiblingBond,Thoughts}/`、`Cumpilation/`、`ACI/`、`KCD/`、`RJW/`
    - **UI 与软桥**：`Source/MilkCum/UI/`、`Compat/NiceHealthTab*`、`Compat/AnatomyXRayCompat.cs`、`Textures/UI/`
    - **外部兼容与 XML**：`Source/MilkCum/Compat/`、`Mods/`、`Integrations/`、`Patches/`、`PipeSystem/`、`OnaholeIntegration/`

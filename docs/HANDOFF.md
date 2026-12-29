@@ -15,6 +15,16 @@
 
 ## 最近交接
 
+## [2026-12-29 22:18] Antigravity | Domain: UI 与软桥 / 目录架构整理 | Base: 8e4b9c41 -> WIP（未提交）
+- **完成内容**（UI 死代码瘦身 + NHT 单装按钮回归修复 + 根目录清理 + `Milk/Helpers/` 六域子目录归类）：
+  1. **UI 僵尸代码清理与碎片合并**：`FluidAccessSnapshot.cs` 从 **1,841 行**瘦身至 ~120 行（仅保留主窗实际读取的 5 字段与 `FluidAccessPartFocus` 枚举）；`UiFlowLayout.cs` 从 **422 行**瘦身至 ~185 行（删除未用 X-Ray ViewModel 与配色）；`MilkColumnUi.cs`、`PawnColumnWorker_MilkTextCenter.cs`、`MilkTableCellFormat.cs` 并入 `PawnColumnWorker_MilkFullness.cs`；`FluidAccessUiHelper.cs` 并入 `Window_ProducerRestrictions.cs`。
+  2. **修复 `NiceHealthTabCompat.cs` 按钮回归 Bug**：`DrawHealthCard_Postfix` 门控改为 `Installed && AnatomyXRayCompat.IsActive`，解决「装了 NHT 但未装独立 `TianTian.AnatomyXRay` 时健康页快捷按钮全部消失」的问题。
+  3. **根目录清理**：删除空目录 `Assets/`（`.github/` 已不存在/非空跳过），将 `审阅报告-20261228-114748-3c8835a7/` 归档至 `docs/archive/reviews/`。
+  4. **`Source/MilkCum/Milk/Helpers/` 六域归类（68 文件，0 散落，命名空间保持 `MilkCum.Milk.Helpers` 不变）**：`Lactation/`（24）、`Fluids/`（9）、`Latex/`（4）、`Visuals/`（11）、`Access/`（8）、`Core/`（12）。
+- **改动文件**：`Source/MilkCum/UI/{FluidAccessSnapshot,UiFlowLayout,PawnColumnWorker_MilkFullness,Window_ProducerRestrictions}.cs`（删除 4 个碎文件）、`Source/MilkCum/Compat/NiceHealthTabCompat.cs`、`Source/MilkCum/Milk/Helpers/{Lactation,Fluids,Latex,Visuals,Access,Core}/`、`AGENTS.md`、`docs/HANDOFF.md`、`docs/archive/reviews/审阅报告-20261228-114748-3c8835a7/`。
+- **验证证据**：待下步 `PrePushCheck.ps1` 实测确认。
+- **遗留 / 交给下一棒**：确认无误后按需提交 Git。
+
 ## [2026-12-29 21:44] Antigravity (Swarm) | Domain: 核心配置 / UI 与 X-Ray / 外部兼容与 XML / 纯计算 | Base: 1c4dd7cf -> WIP（未提交）
 - **完成内容**（X-Ray 2.0 正式拆分为独立模组 `TianTian.AnatomyXRay` + 乳井瘦身为纯反射软桥 + v5.0 统一分层总纲落地）：
   1. **独立模组 `Mods/rjw-anatomy-xray`（`TianTian.AnatomyXRay`）创建并验收全绿**：完整迁入 `Assets/XRayV2/`（642 PNG）、`Defs/XRayOverlayDefs/`、`Defs/XRayToolAnimDefs/`（全部 XML 节点改为 `AnatomyXRay.Defs.*`，0 残留旧类标签）、28 个 `AnatomyXRay.*` 源码文件、8 套纯计算单测（220/220 通过）及独立 `Languages/{English,ChineseSimplified}/Keyed/AnatomyXRay.xml`（13 键 1:1）；零 `MilkCum.dll` 依赖，单一 Harmony ID `TianTian.AnatomyXRay`，提供跨 Mod 公共反射 API `AnatomyXRay.API.AnatomyXRayBridge`。

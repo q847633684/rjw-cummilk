@@ -8,7 +8,7 @@ using Verse;
 
 namespace MilkCum.UI;
 
-public class PawnColumnWorker_MilkFullness : PawnColumnWorker_MilkTextCenter
+public class PawnColumnWorker_MilkFullness : PawnColumnWorker_Text
 {
     static readonly List<BreastPoolEntry> ColumnPoolScratch = new(8);
 
@@ -52,8 +52,22 @@ public class PawnColumnWorker_MilkFullness : PawnColumnWorker_MilkTextCenter
             else if (ratio > 1.001f)
                 Widgets.DrawBoxSolid(cell, StretchTint);
         }
-        base.DoCell(rect, pawn, table);
+
+        string text = GetTextFor(pawn);
+        if (text == null) return;
+        Text.Font = GameFont.Small;
+        Text.Anchor = TextAnchor.MiddleCenter;
+        Text.WordWrap = false;
+        Widgets.Label(cell, text);
+        Text.WordWrap = true;
+        Text.Anchor = TextAnchor.UpperLeft;
+        string tip = GetTip(pawn);
+        if (!tip.NullOrEmpty())
+            TooltipHandler.TipRegion(cell, tip);
     }
+
+    public override int GetMinWidth(PawnTable table)
+        => Mathf.Max(base.GetMinWidth(table), def != null && def.width > 0 ? def.width : 56);
 
     protected override string GetTextFor(Pawn pawn)
     {
@@ -97,10 +111,10 @@ public class PawnColumnWorker_MilkFullness : PawnColumnWorker_MilkTextCenter
         float totalPct = SortValue(pawn);
 
         var sb = new StringBuilder();
-        sb.AppendLine("MilkCum.MilkFullnessColumnTipProduct".Translate(MilkTableCellFormat.ProductLabel(pawn)));
+        sb.AppendLine("MilkCum.MilkFullnessColumnTipProduct".Translate(ProductLabel(pawn)));
         sb.AppendLine("MilkCum.MilkFullnessColumnTipBody".Translate(totalPct.ToStringPercent()));
-        sb.AppendLine("MilkCum.MilkFullnessColumnTipDays".Translate(MilkTableCellFormat.RemainingDaysText(pawn)));
-        sb.AppendLine("MilkCum.MilkFullnessColumnTipDose".Translate(MilkTableCellFormat.EquivalentDoseText(pawn)));
+        sb.AppendLine("MilkCum.MilkFullnessColumnTipDays".Translate(RemainingDaysText(pawn)));
+        sb.AppendLine("MilkCum.MilkFullnessColumnTipDose".Translate(EquivalentDoseText(pawn)));
         if (Mathf.Abs(leftPct - rightPct) >= ImbalanceEps)
             sb.AppendLine("MilkCum.MilkFullnessColumnTipSides".Translate(
                 leftPct.ToStringPercent(), rightPct.ToStringPercent()));
@@ -108,6 +122,31 @@ public class PawnColumnWorker_MilkFullness : PawnColumnWorker_MilkTextCenter
         if (!string.IsNullOrEmpty(inflamed))
             sb.AppendLine("MilkCum.MilkFullnessColumnTipMastitis".Translate(inflamed));
         return sb.ToString().TrimEnd();
+    }
+
+    static string ProductLabel(Pawn pawn)
+    {
+        ThingDef milk = pawn?.MilkDef();
+        return milk != null ? milk.LabelCap : "-";
+    }
+
+    static string RemainingDaysText(Pawn pawn)
+    {
+        var lact = pawn?.LactatingHediffComp();
+        if (lact == null) return "-";
+        if (lact.IsPermanentLactation) return Lang.Permanent;
+        lact.EnsureReserveInitialized();
+        if (lact.RemainingDays <= 0f) return "-";
+        return lact.RemainingDays.ToString("F1") + "d";
+    }
+
+    static string EquivalentDoseText(Pawn pawn)
+    {
+        if (pawn == null || !pawn.IsLactating()) return "-";
+        var lact = pawn.LactatingHediffComp();
+        if (lact == null) return "-";
+        float doses = lact.EquivalentDrugDoses;
+        return doses > 0f ? doses.ToString("F1") : "-";
     }
 
     protected override string GetHeaderTip(PawnTable table)

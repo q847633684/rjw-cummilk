@@ -433,3 +433,27 @@ public partial class Window_ProducerRestrictions : Window
         Widgets.EndScrollView();
     }
 }
+
+/// <summary>体液权限 UI 共用：锁标判定、机械体/实体入口。</summary>
+public static class FluidAccessUiHelper
+{
+    public static bool HasAnyAccessLockOrSeal(Pawn pawn)
+        => pawn != null && (AccessGate.HasRelevantLock(pawn) || MilkCum.Milk.Permissions.BodyPortResolver.AnyPortLockedOrBlocked(pawn));
+
+    public static bool NeedsSelectedFluidAccessGizmo(Pawn pawn)
+    {
+        if (pawn?.RaceProps == null) return false;
+        if (!PawnColumnWorker_ProducerRestrictions.ShouldShowFor(pawn)) return false;
+
+        if (pawn.RaceProps.IsMechanoid)
+            return MilkCum.Core.MilkCumSettings.mechanoidBreastfeed?.AllowBreastfeeding == true;
+
+        if (ModsConfig.AnomalyActive && pawn.IsEntity)
+        {
+            return MilkCum.Core.MilkCumDefOf.MilkCum_AlienMilk != null
+                || pawn.IsLactating()
+                || pawn.CompMilkCumMilkable() != null;
+        }
+        return false;
+    }
+}

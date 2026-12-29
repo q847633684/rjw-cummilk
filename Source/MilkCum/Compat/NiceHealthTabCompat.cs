@@ -267,8 +267,8 @@ public static class NiceHealthTabCompat
 
     public static void DrawHealthCard_Postfix(Rect rect, Pawn pawn)
     {
-        // 安装 Nice Health Tab 时，全部入口/太极微章/原地解剖图均已收口在纸娃娃 dollRect 内（零遮挡右侧 Hediff 列表）
-        if (Installed || pawn == null || !pawn.RaceProps.Humanlike || !pawn.IsAdult()) return;
+        // 仅当 Nice Health Tab 与独立模组 TianTian.AnatomyXRay 同时加载时让位给纸娃娃；单装 NHT 时保留健康卡快捷按钮
+        if ((Installed && AnatomyXRayCompat.IsActive) || pawn == null || !pawn.RaceProps.Humanlike || !pawn.IsAdult()) return;
 
         var prevFont = Text.Font;
         var prev = GUI.color;
