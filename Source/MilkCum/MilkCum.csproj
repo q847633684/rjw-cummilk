@@ -21,8 +21,8 @@
   </ItemGroup>
   <ItemGroup>
     <!-- 排除 Cumpilation 自带的 AssemblyInfo，避免与 SDK 自动生成的重复 -->
-    <Compile Remove="Cumpilation\Properties\AssemblyInfo.cs" />
-    <!-- RJW / ACI 已收编到 Source/MilkCum/RJW 与 Source/MilkCum/ACI，由 SDK 默认收录 -->
+    <Compile Remove="Modules\Cumpilation\Properties\AssemblyInfo.cs" />
+    <!-- Cumpilation / RJW / ACI / KCD 已收编到 Source/MilkCum/Modules/，由 SDK 默认收录 -->
   </ItemGroup>
   
   <ItemGroup>

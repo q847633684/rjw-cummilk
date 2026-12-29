@@ -17,11 +17,11 @@ description: Apply rjw-cummilk (MilkCum / 乳井) C# and Harmony architecture co
 | `MilkCum/UI` | `MilkCum.UI` | 同上 |
 | `MilkCum/Compat` | `MilkCum.Compat` | 同上（外部软桥，零对方 DLL 引用、不进 Scribe） |
 | `MilkCum/Milk/{Alerts,Biosculptor,Buildings,Comps,Cultivation,Data,Defs,Filters,Fluids,Givers,HarmonyPatches,Helpers,Ideology,Jobs,MentalStates,Permissions,SiblingBond,Thoughts,Visuals,WorkGivers,World}` | `MilkCum.Milk.*` | 同上 |
-| `MilkCum/Cumpilation/**` | **`Cumpilation.*`**（历史例外：Def 类名依赖） | 同上 |
-| `MilkCum/RJW` | `MilkCum.RJW`（含 `FuckMachine/`、`HarmonyPatches/`） | 同上 |
-| `MilkCum/RJW/RjwEx` | **`rjwex`**（例外：与上游 rjw-ex Def 类型名互斥） | 同上 |
-| `MilkCum/ACI/**` | `MilkCum.ACI.*`（Keyed 文案键保持 `ACI.` 前缀） | 同上 |
-| `MilkCum/KCD/**` | **`KCDsPiercings`**（例外：收编 KCD Def 类型名依赖） | 同上 |
+| `MilkCum/Modules/Cumpilation/**` | **`Cumpilation.*`**（历史例外：Def 类名依赖） | 同上 |
+| `MilkCum/Modules/RJW` | `MilkCum.RJW`（含 `FuckMachine/`、`HarmonyPatches/`） | 同上 |
+| `MilkCum/Modules/RJW/RjwEx` | **`rjwex`**（例外：与上游 rjw-ex Def 类型名互斥） | 同上 |
+| `MilkCum/Modules/ACI/**` | `MilkCum.ACI.*`（Keyed 文案键保持 `ACI.` 前缀） | 同上 |
+| `MilkCum/Modules/KCD/**` | **`KCDsPiercings`**（例外：收编 KCD Def 类型名依赖） | 同上 |
 | `PipeSystem` | `MilkCum.PipeSystem` | **独立** `Versions/1.7/Integrations/PipeSystem/Assemblies/MilkCum_PipeSystem.dll` |
 | `OnaholeIntegration` | `MilkCum.OnaholeIntegration` | **独立** `Versions/1.7/Integrations/Onahole/Assemblies/MilkCum_Onahole.dll` |
 | `MilkCum.Tests` | `MilkCum.Tests` | 仅链接 `Milk/Data/` 纯计算，禁引 RimWorld 运行时 |
@@ -43,7 +43,7 @@ description: Apply rjw-cummilk (MilkCum / 乳井) C# and Harmony architecture co
 1. `PackageIdAlias`（`MilkCumMod` 构造期 `ApplyEarly`）
 2. `Milk` 命名空间有界枚举：`MilkCum.Milk.{HarmonyPatches,Comps,Helpers,SiblingBond}`（跳过 `CompMilkable_Patch`）+ 手动 `Patch_Bill_PawnAllowedToStartAnew_WornLatexUpgrade`、`CompMilkable_Patch`、`JobDriver_Ingest_MilkProductCheck`、`ProlactinAddictionPatch`
 3. `Cumpilation.*` + `CumpilationIntegration.ApplyPatches`
-4. `MilkCum.Compat` 属性补丁 + 显式 `ApplyPatches`（`Menstruation`、`Vme`、`NiceHealthTab`、`DurAftermathVisuals`、`Onahole`、`RimworldAnimations`、`DubsBadHygiene`、`RjwGenes`、`SiblingGenes`、`Sexperience`、`Gonadz`）+ `MiniXRayHudOverlay.ApplyPatches`
+4. `MilkCum.Compat` 属性补丁 + 显式 `ApplyPatches`（`Menstruation`、`Vme`、`NiceHealthTab`、`DurAftermathVisuals`、`Onahole`、`RimworldAnimations`、`DubsBadHygiene`、`RjwGenes`、`SiblingGenes`、`Sexperience`、`Gonadz`、`AnatomyXRay`）
 5. `RjwPatchBootstrap.Apply`（`MilkCum.RJW` + `rjwex`）
 6. `KCDsPiercings` 有界枚举（`5b`）
 7. `AciPatchBootstrap.Apply`（仅 `ModsConfig.BiotechActive`）

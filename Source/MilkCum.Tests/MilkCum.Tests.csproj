@@ -34,7 +34,7 @@
     <Compile Include="..\MilkCum\Milk\Data\DualCultivationMath.cs" Link="DualCultivationMath.cs" />
     <Compile Include="..\MilkCum\Milk\Data\FluidStratificationMath.cs" Link="FluidStratificationMath.cs" />
     <Compile Include="..\MilkCum\Milk\Data\FluidFlowDeltaMath.cs" Link="FluidFlowDeltaMath.cs" />
-    <Compile Include="..\MilkCum\ACI\Core\Utilities\BloodlineGenerationMath.cs" Link="BloodlineGenerationMath.cs" />
+    <Compile Include="..\MilkCum\Modules\ACI\Core\Utilities\BloodlineGenerationMath.cs" Link="BloodlineGenerationMath.cs" />
   </ItemGroup>
 
   <ItemGroup>

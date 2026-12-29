@@ -25,10 +25,10 @@
 | 路径 | 职责 / 产出 | 命名空间与约束 |
 |---|---|---|
 | `Source/MilkCum/{Core,UI,Compat,Milk}` | 主 DLL 核心与玩法 → `Versions/1.7/Assemblies/MilkCum.dll` | file-scoped namespace，目录与命名空间 1:1 |
-| `Source/MilkCum/Cumpilation` | 并入主 DLL 的 Cumpilation 模块 | **例外**：历史命名空间 `Cumpilation.*`（Def 依赖） |
-| `Source/MilkCum/RJW` | 并入主 DLL 的 RJW 适配与 `RjwEx` | `MilkCum.RJW`；**例外**：`RjwEx` 保持 `rjwex` |
-| `Source/MilkCum/ACI` | 并入主 DLL 的 ACI（仅 Biotech 激活） | `MilkCum.ACI.*`；Keyed 键保持 `ACI.` 前缀 |
-| `Source/MilkCum/KCD` | 并入主 DLL 的 KCD 穿孔 | **例外**：保持 `KCDsPiercings` |
+| `Source/MilkCum/Modules/Cumpilation` | 并入主 DLL 的 Cumpilation 模块 | **例外**：历史命名空间 `Cumpilation.*`（Def 依赖） |
+| `Source/MilkCum/Modules/RJW` | 并入主 DLL 的 RJW 适配与 `RjwEx` | `MilkCum.RJW`；**例外**：`RjwEx` 保持 `rjwex` |
+| `Source/MilkCum/Modules/ACI` | 并入主 DLL 的 ACI（仅 Biotech 激活） | `MilkCum.ACI.*`；Keyed 键保持 `ACI.` 前缀 |
+| `Source/MilkCum/Modules/KCD` | 并入主 DLL 的 KCD 穿孔 | **例外**：保持 `KCDsPiercings` |
 | `Source/PipeSystem` | 独立 `MilkCum_PipeSystem.dll`（VEF 隔离） | `MilkCum.PipeSystem`，可自挂 Harmony |
 | `Source/OnaholeIntegration` | 独立 `MilkCum_Onahole.dll` | 输出至 `Versions/1.7/Integrations/Onahole` |
 | `Source/MilkCum.Tests` | 纯公式单元测试 | 仅链接 `Milk/Data/`，禁引 RimWorld 运行时 |
@@ -58,7 +58,7 @@
    - **核心配置**：`Source/MilkCum/Core/`、`Directory.Build.props`、`About/`、`LoadFolders.xml`
    - **纯计算**：`Source/MilkCum/Milk/Data/`、`Source/MilkCum.Tests/`
    - **部位与权限**：`Defs/BodyPartDefs/`、`Defs/AnatomyNodeDefs/`、`Milk/Permissions/`、`Milk/Helpers/Access/AccessGate.cs`
-   - **业务玩法**：`Milk/{Comps,Fluids,Givers,Jobs,Buildings,SiblingBond,Thoughts}/`、`Cumpilation/`、`ACI/`、`KCD/`、`RJW/`
+   - **业务玩法**：`Milk/{Comps,Fluids,Givers,Jobs,Buildings,SiblingBond,Thoughts}/`、`Modules/{Cumpilation,ACI,KCD,RJW}/`
    - **UI 与软桥**：`Source/MilkCum/UI/`、`Compat/NiceHealthTab*`、`Compat/AnatomyXRayCompat.cs`、`Textures/UI/`
    - **外部兼容与 XML**：`Source/MilkCum/Compat/`、`Mods/`、`Integrations/`、`Patches/`、`PipeSystem/`、`OnaholeIntegration/`
    - **本地化与工具**：`Languages/`、`Integrations/*/Languages/`、`Scripts/`、`tools/`
