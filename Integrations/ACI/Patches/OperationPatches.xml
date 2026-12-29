@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <Patch>
 	<!-- Remove opinion offsets (conditional to avoid errors if another mod already removed them) -->
 	<Operation Class="PatchOperationConditional">
@@ -87,7 +87,7 @@
 				<li Class="PatchOperationAdd">
 					<xpath>Defs/HediffDef[defName="PregnantHuman"]/comps</xpath>
 					<value>
-						<li Class="BodyFluid.ACI.Systems.Reproduction.HediffCompProperties_ACI_Bloodline"/>
+						<li Class="BodyFluid.ACI.HediffCompProperties_ACI_Bloodline"/>
 					</value>
 				</li>
 			</operations>

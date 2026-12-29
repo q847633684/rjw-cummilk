@@ -1,13 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using BodyFluid.ACI.Core.Constants;
-using BodyFluid.ACI.Core.Utilities;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
 
-namespace BodyFluid.ACI.Systems.Genetics;
+namespace BodyFluid.ACI;
 
 public class BloodlineTracker : WorldComponent
 {
@@ -15,13 +13,13 @@ public class BloodlineTracker : WorldComponent
 
     private Dictionary<int, int> lastCalculatedTicks = new Dictionary<int, int>();
 
-    private readonly BodyFluid.ACI.Core.Utilities.LRUCache<int, int> _generationCache;
+    private readonly BodyFluid.ACI.LRUCache<int, int> _generationCache;
 
     public BloodlineTracker(World world)
         : base(world)
     {
         GameConstants.Cache.Initialize();
-        _generationCache = new BodyFluid.ACI.Core.Utilities.LRUCache<int, int>(GameConstants.Cache.MaxRelationshipCacheSize / 4);
+        _generationCache = new BodyFluid.ACI.LRUCache<int, int>(GameConstants.Cache.MaxRelationshipCacheSize / 4);
     }
 
     public int GetGeneration(Pawn pawn)

@@ -1,12 +1,8 @@
 using System;
-using BodyFluid.ACI.Core.Mod;
-using BodyFluid.ACI.Core.Utilities;
-using BodyFluid.ACI.Systems.Genetics;
-using BodyFluid.ACI.Systems.Reproduction;
 using RimWorld.Planet;
 using Verse;
 
-namespace BodyFluid.ACI.Systems;
+namespace BodyFluid.ACI;
 
 public class CleanupManager : WorldComponent
 {

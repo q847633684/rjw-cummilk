@@ -1,12 +1,8 @@
-﻿using BodyFluid.ACI.Core.Constants;
-using BodyFluid.ACI.Core.Mod;
-using BodyFluid.ACI.Core.Utilities;
-using BodyFluid.ACI.Systems.Ideology;
 using RimWorld;
 using System.Collections.Generic;
 using Verse;
 
-namespace BodyFluid.ACI.Systems.Relationships;
+namespace BodyFluid.ACI;
 
 public static class KinshipPreferenceValidator
 {

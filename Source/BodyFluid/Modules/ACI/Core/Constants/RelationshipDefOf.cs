@@ -1,6 +1,6 @@
-﻿using RimWorld;
+using RimWorld;
 
-namespace BodyFluid.ACI.Core.Constants;
+namespace BodyFluid.ACI;
 
 [DefOf]
 public static class RelationshipDefOf

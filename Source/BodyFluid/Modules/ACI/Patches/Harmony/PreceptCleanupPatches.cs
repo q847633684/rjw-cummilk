@@ -1,11 +1,10 @@
 using System;
 using System.Reflection;
-using BodyFluid.ACI.Core.Mod;
 using HarmonyLib;
 using RimWorld;
 using Verse;
 
-namespace BodyFluid.ACI.Patches.Harmony;
+namespace BodyFluid.ACI;
 
 public static class PreceptCleanupPatches
 {

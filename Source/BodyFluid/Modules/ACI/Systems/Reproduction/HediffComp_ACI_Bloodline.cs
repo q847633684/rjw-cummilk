@@ -1,6 +1,6 @@
 using Verse;
 
-namespace BodyFluid.ACI.Systems.Reproduction;
+namespace BodyFluid.ACI;
 
 public class HediffCompProperties_ACI_Bloodline : HediffCompProperties
 {

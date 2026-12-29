@@ -2,14 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using BodyFluid.ACI.Core.Constants;
-using BodyFluid.ACI.Core.Mod;
-using BodyFluid.ACI.Core.Utilities;
-using BodyFluid.ACI.Systems.Ideology;
 using RimWorld;
 using Verse;
 
-namespace BodyFluid.ACI.Systems.Royalty;
+namespace BodyFluid.ACI;
 
 public static class MeditationCalculator
 {

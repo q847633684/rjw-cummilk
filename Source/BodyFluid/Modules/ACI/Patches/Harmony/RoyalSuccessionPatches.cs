@@ -2,13 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using BodyFluid.ACI.Core.Mod;
-using BodyFluid.ACI.Core.Utilities;
 using HarmonyLib;
 using RimWorld;
 using Verse;
 
-namespace BodyFluid.ACI.Patches.Harmony;
+namespace BodyFluid.ACI;
 
 /// <summary>
 /// Vanilla Ideology Expanded - Memes（packageId VanillaExpanded.VMemesE，程序集 VanillaMemesExpanded）。

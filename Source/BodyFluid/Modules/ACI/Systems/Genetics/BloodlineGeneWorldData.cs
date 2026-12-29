@@ -1,9 +1,8 @@
 using System.Collections.Generic;
-using BodyFluid.ACI.Core.Utilities;
 using RimWorld.Planet;
 using Verse;
 
-namespace BodyFluid.ACI.Systems.Genetics;
+namespace BodyFluid.ACI;
 
 public class BloodlineGeneWorldData : WorldComponent
 {

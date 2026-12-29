@@ -7,7 +7,7 @@ using BodyFluid.Latex;
 using BodyFluid.Bond;
 using BodyFluid.Gear;
 
-namespace BodyFluid.ACI.Systems.Ideology;
+namespace BodyFluid.ACI;
 
 /// <summary>#23「闭环宗族」进阶教义：检测与社交修正。</summary>
 public static class SiblingBondIdeologyHelper

@@ -13,7 +13,7 @@
 | **HediffDefOf.Lactating** | 原版 Biotech 泌乳 Hediff 定义；maxSeverity、label 等由原版/扩展 Def 决定。 | 使用同一 Def，仅替换 `hediffClass` 为 `HediffWithComps_BodyFluidLactating`，并挂 Comp。 |
 | **JobDefOf.Milk** | 原版「挤奶」工作定义。 | 仅替换 `driverClass` 为 `JobDriver_BodyFluidMilk`，不新建 JobDef。 |
 | **WorkGiverDef "Milk"** | 原版挤奶 WorkGiver。 | 仅替换 `giverClass` 为 `WorkGiver_BodyFluidMilk`。 |
-| **CompMilkable / CompProperties_Milkable** | 原版动物产奶 Comp；谁可挤奶、产奶间隔等由种族 Def 的 comp 决定。 | 通过 Harmony 将 `compClass` 替换为 `CompBodyFluidMilkable`；普通动物（非人形、非实体、未挂 `Lactating`）经 `UseVanillaAnimalTrack` 走原版周期、`CurLifeStage.milkable`、`milkFemaleOnly`、`Gathered` 与 Shambler 拦截，保留原有 `milkIntervalDays`。 |
+| **CompMilkable / CompProperties_Milkable** | 原版动物产奶 Comp；谁可挤奶、产奶间隔等由种族 Def 的 comp 决定。 | 通过 Harmony 将 `compClass` 替换为 `Comp_BodyFluidMilkable`；普通动物（非人形、非实体、未挂 `Lactating`）经 `UseVanillaAnimalTrack` 走原版周期、`CurLifeStage.milkable`、`milkFemaleOnly`、`Gathered` 与 Shambler 拦截，保留原有 `milkIntervalDays`。 |
 
 ### 1.2 药物 / 化学系统（耐受·成瘾·需求）
 
@@ -21,7 +21,7 @@
 |------|------|-------------|
 | **ChemicalDef** | 原版化学物定义；`addictionHediff`、`toleranceHediff`、`onGeneratedAddictedToleranceChance` 由游戏读取。 | 已定义 `BodyFluid_Prolactin_Chemical` 并关联耐受与成瘾 Hediff。成瘾判定、需求升降由原版 CompProperties_Drug 与 Need 接管。每次耐受增量写在药品 outcomeDoer。 |
 | **CompProperties_Drug**（chemical, addictiveness, minToleranceToAddict…） | 原版药品 Comp；成瘾概率、耐受门槛等由游戏按 chemical 统一处理。 | 已在 BodyFluid_Prolactin / BodyFluid_Lucilactin 的 ThingDef 中配置；**不要在 C# 里手写成瘾概率**。 |
-| **Need_Chemical / NeedDef（DrugAddictionNeedBase）** | 原版成瘾需求；需求条升降、戒断判定由游戏按 NeedDef + Chemical 处理。 | 已定义 `Chemical_BodyFluid_Prolactin_Chemical`（defName = "Chemical_" + ChemicalDef.defName，供物品信息成瘾区块显示），继承 `Need_Chemical`；**需求数值与 fall rate 不需在 mod 内重算**。 |
+| **Need_Chemical / NeedDef（DrugAddictionNeedBase）** | 原版成瘾需求；需求条升降、戒断判定由游戏按 NeedDef + Chemical 处理。 | 已定义 `BodyFluid_Prolactin_Chemical`（与 ChemicalDef 同名，由 `addictionHediff.chemicalNeed` 关联），继承 `Need_Chemical`；**需求数值与 fall rate 不需在 mod 内重算**。 |
 | **IngestionOutcomeDoer_GiveHediff.toleranceChemical** | 原版服用时按耐受削弱本次给予的 severity。 | Joy 等原版 outcome 继续用它。泌乳进水 Δs 由 `GetProlactinToleranceFactor` 计算：服用 postfix 会拆掉刚加上的 Lactating，再按本模公式入池。 |
 | **HediffCompProperties_DrugEffectFactor** | 原版按化学耐受削弱药效的 Comp。 | 已在 `BodyFluid_Prolactin_Tolerance` 的 HediffDef 中挂载；**药效系数由游戏计算**，mod 只读耐受严重度。 |
 | **HediffCompProperties_SeverityPerDay** | 原版 Hediff 每日严重度变化。 | 已用于 `BodyFluid_Prolactin_Tolerance`（-0.015/日，已开启 `<showDaysToRecover>true</showDaysToRecover>` 并删除自定义 `Hediff_ProlactinTolerance` 子类）、`BodyFluid_Prolactin_Addiction`、`BodyFluid_Prolactin_High`；**耐受/成瘾的自然恢复由 XML 控制**，不在 C# 写死。 |
@@ -123,7 +123,7 @@
 | 字段 | 用途 | 本 mod |
 |------|------|--------|
 | needClass | Need_Chemical | ✓ |
-| chemicalNeed 的关联 | 由 addictionHediff.chemicalNeed 指向 | ✓ Chemical_BodyFluid_Prolactin_Chemical |
+| chemicalNeed 的关联 | 由 addictionHediff.chemicalNeed 指向 | ✓ BodyFluid_Prolactin_Chemical |
 | label, description, listPriority | 需求名称与列表顺序 | ✓ |
 | fallPerDay | 成瘾需求条每日下降（信息面板「成瘾需求降低速率」「成瘾需求间隔」） | ✓ 0.5 |
 | developmentalStageFilter | 仅成人等（可选） | 未设 |
@@ -133,7 +133,7 @@
 | 字段 | 用途 | 本 mod |
 |------|------|--------|
 | hediffClass | Hediff_Addiction | ✓ |
-| chemicalNeed | 指向 NeedDef | ✓ Chemical_BodyFluid_Prolactin_Chemical |
+| chemicalNeed | 指向 NeedDef | ✓ BodyFluid_Prolactin_Chemical |
 | initialSeverity | 新成瘾初始严重度（信息面板「成瘾初始严重度」） | ✓ 0.5 |
 | comps: SeverityPerDay | 成瘾严重度每日恢复 | ✓ -0.015 |
 | showDaysToRecover | 信息面板/健康页显示「成瘾恢复时间」 | ✓ true |
@@ -185,7 +185,7 @@
 | 来源 | 含义 | 本 mod 情况 |
 |------|------|-------------|
 | **游戏「能力影响」** | 信息面板从**该药品 outcomeDoers 给的 Hediff** 的 **stages.capMods** 里读，并列出能力修正。 | 催乳剂给的 Hediff：Lactating、BodyFluid_Prolactin_Tolerance、Joy。Lactating 的 stage 在 C# 里 **GenStage() 动态生成且 capMods 被 Clear**，故**药品信息里不会列出能力影响**。 |
-| **本 mod 能力影响** | (1) **BodyFluid_LactatingGain**：单独 Hediff，C# 里按设置与 Lactating severity **动态写** stage.capMods（意识/操纵/移动 +offset），由 CompBodyFluidMilkable 在满足条件时添加。(2) **成瘾戒断/负担**：BodyFluid_Prolactin_Addiction 戒断阶段、BodyFluid_DrugLactationBurden、BodyFluid_BreastsEngorged 等在 HediffDef 的 stages 里写死 capMods。 | (1) 只影响**健康页**与实际能力，**不**来自药品 outcomeDoers，故**不会**出现在药品信息「能力影响」里。(2) 成瘾/戒断/负担的能力是**戒断或满池**时的负面，不是「主药效果」能力。 |
+| **本 mod 能力影响** | (1) **BodyFluid_LactatingGain**：单独 Hediff，C# 里按设置与 Lactating severity **动态写** stage.capMods（意识/操纵/移动 +offset），由 Comp_BodyFluidMilkable 在满足条件时添加。(2) **成瘾戒断/负担**：BodyFluid_Prolactin_Addiction 戒断阶段、BodyFluid_DrugLactationBurden、BodyFluid_BreastsEngorged 等在 HediffDef 的 stages 里写死 capMods。 | (1) 只影响**健康页**与实际能力，**不**来自药品 outcomeDoers，故**不会**出现在药品信息「能力影响」里。(2) 成瘾/戒断/负担的能力是**戒断或满池**时的负面，不是「主药效果」能力。 |
 
 **结论**：  
 - **没有重复逻辑**。游戏只根据 Hediff 的 stage.capMods 统一算能力；本 mod 要么通过 **BodyFluid_LactatingGain** 动态填 capMods（增益），要么用 Def 里戒断/负担的 capMods（负面），**同一条能力只由一处提供**。  

@@ -1,9 +1,8 @@
-using BodyFluid.ACI.Core.Mod;
 using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace BodyFluid.ACI.Systems.Relationships.FamilyDaily;
+namespace BodyFluid.ACI;
 
 public static class FamilyDailyThoughtHelper
 {
@@ -68,13 +67,13 @@ public static class FamilyDailyThoughtHelper
         var gc = GameComponent_FamilyDaily.Instance;
         if (gc == null || !gc.TryGet(viewer, other, out FamilyDailyRecord rec)) return null;
         if (rec.warmth >= 65f && rec.friction < 25f)
-            return "ACI.FamilyDaily.Atmosphere.Warm".Translate();
+            return "BodyFluid.ACI.FamilyDaily.Atmosphere.Warm".Translate();
         if (rec.friction >= 45f)
-            return "ACI.FamilyDaily.Atmosphere.Friction".Translate();
+            return "BodyFluid.ACI.FamilyDaily.Atmosphere.Friction".Translate();
         if (HasMemoryCode(rec, FamilyDailyMemoryCodes.CrisisTogether))
-            return "ACI.FamilyDaily.Atmosphere.SharedCrisis".Translate();
+            return "BodyFluid.ACI.FamilyDaily.Atmosphere.SharedCrisis".Translate();
         if (rec.warmth >= 45f)
-            return "ACI.FamilyDaily.Atmosphere.Bonded".Translate();
+            return "BodyFluid.ACI.FamilyDaily.Atmosphere.Bonded".Translate();
         return null;
     }
 

@@ -1,4 +1,4 @@
-using BodyFluid.ACI.Core.Utilities;
+using BodyFluid.ACI;
 using Xunit;
 
 namespace BodyFluid.Tests;

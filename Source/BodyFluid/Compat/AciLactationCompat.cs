@@ -184,7 +184,7 @@ public static class AciLactationCompat
         if (!HasIncestuousIdeologyOrTrait(a) && !HasIncestuousIdeologyOrTrait(b)) return false;
         try
         {
-            return BodyFluid.ACI.Systems.Relationships.KinshipPreferenceValidator.IsRelationshipAllowedByKinshipPreference(a, b);
+            return BodyFluid.ACI.KinshipPreferenceValidator.IsRelationshipAllowedByKinshipPreference(a, b);
         }
         catch
         {

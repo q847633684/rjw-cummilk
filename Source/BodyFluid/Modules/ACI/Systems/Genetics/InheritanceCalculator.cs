@@ -1,12 +1,8 @@
-﻿using BodyFluid.ACI.Core.Constants;
-using BodyFluid.ACI.Core.Mod;
-using BodyFluid.ACI.Core.Utilities;
-using BodyFluid.ACI.Systems.Ideology;
 using System;
 using UnityEngine;
 using Verse;
 
-namespace BodyFluid.ACI.Systems.Genetics;
+namespace BodyFluid.ACI;
 
 public class InheritanceCalculator
 {

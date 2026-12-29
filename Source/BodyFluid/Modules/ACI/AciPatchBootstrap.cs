@@ -13,7 +13,7 @@ public static class AciPatchBootstrap
         if (harmony == null) return;
         Type[] types = asmTypes ?? PatchBootstrap.GetAssemblyTypes(typeof(AciPatchBootstrap).Assembly);
         PatchBootstrap.ApplyNamespaceBounded(harmony, types,
-            ns => ns == "BodyFluid.ACI" || ns.StartsWith("BodyFluid.ACI."));
+            ns => ns == "BodyFluid.ACI");
         BodyFluidLog.DevMessage("[BodyFluid] ACI Harmony patches applied.");
     }
 }

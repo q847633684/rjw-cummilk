@@ -1,10 +1,7 @@
-using BodyFluid.ACI.Core.Mod;
-using BodyFluid.ACI.Core.Utilities;
-using BodyFluid.ACI.Systems.Genetics;
 using HarmonyLib;
 using Verse;
 
-namespace BodyFluid.ACI.Patches.Harmony;
+namespace BodyFluid.ACI;
 
 public static class BloodlineCleanupPatches
 {

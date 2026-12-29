@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace BodyFluid.ACI.Core.Utilities;
+namespace BodyFluid.ACI;
 
 public class LRUCache<TKey, TValue> where TKey : notnull where TValue : notnull
 {

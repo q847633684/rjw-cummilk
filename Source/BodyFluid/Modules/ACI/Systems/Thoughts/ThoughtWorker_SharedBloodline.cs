@@ -1,8 +1,7 @@
-using BodyFluid.ACI.Core.Utilities;
 using RimWorld;
 using Verse;
 
-namespace BodyFluid.ACI.Systems.Thoughts;
+namespace BodyFluid.ACI;
 
 public class ThoughtWorker_SharedBloodline : ThoughtWorker
 {

@@ -1,4 +1,4 @@
-namespace BodyFluid.ACI.Systems.Relationships.FamilyDaily;
+namespace BodyFluid.ACI;
 
 public static class FamilyDailyMemoryCodes
 {

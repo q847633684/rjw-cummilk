@@ -23,9 +23,6 @@ public static class RjwPatchBootstrap
         int before = Prefs.DevMode ? CountPatched(harmony) : 0;
         PatchBootstrap.ApplyNamespaceBounded(harmony, types,
             ns => ns == "BodyFluid.RJW" || ns.StartsWith("BodyFluid.RJW."));
-        // rjwex 目录在 RJW/RjwEx，命名空间例外为 rjwex（Def 兼容）；若有 [HarmonyPatch] 一并挂
-        PatchBootstrap.ApplyNamespaceBounded(harmony, types,
-            ns => ns == "BodyFluid.Gear" || ns.StartsWith("BodyFluid.Gear."));
         if (Prefs.DevMode)
             BodyFluidLog.DevMessage($"[BodyFluid] RJW patches applied (harmony methods now {CountPatched(harmony)}, was {before}).");
     }

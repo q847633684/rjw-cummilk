@@ -1,6 +1,6 @@
 # 兼容
 
-本模 packageId：`TianTian.BodyFluids`（品牌：乳井 / BodyFluid）。已内置泌乳主干 + Cumpilation；旧 Equal Milking / Cumpilation packageId 仅作探测软保。
+本模 packageId：`TianTian.BodyFluids`（品牌：体液 / Body Fluids）。已内置泌乳主干 + Cumpilation；旧 Equal Milking / Cumpilation packageId 仅作探测软保。
 
 ## 目录边界（落位规矩）
 
@@ -8,13 +8,13 @@
 |------|--------|
 | `Mods/<Name>/` | 外部模组 & 官方 DLC 的纯 XML/Patch/贴图（Biotech、Ideology、Royalty、Anomaly、DBH、VRE、Outposts、Achievements、Not-Semen-Processor…）。`LoadFolders.xml` 用 `IfModActive` 指向 |
 | `Integrations/<Name>/` | 本模自带大型可插拔模块的 **XML/贴图**（RJW、GirlCum、RjwExBondage、ACI、ACI_SexperienceIdeo、**KCD**、PipeSystem）。**程序集不在此目录编**（除 PipeSystem DLL 经 Versions 加载） |
-| `Source/BodyFluid/` | 主程序集源码：`Core` / `Milk` / `Cumpilation` / `Compat` / `UI` / **`RJW`** / **`ACI`** / **`KCD`（`namespace KCDsPiercings`）均编进 `Versions/1.7/Assemblies/BodyFluid.dll` |
+| `Source/BodyFluid/` | 主程序集源码（7 层纵向结构）：`Core` / `Data` / `Lactation` / `Gameplay/{Fluids,Latex,Bond,Gear}` / `Modules/{Cumpilation,ACI,KCD,RJW}` / `UI` / `Compat`，均编进 `Versions/1.7/Assemblies/BodyFluid.dll` |
 | `Source/BodyFluid/Compat/<Name>Compat.cs` | 静态软桥（反射 / 可选 Harmony，**不**引用对方 DLL、**不**参与 Scribe） |
 | `Source/PipeSystem` + `Versions/1.7/Integrations/PipeSystem` | 独立 `BodyFluid_PipeSystem.dll`（需 VEF）；不编进主 DLL |
 | `Source/OnaholeIntegration` + `Versions/1.7/Integrations/Onahole` | 独立 `BodyFluid_Onahole.dll`（需 Onahole）。人奶和精液不再接入床管道 |
 | `Source/BodyFluid.sln` | 统一解决方案（**4 个工程**：`BodyFluid`、`PipeSystem`、`OnaholeIntegration`、`BodyFluid.Tests`），配置 `1.7` / `net10.0` |
 
-**禁止**顶层 `Source/RJW`、`Source/ACI` 假装独立工程。例外：`Source/BodyFluid/RJW/RjwEx` 保留 **`namespace rjwex`**（Def 类型名与上游 rjw-ex 互斥）；`Cumpilation.*` 命名空间保留（Def 类名依赖）。
+**禁止**顶层 `Source/RJW`、`Source/ACI` 假装独立工程。全部自家源码采用 2 段式扁平命名空间 `BodyFluid.{Core,Data,Lactation,Fluids,Latex,Bond,Gear,KCD,RJW,ACI,UI,Compat}`（`RjwEx` 已归入 `BodyFluid.Gear`、`KCD` 已归入 `BodyFluid.KCD`、`BodyFluid.ACI.*` 已压平为 `BodyFluid.ACI` 且 Keyed 统一 `BodyFluid.ACI.*`）；**仅保留 `Cumpilation.*` 命名空间例外**（`vegapnk.cumpilation` 空壳生态与 Def 类名依赖）。
 
 Harmony：主入口 `PatchBootstrap.ApplyAll`（固定顺序）；废除全程序集盲扫与 RJW/VME 第二 Harmony id。PipeSystem 独立 DLL 自挂。
 
@@ -29,7 +29,7 @@ Harmony：主入口 `PatchBootstrap.ApplyAll`（固定顺序）；废除全程�
 | `CompatStubs/BodyFluid.Stub.Cumpilation` | 空壳占用 `vegapnk.cumpilation`（`loadBefore TianTian.BodyFluids`），过 About 硬依赖 / ModLister；`RulePackDef` 占位（勿用裸 `Def`） |
 | `CompatStubs/BodyFluid.Stub.EqualMilking` | 空壳占用 `akaster.equalmilking`（`loadAfter TianTian.BodyFluids`），过 About 硬依赖 / ModLister；`RulePackDef` 占位 |
 | 运行时 DLL 检测 | 若真·Cumpilation（packageId `vegapnk.cumpilation`）带 Assemblies，打 Error；**不能** About 互斥该 id（与空壳同 id） |
-| RJW Onahole Extension | `rim.job.world.onahole.ext` | **软联动，不互斥** | 挤奶模块改走乳井 `DrainForConsume` 单池；床未复制 |
+| RJW Onahole Extension | `rim.job.world.onahole.ext` | **软联动，不互斥** | 挤奶模块改走体液 `DrainForConsume` 单池；床未复制 |
 ## 模组关系
 
 | 模组 | packageId | 关系 | 说明 |
@@ -37,8 +37,8 @@ Harmony：主入口 `PatchBootstrap.ApplyAll`（固定顺序）；废除全程�
 | 独立 Cumpilation（带 DLL） | `vegapnk.cumpilation` | **勿同装** | 用 stub 空壳即可；真 DLL 会双重加载 |
 | RJW Milk Humanoid 等 | 见 About | **互斥** | 已声明 |
 | RJW Extension | `rimworld.ekss.rjwex` | **互斥** | 拘束/开锁/肛塞 + 假阳具工位已内置 `Integrations/RjwExBondage`（同 defName）；阴道防漏塞仍 `Cumpilation_Apparel_Plug` |
-| RJW KCD Piercings | `kcd.piercings` | **互斥** | 穿孔饰品手术线已收编：`Integrations/KCD`（`KCD_*` defName 保留）+ `Source/BodyFluid/KCD`（`KCDsPiercings` C#）。Harmony 经 `PatchBootstrap` 有界注册，勿同开独立 mod |
-| RimJobWorld | `rim.job.world` | **依赖** | 基线 **Ed86 `master`**（非 `rjw7`）。拘束类型在 `rjw` 命名空间（`bondage_gear_def` / `CompHoloCryptoStamped` 等），DefInjected 目录用 `rjw.bondage_gear_def`。乳房/分娩挂接；`Source/RJW/*.cs` **编进 BodyFluid.dll**（勿再单独编 RJW.csproj，防双挂）；`BodyFluid.RJW.ApplyPatches` 注册全部 RJW Harmony；**容量平时实时读 `hediff.Severity`（仅本模 `ForceSize` 撑大期间读 `baseSize/BodySize` 防正反馈，不覆写第三方 `ForceSize`/直接改 `Severity`）+ 虚拟泌乳加成**；涨奶可用可逆 `ForceSize` 同步视觉（不改永久 baseSize）。编译引用本机 `Mods/rjw/1.6/Assemblies/RJW.dll`（游戏仍可跑 1.7） |
+| RJW KCD Piercings | `kcd.piercings` | **互斥** | 穿孔饰品手术线已收编：`Integrations/KCD`（`KCD_*` defName 保留）+ `Source/BodyFluid/Modules/KCD`（`BodyFluid.KCD` C#）。Harmony 经 `PatchBootstrap` 有界注册，勿同开独立 mod |
+| RimJobWorld | `rim.job.world` | **依赖** | 基线 **Ed86 `master`**（非 `rjw7`）。拘束类型在 `rjw` 命名空间（`bondage_gear_def` / `CompHoloCryptoStamped` 等），DefInjected 目录用 `rjw.bondage_gear_def`。乳房/分娩挂接；`Source/BodyFluid/Modules/RJW/*.cs` **编进 BodyFluid.dll**（勿再单独编 RJW.csproj，防双挂）；`BodyFluid.RJW` 经 `RjwPatchBootstrap` 注册全部 RJW Harmony；**容量平时实时读 `hediff.Severity`（仅本模 `ForceSize` 撑大期间读 `baseSize/BodySize` 防正反馈，不覆写第三方 `ForceSize`/直接改 `Severity`）+ 虚拟泌乳加成**；涨奶可用可逆 `ForceSize` 同步视觉（不改永久 baseSize）。编译引用本机 `Mods/rjw/1.6/Assemblies/RJW.dll`（游戏仍可跑 1.7） |
 | RJW Genes | `Vegapnk.rjw.genes` | **可并存** | `About` 已声明 `loadBefore Vegapnk.rjw.genes`。需启用 `BodyFluid.Stub.Cumpilation` 才会加载其 `Mods/Cumpilation`（膨胀爱好/免疫、活体精液桶、吃精液回 Fertilin）。`RjwGenesCompat` 软桥：① `JobGiver_GetLifeForce.GetStoredCum` 以 `Priority.Last` Postfix 校验 `CanConsumeMilkProduct` 防产主限制死循环；② 自动椅/假阳具工位灌注（`FuckMachineTankInject`）同步 `rjw_genes_inflatable` / `rjw_genes_elasticity` 抵消 Hediff。胸围未由本模 `ForceSize` 时实时读 `Severity`（兼容 `rjw_genes_no_breasts`，不回弹、不覆写外部覆写）；已移除 `rjw_genes_big_breasts` / `extra_breasts` / 不存在的 `hyper_breasts` 重复基因倍率。**1.7 注意**：需确认上游是否已更新 1.7 程序集（其 1.6 DLL 直接引用已迁移命名空间的 `Hediff_Pregnant.Tick`） |
 | Sized Apparel for RJW（SAR / SA0） | `OTYOTY.SizedApparel` | **贴图设计目标**（About 强烈建议，非硬依赖） | 维护 BM/PM/VM（**无组合泵**）。BM 胸围锚 `Breasts_*`。PM/VM 无后缀 worn 对齐身体裆 UV；ApparelBodyParts 对齐 SAR 生殖器贴图像素空间（运行时骨骼偏移）。无 SAR 时三泵穿戴都按 SAR 器官比例落到官方原版躯干。`ShowPrivateCrotch`；勿 `IgnorBreastSize`。SABPE 7–10 不强制。`About` `loadAfter` |
 | Latex | `Nekonomicon.Latex` | **可并存，非依赖** | 纳米衣形态穿戴图已拷到 `Textures/Things/Pawn/Humanlike/Apparel/BodyFluid_NanoSuit` 等自有路径，不要改回原模组的 `LatexBodySuit` 路径。About 只写 1.6。运行时不借它的图 |
@@ -122,8 +122,8 @@ Harmony：主入口 `PatchBootstrap.ApplyAll`（固定顺序）；废除全程�
 | 本模 PipeSystem | `Integrations/PipeSystem` + VEF | 只输送动物挤奶站的动物奶；设置「启用内置奶管系统」可藏建造栏并停用动物站入管（`enableBuiltInPipeSystem`） |
 | Industrial Milk Management | `ROBTRG.RJWIndustrialMilkManagement` | **勿与本模管道双开**；二选一。它认 EqualMilking stub / Human Cattle |
 | Human Cattle + Milk Variations | 另一产奶生态 | 玩本模时建议关闭，避免双产奶/双戒律 |
-| S16 Extensions（`Euclidean.s16.core`） | **硬互斥**（`About incompatibleWith`） | `Integrations/S16` 收编内裤与缺口 `S16_*`（裙/振动器/精液料理/乳头贴与独有穿刺/拘束/碳纤甲）；**贴图沿用 S16 原有 `Things/Apparel/…` 穿戴对齐**。五件 `BodyFluid_NippleJewelry` 仍用乳井自有 pawn 贴图。`CompHediffApparel` + 振动器 Hediff 子系统在主 DLL。勿与完整 S16 同开。 |
-| KCD 乳头穿孔 vs 乳井胸口饰品 | 内置 KCD | **可并存** | KCD 为手术 `Hediff_Piercing`（饰品装在 hediff 上）；乳井为 `Comp_ApparelNippleRing` 等 **胸口装备层**。穿孔/装饰品仅成人（`pawn.IsAdult()`）。**现实穿孔**：打孔 **只耗药品** → 空孔（`HediffComp_PiercingChannel` 慢闭合）；装饰品 **`KCD_Install_Jewelry_On_Piercing`** / gizmo（手术单 `Bill_InstallPiercingJewelry` 记穿孔 `loadID`，同部位多孔时健康页先选孔，物品菜单直接列出各孔）；戴满约 5 日取下 → 孔永久；撑开塞/刺激棒 → 撑大不合拢；**身体链** `KCD_Attach_Chain_*`（双乳/单侧/双乳+VCH），不打孔材料。**效果**：疼痛在 **各部位 hediff**（愈后无坠/负重几乎不疼）；刺激/性满足仅在 **戴饰品且已愈**；链的疼/刺激/性/工作/移动按 **穿过孔数 0.75 递减** 落在每个孔对应 hediff，链另有全局工作/移动惩罚（有上限）。**阴蒂包皮戴链**：走路或打架时该处 Hediff 更疼，性满足高于只穿乳头的链；空孔不扯。打坏的孔不能穿链。易伤仅铃/负重/牵引环/撑开塞。心情三档与受虐/色情/苦行/无性 **不动**。 |
+| S16 Extensions（`Euclidean.s16.core`） | **硬互斥**（`About incompatibleWith`） | `Integrations/S16` 收编内裤与缺口 `S16_*`（裙/振动器/精液料理/乳头贴与独有穿刺/拘束/碳纤甲）；**贴图沿用 S16 原有 `Things/Apparel/…` 穿戴对齐**。五件 `BodyFluid_NippleJewelry` 仍用体液自有 pawn 贴图。`Comp_HediffApparel` + 振动器 Hediff 子系统在主 DLL。勿与完整 S16 同开。 |
+| KCD 乳头穿孔 vs 体液胸口饰品 | 内置 KCD | **可并存** | KCD 为手术 `Hediff_Piercing`（饰品装在 hediff 上）；体液为 `Comp_ApparelNippleRing` 等 **胸口装备层**。穿孔/装饰品仅成人（`pawn.IsAdult()`）。**现实穿孔**：打孔 **只耗药品** → 空孔（`HediffComp_PiercingChannel` 慢闭合）；装饰品 **`KCD_Install_Jewelry_On_Piercing`** / gizmo（手术单 `Bill_InstallPiercingJewelry` 记穿孔 `loadID`，同部位多孔时健康页先选孔，物品菜单直接列出各孔）；戴满约 5 日取下 → 孔永久；撑开塞/刺激棒 → 撑大不合拢；**身体链** `KCD_Attach_Chain_*`（双乳/单侧/双乳+VCH），不打孔材料。**效果**：疼痛在 **各部位 hediff**（愈后无坠/负重几乎不疼）；刺激/性满足仅在 **戴饰品且已愈**；链的疼/刺激/性/工作/移动按 **穿过孔数 0.75 递减** 落在每个孔对应 hediff，链另有全局工作/移动惩罚（有上限）。**阴蒂包皮戴链**：走路或打架时该处 Hediff 更疼，性满足高于只穿乳头的链；空孔不扯。打坏的孔不能穿链。易伤仅铃/负重/牵引环/撑开塞。心情三档与受虐/色情/苦行/无性 **不动**。 |
 
 ## 对外接口（第三方边界）
 
@@ -157,50 +157,11 @@ Harmony：主入口 `PatchBootstrap.ApplyAll`（固定顺序）；废除全程�
 
 Gonadz 用 `IsActive("vegapnk.cumpilation")` 再反射 `CumflationUtility`。它的 Postfix 只声明 `(Pawn, ref float)`，原方法还有 `SexFluidDef`，签名偏松，一般仍能挂上。
 
-## X-Ray & 纸娃娃扩展协议（`XRayOverlayDef`）
+## X-Ray 2.0 独立模组与软桥（`TianTian.AnatomyXRay`）
 
-本模参考 RJW Menstruation 的「分层 XML + 透明 PNG」可扩展设计，提供 **`BodyFluid.Milk.Defs.XRayOverlayDef`**（基类见 `Defs/XRayOverlayDefs/XRayOverlays_Core.xml`），第三方种族、胎儿、避孕环、器官或寄生虫模组**无需编写任何 C#**，只需新增 XML 与透明 PNG 即可挂接到 X-Ray 2.0/经典视图与 Nice Health Tab 纸娃娃：
+X-Ray 2.0 全套解剖资产、扩展协议 `AnatomyXRay.Defs.XRayOverlayDef` 及渲染管线已正式拆分至独立伴生模组 **`TianTian.AnatomyXRay`**（`../rjw-anatomy-xray`）。本仓（`TianTian.BodyFluids`）**不再**包含 `XRayOverlayDef`、`Assets/XRayV2/` 或 X-Ray 窗口代码，仅保留零硬引用反射软桥：
 
-| 字段 | 说明 |
-|------|------|
-| `slot` | 目标槽位：`PelvisBase` / `WombFetus` / `WombOvum` / `WombDevice` / `WombParasite` / `BladderDevice` / `RectumDevice` / `MammaryDetail` / `DollOuter` / `DollOrgan` |
-| `sexFilter` | `Any` / `FemaleOnly` / `MaleOnly` |
-| `raceDefNames` / `xenotypeDefNames` | 按种族 `ThingDef` 或 Biotech 异种过滤（留空=不限） |
-| `requiredHediffDefNames` / `requiredGeneDefNames` | 命中列表任意一项即可（留空=不限） |
-| `onlyEggPregnancy` / `excludeEggPregnancy` | 区分卵生/虫卵妊娠与胎生妊娠 |
-| `minProgress` / `maxProgress` | 进度区间（妊娠传孕期 `0..1`，否则取匹配 Hediff `Severity`；默认 `-1..2` 不限） |
-| `texPath` / `assetRelPath` | `texPath` 走 `Textures/`（`ContentFinder`）；`assetRelPath` 直读定义模组 `Assets/` 无损 RGBA32 PNG |
-| `uvX, uvY, uvW, uvH` | 归一化中心坐标与宽高；可选 `rotationDeg`、`tint`、`layerOrder`、`priority` |
-| `scaleWithProgress` / `minScale` / `maxScale` | 是否随进度动态缩放（如胎儿随孕周长大） |
-| `repeatForMultiCount` / `multiSpreadX, multiSpreadY` | 多胎/多卵/多寄生虫对称排布 |
-| `pulseSpeed` / `pulseAmplitude` | 透明度呼吸脉冲动画 |
-| `replaceSlotDefault` | 设为 `true` 时替代该槽位内置默认图（如自定义种族胎儿替换人类孕期切面，保留 X-Ray 2.0 渲染） |
-| `sidebarBadge` / `sidebarBadgeColor` | 在 X-Ray 侧边栏追加自定义胶囊标签 |
+- **`Source/BodyFluid/Compat/AnatomyXRayCompat.cs`**：通过反射对接 `AnatomyXRay.API.AnatomyXRayBridge`，向独立模组推送实时泌乳、乳腺炎、腔室液位、导尿管、穿戴状态与右键菜单回调；未安装独立模组时静默降级为 no-op，不出现空按钮。
+- **`Source/BodyFluid/Compat/NiceHealthTabCompat.cs`**：采用 **`Installed && AnatomyXRayCompat.IsActive` 双条件门控**——同时安装 NHT 与 `TianTian.AnatomyXRay` 时由独立模组接管纸娃娃叠层；仅安装 NHT 而**未装** `TianTian.AnatomyXRay` 时保留体液原有健康页按钮，避免入口丢失。
 
-```xml
-<Defs>
-    <BodyFluid.Milk.Defs.XRayOverlayDef ParentName="BodyFluid_XRayOverlayBase">
-        <defName>MyRace_CustomFetus</defName>
-        <slot>WombFetus</slot>
-        <sexFilter>FemaleOnly</sexFilter>
-        <raceDefNames><li>MyRace_ThingDef</li></raceDefNames>
-        <excludeEggPregnancy>true</excludeEggPregnancy>
-        <minProgress>0.01</minProgress>
-        <maxProgress>1.0</maxProgress>
-        <assetRelPath>MyRace/Fetus.png</assetRelPath>
-        <uvX>0.515</uvX><uvY>0.450</uvY><uvW>0.18</uvW><uvH>0.18</uvH>
-        <scaleWithProgress>true</scaleWithProgress>
-        <minScale>0.35</minScale><maxScale>1.05</maxScale>
-        <repeatForMultiCount>true</repeatForMultiCount>
-        <replaceSlotDefault>true</replaceSlotDefault>
-        <sidebarBadge>MyRace Fetus</sidebarBadge>
-    </BodyFluid.Milk.Defs.XRayOverlayDef>
-</Defs>
-```
-
-### NHT + `NHT - RJW Genitalia` + `RJW Menstruation` 配合定案
-
-- **保留对方 309 张纸娃娃手绘 PNG**：乳井零 C# 纸娃娃简笔画，也不在 NHT 内脏视图画奶量/腔室液位条（仅叠加溢乳垫/便携泵/湿痕真 PNG 与缺失/乳腺炎/锁闭坏状态微标）。
-- **接管右侧面板槽位**：屏蔽 `NHTRJWGenitalia.PanelRenderer`（`DrawMainDollPrefix` / `DrawOverlayPostfix`）、`AnusWindow.Prepare` 及 `NHTRJW_Anus_*`/`NHTRJW_OuterAnus_*` 游离贴图；改放乳井 **正向双乳** + **骨盆三腔室（含顶部 Menstruation 经期进度条）** 两个直开全窗按钮（左键直开全窗、右键快捷操控），移除左上冗余「操控▾」按钮。
-- **X-Ray 全窗深度联动**：左右双乳/骨盆主图/侧栏/底栏均支持右键直达权限与设备菜单；深度读取 `RJW Menstruation` 周期条、排卵、受精信息、活精、供体列表、妊娠物种/父母及 `清洗` / `月经窗` 入口；人类孕期直接回归 `W1–W3 / M1–M10` 真医学切面 PNG。
-- **独立 X-Ray 2.0 软桥**：通过 `Compat/AnatomyXRayCompat.cs` 无硬引用反射对接 `TianTian.AnatomyXRay`（`AnatomyXRay.API.AnatomyXRayBridge`）；未安装时静默降级为 no-op。
+> 扩展 `XRayOverlayDef` 协议规范与 v5.0 分层路线图请查阅 `../rjw-anatomy-xray/docs/`。

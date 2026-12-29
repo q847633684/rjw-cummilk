@@ -1,7 +1,6 @@
-using BodyFluid.ACI.Core.Utilities;
 using Verse;
 
-namespace BodyFluid.ACI.Systems.Reproduction;
+namespace BodyFluid.ACI;
 
 public static class MultiGenerationDetector
 {

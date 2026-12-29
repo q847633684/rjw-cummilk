@@ -1,15 +1,10 @@
-﻿using BodyFluid.ACI.Core.Constants;
-using BodyFluid.ACI.Core.Mod;
-using BodyFluid.ACI.Core.Utilities;
-using BodyFluid.ACI.Systems;
-using BodyFluid.ACI.Systems.Relationships;
 using RimWorld;
 using rjw;
 using rjw.Modules.Attraction;
 using UnityEngine;
 using Verse;
 
-namespace BodyFluid.ACI.Compat.RimJobWorld;
+namespace BodyFluid.ACI;
 
 public class IncestousTrait : AttractionPreference
 {

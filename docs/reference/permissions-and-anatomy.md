@@ -34,7 +34,7 @@
 
 ---
 
-## 2. 三模块解耦统一权限（`Source/BodyFluid/Milk/Permissions/`）
+## 2. 三模块解耦统一权限（`Source/BodyFluid/Lactation/Permissions/`）
 
 旧权限 5 文件（`BreastAccess.cs`、`GenitalAccess.cs`、`PartAccessUtility.cs`、`CatheterControlDispatch.cs`、`BondageMilkingToils.cs`）已全部删除，统一改走 `[Flags] UnifiedBodyPort`（7 端口：左乳 / 右乳 / 阴茎 / 阴道 / 统一尿道 / 肛门 / 头部口）：
 

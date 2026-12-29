@@ -1,11 +1,9 @@
-﻿using BodyFluid.ACI.Core.Constants;
-using BodyFluid.ACI.Systems.Genetics;
 using RimWorld;
 using System.Collections.Generic;
 using System.Linq;
 using Verse;
 
-namespace BodyFluid.ACI.Core.Utilities;
+namespace BodyFluid.ACI;
 
 [StaticConstructorOnStartup]
 public static class BloodlineUtility

@@ -1,117 +1,117 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 	<!-- 通用与设置窗 -->
-	<ACI.BloodlineEffects>血统效果</ACI.BloodlineEffects>
-	<ACI.BloodlineEffects.Stat>{0}：{1}</ACI.BloodlineEffects.Stat>
-	<ACI.ResetToBasicSettings>重置为默认设置</ACI.ResetToBasicSettings>
-	<ACI.EnableAdvancedLogging>启用详细调试日志</ACI.EnableAdvancedLogging>
-	<ACI.EnableAdvancedLoggingDesc>输出额外的调试日志（可能刷屏，仅用于排错）。</ACI.EnableAdvancedLoggingDesc>
-	<ACI.LoreThemeHeader>叙事主题</ACI.LoreThemeHeader>
-	<ACI.LoreThemeDesc>选择家族血缘结合与血统传承的文本叙事风格。</ACI.LoreThemeDesc>
-	<ACI.EnableBloodlineSuccession>启用最强血统爵位继承</ACI.EnableBloodlineSuccession>
-	<ACI.EnableBloodlineSuccessionDesc>开启后，贵族爵位将优先由血统最纯正的子女继承，而非默认的最年长子女。</ACI.EnableBloodlineSuccessionDesc>
-	<ACI.EnableAdoptions>包含收养关系</ACI.EnableAdoptions>
-	<ACI.EnableAdoptionsDesc>开启后，近亲吸引度修正与相关文化戒律也会对收养关系生效。</ACI.EnableAdoptionsDesc>
+	<BodyFluid.ACI.BloodlineEffects>血统效果</BodyFluid.ACI.BloodlineEffects>
+	<BodyFluid.ACI.BloodlineEffects.Stat>{0}：{1}</BodyFluid.ACI.BloodlineEffects.Stat>
+	<BodyFluid.ACI.ResetToBasicSettings>重置为默认设置</BodyFluid.ACI.ResetToBasicSettings>
+	<BodyFluid.ACI.EnableAdvancedLogging>启用详细调试日志</BodyFluid.ACI.EnableAdvancedLogging>
+	<BodyFluid.ACI.EnableAdvancedLoggingDesc>输出额外的调试日志（可能刷屏，仅用于排错）。</BodyFluid.ACI.EnableAdvancedLoggingDesc>
+	<BodyFluid.ACI.LoreThemeHeader>叙事主题</BodyFluid.ACI.LoreThemeHeader>
+	<BodyFluid.ACI.LoreThemeDesc>选择家族血缘结合与血统传承的文本叙事风格。</BodyFluid.ACI.LoreThemeDesc>
+	<BodyFluid.ACI.EnableBloodlineSuccession>启用最强血统爵位继承</BodyFluid.ACI.EnableBloodlineSuccession>
+	<BodyFluid.ACI.EnableBloodlineSuccessionDesc>开启后，贵族爵位将优先由血统最纯正的子女继承，而非默认的最年长子女。</BodyFluid.ACI.EnableBloodlineSuccessionDesc>
+	<BodyFluid.ACI.EnableAdoptions>包含收养关系</BodyFluid.ACI.EnableAdoptions>
+	<BodyFluid.ACI.EnableAdoptionsDesc>开启后，近亲吸引度修正与相关文化戒律也会对收养关系生效。</BodyFluid.ACI.EnableAdoptionsDesc>
 
 	<!-- 设置项（精确匹配 SettingsStringKey） -->
-	<ACI.SettingsAllowedRelationshipsHeader>允许的亲属关系</ACI.SettingsAllowedRelationshipsHeader>
-	<ACI.SettingsBloodlineGeneHeader>血统基因设置</ACI.SettingsBloodlineGeneHeader>
-	<ACI.SettingsNotificationHeader>通知与体验</ACI.SettingsNotificationHeader>
-	<ACI.SettingsRJWHeader>RJW 联动</ACI.SettingsRJWHeader>
-	<ACI.SettingsParentChildLabel>允许亲子恋爱</ACI.SettingsParentChildLabel>
-	<ACI.SettingsParentChildTooltip>允许父母与子女之间建立恋爱关系。</ACI.SettingsParentChildTooltip>
-	<ACI.SettingsSiblingsLabel>允许手足恋爱</ACI.SettingsSiblingsLabel>
-	<ACI.SettingsSiblingsTooltip>允许兄弟姐妹之间建立恋爱关系。</ACI.SettingsSiblingsTooltip>
-	<ACI.SettingsGrandparentLabel>允许祖孙恋爱</ACI.SettingsGrandparentLabel>
-	<ACI.SettingsGrandparentTooltip>允许祖父母与孙辈之间建立恋爱关系。</ACI.SettingsGrandparentTooltip>
-	<ACI.SettingsUncleLabel>允许叔侄 / 姑侄恋爱</ACI.SettingsUncleLabel>
-	<ACI.SettingsUncleTooltip>允许叔伯姑姨与侄辈之间建立恋爱关系。</ACI.SettingsUncleTooltip>
-	<ACI.SettingsInbredGeneLabel>启用近亲缺陷基因（Inbred）</ACI.SettingsInbredGeneLabel>
-	<ACI.SettingsInbredGeneTooltip>启用重做后的多代近亲缺陷基因继承系统。</ACI.SettingsInbredGeneTooltip>
-	<ACI.SettingsStrongBloodLabel>启用纯血基因（Strong Blood）</ACI.SettingsStrongBloodLabel>
-	<ACI.SettingsStrongBloodTooltip>启用与近亲缺陷相对的纯血多代强化基因系统。</ACI.SettingsStrongBloodTooltip>
-	<ACI.SettingsInheritanceModeLabel>遗传模式</ACI.SettingsInheritanceModeLabel>
-	<ACI.SettingsInbredChanceLabel>近亲基因概率</ACI.SettingsInbredChanceLabel>
-	<ACI.SettingsInbredChanceTooltip>近亲结合的后代获得近亲缺陷基因的概率。</ACI.SettingsInbredChanceTooltip>
-	<ACI.SettingsStrongbloodChangeLabel>纯血基因概率</ACI.SettingsStrongbloodChangeLabel>
-	<ACI.SettingsStrongbloodChangeTooltip>近亲结合的后代获得纯血强化基因的概率。</ACI.SettingsStrongbloodChangeTooltip>
-	<ACI.SettingsFixedModeLabel>固定概率模式</ACI.SettingsFixedModeLabel>
-	<ACI.SettingsFixedModeTooltip>按固定概率判定后代遗传近亲或纯血基因。</ACI.SettingsFixedModeTooltip>
-	<ACI.SettingsGenerationalModeLabel>多代累积模式</ACI.SettingsGenerationalModeLabel>
-	<ACI.SettingsGenerationalModeTooltip>根据父母双方血统代数逐代累积与升级基因。</ACI.SettingsGenerationalModeTooltip>
-	<ACI.SettingsBirthNotificationsLabel>启用血统出生通知</ACI.SettingsBirthNotificationsLabel>
-	<ACI.SettingsBirthNotificationsTooltip>当新生儿遗传到近亲或纯血基因时显示提示信件。</ACI.SettingsBirthNotificationsTooltip>
-	<ACI.SettingsMoodThoughtsLabel>启用血统与亲属心情</ACI.SettingsMoodThoughtsLabel>
-	<ACI.SettingsMoodThoughtsTooltip>开启血统基因及亲属伴侣相关的心情思绪。</ACI.SettingsMoodThoughtsTooltip>
-	<ACI.SettingsMeditationLabel>启用血统冥想修正（Royalty）</ACI.SettingsMeditationLabel>
-	<ACI.SettingsMeditationTooltip>允许纯血与近亲基因影响精神力冥想效率。</ACI.SettingsMeditationTooltip>
-	<ACI.SettingsAtLeastOneRelationshipMessage>至少需要启用一种亲属恋爱关系。</ACI.SettingsAtLeastOneRelationshipMessage>
+	<BodyFluid.ACI.SettingsAllowedRelationshipsHeader>允许的亲属关系</BodyFluid.ACI.SettingsAllowedRelationshipsHeader>
+	<BodyFluid.ACI.SettingsBloodlineGeneHeader>血统基因设置</BodyFluid.ACI.SettingsBloodlineGeneHeader>
+	<BodyFluid.ACI.SettingsNotificationHeader>通知与体验</BodyFluid.ACI.SettingsNotificationHeader>
+	<BodyFluid.ACI.SettingsRJWHeader>RJW 联动</BodyFluid.ACI.SettingsRJWHeader>
+	<BodyFluid.ACI.SettingsParentChildLabel>允许亲子恋爱</BodyFluid.ACI.SettingsParentChildLabel>
+	<BodyFluid.ACI.SettingsParentChildTooltip>允许父母与子女之间建立恋爱关系。</BodyFluid.ACI.SettingsParentChildTooltip>
+	<BodyFluid.ACI.SettingsSiblingsLabel>允许手足恋爱</BodyFluid.ACI.SettingsSiblingsLabel>
+	<BodyFluid.ACI.SettingsSiblingsTooltip>允许兄弟姐妹之间建立恋爱关系。</BodyFluid.ACI.SettingsSiblingsTooltip>
+	<BodyFluid.ACI.SettingsGrandparentLabel>允许祖孙恋爱</BodyFluid.ACI.SettingsGrandparentLabel>
+	<BodyFluid.ACI.SettingsGrandparentTooltip>允许祖父母与孙辈之间建立恋爱关系。</BodyFluid.ACI.SettingsGrandparentTooltip>
+	<BodyFluid.ACI.SettingsUncleLabel>允许叔侄 / 姑侄恋爱</BodyFluid.ACI.SettingsUncleLabel>
+	<BodyFluid.ACI.SettingsUncleTooltip>允许叔伯姑姨与侄辈之间建立恋爱关系。</BodyFluid.ACI.SettingsUncleTooltip>
+	<BodyFluid.ACI.SettingsInbredGeneLabel>启用近亲缺陷基因（Inbred）</BodyFluid.ACI.SettingsInbredGeneLabel>
+	<BodyFluid.ACI.SettingsInbredGeneTooltip>启用重做后的多代近亲缺陷基因继承系统。</BodyFluid.ACI.SettingsInbredGeneTooltip>
+	<BodyFluid.ACI.SettingsStrongBloodLabel>启用纯血基因（Strong Blood）</BodyFluid.ACI.SettingsStrongBloodLabel>
+	<BodyFluid.ACI.SettingsStrongBloodTooltip>启用与近亲缺陷相对的纯血多代强化基因系统。</BodyFluid.ACI.SettingsStrongBloodTooltip>
+	<BodyFluid.ACI.SettingsInheritanceModeLabel>遗传模式</BodyFluid.ACI.SettingsInheritanceModeLabel>
+	<BodyFluid.ACI.SettingsInbredChanceLabel>近亲基因概率</BodyFluid.ACI.SettingsInbredChanceLabel>
+	<BodyFluid.ACI.SettingsInbredChanceTooltip>近亲结合的后代获得近亲缺陷基因的概率。</BodyFluid.ACI.SettingsInbredChanceTooltip>
+	<BodyFluid.ACI.SettingsStrongbloodChangeLabel>纯血基因概率</BodyFluid.ACI.SettingsStrongbloodChangeLabel>
+	<BodyFluid.ACI.SettingsStrongbloodChangeTooltip>近亲结合的后代获得纯血强化基因的概率。</BodyFluid.ACI.SettingsStrongbloodChangeTooltip>
+	<BodyFluid.ACI.SettingsFixedModeLabel>固定概率模式</BodyFluid.ACI.SettingsFixedModeLabel>
+	<BodyFluid.ACI.SettingsFixedModeTooltip>按固定概率判定后代遗传近亲或纯血基因。</BodyFluid.ACI.SettingsFixedModeTooltip>
+	<BodyFluid.ACI.SettingsGenerationalModeLabel>多代累积模式</BodyFluid.ACI.SettingsGenerationalModeLabel>
+	<BodyFluid.ACI.SettingsGenerationalModeTooltip>根据父母双方血统代数逐代累积与升级基因。</BodyFluid.ACI.SettingsGenerationalModeTooltip>
+	<BodyFluid.ACI.SettingsBirthNotificationsLabel>启用血统出生通知</BodyFluid.ACI.SettingsBirthNotificationsLabel>
+	<BodyFluid.ACI.SettingsBirthNotificationsTooltip>当新生儿遗传到近亲或纯血基因时显示提示信件。</BodyFluid.ACI.SettingsBirthNotificationsTooltip>
+	<BodyFluid.ACI.SettingsMoodThoughtsLabel>启用血统与亲属心情</BodyFluid.ACI.SettingsMoodThoughtsLabel>
+	<BodyFluid.ACI.SettingsMoodThoughtsTooltip>开启血统基因及亲属伴侣相关的心情思绪。</BodyFluid.ACI.SettingsMoodThoughtsTooltip>
+	<BodyFluid.ACI.SettingsMeditationLabel>启用血统冥想修正（Royalty）</BodyFluid.ACI.SettingsMeditationLabel>
+	<BodyFluid.ACI.SettingsMeditationTooltip>允许纯血与近亲基因影响精神力冥想效率。</BodyFluid.ACI.SettingsMeditationTooltip>
+	<BodyFluid.ACI.SettingsAtLeastOneRelationshipMessage>至少需要启用一种亲属恋爱关系。</BodyFluid.ACI.SettingsAtLeastOneRelationshipMessage>
 
 	<!-- 基因（精确匹配 GeneStringKey） -->
-	<ACI.InbredGeneLabel>近亲（一代）</ACI.InbredGeneLabel>
-	<ACI.InbredGeneDesc>该个体携带一代近亲结合产生的遗传缺陷。</ACI.InbredGeneDesc>
-	<ACI.InbredGene2Label>近亲（二代）</ACI.InbredGene2Label>
-	<ACI.InbredGene2Desc>连续两代近亲结合使遗传缺陷进一步加深。</ACI.InbredGene2Desc>
-	<ACI.InbredGene3Label>近亲（三代）</ACI.InbredGene3Label>
-	<ACI.InbredGene3Desc>连续三代近亲结合导致严重的遗传并发症。</ACI.InbredGene3Desc>
-	<ACI.StrongBloodGeneLabel>纯血（一代）</ACI.StrongBloodGeneLabel>
-	<ACI.StrongBloodGeneDesc>该个体因血脉纯化而获得了温和的先天强化。</ACI.StrongBloodGeneDesc>
-	<ACI.StrongBloodGene2Label>纯血（二代）</ACI.StrongBloodGene2Label>
-	<ACI.StrongBloodGene2Desc>连续两代血脉纯化带来了显著的体格与心智强化。</ACI.StrongBloodGene2Desc>
-	<ACI.StrongBloodGene3Label>纯血（三代）</ACI.StrongBloodGene3Label>
-	<ACI.StrongBloodGene3Desc>历经三代纯血传承，展现出登峰造极的血脉潜能。</ACI.StrongBloodGene3Desc>
+	<BodyFluid.ACI.InbredGeneLabel>近亲（一代）</BodyFluid.ACI.InbredGeneLabel>
+	<BodyFluid.ACI.InbredGeneDesc>该个体携带一代近亲结合产生的遗传缺陷。</BodyFluid.ACI.InbredGeneDesc>
+	<BodyFluid.ACI.InbredGene2Label>近亲（二代）</BodyFluid.ACI.InbredGene2Label>
+	<BodyFluid.ACI.InbredGene2Desc>连续两代近亲结合使遗传缺陷进一步加深。</BodyFluid.ACI.InbredGene2Desc>
+	<BodyFluid.ACI.InbredGene3Label>近亲（三代）</BodyFluid.ACI.InbredGene3Label>
+	<BodyFluid.ACI.InbredGene3Desc>连续三代近亲结合导致严重的遗传并发症。</BodyFluid.ACI.InbredGene3Desc>
+	<BodyFluid.ACI.StrongBloodGeneLabel>纯血（一代）</BodyFluid.ACI.StrongBloodGeneLabel>
+	<BodyFluid.ACI.StrongBloodGeneDesc>该个体因血脉纯化而获得了温和的先天强化。</BodyFluid.ACI.StrongBloodGeneDesc>
+	<BodyFluid.ACI.StrongBloodGene2Label>纯血（二代）</BodyFluid.ACI.StrongBloodGene2Label>
+	<BodyFluid.ACI.StrongBloodGene2Desc>连续两代血脉纯化带来了显著的体格与心智强化。</BodyFluid.ACI.StrongBloodGene2Desc>
+	<BodyFluid.ACI.StrongBloodGene3Label>纯血（三代）</BodyFluid.ACI.StrongBloodGene3Label>
+	<BodyFluid.ACI.StrongBloodGene3Desc>历经三代纯血传承，展现出登峰造极的血脉潜能。</BodyFluid.ACI.StrongBloodGene3Desc>
 
 	<!-- 文化戒律（精确匹配 IdeologyStringKey） -->
-	<ACI.InbredIssueLabel>近亲血脉</ACI.InbredIssueLabel>
-	<ACI.StrongBloodIssueLabel>纯血血脉</ACI.StrongBloodIssueLabel>
-	<ACI.KinSeekingIssueLabel>亲属求偶</ACI.KinSeekingIssueLabel>
-	<ACI.KinSeekingRareLabel>罕见</ACI.KinSeekingRareLabel>
-	<ACI.KinSeekingRareDesc>很少在血亲中寻找伴侣。</ACI.KinSeekingRareDesc>
-	<ACI.KinSeekingUncommonLabel>少见</ACI.KinSeekingUncommonLabel>
-	<ACI.KinSeekingUncommonDesc>偶尔会在血亲中寻找伴侣。</ACI.KinSeekingUncommonDesc>
-	<ACI.KinSeekingCommonLabel>常见</ACI.KinSeekingCommonLabel>
-	<ACI.KinSeekingCommonDesc>在血亲中寻找伴侣被视为寻常之事。</ACI.KinSeekingCommonDesc>
-	<ACI.KinSeekingFavoredLabel>推崇</ACI.KinSeekingFavoredLabel>
-	<ACI.KinSeekingFavoredDesc>积极鼓励并优先在血亲之中结为伴侣。</ACI.KinSeekingFavoredDesc>
-	<ACI.KinshipPreferenceIssueLabel>亲属偏好</ACI.KinshipPreferenceIssueLabel>
-	<ACI.KinshipPreferenceOpenLabel>开放</ACI.KinshipPreferenceOpenLabel>
-	<ACI.KinshipPreferenceOpenDesc>对所有亲属关系类型一视同仁。</ACI.KinshipPreferenceOpenDesc>
-	<ACI.KinshipPreferenceCloseLabel>至亲优先</ACI.KinshipPreferenceCloseLabel>
-	<ACI.KinshipPreferenceCloseDesc>更偏好与直系至亲建立亲密关系。</ACI.KinshipPreferenceCloseDesc>
-	<ACI.KinshipPreferenceDistantLabel>远亲优先</ACI.KinshipPreferenceDistantLabel>
-	<ACI.KinshipPreferenceDistantDesc>更偏好与旁系或远亲建立亲密关系。</ACI.KinshipPreferenceDistantDesc>
-	<ACI.KinshipPreferenceEqualLabel>同辈优先</ACI.KinshipPreferenceEqualLabel>
-	<ACI.KinshipPreferenceEqualDesc>更偏好与同辈血亲（手足、表亲等）结伴。</ACI.KinshipPreferenceEqualDesc>
-	<ACI.KinshipPreferenceGenerationalLabel>跨代优先</ACI.KinshipPreferenceGenerationalLabel>
-	<ACI.KinshipPreferenceGenerationalDesc>更偏好与跨代血亲（亲子、叔侄等）结伴。</ACI.KinshipPreferenceGenerationalDesc>
+	<BodyFluid.ACI.InbredIssueLabel>近亲血脉</BodyFluid.ACI.InbredIssueLabel>
+	<BodyFluid.ACI.StrongBloodIssueLabel>纯血血脉</BodyFluid.ACI.StrongBloodIssueLabel>
+	<BodyFluid.ACI.KinSeekingIssueLabel>亲属求偶</BodyFluid.ACI.KinSeekingIssueLabel>
+	<BodyFluid.ACI.KinSeekingRareLabel>罕见</BodyFluid.ACI.KinSeekingRareLabel>
+	<BodyFluid.ACI.KinSeekingRareDesc>很少在血亲中寻找伴侣。</BodyFluid.ACI.KinSeekingRareDesc>
+	<BodyFluid.ACI.KinSeekingUncommonLabel>少见</BodyFluid.ACI.KinSeekingUncommonLabel>
+	<BodyFluid.ACI.KinSeekingUncommonDesc>偶尔会在血亲中寻找伴侣。</BodyFluid.ACI.KinSeekingUncommonDesc>
+	<BodyFluid.ACI.KinSeekingCommonLabel>常见</BodyFluid.ACI.KinSeekingCommonLabel>
+	<BodyFluid.ACI.KinSeekingCommonDesc>在血亲中寻找伴侣被视为寻常之事。</BodyFluid.ACI.KinSeekingCommonDesc>
+	<BodyFluid.ACI.KinSeekingFavoredLabel>推崇</BodyFluid.ACI.KinSeekingFavoredLabel>
+	<BodyFluid.ACI.KinSeekingFavoredDesc>积极鼓励并优先在血亲之中结为伴侣。</BodyFluid.ACI.KinSeekingFavoredDesc>
+	<BodyFluid.ACI.KinshipPreferenceIssueLabel>亲属偏好</BodyFluid.ACI.KinshipPreferenceIssueLabel>
+	<BodyFluid.ACI.KinshipPreferenceOpenLabel>开放</BodyFluid.ACI.KinshipPreferenceOpenLabel>
+	<BodyFluid.ACI.KinshipPreferenceOpenDesc>对所有亲属关系类型一视同仁。</BodyFluid.ACI.KinshipPreferenceOpenDesc>
+	<BodyFluid.ACI.KinshipPreferenceCloseLabel>至亲优先</BodyFluid.ACI.KinshipPreferenceCloseLabel>
+	<BodyFluid.ACI.KinshipPreferenceCloseDesc>更偏好与直系至亲建立亲密关系。</BodyFluid.ACI.KinshipPreferenceCloseDesc>
+	<BodyFluid.ACI.KinshipPreferenceDistantLabel>远亲优先</BodyFluid.ACI.KinshipPreferenceDistantLabel>
+	<BodyFluid.ACI.KinshipPreferenceDistantDesc>更偏好与旁系或远亲建立亲密关系。</BodyFluid.ACI.KinshipPreferenceDistantDesc>
+	<BodyFluid.ACI.KinshipPreferenceEqualLabel>同辈优先</BodyFluid.ACI.KinshipPreferenceEqualLabel>
+	<BodyFluid.ACI.KinshipPreferenceEqualDesc>更偏好与同辈血亲（手足、表亲等）结伴。</BodyFluid.ACI.KinshipPreferenceEqualDesc>
+	<BodyFluid.ACI.KinshipPreferenceGenerationalLabel>跨代优先</BodyFluid.ACI.KinshipPreferenceGenerationalLabel>
+	<BodyFluid.ACI.KinshipPreferenceGenerationalDesc>更偏好与跨代血亲（亲子、叔侄等）结伴。</BodyFluid.ACI.KinshipPreferenceGenerationalDesc>
 
 	<!-- 思绪（精确匹配 ThoughtStringKey） -->
-	<ACI.StrongBloodChildThoughtLabel>诞下纯血后代</ACI.StrongBloodChildThoughtLabel>
-	<ACI.StrongBloodChildThoughtDesc>我们的孩子继承了纯正而强大的血脉。</ACI.StrongBloodChildThoughtDesc>
-	<ACI.InbredChildThoughtLabel>后代遗传缺陷</ACI.InbredChildThoughtLabel>
-	<ACI.InbredChildThoughtDesc>我们的孩子天生带有近亲遗传缺陷，令人忧心。</ACI.InbredChildThoughtDesc>
-	<ACI.SharedBloodlineThoughtLabel>同源血脉</ACI.SharedBloodlineThoughtLabel>
-	<ACI.SharedBloodlineThoughtDesc>我们流淌着同样的家族血脉，彼此更加亲近。</ACI.SharedBloodlineThoughtDesc>
-	<ACI.BornStrongBloodThoughtLabel>天生纯血</ACI.BornStrongBloodThoughtLabel>
-	<ACI.BornStrongBloodThoughtDesc>我为自己体内流淌的纯正血脉感到自豪。</ACI.BornStrongBloodThoughtDesc>
-	<ACI.KinshipBondThoughtLabel>血亲之爱</ACI.KinshipBondThoughtLabel>
-	<ACI.KinshipBondThoughtDesc>与血脉相连的至亲相爱，让羁绊无比深厚。</ACI.KinshipBondThoughtDesc>
-	<ACI.MultiGenThoughtLabel>三代纯血传承</ACI.MultiGenThoughtLabel>
-	<ACI.MultiGenThoughtDesc>历经三代延续的纯正血脉在我们家族中绽放光彩。</ACI.MultiGenThoughtDesc>
-	<ACI.MeditationLabel>血脉共鸣</ACI.MeditationLabel>
-	<ACI.MeditationDesc>体内纯正的血脉让冥想时的精神力更加澄明。</ACI.MeditationDesc>
+	<BodyFluid.ACI.StrongBloodChildThoughtLabel>诞下纯血后代</BodyFluid.ACI.StrongBloodChildThoughtLabel>
+	<BodyFluid.ACI.StrongBloodChildThoughtDesc>我们的孩子继承了纯正而强大的血脉。</BodyFluid.ACI.StrongBloodChildThoughtDesc>
+	<BodyFluid.ACI.InbredChildThoughtLabel>后代遗传缺陷</BodyFluid.ACI.InbredChildThoughtLabel>
+	<BodyFluid.ACI.InbredChildThoughtDesc>我们的孩子天生带有近亲遗传缺陷，令人忧心。</BodyFluid.ACI.InbredChildThoughtDesc>
+	<BodyFluid.ACI.SharedBloodlineThoughtLabel>同源血脉</BodyFluid.ACI.SharedBloodlineThoughtLabel>
+	<BodyFluid.ACI.SharedBloodlineThoughtDesc>我们流淌着同样的家族血脉，彼此更加亲近。</BodyFluid.ACI.SharedBloodlineThoughtDesc>
+	<BodyFluid.ACI.BornStrongBloodThoughtLabel>天生纯血</BodyFluid.ACI.BornStrongBloodThoughtLabel>
+	<BodyFluid.ACI.BornStrongBloodThoughtDesc>我为自己体内流淌的纯正血脉感到自豪。</BodyFluid.ACI.BornStrongBloodThoughtDesc>
+	<BodyFluid.ACI.KinshipBondThoughtLabel>血亲之爱</BodyFluid.ACI.KinshipBondThoughtLabel>
+	<BodyFluid.ACI.KinshipBondThoughtDesc>与血脉相连的至亲相爱，让羁绊无比深厚。</BodyFluid.ACI.KinshipBondThoughtDesc>
+	<BodyFluid.ACI.MultiGenThoughtLabel>三代纯血传承</BodyFluid.ACI.MultiGenThoughtLabel>
+	<BodyFluid.ACI.MultiGenThoughtDesc>历经三代延续的纯正血脉在我们家族中绽放光彩。</BodyFluid.ACI.MultiGenThoughtDesc>
+	<BodyFluid.ACI.MeditationLabel>血脉共鸣</BodyFluid.ACI.MeditationLabel>
+	<BodyFluid.ACI.MeditationDesc>体内纯正的血脉让冥想时的精神力更加澄明。</BodyFluid.ACI.MeditationDesc>
 
 	<!-- 出生通知（精确匹配 NotificationStringKey） -->
-	<ACI.StrongBloodNotificationTitle>纯血降生</ACI.StrongBloodNotificationTitle>
-	<ACI.StrongBloodNotificationText>{0} 天生继承了纯血基因。</ACI.StrongBloodNotificationText>
-	<ACI.InbredNotificationTitle>遗传并发症</ACI.InbredNotificationTitle>
-	<ACI.InbredNotificationText>{0} 出生时带有近亲遗传缺陷。</ACI.InbredNotificationText>
-	<ACI.LegacyNotificationTitle>三代纯血</ACI.LegacyNotificationTitle>
-	<ACI.LegacyNotificationText>{0} 是历经三代血亲传承诞生的纯血后裔。</ACI.LegacyNotificationText>
-	<ACI.RomanceForbiddenKinship>血亲观念禁止发展这段关系。</ACI.RomanceForbiddenKinship>
-	<ACI.RomanceForbiddenColony>殖民地设置禁止该亲属关系。</ACI.RomanceForbiddenColony>
-	<ACI.FamilyDaily.Atmosphere.Warm>彼此牵挂</ACI.FamilyDaily.Atmosphere.Warm>
-	<ACI.FamilyDaily.Atmosphere.Bonded>感情亲近的家人</ACI.FamilyDaily.Atmosphere.Bonded>
-	<ACI.FamilyDaily.Atmosphere.Friction>最近有点闹别扭</ACI.FamilyDaily.Atmosphere.Friction>
-	<ACI.FamilyDaily.Atmosphere.SharedCrisis>共患难的家人</ACI.FamilyDaily.Atmosphere.SharedCrisis>
+	<BodyFluid.ACI.StrongBloodNotificationTitle>纯血降生</BodyFluid.ACI.StrongBloodNotificationTitle>
+	<BodyFluid.ACI.StrongBloodNotificationText>{0} 天生继承了纯血基因。</BodyFluid.ACI.StrongBloodNotificationText>
+	<BodyFluid.ACI.InbredNotificationTitle>遗传并发症</BodyFluid.ACI.InbredNotificationTitle>
+	<BodyFluid.ACI.InbredNotificationText>{0} 出生时带有近亲遗传缺陷。</BodyFluid.ACI.InbredNotificationText>
+	<BodyFluid.ACI.LegacyNotificationTitle>三代纯血</BodyFluid.ACI.LegacyNotificationTitle>
+	<BodyFluid.ACI.LegacyNotificationText>{0} 是历经三代血亲传承诞生的纯血后裔。</BodyFluid.ACI.LegacyNotificationText>
+	<BodyFluid.ACI.RomanceForbiddenKinship>血亲观念禁止发展这段关系。</BodyFluid.ACI.RomanceForbiddenKinship>
+	<BodyFluid.ACI.RomanceForbiddenColony>殖民地设置禁止该亲属关系。</BodyFluid.ACI.RomanceForbiddenColony>
+	<BodyFluid.ACI.FamilyDaily.Atmosphere.Warm>彼此牵挂</BodyFluid.ACI.FamilyDaily.Atmosphere.Warm>
+	<BodyFluid.ACI.FamilyDaily.Atmosphere.Bonded>感情亲近的家人</BodyFluid.ACI.FamilyDaily.Atmosphere.Bonded>
+	<BodyFluid.ACI.FamilyDaily.Atmosphere.Friction>最近有点闹别扭</BodyFluid.ACI.FamilyDaily.Atmosphere.Friction>
+	<BodyFluid.ACI.FamilyDaily.Atmosphere.SharedCrisis>共患难的家人</BodyFluid.ACI.FamilyDaily.Atmosphere.SharedCrisis>
 </LanguageData>

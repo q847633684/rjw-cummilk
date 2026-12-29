@@ -1,8 +1,3 @@
-using BodyFluid.ACI.Core.Mod;
-using BodyFluid.ACI.Core.Utilities;
-using BodyFluid.ACI.Systems;
-using BodyFluid.ACI.Systems.Ideology;
-using BodyFluid.ACI.Systems.Relationships;
 using RimWorld;
 using rjw;
 using rjw.Modules.Attraction;
@@ -10,7 +5,7 @@ using rjw.Modules.Shared;
 using UnityEngine;
 using Verse;
 
-namespace BodyFluid.ACI.Compat.RimJobWorld;
+namespace BodyFluid.ACI;
 
 // Phisical attraction toward relatives
 public class KinshipAttraction : AttractionPreference

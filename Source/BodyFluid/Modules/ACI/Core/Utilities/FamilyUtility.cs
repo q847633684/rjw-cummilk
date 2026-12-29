@@ -1,13 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using BodyFluid.ACI.Core.Constants;
-using BodyFluid.ACI.Core.Mod;
-using BodyFluid.ACI.Systems.Relationships;
 using RimWorld;
 using Verse;
 
-namespace BodyFluid.ACI.Core.Utilities;
+namespace BodyFluid.ACI;
 
 public static class FamilyUtility
 {

@@ -1,4 +1,4 @@
-﻿namespace BodyFluid.ACI.Core.Strings;
+namespace BodyFluid.ACI;
 
 public enum SettingsStringKey
 {

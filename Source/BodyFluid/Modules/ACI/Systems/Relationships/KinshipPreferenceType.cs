@@ -1,4 +1,4 @@
-namespace BodyFluid.ACI.Systems.Relationships;
+namespace BodyFluid.ACI;
 
 public enum KinshipPreferenceType
 {

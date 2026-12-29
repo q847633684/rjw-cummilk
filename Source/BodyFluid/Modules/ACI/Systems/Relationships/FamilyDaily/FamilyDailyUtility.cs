@@ -1,8 +1,7 @@
-using BodyFluid.ACI.Core.Utilities;
 using RimWorld;
 using Verse;
 
-namespace BodyFluid.ACI.Systems.Relationships.FamilyDaily;
+namespace BodyFluid.ACI;
 
 public static class FamilyDailyUtility
 {

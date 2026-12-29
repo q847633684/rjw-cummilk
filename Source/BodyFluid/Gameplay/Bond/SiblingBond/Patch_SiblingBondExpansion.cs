@@ -1,5 +1,5 @@
 using HarmonyLib;
-using BodyFluid.ACI.Systems.Ideology;
+using BodyFluid.ACI;
 using BodyFluid.Core;
 using RimWorld;
 using System.Collections.Generic;

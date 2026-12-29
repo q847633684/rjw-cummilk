@@ -1,6 +1,3 @@
-using BodyFluid.ACI.Core.Mod;
-using BodyFluid.ACI.Core.Utilities;
-using BodyFluid.ACI.Systems.Genetics;
 using HarmonyLib;
 using RimWorld;
 using rjw;
@@ -9,7 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Verse;
 
-namespace BodyFluid.ACI.Compat.RimJobWorld;
+namespace BodyFluid.ACI;
 
 [HarmonyPatch(typeof(Hediff_BasePregnancy), "Initialize")]
 public static class RJWGeneInheritancePatches

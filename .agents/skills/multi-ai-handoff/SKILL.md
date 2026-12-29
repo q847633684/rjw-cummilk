@@ -17,6 +17,7 @@ description: Run code reviews, pre-push verification, task breakdown, and multi-
    # powershell -ExecutionPolicy Bypass -File Scripts\PrePushCheck.ps1 -RequireRjw17
    ```
    检查项：`dotnet build -c 1.7 -m:1`、`dotnet test`、Keyed EN/ZH 1:1、全量 XML 解析、无 `Versions/Assemblies/` 幽灵目录。
+   - **C# 改名附加门禁**：涉及类名或命名空间重命名时，须对 `Versions/1.7/**/BodyFluid*.dll` 执行 `ilspycmd -l class,struct,enum,interface` 交叉比对全量 XML 类型引用，确认 0 缺失类型。
 3. **三分类审阅输出**（有条目必含 `文件:行号 | 严重度 | 证据 | 最优修复`；无问题写「无」）：
    - **真 bug**：必须修（崩溃、越权、逻辑错误、违反硬红线）。未发布阶段的「旧档读不了」**不是**真 bug。
    - **风格问题**：应改（如 `OnGUI` 未缓存贴图、未走 `BodyFluidDefOf`、与参考文档不一致）。
@@ -33,7 +34,7 @@ description: Run code reviews, pre-push verification, task breakdown, and multi-
 
 ## 3. 统一交接格式（`docs/HANDOFF.md`）
 
-每轮工作结束或换人时，在 `docs/HANDOFF.md` 顶部追加如下块，**只保留最近 3 轮**（更早的交给 Git 历史）：
+每轮工作结束或换人时，在 `docs/HANDOFF.md` 顶部追加如下块，**严格只保留最近 3 轮**（超出的旧记录滚入 Git 历史）：
 
 ```markdown
 ## [YYYY-MM-DD HH:mm] <AI/执行者> | Domain: <改动域> | Base: <8位HEAD> -> <新HEAD或WIP>

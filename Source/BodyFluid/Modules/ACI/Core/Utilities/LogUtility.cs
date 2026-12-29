@@ -1,8 +1,7 @@
-﻿using BodyFluid.ACI.Core.Mod;
 using System;
 using Verse;
 
-namespace BodyFluid.ACI.Core.Utilities;
+namespace BodyFluid.ACI;
 
 public static class LogUtility
 {

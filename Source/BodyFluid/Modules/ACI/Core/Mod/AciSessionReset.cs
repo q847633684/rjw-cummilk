@@ -1,7 +1,6 @@
-using BodyFluid.ACI.Systems.Reproduction;
 using Verse;
 
-namespace BodyFluid.ACI.Core.Mod;
+namespace BodyFluid.ACI;
 
 /// <summary>切档 / 开新档时清空 ACI 进程级静态缓存（由 <see cref="BodyFluid.Core.BodyFluidBootstrap"/> 注册 EventHelper）。</summary>
 public static class AciSessionReset

@@ -1,8 +1,7 @@
 using System;
 using Verse;
 using RimWorld;
-using BodyFluid.ACI.Core.Mod;
-using BodyFluid.ACI.Systems.Ideology;
+using BodyFluid.ACI;
 using BodyFluid.UI;
 using BodyFluid.Data;
 using BodyFluid.Lactation;

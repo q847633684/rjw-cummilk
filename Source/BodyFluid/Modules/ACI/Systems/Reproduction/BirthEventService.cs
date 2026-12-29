@@ -2,13 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using BodyFluid.ACI.Core.Constants;
-using BodyFluid.ACI.Core.Strings;
-using BodyFluid.ACI.Core.Utilities;
 using RimWorld;
 using Verse;
 
-namespace BodyFluid.ACI.Systems.Reproduction;
+namespace BodyFluid.ACI;
 
 public static class BirthEventService
 {

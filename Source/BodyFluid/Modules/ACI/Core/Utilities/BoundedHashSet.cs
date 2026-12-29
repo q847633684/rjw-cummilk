@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace BodyFluid.ACI.Core.Utilities;
+namespace BodyFluid.ACI;
 
 public class BoundedHashSet<T> where T : notnull
 {

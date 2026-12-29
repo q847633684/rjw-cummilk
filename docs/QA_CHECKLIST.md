@@ -1,6 +1,6 @@
 # 游戏内人工检查清单（QA_CHECKLIST）
 
-> 现有单元测试仅覆盖 `Source/BodyFluid/Milk/Data/` 纯计算，不加载游戏程序集。本文件是全仓唯一实机人工核对清单（已合并原根 `游戏内检查清单.md`、`01-总待办` 文末验收项、`来自Gemini.md` 抽查项及 `03`/`04`/`05`/`16.x` 目视项）。
+> 现有单元测试仅覆盖 `Source/BodyFluid/Data/` 纯计算，不加载游戏程序集。本文件是全仓唯一实机人工核对清单（已合并原根 `游戏内检查清单.md`、`01-总待办` 文末验收项、`来自Gemini.md` 抽查项及 `03`/`04`/`05`/`16.x` 目视项）。
 
 准备：殖民地人形，已泌乳，健康页可见左右乳状态；建议开启开发者模式便于布置基因、Hediff 与悬停检查。
 
@@ -44,6 +44,10 @@
 - [ ] **4.7 `TianTian.AnatomyXRay` 独立拆分软桥回归**：
   - **单装体液（不启用 `TianTian.AnatomyXRay`）**：启动无红字，健康页 / 快捷菜单 / 权限窗不出现 X-Ray 空按钮，泌乳/体液/锁具全部核心玩法正常。
   - **双模同装（`TianTian.BodyFluids` + `TianTian.AnatomyXRay`）**：日志输出 `[BodyFluid] Connected to TianTian.AnatomyXRay via AnatomyXRayCompat soft-bridge.`，体液的实时乳池、乳腺炎、缺乳头、便携吸奶泵、四腔室体液与右键权限菜单在独立 X-Ray 窗内正常联动（X-Ray 2.0 详细视觉清单见 `../rjw-anatomy-xray/docs/QA_CHECKLIST.md`）。
+- [ ] **4.8 品牌更名、6 页签设置页与 NHT 单装回归**：
+  - 新开 1.7 测试档启动 0 红字；所有 `BodyFluid_*` 物品/Hediff/表格列（`BodyFluid_Fullness` 等）与 `BodyFluid.PossessiveItem` 名称显示正常、无裸键或缺失贴图；
+  - Mod 设置页 6 大玩法页签（`主乳池 / 种族与基因 / 多体液 / 乳胶与装备 / 同胞与血统 / 外部联动`）切换与保存正常；
+  - 单装 `Nice Health Tab` 且**未装** `TianTian.AnatomyXRay` 时，健康页仍正常保留体液操控/白名单按钮（验证双条件门控修复）。
 
 ---
 
@@ -58,3 +62,4 @@
 | 3.1–3.5 部位权限与新档回归 |  |  |
 | 4.1–4.6 贴图目视 |  |  |
 | 4.7 AnatomyXRay 独立拆分软桥回归 |  |  |
+| 4.8 品牌更名、6 页签设置页与 NHT 单装回归 |  |  |

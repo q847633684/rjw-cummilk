@@ -1,6 +1,6 @@
-﻿using Verse;
+using Verse;
 
-namespace BodyFluid.ACI.Patches.Harmony;
+namespace BodyFluid.ACI;
 
 public class ModCompatibilityDetector
 {

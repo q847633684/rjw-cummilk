@@ -1,4 +1,3 @@
-﻿using BodyFluid.ACI.Core.Mod;
 using RimWorld;
 using System;
 using System.Collections.Generic;
@@ -6,7 +5,7 @@ using System.Linq;
 using System.Text;
 using Verse;
 
-namespace BodyFluid.ACI.Systems;
+namespace BodyFluid.ACI;
 
 public static class AdoptionIntegration
 {

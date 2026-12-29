@@ -4,7 +4,7 @@ using RimWorld;
 using Verse;
 using Verse.AI;
 
-namespace BodyFluid.ACI.Systems.Relationships.FamilyDaily;
+namespace BodyFluid.ACI;
 
 [HarmonyPatch]
 static class Patch_FamilyDaily

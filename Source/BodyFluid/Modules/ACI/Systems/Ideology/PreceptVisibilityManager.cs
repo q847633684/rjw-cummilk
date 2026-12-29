@@ -1,11 +1,9 @@
 using System;
 using System.Collections.Generic;
-using BodyFluid.ACI.Core.Mod;
-using BodyFluid.ACI.Core.Utilities;
 using RimWorld;
 using Verse;
 
-namespace BodyFluid.ACI.Systems.Ideology;
+namespace BodyFluid.ACI;
 
 public static class PreceptVisibilityManager
 {

@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using BodyFluid.UI;
 using RimWorld;
@@ -117,8 +117,8 @@ internal partial class BodyFluidSettings : ModSettings
     public static bool enableDbhHygieneFeedback = true;
     public static bool enableDbhSewagePush = true;
     public static bool enableBuiltInPipeSystem = true;
-    private static BodyFluid.ACI.Core.Mod.ACIModSettings _aciSettings;
-    public static BodyFluid.ACI.Core.Mod.ACIModSettings AciSettings => _aciSettings ??= new BodyFluid.ACI.Core.Mod.ACIModSettings();
+    private static BodyFluid.ACI.ACIModSettings _aciSettings;
+    public static BodyFluid.ACI.ACIModSettings AciSettings => _aciSettings ??= new BodyFluid.ACI.ACIModSettings();
     // 乳腺炎可配置：是否启用、基准 MTB（天）、满池过久风险系数、卫生风险系数
     // 耐受对泌乳效率的影响：关闭则 E_tol 恒为 1；指数控制曲线（1=线性）
     // 建议 13：收拢为 MilkRiskSettings，便于序列化与 UI 分组；对外仍用静态属性
@@ -331,7 +331,7 @@ internal partial class BodyFluidSettings : ModSettings
         Scribe_Values.Look(ref enableDbhSewagePush, "BodyFluid.EnableDbhSewagePush", true);
         Scribe_Values.Look(ref enableBuiltInPipeSystem, "BodyFluid.EnableBuiltInPipeSystem", true);
         Scribe_Deep.Look(ref _aciSettings, "BodyFluid.AciSettings");
-        _aciSettings ??= new BodyFluid.ACI.Core.Mod.ACIModSettings();
+        _aciSettings ??= new BodyFluid.ACI.ACIModSettings();
         Scribe_Deep.Look(ref _risk, "BodyFluid.MilkRiskSettings");
         if (_risk == null) _risk = new MilkRiskSettings();
         Scribe_Values.Look(ref enableToleranceDynamic, "BodyFluid.EnableToleranceDynamic", false);

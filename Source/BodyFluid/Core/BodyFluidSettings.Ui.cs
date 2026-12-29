@@ -46,7 +46,7 @@ internal partial class BodyFluidSettings : ModSettings
         if (!aciSettingsVisible)
             return;
         aciSettingsVisible = false;
-        BodyFluid.ACI.Systems.Ideology.PreceptVisibilityManager.Refresh();
+        BodyFluid.ACI.PreceptVisibilityManager.Refresh();
     }
 
     void RefreshAciPreceptsIfLeaving()
@@ -167,7 +167,7 @@ internal partial class BodyFluidSettings : ModSettings
                 if (subTabIndex == 1 && ModsConfig.BiotechActive)
                 {
                     aciSettingsVisible = true;
-                    BodyFluid.ACI.Core.Mod.ACIMod.Settings.DoWindowContents(contentRect);
+                    BodyFluid.ACI.ACIMod.Settings.DoWindowContents(contentRect);
                 }
                 else
                 {

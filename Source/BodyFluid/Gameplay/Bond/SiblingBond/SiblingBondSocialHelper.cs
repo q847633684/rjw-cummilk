@@ -199,7 +199,7 @@ public static class SiblingBondSocialHelper
 
     static void TryIdeologyBedroomEase(Pawn a, Pawn b)
     {
-        float bonus = BodyFluid.ACI.Systems.Ideology.SiblingBondIdeologyHelper.TwinBedroomComfortBonus(a, b);
+        float bonus = BodyFluid.ACI.SiblingBondIdeologyHelper.TwinBedroomComfortBonus(a, b);
         if (bonus <= 0f) return;
         TryAddHediff(a, BodyFluidDefOf.BodyFluid_SiblingIdeoBedroom);
         TryAddHediff(b, BodyFluidDefOf.BodyFluid_SiblingIdeoBedroom);

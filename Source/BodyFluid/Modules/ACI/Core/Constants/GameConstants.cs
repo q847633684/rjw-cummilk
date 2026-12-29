@@ -1,7 +1,7 @@
-﻿using System;
+using System;
 using Verse;
 
-namespace BodyFluid.ACI.Core.Constants;
+namespace BodyFluid.ACI;
 
 public static class GameConstants
 {

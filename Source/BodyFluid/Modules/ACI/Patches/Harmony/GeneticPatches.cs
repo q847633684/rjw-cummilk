@@ -1,7 +1,3 @@
-using BodyFluid.ACI.Core.Mod;
-using BodyFluid.ACI.Core.Utilities;
-using BodyFluid.ACI.Systems.Genetics;
-using BodyFluid.ACI.Systems.Reproduction;
 using HarmonyLib;
 using RimWorld;
 using RimWorld.Planet;
@@ -12,7 +8,7 @@ using System.Reflection.Emit;
 using Verse;
 using Verse.Noise;
 
-namespace BodyFluid.ACI.Patches.Harmony;
+namespace BodyFluid.ACI;
 
 public static class GeneticPatches
 {

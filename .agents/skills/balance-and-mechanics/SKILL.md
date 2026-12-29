@@ -29,7 +29,7 @@ description: Audit or modify rjw-cummilk gameplay mechanics, formulas, lactation
    - `1 乳胶原液 = 250 mL`
    - **`1 真实营养 = 1 同化 HP = 1 活性衣耐久`**（常规磨损维修与同化供能已拆开）。
    - 互绑导尿管对连只吸收**对方**液体，禁止吸收自身液体。
-3. **纯计算隔离**：核心公式放入 `Source/BodyFluid/Milk/Data/`，保持零 RimWorld 运行时状态依赖，以便 `BodyFluid.Tests` 直接单测。
+3. **纯计算隔离**：核心公式放入 `Source/BodyFluid/Data/`，保持零 RimWorld 运行时状态依赖，以便 `BodyFluid.Tests` 直接单测。
 4. **成瘾/耐受/恢复**：成瘾概率、化学需求升降、耐受日衰减由原版 XML 接管，禁止在 C# 重复实现。
 
 ## 3. 审核与修改闭环
@@ -37,7 +37,7 @@ description: Audit or modify rjw-cummilk gameplay mechanics, formulas, lactation
 1. **确定范围**：单流程（如双池进水 / 乳腺炎判定）或跨模块（设置 → 公式 → Hediff / Job）。
 2. **对照核验**：
    - 检查边界与零值：除零、空引用、`Severity` / `Clamp` 范围、整数溢出。
-   - 检查数据流：`BodyFluidSettings` → `Milk/Data` → `Comp` / `Harmony`，读写是否同源。
+   - 检查数据流：`BodyFluidSettings` → `Data/` → `Comp` / `Harmony`，读写是否同源。
    - 发现代码与文档冲突时，**先明确哪边过时**，再同步更新代码或对应那一份 `docs/reference/*.md`。
 3. **验证输出**：
    - 必跑 `dotnet test Source/BodyFluid.Tests/BodyFluid.Tests.csproj -c 1.7`。

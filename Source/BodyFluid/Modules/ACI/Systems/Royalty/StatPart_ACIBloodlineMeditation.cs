@@ -1,8 +1,7 @@
-using BodyFluid.ACI.Core.Mod;
 using RimWorld;
 using Verse;
 
-namespace BodyFluid.ACI.Systems.Royalty;
+namespace BodyFluid.ACI;
 
 /// <summary>
 /// OPT-03：血统冥想加成的信息卡说明原生化为 StatPart（替换全局 Patch_StatExplanation 补丁）。
@@ -22,6 +21,6 @@ public class StatPart_ACIBloodlineMeditation : StatPart
         if (settings == null) return null;
         string explanation = MeditationCalculator.GetMeditationBonusExplanation(pawn, settings.enableMeditationModifiers, settings.selectedLoreTheme);
         if (string.IsNullOrEmpty(explanation)) return null;
-        return "ACI.BloodlineEffects.Stat".Translate(explanation);
+        return "BodyFluid.ACI.BloodlineEffects.Stat".Translate(explanation);
     }
 }

@@ -1,13 +1,9 @@
-﻿using BodyFluid.ACI.Core.Mod;
-using BodyFluid.ACI.Core.Utilities;
-using BodyFluid.ACI.Systems;
-using BodyFluid.ACI.Systems.Relationships;
 using rjw;
 using rjw.Modules.Attraction;
 using UnityEngine;
 using Verse;
 
-namespace BodyFluid.ACI.Compat.RimJobWorld;
+namespace BodyFluid.ACI;
 
 // Romantic attraction toward specific type of relatives
 public class KinshipTypePreference : AttractionPreference

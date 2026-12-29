@@ -4,7 +4,7 @@
 
 ## 池
 
-- `CompBodyFluidMilkable` 组件注入与分轨：`CompBodyFluidMilkableInjector`（StaticConstructorOnStartup + PostLoadLong 幂等）向所有种族 `ThingDef.comps` 注入 `CompProperties_Milkable`（非人形默认 `milkFemaleOnly = true`）；`compClass` 统一由 `CompProperties_Milkable_Patch` 构造后置替换。**普通动物分轨**（`UseVanillaAnimalTrack`）：非人形、非 Anomaly 实体且当前未挂 `Lactating` 时直接走原版 `CompMilkable` 周期/年龄段/`milkFemaleOnly`/`Gathered`（不再强覆盖 `milkIntervalDays = 1`），双轨共同拦 `Dead` 与 `IsShambler`；人形、实体或已挂 `Lactating` 的动物走双池。**不再**运行期 `pawn.AllComps.Add`。
+- `Comp_BodyFluidMilkable` 组件注入与分轨：`Comp_BodyFluidMilkableInjector`（StaticConstructorOnStartup + PostLoadLong 幂等）向所有种族 `ThingDef.comps` 注入 `CompProperties_Milkable`（非人形默认 `milkFemaleOnly = true`）；`compClass` 统一由 `CompProperties_Milkable_Patch` 构造后置替换。**普通动物分轨**（`UseVanillaAnimalTrack`）：非人形、非 Anomaly 实体且当前未挂 `Lactating` 时直接走原版 `CompMilkable` 周期/年龄段/`milkFemaleOnly`/`Gathered`（不再强覆盖 `milkIntervalDays = 1`），双轨共同拦 `Dead` 与 `IsShambler`；人形、实体或已挂 `Lactating` 的动物走双池。**不再**运行期 `pawn.AllComps.Add`。
 - 没有乳房 hediff 就不建池。`GetBreastPoolEntries` 不返回 null，空列表即可。不要再做「默认左右各 0.5」。
 - **胸型特性**（`RJW/RJWBreastTypeProfile`）：严格继承 RJW 原生产奶资格 `CanRjwBreastLactate`（`Breasts`/`Udders` + `CanLactate` + `fluidMultiplier > 0` + `Fluid != null`）+ `addedPartProps`（`solid && !betterThanNatural` 直接排除，不再用 `HydraulicBreasts`/`MechBreasts` 名字黑名单）+ `partTags`（`Resizable`/`STDImmune` 动态映射）+ 可选 `BodyFluidBreastTraitExtension` 按字段可空覆盖。`FeaturelessChest`/`PegBreasts` 排除。`ResinBreasts` 撑大上限 1.35、堵塞倍率 0.75；自然胸 1.2、Slime 1.5。全身聚合（容量加权）：`AllowEngorgedHediff`、回吸收覆盖、奶质 floor/cap、`GatherSpeedMult`（在 AnimalGatherYield 封顶之后乘）、`LustCatalystMult`、`MastitisRiskMult`（`STDImmune` 0.70）。Bionic/Archotech 硬顶停流不产污物；Archotech 回吸收 100%；Demon 胀满催情×1.6。永久泌乳保持不断奶且 Severity 不低于 `0.5`。同化与体液入腔遵循真实毫升（奶 `500` / 精 `10` / 潮吹 `5` / 乳胶 `250 mL`）与 `1 真实营养 = 1 同化 HP`；互绑时只吸收伴侣液体，绝不吸收自身液体。悬停仅非默认胸型显示 `BodyFluid.BreastTraitSummary`。
 - 每个 RJW 乳房 hediff 是一对：`key_L` / `key_R`，同一个 `PairIndex`。进水、撑大、取奶都按对。多对时按对总满度优先扣。
@@ -67,7 +67,7 @@
 
 ## 设置窗
 
-默认「基础设置」。主 Tab：基础、按种族、哺乳、健康、联动。基础、健康和联动的桥接页是双栏整页滚动。联动页子页为桥接和体液；启用 Biotech 时还有血统/ACI。体液设置和 ACI 设置都在联动页直接展开。预设是简单 / 写实 / 牧场，默认简单。写实额外开高潮液波动（人）与性爱促泌；简单/牧场关。健康页可单独开关压力软抑制、喷乳反射、炎症、组织适应、乳汁质量和耐受动态。简单和牧场默认关，写实默认开。预设管辖玩法与数值：四层模块及其参数、乳腺炎与耐受、乳房容量/流速/天数/增益/回缩吸收、RJW 玩法开关、Cumpilation 核心开关与对应数值。点选预设会把这批字段全部写回该预设的值。手改这批字段后预设变为自定义。菜单显隐、中文称谓、可选桥接、种族表、基因、ACI、哺乳权限、成年雌性动物默认泌乳、体液隐私、溢出污物名和体液食谱开关不归预设管，改它们不会变成自定义。生育规则跟随最后一次套用的预设：写实在自定义后仍走阶段生育，简单和牧场仍用滑块。
+默认「主乳池」。**6 大玩法主 Tab**：`主乳池`（基础与乳池 / 健康与模型 / 哺乳）| `种族与基因`（挤奶表 / 标签 / 种族覆盖 / 基因产奶）| `多体液`（体液与配方 / 精液膨胀）| `乳胶与装备` | `同胞与血统`（羁绊与双修 / 血统 ACI，仅 Biotech）| `外部联动`（桥接 / DBH / RJW / Dev）。基础、健康和联动的桥接页是双栏整页滚动。体液设置和 ACI 设置都在对应页签直接展开。预设是简单 / 写实 / 牧场，默认简单。写实额外开高潮液波动（人）与性爱促泌；简单/牧场关。健康页可单独开关压力软抑制、喷乳反射、炎症、组织适应、乳汁质量和耐受动态。简单和牧场默认关，写实默认开。预设管辖玩法与数值：四层模块及其参数、乳腺炎与耐受、乳房容量/流速/天数/增益/回缩吸收、RJW 玩法开关、Cumpilation 核心开关与对应数值。点选预设会把这批字段全部写回该预设的值。手改这批字段后预设变为自定义。菜单显隐、中文称谓、可选桥接、种族表、基因、ACI、哺乳权限、成年雌性动物默认泌乳、体液隐私、溢出污物名和体液食谱开关不归预设管，改它们不会变成自定义。生育规则跟随最后一次套用的预设：写实在自定义后仍走阶段生育，简单和牧场仍用滑块。
 
 ## 中式家庭称谓
 
@@ -100,12 +100,12 @@
 
 ## Keyed / DefInjected
 
-> 已迁移至按需技能：[.agents/skills/localization-and-art/SKILL.md](../../.agents/skills/localization-and-art/SKILL.md)（主包当前为 **5** 个 Keyed 文件 / 1586 键；`Languages/English/DefInjected/` 现存 21 个乳胶系 XML）。
+> 已迁移至按需技能：[.agents/skills/localization-and-art/SKILL.md](../../.agents/skills/localization-and-art/SKILL.md)（主包当前为 **5** 个 Keyed 文件 / 1677 键；`Languages/English/DefInjected/` 现存 21 个乳胶系 XML）。
 
 ## 玩法切片（已做）
 
 - MilkQuality 盖章→食用心情加深、配方继承最低质量、婴儿禁劣质（WillEat）；乳腺炎挂最满乳对、Drain 健康对优先、病对抽奶压质量；专属哺乳好感、机挤牲畜感 Thought。
-- 含牛奶的料理可扩成人乳、精液、妹汁：启动扫描 `FluidRecipeExtender`。原版简餐原料槽是 `FoodRaw`，命中条件用 `filter.Allows(Milk)`，不要只看 `thingDefs` 里有没有 `Milk`。牛奶槽仍可用肉菜；只有工单勾了特殊体液时才改选料。消耗按营养向上取整。新建工单默认不勾这些体液，也不改已保存工单。黑名单在扫描后仍扩展配方，只在选料时拦住特殊体液，改名单当场生效。多名产主、或有产主和无盖章体液混用时，成品不盖单人产主，检视写混合来源。料理种类写入 `CompShowProducer.fluidMealKind`，实际用过的体液写入 `fluidMealMask`。合堆裁掉原料名单后，名称、人乳过滤、精液过滤、食用记录和戒律都按掩码认，不能只看「特调」。不同体液组合不合堆。合堆裁掉原料后，按掩码把体液写回名单，并优先丢掉别的原料。专用人奶酸奶、奶酪不要从原料名单回推料理前缀。料理合堆看流体种类和产主，不按生成 tick 拆开。扩展料理不继承奶质，产主只用于名称和来源，不套奶制品食用名单，检视也不写食用名单，也不进偷喝。只接受牛奶的原料槽仍把牛奶当底料。特殊体液按浪费最少来补缺口。体液食谱开关不归预设管。
+- 含牛奶的料理可扩成人乳、精液、妹汁：启动扫描 `FluidRecipeExtender`。原版简餐原料槽是 `FoodRaw`，命中条件用 `filter.Allows(Milk)`，不要只看 `thingDefs` 里有没有 `Milk`。牛奶槽仍可用肉菜；只有工单勾了特殊体液时才改选料。消耗按营养向上取整。新建工单默认不勾这些体液，也不改已保存工单。黑名单在扫描后仍扩展配方，只在选料时拦住特殊体液，改名单当场生效。多名产主、或有产主和无盖章体液混用时，成品不盖单人产主，检视写混合来源。料理种类写入 `Comp_ShowProducer.fluidMealKind`，实际用过的体液写入 `fluidMealMask`。合堆裁掉原料名单后，名称、人乳过滤、精液过滤、食用记录和戒律都按掩码认，不能只看「特调」。不同体液组合不合堆。合堆裁掉原料后，按掩码把体液写回名单，并优先丢掉别的原料。专用人奶酸奶、奶酪不要从原料名单回推料理前缀。料理合堆看流体种类和产主，不按生成 tick 拆开。扩展料理不继承奶质，产主只用于名称和来源，不套奶制品食用名单，检视也不写食用名单，也不进偷喝。只接受牛奶的原料槽仍把牛奶当底料。特殊体液按浪费最少来补缺口。体液食谱开关不归预设管。
 - 食用盖章制品：`PostSplitOff` 拷产主/`producerKind`/质量；`FoodUtility.WillEat(Pawn,Thing,…)` + `JobDriver_Ingest` 再拦 `CanConsumeMilkProduct`（含瓶喂）；伴侣（Lover/Fiance/Spouse）→`BodyFluid_PartnerAteMyProduct`；非 Parent/Child/Sibling/HalfSibling 且（无直接关系或好感≤0/敌对）→产主 `BodyFluid_StrangerAteMyProduct`、食用者 `BodyFluid_AteStrangersMilk`（名单只控权限）。
 - 人名/种族标签只改 `TransformLabel`；挤奶/便携吸奶器/配方继承**始终写入** `producer`/`producerKind`，关标签不能变成无产主奶。便携泵**按侧分瓶**；同侧跨 RareTick 出瓶质量取该侧缓冲最差样。
 - 挤奶台 **温和/标准/强力**（Gizmo 循环）：速度/产量/炎症脉冲/喷乳倍率；机挤偏置组织适应 θ。

@@ -10,7 +10,9 @@ description: Validate and edit RimWorld Mod XML files (Defs, Patches, Mods, Inte
 ## 1. 通用 XML 硬规矩
 
 - **编码与格式**：UTF-8、4 空格缩进、属性值一律双引号、所有标签闭合；文档路径使用正斜杠 `/`。
-- **Def 命名**：根节点 `<Defs>`；每个 Def 必须有唯一 `<defName>`（按 DefType 唯一），新增本模 Def 带 `BodyFluid_` 前缀（PascalCase）；复用继承用 `ParentName`。
+- **目录与文件命名（官方规范）**：`Defs/` 根目录**零散落文件**，所有 Def XML 必须归入 `Defs/<DefType>Defs/` 子目录，文件名遵循 `<Category>_<Topic>.xml`（不加冗余 `BodyFluid_*.xml` 前缀）。
+- **Def 命名防撞名**：根节点 `<Defs>`；每个 Def 必须有唯一 `<defName>`（按 DefType 唯一），所有自有/新增本模 Def 带 `BodyFluid_` 前缀（PascalCase；禁止裸 `Milk`、`Lactating_*`、`Mote_*`、`Milk_*` 或冗余 `Chemical_BodyFluid_*`）；复用继承用 `ParentName`。
+- **C# 重命名交叉核验**：C# 编译器不检查 XML `<*Class>` / `Class="..."` 字符串；凡涉及类或命名空间改名，必须对编译产物 `Versions/1.7/**/BodyFluid*.dll` 执行 `ilspycmd` 类型清单交叉核验。
 - **可见文本**：英文写在 `Defs/`，中文在 `Languages/ChineseSimplified/DefInjected/`，避免玩家看到裸 `defName`。
 - **跨 Mod 引用防红字（必查）**：`Defs/` 根目录**禁止**裸引用 RJW / DLC / 外部 Mod 的 `ApparelLayerDef`、`ThingDef` 或 `BodyPartDef`；必须加 `MayRequire`，或放进对应 `Integrations/*/` / `Mods/*/`。
 

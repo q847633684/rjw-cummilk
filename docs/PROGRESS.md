@@ -1,37 +1,28 @@
-# 体液（rjw-cummilk）总进度与状态（PROGRESS）
+# 体液（Body Fluids / TianTian.BodyFluids）总进度与状态（PROGRESS）
 
-> HEAD: `1c4dd7cf`（WIP 未提交） | 更新时间: 2026-12-29 21:44 (北京时间)
+> HEAD: `e6ea9ab2` | 更新时间: 2026-12-29 23:45 (北京时间)
 > 本文件是唯一活跃进度与状态真源。历史记录见 `docs/archive/`，多 AI 交接见 `docs/HANDOFF.md`，实机人工验收见 `docs/QA_CHECKLIST.md`，挂起贴图见 `docs/ART_BACKLOG.md`。
 
-## 1. 近期落地（已入库 / WIP 待提交）
+## 1. 近期落地（已入库）
 
-- **X-Ray 2.0 独立模组拆分（v5.0）— 拆出至 `Mods/rjw-anatomy-xray`（`TianTian.AnatomyXRay`），体液瘦身为纯反射软桥**：
-  - 全量迁移 `Assets/XRayV2/`（642 PNG）、`Defs/XRayOverlayDefs/`、`Defs/XRayToolAnimDefs/`、27 个 X-Ray 源码/纯计算/测试文件与 3 项 X-Ray 专属设置至独立模组 `TianTian.AnatomyXRay`（零强依赖 `BodyFluid.dll`，单 Harmony ID `TianTian.AnatomyXRay`，`PrePushCheck OK` / `220/220` 单测通过）。
-  - 体液侧删除全部冗余 X-Ray 资产与代码，仅新增无硬引用反射软桥 `Source/BodyFluid/Compat/AnatomyXRayCompat.cs`（对接 `AnatomyXRay.API.AnatomyXRayBridge`，推送实时泌乳/腔室/乳腺炎/导尿管/穿戴状态与右键菜单回调；未装独立模组时静默降级）。
-  - X-Ray 主总纲、工具脚本（`blender_xrayv2/`、`comfy_workflows/`、`comfy_xray_runner.py`、`xray_layer_extractor.py`）与管线规范 `xray-art-pipeline.md` 已全量迁出至 `../rjw-anatomy-xray/`，本仓重定向桩与 96 张未引用旧 `Textures/UI/XRay/` PNG 已清理。
-  - 双模组总单测 100% 保留：`BodyFluid.Tests` **115/115** + `AnatomyXRay.Tests` **220/220** = **335/335**，双仓 `PrePushCheck.ps1` 全绿。
-- **X-Ray 2.0 历史落地（已完整迁移至 `TianTian.AnatomyXRay`）**：
-  - `tools/blender_xrayv2/{schema,init_human_master,render_xrayv2}.py`、`manifest_default.json`、`README.md`（源工程 `Human_Master.blend` 隔离存放于模组包外）
-  - `Assets/XRayV2/`（283 张无损 PNG、80 张 1/2 分辨率 Raw Mask、13 组 `Anchor_Nipple` 锚点，38.51 MB）
-  - 数据驱动 `XRayToolAnimDef` / `XRayToolAnimRegistry` / `XRayToolAnimMatchMath` 与 `XRayOverlayDef` 扩展（`minMultiCount`/`maxMultiCount`、`clipToChamberMask`、`frameCount`/`fps`、`buildingDefNames`）
-  - `XRayV2Renderer`（28 槽 LRU、Dev 热重载、三滤镜、四材质、`Growth`/`FlowS`/再生扫描、`Futa_Base`、`Head_Side`、`Breast_Front`、`_L.png` 镜像复用与右乳吸奶泵镜像缓存）
-  - `Window_AnatomyXRay` / `AnatomyXRayCanvas` / `MiniXRayHudOverlay`（全局 `IsAdult` 门控、非人形回退、三滤镜持久化切换、头部选项卡、乳房正面⇄侧面切换、多对乳按对切换、`*_Mask.png` 像素热区与独立审阅 11 项修复）
-  - `Defs/XRayOverlayDefs/XRayOverlays_V2Assets.xml`、`Defs/XRayToolAnimDefs/XRayToolAnims_Core.xml`
-- **X-Ray 2.0 光学合成管线**：
-  - `Source/BodyFluid/UI/XRayV2Renderer.cs`
-  - `Source/BodyFluid/Milk/Data/XRayV2OpticalMath.cs`
-  - `Source/BodyFluid.Tests/XRayV2OpticalMathTests.cs`
-  - `Assets/XRayV2/`（131 张无损 PNG，22.27 MB，运行时按需直读）
-- **同批业务修改与 P3 缓存修复（9 文件）**：
-  - `Integrations/S16/Defs/Apparel/Apparel_Panties.xml`
-  - `Source/BodyFluid.Tests/BodyFluid.Tests.csproj`
-  - `Source/BodyFluid/Compat/NiceHealthTabDollOverlay.cs`
-  - `Source/BodyFluid/Compat/RjwGenesCompat.cs`
-  - `Source/BodyFluid/Milk/SiblingBond/Patch_SiblingBondExpansion.cs`
-  - `Source/BodyFluid/UI/AnatomyXRayCanvas.cs`
-  - `Source/BodyFluid/UI/SexXRayStateTracker.cs`
-  - `Source/BodyFluid/Milk/Helpers/EmTransientCache.cs`
-  - `Versions/1.7/Assemblies/BodyFluid.dll`
+- **`e6ea9ab2` 官方 RimWorld / C# 命名与 `Defs/` 目录全面标准化**：
+  - 防撞名（Tier 1）：消除全部 10 个裸/冗余 `defName`（`Milk`、`DrugDurationMultiplier`、`Lactating_Drug`、`Lactating_Permanent`、`Heavy_Lactating_Permanent`、`Mote_MilkBit`、`Milk_Fullness`、`Milk_ProducerRestrictions`、`Milk_Dev`、`Chemical_BodyFluid_Prolactin_Chemical` → 统一 `BodyFluid_*`）与 4 个裸 `Keyed` 键（`SomeonesRoom`、`MilkFullness`、`LactatingStoppedBecauseHungry`、`Fluid_Multiplier_Zero` → 统一 `BodyFluid.*`，修复原版键劫持）。
+  - 目录与元数据（Tier 2）：将 `Defs/` 根目录全部 17 个散落 XML 归入标准 `Defs/<DefType>Defs/` 子目录（根目录剩 **0** 个散落文件）；`About/About.xml` `<author>` 更新为 `TianTian (credits: Akaster, Vegapnk, Telanda)`。
+  - C# 风格统一（Tier 3）：统一 `Comp_BodyFluidMilkable`、`Comp_BodyFluidMilkableInjector`、`Comp_HediffApparel`、`Comp_ShowProducer` 下划线风格；20 个顶层 Harmony 补丁类与文件名统一为 `Patch_*` 前缀。
+- **`826950fe` 全仓品牌更名（`Body Fluids` / `体液` / `TianTian.BodyFluids`）与 2 段式扁平命名空间统一**：
+  - 英文 **`Body Fluids`** / 中文 **`体液`**、`packageId`: **`TianTian.BodyFluids`**；同步更新 `rjw-anatomy-xray/About/About.xml` 的 `<loadAfter>`。
+  - 自家命名空间全部扁平化为 2 段式：`BodyFluid.{Core,Data,Lactation,Fluids,Latex,Bond,Gear,KCD,RJW,ACI,UI,Compat}`（`KCDsPiercings` → `BodyFluid.KCD`、`rjwex` → `BodyFluid.Gear`、`BodyFluid.ACI.*` → `BodyFluid.ACI` 与 Keyed `BodyFluid.ACI.*`；仅保留外部生态例外 `Cumpilation.*`）。
+  - 修复叠词类名 `HediffComp_BodyFluidBodyFluid` → `HediffComp_BodyFluidFacade`；全部 `BodyFluid_*.xml` 文件名统一为 RimWorld `<类别>_<主题>.xml` 风格（剩余 `0` 个 `BodyFluid_*.xml`）；工程与产出 DLL 统一为 `BodyFluid.dll` / `BodyFluid_PipeSystem.dll` / `BodyFluid_Onahole.dll`。
+- **`6bcd61ea` 7 层纵向架构重构 + 6 页签设置页**：
+  - 彻底移除旧 `Source/BodyFluid/Milk/`，重构为 7 层纵向目录：`Core/`、`Data/`（30 个纯公式）、`Lactation/`（167 文件）、`Gameplay/{Fluids(41), Latex(34), Bond(31), Gear(14)}/`、`Modules/{Cumpilation, ACI, KCD, RJW}/`、`UI/`、`Compat/`。
+  - Mod 设置页按玩法重构为 **6 大页签**：`主乳池` / `种族与基因` / `多体液` / `乳胶与装备` / `同胞与血统` / `外部联动`（EN/ZH 成对新增 20 个 Keyed 键，`1657 → 1677`）。
+- **`1a86eca3` & `4b595ac1` UI 死代码瘦身 + NHT 双条件门控修复 + 内部收编**：
+  - `FluidAccessSnapshot.cs`（`1,841 → ~120` 行）与 `UiFlowLayout.cs`（`422 → ~185` 行）瘦身，合并 4 个超碎单用 UI 文件，净删约 2,000 行僵尸代码。
+  - 修复 `NiceHealthTabCompat.cs` 回归 Bug：门控改为 `Installed && AnatomyXRayCompat.IsActive`，确保单装 NHT 但未装 `TianTian.AnatomyXRay` 时健康页仍保留体液按钮。
+  - 4 大历史并入模块收编入 `Modules/`，清理空壳目录并将旧审阅报告归档至 `docs/archive/reviews/`。
+- **`8e4b9c41` X-Ray 2.0 独立模组拆分（`TianTian.AnatomyXRay`）**：
+  - 全量迁移 `Assets/XRayV2/`、`Defs/{XRayOverlayDefs,XRayToolAnimDefs}/`、27 个 X-Ray 源码/纯计算/测试文件与相关工具文档至 `../rjw-anatomy-xray`（独立 Git 仓）。
+  - 本仓仅保留零硬引用反射软桥 `Source/BodyFluid/Compat/AnatomyXRayCompat.cs`，并清理 96 张未引用旧 `Textures/UI/XRay/` PNG。
 
 ## 2. 活跃待办与已知问题
 
@@ -41,17 +32,17 @@
 
 ### 风格问题 / 值得改进
 
-- [x] **P3-1 `OnGUI` 贴图逐帧查找缓存**：`Source/BodyFluid/Compat/NiceHealthTabDollOverlay.cs:865-895` — 已为 `DrawNursingPad` / `DrawPump` 增设静态路径字典缓存（`SouthTexCache`、`WetPathCache`）并接入 `EmTransientCache.ClearAll()`（切档清空）。
-- [x] **P3-2 `SexXRayStateTracker` 缓存淘汰与顺位修复**：`Source/BodyFluid/UI/SexXRayStateTracker.cs:76-140` — 改为按超时淘汰（>64 条按 120s 清理、>128 条兜底）并接入 `EmTransientCache.ClearAll()`；同时修复 `RecordEjaculation` 先覆盖 `EjacStartTime` 导致 `SessionCumMl` 永不重置的顺位 bug。
-- [x] **P3-3 仓库卫生**：已删除 12 个过期本地 `cursor/*` 分支与 2 个过期远端 `origin/cursor/*` 分支；`协同工作/{RawXRay,xray,图库}/` 已加入 `.gitignore` 并通过 `git rm -r --cached` 脱离 Git 跟踪（本地 409 个文件完整保留）。
+- [x] **P3-1 `OnGUI` 贴图逐帧查找缓存**：`Source/BodyFluid/Compat/NiceHealthTabDollOverlay.cs` 已增设静态路径字典缓存并接入 `EmTransientCache.ClearAll()`。
+- [x] **P3-2 `SexXRayStateTracker` 缓存淘汰与顺位修复**：已随 X-Ray 2.0 拆分迁入独立模组 `TianTian.AnatomyXRay`。
+- [x] **P3-3 仓库卫生**：过期 `cursor/*` 分支已清理；`协同工作/{RawXRay,xray,图库}/` 已加入 `.gitignore` 脱离 Git 跟踪（本地保留）。
+- [x] **P3-4 `RjwPatchBootstrap.cs` 冗余扫描行**：已移除 `Source/BodyFluid/Modules/RJW/RjwPatchBootstrap.cs` 内重复的 `BodyFluid.Gear` 扫描行并更新 `PatchBootstrap.cs` 过时注释。
 
 ### 进度收口说明
 
-- 原 `01-总待办与执行顺序.md` 中合入 `main` 的批次 1–5、UI 重构、权限三模块（`BodyPortResolver` / `AccessPolicy` / `AccessExecutor`）、`12.x` / `13.x` / `14.x` / `15.x` 及 `16.1–16.6` / `16.21` 均已核验落地并归档至 `docs/archive/batches/01-legacy-master-todo.md`；其中尚需进游戏目视确认的项已统一收口到 `docs/QA_CHECKLIST.md`。
-- 贴图重绘挂起项（`16.7–16.20`、`16.22`）已剥离至 `docs/ART_BACKLOG.md`。
+- 原 `01-总待办与执行顺序.md` 中合入 `main` 的批次 1–5、UI 重构、权限三模块、`12.x`–`15.x` 及 `16.1–16.6` / `16.21` 均已归档至 `docs/archive/batches/01-legacy-master-todo.md`；需进游戏目视确认的项已统一收口到 `docs/QA_CHECKLIST.md`。
+- 贴图重绘挂起项（`16.7–16.19`）维护在 `docs/ART_BACKLOG.md`。
 - `13.9` 已按方案 B 收口（保留亲缘梯度、同房免疫加速与社交护短；其余裁入下方 Won't-Do）。
-- 原 `04` 文档中「`RJW.GonadzReloaded` 互斥」已过时：提交 `b36bbec4` 已解除互斥并实装 `GonadzCompat.cs` 软反射桥。
-- 原 `01` `13.8` 中「尿道拆为真实 `BodyPartDef`」已过时：现行实现为 6 个通用真实 `BodyPartDef` + 22 个 XML `AnatomyNodeDef`（含 `BodyFluid_Node_UrethraMale/Female`）。
+- `RJW.GonadzReloaded` 已改为软桥共存（`Compat/GonadzCompat.cs`）；尿道实现为 XML `AnatomyNodeDef`（`BodyFluid_Node_UrethraMale/Female`）。
 
 ## 3. 明确不做（Won't-Do）
 
@@ -79,11 +70,12 @@
 - `Patches/` 注入的 `RecipeDef`（如 `BodyFluid_BottleHumanMilkToVanillaMilk`）不算 `BodyFluidDefOf` 缺失
 - `Languages/English/DefInjected/` 现存 21 个乳胶系 XML（保持现状，不盲目删除或扩写）
 
-## 5. 仓库基线指标（2026-12-29 拆分后实测）
+## 5. 仓库基线指标（2026-12-29 `e6ea9ab2` 实测）
 
-- 本地化主包 Keyed：`5` 文件，`EN=1657 / ZH=1657`（1:1 零差异；X-Ray 专属键已迁至 `TianTian.AnatomyXRay`）
+- 本地化主包 Keyed：`5` 文件，`EN=1677 / ZH=1677`（1:1 零差异，0 裸键）；`Integrations/ACI`：`103` 键（统一 `BodyFluid.ACI.*`）
+- 源码与 Def 结构：`7` 层纵向目录（`Data` 30 文件 / `Lactation` 167 / `Gameplay` 120），`Defs/` 根目录 `0` 散落文件，0 裸 `defName`
 - 身体架构：`6` 通用真实 `BodyPartDef` + `22` XML `AnatomyNodeDef`
 - 外部兼容：`11` `Mods/*` + `11` `Integrations/*` + `Compat/AnatomyXRayCompat.cs`（独立模组无硬引用软桥）
 - 目标环境：RimWorld `1.7`（`net10.0`），日常编译沿用 RJW `1.6` 程序集回退
-- 最新验证：`PrePushCheck.ps1` **全部通过**（`dotnet build` 4 工程 0 警告 0 错误、`dotnet test` **115/115** 通过，独立仓 `AnatomyXRay.Tests` **220/220** 通过、Keyed **1657** 键 1:1、XML 0 错误、无 `Versions/Assemblies/` 幽灵目录）
-- 已知待跟进：`Versions/1.7/Assemblies/` 下含 `BodyFluid.dll`、`BodyFluid_PipeSystem.dll`、`BodyFluid_Onahole.dll`；独立 X-Ray 实机清单已同步建档至 `../rjw-anatomy-xray/docs/QA_CHECKLIST.md`
+- 最新验证：`PrePushCheck.ps1` **全部通过**（4 工程 0 警告 0 错误、`BodyFluid.Tests` **115/115** 通过、Keyed **1677** 键 1:1、XML 0 错误、DLL 反射 × XML **0** 缺失类型）
+- 产出 DLL 精确路径：`Versions/1.7/Assemblies/BodyFluid.dll`、`Versions/1.7/Integrations/PipeSystem/Assemblies/BodyFluid_PipeSystem.dll`、`Versions/1.7/Integrations/Onahole/Assemblies/BodyFluid_Onahole.dll`

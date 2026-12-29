@@ -42,7 +42,7 @@ public static class PatchBootstrap
         JobDriver_Ingest_MilkProductCheck.ApplyOptionalPatches(harmony);
         Patch_ProlactinAddiction.ApplyIfPossible(harmony);
 
-        // 3) Cumpilation（历史命名空间 Cumpilation.*，Def 类名依赖；目录在 BodyFluid/Cumpilation）
+        // 3) Cumpilation（历史命名空间 Cumpilation.*，Def 类名依赖；目录在 BodyFluid/Modules/Cumpilation）
         ApplyNamespaceBounded(harmony, asmTypes,
             ns => ns == "Cumpilation" || ns.StartsWith("Cumpilation."));
         try
@@ -72,7 +72,7 @@ public static class PatchBootstrap
         // 5) RJW（含需挂的类型；统一用主 Harmony id）
         RjwPatchBootstrap.Apply(harmony, asmTypes);
 
-        // 5b) KCD Piercings（收编 RJW KCD Piercings；命名空间 KCDsPiercings）
+        // 5b) KCD Piercings（收编 RJW KCD Piercings；命名空间 BodyFluid.KCD）
         ApplyNamespaceBounded(harmony, asmTypes, ns => ns == "BodyFluid.KCD" || ns.StartsWith("BodyFluid.KCD."));
 
         // 6) ACI（仅 Biotech）

@@ -1,13 +1,10 @@
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
-using BodyFluid.ACI.Core.Constants;
-using BodyFluid.ACI.Core.Mod;
-using BodyFluid.ACI.Core.Utilities;
 using RimWorld;
 using Verse;
 
-namespace BodyFluid.ACI.Systems.Reproduction;
+namespace BodyFluid.ACI;
 
 public class BirthProcessorComponent : GameComponent
 {

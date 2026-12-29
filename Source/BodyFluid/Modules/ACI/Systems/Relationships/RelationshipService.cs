@@ -1,6 +1,3 @@
-﻿using BodyFluid.ACI.Core.Constants;
-using BodyFluid.ACI.Core.Utilities;
-using BodyFluid.ACI.Patches.Harmony;
 using RimWorld;
 using System;
 using System.Collections.Generic;
@@ -8,7 +5,7 @@ using System.Linq;
 using System.Threading;
 using Verse;
 
-namespace BodyFluid.ACI.Systems.Relationships;
+namespace BodyFluid.ACI;
 
 public class RelationshipService
 {
@@ -52,14 +49,14 @@ public class RelationshipService
         }
     }
 
-    private readonly BodyFluid.ACI.Core.Utilities.LRUCache<long, RelationshipCacheEntry> _cache;
+    private readonly BodyFluid.ACI.LRUCache<long, RelationshipCacheEntry> _cache;
 
     private static readonly IReadOnlyList<PawnRelationDef> _emptyRelations = new List<PawnRelationDef>(0);
 
     public RelationshipService()
     {
         GameConstants.Cache.Initialize();
-        _cache = new BodyFluid.ACI.Core.Utilities.LRUCache<long, RelationshipCacheEntry>(GameConstants.Cache.MaxRelationshipCacheSize, delegate
+        _cache = new BodyFluid.ACI.LRUCache<long, RelationshipCacheEntry>(GameConstants.Cache.MaxRelationshipCacheSize, delegate
         {
         });
     }

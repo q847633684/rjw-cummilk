@@ -1,14 +1,10 @@
 using System;
 using System.Reflection;
-using BodyFluid.ACI.Core.Mod;
-using BodyFluid.ACI.Core.Utilities;
-using BodyFluid.ACI.Systems.Ideology;
-using BodyFluid.ACI.Systems.Relationships;
 using HarmonyLib;
 using RimWorld;
 using Verse;
 
-namespace BodyFluid.ACI.Patches.Harmony;
+namespace BodyFluid.ACI;
 
 public static class RomanceCompatibilityPatches
 {
@@ -217,8 +213,8 @@ public static class RomanceCompatibilityPatches
             if (validator == null || !validator.IsRelationshipAllowed(initiator, target, allowParentChild, allowSiblings, allowGrandparent, allowUncle))
             {
                 if (FamilyUtility.AreRelatedByBlood(initiator, target))
-                    return new AcceptanceReport("ACI.RomanceForbiddenKinship".Translate());
-                return new AcceptanceReport("ACI.RomanceForbiddenColony".Translate());
+                    return new AcceptanceReport("BodyFluid.ACI.RomanceForbiddenKinship".Translate());
+                return new AcceptanceReport("BodyFluid.ACI.RomanceForbiddenColony".Translate());
             }
             return AcceptanceReport.WasAccepted;
         }

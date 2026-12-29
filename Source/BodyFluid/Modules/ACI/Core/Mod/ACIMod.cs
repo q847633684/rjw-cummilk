@@ -1,11 +1,7 @@
 using System;
-using BodyFluid.ACI.Patches.Harmony;
-using BodyFluid.ACI.Systems.Ideology;
-using BodyFluid.ACI.Systems.Relationships;
-using BodyFluid.ACI.Systems.Reproduction;
 using BodyFluid.Core;
 
-namespace BodyFluid.ACI.Core.Mod;
+namespace BodyFluid.ACI;
 
 /// <summary>
 /// Built-in ACI facade (merged into BodyFluid.dll; settings stored in BodyFluidSettings).

@@ -2,7 +2,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace BodyFluid.ACI.Systems.Relationships.FamilyDaily;
+namespace BodyFluid.ACI;
 
 public static class FamilyDailyEventService
 {

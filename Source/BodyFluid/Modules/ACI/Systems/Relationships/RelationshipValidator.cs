@@ -1,13 +1,10 @@
-﻿using BodyFluid.ACI.Core.Constants;
-using BodyFluid.ACI.Core.Mod;
-using BodyFluid.ACI.Core.Utilities;
 using RimWorld;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using Verse;
 
-namespace BodyFluid.ACI.Systems.Relationships;
+namespace BodyFluid.ACI;
 
 public class RelationshipValidator
 {

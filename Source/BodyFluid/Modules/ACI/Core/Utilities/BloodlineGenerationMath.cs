@@ -1,6 +1,6 @@
 using System;
 
-namespace BodyFluid.ACI.Core.Utilities;
+namespace BodyFluid.ACI;
 
 /// <summary>血统世代纯计算。非血亲父母为 0；血亲为 clamp(max(母, 父) + 1, 1, 3)。</summary>
 public static class BloodlineGenerationMath

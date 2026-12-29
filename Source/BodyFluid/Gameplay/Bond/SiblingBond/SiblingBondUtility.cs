@@ -1,4 +1,4 @@
-using BodyFluid.ACI.Core.Mod;
+using BodyFluid.ACI;
 using RimWorld;
 using Verse;
 using BodyFluid.Data;

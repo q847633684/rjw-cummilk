@@ -1,4 +1,4 @@
-namespace BodyFluid.ACI.Core.Constants;
+namespace BodyFluid.ACI;
 
 public enum GeneInheritanceMode : byte
 {

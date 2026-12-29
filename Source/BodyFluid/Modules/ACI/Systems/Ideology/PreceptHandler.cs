@@ -1,20 +1,18 @@
 using System.Collections.Generic;
 using System.Linq;
-using BodyFluid.ACI.Core.Constants;
-using BodyFluid.ACI.Core.Utilities;
 using RimWorld;
 using Verse;
 
-namespace BodyFluid.ACI.Systems.Ideology;
+namespace BodyFluid.ACI;
 
 public sealed class PreceptHandler
 {
-    private readonly BodyFluid.ACI.Core.Utilities.LRUCache<(int pawnId, string preceptDefName), bool> _cache;
+    private readonly BodyFluid.ACI.LRUCache<(int pawnId, string preceptDefName), bool> _cache;
 
     public PreceptHandler()
     {
         GameConstants.Cache.Initialize();
-        _cache = new BodyFluid.ACI.Core.Utilities.LRUCache<(int, string), bool>(GameConstants.Cache.MaxPreceptCacheSize);
+        _cache = new BodyFluid.ACI.LRUCache<(int, string), bool>(GameConstants.Cache.MaxPreceptCacheSize);
     }
 
     public bool PawnHasPrecept(Pawn pawn, string preceptDefName)

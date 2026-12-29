@@ -1,9 +1,8 @@
 using System.Collections.Generic;
-using BodyFluid.ACI.Core.Mod;
 using RimWorld;
 using Verse;
 
-namespace BodyFluid.ACI.Systems.Relationships.FamilyDaily;
+namespace BodyFluid.ACI;
 
 public class GameComponent_FamilyDaily : GameComponent
 {

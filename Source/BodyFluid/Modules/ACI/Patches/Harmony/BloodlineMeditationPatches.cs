@@ -1,10 +1,8 @@
-using BodyFluid.ACI.Core.Mod;
-using BodyFluid.ACI.Systems.Royalty;
 using HarmonyLib;
 using RimWorld;
 using Verse;
 
-namespace BodyFluid.ACI.Patches.Harmony;
+namespace BodyFluid.ACI;
 
 public static class BloodlineMeditationPatches
 {
