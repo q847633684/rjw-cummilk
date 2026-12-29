@@ -23,6 +23,26 @@
     <MilkCum.Tab.Breastfeed>哺乳</MilkCum.Tab.Breastfeed>
     <MilkCum.Tab.HealthAndRisk>健康</MilkCum.Tab.HealthAndRisk>
     <MilkCum.Tab.IntegrationAndAdvanced>联动</MilkCum.Tab.IntegrationAndAdvanced>
+    <MilkCum.Tab.Lactation>主乳池</MilkCum.Tab.Lactation>
+    <MilkCum.Tab.RacesAndGenes>种族与基因</MilkCum.Tab.RacesAndGenes>
+    <MilkCum.Tab.Fluids>多体液</MilkCum.Tab.Fluids>
+    <MilkCum.Tab.LatexAndGear>乳胶与装备</MilkCum.Tab.LatexAndGear>
+    <MilkCum.Tab.BondAndBloodline>同胞与血统</MilkCum.Tab.BondAndBloodline>
+    <MilkCum.Tab.Integrations>外部联动</MilkCum.Tab.Integrations>
+    <MilkCum.SubTab.BasicsAndPool>基础与乳池</MilkCum.SubTab.BasicsAndPool>
+    <MilkCum.SubTab.HealthAndModels>健康与模型</MilkCum.SubTab.HealthAndModels>
+    <MilkCum.SubTab.Genes>基因产奶</MilkCum.SubTab.Genes>
+    <MilkCum.SubTab.FluidsAndRecipes>体液与配方</MilkCum.SubTab.FluidsAndRecipes>
+    <MilkCum.SubTab.Cumpilation>精液膨胀</MilkCum.SubTab.Cumpilation>
+    <MilkCum.SubTab.BondAndTaiji>羁绊与双修</MilkCum.SubTab.BondAndTaiji>
+    <MilkCum.SectionLactationSocial>泌乳社交与环境</MilkCum.SectionLactationSocial>
+    <MilkCum.SectionLactationSocialDesc>控制乳汁社交、紧急奶妈、偷奶、伴侣嫉妒、名人溢价、气候影响与热奶心情。</MilkCum.SectionLactationSocialDesc>
+    <MilkCum.SectionLatexAndGear>乳胶、装备与管道</MilkCum.SectionLatexAndGear>
+    <MilkCum.SectionLatexAndGearDesc>控制溢乳沾湿服装/护甲模式、奴隶挤奶压制及内置管道系统开关。</MilkCum.SectionLatexAndGearDesc>
+    <MilkCum.SectionBondAndKinship>同胞羁绊、双修与称呼</MilkCum.SectionBondAndKinship>
+    <MilkCum.SectionBondAndKinshipDesc>控制阴阳生物太极双修共鸣、同胞伴侣自然泌乳与强制中文亲属称呼。</MilkCum.SectionBondAndKinshipDesc>
+    <MilkCum.SiblingPartnerNaturalLactation>同胞伴侣自然泌乳</MilkCum.SiblingPartnerNaturalLactation>
+    <MilkCum.SiblingPartnerNaturalLactationDesc>成年同胞伴侣深度亲密互动时可自然诱发/维持泌乳。</MilkCum.SiblingPartnerNaturalLactationDesc>
     <MilkCum.RjwNotActive>未启用 RJW（rim.job.world），联动选项不可用。</MilkCum.RjwNotActive>
     <MilkCum.SubTab.Milk>挤奶表</MilkCum.SubTab.Milk>
     <MilkCum.SubTab.MilkTags>乳汁标签</MilkCum.SubTab.MilkTags>

@@ -16,7 +16,9 @@ description: Apply rjw-cummilk (MilkCum / 乳井) C# and Harmony architecture co
 | `MilkCum/Core` | `MilkCum.Core` | `Versions/1.7/Assemblies/MilkCum.dll` |
 | `MilkCum/UI` | `MilkCum.UI` | 同上 |
 | `MilkCum/Compat` | `MilkCum.Compat` | 同上（外部软桥，零对方 DLL 引用、不进 Scribe） |
-| `MilkCum/Milk/{Alerts,Biosculptor,Buildings,Comps,Cultivation,Data,Defs,Filters,Fluids,Givers,HarmonyPatches,Helpers,Ideology,Jobs,MentalStates,Permissions,SiblingBond,Thoughts,Visuals,WorkGivers,World}` | `MilkCum.Milk.*` | 同上 |
+| `MilkCum/Data` | 保持历史命名空间 **`MilkCum.Milk.Data`**（30 个零运行时纯公式） | 同上 |
+| `MilkCum/Lactation/**` | 保持 **`MilkCum.Milk.*`**（主乳池核心、泌乳/哺乳、泵/挤奶机、权限底座） | 同上 |
+| `MilkCum/Gameplay/{Fluids,Latex,Bond,Gear}/**` | 保持 **`MilkCum.Milk.*`**（4 大玩法纵向切片：多体液 / 乳胶 / 同胞双修 / 锁具装备） | 同上 |
 | `MilkCum/Modules/Cumpilation/**` | **`Cumpilation.*`**（历史例外：Def 类名依赖） | 同上 |
 | `MilkCum/Modules/RJW` | `MilkCum.RJW`（含 `FuckMachine/`、`HarmonyPatches/`） | 同上 |
 | `MilkCum/Modules/RJW/RjwEx` | **`rjwex`**（例外：与上游 rjw-ex Def 类型名互斥） | 同上 |
@@ -24,7 +26,7 @@ description: Apply rjw-cummilk (MilkCum / 乳井) C# and Harmony architecture co
 | `MilkCum/Modules/KCD/**` | **`KCDsPiercings`**（例外：收编 KCD Def 类型名依赖） | 同上 |
 | `PipeSystem` | `MilkCum.PipeSystem` | **独立** `Versions/1.7/Integrations/PipeSystem/Assemblies/MilkCum_PipeSystem.dll` |
 | `OnaholeIntegration` | `MilkCum.OnaholeIntegration` | **独立** `Versions/1.7/Integrations/Onahole/Assemblies/MilkCum_Onahole.dll` |
-| `MilkCum.Tests` | `MilkCum.Tests` | 仅链接 `Milk/Data/` 纯计算，禁引 RimWorld 运行时 |
+| `MilkCum.Tests` | `MilkCum.Tests` | 仅链接 `Source/MilkCum/Data/` 纯计算，禁引 RimWorld 运行时 |
 
 外部兼容目录边界：软桥 C# 只放 `Source/MilkCum/Compat/<Mod>Compat.cs`；纯 XML 兼容放顶层 `Mods/`；自带大模块放 `Integrations/`（详阅 `docs/reference/mod-compat.md`）。
 

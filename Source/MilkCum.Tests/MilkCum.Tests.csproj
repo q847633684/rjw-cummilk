@@ -14,26 +14,26 @@
 
   <ItemGroup>
     <!-- 仅链纯公式文件，避免拉整模游戏逻辑进测试 -->
-    <Compile Include="..\MilkCum\Milk\Data\LactationPoolState.cs" Link="LactationPoolState.cs" />
-    <Compile Include="..\MilkCum\Milk\Data\BreastDrainMath.cs" Link="BreastDrainMath.cs" />
-    <Compile Include="..\MilkCum\Milk\Data\BreastSidePreference.cs" Link="BreastSidePreference.cs" />
-    <Compile Include="..\MilkCum\Milk\Data\LactationHormoneMath.cs" Link="LactationHormoneMath.cs" />
-    <Compile Include="..\MilkCum\Milk\Data\LactationPhysiologyMath.cs" Link="LactationPhysiologyMath.cs" />
-    <Compile Include="..\MilkCum\Milk\Data\DualMilkStoreMath.cs" Link="DualMilkStoreMath.cs" />
-    <Compile Include="..\MilkCum\Milk\Data\BreastTraitAggregateMath.cs" Link="BreastTraitAggregateMath.cs" />
-    <Compile Include="..\MilkCum\Milk\Data\BreastTraitKeywordMath.cs" Link="BreastTraitKeywordMath.cs" />
-    <Compile Include="..\MilkCum\Milk\Data\BreastAsymmetryMath.cs" Link="BreastAsymmetryMath.cs" />
-    <Compile Include="..\MilkCum\Milk\Data\QualityPoolDrainMath.cs" Link="QualityPoolDrainMath.cs" />
-    <Compile Include="..\MilkCum\Milk\Data\ForemilkHindmilkMath.cs" Link="ForemilkHindmilkMath.cs" />
-    <Compile Include="..\MilkCum\Milk\Data\FluidRecipeMath.cs" Link="FluidRecipeMath.cs" />
-    <Compile Include="..\MilkCum\Milk\Data\AnatomyRoutingMath.cs" Link="AnatomyRoutingMath.cs" />
-    <Compile Include="..\MilkCum\Milk\Data\BreastVolumeMath.cs" Link="BreastVolumeMath.cs" />
-    <Compile Include="..\MilkCum\Milk\Data\RjwOrificeMath.cs" Link="RjwOrificeMath.cs" />
-    <Compile Include="..\MilkCum\Milk\Data\NanoSuitCapabilities.cs" Link="NanoSuitCapabilities.cs" />
-    <Compile Include="..\MilkCum\Milk\Data\AccessPolicyCore.cs" Link="AccessPolicyCore.cs" />
-    <Compile Include="..\MilkCum\Milk\Data\DualCultivationMath.cs" Link="DualCultivationMath.cs" />
-    <Compile Include="..\MilkCum\Milk\Data\FluidStratificationMath.cs" Link="FluidStratificationMath.cs" />
-    <Compile Include="..\MilkCum\Milk\Data\FluidFlowDeltaMath.cs" Link="FluidFlowDeltaMath.cs" />
+    <Compile Include="..\MilkCum\Data\LactationPoolState.cs" Link="LactationPoolState.cs" />
+    <Compile Include="..\MilkCum\Data\BreastDrainMath.cs" Link="BreastDrainMath.cs" />
+    <Compile Include="..\MilkCum\Data\BreastSidePreference.cs" Link="BreastSidePreference.cs" />
+    <Compile Include="..\MilkCum\Data\LactationHormoneMath.cs" Link="LactationHormoneMath.cs" />
+    <Compile Include="..\MilkCum\Data\LactationPhysiologyMath.cs" Link="LactationPhysiologyMath.cs" />
+    <Compile Include="..\MilkCum\Data\DualMilkStoreMath.cs" Link="DualMilkStoreMath.cs" />
+    <Compile Include="..\MilkCum\Data\BreastTraitAggregateMath.cs" Link="BreastTraitAggregateMath.cs" />
+    <Compile Include="..\MilkCum\Data\BreastTraitKeywordMath.cs" Link="BreastTraitKeywordMath.cs" />
+    <Compile Include="..\MilkCum\Data\BreastAsymmetryMath.cs" Link="BreastAsymmetryMath.cs" />
+    <Compile Include="..\MilkCum\Data\QualityPoolDrainMath.cs" Link="QualityPoolDrainMath.cs" />
+    <Compile Include="..\MilkCum\Data\ForemilkHindmilkMath.cs" Link="ForemilkHindmilkMath.cs" />
+    <Compile Include="..\MilkCum\Data\FluidRecipeMath.cs" Link="FluidRecipeMath.cs" />
+    <Compile Include="..\MilkCum\Data\AnatomyRoutingMath.cs" Link="AnatomyRoutingMath.cs" />
+    <Compile Include="..\MilkCum\Data\BreastVolumeMath.cs" Link="BreastVolumeMath.cs" />
+    <Compile Include="..\MilkCum\Data\RjwOrificeMath.cs" Link="RjwOrificeMath.cs" />
+    <Compile Include="..\MilkCum\Data\NanoSuitCapabilities.cs" Link="NanoSuitCapabilities.cs" />
+    <Compile Include="..\MilkCum\Data\AccessPolicyCore.cs" Link="AccessPolicyCore.cs" />
+    <Compile Include="..\MilkCum\Data\DualCultivationMath.cs" Link="DualCultivationMath.cs" />
+    <Compile Include="..\MilkCum\Data\FluidStratificationMath.cs" Link="FluidStratificationMath.cs" />
+    <Compile Include="..\MilkCum\Data\FluidFlowDeltaMath.cs" Link="FluidFlowDeltaMath.cs" />
     <Compile Include="..\MilkCum\Modules\ACI\Core\Utilities\BloodlineGenerationMath.cs" Link="BloodlineGenerationMath.cs" />
   </ItemGroup>
 

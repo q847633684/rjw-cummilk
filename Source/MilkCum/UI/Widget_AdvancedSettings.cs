@@ -20,9 +20,17 @@ public class Widget_AdvancedSettings
 {
     private Vector2 _scrollGeneral = Vector2.zero;
     private Vector2 _scrollHealth = Vector2.zero;
+    private Vector2 _scrollGenes = Vector2.zero;
+    private Vector2 _scrollFluids = Vector2.zero;
+    private Vector2 _scrollLatex = Vector2.zero;
+    private Vector2 _scrollBond = Vector2.zero;
     private Vector2 _scrollMods = Vector2.zero;
     private float _heightGeneral;
     private float _heightHealth;
+    private float _heightGenes;
+    private float _heightFluids;
+    private float _heightLatex;
+    private float _heightBond;
     private float _heightMods;
     string overflowFilthBuffer;
 
@@ -45,19 +53,85 @@ public class Widget_AdvancedSettings
             DrawModulesBlock(list);
             list.NewColumn();
             DrawToleranceOverflowBlock(list);
-            if (DubsBadHygieneCompat.IsDubsBadHygieneActive())
-                DrawDbhBlock(list);
         });
     }
 
-    public void DrawModsPage(Rect inRect, Widget_GeneSetting geneSetting)
+    public void DrawGenesPage(Rect inRect, Widget_GeneSetting geneSetting)
+    {
+        if (inRect.width < 50f || inRect.height < 50f)
+            return;
+        float viewW = Mathf.Max(100f, inRect.width - 16f);
+        Rect viewRect = new(0f, 0f, viewW, Mathf.Max(inRect.height, inRect.height + _heightGenes));
+        Widgets.BeginScrollView(inRect, ref _scrollGenes, viewRect, true);
+        try
+        {
+            var list = new Listing_Standard { maxOneColumn = true, ColumnWidth = viewW - 4f };
+            list.Begin(viewRect);
+            geneSetting?.DrawInListing(list);
+            list.End();
+            _heightGenes = Mathf.Max(0f, list.MaxColumnHeightSeen - inRect.height);
+        }
+        finally
+        {
+            Widgets.EndScrollView();
+        }
+    }
+
+    public void DrawFluidsPage(Rect inRect)
+    {
+        DrawDualColumnScroll(inRect, ref _scrollFluids, ref _heightFluids, list =>
+        {
+            DrawFluidRecipeBlock(list);
+            SettingsUi.Checkbox(list, "MilkCum.EnableCumMilkPhysiologyLoop", ref MilkCumSettings.enableCumMilkPhysiologyLoop, "MilkCum.EnableCumMilkPhysiologyLoopDesc");
+            list.NewColumn();
+            DrawLactationSocialBlock(list);
+        });
+    }
+
+    public void DrawLatexAndGearPage(Rect inRect)
+    {
+        DrawDualColumnScroll(inRect, ref _scrollLatex, ref _heightLatex, list =>
+        {
+            SettingsUi.SectionHeader(list, "MilkCum.SectionLatexAndGear", "MilkCum.SectionLatexAndGearDesc");
+            bool wetClothes = MilkCumSettings.apparelOverflowMode == MilkCumSettings.ApparelOverflowMode.WetClothes;
+            SettingsUi.Checkbox(list, "MilkCum.ApparelOverflowWetClothes", ref wetClothes, "MilkCum.ApparelOverflowWetClothesDesc");
+            MilkCumSettings.apparelOverflowMode = wetClothes
+                ? MilkCumSettings.ApparelOverflowMode.WetClothes
+                : MilkCumSettings.ApparelOverflowMode.ArmorClog;
+            SettingsUi.Checkbox(list, "MilkCum.EnableSlaveMilkingSuppression", ref MilkCumSettings.enableSlaveMilkingSuppression, "MilkCum.EnableSlaveMilkingSuppressionDesc");
+            list.NewColumn();
+            if (BuiltInPipeSystemToggle.IsPipeSystemLoaded)
+            {
+                bool prevPipe = MilkCumSettings.enableBuiltInPipeSystem;
+                SettingsUi.Checkbox(list, "MilkCum.EnableBuiltInPipeSystem", ref MilkCumSettings.enableBuiltInPipeSystem, "MilkCum.EnableBuiltInPipeSystemDesc");
+                if (prevPipe != MilkCumSettings.enableBuiltInPipeSystem)
+                    BuiltInPipeSystemToggle.ApplyVisibility();
+            }
+        });
+    }
+
+    public void DrawBondPage(Rect inRect)
+    {
+        DrawDualColumnScroll(inRect, ref _scrollBond, ref _heightBond, list =>
+        {
+            SettingsUi.SectionHeader(list, "MilkCum.SectionBondAndKinship", "MilkCum.SectionBondAndKinshipDesc");
+            SettingsUi.Checkbox(list, "MilkCum.Settings.EnableBioTaiji", ref MilkCumSettings.enableBioTaijiResonance, "MilkCum.Settings.EnableBioTaijiDesc");
+            SettingsUi.Checkbox(list, "MilkCum.SiblingPartnerNaturalLactation", ref MilkCumSettings.siblingPartnerNaturalLactationEnabled, "MilkCum.SiblingPartnerNaturalLactationDesc");
+            SettingsUi.Checkbox(list, "MilkCum.ForceChineseKinshipLabels", ref MilkCumSettings.forceChineseKinshipLabels, "MilkCum.ForceChineseKinshipLabelsDesc");
+            list.NewColumn();
+        });
+    }
+
+    public void DrawModsPage(Rect inRect)
     {
         DrawDualColumnScroll(inRect, ref _scrollMods, ref _heightMods, list =>
         {
             DrawOptionalBridgesBlock(list);
+            if (DubsBadHygieneCompat.IsDubsBadHygieneActive())
+                DrawDbhBlock(list);
             list.NewColumn();
             if (ModsConfig.IsActive("rim.job.world"))
-                DrawRjwBlock(list);
+                DrawRjwSexBlock(list);
             else
             {
                 SettingsUi.SectionHeader(list, "MilkCum.SubTab.RJW", "MilkCum.SectionDesc_RJW");
@@ -65,7 +139,6 @@ public class Widget_AdvancedSettings
                 list.Label("MilkCum.RjwNotActive".Translate());
                 GUI.color = Color.white;
             }
-            geneSetting?.DrawInListing(list);
             DrawDevModeInListing(list);
         });
     }
@@ -195,14 +268,11 @@ public class Widget_AdvancedSettings
         DrawMenuToggle(list, Lang.Prisoner, ref MilkCumSettings.showPrisonerOptions);
         DrawMenuToggle(list, Lang.Animal, ref MilkCumSettings.showAnimalOptions);
         DrawMenuToggle(list, Lang.Misc, ref MilkCumSettings.showMiscOptions);
-        SettingsUi.Checkbox(list, "MilkCum.ForceChineseKinshipLabels",
-            ref MilkCumSettings.forceChineseKinshipLabels, "MilkCum.ForceChineseKinshipLabelsDesc");
         SettingsUi.Slider(list, "MilkCum.AdultMinYears", ref MilkCumSettings.adultMinYears,
             new FloatRange(MilkCumSettings.AdultMinYearsFloor, MilkCumSettings.AdultMinYearsCeil), 1f,
             "MilkCum.AdultMinYearsDesc",
             v => "MilkCum.AdultMinYears".Translate(Mathf.RoundToInt(v)));
         MilkCumSettings.adultMinYears = MilkCumSettings.HumanlikeAdultMinYears;
-        DrawFluidRecipeBlock(list);
     }
 
     static string fluidRecipeBlacklistBuffer;
@@ -296,7 +366,6 @@ public class Widget_AdvancedSettings
     private static void DrawModulesBlock(Listing_Standard list)
     {
         SettingsUi.SectionHeader(list, "MilkCum.SectionModules", "MilkCum.SectionModulesDesc");
-        SettingsUi.Checkbox(list, "MilkCum.Settings.EnableBioTaiji", ref MilkCumSettings.enableBioTaijiResonance, "MilkCum.Settings.EnableBioTaijiDesc");
         SettingsUi.Checkbox(list, "MilkCum.EnablePressureFactor", ref MilkCumSettings.enablePressureFactor, "MilkCum.EnablePressureFactorDesc");
         if (MilkCumSettings.enablePressureFactor)
         {
@@ -530,13 +599,6 @@ public class Widget_AdvancedSettings
     private void DrawOptionalBridgesBlock(Listing_Standard list)
     {
         SettingsUi.SectionHeader(list, "MilkCum.SectionDesc_OptionalBridges", "MilkCum.SectionDesc_OptionalBridgesDesc");
-        if (BuiltInPipeSystemToggle.IsPipeSystemLoaded)
-        {
-            bool prevPipe = MilkCumSettings.enableBuiltInPipeSystem;
-            SettingsUi.Checkbox(list, "MilkCum.EnableBuiltInPipeSystem", ref MilkCumSettings.enableBuiltInPipeSystem, "MilkCum.EnableBuiltInPipeSystemDesc");
-            if (prevPipe != MilkCumSettings.enableBuiltInPipeSystem)
-                BuiltInPipeSystemToggle.ApplyVisibility();
-        }
         SettingsUi.Checkbox(list, "MilkCum.EnableMilkingPrivacyBridge", ref MilkCumSettings.enableMilkingPrivacyBridge, "MilkCum.EnableMilkingPrivacyBridgeDesc");
         SettingsUi.Checkbox(list, "MilkCum.EnableMenstruationFlowBridge", ref MilkCumSettings.enableMenstruationFlowBridge, "MilkCum.EnableMenstruationFlowBridgeDesc");
         SettingsUi.Checkbox(list, "MilkCum.EnableMenstruationMilkBridge", ref MilkCumSettings.enableMenstruationMilkBridge, "MilkCum.EnableMenstruationMilkBridgeDesc");
@@ -549,10 +611,9 @@ public class Widget_AdvancedSettings
         SettingsUi.Checkbox(list, "MilkCum.EnableHotSpringHygieneBonus", ref MilkCumSettings.enableHotSpringHygieneBonus, "MilkCum.EnableHotSpringHygieneBonusDesc");
     }
 
-    private void DrawRjwBlock(Listing_Standard list)
+    private static void DrawLactationSocialBlock(Listing_Standard list)
     {
-        SettingsUi.SectionHeader(list, "MilkCum.SubTab.RJW", "MilkCum.SectionDesc_RJW");
-        SettingsUi.Checkbox(list, "MilkCum.EnableCumMilkPhysiologyLoop", ref MilkCumSettings.enableCumMilkPhysiologyLoop, "MilkCum.EnableCumMilkPhysiologyLoopDesc");
+        SettingsUi.SectionHeader(list, "MilkCum.SectionLactationSocial", "MilkCum.SectionLactationSocialDesc");
         SettingsUi.Checkbox(list, "MilkCum.EnableLactationSocial", ref MilkCumSettings.enableLactationSocial, "MilkCum.EnableLactationSocialDesc");
         SettingsUi.Checkbox(list, "MilkCum.AllowEmergencyWetNursing", ref MilkCumSettings.allowEmergencyWetNursing, "MilkCum.AllowEmergencyWetNursingDesc",
             enabled: MilkCumSettings.enableLactationSocial);
@@ -563,12 +624,11 @@ public class Widget_AdvancedSettings
         SettingsUi.Checkbox(list, "MilkCum.EnableCelebrityMilkPremium", ref MilkCumSettings.enableCelebrityMilkPremium, "MilkCum.EnableCelebrityMilkPremiumDesc");
         SettingsUi.Checkbox(list, "MilkCum.EnableWeatherLactationMods", ref MilkCumSettings.enableWeatherLactationMods, "MilkCum.EnableWeatherLactationModsDesc");
         SettingsUi.Checkbox(list, "MilkCum.EnableWarmMilkDrinkThought", ref MilkCumSettings.enableWarmMilkDrinkThought, "MilkCum.EnableWarmMilkDrinkThoughtDesc");
-        SettingsUi.Checkbox(list, "MilkCum.EnableSlaveMilkingSuppression", ref MilkCumSettings.enableSlaveMilkingSuppression, "MilkCum.EnableSlaveMilkingSuppressionDesc");
-        bool wetClothes = MilkCumSettings.apparelOverflowMode == MilkCumSettings.ApparelOverflowMode.WetClothes;
-        SettingsUi.Checkbox(list, "MilkCum.ApparelOverflowWetClothes", ref wetClothes, "MilkCum.ApparelOverflowWetClothesDesc");
-        MilkCumSettings.apparelOverflowMode = wetClothes
-            ? MilkCumSettings.ApparelOverflowMode.WetClothes
-            : MilkCumSettings.ApparelOverflowMode.ArmorClog;
+    }
+
+    private void DrawRjwSexBlock(Listing_Standard list)
+    {
+        SettingsUi.SectionHeader(list, "MilkCum.SubTab.RJW", "MilkCum.SectionDesc_RJW");
         SettingsUi.Checkbox(list, "MilkCum.RjwLustFromNursing", ref MilkCumSettings.rjwLustFromNursingEnabled, "MilkCum.RjwLustFromNursingDesc");
         SettingsUi.Checkbox(list, "MilkCum.RjwSexNeedLactatingBonus", ref MilkCumSettings.rjwSexNeedLactatingBonusEnabled, "MilkCum.RjwSexNeedLactatingBonusDesc");
         SettingsUi.Checkbox(list, "MilkCum.RjwSexSatisfactionAfterNursing", ref MilkCumSettings.rjwSexSatisfactionAfterNursingEnabled, "MilkCum.RjwSexSatisfactionAfterNursingDesc");

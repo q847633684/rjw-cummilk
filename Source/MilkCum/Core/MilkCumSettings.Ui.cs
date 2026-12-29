@@ -12,7 +12,7 @@ namespace MilkCum.Core;
 
 internal partial class MilkCumSettings : ModSettings
 {
-    /// <summary>0=常规(默认) 1=按种族 2=哺乳 3=健康 4=联动。见 记忆库/要点.md。</summary>
+    /// <summary>0=主乳池 1=种族与基因 2=多体液 3=乳胶与装备 4=同胞与血统 5=外部联动。</summary>
     private int mainTabIndex = 0;
     private int subTabIndex = 0;
     private bool aciSettingsVisible;
@@ -48,7 +48,7 @@ internal partial class MilkCumSettings : ModSettings
 
     void RefreshAciPreceptsIfLeaving()
     {
-        bool showingAci = mainTabIndex == 4 && subTabIndex == 2 && ModsConfig.BiotechActive;
+        bool showingAci = mainTabIndex == 4 && subTabIndex == 1 && ModsConfig.BiotechActive;
         if (aciSettingsVisible && !showingAci)
             RefreshAciPreceptsIfVisible();
     }
@@ -106,10 +106,25 @@ internal partial class MilkCumSettings : ModSettings
 
         switch (mainTabIndex)
         {
-            case 0: // 常规：RJW 式双栏整页滚动（预设/池 | 身份菜单）；自我挤奶/被喂食改在产奶表
-                advancedSettings.DrawGeneralPage(contentRect);
+            case 0: // 主乳池：基础与乳池 | 健康与模型 | 哺乳总览/殖民者/动物/机械体
+                switch (subTabIndex)
+                {
+                    case 0:
+                        advancedSettings.DrawGeneralPage(contentRect);
+                        break;
+                    case 1:
+                        advancedSettings.DrawHealthPage(contentRect);
+                        break;
+                    default:
+                        breastfeedSettings ??= new Widget_BreastfeedSettings(humanlikeBreastfeed, animalBreastfeed, mechanoidBreastfeed);
+                        if (subTabIndex == 2)
+                            breastfeedSettings.DrawOverview(contentRect);
+                        else
+                            breastfeedSettings.DrawTab(contentRect, subTabIndex - 3);
+                        break;
+                }
                 break;
-            case 1: // 按种族
+            case 1: // 种族与基因：挤奶表 | 乳汁标签 | 种族覆盖 | 基因产奶
                 switch (subTabIndex)
                 {
                     case 0:
@@ -124,34 +139,40 @@ internal partial class MilkCumSettings : ModSettings
                         raceOverridesWidget ??= new Widget_RaceOverrides();
                         raceOverridesWidget.Draw(contentRect);
                         break;
+                    case 3:
+                        genes ??= new List<Gene_MilkTypeData>();
+                        geneSetting ??= new Widget_GeneSetting(genes);
+                        advancedSettings.DrawGenesPage(contentRect, geneSetting);
+                        break;
                 }
                 break;
-            case 2: // 哺乳
-                breastfeedSettings ??= new Widget_BreastfeedSettings(humanlikeBreastfeed, animalBreastfeed, mechanoidBreastfeed);
-                if (subTabIndex == 0)
-                    breastfeedSettings.DrawOverview(contentRect);
-                else
-                    breastfeedSettings.DrawTab(contentRect, subTabIndex - 1);
-                break;
-            case 3: // 健康：双栏整页滚动
-                advancedSettings.DrawHealthPage(contentRect);
-                break;
-            case 4: // 联动：桥接 | 体液 | 血统/ACI
+            case 2: // 多体液：体液与配方 | 精液膨胀 (Cumpilation)
                 if (subTabIndex == 1)
                 {
                     cumpilationSettings ??= new Widget_CumpilationSettings();
                     cumpilationSettings.Draw(contentRect);
-                    break;
                 }
-                if (subTabIndex == 2 && ModsConfig.BiotechActive)
+                else
+                {
+                    advancedSettings.DrawFluidsPage(contentRect);
+                }
+                break;
+            case 3: // 乳胶与装备
+                advancedSettings.DrawLatexAndGearPage(contentRect);
+                break;
+            case 4: // 同胞与血统：羁绊与双修 | 血统/ACI (仅 Biotech)
+                if (subTabIndex == 1 && ModsConfig.BiotechActive)
                 {
                     aciSettingsVisible = true;
                     MilkCum.ACI.Core.Mod.ACIMod.Settings.DoWindowContents(contentRect);
-                    break;
                 }
-                genes ??= new List<Gene_MilkTypeData>();
-                geneSetting ??= new Widget_GeneSetting(genes);
-                advancedSettings.DrawModsPage(contentRect, geneSetting);
+                else
+                {
+                    advancedSettings.DrawBondPage(contentRect);
+                }
+                break;
+            case 5: // 外部联动
+                advancedSettings.DrawModsPage(contentRect);
                 break;
         }
         EndSettingsEditCheck();
@@ -160,50 +181,54 @@ internal partial class MilkCumSettings : ModSettings
     private static List<SettingsTabSpec> BuildMainTabSpecs()
     {
         // OptionsInterface 在 1.7 可能缺失 → BadTex 红叉；多路径回退
-        SettingsTabIcons.General ??= SettingsUi.Icon("UI/Icons/Options/OptionsGeneral", "UI/Icons/Options/OptionsGameplay");
+        SettingsTabIcons.Lactation ??= SettingsUi.Icon("UI/Icons/Options/OptionsGeneral", "UI/Icons/Options/OptionsGameplay");
         SettingsTabIcons.Races ??= SettingsUi.Icon("UI/Icons/Options/OptionsGameplay", "UI/Icons/Options/OptionsGeneral");
-        SettingsTabIcons.Breastfeed ??= SettingsUi.Icon(
-            "UI/Icons/Options/OptionsAccessibility",
-            "UI/Icons/Options/OptionsGraphics",
-            "UI/Icons/Options/OptionsAudio",
-            "UI/Icons/Medical/HealthTab");
-        SettingsTabIcons.Health ??= SettingsUi.Icon("UI/Icons/Medical/HealthTab", "UI/Icons/Options/OptionsGameplay");
-        SettingsTabIcons.Mods ??= SettingsUi.Icon("UI/Icons/Options/OptionsDev", "UI/Icons/Options/OptionsGeneral");
+        SettingsTabIcons.Fluids ??= SettingsUi.Icon("UI/Icons/Medical/HealthTab", "UI/Icons/Options/OptionsGameplay");
+        SettingsTabIcons.Latex ??= SettingsUi.Icon("UI/Icons/Options/OptionsGraphics", "UI/Icons/Options/OptionsGameplay");
+        SettingsTabIcons.Bond ??= SettingsUi.Icon("UI/Icons/Options/OptionsAccessibility", "UI/Icons/Options/OptionsAudio", "UI/Icons/Medical/HealthTab");
+        SettingsTabIcons.Integrations ??= SettingsUi.Icon("UI/Icons/Options/OptionsDev", "UI/Icons/Options/OptionsGeneral");
         return new List<SettingsTabSpec>
         {
-            new("MilkCum.Tab.General".Translate(), SettingsTabIcons.General),
-            new("MilkCum.Tab.Races".Translate(), SettingsTabIcons.Races),
-            new("MilkCum.Tab.Breastfeed".Translate(), SettingsTabIcons.Breastfeed),
-            new("MilkCum.Tab.HealthAndRisk".Translate(), SettingsTabIcons.Health),
-            new("MilkCum.Tab.IntegrationAndAdvanced".Translate(), SettingsTabIcons.Mods)
+            new("MilkCum.Tab.Lactation".Translate(), SettingsTabIcons.Lactation),
+            new("MilkCum.Tab.RacesAndGenes".Translate(), SettingsTabIcons.Races),
+            new("MilkCum.Tab.Fluids".Translate(), SettingsTabIcons.Fluids),
+            new("MilkCum.Tab.LatexAndGear".Translate(), SettingsTabIcons.Latex),
+            new("MilkCum.Tab.BondAndBloodline".Translate(), SettingsTabIcons.Bond),
+            new("MilkCum.Tab.Integrations".Translate(), SettingsTabIcons.Integrations)
         };
     }
 
     private List<string> GetChipLabels() => mainTabIndex switch
     {
-        1 => new List<string>
+        0 => new List<string>
         {
-            "MilkCum.SubTab.Milk".Translate(),
-            "MilkCum.SubTab.MilkTags".Translate(),
-            "MilkCum.SubTab.RaceOverrides".Translate()
-        },
-        2 => new List<string>
-        {
+            "MilkCum.SubTab.BasicsAndPool".Translate(),
+            "MilkCum.SubTab.HealthAndModels".Translate(),
             "MilkCum.SubTab.BreastfeedOverview".Translate(),
             Lang.Colonist.CapitalizeFirst(),
             Lang.Animal.CapitalizeFirst(),
             Lang.Mechanoid.CapitalizeFirst()
         },
-        4 => BiotechAciChips(),
-
+        1 => new List<string>
+        {
+            "MilkCum.SubTab.Milk".Translate(),
+            "MilkCum.SubTab.MilkTags".Translate(),
+            "MilkCum.SubTab.RaceOverrides".Translate(),
+            "MilkCum.SubTab.Genes".Translate()
+        },
+        2 => new List<string>
+        {
+            "MilkCum.SubTab.FluidsAndRecipes".Translate(),
+            "MilkCum.SubTab.Cumpilation".Translate()
+        },
+        4 => BondAndAciChips(),
         _ => new List<string>()
     };
-    private static List<string> BiotechAciChips()
+    private static List<string> BondAndAciChips()
     {
         var chips = new List<string>
         {
-            "MilkCum.SubTab.Bridges".Translate(),
-            "MilkCum.SubTab.Fluids".Translate()
+            "MilkCum.SubTab.BondAndTaiji".Translate()
         };
         if (ModsConfig.BiotechActive)
             chips.Add("MilkCum.SubTab.Aci".Translate());
@@ -252,9 +277,10 @@ internal partial class MilkCumSettings : ModSettings
 internal static class SettingsTabIcons
 {
     static SettingsTabIcons() { }
-    internal static Texture2D General;
+    internal static Texture2D Lactation;
     internal static Texture2D Races;
-    internal static Texture2D Breastfeed;
-    internal static Texture2D Health;
-    internal static Texture2D Mods;
+    internal static Texture2D Fluids;
+    internal static Texture2D Latex;
+    internal static Texture2D Bond;
+    internal static Texture2D Integrations;
 }

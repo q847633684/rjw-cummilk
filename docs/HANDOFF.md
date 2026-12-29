@@ -15,6 +15,19 @@
 
 ## 最近交接
 
+## [2026-12-29 22:58] Antigravity | Domain: 纵向架构重构（主乳池 + 4 大玩法类） / 6 页签设置页 | Base: 4b595ac1 -> WIP（未提交）
+- **完成内容**（零命名空间改动、零存档键变更）：
+  1. **7 层纵向源码重构（旧 `Source/MilkCum/Milk/` 已彻底清零删除）**：
+     - `Source/MilkCum/Core/`（入口/设置/DefOf，迁出 `Building_Milking.cs`）
+     - `Source/MilkCum/Data/`（30 个纯公式，`MilkCum.Tests.csproj` 同步改链 20 条）
+     - `Source/MilkCum/Lactation/`（167 文件：主乳池核心、泌乳/哺乳、采乳泵/挤奶机、部位与权限底座）
+     - `Source/MilkCum/Gameplay/`：`Fluids/`（41）、`Latex/`（34，含 `Apparel_NanoBodysuit.cs`）、`Bond/`（31）、`Gear/`（14）
+     - `Modules/`、`UI/`、`Compat/` 保持独立顶层目录。
+  2. **Mod 设置页按玩法重排为 6 大页签**：`主乳池`（基础与乳池/健康与模型/哺乳 4 芯片）| `种族与基因`（挤奶表/标签/种族覆盖/基因产奶）| `多体液`（体液与配方/精液膨胀）| `乳胶与装备` | `同胞与血统`（羁绊与双修/血统 ACI）| `外部联动`（桥接/DBH/RJW/Dev），EN/ZH 成对新增 20 个 Keyed 键。
+  3. **合并 `Defs/WorkGivers/` → `Defs/WorkGiverDefs/`**，同步更新 `AGENTS.md` 与 `csharp-harmony-arch/SKILL.md`。
+- **验证证据**：待本轮 `PrePushCheck.ps1` 实测确认。
+- **遗留 / 交给下一棒**：已获批准执行且未自动提交；待用户游戏内目视验收 6 页签设置页后按需提交 Git。
+
 ## [2026-12-29 22:30] Antigravity | Domain: UI 与软桥 / 内部目录架构全面规整 | Base: 8e4b9c41 -> 待提交
 - **完成内容**（UI 死代码瘦身 + NHT 按钮回归修复 + `Modules/` 统一收编 + `Helpers/Comps/HarmonyPatches` 域划分 + 空壳清理）：
   1. **UI 僵尸代码清理与碎片合并**：`FluidAccessSnapshot.cs` 从 **1,841 行**瘦身至 ~120 行（保留 5 实时字段与 `FluidAccessPartFocus`）；`UiFlowLayout.cs` 从 **422 行**瘦身至 ~185 行；合并 4 个超碎 UI 文件入 `PawnColumnWorker_MilkFullness.cs` 与 `Window_ProducerRestrictions.cs`。
