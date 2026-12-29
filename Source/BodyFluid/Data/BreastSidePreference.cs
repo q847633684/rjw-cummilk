@@ -35,9 +35,6 @@ public struct DrainSideOptions
     public static DrainSideOptions PreferHealthySides()
         => new() { PreferHealthy = true };
 
-    public static DrainSideOptions WithPriorityKeys(System.Collections.Generic.ICollection<string> keys)
-        => new() { PriorityKeys = keys };
-
     public static DrainSideOptions ForManualRelief(System.Collections.Generic.ICollection<string> keys)
         => new() { PriorityKeys = keys, AllowMissingNippleManualRelief = true };
 }

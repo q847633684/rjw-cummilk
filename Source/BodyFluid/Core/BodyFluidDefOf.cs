@@ -276,7 +276,6 @@ public static class BodyFluidDefOf
     /// <summary>双池玩法 5：母性应激喷乳记忆。</summary>
     public static ThoughtDef BodyFluid_MaternalEmergencyLetdown;
     /// <summary>Option B：乳头缺失憋胀与再生舒畅。</summary>
-    public static ThoughtDef BodyFluid_MissingNippleEngorged;
     public static ThoughtDef BodyFluid_NippleRegrownRelief;
     public static ThoughtDef BodyFluid_SiblingReunion;
     public static ThoughtDef BodyFluid_SiblingCrisisCare;

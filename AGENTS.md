@@ -29,7 +29,7 @@
 | 路径 | 职责 / 产出 | 命名空间与约束 |
 |---|---|---|
 | `Source/BodyFluid/Core` | 启动引导、设置、DefOf、日志 → `Versions/1.7/Assemblies/BodyFluid.dll` | `BodyFluid.Core`（file-scoped namespace） |
-| `Source/BodyFluid/Data` | 30 个零运行时纯公式（`BodyFluid.Tests` 直链） | `BodyFluid.Data` |
+| `Source/BodyFluid/Data` | 28 个零运行时纯公式（`BodyFluid.Tests` 直链） | `BodyFluid.Data` |
 | `Source/BodyFluid/Lactation` | **主核心**：主乳池、泌乳/哺乳、采乳泵/挤奶机、部位与权限底座 | `BodyFluid.Lactation` |
 | `Source/BodyFluid/Gameplay/{Fluids,Latex,Bond,Gear}` | **4 大玩法纵向切片**：多体液三腔室 / 乳胶同化 / 同胞双修 / 锁具装备 | `BodyFluid.{Fluids,Latex,Bond,Gear}` |
 | `Source/BodyFluid/UI` · `Compat` | 6 页签设置页、白名单窗、表格列、外部软桥（含 `AnatomyXRayCompat`） | `BodyFluid.UI` · `BodyFluid.Compat` |
@@ -38,7 +38,6 @@
 | `Source/BodyFluid/Modules/ACI` | 并入主 DLL 的 ACI（仅 Biotech 激活，支撑 `Bond`） | `BodyFluid.ACI`；Keyed 统一 `BodyFluid.ACI.*` |
 | `Source/BodyFluid/Modules/KCD` | 并入主 DLL 的 KCD 穿孔（支撑 `Gear`） | `BodyFluid.KCD` |
 | `Source/PipeSystem` | 独立 `BodyFluid_PipeSystem.dll`（VEF 隔离） | `BodyFluid.PipeSystem`，可自挂 Harmony |
-| `Source/OnaholeIntegration` | 独立 `BodyFluid_Onahole.dll` | 输出至 `Versions/1.7/Integrations/Onahole` |
 | `Source/BodyFluid.Tests` | 纯公式单元测试 | 仅链接 `Source/BodyFluid/Data/`，禁引 RimWorld 运行时 |
 | `Defs/` · `Patches/` | 主干 Def 与原版/RJW 补丁 | 禁裸引用可选/外部 Mod 的 Def 或 Layer |
 | `Mods/` | 外部 Mod / DLC 纯 XML 兼容层 | 由 `LoadFolders.xml` 按 `IfModActive` 加载 |
@@ -68,7 +67,7 @@
    - **部位与权限**：`Defs/BodyPartDefs/`、`Defs/AnatomyNodeDefs/`、`Lactation/Permissions/`、`Lactation/Helpers/Access/AccessGate.cs`
    - **业务玩法**：`Lactation/`、`Gameplay/{Fluids,Latex,Bond,Gear}/`、`Modules/{Cumpilation,ACI,KCD,RJW}/`
    - **UI 与软桥**：`Source/BodyFluid/UI/`、`Compat/NiceHealthTab*`、`Compat/AnatomyXRayCompat.cs`、`Textures/UI/`
-   - **外部兼容与 XML**：`Source/BodyFluid/Compat/`、`Mods/`、`Integrations/`、`Patches/`、`PipeSystem/`、`OnaholeIntegration/`
+   - **外部兼容与 XML**：`Source/BodyFluid/Compat/`、`Mods/`、`Integrations/`、`Patches/`、`PipeSystem/`
    - **本地化与工具**：`Languages/`、`Integrations/*/Languages/`、`Scripts/`、`tools/`
 3. **统一交接与收口**：
    - 每轮完成在 `docs/HANDOFF.md` 顶部追加标准交接块（仅保留最近 3 轮，更早滚入 Git 历史）。

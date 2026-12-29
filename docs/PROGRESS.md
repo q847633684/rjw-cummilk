@@ -73,9 +73,9 @@
 ## 5. 仓库基线指标（2026-12-29 `e6ea9ab2` 实测）
 
 - 本地化主包 Keyed：`5` 文件，`EN=1677 / ZH=1677`（1:1 零差异，0 裸键）；`Integrations/ACI`：`103` 键（统一 `BodyFluid.ACI.*`）
-- 源码与 Def 结构：`7` 层纵向目录（`Data` 30 文件 / `Lactation` 167 / `Gameplay` 120），`Defs/` 根目录 `0` 散落文件，0 裸 `defName`
+- 源码与 Def 结构：`7` 层纵向目录（`Data` 28 文件 / `Lactation` 167 / `Gameplay` 120），`Defs/` 根目录 `0` 散落文件，0 裸 `defName`
 - 身体架构：`6` 通用真实 `BodyPartDef` + `22` XML `AnatomyNodeDef`
 - 外部兼容：`11` `Mods/*` + `11` `Integrations/*` + `Compat/AnatomyXRayCompat.cs`（独立模组无硬引用软桥）
 - 目标环境：RimWorld `1.7`（`net10.0`），日常编译沿用 RJW `1.6` 程序集回退
-- 最新验证：`PrePushCheck.ps1` **全部通过**（4 工程 0 警告 0 错误、`BodyFluid.Tests` **115/115** 通过、Keyed **1677** 键 1:1、XML 0 错误、DLL 反射 × XML **0** 缺失类型）
-- 产出 DLL 精确路径：`Versions/1.7/Assemblies/BodyFluid.dll`、`Versions/1.7/Integrations/PipeSystem/Assemblies/BodyFluid_PipeSystem.dll`、`Versions/1.7/Integrations/Onahole/Assemblies/BodyFluid_Onahole.dll`
+- 最新验证：`PrePushCheck.ps1` **全部通过**（3 工程 0 警告 0 错误、`BodyFluid.Tests` **109/109** 通过、Keyed **1677** 键 1:1、XML 0 错误、DLL 反射 × XML **0** 缺失类型）
+- 产出 DLL 精确路径：`Versions/1.7/Assemblies/BodyFluid.dll`、`Versions/1.7/Integrations/PipeSystem/Assemblies/BodyFluid_PipeSystem.dll`

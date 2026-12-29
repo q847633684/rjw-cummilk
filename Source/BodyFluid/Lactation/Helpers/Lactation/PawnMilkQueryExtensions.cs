@@ -35,9 +35,6 @@ public static class PawnMilkQueryExtensions
     }
 
     public static bool IsMilkable(this Pawn pawn) => BodyFluidSettings.IsMilkable(pawn);
-    // RISK-03：MilkDef() 可能返回 null，判空后再读 ingestible。
-    public static bool HasNutritiousMilk(this Pawn pawn) => pawn.IsMilkable() && (pawn.MilkDef()?.ingestible?.CachedNutrition ?? 0) > 0;
-    public static bool HasDrugMilk(this Pawn pawn) => pawn.IsMilkable() && ((pawn.MilkDef()?.ingestible?.drugCategory ?? DrugCategory.None) != DrugCategory.None);
     public static bool IsLactating(this Pawn pawn) => pawn?.health?.hediffSet?.HasHediff(HediffDefOf.Lactating) ?? false;
 
     /// <summary>

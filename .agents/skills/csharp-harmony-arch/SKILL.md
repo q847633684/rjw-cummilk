@@ -9,14 +9,14 @@ description: Apply Body Fluids (体液 / TianTian.BodyFluids) C# and Harmony arc
 
 ## 1. 工程与命名空间映射
 
-解决方案：`Source/BodyFluid.sln`（**4 个工程**，仅 `1.7` / `net10.0` / `TreatWarningsAsErrors=true`）。统一使用 **file-scoped namespace**（`namespace X;`），自有源码全部采用 **2 段式扁平命名空间**。
+解决方案：`Source/BodyFluid.sln`（**3 个工程**，仅 `1.7` / `net10.0` / `TreatWarningsAsErrors=true`）。统一使用 **file-scoped namespace**（`namespace X;`），自有源码全部采用 **2 段式扁平命名空间**。
 
 | 目录（`Source/` 下） | 命名空间 | 输出程序集 |
 |---|---|---|
 | `BodyFluid/Core` | `BodyFluid.Core` | `Versions/1.7/Assemblies/BodyFluid.dll` |
 | `BodyFluid/UI` | `BodyFluid.UI` | 同上 |
 | `BodyFluid/Compat` | `BodyFluid.Compat` | 同上（外部软桥，零对方 DLL 引用、不进 Scribe） |
-| `BodyFluid/Data` | `BodyFluid.Data`（30 个零运行时纯公式） | 同上 |
+| `BodyFluid/Data` | `BodyFluid.Data`（28 个零运行时纯公式） | 同上 |
 | `BodyFluid/Lactation/**` | `BodyFluid.Lactation`（主乳池核心、泌乳/哺乳、泵/挤奶机、权限底座） | 同上 |
 | `BodyFluid/Gameplay/{Fluids,Latex,Bond,Gear}/**` | `BodyFluid.{Fluids,Latex,Bond,Gear}`（4 大玩法纵向切片） | 同上 |
 | `BodyFluid/Modules/Cumpilation/**` | **`Cumpilation.*`**（唯一外部生态例外：`vegapnk.cumpilation` 空壳兼容） | 同上 |
@@ -24,7 +24,6 @@ description: Apply Body Fluids (体液 / TianTian.BodyFluids) C# and Harmony arc
 | `BodyFluid/Modules/ACI/**` | `BodyFluid.ACI`（Keyed 统一 `BodyFluid.ACI.*`） | 同上 |
 | `BodyFluid/Modules/KCD/**` | `BodyFluid.KCD` | 同上 |
 | `PipeSystem` | `BodyFluid.PipeSystem` | **独立** `Versions/1.7/Integrations/PipeSystem/Assemblies/BodyFluid_PipeSystem.dll` |
-| `OnaholeIntegration` | `BodyFluid.OnaholeIntegration` | **独立** `Versions/1.7/Integrations/Onahole/Assemblies/BodyFluid_Onahole.dll` |
 | `BodyFluid.Tests` | `BodyFluid.Tests` | 仅链接 `Source/BodyFluid/Data/` 纯计算，禁引 RimWorld 运行时 |
 
 外部兼容目录边界：软桥 C# 只放 `Source/BodyFluid/Compat/<Mod>Compat.cs`；纯 XML 兼容放顶层 `Mods/`；自带大模块放 `Integrations/`（详阅 `docs/reference/mod-compat.md`）。

@@ -95,20 +95,6 @@ public static class SiblingGenesCompat
         return bonus;
     }
 
-    /// <summary>#62 血脉共鸣度摘要（只读，供 FluidAccessSnapshot 显示）。</summary>
-    public static bool TryGetResonanceSummaryLine(Pawn pawn, Pawn partner, out string line)
-    {
-        line = null;
-        if (!ModsConfig.BiotechActive || !SiblingBondUtility.IsAdultSiblingRomancePair(pawn, partner))
-            return false;
-        int shared = CountSharedEndogenes(pawn, partner);
-        if (shared <= 0) return false;
-        float lacMult = SharedLactationResonanceMultiplier(pawn, partner);
-        int pct = UnityEngine.Mathf.RoundToInt((lacMult - 1f) * 100f);
-        line = "BodyFluid.SiblingBond.GeneResonance".Translate(shared, pct);
-        return true;
-    }
-
     public static int CountSharedEndogenes(Pawn a, Pawn b)
     {
         if (!ModsConfig.BiotechActive || a?.genes == null || b?.genes == null) return 0;

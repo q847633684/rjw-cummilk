@@ -105,6 +105,7 @@ public static class EmTransientCache
         PortablePumpDrawSync.ClearTransientCaches();
         OnaholeCompat.ClearTransientCaches();
         BodyFluid.Gear.JobDriver_KeyholderAdjustGear.ClearTransientCaches();
+        BodyFluid.Gear.JobGiver_AskKeyholderUnlockPump.ClearCooldowns();
         LatexApparelVisualCache.ClearTransientCaches();
         BodyFluid.Latex.PawnRenderNode_LatexGloss.ClearCache();
         BodyFluid.Lactation.PawnAnatomyUtility.ClearTransientCaches();

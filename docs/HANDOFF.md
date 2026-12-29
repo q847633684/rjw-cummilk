@@ -15,13 +15,12 @@
 
 ## 最近交接
 
-## [2026-12-29 23:58] Antigravity | Domain: ACI 命名空间与 Keyed 统一（方案 B） / `/learn` 落盘 / 文档收口 | Base: e6ea9ab2 -> WIP
+## [2026-12-30 00:15] Antigravity | Domain: 死代码清理 / ACI 统一（方案 B）/ `/learn` 落盘 | Base: e6ea9ab2 -> WIP
 - **完成内容**：
-  1. **ACI 全面统一（方案 B）**：将 `Source/BodyFluid/Modules/ACI/` 下全部 14 个子命名空间压平为 2 段式 `BodyFluid.ACI`（更新 61 个 ACI `.cs`、10 个外部引用 `.cs` 与 4 个 XML 类引用）；将 `Integrations/ACI` 全部 **103** 个 `ACI.*` Keyed 键与 C# 调用统一为 `BodyFluid.ACI.*`（现仅保留 `Cumpilation.*` 唯一外部生态例外）。
-  2. **引导清理**：移除 `RjwPatchBootstrap.cs` 冗余 `BodyFluid.Gear` 扫描行，修正 `PatchBootstrap.cs` 过时注释。
-  3. **`/learn` 规则与技能落盘**：同步更新 `AGENTS.md`（≤150 行）与 6 个 `.agents/skills/*` 文件及 `docs/{PROGRESS,HANDOFF,reference/mod-compat}.md`。
-- **改动文件**：`Source/BodyFluid/Modules/ACI/**/*.cs`、10 个外部引用 `.cs`、`RjwPatchBootstrap.cs`、`PatchBootstrap.cs`、`Integrations/ACI/**`、`Mods/Royalty/Patches/StatPart_ACIBloodlineMeditation.xml`、`AGENTS.md`、`.agents/skills/**`、`docs/{PROGRESS,HANDOFF,QA_CHECKLIST,ART_BACKLOG,reference/*}.md`。
-- **验证证据**：待本轮 `PrePushCheck.ps1`、ACI Keyed 1:1 校验与 `ilspycmd` DLL 反射 × XML 核验确认。
+  1. **历史死代码与空壳工程清理**：删除空壳 `Source/OnaholeIntegration/` 与 `BodyFluid_Onahole.dll`（解决方案收口为 3 工程，同步更新 `LoadFolders.xml`）；删除 X-Ray 拆分遗留的 `FluidFlowDeltaMath.cs`、`FluidStratificationMath.cs` 及其孤立单测；移除 12 处零调用方法/字段与未用 `BodyFluidDefOf.BodyFluid_MissingNippleEngorged`；补接 `EmTransientCache.ClearAll()` 中漏掉的 `JobGiver_AskKeyholderUnlockPump.ClearCooldowns()`。
+  2. **ACI 全面统一（方案 B）**：压平为 2 段式 `BodyFluid.ACI`，`Integrations/ACI` 全部 **103** 键与 C# 调用统一为 `BodyFluid.ACI.*`（现仅剩 `Cumpilation.*` 唯一外部生态例外）。
+  3. **规则与文档收口**：移除 `RjwPatchBootstrap.cs` 冗余 `BodyFluid.Gear` 扫描行；`/learn` 提案落盘至 `AGENTS.md`（≤150 行）与 6 个 `.agents/skills/*` 文件，同步活跃文档。
+- **验证证据**：`PrePushCheck.ps1`（3 工程 **0 警告 0 错误**、**109/109** 单测、`Keyed OK (1677 keys)`、XML 0 错误）+ `ilspycmd` DLL 反射 × XML 校验（**0** 缺失类型）。
 - **待实机验证**：已在 `docs/QA_CHECKLIST.md` 新增 **4.8**（品牌更名、6 页签设置页与 NHT 单装按钮回归）。
 
 ## [2026-12-29 23:41] Antigravity | Domain: 官方 RimWorld / C# 命名规范全面标准化 | Base: 826950fe -> e6ea9ab2

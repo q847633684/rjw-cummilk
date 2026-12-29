@@ -242,21 +242,6 @@ public static class GonadzCompat
         }
     }
 
-    public static int CountWombOrGonadParasites(Pawn pawn)
-    {
-        var hediffs = pawn?.health?.hediffSet?.hediffs;
-        if (hediffs == null) return 0;
-        int count = 0;
-        for (int i = 0; i < hediffs.Count; i++)
-        {
-            Hediff h = hediffs[i];
-            if (h?.def?.defName == null) continue;
-            if (h.def.defName.IndexOf("Parasite", StringComparison.OrdinalIgnoreCase) >= 0 && h.Severity > 0.001f)
-                count++;
-        }
-        return count;
-    }
-
     /// <summary>雌激素相对 MaxEstrogen 的流速乘数：约 1.10～0.90；无 Gonadz/关闭时 1。</summary>
     public static float GetEstrogenFlowMultiplier(Pawn pawn)
     {

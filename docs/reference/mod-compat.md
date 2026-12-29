@@ -11,8 +11,7 @@
 | `Source/BodyFluid/` | 主程序集源码（7 层纵向结构）：`Core` / `Data` / `Lactation` / `Gameplay/{Fluids,Latex,Bond,Gear}` / `Modules/{Cumpilation,ACI,KCD,RJW}` / `UI` / `Compat`，均编进 `Versions/1.7/Assemblies/BodyFluid.dll` |
 | `Source/BodyFluid/Compat/<Name>Compat.cs` | 静态软桥（反射 / 可选 Harmony，**不**引用对方 DLL、**不**参与 Scribe） |
 | `Source/PipeSystem` + `Versions/1.7/Integrations/PipeSystem` | 独立 `BodyFluid_PipeSystem.dll`（需 VEF）；不编进主 DLL |
-| `Source/OnaholeIntegration` + `Versions/1.7/Integrations/Onahole` | 独立 `BodyFluid_Onahole.dll`（需 Onahole）。人奶和精液不再接入床管道 |
-| `Source/BodyFluid.sln` | 统一解决方案（**4 个工程**：`BodyFluid`、`PipeSystem`、`OnaholeIntegration`、`BodyFluid.Tests`），配置 `1.7` / `net10.0` |
+| `Source/BodyFluid.sln` | 统一解决方案（**3 个工程**：`BodyFluid`、`PipeSystem`、`BodyFluid.Tests`），配置 `1.7` / `net10.0` |
 
 **禁止**顶层 `Source/RJW`、`Source/ACI` 假装独立工程。全部自家源码采用 2 段式扁平命名空间 `BodyFluid.{Core,Data,Lactation,Fluids,Latex,Bond,Gear,KCD,RJW,ACI,UI,Compat}`（`RjwEx` 已归入 `BodyFluid.Gear`、`KCD` 已归入 `BodyFluid.KCD`、`BodyFluid.ACI.*` 已压平为 `BodyFluid.ACI` 且 Keyed 统一 `BodyFluid.ACI.*`）；**仅保留 `Cumpilation.*` 命名空间例外**（`vegapnk.cumpilation` 空壳生态与 Def 类名依赖）。
 
@@ -94,7 +93,7 @@ Harmony：主入口 `PatchBootstrap.ApplyAll`（固定顺序）；废除全程�
 | VME | `VmeCompat` | 奶箱候选人 / LayMilk 软挂 |
 | Adaptive Storage 等 | SpecialThingFilter | 人奶产物过滤 |
 | DBH Hot Springs | 房间建筑名 | 温泉房卫生风险×0.5 |
-| RJW Onahole Extension | `OnaholeCompat` + `Integrations/Onahole`（`BodyFluid_Onahole.dll`） | 上机暂停便携泵；阴道防漏塞仅藏贴图不落地。人奶和精液不进奶管，也不再接入 Onahole 床管道。未装 Onahole 无补丁 |
+| RJW Onahole Extension | `OnaholeCompat`（主 DLL 反射软桥） | 上机暂停便携泵；阴道防漏塞仅藏贴图不落地。人奶和精液不进奶管，也不再接入 Onahole 床管道（原空壳 `OnaholeIntegration` 工程与 DLL 已移除）。未装 Onahole 无补丁 |
 
 设置「联动」页可关各桥；未装模组时 no-op。
 

@@ -119,24 +119,6 @@ public static class FluidPhysiologyUtility
         TryGainMemory(pawn, BodyFluidDefOf.BodyFluid_FluidInfusionIrritation);
     }
 
-    /// <summary>供 UI 只读展示：当前腔室每日感染风险估算（完全乳胶化/纯活体乳胶返回 0）。</summary>
-    public static float EstimateInfectionChancePerDay(Pawn pawn, HediffComp_FluidInfusion comp)
-    {
-        if (pawn == null || comp?.entries == null || comp.entries.Count == 0) return 0f;
-        float partProgress = FluidInfusionUtility.GetChamberAssimilation(pawn, comp.Chamber);
-        if (FluidInfusionUtility.IsFullyAssimilated(pawn) || partProgress >= 0.999f) return 0f;
-        float riskMult = InfectionRiskMultiplier(partProgress) * BodyFluid.RJW.RJWSexPartExtensions.GetChamberInfectionRiskMult(pawn, comp.Chamber);
-        if (riskMult <= 0.001f) return 0f;
-        float chance = 0f;
-        for (int i = 0; i < comp.entries.Count; i++)
-        {
-            var e = comp.entries[i];
-            if (e == null || e.amount <= 0.05f || e.kind == InfusedFluidKind.LivingLatex) continue;
-            chance += BaseInfectionChancePerDay(comp.Chamber, e.kind) * e.amount * riskMult;
-        }
-        return Mathf.Clamp(chance, 0f, 0.35f);
-    }
-
     static float BaseInfectionChancePerDay(FluidInfusionChamber chamber, InfusedFluidKind kind)
     {
         return (chamber, kind) switch

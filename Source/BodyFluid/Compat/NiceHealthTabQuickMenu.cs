@@ -183,20 +183,6 @@ internal static class NiceHealthTabQuickMenu
         Find.WindowStack?.Add(new FloatMenu(opts));
     }
 
-    public static void OpenContractMenu(Pawn target, Pawn explicitActor = null)
-    {
-        _ = explicitActor;
-        if (target == null || target.Destroyed || !target.RaceProps.Humanlike) return;
-        var opts = new List<FloatMenuOption>(4);
-        AddContractOptions(opts, target);
-        if (AnatomyXRayCompat.IsActive)
-        {
-            opts.Add(new FloatMenuOption("BodyFluid.NhtMenuOpenXRay".Translate(), () =>
-                AnatomyXRayCompat.TryOpenWindow(target, target.IsLactating() ? "Mammary" : "Pelvic")));
-        }
-        Find.WindowStack?.Add(new FloatMenu(opts));
-    }
-
     static void AddContractOptions(List<FloatMenuOption> opts, Pawn target)
     {
         if (!SiblingBondUtility.TryGetAdultSiblingPartner(target, out Pawn sib) || sib == null) return;

@@ -479,21 +479,4 @@ public static class BioTaijiResonanceSystem
         ResonanceTier.FullUnion => isTwin ? "BodyFluid.BioTaiji.Tier5Twin".Translate() : "BodyFluid.BioTaiji.Tier5".Translate(),
         _ => "-",
     };
-
-    public static string ContractLabel(DualContractKind kind) => kind switch
-    {
-        DualContractKind.TwinOrigin => "BodyFluid.BioTaiji.ContractTwin".Translate(),
-        DualContractKind.MutualResonance => "BodyFluid.BioTaiji.ContractMutual".Translate(),
-        DualContractKind.UnilateralExtract => "BodyFluid.BioTaiji.ContractUnilateral".Translate(),
-        _ => "-",
-    };
-
-    public static string ZoneLabel(YinYangZone zone) => zone switch
-    {
-        YinYangZone.Equilibrium => "BodyFluid.BioTaiji.ZoneEquilibrium".Translate(),
-        YinYangZone.YangOverload => "BodyFluid.BioTaiji.ZoneYangOverload".Translate(),
-        YinYangZone.YinStasis => "BodyFluid.BioTaiji.ZoneYinStasis".Translate(),
-        YinYangZone.MildYang => "BodyFluid.BioTaiji.ZoneMildYang".Translate(),
-        _ => "BodyFluid.BioTaiji.ZoneMildYin".Translate(),
-    };
 }

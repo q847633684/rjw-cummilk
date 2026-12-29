@@ -134,13 +134,6 @@ public static class CatheterLinkUtility
         return true;
     }
 
-    public static float GetLinkDays(Pawn pawn)
-    {
-        if (pawn == null || !LinkTicksAccum.TryGetValue(pawn.thingIDNumber, out int ticks))
-            return 0f;
-        return ticks / 60000f;
-    }
-
     public static void NotifyManualBagAttach(Pawn pawn)
     {
         // 手动右键挂袋 → 自动暂停对连
