@@ -26,7 +26,7 @@ public static class MilkingChestDropVisualHelper
     {
         if (producer?.Map == null || !producer.Spawned || producer.Dead) return false;
         if (!producer.RaceProps.Humanlike || !producer.IsLactating()) return false;
-        CompBodyFluidMilkable comp = producer.CompBodyFluidMilkable();
+        Comp_BodyFluidMilkable comp = producer.Comp_BodyFluidMilkable();
         return comp != null && comp.TotalNutrition() > MinNutrition;
     }
 
@@ -44,7 +44,7 @@ public static class MilkingChestDropVisualHelper
     {
         if (!ShouldShow(producer)) return;
         if (!producer.HasAnyIntactNipple()) return;
-        CompBodyFluidMilkable comp = producer.CompBodyFluidMilkable();
+        Comp_BodyFluidMilkable comp = producer.Comp_BodyFluidMilkable();
         if (comp == null || comp.GetCombinedFill01() < 0.45f) return;
 
         int id = producer.thingIDNumber;

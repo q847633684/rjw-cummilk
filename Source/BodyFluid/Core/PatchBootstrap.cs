@@ -30,17 +30,17 @@ public static class PatchBootstrap
 
         // 1) PackageIdAlias 已在 BodyFluidMod 构造期 ApplyEarly
 
-        // 2) Core Milk：[HarmonyPatch] 属性类（含 Comps 内嵌补丁；跳过需手动挂的 CompMilkable_Patch）
+        // 2) Core Milk：[HarmonyPatch] 属性类（含 Comps 内嵌补丁；跳过需手动挂的 Patch_CompMilkable）
         ApplyNamespaceBounded(harmony, asmTypes,
             ns => ns == "BodyFluid.Lactation"
                 || ns == "BodyFluid.Fluids"
                 || ns == "BodyFluid.Latex"
                 || ns == "BodyFluid.Bond"
                 || ns == "BodyFluid.Gear",
-            skip: new HashSet<Type> { typeof(CompMilkable_Patch) });
-        CompMilkable_Patch.ApplyPatches(harmony);
+            skip: new HashSet<Type> { typeof(Patch_CompMilkable) });
+        Patch_CompMilkable.ApplyPatches(harmony);
         JobDriver_Ingest_MilkProductCheck.ApplyOptionalPatches(harmony);
-        ProlactinAddictionPatch.ApplyIfPossible(harmony);
+        Patch_ProlactinAddiction.ApplyIfPossible(harmony);
 
         // 3) Cumpilation（历史命名空间 Cumpilation.*，Def 类名依赖；目录在 BodyFluid/Cumpilation）
         ApplyNamespaceBounded(harmony, asmTypes,

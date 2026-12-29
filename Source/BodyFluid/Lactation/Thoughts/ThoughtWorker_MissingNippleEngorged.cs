@@ -29,7 +29,7 @@ public class ThoughtWorker_MissingNippleEngorged : ThoughtWorker
         if (!leftBlocked && !rightBlocked)
             return ThoughtState.Inactive;
 
-        CompBodyFluidMilkable milk = p.CompBodyFluidMilkable();
+        Comp_BodyFluidMilkable milk = p.Comp_BodyFluidMilkable();
         if (milk != null)
         {
             p.GetBreastPoolEntries(Scratch);

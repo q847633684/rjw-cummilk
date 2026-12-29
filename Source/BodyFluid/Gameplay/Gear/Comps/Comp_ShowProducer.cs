@@ -10,7 +10,7 @@ using BodyFluid.Bond;
 
 namespace BodyFluid.Gear;
 
-/// <summary>异种奶风味起源；盖章到 CompShowProducer。见 记忆库/逻辑.md §12.16。</summary>
+/// <summary>异种奶风味起源；盖章到 Comp_ShowProducer。见 记忆库/逻辑.md §12.16。</summary>
 public enum MilkFlavorOrigin : byte
 {
     None = 0,
@@ -23,11 +23,11 @@ public class CompProperties_ShowProducer : CompProperties
 {
     public CompProperties_ShowProducer()
     {
-        this.compClass = typeof(CompShowProducer);
+        this.compClass = typeof(Comp_ShowProducer);
     }
 }
 
-public class CompShowProducer : ThingComp
+public class Comp_ShowProducer : ThingComp
 {
     public CompProperties_ShowProducer Props => (CompProperties_ShowProducer)props;
     public Pawn producer;
@@ -52,7 +52,7 @@ public class CompShowProducer : ThingComp
     public override void PostIngested(Pawn ingester)
     {
         base.PostIngested(ingester);
-        // OPT-03：原 Patch_PostIngested_PartnerAteMyProduct 全局补丁收敛为 CompShowProducer 原生重写。
+        // OPT-03：原 Patch_PostIngested_PartnerAteMyProduct 全局补丁收敛为 Comp_ShowProducer 原生重写。
         if (ingester == null) return;
         // 双池玩法 1：前奶额外解渴（DBH +35%）；后奶满额守恒营养与满足心情
         if (hindmilkRatio >= 0f && !FluidRecipeExtender.IsExtendedMeal(parent))
@@ -193,7 +193,7 @@ public class CompShowProducer : ThingComp
     public override void PostSplitOff(Thing piece)
     {
         base.PostSplitOff(piece);
-        var other = piece?.TryGetComp<CompShowProducer>();
+        var other = piece?.TryGetComp<Comp_ShowProducer>();
         if (other == null) return;
         other.producer = producer;
         other.producerKind = producerKind;
@@ -223,7 +223,7 @@ public class CompShowProducer : ThingComp
         if (producerKind != null && this.parent != null && BodyFluidSettings.HasRaceTag(this.parent))
             label = Lang.Join(producerKind.race.label, label);
         if (producer != null && BodyFluidSettings.HasPawnTag(this.parent))
-            label = "SomeonesRoom".Translate().Replace("{PAWN_labelShort}", producer.LabelShort).Replace("{1}", label);
+            label = "BodyFluid.PossessiveItem".Translate().Replace("{PAWN_labelShort}", producer.LabelShort).Replace("{1}", label);
         if (isColostrum)
             label = "BodyFluid.ColostrumLabel".Translate(label);
         if (hindmilkRatio >= 0f)
@@ -247,7 +247,7 @@ public class CompShowProducer : ThingComp
 
     public override bool AllowStackWith(Thing other)
     {
-        CompShowProducer otherComp = other.TryGetComp<CompShowProducer>();
+        Comp_ShowProducer otherComp = other.TryGetComp<Comp_ShowProducer>();
         if (otherComp == null)
             return false;
         if (otherComp.producer != producer || otherComp.producerKind != producerKind)
@@ -296,7 +296,7 @@ public class CompShowProducer : ThingComp
     public override void PreAbsorbStack(Thing otherStack, int count)
     {
         base.PreAbsorbStack(otherStack, count);
-        var other = otherStack?.TryGetComp<CompShowProducer>();
+        var other = otherStack?.TryGetComp<Comp_ShowProducer>();
         if (other == null) return;
         int total = parent.stackCount + count;
         if (total <= 0) return;
@@ -334,7 +334,7 @@ public class CompShowProducer : ThingComp
                 && parent?.TryGetComp<Comp_LivingLatexFluid>() == null
                 && parent?.TryGetComp<Comp_LivingLatexSuit>() == null)
             {
-                var producerComp = producer.CompBodyFluidMilkable();
+                var producerComp = producer.Comp_BodyFluidMilkable();
                 if (producerComp?.allowedConsumers == null || producerComp.allowedConsumers.Count == 0)
                     parts.Add("BodyFluid.ItemAllowedConsumersOwnerOnly".Translate());
                 else

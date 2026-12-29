@@ -1,6 +1,6 @@
 <Defs>
     <StatDef>
-        <defName>DrugDurationMultiplier</defName>
+        <defName>BodyFluid_DrugDurationMultiplier</defName>
         <label>drug duration multiplier</label>
         <!-- 1.7 无 PawnGeneral；BasicsPawn 为小人基础属性类 -->
         <category>BasicsPawn</category>

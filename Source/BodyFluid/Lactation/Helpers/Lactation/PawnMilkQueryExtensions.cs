@@ -78,11 +78,11 @@ public static class PawnMilkQueryExtensions
         return pawn.LactatingHediffComp()?.DrugInducedLactation == true;
     }
 
-    public static bool AllowToBeFed(this Pawn pawn) => pawn.CompBodyFluidMilkable()?.MilkSettings?.canBeFed ?? false;
+    public static bool AllowToBeFed(this Pawn pawn) => pawn.Comp_BodyFluidMilkable()?.MilkSettings?.canBeFed ?? false;
 
     public static bool SetAllowToBeFed(this Pawn pawn, bool allow)
     {
-        MilkSettings milkSettings = pawn.CompBodyFluidMilkable()?.MilkSettings;
+        MilkSettings milkSettings = pawn.Comp_BodyFluidMilkable()?.MilkSettings;
         if (milkSettings == null) return false;
         milkSettings.canBeFed = allow;
         return true;
@@ -108,7 +108,7 @@ public static class PawnMilkQueryExtensions
         if (consumer == null) return false;
         if (producer == null) return true;
         if (producer == consumer) return true;
-        var producerComp = producer.CompBodyFluidMilkable();
+        var producerComp = producer.Comp_BodyFluidMilkable();
         if (producerComp == null) return false;
         producerComp.EnsureAllowedLists();
         // 床边直吃等消费入口统一走 AccessGate 第1关（囚犯/奴隶绕开；有锁时持钥独占）

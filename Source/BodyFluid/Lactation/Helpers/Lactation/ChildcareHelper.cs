@@ -45,7 +45,7 @@ public static class ChildcareHelper
             reason = BreastfeedFailReason.MomNotEnoughMilk;
             return false;
         }
-        else if (mom.CompBodyFluidMilkable() is CompBodyFluidMilkable adultMilk && !adultMilk.HasSuckleSource())
+        else if (mom.Comp_BodyFluidMilkable() is Comp_BodyFluidMilkable adultMilk && !adultMilk.HasSuckleSource())
         {
             reason = BreastfeedFailReason.MomNotEnoughMilk;
             return false;
@@ -58,7 +58,7 @@ public static class ChildcareHelper
     {
         Hediff lactating = feeder?.LactatingHediff();
         HediffComp_Chargeable hediffComp_Chargeable = lactating?.TryGetComp<HediffComp_Chargeable>();
-        CompBodyFluidMilkable milkable = feeder?.CompBodyFluidMilkable();
+        Comp_BodyFluidMilkable milkable = feeder?.Comp_BodyFluidMilkable();
         ThingDef milkDef = feeder?.MilkDef();
         if (hediffComp_Chargeable == null || milkable == null || milkDef?.ingestible == null) return false;
         if (!baby.TryGetFoodOrEnergyNeed(out float wanted, out float maxLevel)) { return false; }
@@ -166,7 +166,7 @@ public static class ChildcareHelper
             if (!sessionStarted)
             {
                 sessionStarted = true;
-                LactationPhysiologyHelper.BeginSessionDrain(pawn.CompBodyFluidMilkable());
+                LactationPhysiologyHelper.BeginSessionDrain(pawn.Comp_BodyFluidMilkable());
             }
             if (pawn.Destroyed || baby.Destroyed || pawn.Dead || baby.Dead)
             {
@@ -211,7 +211,7 @@ public static class ChildcareHelper
     static void TryExclusiveNursingBond(Pawn mother, Pawn baby)
     {
         if (mother == null || baby == null || BodyFluidDefOf.BodyFluid_ExclusiveNursingBond == null) return;
-        var sucklers = mother.CompBodyFluidMilkable()?.allowedSucklers;
+        var sucklers = mother.Comp_BodyFluidMilkable()?.allowedSucklers;
         if (sucklers == null) return;
         int alive = 0;
         bool includesBaby = false;
@@ -231,7 +231,7 @@ public static class ChildcareHelper
     {
         return delegate
         {
-            var milkCompEarly = pawn.CompBodyFluidMilkable();
+            var milkCompEarly = pawn.Comp_BodyFluidMilkable();
             float amountFed = milkCompEarly.breastfedAmount * pawn.MilkAmount();
             // 成人吸奶碰到炎侧：疼痛+炎症；婴儿路径不记
             if ((isActiveSuckle || !baby.IsBabyForNursing())
@@ -273,7 +273,7 @@ public static class ChildcareHelper
                 SexperienceCompat.LearnFromMilking(pawn, 25f);
                 // 成人主动吸奶完成时才可能触发伴侣嫉妒（婴儿亲喂不算；判空与 IsAdult 在内部）
                 EcoSocialHelper.NotifyPartnerJealousy(baby, pawn);
-                var milkComp = pawn.CompBodyFluidMilkable();
+                var milkComp = pawn.Comp_BodyFluidMilkable();
                 // 与挤奶盖章同口径：优先用吸奶 Drain 写入的 lastSuckleMilkQuality（已含病对封顶）
                 if (BodyFluidSettings.enableMilkQuality)
                 {
@@ -340,7 +340,7 @@ public static class ChildcareHelper
         {
             return () => baby.needs?.food?.CurLevelPercentage ?? baby.needs.energy.CurLevelPercentage;
         }
-        return () => pawn.CompBodyFluidMilkable().breastfedAmount / (1f / pawn.MilkAmount());
+        return () => pawn.Comp_BodyFluidMilkable().breastfedAmount / (1f / pawn.MilkAmount());
     }
     internal static bool IsMomsFault(this BreastfeedFailReason? reason)
     {

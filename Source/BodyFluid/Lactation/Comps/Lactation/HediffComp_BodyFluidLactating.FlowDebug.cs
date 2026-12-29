@@ -26,7 +26,7 @@ public partial class HediffComp_BodyFluidLactating : HediffComp_Lactating
         if (Mathf.Approximately(v, Mathf.Floor(v))) return ((int)v).ToString();
         return v <= 10f ? v.ToString("F2").TrimEnd('0').TrimEnd('.') : v.ToString("F1");
     }
-    /// <summary>当前产奶流速（池单位/天）= 左池流速 + 右池流速；与 CompBodyFluidMilkable 一致。驱动为 0.5 × yieldMult(Severity)。</summary>
+    /// <summary>当前产奶流速（池单位/天）= 左池流速 + 右池流速；与 Comp_BodyFluidMilkable 一致。驱动为 0.5 × yieldMult(Severity)。</summary>
     internal float GetFlowPerDay()
     {
         var b = GetFlowPerDayBreakdown();
@@ -37,9 +37,9 @@ public partial class HediffComp_BodyFluidLactating : HediffComp_Lactating
     internal FlowBreakdown GetFlowPerDayBreakdown()
     {
         var r = new FlowBreakdown();
-        if (CompBodyFluidMilkable == null) return r;
-        float maxF = Mathf.Max(0.001f, CompBodyFluidMilkable.maxFullness);
-        float fullness = CompBodyFluidMilkable.Fullness;
+        if (Comp_BodyFluidMilkable == null) return r;
+        float maxF = Mathf.Max(0.001f, Comp_BodyFluidMilkable.maxFullness);
+        float fullness = Comp_BodyFluidMilkable.Fullness;
         float hungerFactor = Pawn != null ? PawnUtility.BodyResourceGrowthSpeed(Pawn) : 1f;
         // 只读查询：不调用 EnsureReserveInitialized，与 RemainingDays / FertilityRemainingRatio 口径一致
         if (!IsPermanentLactation && RemainingDays <= 0f) return r;
@@ -50,7 +50,7 @@ public partial class HediffComp_BodyFluidLactating : HediffComp_Lactating
         r.Setting = BodyFluidSettings.defaultFlowMultiplierForHumanlike;
         r.Menstruation = MenstruationCompat.GetFlowMultiplier(Pawn);
         r.Gonadz = GonadzCompat.GetEstrogenFlowMultiplier(Pawn);
-        var milkComp = CompBodyFluidMilkable;
+        var milkComp = Comp_BodyFluidMilkable;
         r.Environment = LactationPhysiologyHelper.GetEffectiveEnvironmentFlowMultiplier(Pawn, milkComp);
         float flowLeftMult = Pawn.GetMilkFlowMultiplierFromRJW_Left();
         float flowRightMult = Pawn.GetMilkFlowMultiplierFromRJW_Right();
@@ -75,7 +75,7 @@ public partial class HediffComp_BodyFluidLactating : HediffComp_Lactating
                 float conditionsE = Pawn.GetConditionsForSide(e.Key);
                 float stretch = e.Capacity * adaptMult * e.StretchCapFactor;
                 float fullE = milkComp.GetFullnessForKey(e.Key);
-                float pressureE = CompBodyFluidMilkable.SidePressureFactor(e.AutoStopWithoutOverflow, fullE, stretch);
+                float pressureE = Comp_BodyFluidMilkable.SidePressureFactor(e.AutoStopWithoutOverflow, fullE, stretch);
                 float letdownE = BodyFluidSettings.enableLetdownReflex ? GetLetdownReflexFlowMultiplier(e.Key) : 1f;
                 float weightSansConditions = e.FlowMultiplier * pressureE * letdownE * milkComp.GetSideWeaningFlowRatio(e.Key);
                 float contrib = conditionsE * weightSansConditions;
@@ -196,10 +196,10 @@ public partial class HediffComp_BodyFluidLactating : HediffComp_Lactating
             stringBuilder.AppendLine("yieldMult: " + BodyFluid.Data.LactationHormoneMath.YieldMult(parent?.Severity ?? 0f).ToString("F3"));
             stringBuilder.AppendLine("maintained: " + IsMaintained);
             stringBuilder.AppendLine("effectiveDrugFactor(E): " + GetEffectiveDrugFactor().ToString("F3"));
-            if (CompBodyFluidMilkable != null)
+            if (Comp_BodyFluidMilkable != null)
             {
-                stringBuilder.AppendLine("pool L: " + CompBodyFluidMilkable.LeftFullness.ToString("F3") + " R: " + CompBodyFluidMilkable.RightFullness.ToString("F3"));
-                stringBuilder.AppendLine("overflowAccumulator: " + CompBodyFluidMilkable.OverflowAccumulator.ToString("F3"));
+                stringBuilder.AppendLine("pool L: " + Comp_BodyFluidMilkable.LeftFullness.ToString("F3") + " R: " + Comp_BodyFluidMilkable.RightFullness.ToString("F3"));
+                stringBuilder.AppendLine("overflowAccumulator: " + Comp_BodyFluidMilkable.OverflowAccumulator.ToString("F3"));
             }
             if (Pawn?.RaceProps?.Humanlike == true)
             {

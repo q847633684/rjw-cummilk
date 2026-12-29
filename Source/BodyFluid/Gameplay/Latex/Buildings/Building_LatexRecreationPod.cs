@@ -144,7 +144,7 @@ public class Building_LatexRecreationPod : Building_LatexOccupantPod
     void HarvestExcessMilk(Pawn occ)
     {
         if (occ == null || !occ.IsLactating()) return;
-        CompBodyFluidMilkable milkComp = occ.CompBodyFluidMilkable();
+        Comp_BodyFluidMilkable milkComp = occ.Comp_BodyFluidMilkable();
         if (milkComp == null || milkComp.TotalPoolEquivalent() < 0.25f) return;
 
         ScratchKeys.Clear();

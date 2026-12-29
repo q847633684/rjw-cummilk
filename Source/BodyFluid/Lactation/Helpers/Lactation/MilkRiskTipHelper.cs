@@ -20,7 +20,7 @@ public static class MilkRiskTipHelper
 
     public const int LongFullTicksThreshold = 60000;
 
-    public static float GetLongFullProgress(CompBodyFluidMilkable comp)
+    public static float GetLongFullProgress(Comp_BodyFluidMilkable comp)
     {
         if (comp == null) return 0f;
         return Mathf.Clamp01(comp.TicksFullPool / (float)LongFullTicksThreshold);
@@ -30,10 +30,10 @@ public static class MilkRiskTipHelper
         pawn == null ? 0f : DubsBadHygieneCompat.GetHygieneRiskFactorForMastitis(pawn);
 
     public static bool HasBreastInjury(Pawn pawn) =>
-        CompBodyFluidMilkable.HasTorsoOrBreastInjury(pawn);
+        Comp_BodyFluidMilkable.HasTorsoOrBreastInjury(pawn);
 
     /// <summary>粗略「风险档」0～1，仅用于提示，不替代 MTB。</summary>
-    public static float EstimateRisk01(Pawn pawn, CompBodyFluidMilkable comp, HediffComp_BodyFluidLactating lact)
+    public static float EstimateRisk01(Pawn pawn, Comp_BodyFluidMilkable comp, HediffComp_BodyFluidLactating lact)
     {
         if (!BodyFluidSettings.allowMastitis || pawn == null || !pawn.IsLactating()) return 0f;
         float r = 0f;
@@ -81,7 +81,7 @@ public static class MilkRiskTipHelper
     {
         if (pawn == null || !BodyFluidSettings.allowMastitis || !pawn.IsLactating())
             return null;
-        var comp = pawn.CompBodyFluidMilkable();
+        var comp = pawn.Comp_BodyFluidMilkable();
         var lact = pawn.LactatingHediffComp();
         bool hasMastitis = pawn.health?.hediffSet?.HasHediff(BodyFluidDefOf.BodyFluid_Mastitis) == true;
         float longProg = GetLongFullProgress(comp);
@@ -157,7 +157,7 @@ public static class MilkRiskTipHelper
     }
 
     /// <summary>炎侧短标签：左 / 右 / 左·右(2)…</summary>
-    public static string FormatInflamedSides(CompBodyFluidMilkable comp)
+    public static string FormatInflamedSides(Comp_BodyFluidMilkable comp)
     {
         if (comp?.MastitisInflamedSides == null || comp.MastitisInflamedSides.Count == 0) return null;
         var parts = new List<string>();
@@ -190,7 +190,7 @@ public static class MilkRiskTipHelper
 
     public static string BuildAlertLine(Pawn p)
     {
-        var comp = p.CompBodyFluidMilkable();
+        var comp = p.Comp_BodyFluidMilkable();
         float maxF = Mathf.Max(0.01f, comp?.maxFullness ?? 1f);
         float ratio = (comp?.Fullness ?? 0f) / maxF;
         float risk = EstimateRisk01(p, comp, p.LactatingHediffComp());

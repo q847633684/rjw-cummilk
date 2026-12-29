@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <DrugDurationMultiplier.label>催乳药效时长倍率</DrugDurationMultiplier.label>
+  <BodyFluid_DrugDurationMultiplier.label>催乳药效时长倍率</BodyFluid_DrugDurationMultiplier.label>
 </LanguageData>

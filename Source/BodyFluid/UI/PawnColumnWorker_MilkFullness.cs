@@ -46,7 +46,7 @@ public class PawnColumnWorker_MilkFullness : PawnColumnWorker_Text
     public override void DoCell(Rect rect, Pawn pawn, PawnTable table)
     {
         Rect cell = new(rect.x, rect.y, rect.width, Mathf.Min(rect.height, 30f));
-        var comp = pawn?.CompBodyFluidMilkable();
+        var comp = pawn?.Comp_BodyFluidMilkable();
         if (comp != null && pawn.IsLactating())
         {
             bool inflamed = comp.MastitisInflamedSides != null && comp.MastitisInflamedSides.Count > 0;
@@ -86,7 +86,7 @@ public class PawnColumnWorker_MilkFullness : PawnColumnWorker_Text
     static float SortValue(Pawn pawn)
     {
         if (pawn == null || !pawn.IsLactating()) return -1f;
-        var comp = pawn.CompBodyFluidMilkable();
+        var comp = pawn.Comp_BodyFluidMilkable();
         if (comp == null) return -1f;
         float maxF = Mathf.Max(0.01f, comp.maxFullness);
         return comp.Fullness / maxF;
@@ -95,7 +95,7 @@ public class PawnColumnWorker_MilkFullness : PawnColumnWorker_Text
     protected override string GetTip(Pawn pawn)
     {
         if (pawn == null || !pawn.IsLactating()) return null;
-        var comp = pawn.CompBodyFluidMilkable();
+        var comp = pawn.Comp_BodyFluidMilkable();
         if (comp == null) return null;
         pawn.GetBreastPoolEntries(ColumnPoolScratch);
         var entries = ColumnPoolScratch;

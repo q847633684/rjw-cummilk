@@ -17,7 +17,7 @@ public class MentalBreakWorker_UncontrolledVent : MentalBreakWorker
         if (!LactationSocialHelper.Enabled) return false;
         if (!base.BreakCanOccur(pawn)) return false;
         if (pawn?.RaceProps?.Humanlike != true || !pawn.IsAdult() || !pawn.IsLactating()) return false;
-        var milk = pawn.CompBodyFluidMilkable();
+        var milk = pawn.Comp_BodyFluidMilkable();
         if (milk == null) return false;
         float fill = milk.Fullness / UnityEngine.Mathf.Max(0.01f, milk.maxFullness);
         bool livestock = BodyFluidDefOf.BodyFluid_TreatedAsMilkLivestock?.Worker?.CurrentState(pawn).Active == true;

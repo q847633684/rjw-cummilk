@@ -15,14 +15,14 @@ public static class MilkPermissionExtensions
     /// <summary>纯意愿门：只读 allowSelfHand，不看锁具/嘴封。</summary>
     public static bool WantsSelfHand(this Pawn pawn)
     {
-        MilkSettings milkSettings = pawn.CompBodyFluidMilkable()?.MilkSettings;
+        MilkSettings milkSettings = pawn.Comp_BodyFluidMilkable()?.MilkSettings;
         return milkSettings != null && milkSettings.allowSelfHand;
     }
 
     /// <summary>纯意愿门：只读 allowSelfMachine，不看锁具/嘴封。</summary>
     public static bool WantsSelfMachine(this Pawn pawn)
     {
-        MilkSettings milkSettings = pawn.CompBodyFluidMilkable()?.MilkSettings;
+        MilkSettings milkSettings = pawn.Comp_BodyFluidMilkable()?.MilkSettings;
         return milkSettings != null && milkSettings.allowSelfMachine;
     }
 
@@ -80,7 +80,7 @@ public static class MilkPermissionExtensions
     /// <summary>他人可否嘴吸/哺乳（仅吸奶名单事实）。意愿三关请走 AccessGate.Can(Suckle)。</summary>
     public static bool IsAllowedSuckler(Pawn producer, Pawn doer)
     {
-        var comp = producer?.CompBodyFluidMilkable();
+        var comp = producer?.Comp_BodyFluidMilkable();
         if (comp == null) return false;
         if (comp.allowedSucklers == null) return false;
         return comp.allowedSucklers.Count > 0 && comp.allowedSucklers.Contains(doer);
@@ -89,7 +89,7 @@ public static class MilkPermissionExtensions
     /// <summary>手挤名单事实。意愿三关请走 AccessGate.Can(HandMilk)。</summary>
     public static bool IsAllowedHandMilker(Pawn producer, Pawn doer)
     {
-        var comp = producer?.CompBodyFluidMilkable();
+        var comp = producer?.Comp_BodyFluidMilkable();
         if (comp == null) return false;
         return comp.allowedHandMilkers != null && comp.allowedHandMilkers.Contains(doer);
     }
@@ -97,7 +97,7 @@ public static class MilkPermissionExtensions
     /// <summary>机挤名单事实。意愿三关请走 AccessGate.Can(MachineMilk)。</summary>
     public static bool IsAllowedMachineMilker(Pawn producer, Pawn doer)
     {
-        var comp = producer?.CompBodyFluidMilkable();
+        var comp = producer?.Comp_BodyFluidMilkable();
         if (comp == null) return false;
         return comp.allowedMachineMilkers != null && comp.allowedMachineMilkers.Contains(doer);
     }
@@ -110,7 +110,7 @@ public static class MilkPermissionExtensions
     {
         if (!pawn.AllowedToBreastFeed(baby)) { return false; }
         // RISK-03：Comp 可能不存在，判空。
-        if (baby.CompBodyFluidMilkable()?.AllowedToBeAutoFedBy(pawn) != true) { return false; }
+        if (baby.Comp_BodyFluidMilkable()?.AllowedToBeAutoFedBy(pawn) != true) { return false; }
         return true;
     }
 

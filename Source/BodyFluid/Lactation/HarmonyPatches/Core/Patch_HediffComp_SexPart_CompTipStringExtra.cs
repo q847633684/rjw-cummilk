@@ -19,7 +19,7 @@ namespace BodyFluid.Lactation;
 
 /// <summary>在 RJW 乳房行悬停（HediffComp_SexPart.CompTipStringExtra）后追加奶池块，保证「人类乳房」等 RJW 乳房 hediff 悬停时一定显示储量/流速。</summary>
 [HarmonyPatch(typeof(HediffComp_SexPart), "get_CompTipStringExtra")]
-public static class HediffComp_SexPart_CompTipStringExtra_Patch
+public static class Patch_HediffComp_SexPart_CompTipStringExtra
 {
     [HarmonyPostfix]
     public static void Postfix(HediffComp_SexPart __instance, ref string __result)
@@ -31,7 +31,7 @@ public static class HediffComp_SexPart_CompTipStringExtra_Patch
         try
         {
             Pawn pawn = parent.pawn;
-            if (pawn.CompBodyFluidMilkable() == null || !pawn.IsLactating()) return;
+            if (pawn.Comp_BodyFluidMilkable() == null || !pawn.IsLactating()) return;
             string poolKey = pawn.GetPoolKeyForBreastHediff(parent);
             if (string.IsNullOrEmpty(poolKey)) return;
             var entries = pawn.GetPoolEntriesForBreastHediff(parent);

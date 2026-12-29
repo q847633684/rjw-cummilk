@@ -76,7 +76,7 @@ public class WorkGiver_RefuelLivingLatexTube : WorkGiver_Scanner
             if (!pawn.CanReach(item, PathEndMode.ClosestTouch, Danger.Some)) continue;
 
             float d = item.Position.DistanceToSquared(tube.Position) - BodyFluid.Fluids.CatheterLinkUtility.WorkSiteBias(pawn, item.Position);
-            Pawn prod = item.TryGetComp<CompShowProducer>()?.producer;
+            Pawn prod = item.TryGetComp<Comp_ShowProducer>()?.producer;
             bool isPriority = neededDamagedProducers != null && prod != null && neededDamagedProducers.Contains(prod);
             if (isPriority)
             {
@@ -109,7 +109,7 @@ public class WorkGiver_RefuelLivingLatexTube : WorkGiver_Scanner
                 Apparel ap = worn[j];
                 if (ap?.def?.useHitPoints != true || ap.HitPoints >= ap.MaxHitPoints) continue;
                 if (ap.TryGetComp<Comp_LivingLatexSuit>() == null) continue;
-                Pawn prod = ap.TryGetComp<CompShowProducer>()?.producer;
+                Pawn prod = ap.TryGetComp<Comp_ShowProducer>()?.producer;
                 if (prod != null) set.Add(prod);
             }
         }

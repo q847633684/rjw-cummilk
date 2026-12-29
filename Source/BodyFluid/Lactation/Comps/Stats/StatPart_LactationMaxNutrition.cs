@@ -14,7 +14,7 @@ public class StatPart_LactationMaxNutrition : StatPart
     public override void TransformValue(StatRequest req, ref float val)
     {
         if (req.Thing is not Pawn pawn) return;
-        float bonus = pawn.CompBodyFluidMilkable()?.LactationFoodMaxBonus ?? 0f;
+        float bonus = pawn.Comp_BodyFluidMilkable()?.LactationFoodMaxBonus ?? 0f;
         if (bonus > 1E-4f)
             val += bonus;
     }
@@ -22,7 +22,7 @@ public class StatPart_LactationMaxNutrition : StatPart
     public override string ExplanationPart(StatRequest req)
     {
         if (req.Thing is not Pawn pawn) return null;
-        float bonus = pawn.CompBodyFluidMilkable()?.LactationFoodMaxBonus ?? 0f;
+        float bonus = pawn.Comp_BodyFluidMilkable()?.LactationFoodMaxBonus ?? 0f;
         if (bonus <= 1E-4f) return null;
         return "BodyFluid.StatPartLactationMaxNutrition".Translate() + ": +"
             + bonus.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute);

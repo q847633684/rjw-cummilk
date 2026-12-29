@@ -640,11 +640,11 @@
     <BodyFluid.WeirdMilkPressureLetterLabel>Uncanny milk pressure</BodyFluid.WeirdMilkPressureLetterLabel>
     <BodyFluid.WeirdMilkPressureLetterText>{PAWN_nameDef} developed an uncanny pressure after prolonged engorgement with untreated mastitis.</BodyFluid.WeirdMilkPressureLetterText>
     <BodyFluid.AlertNearOverflowLine>{0}: fullness {1}, risk {2}</BodyFluid.AlertNearOverflowLine>
-    <MilkFullness>Milk fullness</MilkFullness>
-    <SomeonesRoom>{PAWN_labelShort}'s {1}</SomeonesRoom>
-    <Fluid_Multiplier_Zero>Fluid multiplier is zero</Fluid_Multiplier_Zero>
+    <BodyFluid.MilkFullness>Milk fullness</BodyFluid.MilkFullness>
+    <BodyFluid.PossessiveItem>{PAWN_labelShort}'s {1}</BodyFluid.PossessiveItem>
+    <BodyFluid.FluidMultiplierZero>Fluid multiplier is zero</BodyFluid.FluidMultiplierZero>
     <!-- Keyed fallback when HediffDef.description empty (DefInjected usually supplies it) -->
-    <LactatingStoppedBecauseHungry>Stopped producing milk due to malnutrition.</LactatingStoppedBecauseHungry>
+    <BodyFluid.LactatingStoppedBecauseHungry>Stopped producing milk due to malnutrition.</BodyFluid.LactatingStoppedBecauseHungry>
     <!-- Chinese kinship labels (values stay Chinese; used when Simplified/Traditional active or force setting on) -->
     <BodyFluid.ForceChineseKinshipLabels>Force Chinese kinship labels</BodyFluid.ForceChineseKinshipLabels>
     <BodyFluid.ForceChineseKinshipLabelsDesc>When on, social-card kinship uses refined Chinese terms even if the game language is not Chinese. Simplified/Traditional Chinese always enable this automatically.</BodyFluid.ForceChineseKinshipLabelsDesc>

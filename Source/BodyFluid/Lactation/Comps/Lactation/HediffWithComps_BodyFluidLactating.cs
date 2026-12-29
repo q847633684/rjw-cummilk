@@ -34,7 +34,7 @@ public partial class HediffWithComps_BodyFluidLactating : HediffWithComps
                 // 与 GetCurStage 同口径：不可挤奶类人走 vanilla 档
                 if (pawn == null || (!pawn.IsMilkable() && pawn.RaceProps.Humanlike))
                     return 0;
-                var comp = pawn.CompBodyFluidMilkable();
+                var comp = pawn.Comp_BodyFluidMilkable();
                 int raw = GetStageIndex(this.Severity, (comp?.Fullness ?? 0f) >= Mathf.Max(0.01f, comp?.maxFullness ?? 1f));
                 // 信息卡/原版会用 CurStageIndex 访问 def.stages[index]，必须落在 [0, def.stages.Count-1]，否则闪退
                 if (def.stages == null || def.stages.Count == 0)
@@ -97,7 +97,7 @@ public partial class HediffWithComps_BodyFluidLactating : HediffWithComps
     {
         if (drainedKeys == null) return;
         var comp = LactatingComp;
-        var milk = pawn?.CompBodyFluidMilkable();
+        var milk = pawn?.Comp_BodyFluidMilkable();
         var drainedSet = new HashSet<string>();
         foreach (string key in drainedKeys)
         {

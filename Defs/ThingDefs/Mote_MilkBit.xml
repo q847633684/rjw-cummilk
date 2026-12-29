@@ -1,6 +1,6 @@
 <Defs>
     <ThingDef ParentName="FoodBitBase">
-        <defName>Mote_MilkBit</defName>
+        <defName>BodyFluid_Mote_MilkBit</defName>
         <graphicData>
             <texPath>Things/Mote/MilkBit</texPath>
             <shaderType>Mote</shaderType>

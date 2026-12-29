@@ -640,11 +640,11 @@
     <BodyFluid.WeirdMilkPressureLetterLabel>诡秘乳压</BodyFluid.WeirdMilkPressureLetterLabel>
     <BodyFluid.WeirdMilkPressureLetterText>{PAWN_nameDef} 因长期胀满且未治乳腺炎，出现了诡异的压迫感。</BodyFluid.WeirdMilkPressureLetterText>
     <BodyFluid.AlertNearOverflowLine>{0}：满度 {1}，风险 {2}</BodyFluid.AlertNearOverflowLine>
-    <MilkFullness>奶量</MilkFullness>
-    <SomeonesRoom>{PAWN_labelShort} 的 {1}</SomeonesRoom>
-    <Fluid_Multiplier_Zero>流体倍率为零</Fluid_Multiplier_Zero>
+    <BodyFluid.MilkFullness>奶量</BodyFluid.MilkFullness>
+    <BodyFluid.PossessiveItem>{PAWN_labelShort} 的 {1}</BodyFluid.PossessiveItem>
+    <BodyFluid.FluidMultiplierZero>流体倍率为零</BodyFluid.FluidMultiplierZero>
     <!-- HediffDef.description 为空时的 Keyed 兜底（通常由 DefInjected 提供） -->
-    <LactatingStoppedBecauseHungry>饥饿，暂停产奶。</LactatingStoppedBecauseHungry>
+    <BodyFluid.LactatingStoppedBecauseHungry>饥饿，暂停产奶。</BodyFluid.LactatingStoppedBecauseHungry>
     <!-- 中式精细家庭称谓 -->
     <BodyFluid.ForceChineseKinshipLabels>强制启用中式家庭称谓</BodyFluid.ForceChineseKinshipLabels>
     <BodyFluid.ForceChineseKinshipLabelsDesc>开启后，即使游戏语言不是中文，社交卡亲属称谓也使用精细中文称呼。简体/繁体中文下会自动启用，无需勾选。</BodyFluid.ForceChineseKinshipLabelsDesc>

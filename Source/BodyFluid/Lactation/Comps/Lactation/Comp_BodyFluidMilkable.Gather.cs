@@ -15,7 +15,7 @@ using BodyFluid.Gear;
 
 namespace BodyFluid.Lactation;
 
-public partial class CompBodyFluidMilkable : CompMilkable
+public partial class Comp_BodyFluidMilkable : CompMilkable
 {
     const float MissingNippleManualReliefScale = 0.25f;
     static readonly List<BreastPoolEntry> GatherYieldPoolScratch = new(8);
@@ -943,7 +943,7 @@ public partial class CompBodyFluidMilkable : CompMilkable
             int stack = Mathf.Clamp(num, 1, outDef.stackLimit);
             num -= stack;
             Thing thing = ThingMaker.MakeThing(outDef);
-            if (thing.TryGetComp<CompShowProducer>() is CompShowProducer show)
+            if (thing.TryGetComp<Comp_ShowProducer>() is Comp_ShowProducer show)
             {
                 if (Pawn.RaceProps.Humanlike)
                 {
@@ -955,7 +955,7 @@ public partial class CompBodyFluidMilkable : CompMilkable
                 if (hindmilkRatio >= 0f)
                     show.hindmilkRatio = hindmilkRatio;
                 LactationPhysiologyHelper.ApplyColostrumStamp(show, this);
-                var fo = CompShowProducer.FlavorFromDef(outDef);
+                var fo = Comp_ShowProducer.FlavorFromDef(outDef);
                 if (fo != MilkFlavorOrigin.None)
                     show.ApplyFlavorStamp(fo);
             }

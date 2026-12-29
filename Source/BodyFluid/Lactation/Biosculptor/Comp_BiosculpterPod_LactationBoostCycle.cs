@@ -38,7 +38,7 @@ public class Comp_BiosculpterPod_LactationBoostCycle : CompBiosculpterPod_Cycle
             occupant.health.GetOrAddHediff(HediffDefOf.Lactating, occupant.GetBreastOrChestPart());
         var comp = occupant.LactatingHediffComp();
         comp?.AddLactationBias(Props.lactationBias);
-        occupant.CompBodyFluidMilkable()?.AddCapacityAdaptation(Props.capacityAdaptation);
+        occupant.Comp_BodyFluidMilkable()?.AddCapacityAdaptation(Props.capacityAdaptation);
         if (occupant.needs?.mood?.thoughts?.memories != null)
         {
             var thought = BoostedThought;

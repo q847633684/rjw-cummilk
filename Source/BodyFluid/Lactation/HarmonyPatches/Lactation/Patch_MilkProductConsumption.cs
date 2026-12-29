@@ -32,7 +32,7 @@ public static class JobDriver_Ingest_MilkProductCheck
             harmony.Patch(ingest, postfix: new HarmonyMethod(typeof(JobDriver_Ingest_MilkProductCheck), nameof(TryMakePreToilReservations_Postfix)));
 
         // 1.7：WillEat(this Pawn p, Thing food, Pawn getter, bool careIfNotAcceptableForTitle, bool allowVenerated)
-        // 只挂 Thing 重载（ThingDef 无 CompShowProducer）；瓶喂/AI 寻食都走这里
+        // 只挂 Thing 重载（ThingDef 无 Comp_ShowProducer）；瓶喂/AI 寻食都走这里
         var willEatThing = AccessTools.Method(typeof(FoodUtility), nameof(FoodUtility.WillEat),
             new[] { typeof(Pawn), typeof(Thing), typeof(Pawn), typeof(bool), typeof(bool) });
         if (willEatThing == null)

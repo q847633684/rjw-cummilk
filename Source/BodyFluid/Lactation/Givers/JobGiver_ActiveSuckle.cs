@@ -58,7 +58,7 @@ public class JobGiver_ActiveSuckle : JobGiver_GetFood
                 if (!IsPartnerInEstrus(colonyPawn)) continue;
             }
 
-            float fullness = colonyPawn.CompBodyFluidMilkable()?.TotalPoolEquivalent()
+            float fullness = colonyPawn.Comp_BodyFluidMilkable()?.TotalPoolEquivalent()
                 ?? colonyPawn.LactatingHediffComp()?.Charge ?? 0f;
             bool hungryBabyOnList = HasHungryBabySuckler(colonyPawn);
             float minNeed = hungryBabyOnList ? MinFullnessWhenHungryBaby : MinFullness;
@@ -106,7 +106,7 @@ public class JobGiver_ActiveSuckle : JobGiver_GetFood
         if (partner == null || partner.Map != pawn.Map) return false;
         if (!partner.AllowedToAutoBreastFeed(pawn)) return false;
         if (!IsPartnerInEstrus(partner)) return false;
-        float fullness = partner.CompBodyFluidMilkable()?.TotalPoolEquivalent() ?? 0f;
+        float fullness = partner.Comp_BodyFluidMilkable()?.TotalPoolEquivalent() ?? 0f;
         bool hungryBaby = HasHungryBabySuckler(partner);
         return fullness >= (hungryBaby ? MinFullnessWhenHungryBaby : MinFullness);
     }
@@ -115,8 +115,8 @@ public class JobGiver_ActiveSuckle : JobGiver_GetFood
     static bool IsPartnerInEstrus(Pawn p)
     {
         if (p == null) return false;
-        float fill = p.CompBodyFluidMilkable()?.TotalPoolEquivalent() ?? 0f;
-        float max = p.CompBodyFluidMilkable()?.maxFullness ?? 1f;
+        float fill = p.Comp_BodyFluidMilkable()?.TotalPoolEquivalent() ?? 0f;
+        float max = p.Comp_BodyFluidMilkable()?.maxFullness ?? 1f;
         return fill >= max * 0.35f;
     }
 
@@ -161,7 +161,7 @@ public class JobGiver_ActiveSuckle : JobGiver_GetFood
 
     public static bool HasHungryBabySuckler(Pawn mom)
     {
-        var sucklers = mom.CompBodyFluidMilkable()?.allowedSucklers;
+        var sucklers = mom.Comp_BodyFluidMilkable()?.allowedSucklers;
         if (sucklers == null) return false;
         for (int i = 0; i < sucklers.Count; i++)
         {

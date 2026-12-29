@@ -532,7 +532,7 @@ public static class MenstruationCompat
     public static bool MilkFullness_Prefix(Pawn pawn, ref float __result)
     {
         if (!BodyFluidSettings.enableMenstruationFluidsBridge || pawn == null) return true;
-        var milk = pawn.CompBodyFluidMilkable();
+        var milk = pawn.Comp_BodyFluidMilkable();
         if (milk == null || !pawn.IsLactating()) return true;
         __result = milk.GetCombinedFill01();
         return false;

@@ -18,7 +18,7 @@ public static class LactatingAddedNutrition
     {
         if (lact?.Pawn == null) return 0f;
         // 乳池唯一主库角色：关闭原版常驻扣粮，杜绝双扣与对冲。
-        if (lact.Pawn.IsMilkable() && lact.Pawn.CompBodyFluidMilkable() is { UseVanillaAnimalTrack: false })
+        if (lact.Pawn.IsMilkable() && lact.Pawn.Comp_BodyFluidMilkable() is { UseVanillaAnimalTrack: false })
             return 0f;
         float basis = FoodEnergyHelper.LactationExtraNutritionBasisFactor();
         if (basis <= DualMilkStoreMath.Epsilon) return 0f;

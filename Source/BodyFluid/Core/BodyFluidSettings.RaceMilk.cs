@@ -21,7 +21,7 @@ internal partial class BodyFluidSettings : ModSettings
         {
             foreach (Pawn p in PawnsFinder.AllMaps)
             {
-                if (p?.CompBodyFluidMilkable() is CompBodyFluidMilkable comp)
+                if (p?.Comp_BodyFluidMilkable() is Comp_BodyFluidMilkable comp)
                     comp.EnsureAllowedLists();
             }
         }

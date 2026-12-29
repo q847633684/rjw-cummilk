@@ -54,7 +54,7 @@ public static class IdeoCompat
         float ratio = fullnessRatioBeforeDrain;
         if (ratio < 0f)
         {
-            var comp = producer.CompBodyFluidMilkable();
+            var comp = producer.Comp_BodyFluidMilkable();
             float maxF = UnityEngine.Mathf.Max(0.01f, comp?.maxFullness ?? 1f);
             ratio = (comp?.Fullness ?? 0f) / maxF;
         }
@@ -209,7 +209,7 @@ public static class IdeoCompat
     {
         if (!ModsConfig.IdeologyActive || consumer == null || product?.def == null) return;
         if (!IsHumanMilkish(product)) return;
-        var show = product.TryGetComp<BodyFluid.Gear.CompShowProducer>();
+        var show = product.TryGetComp<BodyFluid.Gear.Comp_ShowProducer>();
         if (show == null || show.mixedProducer || show.producer == null) return;
         NotifyMilkProvided(consumer, show.producer);
     }

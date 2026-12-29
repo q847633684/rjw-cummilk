@@ -112,7 +112,7 @@ public class Building_LatexPool : Building, IProducerFluidTank
             return false;
         Comp_LivingLatexFluid fluid = thing.TryGetComp<Comp_LivingLatexFluid>();
         if (fluid == null) return false;
-        Pawn producer = thing.TryGetComp<CompShowProducer>()?.producer;
+        Pawn producer = thing.TryGetComp<Comp_ShowProducer>()?.producer;
         if (producer == null) return false;
 
         if (storedAmount > 0.01f)
@@ -135,7 +135,7 @@ public class Building_LatexPool : Building, IProducerFluidTank
         else
         {
             Comp_LivingLatexFluid fluid = thing.TryGetComp<Comp_LivingLatexFluid>();
-            CompShowProducer show = thing.TryGetComp<CompShowProducer>();
+            Comp_ShowProducer show = thing.TryGetComp<Comp_ShowProducer>();
             float perUnit = Comp_LivingLatexFluid.EssencePerUnit(fluid.lineage);
             if (storedAmount <= 0.01f)
             {

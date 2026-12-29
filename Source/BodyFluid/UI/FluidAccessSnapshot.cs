@@ -34,7 +34,7 @@ public sealed class FluidAccessSnapshot
     public Pawn MutualPartner;
     public string MutualPartnerLabel;
 
-    public static FluidAccessSnapshot Build(Pawn pawn, CompBodyFluidMilkable comp)
+    public static FluidAccessSnapshot Build(Pawn pawn, Comp_BodyFluidMilkable comp)
     {
         var s = new FluidAccessSnapshot();
         PawnColumnWorker_ProducerRestrictions.TryGetProducerFlags(pawn, out _, out bool hasCum);
@@ -49,7 +49,7 @@ public sealed class FluidAccessSnapshot
                 Apparel ap = pawn.apparel.WornApparel[i];
                 if (ap == null) continue;
                 var lockComp = ap.TryGetComp<Comp_LockableApparel>();
-                var showProd = ap.TryGetComp<CompShowProducer>();
+                var showProd = ap.TryGetComp<Comp_ShowProducer>();
                 if (lockComp != null || showProd != null || ap.TryGetComp<Comp_NanoBodysuit>() != null)
                 {
                     if (lockComp != null)

@@ -180,7 +180,7 @@ public static class LactationSocialHelper
         if (partner == lactating || partner.Map != lactating.Map) return false;
         if (!partner.IsIdleOrRecreating()) return false;
         if (!LovePartnerRelationUtility.LovePartnerRelationExists(partner, lactating)) return false;
-        var milk = lactating.CompBodyFluidMilkable();
+        var milk = lactating.Comp_BodyFluidMilkable();
         if (milk == null) return false;
         int now = Find.TickManager.TicksGame;
         if (milk.lastSocialComfortTick >= 0 && now - milk.lastSocialComfortTick < ComfortCooldownTicks)
@@ -200,7 +200,7 @@ public static class LactationSocialHelper
         if (lactating == partner || lactating.Map != partner.Map) return false;
         if (!lactating.IsIdleOrRecreating() || !lactating.IsLactating()) return false;
         if (!LovePartnerRelationUtility.LovePartnerRelationExists(lactating, partner)) return false;
-        var milk = lactating.CompBodyFluidMilkable();
+        var milk = lactating.Comp_BodyFluidMilkable();
         if (milk == null) return false;
         int now = Find.TickManager.TicksGame;
         if (milk.lastSocialComfortTick >= 0 && now - milk.lastSocialComfortTick < ComfortCooldownTicks)
@@ -225,7 +225,7 @@ public static class LactationSocialHelper
         Pawn lactating = actor.IsLactating() ? actor : (target.IsLactating() ? target : null);
         if (lactating == null) return;
         Pawn other = lactating == actor ? target : actor;
-        var milk = lactating.CompBodyFluidMilkable();
+        var milk = lactating.Comp_BodyFluidMilkable();
         if (milk != null)
         {
             milk.lastSocialComfortTick = Find.TickManager.TicksGame;
@@ -257,7 +257,7 @@ public static class LactationSocialHelper
         if (!LovePartnerRelationUtility.LovePartnerRelationExists(helper, lactating)) return false;
         if (!lactating.IsLactating() || lactating.Downed || lactating.Drafted) return false;
         if (IsRefusingMilking(lactating)) return false;
-        var milk = lactating.CompBodyFluidMilkable();
+        var milk = lactating.Comp_BodyFluidMilkable();
         if (milk == null) return false;
         int now = Find.TickManager.TicksGame;
         if (milk.lastPartnerEmptyAssistTick >= 0 && now - milk.lastPartnerEmptyAssistTick < PartnerEmptyAssistCooldownTicks)
@@ -277,7 +277,7 @@ public static class LactationSocialHelper
         if (!LovePartnerRelationUtility.LovePartnerRelationExists(helper, lactating)) return;
         if (!lactating.IsLactating()) return;
         if (!CanOfferPartnerEmptyAssist(helper, lactating)) return;
-        var milk = lactating.CompBodyFluidMilkable();
+        var milk = lactating.Comp_BodyFluidMilkable();
         if (milk == null) return;
 
         float max = Mathf.Max(0.01f, milk.maxFullness);
@@ -434,7 +434,7 @@ public static class LactationSocialHelper
 
     static bool IsKinOrFriendly(Pawn bioMom, Pawn candidate, Pawn baby)
     {
-        if (candidate.CompBodyFluidMilkable()?.allowedSucklers?.Contains(baby) == true) return true;
+        if (candidate.Comp_BodyFluidMilkable()?.allowedSucklers?.Contains(baby) == true) return true;
         if (bioMom?.relations == null) return false;
         if (bioMom.relations.OpinionOf(candidate) >= -10) return true;
         return bioMom.relations.DirectRelationExists(PawnRelationDefOf.Sibling, candidate)
@@ -468,7 +468,7 @@ public static class LactationSocialHelper
         for (int i = 0; i < peers.Count; i++)
         {
             TryGain(peers[i], BodyFluidDefOf.BodyFluid_MomTeaChat);
-            var milk = peers[i].CompBodyFluidMilkable();
+            var milk = peers[i].Comp_BodyFluidMilkable();
             if (milk != null)
                 milk.combatStress = Mathf.Max(0f, milk.combatStress - 0.04f);
         }
@@ -477,7 +477,7 @@ public static class LactationSocialHelper
     public static bool NeedsBreastCare(Pawn subject)
     {
         if (!Enabled || subject == null || !subject.IsLactating()) return false;
-        var milk = subject.CompBodyFluidMilkable();
+        var milk = subject.Comp_BodyFluidMilkable();
         if (milk == null) return false;
         int now = Find.TickManager.TicksGame;
         if (milk.lastBreastCareTick >= 0 && now - milk.lastBreastCareTick < BreastCareCooldownTicks)
@@ -510,7 +510,7 @@ public static class LactationSocialHelper
     public static void BreastCareFinish(Pawn caregiver, Pawn subject)
     {
         if (!Enabled || subject == null) return;
-        var milk = subject.CompBodyFluidMilkable();
+        var milk = subject.Comp_BodyFluidMilkable();
         var careKeys = ResolveCareTargetSides(milk);
         bool hitInflamed = false;
         bool hitFull = careKeys.Count > 0;
@@ -580,7 +580,7 @@ public static class LactationSocialHelper
     }
 
     /// <summary>护理目标侧：炎侧优先，否则最满一侧（可多对各取最满）。</summary>
-    public static List<string> ResolveCareTargetSides(CompBodyFluidMilkable milk)
+    public static List<string> ResolveCareTargetSides(Comp_BodyFluidMilkable milk)
     {
         var result = new List<string>(2);
         Pawn milkPawn = milk?.parent as Pawn;
@@ -616,7 +616,7 @@ public static class LactationSocialHelper
         return result;
     }
 
-    static bool MilkCareTargetsBoundMastitis(CompBodyFluidMilkable milk, Hediff mastitis)
+    static bool MilkCareTargetsBoundMastitis(Comp_BodyFluidMilkable milk, Hediff mastitis)
     {
         if (milk?.MastitisInflamedSides == null || milk.MastitisInflamedSides.Count == 0)
             return true;
@@ -677,7 +677,7 @@ public static class LactationSocialHelper
     public static void RecordNursingBond(Pawn feeder, Pawn baby)
     {
         if (!Enabled || feeder == null || baby == null) return;
-        var milk = feeder.CompBodyFluidMilkable();
+        var milk = feeder.Comp_BodyFluidMilkable();
         if (milk == null) return;
         var gc = BodyFluid.Lactation.GameComponent_MilkFlavorMemory.Get();
         if (gc == null) return;
@@ -762,7 +762,7 @@ public static class LactationSocialHelper
         {
             bool authorized = action == FluidEthicsAction.DirectSuckle
                 ? MilkPermissionExtensions.IsAllowedSuckler(producer, other)
-                : producer.CompBodyFluidMilkable()?.allowedConsumers?.Contains(other) == true;
+                : producer.Comp_BodyFluidMilkable()?.allowedConsumers?.Contains(other) == true;
             if (authorized)
             {
                 if (isMilk && !IdeoCompat.HasPrecept(other, "BodyFluid_Milking_Taboo"))
@@ -779,7 +779,7 @@ public static class LactationSocialHelper
         {
             bool authorized = action == FluidEthicsAction.DirectSuckle
                 ? MilkPermissionExtensions.IsAllowedSuckler(producer, other)
-                : producer.CompBodyFluidMilkable()?.allowedConsumers?.Contains(other) == true;
+                : producer.Comp_BodyFluidMilkable()?.allowedConsumers?.Contains(other) == true;
             if (authorized) return false;
             ApplyEthicsWithTraitInversion(producer, other, strong);
             ApplyEthicsWithTraitInversion(other, producer, strong);
@@ -915,7 +915,7 @@ public static class LactationSocialHelper
     public static void NotifyInflamedSideContact(Pawn subject, ICollection<string> drainedKeys)
     {
         if (subject?.health == null || drainedKeys == null || drainedKeys.Count == 0) return;
-        var milk = subject.CompBodyFluidMilkable();
+        var milk = subject.Comp_BodyFluidMilkable();
         if (milk?.MastitisInflamedSides == null || milk.MastitisInflamedSides.Count == 0) return;
         bool hit = false;
         foreach (string key in drainedKeys)

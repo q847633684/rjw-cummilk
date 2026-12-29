@@ -33,7 +33,7 @@ public partial class Window_ProducerRestrictions : Window
 
     Pawn producer;
     Pawn actor;
-    CompBodyFluidMilkable comp;
+    Comp_BodyFluidMilkable comp;
     readonly QuickSearchWidget searchWidget = new();
     readonly List<string> filterChipLabels = new();
     readonly List<int> filterChipKinds = new();
@@ -58,7 +58,7 @@ public partial class Window_ProducerRestrictions : Window
     {
         producer = pawn;
         this.actor = actor ?? (Find.Selector?.SingleSelectedThing as Pawn) ?? pawn;
-        comp = pawn?.CompBodyFluidMilkable();
+        comp = pawn?.Comp_BodyFluidMilkable();
         closeOnClickedOutside = true;
         draggable = true;
         doCloseX = true;
@@ -225,7 +225,7 @@ public partial class Window_ProducerRestrictions : Window
         if (partner == null || partner.Dead || partner.Destroyed) return;
         actor = producer;
         producer = partner;
-        comp = producer.CompBodyFluidMilkable();
+        comp = producer.Comp_BodyFluidMilkable();
         comp?.EnsureAllowedLists();
         scrollPos = Vector2.zero;
         RebuildFilterChips();
@@ -454,7 +454,7 @@ public static class FluidAccessUiHelper
         {
             return BodyFluid.Core.BodyFluidDefOf.BodyFluid_AlienMilk != null
                 || pawn.IsLactating()
-                || pawn.CompBodyFluidMilkable() != null;
+                || pawn.Comp_BodyFluidMilkable() != null;
         }
         return false;
     }

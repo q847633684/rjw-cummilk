@@ -41,7 +41,7 @@ public static class Patch_ApparelGraphic_RealisticVisuals
     {
         if (!__result || apparel?.Wearer == null || rec.graphic == null) return;
         Pawn wearer = apparel.Wearer;
-        if (PortablePumpTransparentShaderPatch.IsPortablePump(apparel.def))
+        if (Patch_PortablePumpTransparentShader.IsPortablePump(apparel.def))
         {
             int level = PortablePumpVisualHelper.OrganSizeTier(apparel);
             string path = PortablePumpVisualHelper.ResolvePumpGraphicPath(apparel, rec.graphic.path, level);
@@ -49,7 +49,7 @@ public static class Patch_ApparelGraphic_RealisticVisuals
             {
                 var g = GraphicDatabase.Get(rec.graphic.GetType(), path, rec.graphic.Shader,
                     rec.graphic.drawSize, rec.graphic.color, rec.graphic.colorTwo);
-                g = PortablePumpTransparentShaderPatch.ToTransparent(g);
+                g = Patch_PortablePumpTransparentShader.ToTransparent(g);
                 rec = new ApparelGraphicRecord(g, apparel);
             }
             return;
@@ -91,7 +91,7 @@ public static class Patch_ApparelGraphic_RealisticVisuals
         if (BodyFluidNippleJewelryHelper.IsBodyFluidNippleJewelry(apparel.def))
         {
             rec = new ApparelGraphicRecord(
-                PortablePumpTransparentShaderPatch.ToTransparent(rec.graphic),
+                Patch_PortablePumpTransparentShader.ToTransparent(rec.graphic),
                 apparel);
             return;
         }
@@ -103,8 +103,8 @@ public static class Patch_ApparelGraphic_RealisticVisuals
     {
         if (!RealisticOverflowWetHelper.IsTorsoOverflowApparel(apparel)) return;
         // 无 SAR 时躯干外衣仅一张贴图，整件 damp 会盖掉胸前按左右湿度叠的洇湿。
-        if (!PortablePumpTransparentShaderPatch.HasSizedApparel) return;
-        var milk = wearer.CompBodyFluidMilkable();
+        if (!Patch_PortablePumpTransparentShader.HasSizedApparel) return;
+        var milk = wearer.Comp_BodyFluidMilkable();
         RealisticOverflowWetHelper.GetDisplayWet(milk, out float wetL, out float wetR);
         float wet = RealisticOverflowWetHelper.TorsoUniformWet01(wetL, wetR);
         if (wet < 0.08f) return;
@@ -248,7 +248,7 @@ public static class Patch_PawnRenderer_RealisticOverlays
         if (!PawnRenderPoseVisualHelper.ShouldDrawChestOverlay(pawn)) return;
         PawnRenderPoseVisualHelper.SyncApparelForRenderPass(pawn);
 
-        var milk = pawn.CompBodyFluidMilkable();
+        var milk = pawn.Comp_BodyFluidMilkable();
         if (milk != null && RealisticOverflowWetHelper.MaxWet01(milk) >= 0.08f
             && TorsoOuterApparelWetHelper.HasVisibleTorsoLayer(pawn))
         {
@@ -316,9 +316,9 @@ public static class Patch_SizedApparel_TorsoOverflowWet
         Apparel apparel = __result.sourceApparel;
         if (apparel?.Wearer == null || __result.graphic == null) return;
         Pawn wearer = apparel.Wearer;
-        if (PortablePumpTransparentShaderPatch.IsPortablePump(apparel.def)) return;
+        if (Patch_PortablePumpTransparentShader.IsPortablePump(apparel.def)) return;
         if (!RealisticOverflowWetHelper.IsTorsoOverflowApparel(apparel)) return;
-        var milk = wearer.CompBodyFluidMilkable();
+        var milk = wearer.Comp_BodyFluidMilkable();
         RealisticOverflowWetHelper.GetDisplayWet(milk, out float wetL, out float wetR);
         BreastWetVisualHelper.ApplySleepSideWetBias(wearer, ref wetL, ref wetR);
         string partName = _renderPartName.GetValue(__instance) as string;

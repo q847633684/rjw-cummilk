@@ -8,7 +8,7 @@
         <ticksBetweenMotes>20</ticksBetweenMotes>
         <positionLerpFactor>0.6</positionLerpFactor>
         <positionRadius>0.6</positionRadius>
-        <moteDef>Mote_MilkBit</moteDef>
+        <moteDef>BodyFluid_Mote_MilkBit</moteDef>
       </li>
     </children>
   </EffecterDef>

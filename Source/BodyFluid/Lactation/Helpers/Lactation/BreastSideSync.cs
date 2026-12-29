@@ -32,7 +32,7 @@ public static class BreastSideSync
         return breast == null || breast.Visible;
     }
 
-    public static void Sync(CompBodyFluidMilkable milk, IReadOnlyList<BreastPoolEntry> entries = null)
+    public static void Sync(Comp_BodyFluidMilkable milk, IReadOnlyList<BreastPoolEntry> entries = null)
     {
         if (milk?.parent is not Pawn pawn) return;
         if (!pawn.RaceProps.Humanlike || !pawn.IsLactating() || pawn.health?.hediffSet == null)

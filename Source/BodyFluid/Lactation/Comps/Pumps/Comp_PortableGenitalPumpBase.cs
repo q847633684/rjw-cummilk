@@ -513,7 +513,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
                 CumpilationIntegration.CumProducerForNextSpawn = null;
         }
         thing.stackCount = 1;
-        var show = thing.TryGetComp<CompShowProducer>();
+        var show = thing.TryGetComp<Comp_ShowProducer>();
         if (show != null && stampProducer != null)
         {
             show.producer = stampProducer;

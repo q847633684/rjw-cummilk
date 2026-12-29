@@ -111,7 +111,7 @@ public static class FluidRecipeExtender
     /// <summary>料理实际用过的特殊体液。合堆裁掉原料名单后仍以入档掩码为准。</summary>
     public static byte FluidMaskOf(Thing thing)
     {
-        CompShowProducer show = thing?.TryGetComp<CompShowProducer>();
+        Comp_ShowProducer show = thing?.TryGetComp<Comp_ShowProducer>();
         if (show != null && show.fluidMealMask != 0)
             return show.fluidMealMask;
         byte fromKind = MaskFromKind(show?.fluidMealKind ?? FluidMealKind.None);
@@ -196,7 +196,7 @@ public static class FluidRecipeExtender
     {
         byte mask = FluidMaskOf(thing);
         if (mask != 0) return KindFromMask(mask);
-        CompShowProducer show = thing?.TryGetComp<CompShowProducer>();
+        Comp_ShowProducer show = thing?.TryGetComp<Comp_ShowProducer>();
         if (show != null && show.fluidMealKind != FluidMealKind.None)
             return show.fluidMealKind;
         return FluidMealKind.None;
@@ -344,7 +344,7 @@ public static class FluidRecipeExtender
         {
             Thing ingredient = ingredients[i];
             if (ingredient?.def == null || !IsSpecialFluid(ingredient.def)) continue;
-            CompShowProducer comp = ingredient.TryGetComp<CompShowProducer>();
+            Comp_ShowProducer comp = ingredient.TryGetComp<Comp_ShowProducer>();
             Pawn producer = comp?.producer;
             if (producer == null)
             {
@@ -374,7 +374,7 @@ public static class FluidRecipeExtender
         for (int i = 0; i < products.Count; i++)
         {
             Thing product = products[i];
-            CompShowProducer comp = product?.TryGetComp<CompShowProducer>();
+            Comp_ShowProducer comp = product?.TryGetComp<Comp_ShowProducer>();
             if (comp == null) continue;
             comp.fluidMealKind = kind;
             comp.fluidMealMask = mask;
@@ -491,7 +491,7 @@ public static class FluidRecipeExtender
         for (int i = 0; i < product.comps.Count; i++)
         {
             if (product.comps[i] is CompProperties_Ingredients) hasIngredients = true;
-            if (product.comps[i]?.compClass == typeof(CompShowProducer)) hasProducer = true;
+            if (product.comps[i]?.compClass == typeof(Comp_ShowProducer)) hasProducer = true;
         }
         if (!hasIngredients)
             product.comps.Add(new CompProperties_Ingredients());
@@ -515,7 +515,7 @@ public static class FluidRecipeExtender
         def.comps ??= new List<CompProperties>();
         for (int i = 0; i < def.comps.Count; i++)
         {
-            if (def.comps[i]?.compClass == typeof(CompShowProducer)) return;
+            if (def.comps[i]?.compClass == typeof(Comp_ShowProducer)) return;
         }
         def.comps.Add(new CompProperties_ShowProducer());
     }

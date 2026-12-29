@@ -154,7 +154,7 @@ public class Building_FluidFeedMachine : Building, IProducerFluidTank
         float unitNut = UnitNutrition(thing.def, entry);
         if (NutritionRemaining < unitNut * 0.5f) return false;
 
-        Pawn prod = thing.TryGetComp<CompShowProducer>()?.producer;
+        Pawn prod = thing.TryGetComp<Comp_ShowProducer>()?.producer;
         if (storedNutrition > 0.001f && currentFluidDef != null)
         {
             return thing.def == currentFluidDef && prod == currentProducer;
@@ -179,7 +179,7 @@ public class Building_FluidFeedMachine : Building, IProducerFluidTank
         int take = Math.Min(thing.stackCount, Math.Max(1, canFit));
         if (take <= 0) return 0;
 
-        CompShowProducer show = thing.TryGetComp<CompShowProducer>();
+        Comp_ShowProducer show = thing.TryGetComp<Comp_ShowProducer>();
         if (storedNutrition <= 0.001f)
         {
             currentFluidDef = thing.def;

@@ -65,7 +65,7 @@ public static class CumpilationIntegration
     static void ThingMaker_MakeThing_Postfix(Thing __result)
     {
         if (__result == null || CumProducerForNextSpawn == null) return;
-        var show = __result.TryGetComp<CompShowProducer>();
+        var show = __result.TryGetComp<Comp_ShowProducer>();
         if (show != null)
         {
             show.producer = CumProducerForNextSpawn;

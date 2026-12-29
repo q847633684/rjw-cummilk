@@ -433,7 +433,7 @@ public static class RjwGenesCompat
     static void StampSemen(Thing thing, Pawn producer)
     {
         if (thing == null) return;
-        var show = thing.TryGetComp<BodyFluid.Gear.CompShowProducer>();
+        var show = thing.TryGetComp<BodyFluid.Gear.Comp_ShowProducer>();
         if (show != null)
         {
             show.producer = producer;

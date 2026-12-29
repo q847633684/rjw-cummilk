@@ -42,7 +42,7 @@ public static class BodyFluidVisualHelper
         var l = new Levels();
         if (pawn == null || !pawn.RaceProps.Humanlike || pawn.Dead) return l;
 
-        var milk = pawn.CompBodyFluidMilkable();
+        var milk = pawn.Comp_BodyFluidMilkable();
         if (milk != null && pawn.IsLactating())
         {
             float fill = milk.GetCombinedFill01();

@@ -18,7 +18,7 @@ namespace BodyFluid.Latex;
     typeof(DamageWorker_AddInjury),
     "FinalizeAndAddInjury",
     new[] { typeof(Pawn), typeof(Hediff_Injury), typeof(DamageInfo), typeof(DamageWorker.DamageResult) })]
-public static class LatexAssimilationDamagePatch
+public static class Patch_LatexAssimilationDamage
 {
     public const float MitigationMultiplier = 0.75f;
 

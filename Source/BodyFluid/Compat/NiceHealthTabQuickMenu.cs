@@ -270,7 +270,7 @@ internal static class NiceHealthTabQuickMenu
         AddFolder(opts, "BodyFluid.XRayFolderPump".Translate(), pumpOpts);
 
         var careOpts = new List<FloatMenuOption>(2);
-        var milk = target.CompBodyFluidMilkable();
+        var milk = target.Comp_BodyFluidMilkable();
         if (milk?.MilkSettings != null && target.IsLactating())
         {
             MilkShiftMode nextShift = milk.MilkSettings.milkShiftMode switch

@@ -55,7 +55,7 @@ public static class FuckMachineTankInject
     public static bool CanReceiveBottle(Pawn recipient, Thing bottle)
     {
         if (recipient == null || bottle == null) return false;
-        CompShowProducer show = bottle.TryGetComp<CompShowProducer>();
+        Comp_ShowProducer show = bottle.TryGetComp<Comp_ShowProducer>();
         Pawn producer = show?.producer;
         return recipient.CanReceiveProducerFluid(producer);
     }
@@ -208,7 +208,7 @@ public static class FuckMachineTankInject
         if (!TryFindInjectableBottle(fm, recipient, out Thing bottle)) return false;
 
         SexFluidDef fluid = FluidFromBottle(bottle);
-        CompShowProducer show = bottle.TryGetComp<CompShowProducer>();
+        Comp_ShowProducer show = bottle.TryGetComp<Comp_ShowProducer>();
         // 只记瓶子原本的产主；产主缺失或无效时不拿接收者补上，也不写入来源记录。
         Pawn producer = show?.producer;
         if (!BodyFluid.Fluids.FluidProducerUtility.IsValidProducer(producer))

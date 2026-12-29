@@ -100,7 +100,7 @@ public class Comp_PortableBreastPump : ThingComp
         {
             ClearPumpStim(apparel.Wearer);
             if (apparel.Wearer != null)
-                LactationPhysiologyHelper.EndSessionDrain(apparel.Wearer.CompBodyFluidMilkable());
+                LactationPhysiologyHelper.EndSessionDrain(apparel.Wearer.Comp_BodyFluidMilkable());
         }
         BodyFluid.UI.Window_ProducerRestrictions.NotifyStateChanged((parent as Apparel)?.Wearer);
     }
@@ -152,7 +152,7 @@ public class Comp_PortableBreastPump : ThingComp
         wasOn = true;
         comp.autoPump = false;
         ClearPumpStim(wearer);
-        LactationPhysiologyHelper.EndSessionDrain(wearer?.CompBodyFluidMilkable());
+        LactationPhysiologyHelper.EndSessionDrain(wearer?.Comp_BodyFluidMilkable());
         BodyFluid.UI.Window_ProducerRestrictions.NotifyStateChanged(wearer);
         return true;
     }
@@ -205,13 +205,13 @@ public class Comp_PortableBreastPump : ThingComp
 
         if (!autoPump)
         {
-            CompBodyFluidMilkable idle = wearer.CompBodyFluidMilkable();
+            Comp_BodyFluidMilkable idle = wearer.Comp_BodyFluidMilkable();
             if (idle != null && Find.TickManager != null && idle.portablePumpStimUntilTick > Find.TickManager.TicksGame)
                 idle.portablePumpStimUntilTick = 0;
             return;
         }
 
-        CompBodyFluidMilkable eq = wearer.CompBodyFluidMilkable();
+        Comp_BodyFluidMilkable eq = wearer.Comp_BodyFluidMilkable();
         if (eq == null) return;
 
         if (PumpExternalConnectionUtility.IsConnectedBagBlocked(wearer, wearer, out float bagRoom))
@@ -373,7 +373,7 @@ public class Comp_PortableBreastPump : ThingComp
     }
 
     /// <summary>深度睡眠 + 通电床边站：只抽超 85% 满度；适用时返回 true（want 可为 0）。</summary>
-    static bool TryBedsideSleepSkimWant(Pawn wearer, CompBodyFluidMilkable eq, float hours, out float want)
+    static bool TryBedsideSleepSkimWant(Pawn wearer, Comp_BodyFluidMilkable eq, float hours, out float want)
     {
         want = 0f;
         if (eq == null || wearer?.CurrentBed() == null) return false;
@@ -390,7 +390,7 @@ public class Comp_PortableBreastPump : ThingComp
     }
 
     /// <summary>Slime/Resin：平时基础抽速更慢；超过基础容量后减压档 1.75×。</summary>
-    static float StretchDecompressMult(CompBodyFluidMilkable eq)
+    static float StretchDecompressMult(Comp_BodyFluidMilkable eq)
     {
         Pawn p = eq?.parent as Pawn;
         if (p == null) return 1f;
@@ -419,12 +419,12 @@ public class Comp_PortableBreastPump : ThingComp
 
     static void ClearPumpStim(Pawn wearer)
     {
-        CompBodyFluidMilkable eq = wearer?.CompBodyFluidMilkable();
+        Comp_BodyFluidMilkable eq = wearer?.Comp_BodyFluidMilkable();
         if (eq != null && Find.TickManager != null && eq.portablePumpStimUntilTick > Find.TickManager.TicksGame)
             eq.portablePumpStimUntilTick = 0;
     }
 
-    void ApplyRunningStimulus(Pawn wearer, CompBodyFluidMilkable eq, float drained)
+    void ApplyRunningStimulus(Pawn wearer, Comp_BodyFluidMilkable eq, float drained)
     {
         eq.portablePumpStimUntilTick = Find.TickManager.TicksGame + GenTicks.TickRareInterval + 30;
         var lact = wearer.LactatingHediffWithComps();
@@ -532,13 +532,13 @@ public class Comp_PortableBreastPump : ThingComp
 
     void StampProducer(Pawn pawn, Thing thing, string sideKey)
     {
-        if (thing.TryGetComp<CompShowProducer>() is not CompShowProducer show) return;
+        if (thing.TryGetComp<Comp_ShowProducer>() is not Comp_ShowProducer show) return;
         if (pawn.RaceProps.Humanlike)
         {
             show.producer = pawn;
             show.producerKind = pawn.kindDef;
         }
-        var milk = pawn.CompBodyFluidMilkable();
+        var milk = pawn.Comp_BodyFluidMilkable();
         if (milk != null && !string.IsNullOrEmpty(sideKey))
         {
             qualityKeyScratch.Clear();
@@ -552,7 +552,7 @@ public class Comp_PortableBreastPump : ThingComp
                 show.milkQuality = MilkQualityHelper.QualityForGather(pawn, qualityKeyScratch);
         }
         if (colostrumBySide.TryGetValue(sideKey, out bool colo) && colo)
-            LactationPhysiologyHelper.ApplyColostrumStamp(show, pawn.CompBodyFluidMilkable(), force: true);
+            LactationPhysiologyHelper.ApplyColostrumStamp(show, pawn.Comp_BodyFluidMilkable(), force: true);
     }
 
     /// <summary>瓶液位贴图：便携泵不存液，始终为 0（保留接口供罩杯/瓶液位贴图调用）。</summary>
@@ -571,16 +571,16 @@ public class Comp_PortableBreastPump : ThingComp
                 s += "\n" + "BodyFluid.PortablePumpLockedOffSeal".Translate();
                 string keyName = ResolveLockKeyholderShort(ap);
                 float fullPct = 0f;
-                if (ap.Wearer.CompBodyFluidMilkable() is CompBodyFluidMilkable mc && mc.maxFullness > 0.01f)
+                if (ap.Wearer.Comp_BodyFluidMilkable() is Comp_BodyFluidMilkable mc && mc.maxFullness > 0.01f)
                     fullPct = Mathf.Clamp01(mc.Fullness / mc.maxFullness);
                 s += "\n" + "BodyFluid.ChestLockInspect".Translate(keyName, fullPct.ToStringPercent());
             }
             else if (!autoPump)
                 s += "\n" + "BodyFluid.PortablePumpOffConsequence".Translate();
-            else if (ap.Wearer.CompBodyFluidMilkable() is CompBodyFluidMilkable eq
+            else if (ap.Wearer.Comp_BodyFluidMilkable() is Comp_BodyFluidMilkable eq
                 && eq.TotalPoolEquivalent() < Props.minFullness)
                 s += "\n" + "BodyFluid.PortablePumpEmptySuck".Translate();
-            else if (TryBedsideSleepSkimWant(ap.Wearer, ap.Wearer.CompBodyFluidMilkable(), 0f, out _))
+            else if (TryBedsideSleepSkimWant(ap.Wearer, ap.Wearer.Comp_BodyFluidMilkable(), 0f, out _))
                 s += "\n" + "BodyFluid.PortablePumpBedsideSkim".Translate();
         }
         return s;
@@ -588,7 +588,7 @@ public class Comp_PortableBreastPump : ThingComp
 
     static string ResolveLockKeyholderShort(Apparel ap)
     {
-        Pawn prod = ap?.TryGetComp<Comp_LockableApparel>()?.LockProducer ?? ap?.TryGetComp<CompShowProducer>()?.producer;
+        Pawn prod = ap?.TryGetComp<Comp_LockableApparel>()?.LockProducer ?? ap?.TryGetComp<Comp_ShowProducer>()?.producer;
         return prod != null ? prod.LabelShort : "BodyFluid.FluidAccessUnknownKeyholder".Translate();
     }
 

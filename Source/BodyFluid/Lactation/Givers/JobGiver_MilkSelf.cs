@@ -25,7 +25,7 @@ public class JobGiver_MilkSelf : ThinkNode_JobGiver
         if (!BodyFluid.Lactation.AccessPolicy.CanUsePort(pawn, pawn, BodyFluid.Data.UnifiedBodyPort.Breasts, out _, needsHands: true)) return null;
         if (!pawn.CanReserve(pawn, 1, -1, null, false)
             || !pawn.IsLactating()
-            || pawn.CompBodyFluidMilkable()?.ActiveAndFull != true)
+            || pawn.Comp_BodyFluidMilkable()?.ActiveAndFull != true)
             return null;
 
         Building_Milking milkingSpot = NursingSpotHelper.PickMilkingSpot(pawn, pawn, hand, machine);

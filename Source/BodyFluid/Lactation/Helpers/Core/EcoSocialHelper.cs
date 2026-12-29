@@ -119,7 +119,7 @@ public static class EcoSocialHelper
     public static float GetCelebrityMarketMult(Thing thing)
     {
         if (!BodyFluidSettings.enableCelebrityMilkPremium) return 1f;
-        var show = thing?.TryGetComp<CompShowProducer>();
+        var show = thing?.TryGetComp<Comp_ShowProducer>();
         Pawn p = show?.producer;
         if (p == null) return 1f;
         float m = 1f;
@@ -162,7 +162,7 @@ public static class EcoSocialHelper
     {
         if (!BodyFluidSettings.enableWarmMilkDrinkThought) return;
         if (ingester == null || food == null) return;
-        var show = food.TryGetComp<CompShowProducer>();
+        var show = food.TryGetComp<Comp_ShowProducer>();
         if (show == null || show.milkQuality < 0f) return;
         Room room = food.GetRoom();
         if (room != null && room.Temperature < 5f) return;

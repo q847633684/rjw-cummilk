@@ -41,7 +41,7 @@ public static class Patch_Hediff_BasePregnancy
         }
 
         if (baby != null && !baby.Destroyed
-            && mother.CompBodyFluidMilkable() is CompBodyFluidMilkable comp
+            && mother.Comp_BodyFluidMilkable() is Comp_BodyFluidMilkable comp
             && mother.CanBreastfeedEver(baby))
         {
             comp.EnsureAllowedLists();

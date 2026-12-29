@@ -20,7 +20,7 @@ public static class RealisticOverflowWetHelper
     const float LightSideFloor = 0.14f;
     static readonly Color DampTint = new(0.42f, 0.44f, 0.52f);
 
-    public static void OnOverflow(CompBodyFluidMilkable milk, float overflowTotal)
+    public static void OnOverflow(Comp_BodyFluidMilkable milk, float overflowTotal)
     {
         if (milk?.parent is not Pawn pawn || overflowTotal <= 0f) return;
         float add = overflowTotal * WetPerOverflow;
@@ -71,7 +71,7 @@ public static class RealisticOverflowWetHelper
         return Mathf.Lerp(LightSideFloor, 1f, ratio);
     }
 
-    public static void TickDry(CompBodyFluidMilkable milk, int deltaTicks)
+    public static void TickDry(Comp_BodyFluidMilkable milk, int deltaTicks)
     {
         if (milk == null) return;
         float rate = DryPerTick * deltaTicks;
@@ -102,14 +102,14 @@ public static class RealisticOverflowWetHelper
         return false;
     }
 
-    public static float MaxWet01(CompBodyFluidMilkable milk)
+    public static float MaxWet01(Comp_BodyFluidMilkable milk)
     {
         if (milk == null) return 0f;
         GetDisplayWet(milk, out float wetL, out float wetR);
         return Mathf.Max(wetL, wetR);
     }
 
-    public static void GetDisplayWet(CompBodyFluidMilkable milk, out float wetLeft, out float wetRight)
+    public static void GetDisplayWet(Comp_BodyFluidMilkable milk, out float wetLeft, out float wetRight)
     {
         wetLeft = milk?.ShirtWetLeft ?? 0f;
         wetRight = milk?.ShirtWetRight ?? 0f;
@@ -166,7 +166,7 @@ public static class RealisticOverflowWetHelper
         return false;
     }
 
-    static void GetSideLeak01(Pawn pawn, CompBodyFluidMilkable milk, out float leakLeft, out float leakRight)
+    static void GetSideLeak01(Pawn pawn, Comp_BodyFluidMilkable milk, out float leakLeft, out float leakRight)
     {
         leakLeft = 0f;
         leakRight = 0f;
@@ -188,7 +188,7 @@ public static class RealisticOverflowWetHelper
         }
     }
 
-    static void GetPassiveLeakSides(Pawn pawn, CompBodyFluidMilkable milk, out float leakLeft, out float leakRight)
+    static void GetPassiveLeakSides(Pawn pawn, Comp_BodyFluidMilkable milk, out float leakLeft, out float leakRight)
     {
         leakLeft = 0f;
         leakRight = 0f;
@@ -207,7 +207,7 @@ public static class RealisticOverflowWetHelper
 
     public static void OnPadSwap(Pawn pawn)
     {
-        var milk = pawn?.CompBodyFluidMilkable();
+        var milk = pawn?.Comp_BodyFluidMilkable();
         if (milk == null) return;
         if (milk.HasShirtWetBySide)
         {

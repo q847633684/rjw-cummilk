@@ -175,7 +175,7 @@ internal static class LivingLatexRecipeRule
             Thing ing = ingredients[i];
             if (!IsTrackedIngredient(ing, trackedDefName, isSuitCrafting)) continue;
 
-            CompShowProducer show = ing.TryGetComp<CompShowProducer>();
+            Comp_ShowProducer show = ing.TryGetComp<Comp_ShowProducer>();
             Pawn ingProducer = show?.producer;
             if (ingProducer == null)
                 return false;
@@ -344,7 +344,7 @@ public static class LivingLatexIngredientGroupPatch
             if (BodyFluid.Latex.Recipe_UpgradeWornLockedLatex.TryFindTargetApparelAndHolder(
                     medBill.GiverPawn, medBill.recipe, out Apparel wornSource, out _, out _))
             {
-                pinnedProducer = wornSource?.TryGetComp<CompShowProducer>()?.producer;
+                pinnedProducer = wornSource?.TryGetComp<Comp_ShowProducer>()?.producer;
             }
         }
 
@@ -364,7 +364,7 @@ public static class LivingLatexIngredientGroupPatch
                     continue;
                 }
 
-                Pawn producer = t.TryGetComp<CompShowProducer>()?.producer;
+                Pawn producer = t.TryGetComp<Comp_ShowProducer>()?.producer;
                 if (producer == null)
                     continue;
                 if (pinnedProducer != null && producer != pinnedProducer)
@@ -439,7 +439,7 @@ public static class LivingLatexIngredientGroupPatch
 /// Living latex synthesis &amp; crafting safety-net guard, single-producer/lineage stamping,
 /// worn suit Hediff sync, and worn 1 HP floor guard.
 /// </summary>
-public static class LivingLatexRecipePatches
+public static class Patch_LivingLatexRecipes
 {
     public static bool Prefix(RecipeDef recipeDef, Pawn worker, List<Thing> ingredients, ref IEnumerable<Thing> __result)
     {
@@ -543,7 +543,7 @@ public static class LivingLatexRecipePatches
             if (fluidComp == null) continue;
 
             fluidComp.lineage = stamp.Lineage;
-            CompShowProducer show = product.TryGetComp<CompShowProducer>();
+            Comp_ShowProducer show = product.TryGetComp<Comp_ShowProducer>();
             if (show != null)
             {
                 show.producer = stamp.Producer;
@@ -571,7 +571,7 @@ public static class LivingLatexRecipePatches
             if (suit == null) continue;
 
             suit.lineage = stamp.Lineage;
-            CompShowProducer show = product.TryGetComp<CompShowProducer>();
+            Comp_ShowProducer show = product.TryGetComp<Comp_ShowProducer>();
             if (show != null)
             {
                 show.producer = stamp.Producer;
@@ -600,8 +600,8 @@ public static class LivingLatexRecipePatches
             Thing copy = ThingMaker.MakeThing(src.def, stuff);
             copy.stackCount = count;
 
-            CompShowProducer fromShow = src.TryGetComp<CompShowProducer>();
-            CompShowProducer toShow = copy.TryGetComp<CompShowProducer>();
+            Comp_ShowProducer fromShow = src.TryGetComp<Comp_ShowProducer>();
+            Comp_ShowProducer toShow = copy.TryGetComp<Comp_ShowProducer>();
             if (fromShow != null && toShow != null)
             {
                 toShow.producer = fromShow.producer;

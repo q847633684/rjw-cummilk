@@ -26,6 +26,6 @@ public class IngestionOutcomeDoer_TreatMastitis : IngestionOutcomeDoer
             if (h.Severity < 0.05f)
                 pawn.health.RemoveHediff(h);
         }
-        pawn.CompBodyFluidMilkable()?.PruneMastitisInflamedSides();
+        pawn.Comp_BodyFluidMilkable()?.PruneMastitisInflamedSides();
     }
 }

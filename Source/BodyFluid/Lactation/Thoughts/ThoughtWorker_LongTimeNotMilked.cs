@@ -21,7 +21,7 @@ public class ThoughtWorker_LongTimeNotMilked : ThoughtWorker
     protected override ThoughtState CurrentStateInternal(Pawn p)
     {
         if (p?.RaceProps?.Humanlike != true) return ThoughtState.Inactive;
-        var comp = p.CompBodyFluidMilkable();
+        var comp = p.Comp_BodyFluidMilkable();
         if (comp == null || !p.IsLactating()) return ThoughtState.Inactive;
         p.GetBreastPoolEntries(NotMilkedPoolScratch);
         var entries = NotMilkedPoolScratch;

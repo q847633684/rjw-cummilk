@@ -63,7 +63,7 @@ public class Recipe_TreatMastitis : Recipe_Surgery
             else
                 mastitis.Severity = Mathf.Max(0.05f, mastitis.Severity - 0.45f);
         }
-        pawn.CompBodyFluidMilkable()?.PruneMastitisInflamedSides();
+        pawn.Comp_BodyFluidMilkable()?.PruneMastitisInflamedSides();
         if (treatedAny)
             pawn.LactatingHediffComp()?.ReduceInflammation(0.4f);
         if (billDoer != null)

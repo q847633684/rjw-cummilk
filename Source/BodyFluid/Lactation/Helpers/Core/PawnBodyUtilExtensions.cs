@@ -261,12 +261,12 @@ public static class PawnBodyUtilExtensions
         }
     }
 
-    public static CompBodyFluidMilkable CompBodyFluidMilkable(this ThingWithComps thing)
+    public static Comp_BodyFluidMilkable Comp_BodyFluidMilkable(this ThingWithComps thing)
     {
         if (thing is not Pawn pawn) { return null; }
         // BUG-02：不再运行期 AllComps.Add（绕过 Initialize/PostSpawnSetup）；
-        // 启动期 CompBodyFluidMilkableInjector 已向所有种族注入 CompProperties_BodyFluidMilkable。
-        return pawn.TryGetComp<CompBodyFluidMilkable>();
+        // 启动期 Comp_BodyFluidMilkableInjector 已向所有种族注入 CompProperties_BodyFluidMilkable。
+        return pawn.TryGetComp<Comp_BodyFluidMilkable>();
     }
 
     public static bool IsNormalAnimal(this Pawn pawn) => pawn.IsAnimal && !pawn.IsMutant;

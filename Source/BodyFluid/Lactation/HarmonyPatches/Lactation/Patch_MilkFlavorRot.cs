@@ -15,7 +15,7 @@ namespace BodyFluid.Lactation;
 /// 见 记忆库/逻辑.md §12.16。
 /// </summary>
 [HarmonyPatch]
-public static class MilkFlavorRotPatch
+public static class Patch_MilkFlavorRot
 {
     static MethodBase TargetMethod()
         => AccessTools.Method(typeof(CompRottable), "TickInterval", new[] { typeof(int) });
@@ -31,7 +31,7 @@ public static class MilkFlavorRotPatch
     [HarmonyPostfix]
     static void Postfix(CompRottable __instance, float __state)
     {
-        var show = __instance.parent?.TryGetComp<CompShowProducer>();
+        var show = __instance.parent?.TryGetComp<Comp_ShowProducer>();
         if (show?.flavorOrigin != MilkFlavorOrigin.Fungoid) return;
         float delta = __instance.RotProgress - __state;
         if (delta <= 0f) return;

@@ -26,7 +26,7 @@ public static class Patch_LactatingDualStore
     public static void CanActivate_Postfix(HediffComp_Chargeable __instance, ref bool __result)
     {
         if (__instance is not HediffComp_BodyFluidLactating lact) return;
-        var milk = lact.Pawn?.CompBodyFluidMilkable();
+        var milk = lact.Pawn?.Comp_BodyFluidMilkable();
         if (milk == null || milk.UseVanillaAnimalTrack) return;
         if (!milk.HasSuckleSource())
         {

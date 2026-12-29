@@ -20,7 +20,7 @@ public class Hediff_BodyFluidBreastSide : Hediff
         get
         {
             string baseLabel = def?.label ?? "";
-            var milk = pawn?.CompBodyFluidMilkable();
+            var milk = pawn?.Comp_BodyFluidMilkable();
             BreastSideOverride ov = milk?.GetSideOverride(sideKey);
             string ovMilkLabel = null;
             if (!string.IsNullOrEmpty(ov?.milkDefNameOverride))

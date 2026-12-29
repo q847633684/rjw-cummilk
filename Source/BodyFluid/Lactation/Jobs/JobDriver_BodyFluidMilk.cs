@@ -37,13 +37,13 @@ public class JobDriver_BodyFluidMilk : JobDriver_Milk
 
     protected override CompHasGatherableBodyResource GetComp(Pawn animal)
     {
-        return animal.CompBodyFluidMilkable();
+        return animal.Comp_BodyFluidMilkable();
     }
 
     /// <summary>按容量量化：工作量 = 基准 × (1 + 容量系数×(MilkAmount-1)) × (0.5+0.5×池满度)，有上下限。</summary>
     private float GetWorkTotal()
     {
-        CompBodyFluidMilkable comp = Target?.CompBodyFluidMilkable();
+        Comp_BodyFluidMilkable comp = Target?.Comp_BodyFluidMilkable();
         if (comp == null || comp.UseVanillaAnimalTrack)
             return comp?.UseVanillaAnimalTrack == true ? 400f : BodyFluidSettings.milkingWorkTotalBase;
         float milkAmt = Target.MilkAmount();
@@ -79,7 +79,7 @@ public class JobDriver_BodyFluidMilk : JobDriver_Milk
                 yield return lead;
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch, true);
         }
-        if (Target?.CompBodyFluidMilkable()?.UseVanillaAnimalTrack != true)
+        if (Target?.Comp_BodyFluidMilkable()?.UseVanillaAnimalTrack != true)
         {
             this.FailOn(() => !BodyFluid.Lactation.AccessPolicy.CanUsePort(pawn, Target, BodyFluid.Data.UnifiedBodyPort.Breasts, out _));
             foreach (Toil prep in BodyFluid.Lactation.AccessExecutor.PreparePortToils(pawn, Target, BodyFluid.Data.UnifiedBodyPort.Breasts, this))
@@ -173,7 +173,7 @@ public class JobDriver_BodyFluidMilk : JobDriver_Milk
                 gatherSpeedTick = now / 120;
                 gatherSpeedCache = actor.GetStatValue(StatDefOf.AnimalGatherSpeed) * BodyFluid.Compat.IdeoCompat.MilkerSpeedMultiplier(actor);
                 // 双池玩法 4：进入撑大区（Fullness > maxFullness）时高压快挤 +20% 速度
-                var milkCompSpeed = Target?.CompBodyFluidMilkable();
+                var milkCompSpeed = Target?.Comp_BodyFluidMilkable();
                 if (milkCompSpeed != null && milkCompSpeed.maxFullness > 0.01f && milkCompSpeed.Fullness > milkCompSpeed.maxFullness)
                     gatherSpeedCache *= 1.20f;
                 if (Target != null)
@@ -206,7 +206,7 @@ public class JobDriver_BodyFluidMilk : JobDriver_Milk
                 actor.jobs.EndCurrentJob(JobCondition.Incompletable);
                 return;
             }
-            Target.CompBodyFluidMilkable()?.Gathered(pawn);
+            Target.Comp_BodyFluidMilkable()?.Gathered(pawn);
             actor.jobs.EndCurrentJob(JobCondition.Succeeded);
         };
         wait.AddFinishAction(delegate
@@ -228,7 +228,7 @@ public class JobDriver_BodyFluidMilk : JobDriver_Milk
         {
 
             if (Target == null || Target.Destroyed) return JobCondition.Incompletable;
-            CompBodyFluidMilkable comp = Target.CompBodyFluidMilkable();
+            Comp_BodyFluidMilkable comp = Target.Comp_BodyFluidMilkable();
             if (comp != null && comp.ActiveAndFull)
             {
                 return JobCondition.Ongoing;

@@ -219,7 +219,7 @@ public static class PortablePumpBedDrainHelper
         thing.stackCount = 1;
         if (producer != null)
         {
-            var show = thing.TryGetComp<CompShowProducer>();
+            var show = thing.TryGetComp<Comp_ShowProducer>();
             if (show != null)
             {
                 show.producer = producer;

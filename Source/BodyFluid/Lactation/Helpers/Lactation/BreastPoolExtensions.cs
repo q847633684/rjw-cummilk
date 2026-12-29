@@ -109,7 +109,7 @@ public static class BreastPoolExtensions
                 Pawn p = breastHediff.pawn;
                 if (comp != null && p != null)
                 {
-                    var milk = p.CompBodyFluidMilkable();
+                    var milk = p.Comp_BodyFluidMilkable();
                     if (comp.HasForcedSize
                         && BodyFluid.RJW.RJWBreastVisualSync.IsBodyFluidOwnedForce(milk, breastHediff, breastIndex)
                         && !BodyFluid.Compat.RjwGenesCompat.HasNoBreastsGene(p))
@@ -354,7 +354,7 @@ public static class BreastPoolExtensions
         {
             var list = pawn.GetBreastsCached();
             if (list == null || list.Count == 0) return;
-            var milk = pawn.CompBodyFluidMilkable();
+            var milk = pawn.Comp_BodyFluidMilkable();
             bool missingLeft = pawn.IsBreastSideMissing(isLeft: true);
             bool missingRight = pawn.IsBreastSideMissing(isLeft: false);
             float storageRatio = BodyFluidSettings.rjwBreastStorageRatio;
@@ -457,7 +457,7 @@ public static class BreastPoolExtensions
         List<BreastPoolEntry> result,
         Pawn pawn,
         Hediff parentHediff,
-        CompBodyFluidMilkable milk,
+        Comp_BodyFluidMilkable milk,
         string sideKey,
         bool isLeft,
         int pairIndex,
@@ -576,7 +576,7 @@ public static class BreastPoolExtensions
 
     static bool SideImmuneToMastitis(Pawn pawn, string sideKey)
     {
-        var milk = pawn?.CompBodyFluidMilkable();
+        var milk = pawn?.Comp_BodyFluidMilkable();
         BreastSideOverride ov = milk?.GetSideOverride(sideKey);
         if (!string.IsNullOrEmpty(ov?.breastTypeDefNameOverride))
         {
@@ -601,7 +601,7 @@ public static class BreastPoolExtensions
     public static float GetConditionsForSide(this Pawn pawn, string sideKey)
     {
         if (pawn == null || string.IsNullOrEmpty(sideKey)) return 1f;
-        var milk = pawn.CompBodyFluidMilkable();
+        var milk = pawn.Comp_BodyFluidMilkable();
         if (milk != null)
             milk.PruneMastitisInflamedSides();
         if (SideImmuneToMastitis(pawn, sideKey)) return 1f;
@@ -784,7 +784,7 @@ public static class BreastPoolExtensions
     public static List<(string key, float fullness, float capacity, bool isLeft)> GetPoolEntriesForBreastHediff(this Pawn pawn, Hediff breastHediff)
     {
         var list = new List<(string key, float fullness, float capacity, bool isLeft)>();
-        if (pawn?.CompBodyFluidMilkable() == null || breastHediff == null) return list;
+        if (pawn?.Comp_BodyFluidMilkable() == null || breastHediff == null) return list;
         string key = pawn.GetPoolKeyForBreastHediff(breastHediff);
         if (string.IsNullOrEmpty(key)) return list;
         return pawn.GetPoolEntriesForPoolKey(key);
@@ -803,7 +803,7 @@ public static class BreastPoolExtensions
         Pawn pawn, System.Func<BreastPoolEntry, bool> match)
     {
         var list = new List<(string key, float fullness, float capacity, bool isLeft)>();
-        var comp = pawn?.CompBodyFluidMilkable();
+        var comp = pawn?.Comp_BodyFluidMilkable();
         if (comp == null || match == null) return list;
         GetBreastPoolEntries(pawn, AggregatePoolScratch);
         if (AggregatePoolScratch.Count == 0) return list;

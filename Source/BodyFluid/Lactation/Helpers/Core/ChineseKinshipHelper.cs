@@ -261,7 +261,7 @@ public static class ChineseKinshipHelper
             for (int i = 0; i < self.apparel.WornApparel.Count; i++)
             {
                 Apparel a = self.apparel.WornApparel[i];
-                if (a?.TryGetComp<Comp_LivingLatexSuit>() != null && a.TryGetComp<CompShowProducer>()?.producer == other)
+                if (a?.TryGetComp<Comp_LivingLatexSuit>() != null && a.TryGetComp<Comp_ShowProducer>()?.producer == other)
                     isProducer = true;
                 if (AccessGate.HoldsLockedGearKey(other, a))
                     isKeyholder = true;

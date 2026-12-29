@@ -391,7 +391,7 @@ public static partial class LatexAssimilationSystem
             Apparel ap = worn[i];
             Comp_LivingLatexSuit suit = ap?.TryGetComp<Comp_LivingLatexSuit>();
             if (suit == null || suit.HpRatio < minHpRatio) continue;
-            Pawn suitProd = ap.TryGetComp<CompShowProducer>()?.producer;
+            Pawn suitProd = ap.TryGetComp<Comp_ShowProducer>()?.producer;
             if (suitProd != producer) continue;
             foundLineage = suit.lineage;
             return true;
@@ -411,7 +411,7 @@ public static partial class LatexAssimilationSystem
             Apparel ap = worn[i];
             Comp_LivingLatexSuit suit = ap?.TryGetComp<Comp_LivingLatexSuit>();
             if (suit == null || suit.HpRatio < minHpRatio) continue;
-            Pawn suitProd = ap.TryGetComp<CompShowProducer>()?.producer;
+            Pawn suitProd = ap.TryGetComp<Comp_ShowProducer>()?.producer;
             if (suitProd == null || suitProd.Dead || suitProd.Destroyed) continue;
             producer = suitProd;
             lineage = suit.lineage;
@@ -806,7 +806,7 @@ public static partial class LatexAssimilationSystem
         if (wearer.CurrentBed() is Building_LatexBed) return 0f;
         HediffComp_LatexAssimilation ctrl = GetController(wearer);
         if (ctrl == null || ctrl.producer == null) return 1f;
-        Pawn suitProd = suit.TryGetComp<CompShowProducer>()?.producer;
+        Pawn suitProd = suit.TryGetComp<Comp_ShowProducer>()?.producer;
         if (suitProd != ctrl.producer) return 1f;
         if (ctrl.cachedHasResonanceStrong) return 0f;
         if (ctrl.cachedIsFullyAssimilated) return FullAssimilatedDecayMult;

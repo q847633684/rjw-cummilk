@@ -9,7 +9,7 @@ public static class LactatingStateCache
     private const int LactatingStateCacheTicks = 60;
     private static readonly Dictionary<Pawn, (bool value, int tick)> Cache = new();
 
-    /// <summary>统一泌乳判断：本体 Lactating 或 RJW 系 Lactating_Drug / Lactating_Permanent / Heavy_Lactating_Permanent。带 60 tick 缓存。</summary>
+    /// <summary>统一泌乳判断：本体 Lactating 或 RJW 系 BodyFluid_Lactating_Drug / BodyFluid_Lactating_Permanent / BodyFluid_Heavy_Lactating_Permanent。带 60 tick 缓存。</summary>
     public static bool IsInLactatingState(this Pawn pawn)
     {
         if (pawn?.health?.hediffSet == null) return false;
@@ -19,9 +19,9 @@ public static class LactatingStateCache
             && now - cached.tick < LactatingStateCacheTicks)
             return cached.value;
         bool value = pawn.health.hediffSet.HasHediff(HediffDefOf.Lactating)
-            || (DefDatabase<HediffDef>.GetNamedSilentFail("Lactating_Drug") is HediffDef d1 && pawn.health.hediffSet.HasHediff(d1))
-            || (DefDatabase<HediffDef>.GetNamedSilentFail("Lactating_Permanent") is HediffDef d2 && pawn.health.hediffSet.HasHediff(d2))
-            || (DefDatabase<HediffDef>.GetNamedSilentFail("Heavy_Lactating_Permanent") is HediffDef d3 && pawn.health.hediffSet.HasHediff(d3));
+            || (DefDatabase<HediffDef>.GetNamedSilentFail("BodyFluid_Lactating_Drug") is HediffDef d1 && pawn.health.hediffSet.HasHediff(d1))
+            || (DefDatabase<HediffDef>.GetNamedSilentFail("BodyFluid_Lactating_Permanent") is HediffDef d2 && pawn.health.hediffSet.HasHediff(d2))
+            || (DefDatabase<HediffDef>.GetNamedSilentFail("BodyFluid_Heavy_Lactating_Permanent") is HediffDef d3 && pawn.health.hediffSet.HasHediff(d3));
         Cache[pawn] = (value, now);
         return value;
     }

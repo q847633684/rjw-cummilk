@@ -123,7 +123,7 @@ public class JobDriver_ActiveSuckle : JobDriver
             return true;
         if (t.LactatingHediffComp() is not HediffComp_BodyFluidLactating lactating || !lactating.CanActivate)
             return true;
-        if ((t.CompBodyFluidMilkable()?.TotalPoolEquivalent() ?? t.LactatingHediffComp()?.Charge ?? 0f) < MinFullness)
+        if ((t.Comp_BodyFluidMilkable()?.TotalPoolEquivalent() ?? t.LactatingHediffComp()?.Charge ?? 0f) < MinFullness)
             return true;
         if (HasPrivateSpot)
         {

@@ -41,8 +41,8 @@ public static class Lang
 
         if (HediffDefOf.Lactating != null)
             HediffDefOf.Lactating.SetDefaultDesc(HediffDefOf.Lactating.description.RemoveTailingLines(2)); // 删除原版怀孕率相关末两行；若当前语言有 DefInjected（Lactating.description）则不会覆盖，见 Languages/.../DefInjected/HediffDef
-        if (BodyFluidDefOf.Milk_Fullness != null)
-            BodyFluidDefOf.Milk_Fullness.SetDefaultLabel(Lang.MilkFullness);
+        if (BodyFluidDefOf.BodyFluid_MilkFullness != null)
+            BodyFluidDefOf.BodyFluid_MilkFullness.SetDefaultLabel(Lang.MilkFullness);
         if (BodyFluidDefOf.BodyFluid_HumanMilk != null)
         {
             BodyFluidDefOf.BodyFluid_HumanMilk.SetDefaultLabel(Lang.Join(Lang.Human, Lang.Milk));
@@ -164,7 +164,7 @@ public static class Lang
     public static string MilkTypeDesc => "Stat_Animal_MilkTypeDesc".Translate();
     public static string MilkAmount => "Stat_Animal_MilkAmount".Translate();
     public static string MilkAmountDesc => "Stat_Animal_MilkAmountDesc".Translate();
-    public static string MilkFullness => "MilkFullness".Translate();
+    public static string MilkFullness => "BodyFluid.MilkFullness".Translate();
     public static string Misc => "MiscRecordsCategory".Translate();
     public static string Nutrition => "Nutrition".Translate();
     public static string Off => "Off".Translate();

@@ -14,7 +14,7 @@ namespace BodyFluid.Core;
 
 /// <summary>
 /// 启动期单次遍历 DefDatabase&lt;ThingDef&gt;.AllDefs，合并原独立全表扫描：
-/// CompBodyFluidMilkableInjector（经 ApplyToDef）、AddComp(SealCum)、ThingDefsDeflate(bucket/clean)、SightBlockerCache。
+/// Comp_BodyFluidMilkableInjector（经 ApplyToDef）、AddComp(SealCum)、ThingDefsDeflate(bucket/clean)、SightBlockerCache。
 /// 任意相关静态构造函数先触发时均只执行一次。
 /// </summary>
 [StaticConstructorOnStartup]
@@ -40,7 +40,7 @@ public static class StartupThingDefScan
 
             if (def.race != null)
             {
-                CompBodyFluidMilkableInjector.ApplyToDef(def, defaultMilkDef);
+                Comp_BodyFluidMilkableInjector.ApplyToDef(def, defaultMilkDef);
                 if (def.race.Humanlike && def.thingClass != typeof(Corpse))
                     AddComp.ApplyToDef(def);
             }

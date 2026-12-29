@@ -15,7 +15,7 @@ public class Alert_FluidMultiplier : Alert
 
     public override string GetLabel()
     {
-        return "Fluid_Multiplier_Zero".Translate();
+        return "BodyFluid.FluidMultiplierZero".Translate();
     }
 
     public override TaggedString GetExplanation()

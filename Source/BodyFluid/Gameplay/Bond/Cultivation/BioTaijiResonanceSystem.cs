@@ -252,7 +252,7 @@ public static class BioTaijiResonanceSystem
 
                 // 1. 生理自然漂移（极缓）与向 0 点回中
                 float drift = 0f;
-                var milk = p.CompBodyFluidMilkable();
+                var milk = p.Comp_BodyFluidMilkable();
                 if (p.IsLactating() && milk != null && milk.maxFullness > 0.05f && milk.Fullness / milk.maxFullness > 0.6f)
                     drift -= 0.10f;
                 bool hasPenis = false;

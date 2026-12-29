@@ -84,7 +84,7 @@ public static class RjwBondageHelper
     {
         producer = null;
         if (!Active || holokey == null || holokey.Destroyed) return false;
-        CompShowProducer show = holokey.TryGetComp<CompShowProducer>();
+        Comp_ShowProducer show = holokey.TryGetComp<Comp_ShowProducer>();
         if (show?.producer == null) return false;
         producer = show.producer;
         return true;
@@ -111,7 +111,7 @@ public static class RjwBondageHelper
         }
         if (producer != null)
         {
-            CompShowProducer show = holokey.TryGetComp<CompShowProducer>();
+            Comp_ShowProducer show = holokey.TryGetComp<Comp_ShowProducer>();
             if (show != null)
             {
                 show.producer = producer;
@@ -606,7 +606,7 @@ public static class RjwBondageHelper
         bool sealHigh = false;
         if (IsBreastChastityLocked(pawn))
         {
-            var milk = pawn.CompBodyFluidMilkable();
+            var milk = pawn.Comp_BodyFluidMilkable();
             sealHigh = milk != null && milk.Fullness >= milk.maxFullness * 0.95f;
         }
 

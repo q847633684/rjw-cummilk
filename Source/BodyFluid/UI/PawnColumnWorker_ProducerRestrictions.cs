@@ -76,7 +76,7 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
 
         if (Widgets.ButtonInvisible(rect))
         {
-            var comp = pawn.CompBodyFluidMilkable();
+            var comp = pawn.Comp_BodyFluidMilkable();
             comp?.EnsureAllowedLists();
             comp?.EnsureMilkSettings();
             InvalidateCellCache(pawn);
@@ -125,7 +125,7 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
             return false;
         }
 
-        CompBodyFluidMilkable comp = pawn.CompBodyFluidMilkable();
+        Comp_BodyFluidMilkable comp = pawn.Comp_BodyFluidMilkable();
         int suck = CountAlive(comp?.allowedSucklers);
         int hand = CountAlive(comp?.allowedHandMilkers);
         int mach = CountAlive(comp?.allowedMachineMilkers);
@@ -217,7 +217,7 @@ public class PawnColumnWorker_ProducerRestrictions : PawnColumnWorker
     {
         showMilk = false;
         hasCum = false;
-        if (pawn?.CompBodyFluidMilkable() == null) return false;
+        if (pawn?.Comp_BodyFluidMilkable() == null) return false;
 
         int id = pawn.thingIDNumber;
         int tick = Find.TickManager.TicksGame;

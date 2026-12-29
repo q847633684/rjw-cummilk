@@ -230,7 +230,7 @@ public static class AccessGate
     public static bool PassesWillingness(AccessGateAction action, Pawn actor, Pawn target, out string failKey)
     {
         failKey = null;
-        var milk = target.CompBodyFluidMilkable();
+        var milk = target.Comp_BodyFluidMilkable();
         var ms = milk?.MilkSettings;
 
         switch (action)
@@ -569,7 +569,7 @@ public static class AccessGate
         failKey = null;
         if (actor == null || target == null) return false;
         if (BypassesWhitelist(target)) return true;
-        var milk = target.CompBodyFluidMilkable();
+        var milk = target.Comp_BodyFluidMilkable();
         if (milk == null) return true;
         bool ok = MilkPermissionExtensions.IsAllowedSuckler(target, actor)
             && milk.allowedHandMilkers?.Contains(actor) == true
@@ -584,13 +584,13 @@ public static class AccessGate
         return true;
     }
 
-    /// <summary>带产主且已上全息锁的衣服：产主本人，或 CompShowProducer 记录的产主。</summary>
+    /// <summary>带产主且已上全息锁的衣服：产主本人，或 Comp_ShowProducer 记录的产主。</summary>
     public static bool IsProducerHololockedApparel(Apparel apparel, out Pawn producer)
     {
         producer = null;
         if (apparel == null || !Comp_LockableApparel.IsLockedApparel(apparel)) return false;
         producer = apparel.TryGetComp<Comp_LockableApparel>()?.LockProducer
-            ?? apparel.TryGetComp<CompShowProducer>()?.producer;
+            ?? apparel.TryGetComp<Comp_ShowProducer>()?.producer;
         return producer != null;
     }
 

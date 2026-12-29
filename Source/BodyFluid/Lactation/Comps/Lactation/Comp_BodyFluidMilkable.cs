@@ -15,7 +15,7 @@ using BodyFluid.Gear;
 
 namespace BodyFluid.Lactation;
 
-public partial class CompBodyFluidMilkable : CompMilkable
+public partial class Comp_BodyFluidMilkable : CompMilkable
 {
     static readonly List<string> DrainQualityKeysScratch = new(1);
 

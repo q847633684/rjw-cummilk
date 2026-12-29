@@ -21,7 +21,7 @@ public class IngestionOutcomeDoer_GirlCumScent : IngestionOutcomeDoer
         if (pawn?.needs?.mood?.thoughts?.memories == null || ingested == null) return;
         if (!pawn.RaceProps.Humanlike) return;
 
-        Pawn producer = ingested.TryGetComp<CompShowProducer>()?.producer;
+        Pawn producer = ingested.TryGetComp<Comp_ShowProducer>()?.producer;
         if (producer == null || producer.Destroyed)
         {
             ThoughtDef mild = comfortThoughtAnonymous ?? comfortThought;

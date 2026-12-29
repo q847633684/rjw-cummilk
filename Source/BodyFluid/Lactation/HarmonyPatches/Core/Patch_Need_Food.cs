@@ -12,7 +12,7 @@ using BodyFluid.Gear;
 namespace BodyFluid.Lactation;
 
 [HarmonyPatch(typeof(Need_Food))]
-public static class Need_Food_Patch
+public static class Patch_Need_Food
 {
     /// <summary>
     /// 饱食度悬停：原版饥饿倍率段（若尚未有）+ 泌乳实测额外扣除（与 UpdateMilkPools 结算同口径）。
@@ -55,7 +55,7 @@ public static class Need_Food_Patch
                 __result += "\n" + "StatsReport_FinalValue".Translate() + " " + (pawn.health.hediffSet.GetHungerRateFactor() * HungerLevelUtility.HungerMultiplier(pawn.needs.food.CurCategory)).ToStringPercent();
             }
 
-            var milkable = pawn.CompBodyFluidMilkable();
+            var milkable = pawn.Comp_BodyFluidMilkable();
             float stomachBonus = milkable?.LactationFoodMaxBonus ?? 0f;
             if (stomachBonus > 1E-4f)
             {
@@ -102,7 +102,7 @@ public static class Need_Food_Patch
     public static void PercentageThreshHungry_Postfix(Need_Food __instance, ref float __result)
     {
         if (__instance?.pawn is not Pawn pawn) return;
-        var milkable = pawn.CompBodyFluidMilkable();
+        var milkable = pawn.Comp_BodyFluidMilkable();
         if (milkable == null || milkable.LactationFoodMaxBonus <= 1E-4f) return;
         __result = Mathf.Min(__result, PoolModelConstants.LactationHungryAbsoluteThreshold / Mathf.Max(0.01f, __instance.MaxLevel));
     }
@@ -113,7 +113,7 @@ public static class Need_Food_Patch
     public static void PercentageThreshUrgentlyHungry_Postfix(Need_Food __instance, ref float __result)
     {
         if (__instance?.pawn is not Pawn pawn) return;
-        var milkable = pawn.CompBodyFluidMilkable();
+        var milkable = pawn.Comp_BodyFluidMilkable();
         if (milkable == null || milkable.LactationFoodMaxBonus <= 1E-4f) return;
         __result = Mathf.Min(__result, PoolModelConstants.EmergencyHungerTriggerLevel / Mathf.Max(0.01f, __instance.MaxLevel));
     }
@@ -128,7 +128,7 @@ static class LactationMealIngest
         if (def.IsDrug) return false;
         if (def.ingestible.maxNumToIngestAtOnce != 1) return false;
         if (singleFoodNutrition < 0.45f) return false;
-        var milkable = ingester.CompBodyFluidMilkable();
+        var milkable = ingester.Comp_BodyFluidMilkable();
         return milkable != null && milkable.LactationFoodMaxBonus > 1E-4f;
     }
 }

@@ -104,7 +104,7 @@ public partial class HediffComp_BodyFluidLactating
     {
         bool animal = Pawn?.RaceProps?.Animal == true;
         float interval = 1f;
-        if (animal && CompBodyFluidMilkable?.props is CompProperties_Milkable milkProps)
+        if (animal && Comp_BodyFluidMilkable?.props is CompProperties_Milkable milkProps)
             interval = milkProps.milkIntervalDays;
         return LactationHormoneMath.MaintenanceWindowDays(animal, interval);
     }
@@ -310,7 +310,7 @@ public partial class HediffComp_BodyFluidLactating
         bool hungry = PawnUtility.BodyResourceGrowthSpeed(Pawn) <= 0f;
         if (!maintained && !hungry)
         {
-            float undrainedDays = CompBodyFluidMilkable?.undrainedDayAccum ?? 0f;
+            float undrainedDays = Comp_BodyFluidMilkable?.undrainedDayAccum ?? 0f;
             float stasisAccel = Mathf.Clamp((undrainedDays - 0.5f) * 0.5f, 0f, 1.5f);
             float infl = 1f;
             if (BodyFluidSettings.enableInflammationModel)

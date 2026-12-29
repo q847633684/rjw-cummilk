@@ -20,7 +20,7 @@ public static class Patch_Pawn_ApparelTracker_Notify_ApparelAdded_Unified
     public static void Postfix(Pawn ___pawn, Apparel apparel)
     {
         if (apparel?.Wearer != null)
-            apparel.BroadcastCompSignal(CompHediffApparel.AddHediffsToPawnSignal);
+            apparel.BroadcastCompSignal(Comp_HediffApparel.AddHediffsToPawnSignal);
 
         if (___pawn != null && apparel?.TryGetComp<Comp_LivingLatexSuit>() != null)
             Comp_LivingLatexSuit.SyncPawnLivingLatexHediffs(___pawn);
@@ -37,7 +37,7 @@ public static class Patch_Pawn_ApparelTracker_Notify_ApparelRemoved_Unified
     public static void Postfix(Pawn_ApparelTracker __instance, Pawn ___pawn, Apparel apparel)
     {
         if (apparel != null && apparel.Wearer == null)
-            apparel.BroadcastCompSignal(CompHediffApparel.RemoveHediffsFromPawnSignal);
+            apparel.BroadcastCompSignal(Comp_HediffApparel.RemoveHediffsFromPawnSignal);
 
         if (___pawn != null && apparel?.TryGetComp<Comp_LivingLatexSuit>() != null)
             Comp_LivingLatexSuit.SyncPawnLivingLatexHediffs(___pawn);

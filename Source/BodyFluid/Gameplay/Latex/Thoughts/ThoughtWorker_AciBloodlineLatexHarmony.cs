@@ -21,7 +21,7 @@ public class ThoughtWorker_AciBloodlineLatexHarmony : ThoughtWorker
         for (int i = 0; i < worn.Count; i++)
         {
             if (worn[i]?.TryGetComp<Comp_LivingLatexSuit>() == null) continue;
-            Pawn producer = worn[i].TryGetComp<CompShowProducer>()?.producer;
+            Pawn producer = worn[i].TryGetComp<Comp_ShowProducer>()?.producer;
             if (producer == null || producer == p) continue;
             if (AciLactationCompat.AreBloodKin(p, producer))
                 return ThoughtState.ActiveAtStage(0);

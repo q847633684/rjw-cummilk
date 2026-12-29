@@ -13,14 +13,14 @@ using BodyFluid.Gear;
 namespace BodyFluid.Lactation;
 
 /// <summary>设计原则 1：耐受/成瘾交给原版。本补丁仅挂接服用催乳剂后的激素层逻辑（移除刚加的 Lactating、入队延迟、写入 Severity 与 U）；成瘾判定与概率、耐受增减由原版 ChemicalDef + CompProperties_Drug + outcomeDoers/SeverityPerDay 驱动，此处不手写。</summary>
-public static class ProlactinAddictionPatch
+public static class Patch_ProlactinAddiction
 {
     public static void ApplyIfPossible(HarmonyLib.Harmony harmony)
     {
         try
         {
-            var prefix = typeof(ProlactinAddictionPatch).GetMethod(nameof(DoIngestionOutcome_Prefix), BindingFlags.Public | BindingFlags.Static);
-            var postfix = typeof(ProlactinAddictionPatch).GetMethod(nameof(DoIngestionOutcome_Postfix), BindingFlags.Public | BindingFlags.Static);
+            var prefix = typeof(Patch_ProlactinAddiction).GetMethod(nameof(DoIngestionOutcome_Prefix), BindingFlags.Public | BindingFlags.Static);
+            var postfix = typeof(Patch_ProlactinAddiction).GetMethod(nameof(DoIngestionOutcome_Postfix), BindingFlags.Public | BindingFlags.Static);
             if (postfix == null) return;
 
             // Harmony 只能补到声明该方法的类型，不能补子类 override；故只 patch 基类 IngestionOutcomeDoer.DoIngestionOutcome。
@@ -34,7 +34,7 @@ public static class ProlactinAddictionPatch
         }
         catch (System.Exception ex)
         {
-            Verse.Log.Warning($"[BodyFluid] ProlactinAddictionPatch.ApplyIfPossible failed (ingestion postfix skipped): {ex.Message}");
+            Verse.Log.Warning($"[BodyFluid] Patch_ProlactinAddiction.ApplyIfPossible failed (ingestion postfix skipped): {ex.Message}");
         }
     }
 

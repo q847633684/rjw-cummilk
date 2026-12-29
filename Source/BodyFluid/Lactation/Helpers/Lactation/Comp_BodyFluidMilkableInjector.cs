@@ -16,11 +16,11 @@ namespace BodyFluid.Lactation;
 /// 原 Patch_ThingWithComps（全局 InitializeComps 补丁）与 PawnBodyUtilExtensions 的
 /// 运行期兜底已一并移除；谁可挤奶仍由 IsMilkable()/namesToProducts 等既有开关决定。
 /// </summary>
-public static class CompBodyFluidMilkableInjector
+public static class Comp_BodyFluidMilkableInjector
 {
     public static void Apply()
     {
-        using var _ = StartupProfiler.Scope(nameof(CompBodyFluidMilkableInjector));
+        using var _ = StartupProfiler.Scope(nameof(Comp_BodyFluidMilkableInjector));
         ThingDef defaultMilkDef = DefDatabase<ThingDef>.GetNamedSilentFail("Milk") ?? ThingDefOf.MealSimple;
         foreach (ThingDef race in DefDatabase<ThingDef>.AllDefs)
         {
@@ -48,15 +48,15 @@ public static class CompBodyFluidMilkableInjector
 
         if (existing != null)
         {
-            // 保底：其它 Mod 在补丁窗口外构造的 props 也统一 compClass（与 CompProperties_Milkable_Patch 一致）。
-            if (existing.compClass != typeof(CompBodyFluidMilkable))
-                existing.compClass = typeof(CompBodyFluidMilkable);
+            // 保底：其它 Mod 在补丁窗口外构造的 props 也统一 compClass（与 Patch_CompProperties_Milkable 一致）。
+            if (existing.compClass != typeof(Comp_BodyFluidMilkable))
+                existing.compClass = typeof(Comp_BodyFluidMilkable);
             return;
         }
         race.comps ??= new List<CompProperties>();
         race.comps.Add(new CompProperties_Milkable
         {
-            compClass = typeof(CompBodyFluidMilkable),
+            compClass = typeof(Comp_BodyFluidMilkable),
             milkDef = defaultMilkDef,
             milkAmount = 1,
             milkIntervalDays = 1,

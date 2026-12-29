@@ -37,7 +37,7 @@ public class JobDriver_StealMilk : JobDriver
         // 夜间限制：白天偷喝不给刺激/双情绪，直接吃完
         int hour = GenLocalDate.HourOfDay(pawn);
         bool night = hour >= 20 || hour < 5;
-        var show = Milk.TryGetComp<CompShowProducer>();
+        var show = Milk.TryGetComp<Comp_ShowProducer>();
         Pawn producer = show?.producer;
         var excludes = new List<Pawn> { pawn };
         bool seen = LeakCum_PrivacyUtil.CanSeeDeflateSpot(excludes, pawn.Position, pawn.Map, out _);
@@ -52,7 +52,7 @@ public class JobDriver_StealMilk : JobDriver
         {
             // BUG-10 + BUG-15：走标准 Ingested 链路。1.7 的 Thing.Ingested 自带堆叠处理（SplitOff/Destroy）
             // 但【不】写饱食度——返回值须由调用方累加（与 Toils_Ingest.FinalizeIngest 同口径），且不得再手动扣堆叠。
-            // 质量心情/理念/DBH 补水由 MilkQualityIngestPatch、社交由 CompShowProducer.PostIngested 统一处理。
+            // 质量心情/理念/DBH 补水由 Patch_MilkQualityIngest、社交由 Comp_ShowProducer.PostIngested 统一处理。
             float nutri = Milk.GetStatValue(StatDefOf.Nutrition);
             if (nutri > 0f)
             {
@@ -75,8 +75,8 @@ public class JobDriver_StealMilk : JobDriver
         bool lockedEngorged = producer != null
             && BodyFluid.RJW.RjwBondageHelper.IsBreastChastityLocked(producer)
             && (producer.needs?.mood?.thoughts?.memories?.GetFirstMemoryOfDef(BodyFluidDefOf.BodyFluid_LockedEngorgedRestless) != null
-                || (producer.CompBodyFluidMilkable()?.Fullness ?? 0f)
-                    >= (producer.CompBodyFluidMilkable()?.maxFullness ?? 1f) * 0.85f);
+                || (producer.Comp_BodyFluidMilkable()?.Fullness ?? 0f)
+                    >= (producer.Comp_BodyFluidMilkable()?.maxFullness ?? 1f) * 0.85f);
         if (night && lockedEngorged && producer != null)
         {
             if (BodyFluidDefOf.BodyFluid_BreastCareRelief != null)

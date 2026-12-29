@@ -26,7 +26,7 @@ public static class RJWOrificeVisualSync
     public static void Sync(Pawn pawn)
     {
         if (pawn?.health?.hediffSet == null) return;
-        CompBodyFluidMilkable milk = pawn.CompBodyFluidMilkable();
+        Comp_BodyFluidMilkable milk = pawn.Comp_BodyFluidMilkable();
         if (milk == null) return;
 
         bool allow = BodyFluidSettings.enableRjwBreastVisualSync && BodyFluidSettings.rjwBreastSizeEnabled;
@@ -130,7 +130,7 @@ public static class RJWOrificeVisualSync
 
     public static void ClearOwnedForces(Pawn pawn, bool dirty)
     {
-        CompBodyFluidMilkable milk = pawn?.CompBodyFluidMilkable();
+        Comp_BodyFluidMilkable milk = pawn?.Comp_BodyFluidMilkable();
         if (milk == null) return;
         milk.EnsureVisualSyncMaps();
         if (milk.visualForcedOrificeIds.Count == 0)
@@ -155,11 +155,11 @@ public static class RJWOrificeVisualSync
     public static bool IsBodyFluidOwnedForce(Pawn pawn, Hediff h)
     {
         if (pawn == null || h == null || h.loadID < 0) return false;
-        CompBodyFluidMilkable milk = pawn.CompBodyFluidMilkable();
+        Comp_BodyFluidMilkable milk = pawn.Comp_BodyFluidMilkable();
         return milk?.visualForcedOrificeIds != null && milk.visualForcedOrificeIds.Contains(h.loadID);
     }
 
-    static bool ShouldSkipExternalOverride(Hediff h, HediffComp_SexPart comp, Pawn pawn, CompBodyFluidMilkable milk)
+    static bool ShouldSkipExternalOverride(Hediff h, HediffComp_SexPart comp, Pawn pawn, Comp_BodyFluidMilkable milk)
     {
         bool owned = h.loadID >= 0 && milk.visualForcedOrificeIds.Contains(h.loadID);
         if (!owned)

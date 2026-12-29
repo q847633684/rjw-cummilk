@@ -108,7 +108,7 @@ internal static class AnatomyXRayCompat
     {
         if (pawn == null) return null;
         var d = new Dictionary<string, object>(48);
-        var milk = pawn.CompBodyFluidMilkable();
+        var milk = pawn.Comp_BodyFluidMilkable();
         bool lactating = pawn.IsLactating();
         d["IsLactating"] = lactating;
 

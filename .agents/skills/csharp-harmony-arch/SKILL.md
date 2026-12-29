@@ -43,7 +43,7 @@ description: Apply rjw-cummilk (BodyFluid / 乳井) C# and Harmony architecture 
 
 实际注册顺序（对照 `Source/BodyFluid/Core/PatchBootstrap.cs`）：
 1. `PackageIdAlias`（`BodyFluidMod` 构造期 `ApplyEarly`）
-2. `Milk` 命名空间有界枚举：`BodyFluid.Milk.{HarmonyPatches,Comps,Helpers,SiblingBond}`（跳过 `CompMilkable_Patch`）+ 手动 `Patch_Bill_PawnAllowedToStartAnew_WornLatexUpgrade`、`CompMilkable_Patch`、`JobDriver_Ingest_MilkProductCheck`、`ProlactinAddictionPatch`
+2. `Milk` 命名空间有界枚举：`BodyFluid.Milk.{HarmonyPatches,Comps,Helpers,SiblingBond}`（跳过 `Patch_CompMilkable`）+ 手动 `Patch_Bill_PawnAllowedToStartAnew_WornLatexUpgrade`、`Patch_CompMilkable`、`JobDriver_Ingest_MilkProductCheck`、`Patch_ProlactinAddiction`
 3. `Cumpilation.*` + `CumpilationIntegration.ApplyPatches`
 4. `BodyFluid.Compat` 属性补丁 + 显式 `ApplyPatches`（`Menstruation`、`Vme`、`NiceHealthTab`、`DurAftermathVisuals`、`Onahole`、`RimworldAnimations`、`DubsBadHygiene`、`RjwGenes`、`SiblingGenes`、`Sexperience`、`Gonadz`、`AnatomyXRay`）
 5. `RjwPatchBootstrap.Apply`（`BodyFluid.RJW` + `rjwex`）

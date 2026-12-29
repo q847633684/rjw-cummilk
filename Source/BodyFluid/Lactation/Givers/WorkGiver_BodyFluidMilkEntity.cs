@@ -26,7 +26,7 @@ public class WorkGiver_BodyFluidMilkEntity : WorkGiver_BodyFluidMilk
         for (int i = 0; i < holders.Count; i++)
         {
             Pawn held = holders[i]?.TryGetComp<CompEntityHolder>()?.HeldPawn;
-            if (held?.CompBodyFluidMilkable()?.ActiveAndFull == true)
+            if (held?.Comp_BodyFluidMilkable()?.ActiveAndFull == true)
                 return false;
         }
         return true;

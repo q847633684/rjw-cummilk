@@ -13,7 +13,7 @@ namespace BodyFluid.Lactation;
 
 /// <summary>食用低质/优质奶心情 + Ideology 人奶饮膳戒律。</summary>
 [HarmonyPatch(typeof(Thing), nameof(Thing.Ingested))]
-public static class MilkQualityIngestPatch
+public static class Patch_MilkQualityIngest
 {
     [HarmonyPostfix]
     public static void Postfix(Thing __instance, Pawn ingester)

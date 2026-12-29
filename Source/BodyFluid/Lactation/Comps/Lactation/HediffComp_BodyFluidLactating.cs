@@ -61,13 +61,13 @@ public partial class HediffComp_BodyFluidLactating : HediffComp_Lactating
     /// <summary>是否有尚未被 Postfix 消费的合并记录（仅吞服 Lactating 窗口内可置位）。</summary>
     bool pendingDrugMerge;
 
-    CompBodyFluidMilkable cachedMilkable;
-    public CompBodyFluidMilkable CompBodyFluidMilkable
+    Comp_BodyFluidMilkable cachedMilkable;
+    public Comp_BodyFluidMilkable Comp_BodyFluidMilkable
     {
         get
         {
             if (cachedMilkable == null || cachedMilkable.parent != Pawn)
-                cachedMilkable = Pawn.CompBodyFluidMilkable();
+                cachedMilkable = Pawn.Comp_BodyFluidMilkable();
             return cachedMilkable;
         }
     }
@@ -138,7 +138,7 @@ public partial class HediffComp_BodyFluidLactating : HediffComp_Lactating
     {
         Pawn p = Pawn;
         if (p == null) return;
-        p.CompBodyFluidMilkable()?.ClearPools();
+        p.Comp_BodyFluidMilkable()?.ClearPools();
         LactatingStateCache.ClearLactatingStateCache(p);
     }
 
@@ -164,7 +164,7 @@ public partial class HediffComp_BodyFluidLactating : HediffComp_Lactating
         float beta = Mathf.Max(0f, BodyFluidSettings.inflammationBeta);
         float gamma = Mathf.Max(0f, BodyFluidSettings.inflammationGamma);
         float rho = Mathf.Max(0.001f, BodyFluidSettings.inflammationRho);
-        float injury = CompBodyFluidMilkable != null && CompBodyFluidMilkable.HasTorsoOrBreastInjury(Pawn) ? 1f : 0f;
+        float injury = Comp_BodyFluidMilkable != null && Comp_BodyFluidMilkable.HasTorsoOrBreastInjury(Pawn) ? 1f : 0f;
         float badHygiene = Pawn != null ? DubsBadHygieneCompat.GetHygieneRiskFactorForMastitis(Pawn) : 0f;
         var poolEntries = PoolEntriesFor(Pawn);
         bool mastitisOk = BodyFluid.RJW.RJWBreastTypeProfile.AggregateAnyMastitisSusceptible(poolEntries);
@@ -172,7 +172,7 @@ public partial class HediffComp_BodyFluidLactating : HediffComp_Lactating
         float pressureTerm = 0f;
         if (mastitisOk && ticksFullPool >= MilkRiskTipHelper.LongFullTicksThreshold)
         {
-            var milk = Pawn?.CompBodyFluidMilkable();
+            var milk = Pawn?.Comp_BodyFluidMilkable();
             float clogPressure = milk != null
                 ? BodyFluid.RJW.RJWBreastTypeProfile.AggregateClogPressure(poolEntries, milk.GetFullnessForKey, milk.GetAdaptationCapacityMultiplier())
                 : P * P * BodyFluid.RJW.RJWBreastTypeProfile.AggregateClogGainMult(poolEntries);
@@ -204,7 +204,7 @@ public partial class HediffComp_BodyFluidLactating : HediffComp_Lactating
         if (!BodyFluid.RJW.RJWBreastTypeProfile.AggregateAnyMastitisSusceptible(PoolEntriesFor(Pawn))) return;
         float crit = GetEffectiveInflammationCrit();
         if (currentInflammation < crit) return;
-        var milk = Pawn.CompBodyFluidMilkable();
+        var milk = Pawn.Comp_BodyFluidMilkable();
         if (milk == null || !milk.TryPickMastitisTarget(out BodyPartRecord targetPart, out string sideKey)) return;
         if (string.IsNullOrEmpty(sideKey)) return;
         milk.ApplyMastitisHit(targetPart, sideKey, 0.1f);
@@ -220,7 +220,7 @@ public partial class HediffComp_BodyFluidLactating : HediffComp_Lactating
         float fromInflammation = Mathf.Clamp01(1f - w * currentInflammation);
         float q = hunger * fromInflammation;
         q += LactationPhysiologyHelper.GetQualityOffset(Pawn);
-        var milk = CompBodyFluidMilkable;
+        var milk = Comp_BodyFluidMilkable;
         if (milk != null && milk.combatStress > 0.3f)
             q -= 0.08f * Mathf.Clamp01(milk.combatStress);
         // 劣质（含乳腺炎封顶）不被初乳保底抬成优质
@@ -344,7 +344,7 @@ public partial class HediffComp_BodyFluidLactating : HediffComp_Lactating
         severityFloorActive = true;
         // 分娩清诱导标志：同步 Comp 缓存，避免误开「停药退奶」整包
         ClearDrugInducedLactation();
-        CompBodyFluidMilkable?.AcknowledgeDrugInducedClearedWithoutWithdrawal();
+        Comp_BodyFluidMilkable?.AcknowledgeDrugInducedClearedWithoutWithdrawal();
     }
 
     /// <summary>雕塑周期等：只增加少量 U，不抬 Severity。</summary>
@@ -380,7 +380,7 @@ public partial class HediffComp_BodyFluidLactating : HediffComp_Lactating
             if (parent == null || Pawn.health?.hediffSet?.hediffs.Contains(parent) != true)
                 return;
         }
-        var milk = CompBodyFluidMilkable;
+        var milk = Comp_BodyFluidMilkable;
         // 单向只读镜像：Charge 仅同步显示乳池总营养，不再独立涨奶或扣粮。
         SyncChargeFromPool(triggerGathered: false);
     }
@@ -391,7 +391,7 @@ public partial class HediffComp_BodyFluidLactating : HediffComp_Lactating
         weaningReserveDays = 0f;
         suckStimulusLevel = 0f;
         ClearDrugInducedLactation();
-        CompBodyFluidMilkable?.ClearPools();
+        Comp_BodyFluidMilkable?.ClearPools();
         Pawn.health.RemoveHediff(parent);
     }
     /// <summary>流速估算的额外营养/天（未乘 basis）。实扣以 UpdateMilkPools 实测为准；本方法仅作无缓存回退。</summary>
@@ -426,19 +426,19 @@ public partial class HediffComp_BodyFluidLactating : HediffComp_Lactating
             if (!Pawn.IsMilkable())
                 return _tipCache = base.CompTipStringExtra;
             var lines = new List<string>();
-            float maxF = Mathf.Max(0.01f, CompBodyFluidMilkable?.maxFullness ?? 1f);
-            float totalMilk = CompBodyFluidMilkable != null ? CompBodyFluidMilkable.Fullness : Charge;
+            float maxF = Mathf.Max(0.01f, Comp_BodyFluidMilkable?.maxFullness ?? 1f);
+            float totalMilk = Comp_BodyFluidMilkable != null ? Comp_BodyFluidMilkable.Fullness : Charge;
             // 舒适满（maxFullness）用于状态文案；流速停显用撑大硬顶口径（IsPoolFullForNutrition）
             bool atComfortFull = totalMilk >= maxF;
-            bool flowStopped = CompBodyFluidMilkable?.IsPoolFullForNutrition() ?? atComfortFull;
-            float reabsorbed = CompBodyFluidMilkable != null ? CompBodyFluidMilkable.GetReabsorbedNutritionPerDay() : 0f;
+            bool flowStopped = Comp_BodyFluidMilkable?.IsPoolFullForNutrition() ?? atComfortFull;
+            float reabsorbed = Comp_BodyFluidMilkable != null ? Comp_BodyFluidMilkable.GetReabsorbedNutritionPerDay() : 0f;
             bool isShrinking = reabsorbed > 0f;
             float growthSpeed = PawnUtility.BodyResourceGrowthSpeed(Pawn);
 
             // 状态与停流/扣粮口径对齐：舒适满但仍在灌撑大 →「撑大中」；硬顶停流才「池满」
             TaggedString stateLabel;
             if (growthSpeed == 0f)
-                stateLabel = "LactatingStoppedBecauseHungry".Translate().Colorize(ColorLibrary.RedReadable);
+                stateLabel = "BodyFluid.LactatingStoppedBecauseHungry".Translate().Colorize(ColorLibrary.RedReadable);
             else if (flowStopped)
                 stateLabel = isShrinking ? "BodyFluid.LactatingStateFullShrinking".Translate() : "BodyFluid.LactatingStateFull".Translate();
             else if (atComfortFull)
@@ -451,10 +451,10 @@ public partial class HediffComp_BodyFluidLactating : HediffComp_Lactating
             lines.Add("BodyFluid.TipStateStorage".Translate(stateLabel, milkStr, maxStr, pct));
 
             // 适应 → TipCapAdapt；仅撑大硬顶 → TipCapStretch（勿把 ×1.2 误标为适应）
-            if (CompBodyFluidMilkable != null)
+            if (Comp_BodyFluidMilkable != null)
             {
-                float adaptMult = CompBodyFluidMilkable.GetAdaptationCapacityMultiplier();
-                float hardCap = CompBodyFluidMilkable.GetStretchTotalCapacity();
+                float adaptMult = Comp_BodyFluidMilkable.GetAdaptationCapacityMultiplier();
+                float hardCap = Comp_BodyFluidMilkable.GetStretchTotalCapacity();
                 string hardStr = hardCap.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute);
                 if (adaptMult > 1.005f)
                 {
@@ -500,7 +500,7 @@ public partial class HediffComp_BodyFluidLactating : HediffComp_Lactating
             if (milkDef != null)
             {
                 // 路线 A：预计产瓶数与 IsMilkReadyToGather 同口径，读取双库合计当量
-                float estiItems = CompBodyFluidMilkable != null ? CompBodyFluidMilkable.TotalPoolEquivalent() : Charge;
+                float estiItems = Comp_BodyFluidMilkable != null ? Comp_BodyFluidMilkable.TotalPoolEquivalent() : Charge;
                 string productLine = "BodyFluid.TipProductShort".Translate(
                     milkDef.label,
                     estiItems.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute));
@@ -513,13 +513,13 @@ public partial class HediffComp_BodyFluidLactating : HediffComp_Lactating
             if (Mathf.Abs(fert - 1f) >= 0.02f)
                 lines.Add("BodyFluid.TipFertilityLactating".Translate(fert.ToStringPercent()));
 
-            if (CompBodyFluidMilkable != null && CompBodyFluidMilkable.lactationParity > 0)
-                lines.Add("BodyFluid.TipParity".Translate(CompBodyFluidMilkable.lactationParity));
+            if (Comp_BodyFluidMilkable != null && Comp_BodyFluidMilkable.lactationParity > 0)
+                lines.Add("BodyFluid.TipParity".Translate(Comp_BodyFluidMilkable.lactationParity));
 
             // 4.1 初乳剩余小时数
-            if (CompBodyFluidMilkable != null && LactationPhysiologyHelper.IsInColostrumPeriod(CompBodyFluidMilkable) && Find.TickManager != null)
+            if (Comp_BodyFluidMilkable != null && LactationPhysiologyHelper.IsInColostrumPeriod(Comp_BodyFluidMilkable) && Find.TickManager != null)
             {
-                float remHours = Mathf.Max(0f, (LactationPhysiologyHelper.ColostrumDurationTicks - (Find.TickManager.TicksGame - CompBodyFluidMilkable.lactationBirthTick)) / 2500f);
+                float remHours = Mathf.Max(0f, (LactationPhysiologyHelper.ColostrumDurationTicks - (Find.TickManager.TicksGame - Comp_BodyFluidMilkable.lactationBirthTick)) / 2500f);
                 lines.Add("BodyFluid.TipColostrumRemaining".Translate(remHours.ToString("0.0")));
             }
 
@@ -547,21 +547,21 @@ public partial class HediffComp_BodyFluidLactating : HediffComp_Lactating
                     else if (fillOnce > 1E-5f)
                         lines.Add("BodyFluid.TipHungerFillOnly".Translate(fillStr));
                 }
-                float pool = CompBodyFluidMilkable?.Fullness ?? 0f;
-                float totalNut = CompBodyFluidMilkable?.TotalNutrition() ?? Charge;
+                float pool = Comp_BodyFluidMilkable?.Fullness ?? 0f;
+                float totalNut = Comp_BodyFluidMilkable?.TotalNutrition() ?? Charge;
                 lines.Add("BodyFluid.TipDualStore".Translate(
                     pool.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute),
                     totalNut.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
             }
             else if (Pawn.needs?.energy != null)
             {
-                float energyPerDay = CompBodyFluidMilkable != null && CompBodyFluidMilkable.LastNutritionSettleTick >= 0
-                    ? CompBodyFluidMilkable.LastAppliedEnergyPerDay
+                float energyPerDay = Comp_BodyFluidMilkable != null && Comp_BodyFluidMilkable.LastNutritionSettleTick >= 0
+                    ? Comp_BodyFluidMilkable.LastAppliedEnergyPerDay
                     : ExtraEnergyPerDay() * FoodEnergyHelper.LactationExtraNutritionBasisFactor();
                 if (growthSpeed > 0f && !flowStopped && energyPerDay > 1E-5f)
                     lines.Add("BodyFluid.TipMechEnergy".Translate(
                         energyPerDay.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
-                float pool = CompBodyFluidMilkable?.Fullness ?? 0f;
+                float pool = Comp_BodyFluidMilkable?.Fullness ?? 0f;
                 lines.Add("BodyFluid.TipDualStoreMech".Translate(
                     pool.ToStringByStyle(ToStringStyle.FloatMaxTwo, ToStringNumberSense.Absolute)));
             }
@@ -632,8 +632,8 @@ public partial class HediffComp_BodyFluidLactating : HediffComp_Lactating
         {
             if (!IsPermanentLactation)
                 EnsureReserveInitialized();
-            float maxF = Mathf.Max(0.01f, CompBodyFluidMilkable?.maxFullness ?? 1f);
-            float fullness = CompBodyFluidMilkable != null ? CompBodyFluidMilkable.Fullness : Charge;
+            float maxF = Mathf.Max(0.01f, Comp_BodyFluidMilkable?.maxFullness ?? 1f);
+            float fullness = Comp_BodyFluidMilkable != null ? Comp_BodyFluidMilkable.Fullness : Charge;
             string pct = (fullness / maxF).ToStringPercent();
             string body = IsPermanentLactation
                 ? "BodyFluid.TipLabelPermFullness".Translate(Lang.Permanent, pct)
@@ -643,13 +643,13 @@ public partial class HediffComp_BodyFluidLactating : HediffComp_Lactating
     }
     public void SetMilkFullness(float fullness)
     {
-        CompBodyFluidMilkable?.SetFullness(fullness);
+        Comp_BodyFluidMilkable?.SetFullness(fullness);
     }
 
     /// <summary>单向只读镜像：将唯一主库（左右乳池）的当前总营养覆写到原版 Charge 供外部读取，不产奶不扣粮。</summary>
     public void SyncChargeFromPool(bool triggerGathered = true)
     {
-        var milk = CompBodyFluidMilkable;
+        var milk = Comp_BodyFluidMilkable;
         if (milk == null || milk.UseVanillaAnimalTrack) return;
         float full = Props?.fullChargeAmount ?? 1f;
         Charge = DualMilkStoreMath.ComputeMirroredCharge(milk.TotalNutrition(), full);

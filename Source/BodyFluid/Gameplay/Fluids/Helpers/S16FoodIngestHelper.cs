@@ -21,7 +21,7 @@ public static class S16FoodIngestHelper
         string dn = food.def.defName;
         if (dn != CookieDef && dn != NectarDef) return;
 
-        Pawn producer = food.TryGetComp<CompShowProducer>()?.producer;
+        Pawn producer = food.TryGetComp<Comp_ShowProducer>()?.producer;
         if (producer != null && !producer.Destroyed)
             ApplyProducerScentThoughts(ingester, producer);
 

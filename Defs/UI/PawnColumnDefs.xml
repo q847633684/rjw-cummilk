@@ -2,7 +2,7 @@
 <Defs>
 	<!-- Merged into RJW pawn tables (see Integrations/RJW/Patches/RJW_PawnTableDefs.xml). -->
 	<PawnColumnDef>
-		<defName>Milk_Fullness</defName>
+		<defName>BodyFluid_MilkFullness</defName>
 		<label>Fullness</label>
 		<workerClass>BodyFluid.UI.PawnColumnWorker_MilkFullness</workerClass>
 		<sortable>true</sortable>
@@ -11,7 +11,7 @@
 	</PawnColumnDef>
 
 	<PawnColumnDef>
-		<defName>Milk_ProducerRestrictions</defName>
+		<defName>BodyFluid_ProducerRestrictions</defName>
 		<label>Fluid access</label>
 		<headerTip>Fluid access: self hand/machine milking and who may suckle, hand-milk, machine-milk, or eat products.</headerTip>
 		<workerClass>BodyFluid.UI.PawnColumnWorker_ProducerRestrictions</workerClass>
@@ -21,7 +21,7 @@
 	</PawnColumnDef>
 
 	<PawnColumnDef>
-		<defName>Milk_Dev</defName>
+		<defName>BodyFluid_Dev</defName>
 		<label>Lactating (Dev)</label>
 		<workerClass>BodyFluid.UI.PawnColumnWorker_Dev</workerClass>
 		<sortable>false</sortable>

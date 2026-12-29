@@ -57,8 +57,8 @@ public class Comp_LivingLatexFluid : ThingComp
         Comp_LivingLatexFluid otherFluid = other.TryGetComp<Comp_LivingLatexFluid>();
         if (otherFluid == null || otherFluid.lineage != lineage)
             return false;
-        Pawn myProducer = parent?.TryGetComp<CompShowProducer>()?.producer;
-        Pawn otherProducer = other.TryGetComp<CompShowProducer>()?.producer;
+        Pawn myProducer = parent?.TryGetComp<Comp_ShowProducer>()?.producer;
+        Pawn otherProducer = other.TryGetComp<Comp_ShowProducer>()?.producer;
         return myProducer == otherProducer;
     }
 
@@ -396,8 +396,8 @@ public class Comp_LivingLatexSuit : ThingComp
     public static bool ProducerMatches(Thing fluidStack, Thing suit)
     {
         if (fluidStack == null || suit == null) return false;
-        Pawn fluidProducer = fluidStack.TryGetComp<CompShowProducer>()?.producer;
-        Pawn suitProducer = suit.TryGetComp<CompShowProducer>()?.producer;
+        Pawn fluidProducer = fluidStack.TryGetComp<Comp_ShowProducer>()?.producer;
+        Pawn suitProducer = suit.TryGetComp<Comp_ShowProducer>()?.producer;
         return fluidProducer == suitProducer;
     }
 

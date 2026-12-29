@@ -64,7 +64,7 @@ public partial class HediffWithComps_BodyFluidLactating : HediffWithComps
             // 只读：Severity 钳制见 PostTick，避免 UI/信息卡 getter 写副作用
             if (pawn == null || (!pawn.IsMilkable() && pawn.RaceProps.Humanlike))
                 return vanillaStage ?? (vanillaStage = new HediffStage { fertilityFactor = 0.05f });
-            var comp = pawn.CompBodyFluidMilkable();
+            var comp = pawn.Comp_BodyFluidMilkable();
             int raw = GetStageIndex(this.Severity, (comp?.Fullness ?? 0f) >= Mathf.Max(0.01f, comp?.maxFullness ?? 1f));
             int idx = Mathf.Clamp(raw, 0, hediffStages.Length - 1);
             HediffStage stage = hediffStages[idx];

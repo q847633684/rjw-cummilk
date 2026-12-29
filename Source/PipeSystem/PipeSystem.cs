@@ -50,7 +50,7 @@ internal static class ApplyPatches
         if (!BuiltInPipeSystemToggle.IsEnabled) return false;
         if (milkThing.def == BodyFluidDefOf.BodyFluid_HumanMilk) return false;
         if (milkThing.def?.defName == "Cumpilation_Cum") return false;
-        if (milkThing.TryGetComp<CompShowProducer>() is CompShowProducer comp
+        if (milkThing.TryGetComp<Comp_ShowProducer>() is Comp_ShowProducer comp
             && comp.producer != null && comp.producer.RaceProps.Humanlike)
             return false;
         if (building.GetPipeNetForThing(milkThing.def) is PipeNet pipeNet)
@@ -201,7 +201,7 @@ internal static class ApplyPatches
             // BodyFluidSettings 为 internal；未开质量时 Inspect/市价本就不读 milkQuality
             if (__result.def != DefDatabase<ThingDef>.GetNamedSilentFail("Milk"))
                 return;
-            var show = __result.TryGetComp<CompShowProducer>();
+            var show = __result.TryGetComp<Comp_ShowProducer>();
             if (show == null || show.milkQuality >= 0f) return;
             show.milkQuality = 0.65f;
         }

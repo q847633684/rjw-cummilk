@@ -58,7 +58,7 @@ public static class RJWSexAndFertility
                 comp.AddLetdownReflexStimulus(e.Key, stimulusMult * 0.65f * quirkBoost);
             return;
         }
-        var milk = pawn.CompBodyFluidMilkable();
+        var milk = pawn.Comp_BodyFluidMilkable();
         string best = null;
         float bestF = -1f;
         for (int i = 0; i < entries.Count; i++)
@@ -93,7 +93,7 @@ public static class RJWSexAndFertility
         if (!pawn.IsInLactatingState()) return;
         if (RjwBondageHelper.IsBreastChastityLocked(pawn))
             return;
-        var milk = pawn.TryGetComp<CompBodyFluidMilkable>();
+        var milk = pawn.TryGetComp<Comp_BodyFluidMilkable>();
         if (milk == null) return;
         var drainedKeys = new List<string>(4);
         // 胸部接触：只泄更满侧（及近满同档）；其它行为才泄全侧撑大
@@ -124,7 +124,7 @@ public static class RJWSexAndFertility
             milk.demonClimaxQualityBoostUntilTick = Find.TickManager.TicksGame + 2500;
     }
 
-    static List<string> CollectBreastContactSideKeys(Pawn pawn, CompBodyFluidMilkable milk)
+    static List<string> CollectBreastContactSideKeys(Pawn pawn, Comp_BodyFluidMilkable milk)
     {
         pawn.GetBreastPoolEntries(SexFertilityPoolScratch);
         var entries = SexFertilityPoolScratch;
@@ -274,8 +274,8 @@ public static class RJWSexAndFertility
         if (sucker == null || feeder == null || sucker == feeder) return;
         if (!feeder.IsInLactatingState()) return;
         if (RjwBondageHelper.IsBreastChastityLocked(feeder)) return;
-        if (feeder.CompBodyFluidMilkable()?.allowedSucklers?.Contains(sucker) != true) return;
-        var milk = feeder.CompBodyFluidMilkable();
+        if (feeder.Comp_BodyFluidMilkable()?.allowedSucklers?.Contains(sucker) != true) return;
+        var milk = feeder.Comp_BodyFluidMilkable();
         if (milk == null || milk.TotalPoolEquivalent() < 0.15f) return;
         var keys = new List<string>(2);
         float take = milk.DrainDualStore(0.08f, keys, wantIsNutrition: false,

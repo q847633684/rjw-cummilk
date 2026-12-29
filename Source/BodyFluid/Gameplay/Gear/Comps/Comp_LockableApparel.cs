@@ -149,7 +149,7 @@ public class Comp_LockableApparel : ThingComp
 
         string newKey = GenerateHexKey32();
         string newName = GenerateEngravedName(newKey);
-        Pawn producer = parent.TryGetComp<CompShowProducer>()?.producer;
+        Pawn producer = parent.TryGetComp<Comp_ShowProducer>()?.producer;
 
         if (consumedHololock != null)
             ConsumeOne(consumedHololock);

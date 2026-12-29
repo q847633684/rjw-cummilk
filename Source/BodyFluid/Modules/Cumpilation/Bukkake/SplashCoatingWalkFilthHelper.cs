@@ -28,7 +28,7 @@ public static class SplashCoatingWalkFilthHelper
     static SexFluidDef GirlCumFluid =>
         _girlCumFluid ??= DefDatabase<SexFluidDef>.GetNamedSilentFail(GirlCumFluidDefName);
 
-    public static void TickGirlCum(Pawn pawn, CompBodyFluidMilkable milk)
+    public static void TickGirlCum(Pawn pawn, Comp_BodyFluidMilkable milk)
     {
         if (!CanRunWalkFilth(pawn)) return;
 
@@ -59,7 +59,7 @@ public static class SplashCoatingWalkFilthHelper
     public static void ClearGirlCumTrailOnBodyWash(Pawn pawn)
     {
         if (pawn == null) return;
-        var milk = pawn.CompBodyFluidMilkable();
+        var milk = pawn.Comp_BodyFluidMilkable();
         if (milk == null) return;
         milk.girlCumCoatTrail01 = 0f;
         milk.lastGirlCumCoatWalkCell = IntVec3.Invalid;

@@ -39,12 +39,12 @@
   <BodyFluid_RitualLetdownBoost.label>仪式喷乳</BodyFluid_RitualLetdownBoost.label>
   <BodyFluid_RitualLetdownBoost.description>集体挤奶仪式后的短时喷乳增益。</BodyFluid_RitualLetdownBoost.description>
   <BodyFluid_RitualLetdownBoost.stages.0.label>赐福喷乳</BodyFluid_RitualLetdownBoost.stages.0.label>
-  <Lactating_Drug.label>药物泌乳</Lactating_Drug.label>
-  <Lactating_Drug.stages.0.label>泌乳中</Lactating_Drug.stages.0.label>
-  <Lactating_Permanent.label>永久泌乳</Lactating_Permanent.label>
-  <Lactating_Permanent.stages.0.label>泌乳中</Lactating_Permanent.stages.0.label>
-  <Heavy_Lactating_Permanent.label>重度永久泌乳</Heavy_Lactating_Permanent.label>
-  <Heavy_Lactating_Permanent.stages.0.label>泌乳中</Heavy_Lactating_Permanent.stages.0.label>
+  <BodyFluid_Lactating_Drug.label>药物泌乳</BodyFluid_Lactating_Drug.label>
+  <BodyFluid_Lactating_Drug.stages.0.label>泌乳中</BodyFluid_Lactating_Drug.stages.0.label>
+  <BodyFluid_Lactating_Permanent.label>永久泌乳</BodyFluid_Lactating_Permanent.label>
+  <BodyFluid_Lactating_Permanent.stages.0.label>泌乳中</BodyFluid_Lactating_Permanent.stages.0.label>
+  <BodyFluid_Heavy_Lactating_Permanent.label>重度永久泌乳</BodyFluid_Heavy_Lactating_Permanent.label>
+  <BodyFluid_Heavy_Lactating_Permanent.stages.0.label>泌乳中</BodyFluid_Heavy_Lactating_Permanent.stages.0.label>
 
   <!-- ========== 乳井 Health Conditions ========== -->
   <!-- Cumpilation_Cumflation 体内精液膨胀 -->

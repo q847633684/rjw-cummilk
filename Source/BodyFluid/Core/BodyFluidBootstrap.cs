@@ -31,7 +31,7 @@ public static class BodyFluidBootstrap
 
         using (StartupProfiler.Scope(nameof(PatchBootstrap)))
             PatchBootstrap.ApplyAll(BodyFluidMod.Harmony);
-        PackageIdAliasPatch.WarnIfRealCumpilationPresent();
+        Patch_PackageIdAlias.WarnIfRealCumpilationPresent();
     }
 
     public static void Init()

@@ -22,7 +22,7 @@ public class BodyFluidMod : Mod
         bodyFluidMod = content;
         Harmony = new Harmony("tiantian.rimworld.mod.bodyfluids");
         // 尽早伪装旧 packageId，供其它 mod 的 StaticConstructorOnStartup / IsActive 检测
-        PackageIdAliasPatch.ApplyEarly(Harmony);
+        Patch_PackageIdAlias.ApplyEarly(Harmony);
         try
         {
             Settings = base.GetSettings<BodyFluidSettings>();

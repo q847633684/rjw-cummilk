@@ -100,7 +100,7 @@ public class Recipe_UpgradeWornLockedLatex : Recipe_Surgery
         ThingDef stuff = ext.targetApparelDef.MadeFromStuff ? wornSource.Stuff : null;
         Apparel upgraded = (Apparel)ThingMaker.MakeThing(ext.targetApparelDef, stuff);
 
-        CompShowProducer show = upgraded.TryGetComp<CompShowProducer>();
+        Comp_ShowProducer show = upgraded.TryGetComp<Comp_ShowProducer>();
         if (show != null)
         {
             show.producer = stamp.Producer;

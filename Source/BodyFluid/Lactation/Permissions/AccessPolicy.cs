@@ -38,7 +38,7 @@ public static class AccessPolicy
             return AccessDecision.Deny(AccessPolicyCore.FailNotOnMilkList);
 
         ConsumableKind kind = ResolveConsumableKind(product);
-        CompShowProducer show = product.TryGetComp<CompShowProducer>();
+        Comp_ShowProducer show = product.TryGetComp<Comp_ShowProducer>();
         Pawn producer = show?.producer;
         bool isSelf = producer == null || producer == eater;
         bool bypass = eater.IsPrisonerOfColony || eater.IsSlaveOfColony;
@@ -47,7 +47,7 @@ public static class AccessPolicy
         bool listedCum = false;
         if (!isSelf && producer != null)
         {
-            CompBodyFluidMilkable milk = producer.CompBodyFluidMilkable();
+            Comp_BodyFluidMilkable milk = producer.Comp_BodyFluidMilkable();
             listedMilk = milk?.allowedConsumers != null && milk.allowedConsumers.Contains(eater);
             listedCum = milk?.allowedCumConsumers != null && milk.allowedCumConsumers.Contains(eater);
         }
@@ -155,7 +155,7 @@ public static class AccessPolicy
     public static bool CanSelfHandMilk(Pawn pawn, out string failKey)
     {
         failKey = null;
-        if (pawn?.CompBodyFluidMilkable()?.MilkSettings?.allowSelfHand != true)
+        if (pawn?.Comp_BodyFluidMilkable()?.MilkSettings?.allowSelfHand != true)
         {
             failKey = AccessPolicyCore.FailNotOnMilkList;
             return false;
@@ -166,7 +166,7 @@ public static class AccessPolicy
     public static bool CanSelfMachineMilk(Pawn pawn, out string failKey)
     {
         failKey = null;
-        if (pawn?.CompBodyFluidMilkable()?.MilkSettings?.allowSelfMachine != true)
+        if (pawn?.Comp_BodyFluidMilkable()?.MilkSettings?.allowSelfMachine != true)
         {
             failKey = AccessPolicyCore.FailNotOnMilkList;
             return false;

@@ -30,7 +30,7 @@ public static class BreastWetVisualHelper
             wetLeft = Mathf.Clamp01(wetLeft * 1.38f);
     }
 
-    public static void DrawChestWetLayers(Pawn pawn, CompBodyFluidMilkable milk, float altitude)
+    public static void DrawChestWetLayers(Pawn pawn, Comp_BodyFluidMilkable milk, float altitude)
     {
         if (pawn == null || milk == null) return;
         RealisticOverflowWetHelper.GetDisplayWet(milk, out float wetL, out float wetR);
@@ -41,7 +41,7 @@ public static class BreastWetVisualHelper
         DrawBedSheetWetIfSleeping(pawn, wetL, wetR, altitude);
     }
 
-    static void DrawLowerPairStains(Pawn pawn, CompBodyFluidMilkable milk, float altitude)
+    static void DrawLowerPairStains(Pawn pawn, Comp_BodyFluidMilkable milk, float altitude)
     {
         pawn.GetBreastPoolEntries(WetVisualPoolScratch);
         var entries = WetVisualPoolScratch;
@@ -74,7 +74,7 @@ public static class BreastWetVisualHelper
         }
     }
 
-    static void DrawFillAsymmetryBulge(Pawn pawn, CompBodyFluidMilkable milk, float altitude)
+    static void DrawFillAsymmetryBulge(Pawn pawn, Comp_BodyFluidMilkable milk, float altitude)
     {
         pawn.GetBreastPoolEntries(WetVisualPoolScratch);
         var entries = WetVisualPoolScratch;

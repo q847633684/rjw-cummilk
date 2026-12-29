@@ -21,7 +21,7 @@ public class WorkGiver_BodyFluidMilk : WorkGiver_Milk
 
     protected override CompHasGatherableBodyResource GetComp(Pawn animal)
     {
-        return animal.CompBodyFluidMilkable();
+        return animal.Comp_BodyFluidMilkable();
     }
 
     public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
@@ -43,7 +43,7 @@ public class WorkGiver_BodyFluidMilk : WorkGiver_Milk
         spot = null;
         target = t as Pawn ?? t?.TryGetComp<CompEntityHolder>()?.HeldPawn;
         if (target == null) return false;
-        CompBodyFluidMilkable animalComp = target.CompBodyFluidMilkable();
+        Comp_BodyFluidMilkable animalComp = target.Comp_BodyFluidMilkable();
         if (animalComp != null && animalComp.UseVanillaAnimalTrack)
         {
             if (target == pawn
@@ -133,7 +133,7 @@ public class WorkGiver_BodyFluidMilk : WorkGiver_Milk
             return false;
         }
 
-        CompBodyFluidMilkable comp = target.CompBodyFluidMilkable();
+        Comp_BodyFluidMilkable comp = target.Comp_BodyFluidMilkable();
         // 强制指令保留原来的找点顺序，未满时仍先给出缺机器提示。
         if (!forced && !CanAutoMilkNow(comp, target))
             return false;
@@ -150,7 +150,7 @@ public class WorkGiver_BodyFluidMilk : WorkGiver_Milk
         return pawn.CanReserve(target, 1, -1, null, forced);
     }
 
-    static bool CanAutoMilkNow(CompBodyFluidMilkable comp, Pawn target)
+    static bool CanAutoMilkNow(Comp_BodyFluidMilkable comp, Pawn target)
     {
         if (comp?.ActiveAndFull != true) return false;
         var cumflation = Cumpilation.Cumflation.CumflationUtility.TryGetCumflationHediff(target);
@@ -174,7 +174,7 @@ public class WorkGiver_BodyFluidMilk : WorkGiver_Milk
         // 勿走 PotentialWorkThingsGlobal（可能排序）；仅探测是否有可挤目标
         foreach (Pawn target in pawn.Map.AllColonyPawns())
         {
-            CompBodyFluidMilkable comp = target.CompBodyFluidMilkable();
+            Comp_BodyFluidMilkable comp = target.Comp_BodyFluidMilkable();
             if (comp?.ActiveAndFull == true)
                 return false;
         }
@@ -186,7 +186,7 @@ public class WorkGiver_BodyFluidMilk : WorkGiver_Milk
         milkCandidates.Clear();
         foreach (Pawn target in pawn.Map.AllColonyPawns())
         {
-            if (target?.CompBodyFluidMilkable()?.ActiveAndFull == true)
+            if (target?.Comp_BodyFluidMilkable()?.ActiveAndFull == true)
                 milkCandidates.Add(target);
         }
         if (BodyFluidSettings.aiPreferHighFullnessTargets && milkCandidates.Count > 1)
@@ -197,7 +197,7 @@ public class WorkGiver_BodyFluidMilk : WorkGiver_Milk
     static float FullnessOf(Thing thing)
     {
         Pawn p = thing as Pawn ?? thing?.TryGetComp<CompEntityHolder>()?.HeldPawn;
-        CompBodyFluidMilkable comp = p?.CompBodyFluidMilkable();
+        Comp_BodyFluidMilkable comp = p?.Comp_BodyFluidMilkable();
         if (comp == null) return 0f;
         return comp.Fullness / Mathf.Max(0.01f, comp.maxFullness);
     }

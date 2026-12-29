@@ -70,7 +70,7 @@ public class Alert_NearMilkOverflow : Alert
     void Consider(Pawn p)
     {
         if (p == null || !p.IsLactating() || !p.IsMilkable()) return;
-        var comp = p.CompBodyFluidMilkable();
+        var comp = p.Comp_BodyFluidMilkable();
         if (comp == null) return;
         float maxF = Mathf.Max(0.01f, comp.maxFullness);
         float ratio = comp.Fullness / maxF;

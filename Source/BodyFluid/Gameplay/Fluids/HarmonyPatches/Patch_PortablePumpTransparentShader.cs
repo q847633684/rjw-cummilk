@@ -19,7 +19,7 @@ namespace BodyFluid.Fluids;
 /// 便携吸奶/吸精/吸阴泵（含带锁）穿戴贴图强制使用 Transparent 着色器，
 /// 避免原版与 SAR 默认 Cutout 着色器将半透明罩子裁成 100% 不透明实心块遮挡原器官。
 /// </summary>
-public static class PortablePumpTransparentShaderPatch
+public static class Patch_PortablePumpTransparentShader
 {
     internal static bool HasSizedApparel;
 
@@ -56,10 +56,10 @@ public static class Patch_ApparelGraphicRecordGetter_PortablePumpTransparent
             return;
         // 不能在此返回 false 跳过原版节点，否则 PawnRenderTree 不会生成 sourceApparelNode，
         // SAR 也无法接管替换为 ApparelBodyParts 节点。SAR 目录含 Base 贴图时会自动移除原版节点。
-        if (PortablePumpTransparentShaderPatch.IsPortablePump(apparel.def))
+        if (Patch_PortablePumpTransparentShader.IsPortablePump(apparel.def))
         {
             rec = new ApparelGraphicRecord(
-                PortablePumpTransparentShaderPatch.ToTransparent(rec.graphic),
+                Patch_PortablePumpTransparentShader.ToTransparent(rec.graphic),
                 rec.sourceApparel);
             return;
         }
@@ -81,7 +81,7 @@ public static class Patch_SizedApparel_PortablePumpTransparent
     {
         Type t = AccessTools.TypeByName("SizedApparel.SizedApparelApparelRenderNode");
         _target = t != null ? AccessTools.Method(t, "TryGetGraphicApparel") : null;
-        PortablePumpTransparentShaderPatch.HasSizedApparel = _target != null;
+        Patch_PortablePumpTransparentShader.HasSizedApparel = _target != null;
         return _target != null;
     }
 
@@ -92,10 +92,10 @@ public static class Patch_SizedApparel_PortablePumpTransparent
     {
         if (__result.sourceApparel == null || __result.graphic == null)
             return;
-        if (PortablePumpTransparentShaderPatch.IsPortablePump(__result.sourceApparel.def))
+        if (Patch_PortablePumpTransparentShader.IsPortablePump(__result.sourceApparel.def))
         {
             __result = new ApparelGraphicRecord(
-                PortablePumpTransparentShaderPatch.ToTransparent(__result.graphic),
+                Patch_PortablePumpTransparentShader.ToTransparent(__result.graphic),
                 __result.sourceApparel);
             return;
         }
@@ -130,14 +130,14 @@ public static class Patch_SizedApparel_PortablePumpHideNorth
         // 便携泵不是 bondage_gear_def，但 Base 空图会让 SAR 拆掉原版 worn 节点，结果身上什么都不画。
         if (!__result
             && node?.apparel != null
-            && PortablePumpTransparentShaderPatch.IsPortablePump(node.apparel.def)
+            && Patch_PortablePumpTransparentShader.IsPortablePump(node.apparel.def)
             && parms.flags.FlagSet(PawnRenderFlags.Clothes))
         {
             __result = true;
         }
         if (!__result || parms.facing != Rot4.North)
             return;
-        if (node?.apparel == null || !PortablePumpTransparentShaderPatch.IsPortablePump(node.apparel.def))
+        if (node?.apparel == null || !Patch_PortablePumpTransparentShader.IsPortablePump(node.apparel.def))
             return;
         // 朝北（背面）时：下体泵（吸精/吸阴）完全被臀部遮挡，跳过绘制；
         // 吸奶器（Breasts）保留绘制，以显示身体两侧露出的轮廓（*_north.png 已裁去背部遮挡区）。
@@ -217,7 +217,7 @@ public static class PortablePumpDrawSync
 
     public static void RegisterAndSync(PawnRenderNode node)
     {
-        if (node?.apparel == null || !PortablePumpTransparentShaderPatch.IsPortablePump(node.apparel.def))
+        if (node?.apparel == null || !Patch_PortablePumpTransparentShader.IsPortablePump(node.apparel.def))
             return;
         if (!Init())
             return;

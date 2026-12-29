@@ -38,11 +38,11 @@ public class CompProperties_HediffApparel : CompProperties
     public HediffApparelSeverityMode severityMode;
     public bool global;
 
-    public CompProperties_HediffApparel() => compClass = typeof(CompHediffApparel);
+    public CompProperties_HediffApparel() => compClass = typeof(Comp_HediffApparel);
 }
 
 /// <summary>穿着时为 pawn 添加/维护装备关联 Hediff（自 S16 Extensions 收编）。</summary>
-public class CompHediffApparel : ThingComp
+public class Comp_HediffApparel : ThingComp
 {
     public const string AddHediffsToPawnSignal = "HediffApparel_AddHediffsToPawnSignal";
     public const string RemoveHediffsFromPawnSignal = "HediffApparel_RemoveHediffsFromPawnSignal";
@@ -124,7 +124,7 @@ public class CompHediffApparel : ThingComp
                 break;
             case HediffApparelSeverityMode.Quality:
                 if (!parent.TryGetQuality(out var qc))
-                    Log.Warning($"CompHediffApparel: severityMode=Quality but {parent.Label} has no quality.");
+                    Log.Warning($"Comp_HediffApparel: severityMode=Quality but {parent.Label} has no quality.");
                 else
                     severity = ((float)qc + 1f) / Enum.GetNames(typeof(QualityCategory)).Length;
                 break;

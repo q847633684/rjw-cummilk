@@ -6,7 +6,7 @@ using Verse;
 
 namespace BodyFluid.Lactation;
 
-public partial class CompBodyFluidMilkable
+public partial class Comp_BodyFluidMilkable
 {
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {

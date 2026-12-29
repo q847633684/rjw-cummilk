@@ -11,7 +11,7 @@ using BodyFluid.Gear;
 namespace BodyFluid.Lactation;
 
 /// <summary>Lactating / 药物增益与负担 Hediff 维护（无序列化键变更）。</summary>
-public partial class CompBodyFluidMilkable
+public partial class Comp_BodyFluidMilkable
 {
     /// <summary>根据基因/物种/设置维护 Lactating Hediff（增删与 Severity），仅在池间隔更新调用，避免 Active getter 产生副作用。</summary>
     private void EnsureLactatingHediffFromConditions()

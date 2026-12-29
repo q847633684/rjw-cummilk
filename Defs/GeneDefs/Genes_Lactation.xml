@@ -1,6 +1,6 @@
 <Defs>
     <GeneDef Name="BodyFluid_MilkBase" Abstract="True">
-        <displayCategory>Milk</displayCategory>
+        <displayCategory>BodyFluid_Milk</displayCategory>
         <exclusionTags>
             <li>Milk</li>
         </exclusionTags>
@@ -24,7 +24,7 @@
         <biostatMet>1</biostatMet>
     </GeneDef>
     <GeneDef>
-        <displayCategory>Milk</displayCategory>
+        <displayCategory>BodyFluid_Milk</displayCategory>
         <defName>BodyFluid_Permanent_Lactation</defName>
         <label>permanent lactation</label>
         <labelShortAdj>permanent lactation</labelShortAdj>
@@ -36,7 +36,7 @@
     </GeneDef>
     <!-- 可与产奶量基因并存（不用 Milk exclusion） -->
     <GeneDef>
-        <displayCategory>Milk</displayCategory>
+        <displayCategory>BodyFluid_Milk</displayCategory>
         <defName>BodyFluid_Mastitis_Resistant</defName>
         <label>mastitis resistant</label>
         <labelShortAdj>mastitis-resistant</labelShortAdj>
@@ -50,7 +50,7 @@
         </exclusionTags>
     </GeneDef>
     <GeneDef>
-        <displayCategory>Milk</displayCategory>
+        <displayCategory>BodyFluid_Milk</displayCategory>
         <defName>BodyFluid_Low_Prolactin_Tolerance</defName>
         <label>stable prolactin response</label>
         <labelShortAdj>stable prolactin</labelShortAdj>
@@ -61,7 +61,7 @@
     </GeneDef>
     <!-- 喷乳反射：互斥；直接影响挤奶后 R 抬升 -->
     <GeneDef Name="BodyFluid_LetdownBase" Abstract="True">
-        <displayCategory>Milk</displayCategory>
+        <displayCategory>BodyFluid_Milk</displayCategory>
         <exclusionTags>
             <li>BodyFluid_Letdown</li>
         </exclusionTags>
@@ -86,7 +86,7 @@
     </GeneDef>
     <!-- 与抗炎对位 -->
     <GeneDef>
-        <displayCategory>Milk</displayCategory>
+        <displayCategory>BodyFluid_Milk</displayCategory>
         <defName>BodyFluid_Mastitis_Prone</defName>
         <label>mastitis prone</label>
         <labelShortAdj>mastitis-prone</labelShortAdj>
@@ -100,7 +100,7 @@
     </GeneDef>
     <!-- 胎生：分娩后 L/池初值 -->
     <GeneDef Name="BodyFluid_BirthLactationBase" Abstract="True">
-        <displayCategory>Milk</displayCategory>
+        <displayCategory>BodyFluid_Milk</displayCategory>
         <exclusionTags>
             <li>BodyFluid_BirthLactation</li>
         </exclusionTags>

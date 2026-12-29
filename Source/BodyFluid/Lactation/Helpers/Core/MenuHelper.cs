@@ -101,7 +101,7 @@ public static class MenuHelper
                 }, actor.MilkDef()), actor, pawn);
         }
         // RISK-03：Beer.ingestible 判空（其它 Mod 改动 Def 时避免 NRE）。
-        string roomName = "SomeonesRoom".Translate().Replace("{PAWN_labelShort}", pawn.LabelShort).Replace("{1}", Lang.Milk);
+        string roomName = "BodyFluid.PossessiveItem".Translate().Replace("{PAWN_labelShort}", pawn.LabelShort).Replace("{1}", Lang.Milk);
         string suckleText = Lang.Join(ThingDefOf.Beer?.ingestible != null
             ? ThingDefOf.Beer.ingestible.ingestCommandString.Replace("{0}", roomName)
             : roomName);
@@ -109,8 +109,8 @@ public static class MenuHelper
         bool keyOverride = BodyFluid.Lactation.BodyPortResolver.HasBreastAccessGate(pawn)
             && BodyFluid.Lactation.AccessPolicy.CanUsePort(actor, pawn, BodyFluid.Data.UnifiedBodyPort.Breasts, out _, actorPort: BodyFluid.Data.UnifiedBodyPort.Head);
         bool lockedEngorged = BodyFluid.RJW.RjwBondageHelper.IsBreastChastityLocked(pawn)
-            && (pawn.CompBodyFluidMilkable()?.Fullness ?? 0f)
-                >= (pawn.CompBodyFluidMilkable()?.maxFullness ?? 1f) * 0.75f;
+            && (pawn.Comp_BodyFluidMilkable()?.Fullness ?? 0f)
+                >= (pawn.Comp_BodyFluidMilkable()?.maxFullness ?? 1f) * 0.75f;
         // 持钥短排解：锁着且偏满时，持钥者可开锁吸一截（不再要求名单/囚奴额外条件）
         if (lockedEngorged && keyOverride
             && (!pawn.RaceProps.Humanlike || pawn.IsAdult())

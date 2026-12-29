@@ -290,13 +290,13 @@ public static partial class DubsBadHygieneCompat
     }
 
     /// <summary>
-    /// 在 CompBodyFluidMilkable.CompTickRare 中调用：
+    /// 在 Comp_BodyFluidMilkable.CompTickRare 中调用：
     /// 1) 膀胱大幅回升（刚用过马桶）→ 顺带排出部分 Cumflation / Stuffing；
     /// 2) 卫生大幅回升（刚淋浴/泡澡）→ 顺带卸可见溅层（与 DUR/脚边渍同批）；联动开启时轻微减炎；
     /// 3) 站在人奶污物格上 → 微幅扣卫生；
     /// 4) 泡温泉 → 加速减炎、极度胀奶/充盈低概率漏液。
     /// </summary>
-    public static void OnPawnRareTick(Pawn pawn, CompBodyFluidMilkable milkComp)
+    public static void OnPawnRareTick(Pawn pawn, Comp_BodyFluidMilkable milkComp)
     {
         if (pawn == null || !pawn.Spawned || pawn.needs == null || !IsDubsBadHygieneModPresent()) return;
         EnsureResolved();
@@ -403,7 +403,7 @@ public static partial class DubsBadHygieneCompat
             mastitis.Severity = Mathf.Max(0f, mastitis.Severity - delta);
             if (mastitis.Severity <= 0.001f) pawn.health.RemoveHediff(mastitis);
         }
-        pawn.CompBodyFluidMilkable()?.PruneMastitisInflamedSides();
+        pawn.Comp_BodyFluidMilkable()?.PruneMastitisInflamedSides();
     }
 
     // ─── 模块 D：污水管网排污反射软桥 ────────────────────────────────────────

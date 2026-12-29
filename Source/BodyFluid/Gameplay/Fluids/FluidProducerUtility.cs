@@ -113,7 +113,7 @@ public static class FluidProducerUtility
     public static bool ShouldDestroyProducerlessItem(Thing thing, int now)
     {
         if (thing == null || thing.Destroyed || !IsDeletableFluidItemDef(thing.def)) return false;
-        var show = thing.TryGetComp<CompShowProducer>();
+        var show = thing.TryGetComp<Comp_ShowProducer>();
         if (show == null) return false;
         if (IsValidProducer(show.producer)) return false;
         if (show.mixedProducer) return false;

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <LanguageData>
-  <Chemical_BodyFluid_Prolactin_Chemical.label>催乳素</Chemical_BodyFluid_Prolactin_Chemical.label>
-  <Chemical_BodyFluid_Prolactin_Chemical.description>因催乳素成瘾，此人需要定期摄入相关药物以避免戒断症状。</Chemical_BodyFluid_Prolactin_Chemical.description>
+  <BodyFluid_Prolactin_Chemical.label>催乳素</BodyFluid_Prolactin_Chemical.label>
+  <BodyFluid_Prolactin_Chemical.description>因催乳素成瘾，此人需要定期摄入相关药物以避免戒断症状。</BodyFluid_Prolactin_Chemical.description>
 </LanguageData>

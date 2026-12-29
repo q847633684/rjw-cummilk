@@ -120,7 +120,7 @@ public static class LatexDualResonanceHelper
             Comp_LockableApparel lockComp = ap.TryGetComp<Comp_LockableApparel>();
             if (lockComp == null || !lockComp.IsLocked) continue;
 
-            Pawn prod = ap.TryGetComp<CompShowProducer>()?.producer;
+            Pawn prod = ap.TryGetComp<Comp_ShowProducer>()?.producer;
             if (prod == null || prod == wearer || prod.Dead || prod.Destroyed) continue;
             if (!NeuralKeyringUtility.HasKey(prod, lockComp.LockKey)) continue;
 
@@ -352,7 +352,7 @@ public static class LatexDualResonanceHelper
                 Apparel ap = worn[i];
                 if (ap == null) continue;
                 Comp_LockableApparel lc = ap.TryGetComp<Comp_LockableApparel>();
-                if (lc != null && lc.IsLocked && (lc.LockProducer == partner || ap.TryGetComp<CompShowProducer>()?.producer == partner))
+                if (lc != null && lc.IsLocked && (lc.LockProducer == partner || ap.TryGetComp<Comp_ShowProducer>()?.producer == partner))
                 {
                     lc.UnlockAndReturnLock(wearer, usedPhysicalKey: null, dropApparel: false, allowNeuralKey: true);
                     changed = true;
@@ -473,7 +473,7 @@ public static class LatexDualResonanceHelper
         if (pLact != null)
         {
             pLact.NotifySuckStimulus(Mathf.Clamp(stimulusMult * 0.025f, 0.005f, 0.04f));
-            var milk = partner.CompBodyFluidMilkable();
+            var milk = partner.Comp_BodyFluidMilkable();
             var entries = milk?.OpBreastPoolEntries();
             if (entries != null)
             {

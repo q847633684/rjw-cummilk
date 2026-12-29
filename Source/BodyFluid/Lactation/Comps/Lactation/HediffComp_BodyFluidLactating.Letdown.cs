@@ -153,7 +153,7 @@ public partial class HediffComp_BodyFluidLactating : HediffComp_Lactating
         if (BodyFluidDefOf.BodyFluid_OxytocinLetdown != null && Pawn.health?.hediffSet?.HasHediff(BodyFluidDefOf.BodyFluid_OxytocinLetdown) == true)
             deltaR *= 1.65f;
         // 吸/哺/泵/护理路径统一吃停药与应激外乘（Gather 仍会再乘台/氛围）
-        deltaR *= LactationPhysiologyHelper.GetLetdownStimulusMultiplier(Pawn, CompBodyFluidMilkable);
+        deltaR *= LactationPhysiologyHelper.GetLetdownStimulusMultiplier(Pawn, Comp_BodyFluidMilkable);
         deltaR *= Mathf.Max(0f, stimulusMult);
         float r = GetLetdownReflexRaw(sideKey);
         letdownReflexByKey[sideKey] = Mathf.Min(1f, r + Mathf.Clamp(deltaR, 0f, 1f));

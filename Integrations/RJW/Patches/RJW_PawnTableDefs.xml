@@ -9,21 +9,21 @@
 				<xpath>Defs/PawnTableDef[defName="RJW_PawnTable_Colonists"]/columns/li[text()="RemainingSpace"]</xpath>
 				<order>Prepend</order>
 				<value>
-					<li>Milk_Dev</li>
+					<li>BodyFluid_Dev</li>
 				</value>
 			</li>
 			<li Class="PatchOperationInsert">
 				<xpath>Defs/PawnTableDef[defName="RJW_PawnTable_Colonists"]/columns/li[text()="RemainingSpace"]</xpath>
 				<order>Prepend</order>
 				<value>
-					<li>Milk_ProducerRestrictions</li>
+					<li>BodyFluid_ProducerRestrictions</li>
 				</value>
 			</li>
 			<li Class="PatchOperationInsert">
 				<xpath>Defs/PawnTableDef[defName="RJW_PawnTable_Colonists"]/columns/li[text()="RemainingSpace"]</xpath>
 				<order>Prepend</order>
 				<value>
-					<li>Milk_Fullness</li>
+					<li>BodyFluid_MilkFullness</li>
 				</value>
 			</li>
 			<li Class="PatchOperationInsert">
@@ -37,21 +37,21 @@
 				<xpath>Defs/PawnTableDef[defName="RJW_PawnTable_Property"]/columns/li[text()="RemainingSpace"]</xpath>
 				<order>Prepend</order>
 				<value>
-					<li>Milk_Dev</li>
+					<li>BodyFluid_Dev</li>
 				</value>
 			</li>
 			<li Class="PatchOperationInsert">
 				<xpath>Defs/PawnTableDef[defName="RJW_PawnTable_Property"]/columns/li[text()="RemainingSpace"]</xpath>
 				<order>Prepend</order>
 				<value>
-					<li>Milk_ProducerRestrictions</li>
+					<li>BodyFluid_ProducerRestrictions</li>
 				</value>
 			</li>
 			<li Class="PatchOperationInsert">
 				<xpath>Defs/PawnTableDef[defName="RJW_PawnTable_Property"]/columns/li[text()="RemainingSpace"]</xpath>
 				<order>Prepend</order>
 				<value>
-					<li>Milk_Fullness</li>
+					<li>BodyFluid_MilkFullness</li>
 				</value>
 			</li>
 			<li Class="PatchOperationInsert">
@@ -65,14 +65,14 @@
 				<xpath>Defs/PawnTableDef[defName="RJW_PawnTable_Animals"]/columns/li[text()="RemainingSpace"]</xpath>
 				<order>Prepend</order>
 				<value>
-					<li>Milk_Dev</li>
+					<li>BodyFluid_Dev</li>
 				</value>
 			</li>
 			<li Class="PatchOperationInsert">
 				<xpath>Defs/PawnTableDef[defName="RJW_PawnTable_Animals"]/columns/li[text()="RemainingSpace"]</xpath>
 				<order>Prepend</order>
 				<value>
-					<li>Milk_Fullness</li>
+					<li>BodyFluid_MilkFullness</li>
 				</value>
 			</li>
 			<li Class="PatchOperationInsert">

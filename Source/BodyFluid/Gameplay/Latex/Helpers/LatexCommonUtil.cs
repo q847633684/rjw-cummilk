@@ -119,7 +119,7 @@ public static class LatexCommonUtil
         {
             Apparel ap = worn[i];
             if (ap?.TryGetComp<Comp_LivingLatexSuit>() == null) continue;
-            Pawn suitProd = ap.TryGetComp<CompShowProducer>()?.producer;
+            Pawn suitProd = ap.TryGetComp<Comp_ShowProducer>()?.producer;
             if (suitProd != null && suitProd != requiredProducer)
             {
                 mismatchedProducer = suitProd;
@@ -160,7 +160,7 @@ public static class LatexCommonUtil
         {
             Apparel ap = worn[i];
             if (ap?.TryGetComp<Comp_LivingLatexSuit>() == null) continue;
-            Pawn sp = ap.TryGetComp<CompShowProducer>()?.producer;
+            Pawn sp = ap.TryGetComp<Comp_ShowProducer>()?.producer;
             if (sp != null && sp != requiredProducer) continue;
             if (ap.def?.useHitPoints != true || ap.HitPoints >= ap.MaxHitPoints) continue;
 
@@ -205,7 +205,7 @@ public static class LatexCommonUtil
             Thing stack = ThingMaker.MakeThing(def);
             stack.stackCount = count;
 
-            CompShowProducer show = stack.TryGetComp<CompShowProducer>();
+            Comp_ShowProducer show = stack.TryGetComp<Comp_ShowProducer>();
             if (show != null)
             {
                 show.producer = producer;

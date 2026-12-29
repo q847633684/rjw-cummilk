@@ -1,6 +1,6 @@
 <Defs>
     <GeneCategoryDef>
-        <defName>Milk</defName>
+        <defName>BodyFluid_Milk</defName>
         <label>Milk</label>
         <displayPriorityInXenotype>339</displayPriorityInXenotype>
     </GeneCategoryDef>

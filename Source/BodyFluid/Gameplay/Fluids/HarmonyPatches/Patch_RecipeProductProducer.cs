@@ -16,7 +16,7 @@ namespace BodyFluid.Fluids;
 /// 配方产出盖章：挂 MakeRecipeProducts Postfix，直接遍历本轮产物，避免 Notify 时未落地扫格漏盖/覆写旧件。
 /// 冻存劣质由选料（Bill.IsFixedOrAllowedIngredient）+ 本类 Prefix 退料拦截。见 记忆库/逻辑.md §12.16。
 /// </summary>
-public static class RecipeProductProducerPatch
+public static class Patch_RecipeProductProducer
 {
     /// <summary>冻存封装安全网（原 PackFrozenMilkGuardPatch 合并）：MakeRecipeProducts 阶段原料不合格则不出货并退回原料。</summary>
     public static bool Prefix(RecipeDef recipeDef, Pawn worker, List<Thing> ingredients, ref IEnumerable<Thing> __result)
@@ -48,8 +48,8 @@ public static class RecipeProductProducerPatch
             int count = src.stackCount > 0 ? src.stackCount : 1;
             Thing copy = ThingMaker.MakeThing(src.def, src.Stuff);
             copy.stackCount = count;
-            var from = src.TryGetComp<CompShowProducer>();
-            var to = copy.TryGetComp<CompShowProducer>();
+            var from = src.TryGetComp<Comp_ShowProducer>();
+            var to = copy.TryGetComp<Comp_ShowProducer>();
             if (from != null && to != null)
             {
                 to.producer = from.producer;
@@ -79,18 +79,18 @@ public static class RecipeProductProducerPatch
         if (FluidRecipeExtender.IsExtended(recipeDef))
             FluidRecipeExtender.StampProducts(recipeDef, ingredients, products);
 
-        CompShowProducer source = null;
+        Comp_ShowProducer source = null;
         MilkFlavorOrigin ingredientFlavor = MilkFlavorOrigin.None;
         foreach (Thing t in ingredients)
         {
             if (t?.def == null) continue;
             if (ingredientFlavor == MilkFlavorOrigin.None)
             {
-                var fo = CompShowProducer.FlavorFromDef(t.def);
+                var fo = Comp_ShowProducer.FlavorFromDef(t.def);
                 if (fo != MilkFlavorOrigin.None)
                     ingredientFlavor = fo;
             }
-            var comp = t.TryGetComp<CompShowProducer>();
+            var comp = t.TryGetComp<Comp_ShowProducer>();
             if (comp == null) continue;
             if (comp.producer != null && (source == null || source.producer == null)) source = comp;
             else if (comp.producerKind != null && source == null) source = comp;
@@ -117,7 +117,7 @@ public static class RecipeProductProducerPatch
                 if (recipeDef.products[p].thingDef == thing.def) { isProduct = true; break; }
             }
             if (!isProduct) continue;
-            var comp = thing.TryGetComp<CompShowProducer>();
+            var comp = thing.TryGetComp<Comp_ShowProducer>();
             if (comp == null) continue;
             if (source != null && !FluidRecipeExtender.IsExtended(recipeDef))
             {
@@ -133,7 +133,7 @@ public static class RecipeProductProducerPatch
             {
                 for (int j = 0; j < ingredients.Count; j++)
                 {
-                    var fo = CompShowProducer.FlavorFromDef(ingredients[j]?.def);
+                    var fo = Comp_ShowProducer.FlavorFromDef(ingredients[j]?.def);
                     if (fo != MilkFlavorOrigin.None)
                     {
                         comp.ApplyFlavorStamp(fo);

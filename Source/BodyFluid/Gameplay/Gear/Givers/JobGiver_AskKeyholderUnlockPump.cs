@@ -25,7 +25,7 @@ public class JobGiver_AskKeyholderUnlockPump : ThinkNode_JobGiver
         if (!pawn.IsColonist || pawn.IsPrisonerOfColony || pawn.IsSlaveOfColony) return null;
         if (BodyFluidDefOf.BodyFluid_AskKeyholderUnlockPump == null) return null;
 
-        var milk = pawn.CompBodyFluidMilkable();
+        var milk = pawn.Comp_BodyFluidMilkable();
         if (milk == null || milk.maxFullness <= 0.01f || milk.Fullness / milk.maxFullness < 0.80f)
             return null;
 

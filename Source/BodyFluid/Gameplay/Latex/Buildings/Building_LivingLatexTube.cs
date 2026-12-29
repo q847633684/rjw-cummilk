@@ -138,7 +138,7 @@ public class Building_LivingLatexTube : Building_LatexOccupantPod, IProducerFlui
         if (fluid == null) return false;
         if (SpaceRemainingFor(thing) <= 0) return false;
 
-        Pawn producer = thing.TryGetComp<CompShowProducer>()?.producer;
+        Pawn producer = thing.TryGetComp<Comp_ShowProducer>()?.producer;
         if (producer == null)
             return false;
         if (storedAmount > 0.01f)
@@ -152,7 +152,7 @@ public class Building_LivingLatexTube : Building_LatexOccupantPod, IProducerFlui
     {
         if (!AcceptsFluidThing(thing)) return 0;
         Comp_LivingLatexFluid fluid = thing.TryGetComp<Comp_LivingLatexFluid>();
-        CompShowProducer show = thing.TryGetComp<CompShowProducer>();
+        Comp_ShowProducer show = thing.TryGetComp<Comp_ShowProducer>();
         int take = Math.Min(thing.stackCount, SpaceRemainingFor(thing));
         if (take <= 0) return 0;
 
@@ -408,7 +408,7 @@ public class Building_LivingLatexTube : Building_LatexOccupantPod, IProducerFlui
             if (ap?.def?.useHitPoints != true) continue;
             Comp_LivingLatexSuit suit = ap.TryGetComp<Comp_LivingLatexSuit>();
             if (suit == null) continue;
-            Pawn suitProd = ap.TryGetComp<CompShowProducer>()?.producer;
+            Pawn suitProd = ap.TryGetComp<Comp_ShowProducer>()?.producer;
             if (suitProd != null && storedProducer != null && suitProd != storedProducer) continue;
 
             if (ap.HitPoints < ap.MaxHitPoints)
@@ -445,7 +445,7 @@ public class Building_LivingLatexTube : Building_LatexOccupantPod, IProducerFlui
                     {
                         Apparel ap = worn[i];
                         if (ap?.def?.useHitPoints != true || ap.TryGetComp<Comp_LivingLatexSuit>() == null) continue;
-                        Pawn suitProd = ap.TryGetComp<CompShowProducer>()?.producer;
+                        Pawn suitProd = ap.TryGetComp<Comp_ShowProducer>()?.producer;
                         if (suitProd != null && storedProducer != null && suitProd != storedProducer) continue;
                         if (ap.HitPoints < ap.MaxHitPoints) { allMatchingFull = false; break; }
                     }

@@ -18,7 +18,7 @@ public class ThoughtWorker_TreatedAsMilkLivestock : ThoughtWorker
         if (!p.IsLactating()) return ThoughtState.Inactive;
         if (BodyFluid.RJW.RjwBondageHelper.ForcesLivestockThought(p))
             return ThoughtState.ActiveAtStage(0);
-        var comp = p.CompBodyFluidMilkable();
+        var comp = p.Comp_BodyFluidMilkable();
         if (comp?.MilkSettings == null) return ThoughtState.Inactive;
         if (comp.MilkSettings.allowSelfHand) return ThoughtState.Inactive;
         // 自机挤关、但他人机挤名单非空时仍算有机挤路径（狱卒押上挤奶机）

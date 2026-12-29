@@ -13,7 +13,7 @@ namespace BodyFluid.Lactation;
 /// About 硬依赖 / ModLister 仍需 CompatStubs 空壳（见 CompatStubs/README.md）。不伪装 ModLister。
 /// AssemblyResolve：Cumpilation / EqualMilking → BodyFluid.dll。不恢复旧 EM_* Def 或 Equal* 类型名。
 /// </summary>
-public static class PackageIdAliasPatch
+public static class Patch_PackageIdAlias
 {
     public const string SelfId = "TianTian.BodyFluids";
     public const string CumpilationId = "vegapnk.cumpilation";
@@ -42,7 +42,7 @@ public static class PackageIdAliasPatch
                 Log.Warning("[BodyFluid] ModsConfig.IsActive(string) not found; packageId alias disabled.");
                 return;
             }
-            harmony.Patch(method, prefix: new HarmonyMethod(typeof(PackageIdAliasPatch), nameof(IsActive_Prefix)));
+            harmony.Patch(method, prefix: new HarmonyMethod(typeof(Patch_PackageIdAlias), nameof(IsActive_Prefix)));
             applied = true;
             BodyFluidLog.DevMessage($"[BodyFluid] PackageId alias active: {CumpilationId} / {EqualMilkingId} → {SelfId}");
         }
@@ -97,12 +97,12 @@ public static class PackageIdAliasPatch
             try
             {
                 if (string.Equals(a.GetName().Name, matched, StringComparison.OrdinalIgnoreCase)
-                    && a != typeof(PackageIdAliasPatch).Assembly)
+                    && a != typeof(Patch_PackageIdAlias).Assembly)
                     return a;
             }
             catch { /* ignore */ }
         }
-        return typeof(PackageIdAliasPatch).Assembly;
+        return typeof(Patch_PackageIdAlias).Assembly;
     }
 
     /// <summary>

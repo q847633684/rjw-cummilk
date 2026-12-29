@@ -421,7 +421,7 @@ public partial class Window_ProducerRestrictions
 
     bool CanShowCanBeFedCheckbox()
     {
-        if (producer?.CompBodyFluidMilkable()?.MilkSettings == null) return false;
+        if (producer?.Comp_BodyFluidMilkable()?.MilkSettings == null) return false;
         if (producer.IsBabyForNursing()) return true;
         if (producer.RaceProps.Humanlike)
             return producer.IsAdult() && BodyFluidSettings.humanlikeBreastfeed?.AllowBreastfeeding == true;

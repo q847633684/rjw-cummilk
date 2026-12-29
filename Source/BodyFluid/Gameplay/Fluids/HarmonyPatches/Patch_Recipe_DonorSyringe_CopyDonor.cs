@@ -56,7 +56,7 @@ internal static class DonorSemenRecipeRule
     public static Pawn GetDonorPawn(Thing thing)
     {
         if (thing == null) return null;
-        return thing.TryGetComp<Comp_DonorSemen>()?.donor ?? thing.TryGetComp<CompShowProducer>()?.producer;
+        return thing.TryGetComp<Comp_DonorSemen>()?.donor ?? thing.TryGetComp<Comp_ShowProducer>()?.producer;
     }
 
     public static bool HasMixedDonors(List<Thing> ingredients)
@@ -201,7 +201,7 @@ public static class Patch_WorkGiver_DoBill_SingleDonorSemen
 }
 
 /// <summary>灌装冻精管 / 授精管 / 精液灌注注射器时传递供体与加权活力快照。</summary>
-public static class Recipe_DonorSyringe_CopyDonor
+public static class Patch_Recipe_DonorSyringe_CopyDonor
 {
     public static bool Prefix(RecipeDef recipeDef, Pawn worker, List<Thing> ingredients, ref IEnumerable<Thing> __result)
     {
@@ -239,7 +239,7 @@ public static class Recipe_DonorSyringe_CopyDonor
             if (semen == null || !DonorSemenRecipeRule.IsTrackedSemenDef(semen.def)) continue;
             int cnt = Mathf.Max(1, semen.stackCount);
             var from = semen.TryGetComp<Comp_DonorSemen>();
-            var show = semen.TryGetComp<CompShowProducer>();
+            var show = semen.TryGetComp<Comp_ShowProducer>();
             if (donor == null)
             {
                 donor = from?.donor ?? show?.producer;
@@ -275,7 +275,7 @@ public static class Recipe_DonorSyringe_CopyDonor
                 to.vitality = finalVitality;
                 to.filledAtTick = now;
             }
-            var showOut = prod.TryGetComp<CompShowProducer>();
+            var showOut = prod.TryGetComp<Comp_ShowProducer>();
             if (showOut != null && donor != null)
             {
                 showOut.producer = donor;

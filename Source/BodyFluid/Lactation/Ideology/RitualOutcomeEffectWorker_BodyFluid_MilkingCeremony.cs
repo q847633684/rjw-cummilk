@@ -33,7 +33,7 @@ public class RitualOutcomeEffectWorker_BodyFluid_MilkingCeremony : RitualOutcome
             if (BodyFluidDefOf.BodyFluid_RitualLetdownBoost != null && !p.health.hediffSet.HasHediff(BodyFluidDefOf.BodyFluid_RitualLetdownBoost))
                 p.health.AddHediff(BodyFluidDefOf.BodyFluid_RitualLetdownBoost);
             // 仪式额外排一点奶（非完整排空）
-            var milk = p.CompBodyFluidMilkable();
+            var milk = p.Comp_BodyFluidMilkable();
             if (milk != null)
             {
                 float take = Mathf.Min(0.15f * scale, milk.TotalPoolEquivalent() * 0.12f);

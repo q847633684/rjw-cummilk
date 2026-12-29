@@ -19,7 +19,7 @@ public class StatPart_BodyFluidProductValue : StatPart
 {
     public override void TransformValue(StatRequest req, ref float val)
     {
-        if (req.Thing?.TryGetComp<CompShowProducer>() is not CompShowProducer show) return;
+        if (req.Thing?.TryGetComp<Comp_ShowProducer>() is not Comp_ShowProducer show) return;
         // 与旧 MilkQualityMarketPatch 同口径：仅开质量且已盖章时乘质量倍率与名流倍率。
         if (BodyFluidSettings.enableMilkQuality && show.milkQuality >= 0f)
         {
@@ -33,7 +33,7 @@ public class StatPart_BodyFluidProductValue : StatPart
 
     public override string ExplanationPart(StatRequest req)
     {
-        if (req.Thing?.TryGetComp<CompShowProducer>() is not CompShowProducer show) return null;
+        if (req.Thing?.TryGetComp<Comp_ShowProducer>() is not Comp_ShowProducer show) return null;
         var parts = new List<string>(3);
         if (BodyFluidSettings.enableMilkQuality && show.milkQuality >= 0f)
             parts.Add("BodyFluid.MarketValueQualityPart".Translate(

@@ -12,7 +12,7 @@ namespace BodyFluid.Fluids;
 
 /// <summary>冻精罐通电或余冷期间，格内样品不推进腐败。</summary>
 [HarmonyPatch]
-public static class CryoSemenBankRotPatch
+public static class Patch_CryoSemenBankRot
 {
     static MethodBase TargetMethod()
         => AccessTools.Method(typeof(CompRottable), "TickInterval", new[] { typeof(int) });

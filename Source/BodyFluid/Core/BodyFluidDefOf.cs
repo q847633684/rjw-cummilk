@@ -140,7 +140,7 @@ public static class BodyFluidDefOf
     public static JobDef BodyFluid_InstallHololock;
     public static JobDef BodyFluid_KeyholderAdjustGear;
     public static WorkGiverDef BodyFluid_MilkEntity;
-    public static PawnColumnDef Milk_Fullness;
+    public static PawnColumnDef BodyFluid_MilkFullness;
     // 成瘾系统新增定义
     public static HediffDef BodyFluid_Prolactin_Tolerance;
     public static ThoughtDef BodyFluid_Prolactin_Joy;

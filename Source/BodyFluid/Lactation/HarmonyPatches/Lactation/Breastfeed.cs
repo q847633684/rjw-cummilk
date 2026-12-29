@@ -357,7 +357,7 @@ public static class HediffComp_Chargeable_Patch
             // 堆叠倍率抬喂给量；双库按未乘倍率扣
             float nutritionWanted = desiredCharge / stackMult;
             float drainedNutrition;
-            var comp = __instance.Pawn.CompBodyFluidMilkable();
+            var comp = __instance.Pawn.Comp_BodyFluidMilkable();
             if (comp != null)
             {
                 GreedyConsumeDrainedKeys.Clear();

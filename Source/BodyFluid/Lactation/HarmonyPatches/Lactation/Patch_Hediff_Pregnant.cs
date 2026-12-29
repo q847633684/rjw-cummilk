@@ -18,7 +18,7 @@ using BodyFluid.Gear;
 namespace BodyFluid.Lactation;
 /// <summary>1.7：Hediff_Pregnant 在 Verse（不再在 RimWorld）。</summary>
 [HarmonyPatch(typeof(Hediff_Pregnant))]
-public static class Hediff_Pregnant_Patch
+public static class Patch_Hediff_Pregnant
 {
     /// <summary>
     /// 设计原则 2/7：仅 Postfix 挂接，不替换原版 DoBirthSpawn。分娩成功结束后再为母亲添加 Lactating / 初始化水池，避免 Prefix 在中途被其它模组拦截时误加，也减少与原版事后 AddHediff 的双次合并。

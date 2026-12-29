@@ -71,7 +71,7 @@ public class JobGiver_PumpAutonomy : ThinkNode_JobGiver
 
     static float GetBreastFullness01(Pawn pawn)
     {
-        var milkable = pawn.CompBodyFluidMilkable();
+        var milkable = pawn.Comp_BodyFluidMilkable();
         if (milkable != null && milkable.maxFullness > 0.01f)
             return Mathf.Clamp01(milkable.Fullness / milkable.maxFullness);
         return 0f;

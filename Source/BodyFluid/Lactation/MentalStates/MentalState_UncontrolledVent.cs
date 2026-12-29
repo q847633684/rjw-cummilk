@@ -47,7 +47,7 @@ public class MentalState_UncontrolledVent : MentalState
     void TryStartVentJob()
     {
         if (pawn?.Map == null || didVent) return;
-        var milk = pawn.CompBodyFluidMilkable();
+        var milk = pawn.Comp_BodyFluidMilkable();
         if (milk != null && milk.Fullness < milk.maxFullness * 0.25f)
         {
             didVent = true;
@@ -98,7 +98,7 @@ public class MentalState_UncontrolledVent : MentalState
 
     void DoManualVent()
     {
-        var milk = pawn.CompBodyFluidMilkable();
+        var milk = pawn.Comp_BodyFluidMilkable();
         if (milk == null) { didVent = true; return; }
         float drain = Mathf.Min(milk.Fullness, Mathf.Max(0.5f, milk.maxFullness * 0.6f));
         if (drain > 0f)

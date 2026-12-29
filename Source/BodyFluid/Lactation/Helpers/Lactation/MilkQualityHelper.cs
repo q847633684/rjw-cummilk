@@ -29,7 +29,7 @@ public static class MilkQualityHelper
     public static float GetStampedQuality(Thing food)
     {
         if (food == null) return -1f;
-        var show = food.TryGetComp<CompShowProducer>();
+        var show = food.TryGetComp<Comp_ShowProducer>();
         return show?.milkQuality ?? -1f;
     }
 
@@ -45,7 +45,7 @@ public static class MilkQualityHelper
         float q = milked.LactatingHediffComp()?.GetMilkQuality() ?? 1f;
         if (DrainedMastiticPair(milked, drainedKeys))
             q = Mathf.Min(q, MastitisDrainQualityCap);
-        var milk = milked.CompBodyFluidMilkable();
+        var milk = milked.Comp_BodyFluidMilkable();
         if (milk != null && milk.demonClimaxQualityBoostUntilTick > 0
             && Find.TickManager != null
             && Find.TickManager.TicksGame < milk.demonClimaxQualityBoostUntilTick)
@@ -67,7 +67,7 @@ public static class MilkQualityHelper
     {
         if (milked == null || drainedKeys == null || drainedKeys.Count == 0) return false;
         if (BodyFluidDefOf.BodyFluid_Mastitis == null || milked.health?.hediffSet == null) return false;
-        var milk = milked.CompBodyFluidMilkable();
+        var milk = milked.Comp_BodyFluidMilkable();
         milk?.PruneMastitisInflamedSides();
         var inflamed = milk?.MastitisInflamedSides;
         if (inflamed != null && inflamed.Count > 0)
@@ -125,7 +125,7 @@ public static class MilkQualityHelper
     {
         if (food == null) return;
         ApplyIngestThoughts(ingester, GetStampedQuality(food));
-        var show = food.TryGetComp<CompShowProducer>();
+        var show = food.TryGetComp<Comp_ShowProducer>();
         if (show != null && show.isColostrum)
             LactationPhysiologyHelper.TryGiveColostrumImmunity(ingester, true);
         // 高质冻奶：额外婴儿免疫（仅冻奶袋；勿用 CompRottable 误伤瓶装人奶）
@@ -147,7 +147,7 @@ public static class MilkQualityHelper
     }
 
     /// <summary>异种风味饮用效果。见 记忆库/逻辑.md §12.16。</summary>
-    public static void ApplyFlavorIngestEffects(Pawn ingester, CompShowProducer show)
+    public static void ApplyFlavorIngestEffects(Pawn ingester, Comp_ShowProducer show)
     {
         if (ingester?.health == null || show == null) return;
         switch (show.flavorOrigin)
@@ -174,7 +174,7 @@ public static class MilkQualityHelper
         }
     }
 
-    static void TryGainFungoidFlavorMemory(Pawn ingester, CompShowProducer show)
+    static void TryGainFungoidFlavorMemory(Pawn ingester, Comp_ShowProducer show)
     {
         if (ingester?.needs?.mood?.thoughts?.memories == null || show == null) return;
         if (!ingester.IsAdult()) return;

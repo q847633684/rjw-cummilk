@@ -229,7 +229,7 @@ public static class OnaholeCompat
         Hediff parent = _milkingParentGetter?.Invoke(__instance);
         Pawn pawn = parent?.pawn;
         if (pawn == null) return true;
-        var eq = pawn.CompBodyFluidMilkable();
+        var eq = pawn.Comp_BodyFluidMilkable();
         if (eq == null || !pawn.IsLactating()) return true;
 
         var props = _milkingPropsGetter?.Invoke(__instance);

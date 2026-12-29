@@ -45,7 +45,7 @@ public static class LactationPhysiologyHelper
     static ThoughtDef _ateLavishMeal;
     static bool _ateLavishResolved;
 
-    public static bool IsInColostrumPeriod(CompBodyFluidMilkable milk)
+    public static bool IsInColostrumPeriod(Comp_BodyFluidMilkable milk)
     {
         if (milk == null || milk.lactationBirthTick < 0) return false;
         return Find.TickManager.TicksGame - milk.lactationBirthTick < ColostrumDurationTicks;
@@ -68,7 +68,7 @@ public static class LactationPhysiologyHelper
             lact.Severity = 0.25f;
         // BUG-09：热身期写短储备并标记，分娩时重置为出生储备（不再叠 7 天全额）。
         lact.TryGetComp<HediffComp_BodyFluidLactating>()?.MarkPrenatalWarmup();
-        var milk = mother.CompBodyFluidMilkable();
+        var milk = mother.Comp_BodyFluidMilkable();
         if (milk == null) return;
         milk.EnsureMaxFullnessFromEntries();
         float target = Mathf.Min(milk.maxFullness * 0.12f, 0.35f);
@@ -78,7 +78,7 @@ public static class LactationPhysiologyHelper
 
     public static void NotifyBirthLactation(Pawn mother, int babiesThisBirth = 1)
     {
-        var milk = mother?.CompBodyFluidMilkable();
+        var milk = mother?.Comp_BodyFluidMilkable();
         if (milk == null) return;
         milk.lactationBirthTick = Find.TickManager.TicksGame;
         milk.lactationParity = Mathf.Max(0, milk.lactationParity) + 1;
@@ -87,7 +87,7 @@ public static class LactationPhysiologyHelper
     }
 
     /// <summary>流速外乘：退奶衰减 × 应激抑制 ×（可选）Cum 促泌乳 × 便携泵空吸促泌。</summary>
-    public static float GetFlowMultiplier(Pawn pawn, CompBodyFluidMilkable milk)
+    public static float GetFlowMultiplier(Pawn pawn, Comp_BodyFluidMilkable milk)
     {
         if (pawn == null || milk == null) return 1f;
         float m = Mathf.Clamp(milk.weaningFactor, 0.05f, 1f);
@@ -120,10 +120,10 @@ public static class LactationPhysiologyHelper
     /// 实际进水共用的环境倍率：生理外乘（退奶/应激/Cum/泵/产后曲线/昼夜/失血）× 口渴（Dubs）。
     /// 进水、悬停流速、额外饥饿必须同调，避免「看着慢了但耗粮不降」。
     /// </summary>
-    public static float GetEffectiveEnvironmentFlowMultiplier(Pawn pawn, CompBodyFluidMilkable milk)
+    public static float GetEffectiveEnvironmentFlowMultiplier(Pawn pawn, Comp_BodyFluidMilkable milk)
         => GetFlowMultiplier(pawn, milk) * DubsBadHygieneCompat.GetThirstFlowMultiplier(pawn);
 
-    public static float PostpartumFlowMult(CompBodyFluidMilkable milk)
+    public static float PostpartumFlowMult(Comp_BodyFluidMilkable milk)
     {
         if (milk == null || Find.TickManager == null) return 1f;
         return LactationPhysiologyMath.PostpartumFlowMult(milk.lactationBirthTick, Find.TickManager.TicksGame);
@@ -195,7 +195,7 @@ public static class LactationPhysiologyHelper
     public static void ApplyNursingOxytocin(Pawn pawn)
     {
         if (pawn == null) return;
-        var milk = pawn.CompBodyFluidMilkable();
+        var milk = pawn.Comp_BodyFluidMilkable();
         if (milk != null)
             milk.combatStress = Mathf.Max(0f, milk.combatStress - 0.06f);
         if (pawn.health?.hediffSet == null) return;
@@ -238,11 +238,11 @@ public static class LactationPhysiologyHelper
             changed = true;
         }
         if (changed)
-            pawn.CompBodyFluidMilkable()?.PruneMastitisInflamedSides();
+            pawn.Comp_BodyFluidMilkable()?.PruneMastitisInflamedSides();
     }
 
     /// <summary>喷乳刺激外乘：应激压低、Cum 抬高。</summary>
-    public static float GetLetdownStimulusMultiplier(Pawn pawn, CompBodyFluidMilkable milk)
+    public static float GetLetdownStimulusMultiplier(Pawn pawn, Comp_BodyFluidMilkable milk)
     {
         float m = 1f;
         if (milk != null)
@@ -298,7 +298,7 @@ public static class LactationPhysiologyHelper
     }
 
     /// <param name="force">缓冲期已采到初乳时跨窗产出仍盖章；品质保底仍不抬劣质。</param>
-    public static void ApplyColostrumStamp(CompShowProducer show, CompBodyFluidMilkable milk, bool force = false)
+    public static void ApplyColostrumStamp(Comp_ShowProducer show, Comp_BodyFluidMilkable milk, bool force = false)
     {
         if (show == null || milk == null) return;
         if (!force && !IsInColostrumPeriod(milk)) return;
@@ -329,7 +329,7 @@ public static class LactationPhysiologyHelper
 
     /// <summary>每池更新步进调用（约 60 tick）。</summary>
     /// <param name="entries">OPT-02：调用方已取的乳池条目透传，避免 60-tick 链内重复 GetBreastPoolEntries() 分配；传 null 时按需回退。</param>
-    public static void Tick(CompBodyFluidMilkable milk, int deltaTicks, IReadOnlyList<BreastPoolEntry> entries = null)
+    public static void Tick(Comp_BodyFluidMilkable milk, int deltaTicks, IReadOnlyList<BreastPoolEntry> entries = null)
     {
         if (milk?.parent is not Pawn p || deltaTicks <= 0) return;
         float days = deltaTicks / 60000f;
@@ -339,7 +339,7 @@ public static class LactationPhysiologyHelper
             TickHighPressureLust(milk, p, days, entries);
     }
 
-    public static void NotifyGatherIntensity(CompBodyFluidMilkable milk, MilkingIntensityMode mode, float drainedRatio)
+    public static void NotifyGatherIntensity(Comp_BodyFluidMilkable milk, MilkingIntensityMode mode, float drainedRatio)
     {
         if (milk == null) return;
         Dictionary<string, float> drained = milk.sessionDrainAmounts;
@@ -381,7 +381,7 @@ public static class LactationPhysiologyHelper
     }
 
     /// <summary>开始一段会按侧结算的排空。清掉上一段留下的会话扣量。</summary>
-    public static void BeginSessionDrain(CompBodyFluidMilkable milk)
+    public static void BeginSessionDrain(Comp_BodyFluidMilkable milk)
     {
         ClearSessionDrain(milk);
         if (milk?.parent is Pawn p)
@@ -389,16 +389,16 @@ public static class LactationPhysiologyHelper
     }
 
     /// <summary>结束一段排空。需要按侧结算时，先调用 NotifyGatherIntensity。</summary>
-    public static void EndSessionDrain(CompBodyFluidMilkable milk) => ClearSessionDrain(milk);
+    public static void EndSessionDrain(Comp_BodyFluidMilkable milk) => ClearSessionDrain(milk);
 
     /// <summary>清掉当前会话扣量。新代码走 BeginSessionDrain 或 EndSessionDrain。</summary>
-    public static void ClearSessionDrain(CompBodyFluidMilkable milk)
+    public static void ClearSessionDrain(Comp_BodyFluidMilkable milk)
     {
         milk?.sessionDrainAmounts?.Clear();
         milk?.ClearForemilkHindmilkSession();
     }
 
-    static void UpdateStress(CompBodyFluidMilkable milk, Pawn p, float days, IReadOnlyList<BreastPoolEntry> entries)
+    static void UpdateStress(Comp_BodyFluidMilkable milk, Pawn p, float days, IReadOnlyList<BreastPoolEntry> entries)
     {
         bool stressed = false;
         if (p.Drafted && p.IsFighting()) stressed = true;
@@ -438,7 +438,7 @@ public static class LactationPhysiologyHelper
         }
     }
 
-    static void UpdateWeaningAndEngorge(CompBodyFluidMilkable milk, Pawn p, float days, IReadOnlyList<BreastPoolEntry> entries)
+    static void UpdateWeaningAndEngorge(Comp_BodyFluidMilkable milk, Pawn p, float days, IReadOnlyList<BreastPoolEntry> entries)
     {
         entries = PoolEntriesFor(p, entries);
         if (entries == null || entries.Count == 0) return;
@@ -500,7 +500,7 @@ public static class LactationPhysiologyHelper
         milk.RefreshAverageWeaning(entries);
     }
 
-    static void TickHighPressureLust(CompBodyFluidMilkable milk, Pawn p, float days, IReadOnlyList<BreastPoolEntry> entries)
+    static void TickHighPressureLust(Comp_BodyFluidMilkable milk, Pawn p, float days, IReadOnlyList<BreastPoolEntry> entries)
     {
         // 胀满 → 加剧发情（降低 Need_Sex）；与哺乳满足（+）分开
         if (!BodyFluidSettings.rjwLustFromNursingEnabled) return;
@@ -512,8 +512,8 @@ public static class LactationPhysiologyHelper
         RJWLustIntegration.AddSexNeed(p, -decayPerDay * days * Mathf.Max(0f, lustMult));
     }
 
-    static float StressFlowMult(CompBodyFluidMilkable milk) => Mathf.Lerp(1f, 0.55f, Mathf.Clamp01(milk.combatStress));
-    static float StressLetdownMult(CompBodyFluidMilkable milk) => Mathf.Lerp(1f, 0.4f, Mathf.Clamp01(milk.combatStress));
+    static float StressFlowMult(Comp_BodyFluidMilkable milk) => Mathf.Lerp(1f, 0.55f, Mathf.Clamp01(milk.combatStress));
+    static float StressLetdownMult(Comp_BodyFluidMilkable milk) => Mathf.Lerp(1f, 0.4f, Mathf.Clamp01(milk.combatStress));
 
     static Hediff GetExistingCumflation(Pawn p)
     {

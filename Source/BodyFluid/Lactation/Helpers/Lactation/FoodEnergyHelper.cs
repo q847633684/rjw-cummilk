@@ -33,7 +33,7 @@ public static class FoodEnergyHelper
         reabsorbPerDay = 0f;
         dualFull = false;
         if (pawn == null) return;
-        var milkable = pawn.CompBodyFluidMilkable();
+        var milkable = pawn.Comp_BodyFluidMilkable();
         if (milkable == null) return;
         dualFull = milkable.IsPoolFullForNutrition();
         if (milkable.LastNutritionSettleTick >= 0)
@@ -46,7 +46,7 @@ public static class FoodEnergyHelper
     /// <summary>挤空再灌满一整池的约计营养。</summary>
     public static float GetFillCycleNutritionEstimate(Pawn pawn)
     {
-        var milkable = pawn?.CompBodyFluidMilkable();
+        var milkable = pawn?.Comp_BodyFluidMilkable();
         if (milkable == null) return 0f;
         float basis = LactationExtraNutritionBasisFactor();
         return Mathf.Max(0f, milkable.maxFullness) * MilkNutrition.PerPoolUnit(pawn) * basis;

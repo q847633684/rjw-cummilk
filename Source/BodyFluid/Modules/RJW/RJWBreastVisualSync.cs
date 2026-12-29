@@ -27,7 +27,7 @@ public static class RJWBreastVisualSync
 
     /// <summary>池步进末或设置变更时调用：按满度 ForceSize，或清本模拥有的 Force。</summary>
     /// <param name="entries">可选；UpdateMilkPools 已取过则传入，避免再扫/再分配。</param>
-    public static void Sync(CompBodyFluidMilkable milk, IReadOnlyList<BreastPoolEntry> entries = null)
+    public static void Sync(Comp_BodyFluidMilkable milk, IReadOnlyList<BreastPoolEntry> entries = null)
     {
         if (milk?.parent is not Pawn pawn) return;
         bool allow = BodyFluidSettings.enableRjwBreastVisualSync
@@ -168,7 +168,7 @@ public static class RJWBreastVisualSync
     }
 
     /// <summary>该对乳房的平均单侧池奶量（mL）。</summary>
-    static float ResolvePairAverageSideMilkMl(CompBodyFluidMilkable milk, IReadOnlyList<BreastPoolEntry> entries, int pairIndex)
+    static float ResolvePairAverageSideMilkMl(Comp_BodyFluidMilkable milk, IReadOnlyList<BreastPoolEntry> entries, int pairIndex)
     {
         if (milk == null || entries == null || entries.Count == 0) return 0f;
         float sumUnits = 0f;
@@ -185,7 +185,7 @@ public static class RJWBreastVisualSync
     }
 
     /// <summary>断奶 / 关开关：还原本模 Force。</summary>
-    public static void ClearOwnedForces(CompBodyFluidMilkable milk, bool dirty)
+    public static void ClearOwnedForces(Comp_BodyFluidMilkable milk, bool dirty)
     {
         if (milk?.parent is not Pawn pawn) return;
         milk.EnsureVisualSyncMaps();
@@ -229,7 +229,7 @@ public static class RJWBreastVisualSync
     }
 
     /// <summary>该乳房当前的 ForceSize 是否由本模施加。</summary>
-    public static bool IsBodyFluidOwnedForce(CompBodyFluidMilkable milk, Hediff h, int index = -1)
+    public static bool IsBodyFluidOwnedForce(Comp_BodyFluidMilkable milk, Hediff h, int index = -1)
     {
         if (milk?.visualForcedBreastIds == null || milk.visualForcedBreastIds.Count == 0 || h == null)
             return false;
@@ -244,7 +244,7 @@ public static class RJWBreastVisualSync
     /// 检测外部覆写（第三方 ForceSize、绕开 baseSize 直接改 Severity、或 rjw_genes_no_breasts）。
     /// 返回 true 时视觉涨乳必须跳过该乳房，且绝不调用 UnforceSize()，避免顶掉外部效果。
     /// </summary>
-    public static bool ShouldSkipExternalOverride(Hediff h, HediffComp_SexPart comp, Pawn pawn, CompBodyFluidMilkable milk, int index)
+    public static bool ShouldSkipExternalOverride(Hediff h, HediffComp_SexPart comp, Pawn pawn, Comp_BodyFluidMilkable milk, int index)
     {
         if (h == null || comp == null || pawn == null) return false;
         bool owned = IsBodyFluidOwnedForce(milk, h, index);

@@ -50,7 +50,7 @@ public class JobGiver_StealMilk : ThinkNode_JobGiver
         {
             if (t == null || t.Destroyed || t.IsForbidden(pawn)) continue;
             if (FluidRecipeExtender.IsExtendedMeal(t)) continue;
-            var show = t.TryGetComp<CompShowProducer>();
+            var show = t.TryGetComp<Comp_ShowProducer>();
             if (show?.producer == null) continue;
             if (useQuality && show.milkQuality < 0.85f) continue;
             if (show.producer == pawn) continue;
@@ -81,7 +81,7 @@ public class JobGiver_StealMilk : ThinkNode_JobGiver
         // 直系：父母/子女（不含同胞）
         if (rel == PawnRelationDefOf.Parent || rel == PawnRelationDefOf.Child)
             return true;
-        var allowed = producer.CompBodyFluidMilkable()?.allowedConsumers;
+        var allowed = producer.Comp_BodyFluidMilkable()?.allowedConsumers;
         return allowed != null && allowed.Contains(consumer);
     }
 

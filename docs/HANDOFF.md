@@ -15,6 +15,13 @@
 
 ## 最近交接
 
+## [2026-12-29 23:41] Antigravity | Domain: 官方 RimWorld / C# 命名规范全面标准化 | Base: 826950fe -> 提交
+- **完成内容**：
+  1. **防撞名标准化（Tier 1）**：消除全部 10 个裸/冗余 `defName`（`Milk`、`DrugDurationMultiplier`、`Lactating_Drug`、`Lactating_Permanent`、`Heavy_Lactating_Permanent`、`Mote_MilkBit`、`Milk_Fullness`、`Milk_ProducerRestrictions`、`Milk_Dev`、`Chemical_BodyFluid_Prolactin_Chemical` → 统一 `BodyFluid_*`）及 4 个裸 `Keyed` 键（`SomeonesRoom`、`MilkFullness`、`LactatingStoppedBecauseHungry`、`Fluid_Multiplier_Zero` → 统一 `BodyFluid.*`）。
+  2. **目录与元数据标准化（Tier 2）**：将 `Defs/` 根目录全部 17 个裸放 XML 归入标准 `Defs/<DefType>Defs/` 子目录（根剩 **0** 个散落文件）；`About.xml` `<author>` 更新为 `TianTian (credits: Akaster, Vegapnk, Telanda)`。
+  3. **C# 风格统一（Tier 3）**：统一 `Comp_BodyFluidMilkable`、`Comp_BodyFluidMilkableInjector`、`Comp_HediffApparel`、`Comp_ShowProducer` 下划线风格；将 20 个顶层 Harmony 补丁类与对应文件名统一为 `Patch_*` 前缀。
+- **验证证据**：`PrePushCheck.ps1` → **`PrePushCheck OK`**（4 工程 **0 警告 0 错误**、**115/115** 单测、Keyed `1677` 键 1:1、XML OK）；DLL 反射 × XML 校验 **0** 缺失类型；裸 Keyed / 裸 `defName` 残留均为 **0**。
+
 ## [2026-12-29 23:32] Antigravity | Domain: 全仓品牌更名（`Body Fluids` / `体液` / `TianTian.BodyFluids`）与命名规范收口 | Base: 6bcd61ea -> 提交
 - **完成内容**：
   1. **全仓品牌与命名空间统一**：英文 **`Body Fluids`** / 中文 **`体液`**、`packageId`: **`TianTian.BodyFluids`**；统一全部自家命名空间为 2 段式 `BodyFluid.{Core,Data,Lactation,Fluids,Latex,Bond,Gear,KCD,RJW,ACI.*,UI,Compat}`（`KCDsPiercings` → `BodyFluid.KCD`、`rjwex` → `BodyFluid.Gear`；仅保留外部生态 `Cumpilation.*`）；全部 `DefName`/`Keyed`/贴图/工程与 DLL（`BodyFluid.dll`、`BodyFluid_PipeSystem.dll`、`BodyFluid_Onahole.dll`）同步换新；同步更新 `rjw-anatomy-xray/About/About.xml` `<loadAfter>`。

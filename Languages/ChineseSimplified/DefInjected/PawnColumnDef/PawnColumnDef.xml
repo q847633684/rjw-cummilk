@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <Milk_Fullness.label>满度</Milk_Fullness.label>
-  <Milk_Fullness.headerTip>相对基础+适应容量的满度；撑大期可超过 100%。悬停可看乳汁摘要与左右乳。</Milk_Fullness.headerTip>
-  <Milk_ProducerRestrictions.label>体液权限</Milk_ProducerRestrictions.label>
-  <Milk_ProducerRestrictions.headerTip>体液权限：自己手挤/机挤，以及谁可吸吮、手挤、机挤或食用制品。</Milk_ProducerRestrictions.headerTip>
-  <Milk_Dev.label>泌乳（开发）</Milk_Dev.label>
+  <BodyFluid_MilkFullness.label>满度</BodyFluid_MilkFullness.label>
+  <BodyFluid_MilkFullness.headerTip>相对基础+适应容量的满度；撑大期可超过 100%。悬停可看乳汁摘要与左右乳。</BodyFluid_MilkFullness.headerTip>
+  <BodyFluid_ProducerRestrictions.label>体液权限</BodyFluid_ProducerRestrictions.label>
+  <BodyFluid_ProducerRestrictions.headerTip>体液权限：自己手挤/机挤，以及谁可吸吮、手挤、机挤或食用制品。</BodyFluid_ProducerRestrictions.headerTip>
+  <BodyFluid_Dev.label>泌乳（开发）</BodyFluid_Dev.label>
 </LanguageData>

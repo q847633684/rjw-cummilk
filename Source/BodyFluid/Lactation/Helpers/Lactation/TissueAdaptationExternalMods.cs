@@ -59,7 +59,7 @@ public static class TissueAdaptationExternalMods
     }
 }
 
-/// <summary>CompBodyFluidMilkable 会话偏置字段扩展在 Comp 内实现 NotifyGatherAdaptationBias。</summary>
+/// <summary>Comp_BodyFluidMilkable 会话偏置字段扩展在 Comp 内实现 NotifyGatherAdaptationBias。</summary>
 public static class TissueAdaptationGatherBias
 {
     public const float HandThetaMult = 1.35f;

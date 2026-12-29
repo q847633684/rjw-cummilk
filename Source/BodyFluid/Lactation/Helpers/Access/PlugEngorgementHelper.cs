@@ -38,7 +38,7 @@ public static class PlugEngorgementHelper
     {
         if (pawn == null) return 0f;
         float breast = 0f;
-        var milk = pawn.CompBodyFluidMilkable();
+        var milk = pawn.Comp_BodyFluidMilkable();
         if (milk != null && milk.maxFullness > 1e-4f)
             breast = Mathf.Clamp01(milk.Fullness / milk.maxFullness);
         float belly = 0f;

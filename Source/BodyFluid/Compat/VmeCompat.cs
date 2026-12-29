@@ -129,7 +129,7 @@ public static class VmeCompat
             __result = null;
             return false;
         }
-        var comp = pawn.CompBodyFluidMilkable();
+        var comp = pawn.Comp_BodyFluidMilkable();
         if (comp?.ActiveAndFull != true)
         {
             __result = null;

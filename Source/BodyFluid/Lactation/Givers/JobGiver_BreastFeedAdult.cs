@@ -33,7 +33,7 @@ public class JobGiver_BreastFeedAdult : JobGiver_BodyFluidBreastfeed
             return false;
         }
         // 合计营养 ≥ 0.65（原版 Charge 阈值口径）
-        if ((mom.CompBodyFluidMilkable()?.TotalNutrition() ?? mom.LactatingHediffComp()?.Charge ?? 0f) < 0.65f)
+        if ((mom.Comp_BodyFluidMilkable()?.TotalNutrition() ?? mom.LactatingHediffComp()?.Charge ?? 0f) < 0.65f)
         {
             breastfeedFailReason = ChildcareUtility.BreastfeedFailReason.MomNotEnoughMilk;
             return false;

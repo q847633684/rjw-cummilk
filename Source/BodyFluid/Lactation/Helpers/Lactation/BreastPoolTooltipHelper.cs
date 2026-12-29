@@ -87,7 +87,7 @@ public static class BreastPoolTooltipHelper
         bool sideIsLeft = side.sideKey.EndsWith("_L");
 
         float letdown = comp.GetLetdownReflexFlowMultiplier(side.sideKey);
-        float pressure = CompBodyFluidMilkable.SidePressureFactor(SideAutoStops(TooltipPoolScratch, side.sideKey), full, stretchCap);
+        float pressure = Comp_BodyFluidMilkable.SidePressureFactor(SideAutoStops(TooltipPoolScratch, side.sideKey), full, stretchCap);
         float conditions = pawn.GetConditionsForSide(side.sideKey);
 
         var sb = new System.Text.StringBuilder();
@@ -104,7 +104,7 @@ public static class BreastPoolTooltipHelper
         if (!string.IsNullOrEmpty(note))
             sb.AppendLine("BodyFluid.PoolEfficiencyFactorsBracket".Translate(note));
 
-        var milk = pawn.CompBodyFluidMilkable();
+        var milk = pawn.Comp_BodyFluidMilkable();
         if (milk?.MastitisInflamedSides != null && milk.MastitisInflamedSides.Contains(side.sideKey))
             sb.AppendLine("BodyFluid.BreastSideTipMastitisHere".Translate());
 
@@ -173,8 +173,8 @@ public static class BreastPoolTooltipHelper
 
         float letdownL = comp.GetLetdownReflexFlowMultiplier(keyL);
         float letdownR = comp.GetLetdownReflexFlowMultiplier(keyR);
-        float pressureL = CompBodyFluidMilkable.SidePressureFactor(SideAutoStops(TooltipPoolScratch, keyL), leftFull, leftStretch);
-        float pressureR = CompBodyFluidMilkable.SidePressureFactor(SideAutoStops(TooltipPoolScratch, keyR), rightFull, rightStretch);
+        float pressureL = Comp_BodyFluidMilkable.SidePressureFactor(SideAutoStops(TooltipPoolScratch, keyL), leftFull, leftStretch);
+        float pressureR = Comp_BodyFluidMilkable.SidePressureFactor(SideAutoStops(TooltipPoolScratch, keyR), rightFull, rightStretch);
         float conditionsL = pawn.GetConditionsForSide(keyL);
         float conditionsR = pawn.GetConditionsForSide(keyR);
         string leftPercent = leftCap >= 0.001f ? (leftFull / leftCap).ToStringPercent() : "0%";
@@ -276,7 +276,7 @@ public static class BreastPoolTooltipHelper
 
     static float MilkWeaningRatio(Pawn pawn, string sideKey)
     {
-        var milk = pawn?.CompBodyFluidMilkable();
+        var milk = pawn?.Comp_BodyFluidMilkable();
         return milk == null ? 1f : milk.GetSideWeaningFlowRatio(sideKey);
     }
 

@@ -10,7 +10,7 @@ using BodyFluid.Gear;
 namespace BodyFluid.Lactation;
 
 /// <summary>权限名单与自动喂食判定（无序列化键变更）。</summary>
-public partial class CompBodyFluidMilkable
+public partial class Comp_BodyFluidMilkable
 {
     /// <summary>确保名单非 null、去掉已销毁引用；吸奶名单只预填一次（仅子女/婴儿）。</summary>
     public void EnsureAllowedLists()
