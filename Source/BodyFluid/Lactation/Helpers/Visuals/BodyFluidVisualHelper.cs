@@ -1,4 +1,4 @@
-﻿using Cumpilation;
+using Cumpilation;
 using Cumpilation.Bukkake;
 using Cumpilation.Cumflation;
 using BodyFluid.Core;
@@ -221,7 +221,7 @@ public static class BodyFluidVisualHelper
         var h = pawn.health.GetOrAddHediff(BodyFluidDefOf.BodyFluid_BodyFluidFacade);
         if (h == null) return;
         h.Severity = Mathf.Clamp(max, 0.05f, 1f);
-        var comp = h.TryGetComp<HediffComp_BodyFluidBodyFluid>();
+        var comp = h.TryGetComp<HediffComp_BodyFluidFacade>();
         comp?.SetLevels(levels);
     }
 

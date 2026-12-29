@@ -7,13 +7,13 @@ using BodyFluid.Gear;
 
 namespace BodyFluid.Lactation;
 
-public class HediffCompProperties_BodyFluidBodyFluid : HediffCompProperties
+public class HediffCompProperties_BodyFluidFacade : HediffCompProperties
 {
-    public HediffCompProperties_BodyFluidBodyFluid() => compClass = typeof(HediffComp_BodyFluidBodyFluid);
+    public HediffCompProperties_BodyFluidFacade() => compClass = typeof(HediffComp_BodyFluidFacade);
 }
 
 /// <summary>体表三液读数的存档与悬停；不叠移速/心情惩罚。</summary>
-public class HediffComp_BodyFluidBodyFluid : HediffComp
+public class HediffComp_BodyFluidFacade : HediffComp
 {
     float milk01;
     float cum01;

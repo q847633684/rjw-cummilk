@@ -13,8 +13,8 @@ description: Maintain rjw-cummilk Keyed/DefInjected localization files, textures
   - `lang.xml`
   - `Mod_Settings.xml`
   - `UI_Elements.xml`
-  - `BodyFluid_LatexFacilities.xml`
-  - `BodyFluid_LatexFurniture.xml`
+  - `Keyed_LatexFacilities.xml`
+  - `Keyed_LatexFurniture.xml`
 - **集成模块 Keyed**：`Integrations/ACI`、`Integrations/KCD`、`Integrations/PipeSystem`（`PipeLang.xml`）。
 - **硬规矩**：
   - 根节点 `<LanguageData>`，占位符 `{0}`、`{1}` 与 C# 参数顺序一致；`<`、`>`、`&` 必须 XML 转义。

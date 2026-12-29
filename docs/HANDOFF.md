@@ -15,6 +15,13 @@
 
 ## 最近交接
 
+## [2026-12-29 23:32] Antigravity | Domain: 全仓品牌更名（`Body Fluids` / `体液` / `TianTian.BodyFluids`）与命名规范收口 | Base: 6bcd61ea -> 提交
+- **完成内容**：
+  1. **全仓品牌与命名空间统一**：英文 **`Body Fluids`** / 中文 **`体液`**、`packageId`: **`TianTian.BodyFluids`**；统一全部自家命名空间为 2 段式 `BodyFluid.{Core,Data,Lactation,Fluids,Latex,Bond,Gear,KCD,RJW,ACI.*,UI,Compat}`（`KCDsPiercings` → `BodyFluid.KCD`、`rjwex` → `BodyFluid.Gear`；仅保留外部生态 `Cumpilation.*`）；全部 `DefName`/`Keyed`/贴图/工程与 DLL（`BodyFluid.dll`、`BodyFluid_PipeSystem.dll`、`BodyFluid_Onahole.dll`）同步换新；同步更新 `rjw-anatomy-xray/About/About.xml` `<loadAfter>`。
+  2. **命名风格收口**：修复叠词类名 `HediffComp_BodyFluidBodyFluid` → `HediffComp_BodyFluidFacade`；全仓 `BodyFluid_*.xml` 文件名统一为 RimWorld `<类别>_<主题>.xml`（`DefInjected` 去掉冗余模组前缀，`Patches/` 统一 `Patch_*.xml`，`Keyed/` 统一 `Keyed_*.xml`，剩余 `0` 个 `BodyFluid_*.xml`）。
+- **验证证据**：`PrePushCheck.ps1` → **`PrePushCheck OK`**（4 工程 **0 警告 0 错误**、**115/115** 单测、Keyed `1677` 键 1:1、XML OK）；DLL 反射校验 **0** 缺失类型、**0** 旧命名空间/断图残留。
+- **待实机验证**：因 `packageId`/类名/`DefName` 全新，进游戏请新开测试档验证。
+
 ## [2026-12-29 22:58] Antigravity | Domain: 纵向架构重构（主乳池 + 4 大玩法类） / 6 页签设置页 | Base: 4b595ac1 -> WIP（未提交）
 - **完成内容**（零命名空间改动、零存档键变更）：
   1. **7 层纵向源码重构（旧 `Source/BodyFluid/Milk/` 已彻底清零删除）**：

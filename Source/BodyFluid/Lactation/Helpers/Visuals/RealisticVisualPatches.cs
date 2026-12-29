@@ -260,7 +260,7 @@ public static class Patch_PawnRenderer_RealisticOverlays
 
         if (BodyFluidDefOf.BodyFluid_BodyFluidFacade == null) return;
         var h = pawn.health?.hediffSet?.GetFirstHediffOfDef(BodyFluidDefOf.BodyFluid_BodyFluidFacade);
-        var comp = h?.TryGetComp<HediffComp_BodyFluidBodyFluid>();
+        var comp = h?.TryGetComp<HediffComp_BodyFluidFacade>();
         if (comp == null) return;
         var levels = comp.Levels;
         if (levels.Max01 < 0.06f) return;

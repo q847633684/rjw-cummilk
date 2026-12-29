@@ -360,7 +360,7 @@
             <li><minSeverity>0.7</minSeverity><label>dripping</label></li>
         </stages>
         <comps>
-            <li Class="BodyFluid.Lactation.HediffCompProperties_BodyFluidBodyFluid"/>
+            <li Class="BodyFluid.Lactation.HediffCompProperties_BodyFluidFacade"/>
         </comps>
     </HediffDef>
     <HediffDef>
