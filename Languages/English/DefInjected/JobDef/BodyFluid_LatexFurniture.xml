@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_EnterLatexRecPod.reportString>entering active latex recreation pod.</BodyFluid_EnterLatexRecPod.reportString>
+	<BodyFluid_CarryToLatexRecPod.reportString>carrying TargetA to active latex recreation pod.</BodyFluid_CarryToLatexRecPod.reportString>
+	<BodyFluid_EnterLatexDisplayPod.reportString>entering active latex display pod.</BodyFluid_EnterLatexDisplayPod.reportString>
+	<BodyFluid_CarryToLatexDisplayPod.reportString>carrying TargetA to active latex display pod.</BodyFluid_CarryToLatexDisplayPod.reportString>
+	<BodyFluid_RefuelLatexPool.reportString>refueling TargetA.</BodyFluid_RefuelLatexPool.reportString>
+	<BodyFluid_SoakLatexPool.reportString>soaking in latex pool.</BodyFluid_SoakLatexPool.reportString>
+	<BodyFluid_DipMoldLatexSuit.reportString>dip-molding latex catsuit in pool.</BodyFluid_DipMoldLatexSuit.reportString>
+</LanguageData>

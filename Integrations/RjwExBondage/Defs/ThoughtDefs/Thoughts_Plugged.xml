@@ -3,7 +3,7 @@
 <Defs>
 	<ThoughtDef>
 		<defName>Pluged</defName>
-		<workerClass>rjwex.ThoughtWorker_Plugged</workerClass>
+		<workerClass>BodyFluid.Gear.ThoughtWorker_Plugged</workerClass>
 		<validWhileDespawned>true</validWhileDespawned>
 		<nullifyingTraits>
 			<li>Masochist</li>
@@ -40,7 +40,7 @@
 
 	<ThoughtDef>
 		<defName>MasochistPluged</defName>
-		<workerClass>rjwex.ThoughtWorker_Plugged</workerClass>
+		<workerClass>BodyFluid.Gear.ThoughtWorker_Plugged</workerClass>
 		<validWhileDespawned>true</validWhileDespawned>
 		<requiredTraits>
 			<li>Masochist</li>

@@ -6,7 +6,7 @@
     <label>install piercing jewelry</label>
     <description>Fit jewelry into an existing healed piercing channel. Does not create a new hole.</description>
     <jobString>Installing piercing jewelry.</jobString>
-    <workerClass>KCDsPiercings.Recipe_InstallPiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.Recipe_InstallPiercingJewelry</workerClass>
     <workSkill>Medicine</workSkill>
     <workSkillLearnFactor>0.35</workSkillLearnFactor>
     <workAmount>300</workAmount>
@@ -16,7 +16,7 @@
     <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
     <surgeryOutcomeEffect>KCD_CosmeticOutcome</surgeryOutcomeEffect>
     <skillRequirements><Medicine>2</Medicine></skillRequirements>
-    <researchPrerequisite>MilkCum_Research_BasicPiercing</researchPrerequisite>
+    <researchPrerequisite>BodyFluid_Research_BasicPiercing</researchPrerequisite>
     <dontShowIfAnyIngredientMissing>true</dontShowIfAnyIngredientMissing>
     <recipeUsers>
       <li>Human</li>
@@ -51,10 +51,10 @@
       </categories>
     </fixedIngredientFilter>
     <modExtensions>
-      <li Class="KCDsPiercings.ChainRouteExtension">
+      <li Class="BodyFluid.KCD.ChainRouteExtension">
         <route>SinglePiercing</route>
       </li>
-      <li Class="MilkCum.Milk.Defs.DefModExtension_SurgeryAccess">
+      <li Class="BodyFluid.Lactation.DefModExtension_SurgeryAccess">
         <port>None</port>
         <keepOpenAfter>true</keepOpenAfter>
         <isMedical>true</isMedical>
@@ -63,7 +63,7 @@
   </RecipeDef>
 
   <RecipeDef Name="KCD_ChainRouteRecipeBase" ParentName="SurgeryFlesh" Abstract="True">
-    <workerClass>KCDsPiercings.Recipe_InstallPiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.Recipe_InstallPiercingJewelry</workerClass>
     <workSkill>Medicine</workSkill>
     <workSkillLearnFactor>0.35</workSkillLearnFactor>
     <workAmount>350</workAmount>
@@ -73,7 +73,7 @@
     <deathOnFailedSurgeryChance>0</deathOnFailedSurgeryChance>
     <surgeryOutcomeEffect>KCD_CosmeticOutcome</surgeryOutcomeEffect>
     <skillRequirements><Medicine>2</Medicine></skillRequirements>
-    <researchPrerequisite>MilkCum_Research_AdvancedPiercing</researchPrerequisite>
+    <researchPrerequisite>BodyFluid_Research_AdvancedPiercing</researchPrerequisite>
     <dontShowIfAnyIngredientMissing>true</dontShowIfAnyIngredientMissing>
     <recipeUsers>
       <li>Human</li>
@@ -96,7 +96,7 @@
       </categories>
     </fixedIngredientFilter>
     <modExtensions>
-      <li Class="MilkCum.Milk.Defs.DefModExtension_SurgeryAccess">
+      <li Class="BodyFluid.Lactation.DefModExtension_SurgeryAccess">
         <port>None</port>
         <keepOpenAfter>true</keepOpenAfter>
         <isMedical>true</isMedical>
@@ -110,7 +110,7 @@
     <description>One chain linking both nipple piercings.</description>
     <jobString>Threading body chain.</jobString>
     <modExtensions>
-      <li Class="KCDsPiercings.ChainRouteExtension"><route>NipplesBoth</route></li>
+      <li Class="BodyFluid.KCD.ChainRouteExtension"><route>NipplesBoth</route></li>
     </modExtensions>
   </RecipeDef>
 
@@ -120,7 +120,7 @@
     <description>Chain through the left nipple piercing only.</description>
     <jobString>Threading body chain.</jobString>
     <modExtensions>
-      <li Class="KCDsPiercings.ChainRouteExtension"><route>NippleLeft</route></li>
+      <li Class="BodyFluid.KCD.ChainRouteExtension"><route>NippleLeft</route></li>
     </modExtensions>
   </RecipeDef>
 
@@ -130,7 +130,7 @@
     <description>Chain through the right nipple piercing only.</description>
     <jobString>Threading body chain.</jobString>
     <modExtensions>
-      <li Class="KCDsPiercings.ChainRouteExtension"><route>NippleRight</route></li>
+      <li Class="BodyFluid.KCD.ChainRouteExtension"><route>NippleRight</route></li>
     </modExtensions>
   </RecipeDef>
 
@@ -140,7 +140,7 @@
     <description>One chain through both nipple piercings and the clitoral hood piercing.</description>
     <jobString>Threading body chain.</jobString>
     <modExtensions>
-      <li Class="KCDsPiercings.ChainRouteExtension"><route>NipplesAndVch</route></li>
+      <li Class="BodyFluid.KCD.ChainRouteExtension"><route>NipplesAndVch</route></li>
     </modExtensions>
   </RecipeDef>
 

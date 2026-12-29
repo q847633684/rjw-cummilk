@@ -4,33 +4,37 @@ using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using System.Linq;
-using MilkCum.Core;
-using MilkCum.Milk.Comps;
-using MilkCum.Milk.Helpers;
+using BodyFluid.Core;
 using PipeSystem;
-namespace MilkCum.PipeSystem;
+using BodyFluid.Data;
+using BodyFluid.Lactation;
+using BodyFluid.Fluids;
+using BodyFluid.Latex;
+using BodyFluid.Bond;
+using BodyFluid.Gear;
+namespace BodyFluid.PipeSystem;
 [StaticConstructorOnStartup]
 internal static class ApplyPatches
 {
     private static readonly Harmony Harmony;
     public static Dictionary<ThingDef, List<PipeNetDef>> pipeNets = new();
-    private static string Pipe => "MilkCum_Pipe".Translate();
-    private static string Tap => "MilkCum_Tap".Translate();
-    private static string Hidden => "MilkCum_Hidden".Translate();
-    private static string Valve => "MilkCum_Valve".Translate();
+    private static string Pipe => "BodyFluid_Pipe".Translate();
+    private static string Tap => "BodyFluid_Tap".Translate();
+    private static string Hidden => "BodyFluid_Hidden".Translate();
+    private static string Valve => "BodyFluid_Valve".Translate();
 
 
     static ApplyPatches()
     {
-        Harmony = new Harmony("com.akaster.rimworld.mod.milkcum.pipe");
+        Harmony = new Harmony("tiantian.rimworld.mod.bodyfluids.pipe");
         if (Prefs.DevMode)
-            Log.Message("[MilkCum] Vanilla Expanded Framework loaded; adding pipe systems.");
+            Log.Message("[BodyFluid] Vanilla Expanded Framework loaded; adding pipe systems.");
         AddResourceConversions();
         EventHelper.OnPostLoadLong += RegisterPipeNets;
         EventHelper.OnPostLoadLong += ResolveLang;
         EventHelper.OnPostLoadGame += AdjustContainerSize;
         EventHelper.OnPostNewGame += AdjustContainerSize;
-        // 只挂本文件内的管道补丁，禁止 PatchAll 整个 MilkCum 程序集（避免与主入口重复挂载）
+        // 只挂本文件内的管道补丁，禁止 PatchAll 整个 BodyFluid 程序集（避免与主入口重复挂载）
         new PatchClassProcessor(Harmony, typeof(ThingWithComps_DrawAt_Patch)).Patch();
         new PatchClassProcessor(Harmony, typeof(Alert_NoStorage_Patch)).Patch();
         // 委托桥：入管逻辑直接挂到主程序集 Building_Milking.PlaceMilkThing（替换原 Harmony 补丁）。
@@ -42,9 +46,9 @@ internal static class ApplyPatches
     private static bool RouteMilkingMilkToPipeNet(Building_Milking building, Thing milkThing)
     {
         if (milkThing == null || building == null) return false;
-        if (building.def != MilkCumDefOf.MilkCum_AnimalMilkingStation) return false;
+        if (building.def != BodyFluidDefOf.BodyFluid_AnimalMilkingStation) return false;
         if (!BuiltInPipeSystemToggle.IsEnabled) return false;
-        if (milkThing.def == MilkCumDefOf.MilkCum_HumanMilk) return false;
+        if (milkThing.def == BodyFluidDefOf.BodyFluid_HumanMilk) return false;
         if (milkThing.def?.defName == "Cumpilation_Cum") return false;
         if (milkThing.TryGetComp<CompShowProducer>() is CompShowProducer comp
             && comp.producer != null && comp.producer.RaceProps.Humanlike)
@@ -65,27 +69,27 @@ internal static class ApplyPatches
 
     public static void ResolveLang()
     {
-        if (MilkCumDefOf.MilkCum_PipeNetworks != null)
-            MilkCumDefOf.MilkCum_PipeNetworks.label = Lang.Join(Lang.Milk, Pipe);
-        var taps = DefDatabase<DesignatorDropdownGroupDef>.GetNamedSilentFail("MilkCum_MilkTaps");
+        if (BodyFluidDefOf.BodyFluid_PipeNetworks != null)
+            BodyFluidDefOf.BodyFluid_PipeNetworks.label = Lang.Join(Lang.Milk, Pipe);
+        var taps = DefDatabase<DesignatorDropdownGroupDef>.GetNamedSilentFail("BodyFluid_MilkTaps");
         if (taps != null) taps.label = Lang.Join(Lang.Milk, Tap);
-        var pipes = DefDatabase<DesignatorDropdownGroupDef>.GetNamedSilentFail("MilkCum_MilkPipes");
+        var pipes = DefDatabase<DesignatorDropdownGroupDef>.GetNamedSilentFail("BodyFluid_MilkPipes");
         if (pipes != null) pipes.label = Lang.Join(Lang.Milk, Pipe);
 
-        if (MilkCumDefOf.MilkCum_MilkTap != null) MilkCumDefOf.MilkCum_MilkTap.label = Lang.Join(Lang.Milk, Tap);
-        if (MilkCumDefOf.MilkCum_MilkPipe != null) MilkCumDefOf.MilkCum_MilkPipe.label = Lang.Join(Lang.Milk, Pipe);
-        if (MilkCumDefOf.MilkCum_UndergroundMilkPipe != null) MilkCumDefOf.MilkCum_UndergroundMilkPipe.label = Lang.Join(Hidden, Lang.Milk, Pipe);
-        if (MilkCumDefOf.MilkCum_MilkValve != null) MilkCumDefOf.MilkCum_MilkValve.label = Lang.Join(Lang.Milk, Valve);
-        if (MilkCumDefOf.MilkCum_MilkContainer != null) MilkCumDefOf.MilkCum_MilkContainer.label = Lang.Join(Lang.Milk, Lang.Container);
+        if (BodyFluidDefOf.BodyFluid_MilkTap != null) BodyFluidDefOf.BodyFluid_MilkTap.label = Lang.Join(Lang.Milk, Tap);
+        if (BodyFluidDefOf.BodyFluid_MilkPipe != null) BodyFluidDefOf.BodyFluid_MilkPipe.label = Lang.Join(Lang.Milk, Pipe);
+        if (BodyFluidDefOf.BodyFluid_UndergroundMilkPipe != null) BodyFluidDefOf.BodyFluid_UndergroundMilkPipe.label = Lang.Join(Hidden, Lang.Milk, Pipe);
+        if (BodyFluidDefOf.BodyFluid_MilkValve != null) BodyFluidDefOf.BodyFluid_MilkValve.label = Lang.Join(Lang.Milk, Valve);
+        if (BodyFluidDefOf.BodyFluid_MilkContainer != null) BodyFluidDefOf.BodyFluid_MilkContainer.label = Lang.Join(Lang.Milk, Lang.Container);
 
-        var milkNet = DefDatabase<PipeNetDef>.GetNamedSilentFail("MilkCum_MilkNet");
+        var milkNet = DefDatabase<PipeNetDef>.GetNamedSilentFail("BodyFluid_MilkNet");
         if (milkNet?.resource != null) milkNet.resource.name = Lang.Milk;
     }
     public static void RegisterPipeNets()
     {
         // 只有动物挤奶站接入动物奶管。人形挤奶台不进管网。
-        PipeNetDef milkNetDef = DefDatabase<PipeNetDef>.GetNamedSilentFail("MilkCum_MilkNet");
-        ThingDef animalStation = MilkCumDefOf.MilkCum_AnimalMilkingStation;
+        PipeNetDef milkNetDef = DefDatabase<PipeNetDef>.GetNamedSilentFail("BodyFluid_MilkNet");
+        ThingDef animalStation = BodyFluidDefOf.BodyFluid_AnimalMilkingStation;
         if (milkNetDef != null && animalStation?.comps != null
             && !animalStation.comps.OfType<CompProperties_Resource>().Any(c => c.pipeNet == milkNetDef))
         {
@@ -106,8 +110,8 @@ internal static class ApplyPatches
     public static void AdjustContainerSize()
     {
         // Adjust milk container capacity dynamically
-        if (MilkCumDefOf.MilkCum_MilkContainer == null) return;
-        foreach (CompProperties_ResourceStorage comp in MilkCumDefOf.MilkCum_MilkContainer.comps.Where(x => x is CompProperties_ResourceStorage).Cast<CompProperties_ResourceStorage>())
+        if (BodyFluidDefOf.BodyFluid_MilkContainer == null) return;
+        foreach (CompProperties_ResourceStorage comp in BodyFluidDefOf.BodyFluid_MilkContainer.comps.Where(x => x is CompProperties_ResourceStorage).Cast<CompProperties_ResourceStorage>())
         {
             foreach (KeyValuePair<ThingDef, List<PipeNetDef>> pair in pipeNets)
             {
@@ -123,10 +127,10 @@ internal static class ApplyPatches
     {
         // 仅动物挤奶站把原版 Milk 送进管道。人奶和精液落格。
         ThingDef milkDef = DefDatabase<ThingDef>.GetNamedSilentFail("Milk");
-        PipeNetDef milkNet = DefDatabase<PipeNetDef>.GetNamedSilentFail("MilkCum_MilkNet");
+        PipeNetDef milkNet = DefDatabase<PipeNetDef>.GetNamedSilentFail("BodyFluid_MilkNet");
         if (milkDef == null || milkNet == null) return;
-        if (MilkCumDefOf.MilkCum_AnimalMilkingStation?.comps != null)
-            MilkCumDefOf.MilkCum_AnimalMilkingStation.comps.Add(new CompProperties_ConvertThingToResource { thing = milkDef, pipeNet = milkNet });
+        if (BodyFluidDefOf.BodyFluid_AnimalMilkingStation?.comps != null)
+            BodyFluidDefOf.BodyFluid_AnimalMilkingStation.comps.Add(new CompProperties_ConvertThingToResource { thing = milkDef, pipeNet = milkNet });
     }
     public static bool IsConnectedToPipeNetStorage(this ThingWithComps thing, PipeNetDef def)
     {
@@ -194,7 +198,7 @@ internal static class ApplyPatches
         static void MakeThing_Postfix(Thing __result)
         {
             if (!stampNextMilk || __result == null) return;
-            // MilkCumSettings 为 internal；未开质量时 Inspect/市价本就不读 milkQuality
+            // BodyFluidSettings 为 internal；未开质量时 Inspect/市价本就不读 milkQuality
             if (__result.def != DefDatabase<ThingDef>.GetNamedSilentFail("Milk"))
                 return;
             var show = __result.TryGetComp<CompShowProducer>();
@@ -214,7 +218,7 @@ internal static class ApplyPatches
             {
                 if (_attachDefs != null) return _attachDefs;
                 _attachDefs = new HashSet<ThingDef>();
-                var pack = MilkCumMod.milkCumMod;
+                var pack = BodyFluidMod.bodyFluidMod;
                 if (pack == null) return _attachDefs;
                 foreach (ThingDef d in DefDatabase<ThingDef>.AllDefs)
                 {

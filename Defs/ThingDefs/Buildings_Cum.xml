@@ -68,7 +68,7 @@
 			</li>
 		</modExtensions>
 		<researchPrerequisites>
-			<li>MilkCum_Research_BasicMilking</li>
+			<li>BodyFluid_Research_BasicMilking</li>
 		</researchPrerequisites>
 	</ThingDef>
 
@@ -170,7 +170,7 @@
 			</li>
 		</modExtensions>
 		<researchPrerequisites>
-			<li>MilkCum_Research_ElectricMilking</li>
+			<li>BodyFluid_Research_ElectricMilking</li>
 		</researchPrerequisites>
 	</ThingDef>
 </Defs>

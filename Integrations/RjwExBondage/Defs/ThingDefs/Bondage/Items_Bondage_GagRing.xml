@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" ?>
 
 <Defs>
-	<rjw.bondage_gear_def ParentName="MilkCum_BondageGearBase">
+	<rjw.bondage_gear_def ParentName="BodyFluid_BondageGearBase">
 		<defName>GagRing</defName>
 		<label>ring gag</label>
 		<description>A ring gag that prevents talking and allows oral interaction. Can be fitted with a hololock.</description>
 		<thingCategories>
-			<li>MilkCum_PumpsPlugs</li>
+			<li>BodyFluid_PumpsPlugs</li>
 		</thingCategories>
 		<graphicData>
 			<texPath>Items/GagRing/gag_ring</texPath>
@@ -21,7 +21,7 @@
 			<Steel>4</Steel>
 		</costList>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_BasicBondage</researchPrerequisite>
+			<researchPrerequisite>BodyFluid_Research_BasicBondage</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<soundWorking>Recipe_Tailor</soundWorking>

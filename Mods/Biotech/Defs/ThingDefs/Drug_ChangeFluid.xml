@@ -54,7 +54,7 @@
       </recipeUsers>
       <soundWorking>Recipe_Drug</soundWorking>
       <displayPriority>1800</displayPriority>
-      <researchPrerequisite>MilkCum_Research_BasicFluidDrugs</researchPrerequisite>
+      <researchPrerequisite>BodyFluid_Research_BasicFluidDrugs</researchPrerequisite>
     </recipeMaker>
     <costList>
       <Wastepack>100</Wastepack>
@@ -127,7 +127,7 @@
       </recipeUsers>
       <soundWorking>Recipe_Drug</soundWorking>
       <displayPriority>1800</displayPriority>
-      <researchPrerequisite>MilkCum_Research_BasicFluidDrugs</researchPrerequisite>
+      <researchPrerequisite>BodyFluid_Research_BasicFluidDrugs</researchPrerequisite>
     </recipeMaker>
     <costList>
       <Wastepack>30</Wastepack>

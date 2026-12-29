@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<HediffDef>
-		<defName>MilkCum_LivingLatexState</defName>
+		<defName>BodyFluid_LivingLatexState</defName>
 		<label>living latex activity</label>
 		<description>Reflects the lowest durability ratio among all worn living latex garments. High activity keeps the membrane supple and supportive; depleted latex cracks, constricts, and causes pain.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -80,7 +80,7 @@
 	</HediffDef>
 
 	<HediffDef>
-		<defName>MilkCum_LivingLatexLineage_HumanMilk</defName>
+		<defName>BodyFluid_LivingLatexLineage_HumanMilk</defName>
 		<label>living latex lineage (human milk)</label>
 		<description>Active human-milk-based living latex nourishes the wearer's skin barrier, boosting immunity and wound healing. Inactive when any worn living latex drops below 20% durability.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -99,7 +99,7 @@
 	</HediffDef>
 
 	<HediffDef>
-		<defName>MilkCum_LivingLatexLineage_Cum</defName>
+		<defName>BodyFluid_LivingLatexLineage_Cum</defName>
 		<label>living latex lineage (cum)</label>
 		<description>Active cum-based living latex cross-links into a tough, stabilizing sheath, improving armor ratings, carrying capacity, and mental steadiness. Inactive when any worn living latex drops below 20% durability.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -120,7 +120,7 @@
 	</HediffDef>
 
 	<HediffDef>
-		<defName>MilkCum_LivingLatexLineage_GirlCum</defName>
+		<defName>BodyFluid_LivingLatexLineage_GirlCum</defName>
 		<label>living latex lineage (girl cum)</label>
 		<description>Active girl-cum-based living latex forms a frictionless, silky membrane, improving movement speed, manipulation, and social presence. Inactive when any worn living latex drops below 20% durability.</description>
 		<hediffClass>HediffWithComps</hediffClass>

@@ -1,6 +1,6 @@
 <LanguageData>
-    <MilkCum_Pipe>管</MilkCum_Pipe>
-    <MilkCum_Tap>飲み口</MilkCum_Tap>
-    <MilkCum_Hidden>隠れた</MilkCum_Hidden>
-    <MilkCum_Valve>バルブ</MilkCum_Valve>
+    <BodyFluid_Pipe>管</BodyFluid_Pipe>
+    <BodyFluid_Tap>飲み口</BodyFluid_Tap>
+    <BodyFluid_Hidden>隠れた</BodyFluid_Hidden>
+    <BodyFluid_Valve>バルブ</BodyFluid_Valve>
 </LanguageData>

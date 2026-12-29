@@ -1,6 +1,6 @@
 <Defs>
     <ThoughtDef>
-        <defName>MilkCum_Prolactin_Joy</defName>
+        <defName>BodyFluid_Prolactin_Joy</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>0.5</durationDays>
         <stages>
@@ -13,9 +13,9 @@
     </ThoughtDef>
     
     <ThoughtDef>
-        <defName>MilkCum_Prolactin_HighThought</defName>
+        <defName>BodyFluid_Prolactin_HighThought</defName>
         <workerClass>ThoughtWorker_Hediff</workerClass>
-        <hediff>MilkCum_Prolactin_High</hediff>
+        <hediff>BodyFluid_Prolactin_High</hediff>
         <validWhileDespawned>true</validWhileDespawned>
         <stages>
             <li>
@@ -26,11 +26,11 @@
         </stages>
     </ThoughtDef>
     
-    <!-- OPT-03：成瘾满足/戒断合并为单 def，原生 ThoughtWorker_Hediff 绑定 MilkCum_Prolactin_Addiction（stage0=满足, stage1=戒断），替换两个 C# ThoughtWorker。 -->
+    <!-- OPT-03：成瘾满足/戒断合并为单 def，原生 ThoughtWorker_Hediff 绑定 BodyFluid_Prolactin_Addiction（stage0=满足, stage1=戒断），替换两个 C# ThoughtWorker。 -->
     <ThoughtDef>
-        <defName>MilkCum_AddictionState</defName>
+        <defName>BodyFluid_AddictionState</defName>
         <workerClass>ThoughtWorker_Hediff</workerClass>
-        <hediff>MilkCum_Prolactin_Addiction</hediff>
+        <hediff>BodyFluid_Prolactin_Addiction</hediff>
         <validWhileDespawned>true</validWhileDespawned>
         <stages>
             <li>
@@ -46,7 +46,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_HadSexWhileLactating</defName>
+        <defName>BodyFluid_HadSexWhileLactating</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>0.5</durationDays>
         <stages>
@@ -58,7 +58,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_ForcedMilking</defName>
+        <defName>BodyFluid_ForcedMilking</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>0.5</durationDays>
         <stages>
@@ -70,7 +70,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_PartnerAteMyProduct</defName>
+        <defName>BodyFluid_PartnerAteMyProduct</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>0.25</durationDays>
         <stages>
@@ -83,7 +83,7 @@
     </ThoughtDef>
     <!-- 无关系者吃了带产主盖章的制品：产主轻微羞耻/被冒犯 -->
     <ThoughtDef>
-        <defName>MilkCum_StrangerAteMyProduct</defName>
+        <defName>BodyFluid_StrangerAteMyProduct</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>1</durationDays>
         <stackLimit>3</stackLimit>
@@ -99,7 +99,7 @@
     </ThoughtDef>
     <!-- 吃到无关系者产物：食用者轻度不适 -->
     <ThoughtDef>
-        <defName>MilkCum_AteStrangersMilk</defName>
+        <defName>BodyFluid_AteStrangersMilk</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>0.5</durationDays>
         <stackLimit>2</stackLimit>
@@ -115,7 +115,7 @@
     </ThoughtDef>
     <!-- 10.8-5：被允许的人挤奶时产主获得正面记忆 -->
     <ThoughtDef>
-        <defName>MilkCum_AllowedMilking</defName>
+        <defName>BodyFluid_AllowedMilking</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>0.25</durationDays>
         <stages>
@@ -128,10 +128,10 @@
     </ThoughtDef>
     <!-- 10.8-6：满池时轻微不适 -->
     <ThoughtDef>
-        <defName>MilkCum_MilkPoolFull</defName>
+        <defName>BodyFluid_MilkPoolFull</defName>
         <!-- OPT-03：原生 ThoughtWorker_Hediff 绑定胀满 Hediff（挂摘条件与旧 worker 一致）。 -->
         <workerClass>ThoughtWorker_Hediff</workerClass>
-        <hediff>MilkCum_BreastsEngorged</hediff>
+        <hediff>BodyFluid_BreastsEngorged</hediff>
         <stages>
             <li>
                 <label>milk pool too full</label>
@@ -142,8 +142,8 @@
     </ThoughtDef>
     <!-- 10.8-6：长时间未挤奶且奶量较多时不适 -->
     <ThoughtDef>
-        <defName>MilkCum_LongTimeNotMilked</defName>
-        <workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_LongTimeNotMilked</workerClass>
+        <defName>BodyFluid_LongTimeNotMilked</defName>
+        <workerClass>BodyFluid.Lactation.ThoughtWorker_LongTimeNotMilked</workerClass>
         <stages>
             <li>
                 <label>not milked for a long time</label>
@@ -154,9 +154,9 @@
     </ThoughtDef>
     <!-- 规格：乳腺炎/堵塞时负面心情 -->
     <ThoughtDef>
-        <defName>MilkCum_Mastitis_Thought</defName>
+        <defName>BodyFluid_Mastitis_Thought</defName>
         <workerClass>ThoughtWorker_Hediff</workerClass>
-        <hediff>MilkCum_Mastitis</hediff>
+        <hediff>BodyFluid_Mastitis</hediff>
         <stages>
             <li>
                 <label>breast discomfort</label>
@@ -167,7 +167,7 @@
     </ThoughtDef>
     <!-- 满池溢出/漏奶时轻微负面记忆 -->
     <ThoughtDef>
-        <defName>MilkCum_MilkOverflow</defName>
+        <defName>BodyFluid_MilkOverflow</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>0.15</durationDays>
         <stages>
@@ -180,7 +180,7 @@
     </ThoughtDef>
     <!-- 3.1：哺乳/被哺乳记忆 -->
     <ThoughtDef>
-        <defName>MilkCum_NursedBy</defName>
+        <defName>BodyFluid_NursedBy</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>0.25</durationDays>
         <stages>
@@ -192,7 +192,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_NursedSomeone</defName>
+        <defName>BodyFluid_NursedSomeone</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>0.25</durationDays>
         <stages>
@@ -205,8 +205,8 @@
     </ThoughtDef>
     <!-- 建议 9：高耐受且回乳储备或产量偏低时轻微挫败感 -->
     <ThoughtDef>
-        <defName>MilkCum_HighToleranceLowMilk</defName>
-        <workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_HighToleranceLowMilk</workerClass>
+        <defName>BodyFluid_HighToleranceLowMilk</defName>
+        <workerClass>BodyFluid.Lactation.ThoughtWorker_HighToleranceLowMilk</workerClass>
         <stages>
             <li>
                 <label>high tolerance, short reserve</label>
@@ -217,8 +217,8 @@
     </ThoughtDef>
     <!-- 牧场 vs 亲密：纯机挤高压牲畜感；专属哺乳好感见 BreastfeedFinishAction -->
     <ThoughtDef>
-        <defName>MilkCum_TreatedAsMilkLivestock</defName>
-        <workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_TreatedAsMilkLivestock</workerClass>
+        <defName>BodyFluid_TreatedAsMilkLivestock</defName>
+        <workerClass>BodyFluid.Lactation.ThoughtWorker_TreatedAsMilkLivestock</workerClass>
         <stages>
             <li>
                 <label>treated like dairy livestock</label>
@@ -228,7 +228,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_ExclusiveNursingBond</defName>
+        <defName>BodyFluid_ExclusiveNursingBond</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>2</durationDays>
         <stackLimit>1</stackLimit>
@@ -243,7 +243,7 @@
     </ThoughtDef>
     <!-- 奶质量：食用低质/优质产物记忆 -->
     <ThoughtDef>
-        <defName>MilkCum_PoorMilkIngested</defName>
+        <defName>BodyFluid_PoorMilkIngested</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>0.25</durationDays>
         <stackLimit>3</stackLimit>
@@ -256,7 +256,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_GoodMilkIngested</defName>
+        <defName>BodyFluid_GoodMilkIngested</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>0.35</durationDays>
         <stackLimit>3</stackLimit>
@@ -275,7 +275,7 @@
     </ThoughtDef>
     <!-- 首次泌乳（药物诱发） -->
     <ThoughtDef>
-        <defName>MilkCum_FirstLactationDrug</defName>
+        <defName>BodyFluid_FirstLactationDrug</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>999</durationDays>
         <stages>
@@ -288,7 +288,7 @@
     </ThoughtDef>
     <!-- 首次泌乳（分娩） -->
     <ThoughtDef>
-        <defName>MilkCum_FirstLactationBirth</defName>
+        <defName>BodyFluid_FirstLactationBirth</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>999</durationDays>
         <stages>
@@ -301,8 +301,8 @@
     </ThoughtDef>
     <!-- 长期药物泌乳 -->
     <ThoughtDef>
-        <defName>MilkCum_LongTermDrugLactation</defName>
-        <workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_LongTermDrugLactation</workerClass>
+        <defName>BodyFluid_LongTermDrugLactation</defName>
+        <workerClass>BodyFluid.Lactation.ThoughtWorker_LongTermDrugLactation</workerClass>
         <stages>
             <li>
                 <label>long-term drug lactation</label>
@@ -313,7 +313,7 @@
     </ThoughtDef>
     <!-- Batch 2：房间氛围 / 陪护 / 代哺 / 茶话 / 照护 / 依恋 / 崩溃恢复 -->
     <ThoughtDef>
-        <defName>MilkCum_CozyNursingAmbience</defName>
+        <defName>BodyFluid_CozyNursingAmbience</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>0.2</durationDays>
         <stackLimit>1</stackLimit>
@@ -326,7 +326,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_IndustrialMilkingShame</defName>
+        <defName>BodyFluid_IndustrialMilkingShame</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>0.2</durationDays>
         <stackLimit>1</stackLimit>
@@ -339,7 +339,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_PartnerComfortedNursing</defName>
+        <defName>BodyFluid_PartnerComfortedNursing</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>1</durationDays>
         <stackLimit>1</stackLimit>
@@ -353,7 +353,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_EmergencyWetNurse</defName>
+        <defName>BodyFluid_EmergencyWetNurse</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>0.5</durationDays>
         <stackLimit>2</stackLimit>
@@ -367,7 +367,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_MomTeaChat</defName>
+        <defName>BodyFluid_MomTeaChat</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>0.35</durationDays>
         <stackLimit>2</stackLimit>
@@ -380,7 +380,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_BreastCareRelief</defName>
+        <defName>BodyFluid_BreastCareRelief</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>0.25</durationDays>
         <stackLimit>2</stackLimit>
@@ -393,7 +393,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_PartnerEmptyAssistBond</defName>
+        <defName>BodyFluid_PartnerEmptyAssistBond</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>0.5</durationDays>
         <stackLimit>2</stackLimit>
@@ -407,7 +407,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_DairyWetNurseGuilt</defName>
+        <defName>BodyFluid_DairyWetNurseGuilt</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>1.5</durationDays>
         <stackLimit>1</stackLimit>
@@ -427,7 +427,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_ColonyBabyFedByDairy</defName>
+        <defName>BodyFluid_ColonyBabyFedByDairy</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>1.25</durationDays>
         <stackLimit>2</stackLimit>
@@ -447,7 +447,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_NursingAttachment</defName>
+        <defName>BodyFluid_NursingAttachment</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>3</durationDays>
         <!-- 积分按 (feeder,baby) 多对累计；Thought 单槽只展示当前主依恋 -->
@@ -474,7 +474,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_BreastCarePartner</defName>
+        <defName>BodyFluid_BreastCarePartner</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>1</durationDays>
         <stackLimit>1</stackLimit>
@@ -488,7 +488,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_MilkFlavorFamiliar</defName>
+        <defName>BodyFluid_MilkFlavorFamiliar</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>0.5</durationDays>
         <stackLimit>2</stackLimit>
@@ -501,7 +501,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_MilkFlavorUnfamiliar</defName>
+        <defName>BodyFluid_MilkFlavorUnfamiliar</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>1.5</durationDays>
         <stackLimit>1</stackLimit>
@@ -514,7 +514,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_MilkTheftThrill</defName>
+        <defName>BodyFluid_MilkTheftThrill</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>0.25</durationDays>
         <stackLimit>2</stackLimit>
@@ -527,7 +527,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_UncontrolledVentShame</defName>
+        <defName>BodyFluid_UncontrolledVentShame</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>0.5</durationDays>
         <stackLimit>1</stackLimit>
@@ -541,7 +541,7 @@
     </ThoughtDef>
     <!-- Batch 3：姻亲尴尬 / 乳母羁绊 / 异种风味饮用 -->
     <ThoughtDef>
-        <defName>MilkCum_KinshipMilkAwkward</defName>
+        <defName>BodyFluid_KinshipMilkAwkward</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>1</durationDays>
         <stackLimit>1</stackLimit>
@@ -555,7 +555,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_KinshipFluidAwkwardMild</defName>
+        <defName>BodyFluid_KinshipFluidAwkwardMild</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>0.75</durationDays>
         <stackLimit>2</stackLimit>
@@ -569,7 +569,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_KinshipFluidAwkwardStrong</defName>
+        <defName>BodyFluid_KinshipFluidAwkwardStrong</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>1.5</durationDays>
         <stackLimit>2</stackLimit>
@@ -583,7 +583,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_KinshipTabooThrill</defName>
+        <defName>BodyFluid_KinshipTabooThrill</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>1</durationDays>
         <stackLimit>2</stackLimit>
@@ -597,7 +597,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_KinshipBloodlineIntimacy</defName>
+        <defName>BodyFluid_KinshipBloodlineIntimacy</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>1</durationDays>
         <stackLimit>2</stackLimit>
@@ -611,7 +611,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_WetNurseNostalgia</defName>
+        <defName>BodyFluid_WetNurseNostalgia</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>1</durationDays>
         <stackLimit>1</stackLimit>
@@ -625,7 +625,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_FamilyTableWarmth</defName>
+        <defName>BodyFluid_FamilyTableWarmth</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>0.75</durationDays>
         <stackLimit>2</stackLimit>
@@ -639,7 +639,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_StrangerAteMyFluid</defName>
+        <defName>BodyFluid_StrangerAteMyFluid</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>1</durationDays>
         <stackLimit>2</stackLimit>
@@ -653,7 +653,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_AteStrangersFluid</defName>
+        <defName>BodyFluid_AteStrangersFluid</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>1</durationDays>
         <stackLimit>2</stackLimit>
@@ -667,9 +667,9 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_AciBloodlineLatexHarmony</defName>
+        <defName>BodyFluid_AciBloodlineLatexHarmony</defName>
         <thoughtClass>Thought_Situational</thoughtClass>
-        <workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_AciBloodlineLatexHarmony</workerClass>
+        <workerClass>BodyFluid.Latex.ThoughtWorker_AciBloodlineLatexHarmony</workerClass>
         <stages>
             <li>
                 <label>bloodline latex harmony</label>
@@ -679,7 +679,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_AciBloodlineConception</defName>
+        <defName>BodyFluid_AciBloodlineConception</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>3</durationDays>
         <stackLimit>1</stackLimit>
@@ -693,7 +693,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_AciBloodlineDiluted</defName>
+        <defName>BodyFluid_AciBloodlineDiluted</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>2</durationDays>
         <stackLimit>2</stackLimit>
@@ -706,9 +706,9 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_WetNurseBond</defName>
+        <defName>BodyFluid_WetNurseBond</defName>
         <thoughtClass>Thought_SituationalSocial</thoughtClass>
-        <workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_WetNurseBond</workerClass>
+        <workerClass>BodyFluid.Lactation.ThoughtWorker_WetNurseBond</workerClass>
         <stages>
             <li>
                 <label>wet-nurse bond</label>
@@ -725,9 +725,9 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_MilkSiblingBond</defName>
+        <defName>BodyFluid_MilkSiblingBond</defName>
         <thoughtClass>Thought_SituationalSocial</thoughtClass>
-        <workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_MilkSiblingBond</workerClass>
+        <workerClass>BodyFluid.Lactation.ThoughtWorker_MilkSiblingBond</workerClass>
         <stages>
             <li>
                 <label>milk-sibling bond</label>
@@ -744,7 +744,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_PhytokinDairyRefresh</defName>
+        <defName>BodyFluid_PhytokinDairyRefresh</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>0.25</durationDays>
         <stackLimit>2</stackLimit>
@@ -757,7 +757,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_AlienDairyEerie</defName>
+        <defName>BodyFluid_AlienDairyEerie</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>0.35</durationDays>
         <stackLimit>1</stackLimit>
@@ -770,8 +770,8 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_FungoidFlavorSipped</defName>
-        <thoughtClass>MilkCum.Milk.Thoughts.Thought_Memory_FlavorDairy</thoughtClass>
+        <defName>BodyFluid_FungoidFlavorSipped</defName>
+        <thoughtClass>BodyFluid.Lactation.Thought_Memory_FlavorDairy</thoughtClass>
         <durationDays>0.25</durationDays>
         <stackLimit>3</stackLimit>
         <stages>
@@ -784,7 +784,7 @@
     </ThoughtDef>
     <!-- Batch 4：钥匙专属排解 / 憋胀焦躁 / 渗漏羞耻 -->
     <ThoughtDef>
-        <defName>MilkCum_KeyholderExclusiveRelief</defName>
+        <defName>BodyFluid_KeyholderExclusiveRelief</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>1.5</durationDays>
         <stackLimit>1</stackLimit>
@@ -798,8 +798,8 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_LockedEngorgedRestless</defName>
-        <workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_LockedEngorgedRestless</workerClass>
+        <defName>BodyFluid_LockedEngorgedRestless</defName>
+        <workerClass>BodyFluid.Lactation.ThoughtWorker_LockedEngorgedRestless</workerClass>
         <stages>
             <li>
                 <label>locked and engorged</label>
@@ -809,7 +809,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_LockedBraVentMuffled</defName>
+        <defName>BodyFluid_LockedBraVentMuffled</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>0.5</durationDays>
         <stackLimit>1</stackLimit>
@@ -822,7 +822,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_LockedLeakPublicShame</defName>
+        <defName>BodyFluid_LockedLeakPublicShame</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>0.4</durationDays>
         <stackLimit>1</stackLimit>
@@ -836,7 +836,7 @@
     </ThoughtDef>
     <!-- P4/P5：着衣溢奶 / 怪癖 / 嫉妒 / 暖饮 / 贵族 / ACI -->
     <ThoughtDef>
-        <defName>MilkCum_WetClothesShame</defName>
+        <defName>BodyFluid_WetClothesShame</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>0.2</durationDays>
         <stackLimit>1</stackLimit>
@@ -849,7 +849,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_WetClothesExhibition</defName>
+        <defName>BodyFluid_WetClothesExhibition</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>0.2</durationDays>
         <stackLimit>1</stackLimit>
@@ -862,7 +862,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_ArmorEngorgeDiscomfort</defName>
+        <defName>BodyFluid_ArmorEngorgeDiscomfort</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>0.25</durationDays>
         <stackLimit>1</stackLimit>
@@ -875,7 +875,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_MessyOverflowJoy</defName>
+        <defName>BodyFluid_MessyOverflowJoy</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>0.15</durationDays>
         <stackLimit>2</stackLimit>
@@ -888,7 +888,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_BreederFluidComfort</defName>
+        <defName>BodyFluid_BreederFluidComfort</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>0.15</durationDays>
         <stackLimit>2</stackLimit>
@@ -901,7 +901,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_PartnerJealousSuckle</defName>
+        <defName>BodyFluid_PartnerJealousSuckle</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>1</durationDays>
         <stackLimit>1</stackLimit>
@@ -915,7 +915,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_WarmMilkDrink</defName>
+        <defName>BodyFluid_WarmMilkDrink</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>0.2</durationDays>
         <stackLimit>2</stackLimit>
@@ -928,7 +928,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_RoyalFineDairy</defName>
+        <defName>BodyFluid_RoyalFineDairy</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>0.35</durationDays>
         <stackLimit>1</stackLimit>
@@ -941,7 +941,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_AciStrongBloodNursed</defName>
+        <defName>BodyFluid_AciStrongBloodNursed</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>2</durationDays>
         <stackLimit>1</stackLimit>
@@ -955,7 +955,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_AciKinSeekingConception</defName>
+        <defName>BodyFluid_AciKinSeekingConception</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>2</durationDays>
         <stackLimit>1</stackLimit>
@@ -969,10 +969,10 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_PlugEngorgeComfort</defName>
+        <defName>BodyFluid_PlugEngorgeComfort</defName>
         <!-- OPT-03：原生 ThoughtWorker_Hediff 绑定两档状态 Hediff，替换轮询 C# worker。 -->
         <workerClass>ThoughtWorker_Hediff</workerClass>
-        <hediff>MilkCum_PlugEngorged</hediff>
+        <hediff>BodyFluid_PlugEngorged</hediff>
         <stages>
             <li>
                 <label>plugged and engorged</label>
@@ -987,7 +987,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_BondageFullExtract</defName>
+        <defName>BodyFluid_BondageFullExtract</defName>
         <thoughtClass>Thought_Memory</thoughtClass>
         <durationDays>0.5</durationDays>
         <stackLimit>1</stackLimit>

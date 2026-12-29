@@ -18,7 +18,7 @@
 	  <DeteriorationRate>1</DeteriorationRate>
     </statBases>
     <thingCategories>
-      <li>MilkCum_Nipple</li>
+      <li>BodyFluid_Nipple</li>
     </thingCategories>
     <equippedStatOffsets>
       <SexSatisfaction>0.1</SexSatisfaction>
@@ -54,7 +54,7 @@
         <li>ElectricSmithy</li>
       </recipeUsers>
 	 <researchPrerequisites>
-	 <li>MilkCum_Research_BasicPiercing</li>
+	 <li>BodyFluid_Research_BasicPiercing</li>
 	 </researchPrerequisites>
     </recipeMaker>
      <costList>
@@ -62,7 +62,7 @@
 	  <Steel>5</Steel>
     </costList>
     <comps>
-		<li Class="MilkCum.Milk.Comps.CompProperties_HediffApparel">
+		<li Class="BodyFluid.Gear.CompProperties_HediffApparel">
 			<hediffDef>S16WPinsHed</hediffDef>
 			<partsToAffect>
 					<li>Chest</li>
@@ -96,7 +96,7 @@
       <SlaveSuppressionOffset MayRequire="Ludeon.RimWorld.Ideology">0.02</SlaveSuppressionOffset>
     </equippedStatOffsets>
     <thingCategories>
-      <li>MilkCum_Nipple</li>
+      <li>BodyFluid_Nipple</li>
     </thingCategories>
     <apparel>
       <countsAsClothingForNudity>false</countsAsClothingForNudity>
@@ -120,11 +120,11 @@
         <li>TableMachining</li>
       </recipeUsers>
 	 <researchPrerequisites>
-	 <li>MilkCum_Research_AdvancedPiercing</li>
+	 <li>BodyFluid_Research_AdvancedPiercing</li>
 	 </researchPrerequisites>
     </recipeMaker>
 	<comps>
-		<li Class="MilkCum.Milk.Comps.CompProperties_HediffApparel">
+		<li Class="BodyFluid.Gear.CompProperties_HediffApparel">
 			<hediffDef>S16HeavyAHed</hediffDef>
 			<partsToAffect>
 					<li>Chest</li>
@@ -159,7 +159,7 @@
       <SlaveSuppressionOffset MayRequire="Ludeon.RimWorld.Ideology">0.02</SlaveSuppressionOffset>
     </equippedStatOffsets>
     <thingCategories>
-      <li>MilkCum_Nipple</li>
+      <li>BodyFluid_Nipple</li>
     </thingCategories>
     <apparel>
       <countsAsClothingForNudity>false</countsAsClothingForNudity>
@@ -183,11 +183,11 @@
         <li>TableMachining</li>
       </recipeUsers>
 	 <researchPrerequisites>
-	 <li>MilkCum_Research_NonPiercingGear</li>
+	 <li>BodyFluid_Research_NonPiercingGear</li>
 	 </researchPrerequisites>
     </recipeMaker>
 	<comps>
-		<li Class="MilkCum.Milk.Comps.CompProperties_HediffApparel">
+		<li Class="BodyFluid.Gear.CompProperties_HediffApparel">
 			<hediffDef>S16_NC_Hediff</hediffDef>
 			<partsToAffect>
 					<li>Chest</li>
@@ -222,7 +222,7 @@
       <SlaveSuppressionOffset MayRequire="Ludeon.RimWorld.Ideology">0.02</SlaveSuppressionOffset>
     </equippedStatOffsets>
     <thingCategories>
-      <li>MilkCum_Nipple</li>
+      <li>BodyFluid_Nipple</li>
     </thingCategories>
     <apparel>
       <countsAsClothingForNudity>false</countsAsClothingForNudity>
@@ -246,11 +246,11 @@
         <li>TableMachining</li>
       </recipeUsers>
 	 <researchPrerequisites>
-	 <li>MilkCum_Research_NonPiercingGear</li>
+	 <li>BodyFluid_Research_NonPiercingGear</li>
 	 </researchPrerequisites>
     </recipeMaker>
 	<comps>
-		<li Class="MilkCum.Milk.Comps.CompProperties_HediffApparel">
+		<li Class="BodyFluid.Gear.CompProperties_HediffApparel">
 			<hediffDef>S16_NC_Hediff</hediffDef>
 			<partsToAffect>
 					<li>Chest</li>

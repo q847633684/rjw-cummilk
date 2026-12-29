@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<RecipeDef>
-		<defName>MilkCum_Surgery_Vasectomy</defName>
+		<defName>BodyFluid_Surgery_Vasectomy</defName>
 		<label>vasectomy</label>
 		<description>Surgically sever and seal the vas deferens, rendering sperm vitality permanently 0% until reversed.</description>
-		<workerClass>MilkCum.Milk.Jobs.Recipe_Vasectomy</workerClass>
+		<workerClass>BodyFluid.Lactation.Recipe_Vasectomy</workerClass>
 		<jobString>Performing vasectomy.</jobString>
 		<soundWorking>Recipe_Surgery</soundWorking>
 		<workSpeedStat>MedicalOperationSpeed</workSpeedStat>
@@ -22,7 +22,7 @@
 		<skillRequirements>
 			<Medicine>5</Medicine>
 		</skillRequirements>
-		<researchPrerequisite>MilkCum_Research_ReproductiveMedicine</researchPrerequisite>
+		<researchPrerequisite>BodyFluid_Research_ReproductiveMedicine</researchPrerequisite>
 		<ingredients>
 			<li>
 				<filter>
@@ -39,7 +39,7 @@
 			</categories>
 		</fixedIngredientFilter>
 		<modExtensions>
-			<li Class="MilkCum.Milk.Defs.DefModExtension_SurgeryAccess">
+			<li Class="BodyFluid.Lactation.DefModExtension_SurgeryAccess">
 				<port>Penis</port>
 				<keepOpenAfter>true</keepOpenAfter>
 				<isMedical>true</isMedical>
@@ -48,10 +48,10 @@
 	</RecipeDef>
 
 	<RecipeDef>
-		<defName>MilkCum_Surgery_VasectomyReversal</defName>
+		<defName>BodyFluid_Surgery_VasectomyReversal</defName>
 		<label>vasectomy reversal</label>
 		<description>Microsurgically reconnect the vas deferens to restore natural sperm vitality.</description>
-		<workerClass>MilkCum.Milk.Jobs.Recipe_VasectomyReversal</workerClass>
+		<workerClass>BodyFluid.Lactation.Recipe_VasectomyReversal</workerClass>
 		<jobString>Performing vasectomy reversal.</jobString>
 		<soundWorking>Recipe_Surgery</soundWorking>
 		<workSpeedStat>MedicalOperationSpeed</workSpeedStat>
@@ -69,7 +69,7 @@
 		<skillRequirements>
 			<Medicine>7</Medicine>
 		</skillRequirements>
-		<researchPrerequisite>MilkCum_Research_ReproductiveMedicine</researchPrerequisite>
+		<researchPrerequisite>BodyFluid_Research_ReproductiveMedicine</researchPrerequisite>
 		<ingredients>
 			<li>
 				<filter>
@@ -88,7 +88,7 @@
 			</thingDefs>
 		</fixedIngredientFilter>
 		<modExtensions>
-			<li Class="MilkCum.Milk.Defs.DefModExtension_SurgeryAccess">
+			<li Class="BodyFluid.Lactation.DefModExtension_SurgeryAccess">
 				<port>Penis</port>
 				<keepOpenAfter>true</keepOpenAfter>
 				<isMedical>true</isMedical>

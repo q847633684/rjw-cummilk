@@ -1,14 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <!-- 输出到 Versions/1.7/Integrations/PipeSystem/Assemblies -->
-    <AssemblyName>MilkCum_PipeSystem</AssemblyName>
+    <AssemblyName>BodyFluid_PipeSystem</AssemblyName>
     <OutDir>../../Versions/$(Configuration)/Integrations/PipeSystem/Assemblies/</OutDir>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <GenerateDependencyFile>false</GenerateDependencyFile>
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\MilkCum\MilkCum.csproj">
+    <ProjectReference Include="..\BodyFluid\BodyFluid.csproj">
       <Private>false</Private>
     </ProjectReference>
     <Reference Include="PipeSystem" Condition="Exists('$(PipeSystemPath)')">

@@ -1,4 +1,4 @@
-"""MilkCum overflow wet-shirt stains + fuck-machine map overlays (512 RGBA)."""
+"""BodyFluid overflow wet-shirt stains + fuck-machine map overlays (512 RGBA)."""
 from __future__ import annotations
 
 import math
@@ -135,14 +135,14 @@ def main() -> None:
     save(draw_wet_stain_side(), "Things/Pawn/Humanlike/Apparel/WetStain/WetStain_east.png")
     save(draw_wet_stain_side().transpose(Image.Transpose.FLIP_LEFT_RIGHT), "Things/Pawn/Humanlike/Apparel/WetStain/WetStain_west.png")
 
-    save(draw_hose_segment(), "Things/Misc/MilkCumVisual/HoseSegment.png")
-    save(draw_piston_rod(), "Things/Misc/MilkCumVisual/PistonRod.png")
-    save(draw_tank_frame(), "Things/Misc/MilkCumVisual/TankGaugeEmpty.png")
-    save(draw_tank_fill(), "Things/Misc/MilkCumVisual/TankGaugeFill.png")
+    save(draw_hose_segment(), "Things/Misc/BodyFluidVisual/HoseSegment.png")
+    save(draw_piston_rod(), "Things/Misc/BodyFluidVisual/PistonRod.png")
+    save(draw_tank_frame(), "Things/Misc/BodyFluidVisual/TankGaugeEmpty.png")
+    save(draw_tank_fill(), "Things/Misc/BodyFluidVisual/TankGaugeFill.png")
     # legacy name used as combined preview icon
     comb = draw_tank_frame()
     comb.alpha_composite(draw_tank_fill())
-    save(comb, "Things/Misc/MilkCumVisual/TankGauge.png")
+    save(comb, "Things/Misc/BodyFluidVisual/TankGauge.png")
     print("wrote textures under", ROOT)
 
 

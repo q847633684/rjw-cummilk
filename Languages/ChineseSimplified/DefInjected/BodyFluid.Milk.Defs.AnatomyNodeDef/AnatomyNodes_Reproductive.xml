@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_Node_Penis.label>阴茎</BodyFluid_Node_Penis.label>
+	<BodyFluid_Node_UrethraMale.label>尿道(男)</BodyFluid_Node_UrethraMale.label>
+	<BodyFluid_Node_Prostate.label>前列腺</BodyFluid_Node_Prostate.label>
+	<BodyFluid_Node_Scrotum.label>阴囊</BodyFluid_Node_Scrotum.label>
+	<BodyFluid_Node_LeftTestis.label>左睾丸</BodyFluid_Node_LeftTestis.label>
+	<BodyFluid_Node_RightTestis.label>右睾丸</BodyFluid_Node_RightTestis.label>
+	<BodyFluid_Node_VasDeferens.label>输精管</BodyFluid_Node_VasDeferens.label>
+	<BodyFluid_Node_SeminalVesicle.label>精囊</BodyFluid_Node_SeminalVesicle.label>
+
+	<BodyFluid_Node_LabiaMajora.label>大阴唇</BodyFluid_Node_LabiaMajora.label>
+	<BodyFluid_Node_LabiaMinora.label>小阴唇</BodyFluid_Node_LabiaMinora.label>
+	<BodyFluid_Node_Vagina.label>阴道</BodyFluid_Node_Vagina.label>
+	<BodyFluid_Node_Hymen.label>处女膜</BodyFluid_Node_Hymen.label>
+	<BodyFluid_Node_Cervix.label>子宫颈</BodyFluid_Node_Cervix.label>
+	<BodyFluid_Node_Uterus.label>子宫</BodyFluid_Node_Uterus.label>
+	<BodyFluid_Node_LeftFallopianTube.label>左输卵管</BodyFluid_Node_LeftFallopianTube.label>
+	<BodyFluid_Node_RightFallopianTube.label>右输卵管</BodyFluid_Node_RightFallopianTube.label>
+	<BodyFluid_Node_LeftOvary.label>左卵巢</BodyFluid_Node_LeftOvary.label>
+	<BodyFluid_Node_RightOvary.label>右卵巢</BodyFluid_Node_RightOvary.label>
+	<BodyFluid_Node_UrethraFemale.label>尿道(女)</BodyFluid_Node_UrethraFemale.label>
+	<BodyFluid_Node_ClitoralHood.label>阴蒂包皮</BodyFluid_Node_ClitoralHood.label>
+	<BodyFluid_Node_Clitoris.label>阴蒂</BodyFluid_Node_Clitoris.label>
+
+	<BodyFluid_Node_AnalSphincter.label>括约肌</BodyFluid_Node_AnalSphincter.label>
+</LanguageData>

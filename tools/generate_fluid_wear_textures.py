@@ -339,11 +339,11 @@ def gen_jewelry() -> None:
             save(_scale_overlay(east, sc, ysh, xsh), f"{prefix}_east.png")
             save(_scale_overlay(north, sc, ysh, xsh), f"{prefix}_north.png")
     for kind, fname in (
-        ("ring", "MilkCum_NippleRing"),
-        ("barbell", "MilkCum_NippleBarbell"),
-        ("clamp", "MilkCum_NippleClamp"),
-        ("pastie", "MilkCum_NipplePastie"),
-        ("vibrator", "MilkCum_NippleVibrator"),
+        ("ring", "BodyFluid_NippleRing"),
+        ("barbell", "BodyFluid_NippleBarbell"),
+        ("clamp", "BodyFluid_NippleClamp"),
+        ("pastie", "BodyFluid_NipplePastie"),
+        ("vibrator", "BodyFluid_NippleVibrator"),
     ):
         save(draw_item_icon(kind), f"Things/Item/Apparel/{fname}.png")
 

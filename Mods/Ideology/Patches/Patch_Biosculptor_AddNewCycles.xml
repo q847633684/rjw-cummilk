@@ -23,7 +23,7 @@
         <durationDays>1.2</durationDays>
         <operatingColor>(1.000,0.918,0.000)</operatingColor>
       </li>
-      <li Class="MilkCum.Milk.Biosculptor.CompProperties_BiosculpterPod_LactationBoostCycle">
+      <li Class="BodyFluid.Lactation.CompProperties_BiosculpterPod_LactationBoostCycle">
         <key>em_lactation</key>
         <label>lactation conditioning</label>
         <description>One-shot lactation conditioning: raises lactation drive and slightly expands milk capacity adaptation.</description>

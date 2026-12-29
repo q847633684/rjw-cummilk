@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_LatexBedSingle.label>active latex nursing bed</BodyFluid_LatexBedSingle.label>
+	<BodyFluid_LatexBedSingle.description>A powered single nursing bed lined with an adaptive latex membrane. Sleeps restore minor durability on active latex garments while pausing natural decay, soothe skin-assimilated sleepers, link with bedside pump stations, and improve surgical outcomes for neural-key and latex procedures.</BodyFluid_LatexBedSingle.description>
+
+	<BodyFluid_LatexBedDouble.label>active latex double nursing bed</BodyFluid_LatexBedDouble.label>
+	<BodyFluid_LatexBedDouble.description>A powered double nursing bed lined with an adaptive latex membrane. Sleeps restore minor durability on active latex garments while pausing natural decay, soothe skin-assimilated sleepers, link with bedside pump stations, and improve surgical outcomes for neural-key and latex procedures.</BodyFluid_LatexBedDouble.description>
+
+	<BodyFluid_LatexRecreationPod.label>active latex recreation pod</BodyFluid_LatexRecreationPod.label>
+	<BodyFluid_LatexRecreationPod.description>A powered sensory relaxation pod that restores joy and eases assimilation rejection discomfort with a 12-hour soothing effect. Can optionally simulate donor resonance when configured with a colony donor and gently harvest excess human milk.</BodyFluid_LatexRecreationPod.description>
+
+	<BodyFluid_LatexPool.label>liquid latex pool</BodyFluid_LatexPool.label>
+	<BodyFluid_LatexPool.description>A spacious communal latex pool accommodating up to 4 colonists at once. Toggle between Ordinary Latex mode (social recreation, 12-hour glossy protective film, and dip-molding a latex catsuit for 60 Latex) and Active Essence mode (single donor and lineage per fill; group active suit repair and Layer 1 skin assimilation only).</BodyFluid_LatexPool.description>
+
+	<BodyFluid_LatexHotTub.label>latex hot tub</BodyFluid_LatexHotTub.label>
+	<BodyFluid_LatexHotTub.description>A compact 2x2 communal latex hot tub for up to 2 colonists. Supports Ordinary Latex mode (social recreation, 12-hour glossy film) and Active Essence mode (single donor and lineage per fill; group active suit repair and Layer 1 skin assimilation only).</BodyFluid_LatexHotTub.description>
+
+	<BodyFluid_LatexDisplayPod.label>active latex display pod</BodyFluid_LatexDisplayPod.label>
+	<BodyFluid_LatexDisplayPod.description>A powered showcase and standby pod. Occupants enter low-metabolism stasis (0.05x hunger, frozen mood, zero active suit decay) while projecting dynamic room beauty (+8 to +35) and gently suppressing nearby slaves. Fully assimilated occupants can be remotely deployed by their donor holding a brain neural key.</BodyFluid_LatexDisplayPod.description>
+</LanguageData>

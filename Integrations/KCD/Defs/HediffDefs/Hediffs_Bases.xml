@@ -12,7 +12,7 @@
     <!-- Hediff_Piercing is HediffWithComps that also remembers the jewelry the surgery put in,
          which is what lets one def cover every material and quality instead of one def per combination.
          Set here so every piercing gets it, botched ones included. -->
-    <hediffClass>KCDsPiercings.Hediff_Piercing</hediffClass>
+    <hediffClass>BodyFluid.KCD.Hediff_Piercing</hediffClass>
     <isBad>false</isBad>
     <initialSeverity>0.01</initialSeverity>
     <maxSeverity>1.0</maxSeverity>
@@ -26,7 +26,7 @@
     <scenarioCanAdd>true</scenarioCanAdd>
     <tendable>false</tendable>
     <comps>
-      <li Class="KCDsPiercings.HediffCompProperties_PiercingChannel"/>
+      <li Class="BodyFluid.KCD.HediffCompProperties_PiercingChannel"/>
     </comps>
   </HediffDef>
 
@@ -38,7 +38,7 @@
     <defaultLabelColor>(0.8, 0.6, 0.6)</defaultLabelColor>
     <!-- Inherited by every botched def. See BodyModExtension for what it changes. -->
     <modExtensions>
-      <li Class="KCDsPiercings.BodyModExtension">
+      <li Class="BodyFluid.KCD.BodyModExtension">
         <botched>true</botched>
       </li>
     </modExtensions>
@@ -47,7 +47,7 @@
   <!-- Piercing site groups: PiercingSiteJewelryEffectExtension drives PiercingEffectRules. -->
   <HediffDef Name="KCD_PiercingSiteEarNose" ParentName="KCD_BodyModBase" Abstract="True">
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingSiteJewelryEffectExtension">
+      <li Class="BodyFluid.KCD.PiercingSiteJewelryEffectExtension">
         <siteKind>EarNose</siteKind>
       </li>
     </modExtensions>
@@ -55,7 +55,7 @@
 
   <HediffDef Name="KCD_PiercingSiteOral" ParentName="KCD_BodyModBase" Abstract="True">
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingSiteJewelryEffectExtension">
+      <li Class="BodyFluid.KCD.PiercingSiteJewelryEffectExtension">
         <siteKind>Oral</siteKind>
       </li>
     </modExtensions>
@@ -63,7 +63,7 @@
 
   <HediffDef Name="KCD_PiercingSiteCorset" ParentName="KCD_BodyModBase" Abstract="True">
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingSiteJewelryEffectExtension">
+      <li Class="BodyFluid.KCD.PiercingSiteJewelryEffectExtension">
         <siteKind>Corset</siteKind>
       </li>
     </modExtensions>
@@ -71,7 +71,7 @@
 
   <HediffDef Name="KCD_PiercingSiteNavel" ParentName="KCD_BodyModBase" Abstract="True">
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingSiteJewelryEffectExtension">
+      <li Class="BodyFluid.KCD.PiercingSiteJewelryEffectExtension">
         <siteKind>Navel</siteKind>
       </li>
     </modExtensions>
@@ -79,7 +79,7 @@
 
   <HediffDef Name="KCD_PiercingSiteNipple" ParentName="KCD_BodyModBase" Abstract="True">
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingSiteJewelryEffectExtension">
+      <li Class="BodyFluid.KCD.PiercingSiteJewelryEffectExtension">
         <siteKind>Nipple</siteKind>
         <allowsHealedSexStats>true</allowsHealedSexStats>
       </li>
@@ -88,7 +88,7 @@
 
   <HediffDef Name="KCD_PiercingSiteGenital" ParentName="KCD_BodyModBase" Abstract="True">
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingSiteJewelryEffectExtension">
+      <li Class="BodyFluid.KCD.PiercingSiteJewelryEffectExtension">
         <siteKind>Genital</siteKind>
         <allowsHealedSexStats>true</allowsHealedSexStats>
       </li>

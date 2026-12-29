@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_LatexBedRested.label>活性乳胶床舒适感</BodyFluid_LatexBedRested.label>
+	<BodyFluid_LatexBedRested.description>在柔润贴合的活性乳胶护理床上获得了极佳休息，并缓解了活性服饰的紧绷感。</BodyFluid_LatexBedRested.description>
+
+	<BodyFluid_LatexBedMuggy.label>闷热乳胶床单</BodyFluid_LatexBedMuggy.label>
+	<BodyFluid_LatexBedMuggy.description>未穿乳胶服饰且未进行皮肤同化，直接睡在不透气的乳胶床单上略感闷热不适。</BodyFluid_LatexBedMuggy.description>
+
+	<BodyFluid_LatexRecPodSoothe.label>娱乐舱神经安抚</BodyFluid_LatexRecPodSoothe.label>
+	<BodyFluid_LatexRecPodSoothe.description>活性乳胶娱乐舱的柔和共振显著缓解了同化排异期的疼痛与焦躁。</BodyFluid_LatexRecPodSoothe.description>
+
+	<BodyFluid_LatexRecPodResonance.label>模拟产主共鸣</BodyFluid_LatexRecPodResonance.label>
+	<BodyFluid_LatexRecPodResonance.description>娱乐舱调谐至产主频率，即使产主外出远行也能维持轻度安心共鸣。</BodyFluid_LatexRecPodResonance.description>
+
+	<BodyFluid_LatexGlossCoating.label>乳胶光泽保护膜</BodyFluid_LatexGlossCoating.label>
+	<BodyFluid_LatexGlossCoating.description>泡过液体乳胶池后留在体表的亮泽弹性薄膜，提供轻度防护与美观度加成。</BodyFluid_LatexGlossCoating.description>
+
+	<BodyFluid_LatexDisplayStasis.label>展示舱低耗维生</BodyFluid_LatexDisplayStasis.label>
+	<BodyFluid_LatexDisplayStasis.description>在活性乳胶展示舱内维持极低代谢休眠，冻结心情并暂停活性服饰衰减。</BodyFluid_LatexDisplayStasis.description>
+
+	<BodyFluid_Hediff_LatexVacuumBed.label>真空乳胶床耦合</BodyFluid_Hediff_LatexVacuumBed.label>
+	<BodyFluid_Hediff_LatexVacuumBed.description>与活性乳胶护理床的负压乳胶膜建立耦合连接。</BodyFluid_Hediff_LatexVacuumBed.description>
+	<BodyFluid_Hediff_LatexVacuumBed.stages.0.label>贴合卧姿</BodyFluid_Hediff_LatexVacuumBed.stages.0.label>
+	<BodyFluid_Hediff_LatexVacuumBed.stages.1.label>纳米气密耦合</BodyFluid_Hediff_LatexVacuumBed.stages.1.label>
+	<BodyFluid_Hediff_LatexVacuumBed.stages.2.label>真空负压拘束</BodyFluid_Hediff_LatexVacuumBed.stages.2.label>
+
+	<BodyFluid_LatexStageResonance.label>互绑阶段共鸣</BodyFluid_LatexStageResonance.label>
+	<BodyFluid_LatexStageResonance.description>互绑伴侣突破了同化阶段，传导出的温热神经共鸣缓解不适并略微加速同化推进。</BodyFluid_LatexStageResonance.description>
+
+	<BodyFluid_LatexMutualAfterglow.label>互绑共鸣余韵</BodyFluid_LatexMutualAfterglow.label>
+	<BodyFluid_LatexMutualAfterglow.description>两名完全同化的互绑伴侣之间持续流转的同步温热余韵。</BodyFluid_LatexMutualAfterglow.description>
+</LanguageData>

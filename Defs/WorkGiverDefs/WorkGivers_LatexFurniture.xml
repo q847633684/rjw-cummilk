@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<WorkGiverDef>
-		<defName>MilkCum_RefuelLatexPoolWork</defName>
+		<defName>BodyFluid_RefuelLatexPoolWork</defName>
 		<label>refuel latex pool</label>
-		<giverClass>MilkCum.Milk.WorkGivers.WorkGiver_RefuelLatexPool</giverClass>
+		<giverClass>BodyFluid.Latex.WorkGiver_RefuelLatexPool</giverClass>
 		<workType>Hauling</workType>
 		<verb>refuel</verb>
 		<gerund>refueling</gerund>

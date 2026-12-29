@@ -5,6 +5,6 @@
 		<label>wearing anal plug</label>
 		<description>Total time wearing an anal plug.</description>
 		<type>Time</type>
-		<workerClass>rjwex.RecordWorker_TimePluggedAnal</workerClass>
+		<workerClass>BodyFluid.Gear.RecordWorker_TimePluggedAnal</workerClass>
 	</RecordDef>
 </Defs>

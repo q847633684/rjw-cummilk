@@ -1,6 +1,6 @@
 <Defs>
   <EffecterDef>
-    <defName>MilkCum_Milk</defName>
+    <defName>BodyFluid_Milk</defName>
     <children>
       <li>
         <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>

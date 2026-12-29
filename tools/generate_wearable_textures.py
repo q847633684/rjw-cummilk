@@ -1,4 +1,4 @@
-"""Generate RimWorld worn/machine overlay textures for MilkCum (512 canvas, RGBA)."""
+"""Generate RimWorld worn/machine overlay textures for BodyFluid (512 canvas, RGBA)."""
 from __future__ import annotations
 
 import math
@@ -191,23 +191,23 @@ def gen_machine() -> None:
     hose = blank()
     d = ImageDraw.Draw(hose)
     d.rounded_rectangle([40, 220, 472, 292], radius=40, fill=(200, 205, 215, 230), outline=(120, 125, 135, 240), width=6)
-    save(hose, "Things/Misc/MilkCumVisual/HoseSegment.png")
+    save(hose, "Things/Misc/BodyFluidVisual/HoseSegment.png")
 
     piston = blank()
     d = ImageDraw.Draw(piston)
     d.rounded_rectangle([180, 200, 332, 312], radius=16, fill=(190, 80, 80, 240), outline=(120, 40, 40, 255), width=5)
-    save(piston, "Things/Misc/MilkCumVisual/PistonRod.png")
+    save(piston, "Things/Misc/BodyFluidVisual/PistonRod.png")
 
     tank = blank()
     d = ImageDraw.Draw(tank)
     d.rounded_rectangle([200, 120, 312, 400], radius=10, outline=(140, 145, 155, 250), width=5)
     d.rectangle([210, 220, 302, 390], fill=(80, 160, 220, 200))
-    save(tank, "Things/Misc/MilkCumVisual/TankGauge.png")
+    save(tank, "Things/Misc/BodyFluidVisual/TankGauge.png")
 
     tank_empty = blank()
     d = ImageDraw.Draw(tank_empty)
     d.rounded_rectangle([200, 120, 312, 400], radius=10, outline=(140, 145, 155, 250), width=5)
-    save(tank_empty, "Things/Misc/MilkCumVisual/TankGaugeEmpty.png")
+    save(tank_empty, "Things/Misc/BodyFluidVisual/TankGaugeEmpty.png")
 
 
 def main() -> None:

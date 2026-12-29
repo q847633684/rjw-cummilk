@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_PasteurizeHumanMilk.label>巴氏消毒人奶</BodyFluid_PasteurizeHumanMilk.label>
+	<BodyFluid_PasteurizeHumanMilk.description>加热处理人奶，提升安全与口感档次。产量略减；盖章质量至少达到中档。</BodyFluid_PasteurizeHumanMilk.description>
+	<BodyFluid_PasteurizeHumanMilk.jobString>正在巴氏消毒人奶。</BodyFluid_PasteurizeHumanMilk.jobString>
+</LanguageData>

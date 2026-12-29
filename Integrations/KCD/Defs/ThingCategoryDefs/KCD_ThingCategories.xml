@@ -28,7 +28,7 @@
   <ThingCategoryDef>
     <defName>KCD_PiercingJewelry</defName>
     <label>piercing jewelry</label>
-    <parent>MilkCum_Lewd</parent>
+    <parent>BodyFluid_Lewd</parent>
   </ThingCategoryDef>
 
   <ThingCategoryDef>

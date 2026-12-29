@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<JobDef>
-		<defName>MilkCum_CoopNeuralUnbind</defName>
-		<driverClass>MilkCum.RJW.JobDriver_CoopNeuralUnbind</driverClass>
+		<defName>BodyFluid_CoopNeuralUnbind</defName>
+		<driverClass>BodyFluid.RJW.JobDriver_CoopNeuralUnbind</driverClass>
 		<reportString>performing co-op neural unbinding on TargetA.</reportString>
 		<casualInterruptible>false</casualInterruptible>
 	</JobDef>
 
 	<JobDef>
-		<defName>MilkCum_WaitCoopUnbind</defName>
-		<driverClass>MilkCum.RJW.JobDriver_WaitCoopUnbind</driverClass>
+		<defName>BodyFluid_WaitCoopUnbind</defName>
+		<driverClass>BodyFluid.RJW.JobDriver_WaitCoopUnbind</driverClass>
 		<reportString>assisting neural unbinding for TargetA.</reportString>
 		<casualInterruptible>false</casualInterruptible>
 	</JobDef>
 
 	<JobDef>
-		<defName>MilkCum_InstallHololock</defName>
-		<driverClass>MilkCum.RJW.JobDriver_InstallHololock</driverClass>
+		<defName>BodyFluid_InstallHololock</defName>
+		<driverClass>BodyFluid.RJW.JobDriver_InstallHololock</driverClass>
 		<reportString>fitting hololock on TargetA.</reportString>
 		<casualInterruptible>false</casualInterruptible>
 	</JobDef>

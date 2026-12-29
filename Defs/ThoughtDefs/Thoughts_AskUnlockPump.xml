@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<ThoughtDef>
-		<defName>MilkCum_AskUnlockRejected</defName>
+		<defName>BodyFluid_AskUnlockRejected</defName>
 		<durationDays>0.25</durationDays>
 		<stackLimit>1</stackLimit>
 		<stages>

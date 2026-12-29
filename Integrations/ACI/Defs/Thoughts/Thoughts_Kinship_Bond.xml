@@ -3,7 +3,7 @@
     <ThoughtDef>
         <defName>ACI_Kinship_Bond</defName>
         <thoughtClass>Thought_SituationalSocial</thoughtClass>
-        <workerClass>MilkCum.ACI.Systems.Thoughts.ThoughtWorker_FamilyRelationship</workerClass>
+        <workerClass>BodyFluid.ACI.Systems.Thoughts.ThoughtWorker_FamilyRelationship</workerClass>
         <validWhileDespawned>true</validWhileDespawned>
         <stages>
             <li>

@@ -1,6 +1,6 @@
 <Defs>
     <PipeSystem.PipeNetDef>
-        <defName>MilkCum_MilkNet</defName>
+        <defName>BodyFluid_MilkNet</defName>
         <noStorageAlert>true</noStorageAlert>
         <resource>
             <name>Milk</name>
@@ -9,12 +9,12 @@
             <offTexPath>things/item/resource/milk</offTexPath>
         </resource>
         <pipeDefs>
-            <li>MilkCum_MilkPipe</li>
-            <li>MilkCum_UndergroundMilkPipe</li>
+            <li>BodyFluid_MilkPipe</li>
+            <li>BodyFluid_UndergroundMilkPipe</li>
         </pipeDefs>
         <designator>
-            <deconstructIconPath>Things/Building/Linked/MilkCum_MilkPipes/MilkPipes_Deconstruct</deconstructIconPath>
-            <designationCategoryDef>MilkCum_PipeNetworks</designationCategoryDef>
+            <deconstructIconPath>Things/Building/Linked/BodyFluid_MilkPipes/MilkPipes_Deconstruct</deconstructIconPath>
+            <designationCategoryDef>BodyFluid_PipeNetworks</designationCategoryDef>
         </designator>
         <overlayOptions>
             <overlayColor>(1, 1, 0.9)</overlayColor>

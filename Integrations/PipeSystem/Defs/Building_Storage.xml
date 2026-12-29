@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Defs>
   <ThingDef ParentName="BuildingBase">
-    <defName>MilkCum_MilkContainer</defName>
+    <defName>BodyFluid_MilkContainer</defName>
     <label>milk container</label>
     <description>A large tank for storing milk.</description>
     <drawerType>MapMeshAndRealTime</drawerType>
@@ -31,7 +31,7 @@
     </costList>
     <comps>
       <li Class="PipeSystem.CompProperties_ResourceStorage">
-        <pipeNet>MilkCum_MilkNet</pipeNet>
+        <pipeNet>BodyFluid_MilkNet</pipeNet>
         <storageCapacity>2000</storageCapacity>
         <barSize>(0.75, 0.10)</barSize>
         <margin>0.03</margin>
@@ -42,7 +42,7 @@
     <tickerType>Rare</tickerType>
     <rotatable>false</rotatable>
     <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
-    <designationCategory>MilkCum_PipeNetworks</designationCategory>
+    <designationCategory>BodyFluid_PipeNetworks</designationCategory>
     <staticSunShadowHeight>0.2</staticSunShadowHeight>
     <constructEffect>ConstructMetal</constructEffect>
     <canOverlapZones>false</canOverlapZones>

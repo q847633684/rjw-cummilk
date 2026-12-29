@@ -2,7 +2,7 @@
 <Defs>
 	<!-- 许可：空投人奶芝士/酸奶（贡品车队不收食品，用 drop 替代） -->
 	<RoyalTitlePermitDef ParentName="DropResourcesBase">
-		<defName>MilkCum_DairyDrop</defName>
+		<defName>BodyFluid_DairyDrop</defName>
 		<label>dairy drop</label>
 				<description>Call for a drop of human-milk cheese and yogurt.</description>
 		<minTitle>Acolyte</minTitle>
@@ -12,8 +12,8 @@
 		<royalAid>
 			<!-- 重标后约 10 顿饭 / 252 银，对齐同级资源空投量级 -->
 			<itemsToDrop>
-				<MilkCum_HumanMilkCheese>4</MilkCum_HumanMilkCheese>
-				<MilkCum_HumanMilkYogurt>6</MilkCum_HumanMilkYogurt>
+				<BodyFluid_HumanMilkCheese>4</BodyFluid_HumanMilkCheese>
+				<BodyFluid_HumanMilkYogurt>6</BodyFluid_HumanMilkYogurt>
 			</itemsToDrop>
 			<favorCost>5</favorCost>
 		</royalAid>

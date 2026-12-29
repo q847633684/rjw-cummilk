@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- Recreation Pod -->
+	<BodyFluid.LatexRecPod.InspectOccupant>Occupied by: {0}</BodyFluid.LatexRecPod.InspectOccupant>
+	<BodyFluid.LatexRecPod.InspectEmpty>Idle</BodyFluid.LatexRecPod.InspectEmpty>
+	<BodyFluid.LatexRecPod.InspectSync>Resonance tuning: {0}</BodyFluid.LatexRecPod.InspectSync>
+	<BodyFluid.LatexRecPod.SyncNone>Unbound</BodyFluid.LatexRecPod.SyncNone>
+	<BodyFluid.LatexRecPod.EjectLabel>Eject</BodyFluid.LatexRecPod.EjectLabel>
+	<BodyFluid.LatexRecPod.EjectDesc>End session and safely eject the occupant.</BodyFluid.LatexRecPod.EjectDesc>
+	<BodyFluid.LatexRecPod.SyncLabel>Set resonance donor</BodyFluid.LatexRecPod.SyncLabel>
+	<BodyFluid.LatexRecPod.SyncDesc>Choose a colonist whose signature the pod simulates to soothe assimilated pawns.</BodyFluid.LatexRecPod.SyncDesc>
+	<BodyFluid.LatexRecPod.HarvestLabel>Auto milk harvest</BodyFluid.LatexRecPod.HarvestLabel>
+	<BodyFluid.LatexRecPod.HarvestDesc>Gently harvest excess human milk and bottle it while relaxing.</BodyFluid.LatexRecPod.HarvestDesc>
+	<BodyFluid.LatexRecPod.MenuUnpowered>Recreation pod (unpowered)</BodyFluid.LatexRecPod.MenuUnpowered>
+	<BodyFluid.LatexRecPod.MenuOccupied>Recreation pod (occupied)</BodyFluid.LatexRecPod.MenuOccupied>
+	<BodyFluid.LatexRecPod.MenuEnter>Enter active latex recreation pod</BodyFluid.LatexRecPod.MenuEnter>
+	<BodyFluid.LatexRecPod.MenuCarry>Carry {0} to recreation pod</BodyFluid.LatexRecPod.MenuCarry>
+
+	<!-- Latex Pool & Hot Tub -->
+	<BodyFluid.LatexPool.ModeOrdinary>Ordinary Latex mode</BodyFluid.LatexPool.ModeOrdinary>
+	<BodyFluid.LatexPool.ModeActive>Active Essence mode</BodyFluid.LatexPool.ModeActive>
+	<BodyFluid.LatexPool.InspectMode>Mode: {0}</BodyFluid.LatexPool.InspectMode>
+	<BodyFluid.LatexPool.InspectFill>Fill: {0} / {1}</BodyFluid.LatexPool.InspectFill>
+	<BodyFluid.LatexPool.InspectProducer>Donor: {0} ({1})</BodyFluid.LatexPool.InspectProducer>
+	<BodyFluid.LatexPool.ToggleModeDesc>Switch between Ordinary Latex mode and Active Essence mode (drain first).</BodyFluid.LatexPool.ToggleModeDesc>
+	<BodyFluid.LatexPool.DrainBeforeSwitch>Drain the pool before switching modes</BodyFluid.LatexPool.DrainBeforeSwitch>
+	<BodyFluid.LatexPool.TargetProducerLabel>Target donor</BodyFluid.LatexPool.TargetProducerLabel>
+	<BodyFluid.LatexPool.TargetProducerDesc>When empty, restrict auto-refueling to this donor's active latex essence.</BodyFluid.LatexPool.TargetProducerDesc>
+	<BodyFluid.LatexPool.TargetAny>Any donor</BodyFluid.LatexPool.TargetAny>
+	<BodyFluid.LatexPool.DrainLabel>Drain &amp; reclaim</BodyFluid.LatexPool.DrainLabel>
+	<BodyFluid.LatexPool.DrainDesc>Drain all stored liquid back into items preserving donor and lineage stamps.</BodyFluid.LatexPool.DrainDesc>
+	<BodyFluid.LatexPool.AutoRefuelLabel>Auto refuel</BodyFluid.LatexPool.AutoRefuelLabel>
+	<BodyFluid.LatexPool.AutoRefuelDesc>Allow colonists to automatically haul matching liquid to top up this pool.</BodyFluid.LatexPool.AutoRefuelDesc>
+	<BodyFluid.LatexPool.MenuEmpty>Latex pool (empty)</BodyFluid.LatexPool.MenuEmpty>
+	<BodyFluid.LatexPool.MenuSoak>Soak in latex pool</BodyFluid.LatexPool.MenuSoak>
+	<BodyFluid.LatexPool.MenuDipMold>Dip-mold latex catsuit (60 Latex)</BodyFluid.LatexPool.MenuDipMold>
+	<BodyFluid.LatexPool.MenuDipMoldNeedLatex>Dip-molding requires at least {0} ordinary Latex</BodyFluid.LatexPool.MenuDipMoldNeedLatex>
+	<BodyFluid.LatexPool.DipMoldComplete>{0} dip-molded a latex catsuit in the pool.</BodyFluid.LatexPool.DipMoldComplete>
+
+	<!-- Display Pod -->
+	<BodyFluid.LatexDisplayPod.InspectOccupant>Displaying: {0}</BodyFluid.LatexDisplayPod.InspectOccupant>
+	<BodyFluid.LatexDisplayPod.InspectBeauty>Dynamic beauty bonus: +{0}</BodyFluid.LatexDisplayPod.InspectBeauty>
+	<BodyFluid.LatexDisplayPod.InspectEmpty>Idle (ready for display)</BodyFluid.LatexDisplayPod.InspectEmpty>
+	<BodyFluid.LatexDisplayPod.EjectLabel>Eject</BodyFluid.LatexDisplayPod.EjectLabel>
+	<BodyFluid.LatexDisplayPod.EjectDesc>Release the occupant from stasis and eject.</BodyFluid.LatexDisplayPod.EjectDesc>
+	<BodyFluid.LatexDisplayPod.MenuUnpowered>Display pod (unpowered)</BodyFluid.LatexDisplayPod.MenuUnpowered>
+	<BodyFluid.LatexDisplayPod.MenuOccupied>Display pod (occupied)</BodyFluid.LatexDisplayPod.MenuOccupied>
+	<BodyFluid.LatexDisplayPod.MenuEnter>Enter active latex display pod</BodyFluid.LatexDisplayPod.MenuEnter>
+	<BodyFluid.LatexDisplayPod.MenuCarry>Place {0} in display pod</BodyFluid.LatexDisplayPod.MenuCarry>
+	<BodyFluid.LatexDisplayPod.BeautyExplain>Displaying {0}: +{1}</BodyFluid.LatexDisplayPod.BeautyExplain>
+	<BodyFluid.LatexDisplayPod.RemoteDeployLabel>Remote deploy: {0}</BodyFluid.LatexDisplayPod.RemoteDeployLabel>
+	<BodyFluid.LatexDisplayPod.RemoteDeployDesc>Use your neural brain key to remotely release fully assimilated {0} from their display pod into combat.</BodyFluid.LatexDisplayPod.RemoteDeployDesc>
+</LanguageData>

@@ -11,11 +11,11 @@
 		</nomatch>
 	</Operation>
 	<Operation Class="PatchOperationConditional">
-		<xpath>/Defs/ThingDef[defName="Holokey"]/comps/li[@Class="MilkCum.Milk.Comps.CompProperties_ShowProducer"]</xpath>
+		<xpath>/Defs/ThingDef[defName="Holokey"]/comps/li[@Class="BodyFluid.Gear.CompProperties_ShowProducer"]</xpath>
 		<nomatch Class="PatchOperationAdd">
 			<xpath>/Defs/ThingDef[defName="Holokey"]/comps</xpath>
 			<value>
-				<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
+				<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
 			</value>
 		</nomatch>
 	</Operation>

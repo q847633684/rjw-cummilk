@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- RulePackDef：有 DefDatabase，不进储藏/配方筛选树 -->
+  <RulePackDef>
+    <defName>BodyFluid_StubEqualMilkingMarker</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>stub->BodyFluid stub (akaster.equalmilking)</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+</Defs>

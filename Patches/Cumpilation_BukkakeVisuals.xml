@@ -5,7 +5,7 @@
 		<value>
 			<renderNodeProperties>
 				<li Class="Cumpilation.Bukkake.Visuals.PawnRenderNodeProperties_BukkakeOverlay">
-					<debugLabel>MilkCum Bukkake Body</debugLabel>
+					<debugLabel>BodyFluid Bukkake Body</debugLabel>
 					<isHead>false</isHead>
 					<parentTagDef>Body</parentTagDef>
 					<shaderTypeDef>Transparent</shaderTypeDef>
@@ -18,7 +18,7 @@
 					</drawData>
 				</li>
 				<li Class="Cumpilation.Bukkake.Visuals.PawnRenderNodeProperties_BukkakeOverlay">
-					<debugLabel>MilkCum Bukkake Head</debugLabel>
+					<debugLabel>BodyFluid Bukkake Head</debugLabel>
 					<isHead>true</isHead>
 					<parentTagDef>Head</parentTagDef>
 					<shaderTypeDef>Transparent</shaderTypeDef>

@@ -13,12 +13,12 @@ description: Maintain rjw-cummilk Keyed/DefInjected localization files, textures
   - `lang.xml`
   - `Mod_Settings.xml`
   - `UI_Elements.xml`
-  - `MilkCum_LatexFacilities.xml`
-  - `MilkCum_LatexFurniture.xml`
+  - `BodyFluid_LatexFacilities.xml`
+  - `BodyFluid_LatexFurniture.xml`
 - **集成模块 Keyed**：`Integrations/ACI`、`Integrations/KCD`、`Integrations/PipeSystem`（`PipeLang.xml`）。
 - **硬规矩**：
   - 根节点 `<LanguageData>`，占位符 `{0}`、`{1}` 与 C# 参数顺序一致；`<`、`>`、`&` 必须 XML 转义。
-  - 前缀 `MilkCum.`；**例外**：ACI 键前缀保持 `ACI.`（勿误改成 `MilkCum.ACI.`）。
+  - 前缀 `BodyFluid.`；**例外**：ACI 键前缀保持 `ACI.`（勿误改成 `BodyFluid.ACI.`）。
   - English 与 ChineseSimplified **键集合必须 1:1 一致**（不得缺键或出现合集 `Keyed.xml` 导致重键）。
 
 ## 2. DefInjected 现状口径

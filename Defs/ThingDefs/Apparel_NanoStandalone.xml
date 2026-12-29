@@ -2,23 +2,23 @@
 <Defs>
 	<!-- ============================================================
 	     Standalone unlocked garments using the 6 Nekonomicon.Latex
-	     morph texture sets already present under Textures/.../MilkCum_Nano*.
+	     morph texture sets already present under Textures/.../BodyFluid_Nano*.
 	     ============================================================ -->
 	<ThingDef ParentName="ApparelMakeableBase">
-		<defName>MilkCum_NanoSuit</defName>
+		<defName>BodyFluid_NanoSuit</defName>
 		<label>latex bodysuit</label>
 		<description>A glossy full-body latex suit tailored closely to the wearer. Can be dyed at styling stations and fitted with a hololock.</description>
 		<techLevel>Industrial</techLevel>
 		<tradeability>All</tradeability>
 		<graphicData>
-			<texPath>Things/Pawn/Humanlike/Apparel/MilkCum_NanoSuit/LatexBodySuit_Female_Human_0_south</texPath>
+			<texPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoSuit/LatexBodySuit_Female_Human_0_south</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<costList>
 			<Latex>60</Latex>
 		</costList>
 		<thingCategories>
-			<li>MilkCum_LatexWear</li>
+			<li>BodyFluid_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>180</MaxHitPoints>
@@ -35,7 +35,7 @@
 			<PawnBeauty>1.0</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
+			<researchPrerequisite>BodyFluid_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -55,13 +55,13 @@
 				<li>Arms</li>
 				<li>Legs</li>
 			</bodyPartGroups>
-			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/MilkCum_NanoSuit/LatexBodySuit</wornGraphicPath>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoSuit/LatexBodySuit</wornGraphicPath>
 			<layers>
 				<li>OnSkin</li>
 			</layers>
 			<tags>
 				<li>IndustrialBasic</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -73,27 +73,27 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 			</li>
 		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="ApparelMakeableBase">
-		<defName>MilkCum_NanoRobe</defName>
+		<defName>BodyFluid_NanoRobe</defName>
 		<label>latex robe</label>
 		<description>A sleek latex robe draped over the body for easier access and mobility. Can be dyed at styling stations and fitted with a hololock.</description>
 		<techLevel>Industrial</techLevel>
 		<tradeability>All</tradeability>
 		<graphicData>
-			<texPath>Things/Pawn/Humanlike/Apparel/MilkCum_NanoRobe/LatexBodySuit_Female_Human_0_south</texPath>
+			<texPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoRobe/LatexBodySuit_Female_Human_0_south</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<costList>
 			<Latex>80</Latex>
 		</costList>
 		<thingCategories>
-			<li>MilkCum_LatexWear</li>
+			<li>BodyFluid_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>150</MaxHitPoints>
@@ -110,7 +110,7 @@
 			<PawnBeauty>1.0</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
+			<researchPrerequisite>BodyFluid_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -130,13 +130,13 @@
 				<li>Arms</li>
 				<li>Legs</li>
 			</bodyPartGroups>
-			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/MilkCum_NanoRobe/LatexBodySuit</wornGraphicPath>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoRobe/LatexBodySuit</wornGraphicPath>
 			<layers>
 				<li>OnSkin</li>
 			</layers>
 			<tags>
 				<li>IndustrialBasic</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -148,27 +148,27 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 			</li>
 		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="ApparelMakeableBase">
-		<defName>MilkCum_NanoHarness</defName>
+		<defName>BodyFluid_NanoHarness</defName>
 		<label>latex harness</label>
 		<description>A glossy latex strap harness worn over the torso and shoulders. Can be dyed at styling stations and fitted with a hololock.</description>
 		<techLevel>Industrial</techLevel>
 		<tradeability>All</tradeability>
 		<graphicData>
-			<texPath>Things/Pawn/Humanlike/Apparel/MilkCum_NanoHarness/Harness_Female_Human_0_south</texPath>
+			<texPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoHarness/Harness_Female_Human_0_south</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<costList>
 			<Latex>40</Latex>
 		</costList>
 		<thingCategories>
-			<li>MilkCum_LatexWear</li>
+			<li>BodyFluid_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>140</MaxHitPoints>
@@ -180,7 +180,7 @@
 			<PawnBeauty>1.0</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
+			<researchPrerequisite>BodyFluid_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -197,14 +197,14 @@
 				<li>Torso</li>
 				<li>Shoulders</li>
 			</bodyPartGroups>
-			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/MilkCum_NanoHarness/Harness</wornGraphicPath>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoHarness/Harness</wornGraphicPath>
 			<layers>
 				<li>Middle</li>
 			</layers>
 			<tags>
 				<li>IndustrialBasic</li>
 				<li>SizedApparel_ShowPrivateCrotch</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -216,7 +216,7 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<blocksBreastsWhenLocked>true</blocksBreastsWhenLocked>
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 			</li>
@@ -224,20 +224,20 @@
 	</ThingDef>
 
 	<ThingDef ParentName="HatMakeableBase">
-		<defName>MilkCum_NanoHood</defName>
+		<defName>BodyFluid_NanoHood</defName>
 		<label>latex hood</label>
 		<description>A smooth full-coverage glossy latex hood. When fitted with a hololock and locked, it seals the mouth and provides a hose port for the automatic fluid feeding machine.</description>
 		<techLevel>Industrial</techLevel>
 		<tradeability>All</tradeability>
 		<graphicData>
-			<texPath>Things/Pawn/Humanlike/Apparel/MilkCum_NanoHood/LatexHood_south</texPath>
+			<texPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoHood/LatexHood_south</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<costList>
 			<Latex>10</Latex>
 		</costList>
 		<thingCategories>
-			<li>MilkCum_LatexWear</li>
+			<li>BodyFluid_LatexWear</li>
 		</thingCategories>
 		<uiIconScale>1.3</uiIconScale>
 		<statBases>
@@ -252,7 +252,7 @@
 			<PawnBeauty>0.5</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
+			<researchPrerequisite>BodyFluid_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -268,13 +268,13 @@
 			<bodyPartGroups>
 				<li>FullHead</li>
 			</bodyPartGroups>
-			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/MilkCum_NanoHood/LatexHood</wornGraphicPath>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoHood/LatexHood</wornGraphicPath>
 			<layers>
 				<li>Overhead</li>
 			</layers>
 			<tags>
 				<li>IndustrialBasic</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -286,7 +286,7 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 				<blocksOralWhenLocked>true</blocksOralWhenLocked>
 			</li>
@@ -294,20 +294,20 @@
 	</ThingDef>
 
 	<ThingDef ParentName="HatMakeableBase">
-		<defName>MilkCum_NanoHoodCat</defName>
+		<defName>BodyFluid_NanoHoodCat</defName>
 		<label>latex cat hood</label>
 		<description>A glossy latex hood styled with pointed cat ears. When fitted with a hololock and locked, it seals the mouth and provides a hose port for the automatic fluid feeding machine.</description>
 		<techLevel>Industrial</techLevel>
 		<tradeability>All</tradeability>
 		<graphicData>
-			<texPath>Things/Pawn/Humanlike/Apparel/MilkCum_NanoHoodCat/LatexHoodCat_south</texPath>
+			<texPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoHoodCat/LatexHoodCat_south</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<costList>
 			<Latex>10</Latex>
 		</costList>
 		<thingCategories>
-			<li>MilkCum_LatexWear</li>
+			<li>BodyFluid_LatexWear</li>
 		</thingCategories>
 		<uiIconScale>1.3</uiIconScale>
 		<statBases>
@@ -322,7 +322,7 @@
 			<PawnBeauty>1.0</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
+			<researchPrerequisite>BodyFluid_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -338,13 +338,13 @@
 			<bodyPartGroups>
 				<li>FullHead</li>
 			</bodyPartGroups>
-			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/MilkCum_NanoHoodCat/LatexHoodCat</wornGraphicPath>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoHoodCat/LatexHoodCat</wornGraphicPath>
 			<layers>
 				<li>Overhead</li>
 			</layers>
 			<tags>
 				<li>IndustrialBasic</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -356,7 +356,7 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 				<blocksOralWhenLocked>true</blocksOralWhenLocked>
 			</li>
@@ -364,20 +364,20 @@
 	</ThingDef>
 
 	<ThingDef ParentName="HatMakeableBase">
-		<defName>MilkCum_NanoGloryHoleHood</defName>
+		<defName>BodyFluid_NanoGloryHoleHood</defName>
 		<label>latex open-mouth hood</label>
 		<description>A glossy latex hood with an open mouth cutout. Can be dyed at styling stations and fitted with a hololock while keeping the mouth open.</description>
 		<techLevel>Industrial</techLevel>
 		<tradeability>All</tradeability>
 		<graphicData>
-			<texPath>Things/Pawn/Humanlike/Apparel/MilkCum_NanoGloryHoleHood/LatexGloryHoleHood_south</texPath>
+			<texPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoGloryHoleHood/LatexGloryHoleHood_south</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<costList>
 			<Latex>10</Latex>
 		</costList>
 		<thingCategories>
-			<li>MilkCum_LatexWear</li>
+			<li>BodyFluid_LatexWear</li>
 		</thingCategories>
 		<uiIconScale>1.3</uiIconScale>
 		<statBases>
@@ -392,7 +392,7 @@
 			<PawnBeauty>0.5</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
+			<researchPrerequisite>BodyFluid_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -408,13 +408,13 @@
 			<bodyPartGroups>
 				<li>FullHead</li>
 			</bodyPartGroups>
-			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/MilkCum_NanoGloryHoleHood/LatexGloryHoleHood</wornGraphicPath>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoGloryHoleHood/LatexGloryHoleHood</wornGraphicPath>
 			<layers>
 				<li>Overhead</li>
 			</layers>
 			<tags>
 				<li>IndustrialBasic</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -426,19 +426,19 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 			</li>
 		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="ApparelMakeableBase">
-		<defName>MilkCum_CyberBitchSuit</defName>
+		<defName>BodyFluid_CyberBitchSuit</defName>
 		<label>active cyber heavy exosuit</label>
 		<description>A heavy spacer-tier active latex combat exosuit reinforced with plasteel, uranium, and an AI persona core. While worn its active latex decays slowly, performs emergency hemostasis, and can be maintained in an active latex immersion tube; it can also be fitted with a hololock.</description>
 		<tickerType>Rare</tickerType>
 		<graphicData>
-			<texPath>Things/Pawn/Humanlike/Apparel/MilkCum_CyberBitchSuit/BitchSuit_Thin_north</texPath>
+			<texPath>Things/Pawn/Humanlike/Apparel/BodyFluid_CyberBitchSuit/BitchSuit_Thin_north</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<techLevel>Spacer</techLevel>
@@ -453,7 +453,7 @@
 			<li>Armor</li>
 		</tradeTags>
 		<thingCategories>
-			<li>MilkCum_ActiveLatex</li>
+			<li>BodyFluid_ActiveLatex</li>
 		</thingCategories>
 		<statBases>
 			<MarketValue>8500</MarketValue>
@@ -475,7 +475,7 @@
 				<li>Arms</li>
 				<li>Legs</li>
 			</bodyPartGroups>
-			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/MilkCum_CyberBitchSuit/BitchSuit</wornGraphicPath>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/BodyFluid_CyberBitchSuit/BitchSuit</wornGraphicPath>
 			<layers>
 				<li>Middle</li>
 				<li>Shell</li>
@@ -484,7 +484,7 @@
 			<tags>
 				<li>SpacerMilitary</li>
 				<li>HideBody</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Soldier</li>
@@ -500,10 +500,10 @@
 			<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.35</VacuumResistance>
 		</equippedStatOffsets>
 		<comps>
-			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_NanoBodysuit" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
+			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit" />
+			<li Class="BodyFluid.Latex.CompProperties_NanoBodysuit" />
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<blocksBreastsWhenLocked>true</blocksBreastsWhenLocked>
 				<blocksPenisWhenLocked>true</blocksPenisWhenLocked>
 				<blocksVaginaWhenLocked>true</blocksVaginaWhenLocked>
@@ -511,24 +511,24 @@
 				<blocksUrethraWhenLocked>true</blocksUrethraWhenLocked>
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_PortableBreastPump">
+			<li Class="BodyFluid.Lactation.CompProperties_PortableBreastPump">
 				<unitsPerHour>0.4</unitsPerHour>
 				<minFullness>0.05</minFullness>
 				<letdownMult>1.15</letdownMult>
 				<inflammationPulse>-0.005</inflammationPulse>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_PortableCumPump" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_PortableVaginaPump" />
+			<li Class="BodyFluid.Lactation.CompProperties_PortableCumPump" />
+			<li Class="BodyFluid.Lactation.CompProperties_PortableVaginaPump" />
 		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="HatMakeableBase">
-		<defName>MilkCum_CyberBitchSuitHelmet</defName>
+		<defName>BodyFluid_CyberBitchSuitHelmet</defName>
 		<label>active cyber exosuit helmet</label>
 		<description>A sealed spacer-tier active latex heavy helmet designed to pair with the active cyber heavy exosuit. Maintained in an active latex immersion tube; locking it seals the mouth and provides a port for automatic fluid feeding machines.</description>
 		<tickerType>Rare</tickerType>
 		<graphicData>
-			<texPath>Things/Pawn/Humanlike/Apparel/MilkCum_CyberBitchSuitHelmet/BitchSuitHelmet_south</texPath>
+			<texPath>Things/Pawn/Humanlike/Apparel/BodyFluid_CyberBitchSuitHelmet/BitchSuitHelmet_south</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<techLevel>Spacer</techLevel>
@@ -543,7 +543,7 @@
 			<li>Armor</li>
 		</tradeTags>
 		<thingCategories>
-			<li>MilkCum_ActiveLatex</li>
+			<li>BodyFluid_ActiveLatex</li>
 		</thingCategories>
 		<statBases>
 			<MarketValue>2600</MarketValue>
@@ -561,14 +561,14 @@
 			<bodyPartGroups>
 				<li>FullHead</li>
 			</bodyPartGroups>
-			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/MilkCum_CyberBitchSuitHelmet/BitchSuitHelmet</wornGraphicPath>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/BodyFluid_CyberBitchSuitHelmet/BitchSuitHelmet</wornGraphicPath>
 			<layers>
 				<li>Overhead</li>
 			</layers>
 			<tags>
 				<li>SpacerMilitary</li>
 				<li>HideBody</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Soldier</li>
@@ -580,9 +580,9 @@
 			<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.65</VacuumResistance>
 		</equippedStatOffsets>
 		<comps>
-			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
+			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit" />
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 				<blocksOralWhenLocked>true</blocksOralWhenLocked>
 			</li>

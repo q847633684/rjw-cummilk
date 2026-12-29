@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_NanoSuitWrapped.label>纳米衣包裹</BodyFluid_NanoSuitWrapped.label>
+	<BodyFluid_NanoSuitWrapped.description>纳米衣处于连体衣形态，行动受限。</BodyFluid_NanoSuitWrapped.description>
+	<BodyFluid_NanoHoodMouth.label>纳米头套封嘴</BodyFluid_NanoHoodMouth.label>
+	<BodyFluid_NanoHoodMouth.description>纳米头套盖住了嘴。</BodyFluid_NanoHoodMouth.description>
+	<BodyFluid_NanoHoodEars.label>纳米头套遮耳</BodyFluid_NanoHoodEars.label>
+	<BodyFluid_NanoHoodEars.description>纳米头套盖住了耳朵。</BodyFluid_NanoHoodEars.description>
+</LanguageData>

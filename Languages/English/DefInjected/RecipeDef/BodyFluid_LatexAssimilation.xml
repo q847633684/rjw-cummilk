@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_CleanseLatexAssimilation.label>cleanse unfinalized living latex</BodyFluid_CleanseLatexAssimilation.label>
+	<BodyFluid_CleanseLatexAssimilation.description>Surgically flush away all unfinalized (&lt;100%) living latex assimilation progress. Any organs already finalized at 100% remain permanently assimilated.</BodyFluid_CleanseLatexAssimilation.description>
+	<BodyFluid_CleanseLatexAssimilation.jobString>Cleansing living latex assimilation.</BodyFluid_CleanseLatexAssimilation.jobString>
+</LanguageData>

@@ -62,7 +62,7 @@
         <li>ElectricStove</li>
 		<li>FueledStove</li>
     </recipeUsers>
-	<researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
+	<researchPrerequisite>BodyFluid_Research_BasicMilking</researchPrerequisite>
   </RecipeDef>
 
   <RecipeDef ParentName="S16CookMealBase">
@@ -103,7 +103,7 @@
         <li>ElectricStove</li>
 		<li>FueledStove</li>
     </recipeUsers>
-	<researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
+	<researchPrerequisite>BodyFluid_Research_BasicMilking</researchPrerequisite>
   </RecipeDef>
   
     <RecipeDef ParentName="S16CookMealCumOnly">
@@ -135,6 +135,6 @@
         <li>ElectricStove</li>
 		<li>FueledStove</li>
     </recipeUsers>
-  <researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
+  <researchPrerequisite>BodyFluid_Research_BasicMilking</researchPrerequisite>
   </RecipeDef>
 </Defs>

@@ -2,12 +2,12 @@
 
 <Defs>
 	<!--Base-->
-	<rjwex.anal_plug_def Name="AnalPlugBase" Abstract="True">
-		<thingClass>rjwex.anal_plug</thingClass>
+	<BodyFluid.Gear.anal_plug_def Name="AnalPlugBase" Abstract="True">
+		<thingClass>BodyFluid.Gear.anal_plug</thingClass>
 		<category>Item</category>
-		<soul_type>rjwex.anal_plug_soul</soul_type>
+		<soul_type>BodyFluid.Gear.anal_plug_soul</soul_type>
 		<thingCategories>
-			<li>MilkCum_PumpsPlugs</li>
+			<li>BodyFluid_PumpsPlugs</li>
 		</thingCategories>
 		<selectable>True</selectable>
 		<pathCost>10</pathCost>
@@ -61,13 +61,13 @@
 			<canBeDesiredForIdeo>true</canBeDesiredForIdeo>
 			<countsAsClothingForNudity>false</countsAsClothingForNudity>
 		</apparel>
-	</rjwex.anal_plug_def>
+	</BodyFluid.Gear.anal_plug_def>
 
-	<rjwex.anal_plug_def Name="AnalTailPlugBase" ParentName="AnalPlugBase" Abstract="True">
+	<BodyFluid.Gear.anal_plug_def Name="AnalTailPlugBase" ParentName="AnalPlugBase" Abstract="True">
 		<apparel>
 			<layers>
 				<li>Belt</li> <!-- visible layer-->
 			</layers>
 		</apparel>		
-	</rjwex.anal_plug_def>
+	</BodyFluid.Gear.anal_plug_def>
 </Defs>

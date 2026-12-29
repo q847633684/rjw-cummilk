@@ -217,7 +217,7 @@
       <categories><li>Medicine</li></categories>
     </fixedIngredientFilter>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingSiteJewelryFilterExtension">
+      <li Class="BodyFluid.KCD.PiercingSiteJewelryFilterExtension">
         <jewelryCategories><li>KCD_PiercingJewelry_Corset</li></jewelryCategories>
       </li>
     </modExtensions>
@@ -245,7 +245,7 @@
       <categories><li>Medicine</li></categories>
     </fixedIngredientFilter>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingNippleSideExtension"><side>Both</side></li>
+      <li Class="BodyFluid.KCD.PiercingNippleSideExtension"><side>Both</side></li>
     </modExtensions>
   </RecipeDef>
 
@@ -262,7 +262,7 @@
     <addsHediff>KCD_Piercing_Nipple</addsHediff>
     <addsHediffOnFailure>KCD_Piercing_Nipple_Botched</addsHediffOnFailure>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingNippleSideExtension"><side>Left</side></li>
+      <li Class="BodyFluid.KCD.PiercingNippleSideExtension"><side>Left</side></li>
     </modExtensions>
   </RecipeDef>
 
@@ -279,7 +279,7 @@
     <addsHediff>KCD_Piercing_Nipple</addsHediff>
     <addsHediffOnFailure>KCD_Piercing_Nipple_Botched</addsHediffOnFailure>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingNippleSideExtension"><side>Right</side></li>
+      <li Class="BodyFluid.KCD.PiercingNippleSideExtension"><side>Right</side></li>
     </modExtensions>
   </RecipeDef>
 
@@ -303,7 +303,7 @@
     <addsHediff>KCD_Piercing_PA</addsHediff>
     <addsHediffOnFailure>KCD_Piercing_PA_Botched</addsHediffOnFailure>
     <modExtensions>
-      <li Class="KCDsPiercings.CosmeticSurgeryExtension">
+      <li Class="BodyFluid.KCD.CosmeticSurgeryExtension">
         <requiredFamily>Penis</requiredFamily>
       </li>
     </modExtensions>
@@ -323,7 +323,7 @@
     <addsHediff>KCD_Piercing_VCH</addsHediff>
     <addsHediffOnFailure>KCD_Piercing_VCH_Botched</addsHediffOnFailure>
     <modExtensions>
-      <li Class="KCDsPiercings.CosmeticSurgeryExtension">
+      <li Class="BodyFluid.KCD.CosmeticSurgeryExtension">
         <requiredFamily>Vagina</requiredFamily>
       </li>
     </modExtensions>
@@ -343,7 +343,7 @@
     <addsHediff>KCD_Piercing_Albertina</addsHediff>
     <addsHediffOnFailure>KCD_Piercing_Albertina_Botched</addsHediffOnFailure>
     <modExtensions>
-      <li Class="KCDsPiercings.CosmeticSurgeryExtension">
+      <li Class="BodyFluid.KCD.CosmeticSurgeryExtension">
         <requiredFamily>Vagina</requiredFamily>
       </li>
     </modExtensions>
@@ -363,7 +363,7 @@
     <addsHediff>KCD_Piercing_Frenum</addsHediff>
     <addsHediffOnFailure>KCD_Piercing_Frenum_Botched</addsHediffOnFailure>
     <modExtensions>
-      <li Class="KCDsPiercings.CosmeticSurgeryExtension">
+      <li Class="BodyFluid.KCD.CosmeticSurgeryExtension">
         <requiredFamily>Penis</requiredFamily>
       </li>
     </modExtensions>
@@ -398,7 +398,7 @@
     <addsHediff>KCD_Piercing_ClitGlans</addsHediff>
     <addsHediffOnFailure>KCD_Piercing_ClitGlans_Botched</addsHediffOnFailure>
     <modExtensions>
-      <li Class="KCDsPiercings.CosmeticSurgeryExtension">
+      <li Class="BodyFluid.KCD.CosmeticSurgeryExtension">
         <requiredFamily>Vagina</requiredFamily>
       </li>
     </modExtensions>
@@ -418,7 +418,7 @@
     <addsHediff>KCD_Piercing_Prostate</addsHediff>
     <addsHediffOnFailure>KCD_Piercing_Prostate_Botched</addsHediffOnFailure>
     <modExtensions>
-      <li Class="KCDsPiercings.CosmeticSurgeryExtension">
+      <li Class="BodyFluid.KCD.CosmeticSurgeryExtension">
         <requiredFamily>Penis</requiredFamily>
       </li>
     </modExtensions>

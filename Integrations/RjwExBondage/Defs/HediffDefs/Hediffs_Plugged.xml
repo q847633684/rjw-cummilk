@@ -3,7 +3,7 @@
 <Defs>
 	<HediffDef>
 		<defName>Plugged</defName>
-		<hediffClass>rjwex.Plugged</hediffClass>
+		<hediffClass>BodyFluid.Gear.Plugged</hediffClass>
 		<defaultLabelColor>(0.5, 0.5, 0.9)</defaultLabelColor>
 		<label>Plugged</label>
 		<description>Plugged.</description>

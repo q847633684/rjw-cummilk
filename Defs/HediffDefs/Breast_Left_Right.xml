@@ -2,8 +2,8 @@
 <!-- 健康页物化左右：非 SexPart 状态 Hediff，与虚拟 _L/_R 池同步。勿再做成 rjw SexPart。 -->
 <Defs>
 	<HediffDef>
-		<defName>MilkCum_BreastSideLeft</defName>
-		<hediffClass>MilkCum.Milk.Comps.Hediff_MilkCumBreastSide</hediffClass>
+		<defName>BodyFluid_BreastSideLeft</defName>
+		<hediffClass>BodyFluid.Lactation.Hediff_BodyFluidBreastSide</hediffClass>
 		<label>left breast</label>
 		<description>Lactation fill of the left breast. Virtual side for the milk pool—not a separate body part or sex part.</description>
 		<defaultLabelColor>(0.95,0.8,0.85)</defaultLabelColor>
@@ -31,8 +31,8 @@
 		</stages>
 	</HediffDef>
 	<HediffDef>
-		<defName>MilkCum_BreastSideRight</defName>
-		<hediffClass>MilkCum.Milk.Comps.Hediff_MilkCumBreastSide</hediffClass>
+		<defName>BodyFluid_BreastSideRight</defName>
+		<hediffClass>BodyFluid.Lactation.Hediff_BodyFluidBreastSide</hediffClass>
 		<label>right breast</label>
 		<description>Lactation fill of the right breast. Virtual side for the milk pool—not a separate body part or sex part.</description>
 		<defaultLabelColor>(0.95,0.8,0.85)</defaultLabelColor>

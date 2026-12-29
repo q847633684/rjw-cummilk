@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_MakeFrozenSemenStraw.label>制备冻精管</BodyFluid_MakeFrozenSemenStraw.label>
+	<BodyFluid_MakeFrozenSemenStraw.description>将单一供体的 3 份新鲜精液与 1 份中性胺封入低温冻精管中长期保存。</BodyFluid_MakeFrozenSemenStraw.description>
+	<BodyFluid_MakeFrozenSemenStraw.jobString>正在制备冻精管。</BodyFluid_MakeFrozenSemenStraw.jobString>
+
+	<BodyFluid_MakeDonorSyringeFromStraw.label>解冻灌装授精管（冻精管）</BodyFluid_MakeDonorSyringeFromStraw.label>
+	<BodyFluid_MakeDonorSyringeFromStraw.description>解冻 1 支冻精管并与医药搭配装入无菌授精注射器。</BodyFluid_MakeDonorSyringeFromStraw.description>
+	<BodyFluid_MakeDonorSyringeFromStraw.jobString>正在解冻灌装授精管。</BodyFluid_MakeDonorSyringeFromStraw.jobString>
+
+	<BodyFluid_MakeSemenInjectionSyringe_Fresh.label>灌装精液灌注注射器（新鲜精液）</BodyFluid_MakeSemenInjectionSyringe_Fresh.label>
+	<BodyFluid_MakeSemenInjectionSyringe_Fresh.description>将单一供体的 10 份新鲜精液与 1 钢材装填为大剂量精液灌注注射器。</BodyFluid_MakeSemenInjectionSyringe_Fresh.description>
+	<BodyFluid_MakeSemenInjectionSyringe_Fresh.jobString>正在灌装精液灌注注射器。</BodyFluid_MakeSemenInjectionSyringe_Fresh.jobString>
+
+	<BodyFluid_MakeSemenInjectionSyringe_Frozen.label>灌装精液灌注注射器（冻精管）</BodyFluid_MakeSemenInjectionSyringe_Frozen.label>
+	<BodyFluid_MakeSemenInjectionSyringe_Frozen.description>解冻单一供体的 3 支冻精管并与 1 钢材装填为大剂量精液灌注注射器。</BodyFluid_MakeSemenInjectionSyringe_Frozen.description>
+	<BodyFluid_MakeSemenInjectionSyringe_Frozen.jobString>正在灌装精液灌注注射器。</BodyFluid_MakeSemenInjectionSyringe_Frozen.jobString>
+
+	<BodyFluid_SemenInjectionSurgery.label>精液灌注术</BodyFluid_SemenInjectionSurgery.label>
+	<BodyFluid_SemenInjectionSurgery.description>由医生使用大剂量精液灌注注射器进行医疗级灌注并尝试受孕，感染风险低于自注。</BodyFluid_SemenInjectionSurgery.description>
+	<BodyFluid_SemenInjectionSurgery.jobString>正在进行精液灌注术。</BodyFluid_SemenInjectionSurgery.jobString>
+
+	<BodyFluid_Surgery_Vasectomy.label>输精管结扎术</BodyFluid_Surgery_Vasectomy.label>
+	<BodyFluid_Surgery_Vasectomy.description>切断并封闭输精管，使精子活力恒定为 0%（可通过复通手术恢复）。</BodyFluid_Surgery_Vasectomy.description>
+	<BodyFluid_Surgery_Vasectomy.jobString>正在进行输精管结扎术。</BodyFluid_Surgery_Vasectomy.jobString>
+
+	<BodyFluid_Surgery_VasectomyReversal.label>输精管复通术</BodyFluid_Surgery_VasectomyReversal.label>
+	<BodyFluid_Surgery_VasectomyReversal.description>显微外科重新连接输精管，恢复自然精子活力。</BodyFluid_Surgery_VasectomyReversal.description>
+	<BodyFluid_Surgery_VasectomyReversal.jobString>正在进行输精管复通术。</BodyFluid_Surgery_VasectomyReversal.jobString>
+</LanguageData>

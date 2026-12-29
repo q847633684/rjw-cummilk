@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- 全身活性紧身衣 / 终阶：显式挂 RJW 三部位组；不再硬塞贴身/插入层死互斥，统一由 12.1 能力清单 + BodyPortResolver 动态开口门禁控制 -->
+	<Operation Class="PatchOperationSequence">
+		<operations>
+			<li Class="PatchOperationAdd">
+				<xpath>Defs/ThingDef[defName="LL_LivingLatexCatsuit" or defName="LL_TransparentLivingLatexCatsuit" or defName="BodyFluid_NanoBodysuit" or defName="BodyFluid_NanoSuit" or defName="BodyFluid_NanoRobe" or defName="RDF_Dollsuit" or defName="BodyFluid_CyberBitchSuit" or defName="RDF_PetSuit"]/apparel/bodyPartGroups</xpath>
+				<value>
+					<li>ChestBPG</li>
+					<li>GenitalsBPG</li>
+					<li>AnusBPG</li>
+				</value>
+			</li>
+			<li Class="PatchOperationConditional">
+				<xpath>Defs/ThingDef[defName="BodyFluid_NanoBodysuit"]/thingCategories/li[text()="BodyFluid_FluidCare"]</xpath>
+				<match Class="PatchOperationReplace">
+					<xpath>Defs/ThingDef[defName="BodyFluid_NanoBodysuit"]/thingCategories/li[text()="BodyFluid_FluidCare"]</xpath>
+					<value><li>BodyFluid_ActiveLatex</li></value>
+				</match>
+			</li>
+			<li Class="PatchOperationConditional">
+				<xpath>Defs/ThingDef[defName="LL_LivingLatexCatsuit" or defName="LL_TransparentLivingLatexCatsuit" or defName="LL_LivingLatexHarness" or defName="LL_TransparentLivingLatexHarness" or defName="BodyFluid_CyberBitchSuit" or defName="BodyFluid_CyberBitchSuitHelmet" or defName="RDF_PetSuit"]/thingCategories/li[text()="Apparel"]</xpath>
+				<match Class="PatchOperationReplace">
+					<xpath>Defs/ThingDef[defName="LL_LivingLatexCatsuit" or defName="LL_TransparentLivingLatexCatsuit" or defName="LL_LivingLatexHarness" or defName="LL_TransparentLivingLatexHarness" or defName="BodyFluid_CyberBitchSuit" or defName="BodyFluid_CyberBitchSuitHelmet" or defName="RDF_PetSuit"]/thingCategories/li[text()="Apparel"]</xpath>
+					<value><li>BodyFluid_ActiveLatex</li></value>
+				</match>
+			</li>
+		</operations>
+	</Operation>
+</Patch>

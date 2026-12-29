@@ -39,7 +39,7 @@
          maxValue, which clamps the same number but would let the caching return. The full
          explanation is on StatPart_BodyModSuppressionCap. -->
     <parts>
-      <li Class="KCDsPiercings.StatPart_BodyModSuppressionCap">
+      <li Class="BodyFluid.KCD.StatPart_BodyModSuppressionCap">
         <maxOffset>0.15</maxOffset>
       </li>
     </parts>

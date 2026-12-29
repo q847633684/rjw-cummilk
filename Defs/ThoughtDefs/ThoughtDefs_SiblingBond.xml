@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
     <ThoughtDef>
-        <defName>MilkCum_SiblingUnspokenBond</defName>
+        <defName>BodyFluid_SiblingUnspokenBond</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>1</durationDays>
         <stackLimit>1</stackLimit>
@@ -10,7 +10,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_SiblingPublicAwkward</defName>
+        <defName>BodyFluid_SiblingPublicAwkward</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>0.5</durationDays>
         <stackLimit>1</stackLimit>
@@ -19,7 +19,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_SiblingFamiliarTaste</defName>
+        <defName>BodyFluid_SiblingFamiliarTaste</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>0.75</durationDays>
         <stackLimit>2</stackLimit>
@@ -28,7 +28,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_SiblingSharedVintage</defName>
+        <defName>BodyFluid_SiblingSharedVintage</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>1</durationDays>
         <stackLimit>1</stackLimit>
@@ -37,7 +37,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_SiblingEntrusted</defName>
+        <defName>BodyFluid_SiblingEntrusted</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>1</durationDays>
         <stackLimit>1</stackLimit>
@@ -46,7 +46,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_SiblingReunion</defName>
+        <defName>BodyFluid_SiblingReunion</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>0.75</durationDays>
         <stackLimit>1</stackLimit>
@@ -55,7 +55,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_SiblingCrisisCare</defName>
+        <defName>BodyFluid_SiblingCrisisCare</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>0.5</durationDays>
         <stackLimit>2</stackLimit>
@@ -64,7 +64,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_SiblingIntimateAfterglow</defName>
+        <defName>BodyFluid_SiblingIntimateAfterglow</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>0.5</durationDays>
         <stackLimit>1</stackLimit>
@@ -76,7 +76,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_SiblingMilestoneYear</defName>
+        <defName>BodyFluid_SiblingMilestoneYear</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>2</durationDays>
         <stackLimit>1</stackLimit>
@@ -85,7 +85,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_SiblingMilestoneKey</defName>
+        <defName>BodyFluid_SiblingMilestoneKey</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>1.5</durationDays>
         <stackLimit>1</stackLimit>
@@ -94,7 +94,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_SiblingPairedLatex</defName>
+        <defName>BodyFluid_SiblingPairedLatex</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>0.75</durationDays>
         <stackLimit>1</stackLimit>
@@ -103,7 +103,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_SiblingEmotionShare</defName>
+        <defName>BodyFluid_SiblingEmotionShare</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>0.5</durationDays>
         <stackLimit>1</stackLimit>
@@ -112,7 +112,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_SiblingEmotionBuffer</defName>
+        <defName>BodyFluid_SiblingEmotionBuffer</defName>
         <durationDays>0.35</durationDays>
         <stackLimit>1</stackLimit>
         <stages>
@@ -120,7 +120,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_SiblingForcedNecessity</defName>
+        <defName>BodyFluid_SiblingForcedNecessity</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>0.35</durationDays>
         <stackLimit>3</stackLimit>
@@ -129,30 +129,30 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_SiblingSelfAcceptance</defName>
-        <workerClass>MilkCum.Milk.SiblingBond.ThoughtWorker_SiblingSelfAcceptance</workerClass>
+        <defName>BodyFluid_SiblingSelfAcceptance</defName>
+        <workerClass>BodyFluid.Bond.ThoughtWorker_SiblingSelfAcceptance</workerClass>
         <stages>
             <li><label>us, in our way</label><description>This bond fits who we are.</description><baseMoodEffect>3</baseMoodEffect></li>
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_SiblingPartnerMutual</defName>
+        <defName>BodyFluid_SiblingPartnerMutual</defName>
         <thoughtClass>Thought_SituationalSocial</thoughtClass>
-        <workerClass>MilkCum.Milk.SiblingBond.ThoughtWorker_SiblingPartnerMutual</workerClass>
+        <workerClass>BodyFluid.Bond.ThoughtWorker_SiblingPartnerMutual</workerClass>
         <stages>
             <li><label>only you</label><description>My sibling-partner still feels like home.</description><baseMoodEffect>4</baseMoodEffect><baseOpinionOffset>4</baseOpinionOffset></li>
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_SiblingColonyWhisper</defName>
+        <defName>BodyFluid_SiblingColonyWhisper</defName>
         <thoughtClass>Thought_SituationalSocial</thoughtClass>
-        <workerClass>MilkCum.Milk.SiblingBond.ThoughtWorker_SiblingColonyWhisper</workerClass>
+        <workerClass>BodyFluid.Bond.ThoughtWorker_SiblingColonyWhisper</workerClass>
         <stages>
             <li><label>didn't need to see that</label><description>They should keep that behind closed doors.</description><baseMoodEffect>-2</baseMoodEffect><baseOpinionOffset>-3</baseOpinionOffset></li>
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_SiblingMealFavor</defName>
+        <defName>BodyFluid_SiblingMealFavor</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>0.6</durationDays>
         <stackLimit>1</stackLimit>
@@ -161,7 +161,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_SiblingMealTogether</defName>
+        <defName>BodyFluid_SiblingMealTogether</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>0.5</durationDays>
         <stackLimit>1</stackLimit>
@@ -170,7 +170,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_SiblingArtBond</defName>
+        <defName>BodyFluid_SiblingArtBond</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>1</durationDays>
         <stackLimit>1</stackLimit>
@@ -179,7 +179,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_SiblingPartnerLeaving</defName>
+        <defName>BodyFluid_SiblingPartnerLeaving</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>5</durationDays>
         <stackLimit>1</stackLimit>
@@ -188,7 +188,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_SiblingSharedFacilityIrritant</defName>
+        <defName>BodyFluid_SiblingSharedFacilityIrritant</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>0.4</durationDays>
         <stackLimit>2</stackLimit>
@@ -197,7 +197,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_SiblingNightTalk</defName>
+        <defName>BodyFluid_SiblingNightTalk</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>0.5</durationDays>
         <stackLimit>1</stackLimit>
@@ -206,7 +206,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_SiblingGuardJealousy</defName>
+        <defName>BodyFluid_SiblingGuardJealousy</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>1</durationDays>
         <stackLimit>2</stackLimit>
@@ -215,7 +215,7 @@
         </stages>
     </ThoughtDef>
     <ThoughtDef>
-        <defName>MilkCum_SiblingMemorialGrief</defName>
+        <defName>BodyFluid_SiblingMemorialGrief</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>15</durationDays>
         <stackLimit>1</stackLimit>

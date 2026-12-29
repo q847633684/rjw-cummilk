@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<RecipeDef ParentName="SurgeryFlesh">
-		<defName>MilkCum_ImplantHolokeyInBrain</defName>
+		<defName>BodyFluid_ImplantHolokeyInBrain</defName>
 		<label>implant holokey in brain</label>
 		<description>Surgically bind a physical Holokey into the patient's brain neural memory. Grants everyday control over the matching locked gear (not direct unlock/removal). If the key belongs to a different producer, the patient enters permanent rejection stasis and the Holokey is preserved.</description>
 		<descriptionHyperlinks>
 			<ThingDef>Holokey</ThingDef>
-			<HediffDef>MilkCum_NeuralKeyring</HediffDef>
-			<HediffDef>MilkCum_NeuralKeyRejection</HediffDef>
+			<HediffDef>BodyFluid_NeuralKeyring</HediffDef>
+			<HediffDef>BodyFluid_NeuralKeyRejection</HediffDef>
 		</descriptionHyperlinks>
-		<workerClass>MilkCum.RJW.Recipe_ImplantHolokeyInBrain</workerClass>
+		<workerClass>BodyFluid.RJW.Recipe_ImplantHolokeyInBrain</workerClass>
 		<jobString>Implanting holokey in brain.</jobString>
 		<workAmount>2000</workAmount>
 		<isViolation>false</isViolation>
@@ -56,13 +56,13 @@
 	</RecipeDef>
 
 	<RecipeDef ParentName="SurgeryFlesh">
-		<defName>MilkCum_ReviveNeuralRejection</defName>
+		<defName>BodyFluid_ReviveNeuralRejection</defName>
 		<label>awaken from neural key rejection</label>
 		<description>Stabilize the patient's cortex and purge permanent stasis caused by non-producer holokey rejection.</description>
 		<descriptionHyperlinks>
-			<HediffDef>MilkCum_NeuralKeyRejection</HediffDef>
+			<HediffDef>BodyFluid_NeuralKeyRejection</HediffDef>
 		</descriptionHyperlinks>
-		<workerClass>MilkCum.RJW.Recipe_ReviveNeuralRejection</workerClass>
+		<workerClass>BodyFluid.RJW.Recipe_ReviveNeuralRejection</workerClass>
 		<jobString>Awakening from neural key rejection.</jobString>
 		<workAmount>2000</workAmount>
 		<isViolation>false</isViolation>
@@ -91,14 +91,14 @@
 				<li>Medicine</li>
 			</categories>
 		</fixedIngredientFilter>
-		<removesHediff>MilkCum_NeuralKeyRejection</removesHediff>
+		<removesHediff>BodyFluid_NeuralKeyRejection</removesHediff>
 	</RecipeDef>
 
 	<RecipeDef ParentName="SurgeryFlesh">
-		<defName>MilkCum_ForceRemoveLockedApparel</defName>
+		<defName>BodyFluid_ForceRemoveLockedApparel</defName>
 		<label>force-remove hololocked apparel</label>
 		<description>Cut away one hololocked garment without its key. Destroys the hololock with no refund and carries a risk of minor burns.</description>
-		<workerClass>MilkCum.RJW.Recipe_ForceRemoveLockedApparel</workerClass>
+		<workerClass>BodyFluid.RJW.Recipe_ForceRemoveLockedApparel</workerClass>
 		<jobString>Force-removing hololocked apparel.</jobString>
 		<workAmount>2200</workAmount>
 		<hideBodyPartNames>true</hideBodyPartNames>

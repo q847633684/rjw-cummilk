@@ -1,12 +1,12 @@
 <Defs>
     <DesignatorDropdownGroupDef>
-        <defName>MilkCum_MilkTaps</defName>
+        <defName>BodyFluid_MilkTaps</defName>
         <label>milk taps</label>
     </DesignatorDropdownGroupDef>
-    <ThingDef ParentName="BuildingBase" Name="MilkCum_MilkTapBase" Abstract="True">
+    <ThingDef ParentName="BuildingBase" Name="BodyFluid_MilkTapBase" Abstract="True">
         <thingClass>Building_Storage</thingClass>
         <drawerType>MapMeshAndRealTime</drawerType>
-        <designatorDropdown>MilkCum_MilkTaps</designatorDropdown>
+        <designatorDropdown>BodyFluid_MilkTaps</designatorDropdown>
         <rotatable>false</rotatable>
         <altitudeLayer>Building</altitudeLayer>
         <passability>PassThroughOnly</passability>
@@ -39,8 +39,8 @@
                 Class="VNPE.CompProperties_RegisterToGrinder" />
         </comps>
     </ThingDef>
-    <ThingDef ParentName="MilkCum_MilkTapBase">
-        <defName>MilkCum_MilkTap</defName>
+    <ThingDef ParentName="BodyFluid_MilkTapBase">
+        <defName>BodyFluid_MilkTap</defName>
         <label>milk tap</label>
         <description>A tap for pouring milk from the connected tanks.</description>
         <graphicData>
@@ -86,10 +86,10 @@
         </building>
         <comps>
             <li Class="PipeSystem.CompProperties_ConvertResourceToThing">
-                <pipeNet>MilkCum_MilkNet</pipeNet>
+                <pipeNet>BodyFluid_MilkNet</pipeNet>
                 <thing>Milk</thing>
             </li>
         </comps>
-        <designationCategory>MilkCum_PipeNetworks</designationCategory>
+        <designationCategory>BodyFluid_PipeNetworks</designationCategory>
     </ThingDef>
 </Defs>

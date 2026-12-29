@@ -576,7 +576,7 @@
     <tags><li>KCD_Piercing_Corset</li></tags>
     <!-- Extreme enough to count as a whole implant on its own. -->
     <modExtensions>
-      <li Class="KCDsPiercings.BodyModExtension">
+      <li Class="BodyFluid.KCD.BodyModExtension">
         <implantEquivalent>1</implantEquivalent>
       </li>
     </modExtensions>
@@ -751,7 +751,7 @@
     <defaultLabelColor>(0.6, 0.8, 0.6)</defaultLabelColor>
     <tags><li>KCD_Piercing_VCH</li></tags>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingSiteJewelryEffectExtension">
+      <li Class="BodyFluid.KCD.PiercingSiteJewelryEffectExtension">
         <vchChainPullEffect>true</vchChainPullEffect>
       </li>
     </modExtensions>
@@ -932,7 +932,7 @@
     <tags><li>KCD_Piercing_ClitGlans</li></tags>
     <!-- Extreme enough to count as a whole implant on its own. -->
     <modExtensions>
-      <li Class="KCDsPiercings.BodyModExtension">
+      <li Class="BodyFluid.KCD.BodyModExtension">
         <implantEquivalent>1</implantEquivalent>
       </li>
     </modExtensions>
@@ -984,7 +984,7 @@
     <tags><li>KCD_Piercing_Prostate</li></tags>
     <!-- Extreme enough to count as a whole implant on its own. -->
     <modExtensions>
-      <li Class="KCDsPiercings.BodyModExtension">
+      <li Class="BodyFluid.KCD.BodyModExtension">
         <implantEquivalent>1</implantEquivalent>
       </li>
     </modExtensions>

@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<ThingDef ParentName="ApparelMakeableBase">
-		<defName>MilkCum_NanoBodysuit</defName>
+		<defName>BodyFluid_NanoBodysuit</defName>
 		<label>active nano bodysuit</label>
 		<description>A skintight active latex nano suit that can retract, seal into a full latex suit, or reshape into a robe or harness, switching smoothly between glossy obsidian and optical transparent appearances across all six body and hood forms. The hood is switched separately. While sealed it restricts movement and keeps the built-in pumps, breast seal, and anal plug running. A hololock can be fitted later.</description>
-		<thingClass>MilkCum.Milk.Apparel_NanoBodysuit</thingClass>
+		<thingClass>BodyFluid.Latex.Apparel_NanoBodysuit</thingClass>
 		<tickerType>Rare</tickerType>
 		<techLevel>Spacer</techLevel>
 		<smeltable>false</smeltable>
 		<recipeMaker IsNull="True" />
 		<graphicData>
-			<texPath>Things/Item/Apparel/MilkCum_NanoBodysuit</texPath>
+			<texPath>Things/Item/Apparel/BodyFluid_NanoBodysuit</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<statBases>
@@ -43,17 +43,17 @@
 				<li>Arms</li>
 				<li>Legs</li>
 			</bodyPartGroups>
-			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/MilkCum_NanoSuit/LatexBodySuit</wornGraphicPath>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoSuit/LatexBodySuit</wornGraphicPath>
 			<layers>
 				<li>OnSkin</li>
 			</layers>
 			<tags>
 				<li>Spacer</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 			</tags>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 			<renderNodeProperties>
-				<li Class="MilkCum.Milk.Visuals.PawnRenderNodeProperties_NanoHood">
+				<li Class="BodyFluid.Latex.PawnRenderNodeProperties_NanoHood">
 					<debugLabel>NanoBodysuitHood</debugLabel>
 					<parentTagDef>Head</parentTagDef>
 					<baseLayer>80</baseLayer>
@@ -63,13 +63,13 @@
 			</renderNodeProperties>
 		</apparel>
 		<thingCategories>
-			<li>MilkCum_ActiveLatex</li>
+			<li>BodyFluid_ActiveLatex</li>
 		</thingCategories>
 		<comps>
-			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_NanoBodysuit" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
+			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit" />
+			<li Class="BodyFluid.Latex.CompProperties_NanoBodysuit" />
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<blocksBreastsWhenLocked>true</blocksBreastsWhenLocked>
 				<blocksPenisWhenLocked>true</blocksPenisWhenLocked>
 				<blocksVaginaWhenLocked>true</blocksVaginaWhenLocked>
@@ -77,14 +77,14 @@
 				<blocksUrethraWhenLocked>true</blocksUrethraWhenLocked>
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_PortableBreastPump">
+			<li Class="BodyFluid.Lactation.CompProperties_PortableBreastPump">
 				<unitsPerHour>0.4</unitsPerHour>
 				<minFullness>0.05</minFullness>
 				<letdownMult>1.15</letdownMult>
 				<inflammationPulse>-0.005</inflammationPulse>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_PortableCumPump" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_PortableVaginaPump" />
+			<li Class="BodyFluid.Lactation.CompProperties_PortableCumPump" />
+			<li Class="BodyFluid.Lactation.CompProperties_PortableVaginaPump" />
 		</comps>
 	</ThingDef>
 </Defs>

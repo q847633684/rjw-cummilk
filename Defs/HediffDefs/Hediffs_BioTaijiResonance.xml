@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<HediffDef>
-		<defName>MilkCum_YinYang_Equilibrium</defName>
+		<defName>BodyFluid_YinYang_Equilibrium</defName>
 		<label>yin-yang equilibrium</label>
 		<description>Neuroendocrine balance achieved through complementary bio-fluid resonance. Mental clarity, work speed, immunity, and assimilation efficiency are elevated.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -22,7 +22,7 @@
 	</HediffDef>
 
 	<HediffDef>
-		<defName>MilkCum_YinYang_YangOverload</defName>
+		<defName>BodyFluid_YinYang_YangOverload</defName>
 		<label>yang overload</label>
 		<description>Excessive yang-pole bio-fluid buildup causes restlessness, irritability, and elevated fatigue. Complementary yin fluids (milk or girl cum) restore equilibrium.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -42,7 +42,7 @@
 	</HediffDef>
 
 	<HediffDef>
-		<defName>MilkCum_YinYang_YinStasis</defName>
+		<defName>BodyFluid_YinYang_YinStasis</defName>
 		<label>yin stasis</label>
 		<description>Excessive yin-pole bio-fluid accumulation causes sluggishness and drowsiness. Complementary yang fluids (semen) restore equilibrium.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -61,7 +61,7 @@
 	</HediffDef>
 
 	<HediffDef>
-		<defName>MilkCum_YinYang_ResonanceOverload</defName>
+		<defName>BodyFluid_YinYang_ResonanceOverload</defName>
 		<label>resonance overload</label>
 		<description>Extreme bio-taiji imbalance triggered a protective shutdown and brief neuro-thermal shock. Forced pumps have been stepped down automatically.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -91,7 +91,7 @@
 	</HediffDef>
 
 	<HediffDef>
-		<defName>MilkCum_BioTaiji_Tier</defName>
+		<defName>BodyFluid_BioTaiji_Tier</defName>
 		<label>living resonance tier</label>
 		<description>Cumulative bio-taiji resonance tier developed through locked living latex pairing, balanced fluid exchange, and deep bed transitions.</description>
 		<hediffClass>HediffWithComps</hediffClass>

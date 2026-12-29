@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_LivingLatexState.label>living latex activity</BodyFluid_LivingLatexState.label>
+	<BodyFluid_LivingLatexState.description>Reflects the lowest durability ratio among all worn living latex garments. High activity keeps the membrane supple and supportive; depleted latex cracks, constricts, and causes pain.</BodyFluid_LivingLatexState.description>
+	<BodyFluid_LivingLatexState.stages.0.label>activity depleted</BodyFluid_LivingLatexState.stages.0.label>
+	<BodyFluid_LivingLatexState.stages.1.label>activity decaying</BodyFluid_LivingLatexState.stages.1.label>
+	<BodyFluid_LivingLatexState.stages.2.label>activity stable</BodyFluid_LivingLatexState.stages.2.label>
+	<BodyFluid_LivingLatexState.stages.3.label>activity brimming</BodyFluid_LivingLatexState.stages.3.label>
+
+	<BodyFluid_LivingLatexLineage_HumanMilk.label>living latex lineage (human milk)</BodyFluid_LivingLatexLineage_HumanMilk.label>
+	<BodyFluid_LivingLatexLineage_HumanMilk.description>Active human-milk-based living latex nourishes the wearer's skin barrier, boosting immunity and wound healing. Inactive when any worn living latex drops below 20% durability.</BodyFluid_LivingLatexLineage_HumanMilk.description>
+
+	<BodyFluid_LivingLatexLineage_Cum.label>living latex lineage (cum)</BodyFluid_LivingLatexLineage_Cum.label>
+	<BodyFluid_LivingLatexLineage_Cum.description>Active cum-based living latex cross-links into a tough, stabilizing sheath, improving armor ratings, carrying capacity, and mental steadiness. Inactive when any worn living latex drops below 20% durability.</BodyFluid_LivingLatexLineage_Cum.description>
+
+	<BodyFluid_LivingLatexLineage_GirlCum.label>living latex lineage (girl cum)</BodyFluid_LivingLatexLineage_GirlCum.label>
+	<BodyFluid_LivingLatexLineage_GirlCum.description>Active girl-cum-based living latex forms a frictionless, silky membrane, improving movement speed, manipulation, and social presence. Inactive when any worn living latex drops below 20% durability.</BodyFluid_LivingLatexLineage_GirlCum.description>
+</LanguageData>

@@ -6,14 +6,14 @@
 		<match Class="PatchOperationAdd">
 			<xpath>Defs/StatDef[defName="MeditationFocusStrength"]/parts</xpath>
 			<value>
-				<li Class="MilkCum.ACI.Systems.Royalty.StatPart_ACIBloodlineMeditation" />
+				<li Class="BodyFluid.ACI.Systems.Royalty.StatPart_ACIBloodlineMeditation" />
 			</value>
 		</match>
 		<nomatch Class="PatchOperationAdd">
 			<xpath>Defs/StatDef[defName="MeditationFocusStrength"]</xpath>
 			<value>
 				<parts>
-					<li Class="MilkCum.ACI.Systems.Royalty.StatPart_ACIBloodlineMeditation" />
+					<li Class="BodyFluid.ACI.Systems.Royalty.StatPart_ACIBloodlineMeditation" />
 				</parts>
 			</value>
 		</nomatch>

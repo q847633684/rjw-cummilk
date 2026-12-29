@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_RefuelLivingLatexTube.label>refill living latex tube</BodyFluid_RefuelLivingLatexTube.label>
+	<BodyFluid_RefuelLivingLatexTube.verb>refill</BodyFluid_RefuelLivingLatexTube.verb>
+	<BodyFluid_RefuelLivingLatexTube.gerund>refilling</BodyFluid_RefuelLivingLatexTube.gerund>
+	<BodyFluid_RefuelFluidFeedMachine.label>refill fluid feeding machine</BodyFluid_RefuelFluidFeedMachine.label>
+	<BodyFluid_RefuelFluidFeedMachine.verb>refill</BodyFluid_RefuelFluidFeedMachine.verb>
+	<BodyFluid_RefuelFluidFeedMachine.gerund>refilling</BodyFluid_RefuelFluidFeedMachine.gerund>
+	<BodyFluid_UseFluidFeedMachine.label>feed from fluid feeding machine</BodyFluid_UseFluidFeedMachine.label>
+	<BodyFluid_UseFluidFeedMachine.verb>use</BodyFluid_UseFluidFeedMachine.verb>
+	<BodyFluid_UseFluidFeedMachine.gerund>feeding from</BodyFluid_UseFluidFeedMachine.gerund>
+</LanguageData>

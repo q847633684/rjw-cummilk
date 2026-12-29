@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<HediffDef>
-		<defName>MilkCum_LatexAssimilationController</defName>
+		<defName>BodyFluid_LatexAssimilationController</defName>
 		<label>living latex assimilation</label>
 		<description>Tracks strict single-producer sequential living latex assimilation across five anatomical layers: skin, limbs and surface organs/extremities, deep viscera, deep bones and spine, and the brain. Missing body parts are excluded from total percentage. Replaced bionic/archotech/artificial organs are coated seamlessly without overwriting their existing stats.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -13,7 +13,7 @@
 		<maxSeverity>1.0</maxSeverity>
 		<defaultLabelColor>(0.88, 0.80, 0.96)</defaultLabelColor>
 		<comps>
-			<li Class="MilkCum.Milk.Comps.HediffCompProperties_LatexAssimilation" />
+			<li Class="BodyFluid.Latex.HediffCompProperties_LatexAssimilation" />
 		</comps>
 		<stages>
 			<li>
@@ -25,7 +25,7 @@
 			</li>
 		</stages>
 		<renderNodeProperties>
-			<li Class="MilkCum.Milk.Visuals.PawnRenderNodeProperties_LatexGloss">
+			<li Class="BodyFluid.Latex.PawnRenderNodeProperties_LatexGloss">
 				<debugLabel>LatexGloss</debugLabel>
 				<parentTagDef>Body</parentTagDef>
 				<baseLayer>1</baseLayer>
@@ -37,7 +37,7 @@
 
 	<!-- Layer 1: Skin (Torso). No flammability penalty. -->
 	<HediffDef>
-		<defName>MilkCum_LatexPart_Skin</defName>
+		<defName>BodyFluid_LatexPart_Skin</defName>
 		<label>latex-assimilated skin</label>
 		<description>Living latex infiltrating and cross-linking with the epidermal layer. Stage 1-2 cause discomfort; stage 3-4 grant elastic armor, reduced bleeding, temperature tolerance, and pain resistance.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -49,7 +49,7 @@
 		<maxSeverity>1.0</maxSeverity>
 		<defaultLabelColor>(0.86, 0.82, 0.95)</defaultLabelColor>
 		<comps>
-			<li Class="MilkCum.Milk.Comps.HediffCompProperties_LatexPart">
+			<li Class="BodyFluid.Latex.HediffCompProperties_LatexPart">
 				<layer>1</layer>
 			</li>
 		</comps>
@@ -119,7 +119,7 @@
 
 	<!-- Layer 2: Arms (paired, halved per side). -->
 	<HediffDef>
-		<defName>MilkCum_LatexPart_Arm</defName>
+		<defName>BodyFluid_LatexPart_Arm</defName>
 		<label>latex-assimilated arm</label>
 		<description>High-elasticity living latex tendons weaving through the arm (or coating an artificial limb). Paired organ values are halved per side.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -131,7 +131,7 @@
 		<maxSeverity>1.0</maxSeverity>
 		<defaultLabelColor>(0.86, 0.82, 0.95)</defaultLabelColor>
 		<comps>
-			<li Class="MilkCum.Milk.Comps.HediffCompProperties_LatexPart">
+			<li Class="BodyFluid.Latex.HediffCompProperties_LatexPart">
 				<layer>2</layer>
 			</li>
 		</comps>
@@ -218,7 +218,7 @@
 
 	<!-- Layer 2: Legs (paired, halved per side). -->
 	<HediffDef>
-		<defName>MilkCum_LatexPart_Leg</defName>
+		<defName>BodyFluid_LatexPart_Leg</defName>
 		<label>latex-assimilated leg</label>
 		<description>High-elasticity living latex musculature reinforcing the leg (or coating an artificial limb). Paired organ values are halved per side.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -230,7 +230,7 @@
 		<maxSeverity>1.0</maxSeverity>
 		<defaultLabelColor>(0.86, 0.82, 0.95)</defaultLabelColor>
 		<comps>
-			<li Class="MilkCum.Milk.Comps.HediffCompProperties_LatexPart">
+			<li Class="BodyFluid.Latex.HediffCompProperties_LatexPart">
 				<layer>2</layer>
 			</li>
 		</comps>
@@ -317,7 +317,7 @@
 
 	<!-- Layer 2: Eyes (paired, halved per side). -->
 	<HediffDef>
-		<defName>MilkCum_LatexPart_Eye</defName>
+		<defName>BodyFluid_LatexPart_Eye</defName>
 		<label>latex-assimilated eye</label>
 		<description>Crystal-clear living latex cornea and optical gel enhancing visual acuity (or coating a bionic/archotech eye). Paired organ values are halved per side.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -329,7 +329,7 @@
 		<maxSeverity>1.0</maxSeverity>
 		<defaultLabelColor>(0.86, 0.82, 0.95)</defaultLabelColor>
 		<comps>
-			<li Class="MilkCum.Milk.Comps.HediffCompProperties_LatexPart">
+			<li Class="BodyFluid.Latex.HediffCompProperties_LatexPart">
 				<layer>2</layer>
 			</li>
 		</comps>
@@ -394,7 +394,7 @@
 
 	<!-- Layer 2: Jaw (single). -->
 	<HediffDef>
-		<defName>MilkCum_LatexPart_Jaw</defName>
+		<defName>BodyFluid_LatexPart_Jaw</defName>
 		<label>latex-assimilated jaw</label>
 		<description>Supple, high-torque living latex musculature reinforcing the jaw and vocal resonance (or coating an artificial jaw). Finalized jaws significantly improve eating, speech, and social presence.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -406,7 +406,7 @@
 		<maxSeverity>1.0</maxSeverity>
 		<defaultLabelColor>(0.86, 0.82, 0.95)</defaultLabelColor>
 		<comps>
-			<li Class="MilkCum.Milk.Comps.HediffCompProperties_LatexPart">
+			<li Class="BodyFluid.Latex.HediffCompProperties_LatexPart">
 				<layer>2</layer>
 			</li>
 		</comps>
@@ -497,7 +497,7 @@
 
 	<!-- Layer 2: Lightweight Extremities (Hand, Finger, Foot, Toe, Ear, Nose, Neck, Tongue). Zero pain/stat modifiers. -->
 	<HediffDef>
-		<defName>MilkCum_LatexPart_Extremity</defName>
+		<defName>BodyFluid_LatexPart_Extremity</defName>
 		<label>latex-assimilated extremity</label>
 		<description>Fine living latex cross-linking through a minor extremity or surface structure. Grants elastic anti-fracture and anti-dismemberment protection from stage 4 onward without adding pain or stat clutter.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -509,7 +509,7 @@
 		<maxSeverity>1.0</maxSeverity>
 		<defaultLabelColor>(0.84, 0.80, 0.93)</defaultLabelColor>
 		<comps>
-			<li Class="MilkCum.Milk.Comps.HediffCompProperties_LatexPart">
+			<li Class="BodyFluid.Latex.HediffCompProperties_LatexPart">
 				<layer>2</layer>
 			</li>
 		</comps>
@@ -540,7 +540,7 @@
 
 	<!-- Layer 2: Breasts (Chest / Breasts). -->
 	<HediffDef>
-		<defName>MilkCum_LatexPart_Breasts</defName>
+		<defName>BodyFluid_LatexPart_Breasts</defName>
 		<label>latex-assimilated breasts</label>
 		<description>Living latex lining the mammary tissue (or coating bionic/archotech breasts). Higher stages accelerate lactation efficiency and reduce mastitis risk while leaving existing implants intact.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -552,7 +552,7 @@
 		<maxSeverity>1.0</maxSeverity>
 		<defaultLabelColor>(0.95, 0.85, 0.92)</defaultLabelColor>
 		<comps>
-			<li Class="MilkCum.Milk.Comps.HediffCompProperties_LatexPart">
+			<li Class="BodyFluid.Latex.HediffCompProperties_LatexPart">
 				<layer>2</layer>
 			</li>
 		</comps>
@@ -588,7 +588,7 @@
 
 	<!-- Layer 2: Genitals / Anus (halved per part so Genitals + Anus = table total). -->
 	<HediffDef>
-		<defName>MilkCum_LatexPart_Genitals</defName>
+		<defName>BodyFluid_LatexPart_Genitals</defName>
 		<label>latex-assimilated mucosa</label>
 		<description>Living latex lining the intimate mucosal tissue (or coating bionic/archotech implants). Values are halved per part so genitals and anus combine cleanly to the full bonus.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -600,7 +600,7 @@
 		<maxSeverity>1.0</maxSeverity>
 		<defaultLabelColor>(0.96, 0.82, 0.90)</defaultLabelColor>
 		<comps>
-			<li Class="MilkCum.Milk.Comps.HediffCompProperties_LatexPart">
+			<li Class="BodyFluid.Latex.HediffCompProperties_LatexPart">
 				<layer>2</layer>
 			</li>
 		</comps>
@@ -636,7 +636,7 @@
 
 	<!-- Layer 3: Stomach. -->
 	<HediffDef>
-		<defName>MilkCum_LatexPart_Stomach</defName>
+		<defName>BodyFluid_LatexPart_Stomach</defName>
 		<label>latex-assimilated stomach</label>
 		<description>Living latex coating the gastric lining. Higher stages drastically reduce food poisoning risk and improve metabolic efficiency while slightly slowing dry solid ingestion.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -648,7 +648,7 @@
 		<maxSeverity>1.0</maxSeverity>
 		<defaultLabelColor>(0.84, 0.80, 0.94)</defaultLabelColor>
 		<comps>
-			<li Class="MilkCum.Milk.Comps.HediffCompProperties_LatexPart">
+			<li Class="BodyFluid.Latex.HediffCompProperties_LatexPart">
 				<layer>3</layer>
 			</li>
 		</comps>
@@ -726,7 +726,7 @@
 
 	<!-- Layer 3: Lungs (paired, halved per side). -->
 	<HediffDef>
-		<defName>MilkCum_LatexPart_Lung</defName>
+		<defName>BodyFluid_LatexPart_Lung</defName>
 		<label>latex-assimilated lung</label>
 		<description>Semi-permeable living latex alveoli reinforcing the lung. Paired organ values are halved per side.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -738,7 +738,7 @@
 		<maxSeverity>1.0</maxSeverity>
 		<defaultLabelColor>(0.84, 0.80, 0.94)</defaultLabelColor>
 		<comps>
-			<li Class="MilkCum.Milk.Comps.HediffCompProperties_LatexPart">
+			<li Class="BodyFluid.Latex.HediffCompProperties_LatexPart">
 				<layer>3</layer>
 			</li>
 		</comps>
@@ -822,7 +822,7 @@
 
 	<!-- Layer 3: Kidneys (paired, halved per side). -->
 	<HediffDef>
-		<defName>MilkCum_LatexPart_Kidney</defName>
+		<defName>BodyFluid_LatexPart_Kidney</defName>
 		<label>latex-assimilated kidney</label>
 		<description>Dialytic living latex membranes augmenting renal filtration. Paired organ values are halved per side.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -834,7 +834,7 @@
 		<maxSeverity>1.0</maxSeverity>
 		<defaultLabelColor>(0.84, 0.80, 0.94)</defaultLabelColor>
 		<comps>
-			<li Class="MilkCum.Milk.Comps.HediffCompProperties_LatexPart">
+			<li Class="BodyFluid.Latex.HediffCompProperties_LatexPart">
 				<layer>3</layer>
 			</li>
 		</comps>
@@ -914,7 +914,7 @@
 
 	<!-- Layer 3: Liver. -->
 	<HediffDef>
-		<defName>MilkCum_LatexPart_Liver</defName>
+		<defName>BodyFluid_LatexPart_Liver</defName>
 		<label>latex-assimilated liver</label>
 		<description>Living latex enzymatic conduits reinforcing hepatic detoxification and toxin resistance.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -926,7 +926,7 @@
 		<maxSeverity>1.0</maxSeverity>
 		<defaultLabelColor>(0.84, 0.80, 0.94)</defaultLabelColor>
 		<comps>
-			<li Class="MilkCum.Milk.Comps.HediffCompProperties_LatexPart">
+			<li Class="BodyFluid.Latex.HediffCompProperties_LatexPart">
 				<layer>3</layer>
 			</li>
 		</comps>
@@ -1005,7 +1005,7 @@
 
 	<!-- Layer 3: Heart. -->
 	<HediffDef>
-		<defName>MilkCum_LatexPart_Heart</defName>
+		<defName>BodyFluid_LatexPart_Heart</defName>
 		<label>latex-assimilated heart</label>
 		<description>High-resilience living latex myocardium reinforcing circulation and hemorrhage tolerance.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -1017,7 +1017,7 @@
 		<maxSeverity>1.0</maxSeverity>
 		<defaultLabelColor>(0.84, 0.80, 0.94)</defaultLabelColor>
 		<comps>
-			<li Class="MilkCum.Milk.Comps.HediffCompProperties_LatexPart">
+			<li Class="BodyFluid.Latex.HediffCompProperties_LatexPart">
 				<layer>3</layer>
 			</li>
 		</comps>
@@ -1094,7 +1094,7 @@
 
 	<!-- Layer 4: Spine (single). Stage 4+ also removes BadBack. -->
 	<HediffDef>
-		<defName>MilkCum_LatexPart_Spine</defName>
+		<defName>BodyFluid_LatexPart_Spine</defName>
 		<label>latex-assimilated spine</label>
 		<description>Shock-absorbing living latex discs and tendons reinforcing the vertebral column (or coating a bionic spine). At stage 4 and beyond, clears chronic bad back conditions and markedly improves mobility, manipulation, and carrying capacity.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -1106,7 +1106,7 @@
 		<maxSeverity>1.0</maxSeverity>
 		<defaultLabelColor>(0.84, 0.80, 0.94)</defaultLabelColor>
 		<comps>
-			<li Class="MilkCum.Milk.Comps.HediffCompProperties_LatexPart">
+			<li Class="BodyFluid.Latex.HediffCompProperties_LatexPart">
 				<layer>4</layer>
 			</li>
 		</comps>
@@ -1189,7 +1189,7 @@
 
 	<!-- Layer 4: Lightweight Minor Bones (Skull, Ribcage, Sternum, Pelvis, Clavicle, Humerus, Radius, Femur, Tibia). Zero pain/stat modifiers. -->
 	<HediffDef>
-		<defName>MilkCum_LatexPart_MinorBone</defName>
+		<defName>BodyFluid_LatexPart_MinorBone</defName>
 		<label>latex-assimilated bone</label>
 		<description>Dense elastic living latex matrix sheathing a skeletal bone. Grants anti-fracture damage mitigation from stage 4 onward without adding pain or stat clutter.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -1201,7 +1201,7 @@
 		<maxSeverity>1.0</maxSeverity>
 		<defaultLabelColor>(0.83, 0.79, 0.92)</defaultLabelColor>
 		<comps>
-			<li Class="MilkCum.Milk.Comps.HediffCompProperties_LatexPart">
+			<li Class="BodyFluid.Latex.HediffCompProperties_LatexPart">
 				<layer>4</layer>
 			</li>
 		</comps>
@@ -1232,7 +1232,7 @@
 
 	<!-- Layer 5: Brain. Full cognitive enhancement with no intelligence penalty at stages 3-4. -->
 	<HediffDef>
-		<defName>MilkCum_LatexPart_Brain</defName>
+		<defName>BodyFluid_LatexPart_Brain</defName>
 		<label>latex-assimilated brain</label>
 		<description>Final-layer neural symbiosis between living latex filaments and the cerebral cortex. Early remodeling causes severe headaches; completed symbiosis sharply boosts consciousness, learning, research, psychic sensitivity, social presence, and mental fortitude.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -1244,7 +1244,7 @@
 		<maxSeverity>1.0</maxSeverity>
 		<defaultLabelColor>(0.92, 0.80, 1.00)</defaultLabelColor>
 		<comps>
-			<li Class="MilkCum.Milk.Comps.HediffCompProperties_LatexPart">
+			<li Class="BodyFluid.Latex.HediffCompProperties_LatexPart">
 				<layer>5</layer>
 			</li>
 		</comps>
@@ -1340,7 +1340,7 @@
 
 	<!-- 100% Full Assimilation Marker -->
 	<HediffDef>
-		<defName>MilkCum_LivingLatexEntity</defName>
+		<defName>BodyFluid_LivingLatexEntity</defName>
 		<label>living latex entity</label>
 		<description>All present target organs across all five anatomical layers have reached 100% living latex assimilation. Unlocks faster immersion tube healing (including old scars), extremity and bone regrowth, slowed suit decay (0.35x), elastic damage mitigation (-25%), and remote producer neural direct control.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -1349,10 +1349,10 @@
 		<scenarioCanAdd>false</scenarioCanAdd>
 		<defaultLabelColor>(0.95, 0.85, 1.00)</defaultLabelColor>
 		<comps>
-			<li Class="MilkCum.Milk.Comps.HediffCompProperties_LatexEntitySummary" />
+			<li Class="BodyFluid.Latex.HediffCompProperties_LatexEntitySummary" />
 		</comps>
 		<renderNodeProperties>
-			<li Class="MilkCum.Milk.Visuals.PawnRenderNodeProperties_LatexGloss">
+			<li Class="BodyFluid.Latex.PawnRenderNodeProperties_LatexGloss">
 				<debugLabel>LatexGloss</debugLabel>
 				<parentTagDef>Body</parentTagDef>
 				<baseLayer>1</baseLayer>
@@ -1369,7 +1369,7 @@
 
 	<!-- Consumable 2.5-Day Lineage Infusion Buffs (mutually exclusive) -->
 	<HediffDef>
-		<defName>MilkCum_LatexInfusion_HumanMilk</defName>
+		<defName>BodyFluid_LatexInfusion_HumanMilk</defName>
 		<label>human milk essence infusion</label>
 		<description>Soaking in human-milk living latex essence accelerates tissue repair, boosts immunity gain, and soothes pain for 2.5 days. Replaced if soaking in another lineage bath.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -1395,7 +1395,7 @@
 	</HediffDef>
 
 	<HediffDef>
-		<defName>MilkCum_LatexInfusion_Cum</defName>
+		<defName>BodyFluid_LatexInfusion_Cum</defName>
 		<label>cum essence infusion</label>
 		<description>Soaking in cum living latex essence temporarily hardens subdermal resilience, adding sharp and blunt armor plus pain shock tolerance for 2.5 days. Replaced if soaking in another lineage bath.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -1421,7 +1421,7 @@
 	</HediffDef>
 
 	<HediffDef>
-		<defName>MilkCum_LatexInfusion_GirlCum</defName>
+		<defName>BodyFluid_LatexInfusion_GirlCum</defName>
 		<label>girl cum essence infusion</label>
 		<description>Soaking in girl-cum living latex essence boosts agility, melee dodge, and immersion tube essence absorption efficiency (1.15x) for 2.5 days. Replaced if soaking in another lineage bath.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -1447,7 +1447,7 @@
 
 	<!-- Batch 4A：精液/潮吹液活性催化剂 Buff（累计吸收 10 mL 触发，12h=+30000 ticks，+15% 同化速率，可刷新不叠层） -->
 	<HediffDef>
-		<defName>MilkCum_FluidCatalystBuff</defName>
+		<defName>BodyFluid_FluidCatalystBuff</defName>
 		<label>vitality fluid catalyst</label>
 		<description>Absorbing at least 10 mL of semen or girl cum catalyzes living latex assimilation rate by +15% for 12 hours. Refreshable, non-stacking.</description>
 		<hediffClass>HediffWithComps</hediffClass>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-	<MilkCum_Bladder.label>膀胱</MilkCum_Bladder.label>
-	<MilkCum_Rectum.label>直肠</MilkCum_Rectum.label>
+	<BodyFluid_Bladder.label>膀胱</BodyFluid_Bladder.label>
+	<BodyFluid_Rectum.label>直肠</BodyFluid_Rectum.label>
 </LanguageData>

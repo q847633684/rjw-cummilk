@@ -1,8 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Defs>
-	<!-- 仅随 Integrations/RJW 加载。MilkCum_Underwear_bottom + Genitals/Legs：贴肤，与贞操带/笼/吸精泵互斥；外裤可盖。见 记忆库/逻辑.md §12.17 -->
+	<!-- 仅随 Integrations/RJW 加载。BodyFluid_Underwear_bottom + Genitals/Legs：贴肤，与贞操带/笼/吸精泵互斥；外裤可盖。见 记忆库/逻辑.md §12.17 -->
 	<ThingDef ParentName="ApparelNoQualityBase">
-		<defName>MilkCum_PortableVaginaPump</defName>
+		<defName>BodyFluid_PortableVaginaPump</defName>
 		<label>portable vagina pump</label>
 		<description>A wearable vagina pump that sits against bare skin (conflicts with chastity belts/cages, cum pumps, and similar undergarments; outer pants can go over it). The wearer toggles it freely with no permission gate. While on it slowly drains vaginal GirlCum and sends it to a linked partner catheter, a powered bedside collection station, or a sterile bag when connected; otherwise it spills onto the floor. Requires wearable pumps research.</description>
 		<techLevel>Industrial</techLevel>
@@ -29,7 +29,7 @@
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Smith</effectWorking>
 			<soundWorking>Recipe_Smith</soundWorking>
-			<researchPrerequisite>MilkCum_Research_WearablePumps</researchPrerequisite>
+			<researchPrerequisite>BodyFluid_Research_WearablePumps</researchPrerequisite>
 			<recipeUsers>
 				<li>TableMachining</li>
 			</recipeUsers>
@@ -38,7 +38,7 @@
 			</skillRequirements>
 		</recipeMaker>
 		<thingCategories>
-			<li>MilkCum_PumpsPlugs</li>
+			<li>BodyFluid_PumpsPlugs</li>
 		</thingCategories>
 		<apparel>
 			<countsAsClothingForNudity>false</countsAsClothingForNudity>
@@ -59,11 +59,11 @@
 			<li>BasicClothing</li>
 		</tradeTags>
 		<comps>
-			<li Class="MilkCum.Milk.Comps.CompProperties_PortableVaginaPump">
+			<li Class="BodyFluid.Lactation.CompProperties_PortableVaginaPump">
 				<fluidPerHour>3</fluidPerHour>
 				<minFluid>1</minFluid>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<blocksVaginaWhenLocked>true</blocksVaginaWhenLocked>
 				<blocksUrethraWhenLocked>true</blocksUrethraWhenLocked>
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>

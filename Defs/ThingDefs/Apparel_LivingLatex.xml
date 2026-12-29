@@ -13,8 +13,8 @@
 		<tickerType>Rare</tickerType>
 		<techLevel>Industrial</techLevel>
 		<graphicData>
-			<texPath>Things/Pawn/Humanlike/Apparel/MilkCum_NanoSuit/LatexBodySuit_Female_Human_0_south</texPath>
-			<graphicClass>MilkCum.Milk.Helpers.Graphic_ActiveLatexSingle</graphicClass>
+			<texPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoSuit/LatexBodySuit_Female_Human_0_south</texPath>
+			<graphicClass>BodyFluid.Latex.Graphic_ActiveLatexSingle</graphicClass>
 		</graphicData>
 		<generateCommonality>0</generateCommonality>
 		<generateAllowChance>0</generateAllowChance>
@@ -23,7 +23,7 @@
 			<li>BasicClothing</li>
 		</tradeTags>
 		<thingCategories>
-			<li>MilkCum_ActiveLatex</li>
+			<li>BodyFluid_ActiveLatex</li>
 		</thingCategories>
 		<uiIconScale>1.0</uiIconScale>
 		<statBases>
@@ -47,13 +47,13 @@
 				<li>Arms</li>
 				<li>Legs</li>
 			</bodyPartGroups>
-			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/MilkCum_NanoSuit/LatexBodySuit</wornGraphicPath>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoSuit/LatexBodySuit</wornGraphicPath>
 			<layers>
 				<li>OnSkin</li>
 			</layers>
 			<tags>
 				<li>IndustrialBasic</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 				<li>LL_LivingLatex</li>
 				<li>LL_Standard</li>
 				<li>LL_Catsuit</li>
@@ -73,12 +73,12 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit">
+			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
+			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit">
 				<visualMode>ActiveOpaque</visualMode>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_NanoBodysuit" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+			<li Class="BodyFluid.Latex.CompProperties_NanoBodysuit" />
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<blocksBreastsWhenLocked>true</blocksBreastsWhenLocked>
 				<blocksPenisWhenLocked>true</blocksPenisWhenLocked>
 				<blocksVaginaWhenLocked>true</blocksVaginaWhenLocked>
@@ -86,14 +86,14 @@
 				<blocksUrethraWhenLocked>true</blocksUrethraWhenLocked>
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_PortableBreastPump">
+			<li Class="BodyFluid.Lactation.CompProperties_PortableBreastPump">
 				<unitsPerHour>0.4</unitsPerHour>
 				<minFullness>0.05</minFullness>
 				<letdownMult>1.15</letdownMult>
 				<inflammationPulse>-0.005</inflammationPulse>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_PortableCumPump" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_PortableVaginaPump" />
+			<li Class="BodyFluid.Lactation.CompProperties_PortableCumPump" />
+			<li Class="BodyFluid.Lactation.CompProperties_PortableVaginaPump" />
 		</comps>
 	</ThingDef>
 
@@ -106,8 +106,8 @@
 		<tickerType>Rare</tickerType>
 		<techLevel>Industrial</techLevel>
 		<graphicData>
-			<texPath>Things/Pawn/Humanlike/Apparel/MilkCum_NanoHarness/Harness_Female_Human_0_south</texPath>
-			<graphicClass>MilkCum.Milk.Helpers.Graphic_ActiveLatexSingle</graphicClass>
+			<texPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoHarness/Harness_Female_Human_0_south</texPath>
+			<graphicClass>BodyFluid.Latex.Graphic_ActiveLatexSingle</graphicClass>
 		</graphicData>
 		<generateCommonality>0</generateCommonality>
 		<generateAllowChance>0</generateAllowChance>
@@ -116,7 +116,7 @@
 			<li>BasicClothing</li>
 		</tradeTags>
 		<thingCategories>
-			<li>MilkCum_ActiveLatex</li>
+			<li>BodyFluid_ActiveLatex</li>
 		</thingCategories>
 		<uiIconScale>1.0</uiIconScale>
 		<statBases>
@@ -135,14 +135,14 @@
 				<li>Arms</li>
 				<li>Legs</li>
 			</bodyPartGroups>
-			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/MilkCum_NanoHarness/Harness</wornGraphicPath>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoHarness/Harness</wornGraphicPath>
 			<layers>
 				<li>Middle</li>
 			</layers>
 			<tags>
 				<li>IndustrialBasic</li>
 				<li>SizedApparel_ShowPrivateCrotch</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 				<li>LL_LivingLatex</li>
 				<li>LL_Standard</li>
 				<li>LL_Harness</li>
@@ -162,12 +162,12 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit">
+			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
+			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit">
 				<visualMode>ActiveOpaque</visualMode>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_NanoBodysuit" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+			<li Class="BodyFluid.Latex.CompProperties_NanoBodysuit" />
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<blocksBreastsWhenLocked>true</blocksBreastsWhenLocked>
 				<blocksPenisWhenLocked>true</blocksPenisWhenLocked>
 				<blocksVaginaWhenLocked>true</blocksVaginaWhenLocked>
@@ -175,14 +175,14 @@
 				<blocksUrethraWhenLocked>true</blocksUrethraWhenLocked>
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_PortableBreastPump">
+			<li Class="BodyFluid.Lactation.CompProperties_PortableBreastPump">
 				<unitsPerHour>0.4</unitsPerHour>
 				<minFullness>0.05</minFullness>
 				<letdownMult>1.15</letdownMult>
 				<inflammationPulse>-0.005</inflammationPulse>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_PortableCumPump" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_PortableVaginaPump" />
+			<li Class="BodyFluid.Lactation.CompProperties_PortableCumPump" />
+			<li Class="BodyFluid.Lactation.CompProperties_PortableVaginaPump" />
 		</comps>
 	</ThingDef>
 
@@ -195,8 +195,8 @@
 		<tickerType>Rare</tickerType>
 		<techLevel>Industrial</techLevel>
 		<graphicData>
-			<texPath>Things/Pawn/Humanlike/Apparel/MilkCum_NanoHoodCat/LatexHoodCat_south</texPath>
-			<graphicClass>MilkCum.Milk.Helpers.Graphic_ActiveLatexSingle</graphicClass>
+			<texPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoHoodCat/LatexHoodCat_south</texPath>
+			<graphicClass>BodyFluid.Latex.Graphic_ActiveLatexSingle</graphicClass>
 		</graphicData>
 		<generateCommonality>0</generateCommonality>
 		<generateAllowChance>0</generateAllowChance>
@@ -205,7 +205,7 @@
 			<li>BasicClothing</li>
 		</tradeTags>
 		<thingCategories>
-			<li>MilkCum_ActiveLatex</li>
+			<li>BodyFluid_ActiveLatex</li>
 		</thingCategories>
 		<uiIconScale>1.4</uiIconScale>
 		<statBases>
@@ -225,13 +225,13 @@
 			<bodyPartGroups>
 				<li>FullHead</li>
 			</bodyPartGroups>
-			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/MilkCum_NanoHoodCat/LatexHoodCat</wornGraphicPath>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoHoodCat/LatexHoodCat</wornGraphicPath>
 			<layers>
 				<li>Overhead</li>
 			</layers>
 			<tags>
 				<li>IndustrialBasic</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 				<li>LL_LivingLatex</li>
 				<li>LL_Standard</li>
 				<li>LL_Mask</li>
@@ -251,11 +251,11 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit">
+			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
+			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit">
 				<visualMode>ActiveOpaque</visualMode>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 				<blocksOralWhenLocked>true</blocksOralWhenLocked>
 			</li>
@@ -271,8 +271,8 @@
 		<tickerType>Rare</tickerType>
 		<techLevel>Industrial</techLevel>
 		<graphicData>
-			<texPath>Things/Pawn/Humanlike/Apparel/MilkCum_NanoSuit/LatexBodySuit_Female_Human_0_south</texPath>
-			<graphicClass>MilkCum.Milk.Helpers.Graphic_TransparentLatexSingle</graphicClass>
+			<texPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoSuit/LatexBodySuit_Female_Human_0_south</texPath>
+			<graphicClass>BodyFluid.Latex.Graphic_TransparentLatexSingle</graphicClass>
 			<shaderType>Transparent</shaderType>
 		</graphicData>
 		<generateCommonality>0</generateCommonality>
@@ -282,7 +282,7 @@
 			<li>BasicClothing</li>
 		</tradeTags>
 		<thingCategories>
-			<li>MilkCum_ActiveLatex</li>
+			<li>BodyFluid_ActiveLatex</li>
 		</thingCategories>
 		<uiIconScale>1.0</uiIconScale>
 		<statBases>
@@ -306,13 +306,13 @@
 				<li>Arms</li>
 				<li>Legs</li>
 			</bodyPartGroups>
-			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/MilkCum_NanoSuit/LatexBodySuit</wornGraphicPath>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoSuit/LatexBodySuit</wornGraphicPath>
 			<layers>
 				<li>OnSkin</li>
 			</layers>
 			<tags>
 				<li>IndustrialBasic</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 				<li>LL_LivingLatex</li>
 				<li>LL_Transparent</li>
 				<li>LL_Catsuit</li>
@@ -332,12 +332,12 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit">
+			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
+			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit">
 				<visualMode>ActiveTransparent</visualMode>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_NanoBodysuit" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+			<li Class="BodyFluid.Latex.CompProperties_NanoBodysuit" />
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<blocksBreastsWhenLocked>true</blocksBreastsWhenLocked>
 				<blocksPenisWhenLocked>true</blocksPenisWhenLocked>
 				<blocksVaginaWhenLocked>true</blocksVaginaWhenLocked>
@@ -345,14 +345,14 @@
 				<blocksUrethraWhenLocked>true</blocksUrethraWhenLocked>
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_PortableBreastPump">
+			<li Class="BodyFluid.Lactation.CompProperties_PortableBreastPump">
 				<unitsPerHour>0.4</unitsPerHour>
 				<minFullness>0.05</minFullness>
 				<letdownMult>1.15</letdownMult>
 				<inflammationPulse>-0.005</inflammationPulse>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_PortableCumPump" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_PortableVaginaPump" />
+			<li Class="BodyFluid.Lactation.CompProperties_PortableCumPump" />
+			<li Class="BodyFluid.Lactation.CompProperties_PortableVaginaPump" />
 		</comps>
 	</ThingDef>
 
@@ -365,8 +365,8 @@
 		<tickerType>Rare</tickerType>
 		<techLevel>Industrial</techLevel>
 		<graphicData>
-			<texPath>Things/Pawn/Humanlike/Apparel/MilkCum_NanoHarness/Harness_Female_Human_0_south</texPath>
-			<graphicClass>MilkCum.Milk.Helpers.Graphic_TransparentLatexSingle</graphicClass>
+			<texPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoHarness/Harness_Female_Human_0_south</texPath>
+			<graphicClass>BodyFluid.Latex.Graphic_TransparentLatexSingle</graphicClass>
 			<shaderType>Transparent</shaderType>
 		</graphicData>
 		<generateCommonality>0</generateCommonality>
@@ -376,7 +376,7 @@
 			<li>BasicClothing</li>
 		</tradeTags>
 		<thingCategories>
-			<li>MilkCum_ActiveLatex</li>
+			<li>BodyFluid_ActiveLatex</li>
 		</thingCategories>
 		<uiIconScale>1.0</uiIconScale>
 		<statBases>
@@ -395,14 +395,14 @@
 				<li>Arms</li>
 				<li>Legs</li>
 			</bodyPartGroups>
-			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/MilkCum_NanoHarness/Harness</wornGraphicPath>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoHarness/Harness</wornGraphicPath>
 			<layers>
 				<li>Middle</li>
 			</layers>
 			<tags>
 				<li>IndustrialBasic</li>
 				<li>SizedApparel_ShowPrivateCrotch</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 				<li>LL_LivingLatex</li>
 				<li>LL_Transparent</li>
 				<li>LL_Harness</li>
@@ -422,12 +422,12 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit">
+			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
+			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit">
 				<visualMode>ActiveTransparent</visualMode>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_NanoBodysuit" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+			<li Class="BodyFluid.Latex.CompProperties_NanoBodysuit" />
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<blocksBreastsWhenLocked>true</blocksBreastsWhenLocked>
 				<blocksPenisWhenLocked>true</blocksPenisWhenLocked>
 				<blocksVaginaWhenLocked>true</blocksVaginaWhenLocked>
@@ -435,14 +435,14 @@
 				<blocksUrethraWhenLocked>true</blocksUrethraWhenLocked>
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_PortableBreastPump">
+			<li Class="BodyFluid.Lactation.CompProperties_PortableBreastPump">
 				<unitsPerHour>0.4</unitsPerHour>
 				<minFullness>0.05</minFullness>
 				<letdownMult>1.15</letdownMult>
 				<inflammationPulse>-0.005</inflammationPulse>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_PortableCumPump" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_PortableVaginaPump" />
+			<li Class="BodyFluid.Lactation.CompProperties_PortableCumPump" />
+			<li Class="BodyFluid.Lactation.CompProperties_PortableVaginaPump" />
 		</comps>
 	</ThingDef>
 
@@ -455,8 +455,8 @@
 		<tickerType>Rare</tickerType>
 		<techLevel>Industrial</techLevel>
 		<graphicData>
-			<texPath>Things/Pawn/Humanlike/Apparel/MilkCum_NanoHoodCat/LatexHoodCat_south</texPath>
-			<graphicClass>MilkCum.Milk.Helpers.Graphic_TransparentLatexSingle</graphicClass>
+			<texPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoHoodCat/LatexHoodCat_south</texPath>
+			<graphicClass>BodyFluid.Latex.Graphic_TransparentLatexSingle</graphicClass>
 			<shaderType>Transparent</shaderType>
 		</graphicData>
 		<generateCommonality>0</generateCommonality>
@@ -466,7 +466,7 @@
 			<li>BasicClothing</li>
 		</tradeTags>
 		<thingCategories>
-			<li>MilkCum_ActiveLatex</li>
+			<li>BodyFluid_ActiveLatex</li>
 		</thingCategories>
 		<uiIconScale>1.4</uiIconScale>
 		<statBases>
@@ -486,13 +486,13 @@
 			<bodyPartGroups>
 				<li>FullHead</li>
 			</bodyPartGroups>
-			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/MilkCum_NanoHoodCat/LatexHoodCat</wornGraphicPath>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoHoodCat/LatexHoodCat</wornGraphicPath>
 			<layers>
 				<li>Overhead</li>
 			</layers>
 			<tags>
 				<li>IndustrialBasic</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 				<li>LL_LivingLatex</li>
 				<li>LL_Transparent</li>
 				<li>LL_Mask</li>
@@ -512,11 +512,11 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit">
+			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
+			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit">
 				<visualMode>ActiveTransparent</visualMode>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 				<blocksOralWhenLocked>true</blocksOralWhenLocked>
 			</li>

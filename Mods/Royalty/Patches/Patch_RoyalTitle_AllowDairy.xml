@@ -4,9 +4,9 @@
 	<Operation Class="PatchOperationAdd">
 		<xpath>Defs/RoyalTitleDef/foodRequirement/allowedDefs</xpath>
 		<value>
-			<li>MilkCum_HumanMilkCheese</li>
-			<li>MilkCum_HumanMilkYogurt</li>
-			<li>MilkCum_HumanMilk</li>
+			<li>BodyFluid_HumanMilkCheese</li>
+			<li>BodyFluid_HumanMilkYogurt</li>
+			<li>BodyFluid_HumanMilk</li>
 		</value>
 	</Operation>
 </Patch>

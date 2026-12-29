@@ -12,7 +12,7 @@
 
 | 符号 | 含义 | 存档 |
 |------|------|------|
-| **U** | 回乳储备天数。规律有效排空时保持；停止排空后下降，到 0 断奶 | 是（`MilkCum.WeaningReserveDays`） |
+| **U** | 回乳储备天数。规律有效排空时保持；停止排空后下降，到 0 断奶 | 是（`BodyFluid.WeaningReserveDays`） |
 | **最近有效排空** | 上次有效排空的 tick | 是 |
 | **Severity** | Lactating 严重度，决定产量 | 是（原版 hediff） |
 | **S** | 吸吮刺激度 0~1。参与喷乳和显示，不减慢扣天数 | 是 |
@@ -42,11 +42,11 @@
 ### 服药、分娩与旁路
 
 - 普通催乳素基准日 `baselineMilkDurationDays` 默认 `7`。这是没有有效排空时回乳储备能撑多久，不是规律排空时的寿命上限。
-- 有 `toleranceChemical` 时：`ΔU = 药基准日 × (rawSeverity / 0.5) × E_tol(t_before) × 种族药物倍率`，再乘剂量份数。没有该字段时不乘 `E_tol`。药参见 `MilkCumLactatingDrugExtension`（基准日、吸收延迟倍率/跳过、兴奋门槛、诱发/负担标记）；缺扩展回退设置与代码默认。
+- 有 `toleranceChemical` 时：`ΔU = 药基准日 × (rawSeverity / 0.5) × E_tol(t_before) × 种族药物倍率`，再乘剂量份数。没有该字段时不乘 `E_tol`。药参见 `BodyFluidLactatingDrugExtension`（基准日、吸收延迟倍率/跳过、兴奋门槛、诱发/负担标记）；缺扩展回退设置与代码默认。
 - Severity 增量用 XML severity × 份数，不用耐受削过的值，再钳到 `3.0`。U 独立累加，不受 Severity 上限限制。
 - `TryMergeWith` 只合并 Severity，不加 U，并保留小数。U 只在生效结算处加一次。补药后 U 与 Severity 不低于补药前。
 - 吸收延迟队列按剂保存是否豁免耐受。同 tick 到期的各剂分别计算 ΔU 后再相加。
-- `MilkCum_Lucilactin` 的 Lactating GiveHediff 不带 `toleranceChemical`。Joy 上的该字段保留。它不再制造永久泌乳。
+- `BodyFluid_Lucilactin` 的 Lactating GiveHediff 不带 `toleranceChemical`。Joy 上的该字段保留。它不再制造永久泌乳。
 - 分娩写入或叠加 `birthInducedMilkDurationDays`，不乘药物 `E_tol`。落地 Severity 至少 `0.5`。
 - 性爱促泌只增加少量 U：`rjwSexLactationBoostDeltaS / 0.5 × 1` 天，再乘种族药物倍率。基准是 1 天，不用 `baselineMilkDurationDays`。
 - 永久基因或动物常开时，U 不下降，也不因 U 归零结束。Severity 低于 `0.5` 时抬到 `0.5`，已高于 `0.5` 的不压回。永久基因不再写成 `0.9999`。
@@ -80,7 +80,7 @@ stateDiagram-v2
 | **L** | 已弃用。旧模型把 L 当作唯一状态量，L ≤ 0 时泌乳结束。现行断奶只看 U，见〇节 |
 | **E_tol(t)** | 统一耐受系数 = max(1 − 耐受 t, 0.05)。实现可选用指数：E_tol = [max(1−t, 0.05)]^exponent（toleranceFlowImpactExponent）；设置 allowToleranceAffectMilk 关闭时恒为 1。 |
 | **D(L, E, S)** | 已弃用的旧日衰减。现行 U 下降见〇节。`stasisAccel=clamp((undrainedDays−0.5)·0.5, 0, 1.5)` 仍用于加快 U 下降 |
-| **双池** | 左乳/右乳多对独立池，总满度=所有乳池之和。**结构**：GetBreastPoolEntries 按「每个 hediff = 一对乳房」生成条目：每个 RJW 乳房 hediff 产生 key_L、key_R 两条，同一对共享 PairIndex。**容量**：每个 hediff 的容量 = 该 hediff Severity×容量系数×容量基因倍率，**同时计入左池与右池**（开启 `enableBreastAsymmetry` 且开启 `rjwBreastSizeEnabled` 时左右按种子拆分，左权重∈[0.85,1.15]、右=2−左，总仍≈2×；`loadID < 0` 时用 `StableSeed`；关尺寸时保持每对 0.5+0.5）；未开不对称时左池总容量 = 右池总容量 = 所有 hediff 容量之和，总容量 = 2×该和（与 maxFullness 同源）。人形泌乳时健康页挂非 SexPart 侧状态 `MilkCum_BreastSide*`；乳腺炎罚流按 `mastitisInflamedSides`。**流速**：按 `breastFlowSizeMode`（默认 SoftSqrt：Def×partFluid×√；Full：完整 Comp.FM、不乘 √）；每个 hediff 的流速分量**同时计入左、右**。关 `rjwBreastSizeEnabled` 时每对固定容量 0.5、流速×1。**进水**：每 60 tick 按对分组，每对用 LactationPoolState.TickGrowth 进水；**压力 P、喷乳反射 R、状态 Conditions 均按「该乳该侧」**：P_侧 = 该侧满度/该侧撑大容量，R 按 sideKey 存于 letdownReflexByKey，Conditions：有 `mastitisInflamedSides` 时只罚命中侧，否则回退 GetMilkFlowMultiplierFromConditions(该对 Part)。**撑大按对**：仅当该对两侧都达基础容量后，该对才允许向 1.2× 撑大。**挤奶/吸奶**：与吸奶共用 DrainForConsume，按对总满度从高到低、每对选较满一侧（相同时先左）扣量，**扣量后仅对被扣的池侧**调用 OnGatheredLetdownByKeys(drainedKeys) 提升该侧 R。**无乳房 hediff 时不建池**（关尺寸仍建池，见 要点.md）。 |
+| **双池** | 左乳/右乳多对独立池，总满度=所有乳池之和。**结构**：GetBreastPoolEntries 按「每个 hediff = 一对乳房」生成条目：每个 RJW 乳房 hediff 产生 key_L、key_R 两条，同一对共享 PairIndex。**容量**：每个 hediff 的容量 = 该 hediff Severity×容量系数×容量基因倍率，**同时计入左池与右池**（开启 `enableBreastAsymmetry` 且开启 `rjwBreastSizeEnabled` 时左右按种子拆分，左权重∈[0.85,1.15]、右=2−左，总仍≈2×；`loadID < 0` 时用 `StableSeed`；关尺寸时保持每对 0.5+0.5）；未开不对称时左池总容量 = 右池总容量 = 所有 hediff 容量之和，总容量 = 2×该和（与 maxFullness 同源）。人形泌乳时健康页挂非 SexPart 侧状态 `BodyFluid_BreastSide*`；乳腺炎罚流按 `mastitisInflamedSides`。**流速**：按 `breastFlowSizeMode`（默认 SoftSqrt：Def×partFluid×√；Full：完整 Comp.FM、不乘 √）；每个 hediff 的流速分量**同时计入左、右**。关 `rjwBreastSizeEnabled` 时每对固定容量 0.5、流速×1。**进水**：每 60 tick 按对分组，每对用 LactationPoolState.TickGrowth 进水；**压力 P、喷乳反射 R、状态 Conditions 均按「该乳该侧」**：P_侧 = 该侧满度/该侧撑大容量，R 按 sideKey 存于 letdownReflexByKey，Conditions：有 `mastitisInflamedSides` 时只罚命中侧，否则回退 GetMilkFlowMultiplierFromConditions(该对 Part)。**撑大按对**：仅当该对两侧都达基础容量后，该对才允许向 1.2× 撑大。**挤奶/吸奶**：与吸奶共用 DrainForConsume，按对总满度从高到低、每对选较满一侧（相同时先左）扣量，**扣量后仅对被扣的池侧**调用 OnGatheredLetdownByKeys(drainedKeys) 提升该侧 R。**无乳房 hediff 时不建池**（关尺寸仍建池，见 要点.md）。 |
 | **吸收延迟** | 服药后延迟 tick = 基准 2500 × Lerp(1.5→0.5, BodyResourceGrowthSpeed 钳 0.25～2 上归一)，到点后才挂 Lactating 并进水（ADR-002） |
 | **L 结束阈值** | 已弃用。现行在 U 降到 0 且不是永久旁路时结束泌乳，见〇节 |
 | **变量与公式** | R（喷乳反射）、P（压力比例）、I（炎症）、D_eff、PressureFactor、H(L) 等定义与公式见**第十二节**。 |
@@ -259,7 +259,7 @@ flowchart TB
     Doers --> Postfix[Harmony Postfix: 移除刚加的 Lactating]
     Postfix --> TBefore[算 t_before, rawSeverity]
     TBefore --> Branch{有 World?}
-    Branch -->|是| Queue[入队 WorldComponent，挂 MilkCum_AbsorptionDelay]
+    Branch -->|是| Queue[入队 WorldComponent，挂 BodyFluid_AbsorptionDelay]
     Branch -->|否| Immediate[立即 Δs=raw×E_tol×种族倍率, 加 Lactating, AddFromDrug, 心情]
     Queue --> Tick[到点: 移除延迟 Hediff]
     Tick --> Apply[ApplyDelayedLactating: Δs=raw×E_tol×种族倍率, AddFromDrug, 心情]
@@ -273,9 +273,9 @@ flowchart TB
 
 | 时机 | 行为 |
 |------|------|
-| 药物生效时（延迟到点 / 立即） | ApplyProlactinMoodEffects：仅 marksDrugInduced 发 MilkCum_Prolactin_Joy；兴奋门槛对照合并后 Lactating.Severity（补药）或到点后 parent.Severity（延迟），≥药扩展门槛则挂 High |
-| 挤奶时 | 若药物诱发泌乳且存在 MilkCum_Prolactin_Joy，给生产者 TryGainMemory(MilkCum_Prolactin_Joy) |
-| 每 60 tick | ApplyDrugInducedLactationEffects：药物泌乳时挂 MilkCum_DrugLactationBurden；MilkCum_LactatingGain 仅设置开启时挂 |
+| 药物生效时（延迟到点 / 立即） | ApplyProlactinMoodEffects：仅 marksDrugInduced 发 BodyFluid_Prolactin_Joy；兴奋门槛对照合并后 Lactating.Severity（补药）或到点后 parent.Severity（延迟），≥药扩展门槛则挂 High |
+| 挤奶时 | 若药物诱发泌乳且存在 BodyFluid_Prolactin_Joy，给生产者 TryGainMemory(BodyFluid_Prolactin_Joy) |
+| 每 60 tick | ApplyDrugInducedLactationEffects：药物泌乳时挂 BodyFluid_DrugLactationBurden；BodyFluid_LactatingGain 仅设置开启时挂 |
 | 长期药物泌乳心情 | `drugLactationAccumulatedTicks`：药物诱发时每 tick +1；非药物或泌乳结束清零。**不**用 hediff.ageTicks（补药合并会重置）。≥900000（约 15 日）→ ThoughtWorker_LongTermDrugLactation |
 | 久未挤奶心情 | Fullness/maxFullness ≥ 0.3 且距上次挤奶 ≥2 日；须有乳池条目，且 AllowEngorgedHediff 容量占比达到一半 |
 | 满池心情 | Fullness ≥ 0.95×maxFullness；须有乳池条目，且 AllowEngorgedHediff 容量占比达到一半 |
@@ -324,8 +324,8 @@ flowchart TB
 | **泌乳额外营养系数（能耗消耗系数）** | 设置 `lactationExtraNutritionBasis`，滑块 0～300，150=1:1 | **只乘扣粮、不乘灌速**。三路：① `AddedNutritionPerDay`（Postfix：`base×basis`；双满/`basis≤0`/停产→0）经 Need_Food 常驻；② `TickIndependentCharge`：`foodCost=actualGain×basis`；③ `SettleNutritionFromProduction`：池产量×PerPoolUnit×basis。`pendingAddedNutritionCredit` 先冲 Charge 再冲 Settle，只扣净额。常驻营养当日有效值为 0 时保留已预扣额度，等后续产奶结算冲抵；`ClearPools` 清空该额度。该额度随当前键入档。机械体无 pending，能量全额扣池账。 | **全局扣粮倍率**。150=1:1；0=不扣但仍可灌 Charge/池；300=扣两倍。悬停三行（常驻/Charge净/池净）合计=真实掉饿。 |
 | **池↔奶↔营养** | `MilkNutrition.PerPoolUnit` | Gathered：大乳只扣整瓶；产瓶 `gatherCarryover` 累计取整（无 RoundRandom）；吸奶：扣池 nutrition/PerPoolUnit，返回 drained×PerPoolUnit | UI 预计件数 = 当前总满度（不乘 milkAmount）；milkAmount 仅为单次可排上限。1 瓶人奶 ≈ 0.85 营养；分装原版牛奶 1→17。 |
 | **泌乳胃扩容** | `LactationFoodMaxBonus` | `Need_Food.MaxLevel` += clamp(maxFullness×PerPoolUnit, 0, 5)；饥饿线锚 0.40、极度饥饿锚 0.15（防倒挂）；连吃最多 4 份且仅正餐（非药、一次 1 份、营养≥0.45） | 不含撑大 1.2×；只随基础容量+组织适应刷新。悬停显示「泌乳胃容量」。 |
-| ~~产量属性乘数（MilkAmount / MilkCum_Milk_Amount_Factor）~~ | **已删除**。原为种族 milkAmount × Stat 倍率 | — | 产出已 1 池单位→1 份奶；仅保留种族 milkAmount 作为每次挤奶可排池单位上限（ResourceAmount），不再有 Stat 乘数。 |
-| ~~哺乳期效率属性乘数（MilkGrowthMultiplier / MilkCum_Lactating_Efficiency_Factor）~~ | **已删除**。原仅用于悬停「倍率」显示 | — | 池子流速已用 BodyResourceGrowthSpeed + Conditions/Genes，无需单独效率 Stat。 |
+| ~~产量属性乘数（MilkAmount / BodyFluid_Milk_Amount_Factor）~~ | **已删除**。原为种族 milkAmount × Stat 倍率 | — | 产出已 1 池单位→1 份奶；仅保留种族 milkAmount 作为每次挤奶可排池单位上限（ResourceAmount），不再有 Stat 乘数。 |
+| ~~哺乳期效率属性乘数（MilkGrowthMultiplier / BodyFluid_Lactating_Efficiency_Factor）~~ | **已删除**。原仅用于悬停「倍率」显示 | — | 池子流速已用 BodyResourceGrowthSpeed + Conditions/Genes，无需单独效率 Stat。 |
 
 ---
 
@@ -371,7 +371,7 @@ flowchart TB
   流速 × R，R 有下限 **letdownReflexMin**（默认 0.25），避免无刺激时产奶归零。  
 - **事件触发**  
   挤奶/吸奶：DrainForConsume 记录 **drainedKeys**（本次被扣量的池侧），**仅对这些 sideKey** 调用 AddLetdownReflexStimulus(sideKey)，**R_侧 ← R_侧 + ΔR**，Clamp 至 1。建议 ΔR = 0.3～0.6。未受刺激的侧 R 不变。
-- **促排药** `MilkCum_OxytocinSpray` → `MilkCum_OxytocinLetdown`：不涨耐受、不开奶；持有期间 ΔR ×1.65。仪式 `MilkCum_RitualLetdownBoost` ×1.5。
+- **促排药** `BodyFluid_OxytocinSpray` → `BodyFluid_OxytocinLetdown`：不涨耐受、不开奶；持有期间 ΔR ×1.65。仪式 `BodyFluid_RitualLetdownBoost` ×1.5。
 - **停药退奶联动**（**仍泌乳**时触发）：① 增产 `Cumpilation_ActiveMammaries` 消退。断奶后不开窗。**分娩清诱导标志不触发**（`AcknowledgeDrugInducedClearedWithoutWithdrawal`）。效果：`AddCapacityAdaptation(适应上限×0.35)`（默认约 +7% 基础容量，受硬顶钳制）；各侧 R×0.45；淤积 +0.6；炎症脉冲 0.08；约 1 日窗内 ΔR×0.55、抽吸效率 0.85、排空门槛 0.50（否则再淤积）、MTB×0.65、满池堵塞压力×1.35；偏满可进护理。
 
 ### 12.5 压力层（Pressure Model）
@@ -379,7 +379,7 @@ flowchart TB
 - **软抑制**（替代当前满池硬停；**仅写实预设 / enablePressureFactor**）  
   代码实现为带下限 Logistic：  
   **f(P) = f_min + (1−f_min) / (1 + exp(k·(P − Pc)))**  
-  **现行默认（MilkCumSettings）**：**Pc = 0.85**，**k = 6**，**f_min = 0.02**（曲线较缓，满池约保留 2% 流速）。  
+  **现行默认（BodyFluidSettings）**：**Pc = 0.85**，**k = 6**，**f_min = 0.02**（曲线较缓，满池约保留 2% 流速）。  
   简单预设关闭压力：撑满后硬停（倍率 0）。  
 - **压力因子下限**  
   **pressureFactorMin**（默认 **0.02**）：满池时不低于此值，撑大与溢出仍可发生。若想要更「陡降 + 满池仍明显微产」，可调 Pc≈0.9、k≈25～40、f_min≈0.05～0.15。  
@@ -420,13 +420,13 @@ flowchart TB
 - 挤奶/吸奶时：**仅对被扣量的池侧提高 R_侧**（OnGatheredLetdownByKeys(drainedKeys) → AddLetdownReflexStimulus(sideKey)）；**降低 P_侧**（Drain 减该侧池）；**抬 S**（0.35）。有效排空刷新维持，不抬 Severity。便携泵开着 Rare 抬 S（0.06）且抽到奶时 `MarkGatheredNow`。
 - **挤奶台强度**（`Building_Milking.intensityMode`）：标准 / 温和 / 强力。温和：速度×0.75、产量×0.9、I 脉冲 −0.02、喷乳×1.35；强力：速度×1.25、产量×1.1、I 脉冲 +0.05、喷乳×0.75。Gather 后写炎症脉冲与喷乳倍率；**自挤机格**会话偏置组织适应 θ（强力更抑）；他人近台贴身手挤仍走手挤 θ。
 - **Gathered 按侧出货**：总件数仍按产量公式取整，再按各侧扣量比例分摊（最大余额法）；**每侧独立盖章**（病对只压该侧堆）。与便携泵按侧分瓶同口径。
-- **哺乳垫** `MilkCum_NursingPad`：`OnSkin`+Torso，可与 `BeltsOnSkinBondage` 文胸/泵叠穿。
+- **哺乳垫** `BodyFluid_NursingPad`：`OnSkin`+Torso，可与 `BeltsOnSkinBondage` 文胸/泵叠穿。
 - **便携吸奶泵**（`BeltsOnSkinBondage`+Torso；与乳饰/泵互斥；原版 OnSkin 衬衫与 Middle/Shell 外套可盖；密封=带锁泵关）：
-  - **无锁** `MilkCum_PortableBreastPump`：穿戴者**自管**开/关，**无权限门**；可自穿脱。
-  - **带锁** `MilkCum_LockedPortableBreastPump`：Hololock 不可自脱；**开关**只认配对 Holokey（名单管意愿，不管锁）。
+  - **无锁** `BodyFluid_PortableBreastPump`：穿戴者**自管**开/关，**无权限门**；可自穿脱。
+  - **带锁** `BodyFluid_LockedPortableBreastPump`：Hololock 不可自脱；**开关**只认配对 Holokey（名单管意愿，不管锁）。
   - **开着**：RareTick 持续抽；`DrainForConsume` 按侧记账 → **各侧独立缓冲**，满 1 出该侧一瓶并按该侧品质盖章（侧内跨 tick 仍取最差样；病对侧压劣质）。**空吸**促泌（×1.25）；饥饿停产不抬 S，抽奶抬 0.06 / 空吸 0.03；抽到奶时刷 `lastGatheredTick`（不刷工单残量窗）。Gentle；不走 `Gathered`。
   - **嘴吸/亲喂/乳腺护理不并行**：Job 开始时 `TryStopPumpForAccess` 关泵（无锁任何人可关；带锁开着须 Holokey）。关后若带锁则密封，再走临时开锁。人类 `CanMomBreastfeedBabyNow` 预检密封与「能否关泵」。
-  - **关着**（无锁/带锁均）：奶留在罩内；**不走** `HandleOverflow` 对外喷衣、湿衣、落地污物；`NearMilkOverflow` 不按「没戴罩」报对外溢出；罩/缓冲满靠现有 `MilkCum_BreastsEngorged`；开泵仍 `DrainDualStore` 装瓶并清空罩内缓冲；带锁关仍挡他人吸挤（`IsBreastChastityLocked`）。
+  - **关着**（无锁/带锁均）：奶留在罩内；**不走** `HandleOverflow` 对外喷衣、湿衣、落地污物；`NearMilkOverflow` 不按「没戴罩」报对外溢出；罩/缓冲满靠现有 `BodyFluid_BreastsEngorged`；开泵仍 `DrainDualStore` 装瓶并清空罩内缓冲；带锁关仍挡他人吸挤（`IsBreastChastityLocked`）。
   - **无锁关着**：只停本泵抽取 → 涨奶链（其它吸/手/机通道仍可）。
   - **带锁关着**：**胸部全局密封**（`IsBreastChastityLocked` / `CanAccessBreasts`）——拦一切吸/挤/护理，直至持钥开泵或 Job 内临时开锁；闷渗/失控渗漏不再对外喷污（罩内胀痛）。
   - **不与罩叠穿**（同贴肤层互斥）；罩与泵二选一。
@@ -434,7 +434,7 @@ flowchart TB
 
 - **耐受动态**：dE/dt = μ·L − ν·E；mod 维护有效耐受 E，用于流速/衰减的 E_tol。代码默认关，写实预设开；**enableToleranceDynamic**；μ、ν 为 **toleranceDynamicMu/Nu**（每游戏日）。  
 - **组织适应**：长期高 P 时 dF_max/dt = θ·max(P−0.85, 0) − ω·(1−P)；适应量摊入各侧进水/撑大容量。代码默认关；写实/`SetFourLayerEnabled(true)` 一并开；**enableTissueAdaptation**。外部乘子（`TissueAdaptationExternalMods`）：Boobitis θ×2.5；束胸类服装 θ×0.25、ω×2；机/手挤短时 θ 偏置。**不写** FluidMultiplier。  
-- **MilkQuality**：MilkQuality = f(Hunger, I)；影响乳腺炎阈值、悬停、挤奶盖章（`CompShowProducer.milkQuality`）、食用心情（劣 &lt;0.5 / 优 ≥0.85 / 极优 ≥0.95）、配方产物取原料最低质量；病对抽奶压到 ≤0.35；人形婴儿（`IsBabyForNursing`，约 0～2 岁）禁劣质（`CanConsumeMilkProduct` + `FoodUtility.WillEat`，含瓶喂）；亲喂用 `lastSuckleMilkQuality` 与挤奶同口径；**保育瓶喂**（Baby/Child）`FoodOptimality` 按盖章质量加权；`MilkCum_PasteurizeHumanMilk` 产物质量至少 0.55；管网出液盖中性 0.65。代码默认关；写实/`SetFourLayerEnabled(true)` 一并开；**enableMilkQuality**。乳腺炎挂最满乳对 Part，新挂时 `mastitisInflamedSides` 只绑该侧；Conditions 优先按侧；Drain 健康对优先。病侧压质只看本次乳池实扣侧（`DrainForConsume` 写入，含直接扣池）；Charge 分摊到各侧的 key 不参与。只扣 Charge 时实扣侧为空。
+- **MilkQuality**：MilkQuality = f(Hunger, I)；影响乳腺炎阈值、悬停、挤奶盖章（`CompShowProducer.milkQuality`）、食用心情（劣 &lt;0.5 / 优 ≥0.85 / 极优 ≥0.95）、配方产物取原料最低质量；病对抽奶压到 ≤0.35；人形婴儿（`IsBabyForNursing`，约 0～2 岁）禁劣质（`CanConsumeMilkProduct` + `FoodUtility.WillEat`，含瓶喂）；亲喂用 `lastSuckleMilkQuality` 与挤奶同口径；**保育瓶喂**（Baby/Child）`FoodOptimality` 按盖章质量加权；`BodyFluid_PasteurizeHumanMilk` 产物质量至少 0.55；管网出液盖中性 0.65。代码默认关；写实/`SetFourLayerEnabled(true)` 一并开；**enableMilkQuality**。乳腺炎挂最满乳对 Part，新挂时 `mastitisInflamedSides` 只绑该侧；Conditions 优先按侧；Drain 健康对优先。病侧压质只看本次乳池实扣侧（`DrainForConsume` 写入，含直接扣池）；Charge 分摊到各侧的 key 不参与。只扣 Charge 时实扣侧为空。
 
 ### 12.12 系统时间尺度分离
 
@@ -455,7 +455,7 @@ flowchart TB
 
 ### 12.14 生理与品质闭环（LactationPhysiologyHelper）
 
-- **初乳窗**：分娩入口（原版 `DoBirthSpawn` Postfix / RJW `PostBirth`）写 `lactationBirthTick`；之后 **3×60000** tick 内产出盖 `CompShowProducer.isColostrum`，质量保底 ≥ **0.85**。人形婴儿（`IsBabyForNursing`）亲喂或饮用初乳 → `MilkCum_ColostrumImmunity`（约 3 日，`ImmunityGainSpeed` ×1.10）。动物仍只给婴儿阶段。
+- **初乳窗**：分娩入口（原版 `DoBirthSpawn` Postfix / RJW `PostBirth`）写 `lactationBirthTick`；之后 **3×60000** tick 内产出盖 `CompShowProducer.isColostrum`，质量保底 ≥ **0.85**。人形婴儿（`IsBabyForNursing`）亲喂或饮用初乳 → `BodyFluid_ColostrumImmunity`（约 3 日，`ImmunityGainSpeed` ×1.10）。动物仍只给婴儿阶段。
 - **温和退奶**：按侧计算。该侧满度 ≥0.85 且（束胸 `WearingBreastBinding` 或上次挤/抽为 `Gentle`，含便携泵）连续未充分排空 → 该侧 `weaningFactor` 逐日 −0.2（约 5 日平滑退完，下限 0.05）。充分排空（`drainRatio = drained/maxFullness ≥0.35`，与泵同口径；完整亲喂会话按 1.0）只清被扣到的侧的 `undrained`/`hardEngorge`；**仅非 Gentle** 时该侧 `weaningFactor += 0.05`。硬憋约第 0.5～2 日炎症开时脉冲抬 I；硬憋路径该侧 `undrained≥1` 时亦 −0.12/日（常驻淤积退奶）。
 - **退奶恢复**：`(泵开着 || S≥0.5) && 该侧 fill&lt;0.85` → 该侧 `weaningFactor += 0.15/日`（上限 1）；涨满淤积时不回升，避免与 −0.2/−0.12 同 tick 打架。
 - **催产素**：完整亲喂结束时，`combatStress` 降低 0.06；若有 `PostpartumExhaustion`、`PostpartumExhaustionRJWMR` 或 `PostpartumExhaustionAnimalRJWMR`，剩余消失时间缩短 1500 tick，严重度降低 0.05，并保留不低于 0.001。只在剩余时间到 0 时移除。喷乳反射平均值 ≥0.6 时，应激每游戏日额外衰减 0.4。
@@ -474,26 +474,26 @@ flowchart TB
 
 | 机制 | 要点 |
 |------|------|
-| 温馨 vs 工业 | Cozy：室内+干净≥0+Beauty≥0.5+挤奶台≤1（**不**用空 exclude 查隐私；旁观者隐私由 `FindPrivateNursingSpot` 负责）；Industrial：同房 ≥2 台或脏且有台。Cozy 抬喷乳×1.1、减 I、+`MilkCum_CozyNursingAmbience`；Industrial 产量×1.08、羞耻记忆、牲畜感阈值 0.85/48000。`FindPrivateNursingSpot` 对 Cozy 格加分。 |
+| 温馨 vs 工业 | Cozy：室内+干净≥0+Beauty≥0.5+挤奶台≤1（**不**用空 exclude 查隐私；旁观者隐私由 `FindPrivateNursingSpot` 负责）；Industrial：同房 ≥2 台或脏且有台。Cozy 抬喷乳×1.1、减 I、+`BodyFluid_CozyNursingAmbience`；Industrial 产量×1.08、羞耻记忆、牲畜感阈值 0.85/48000。`FindPrivateNursingSpot` 对 Cozy 格加分。 |
 | 伴侣陪护 | `JobGiver_ComfortLactatingPartner` 只 `CanReach` 不预约伴侣；Driver 不预约、`FailOn` 不调 `CanOfferComfort`；结算在 Wait 后的独立 `Do`（不扣池）。 |
 | 伴侣协助排奶 | `JobGiver_PartnerEmptyAssist` + 右键；真爱伴侣、胀满/停药窗；Gentle 扣池留婴儿奶；社交 `PartnerEmptyAssistBond`。 |
 | 奶牛伦理 | 囚犯/奴隶完整亲喂殖民地自由婴儿 → `DairyWetNurseGuilt` + 生父母/同房殖民者 `ColonyBabyFedByDairy`；乳母阈值升档；牧场戒律豁免。 |
-| 紧急代哺 | `allowEmergencyWetNursing`；生母不可哺时关系良好泌乳者走 `MilkCum_ForcedBreastfeed`；`MilkCum_EmergencyWetNurse` 用 `TryGainSocial(..., other)`。 |
-| 妈妈茶话 | 同房 ≥2 泌乳者同时哺乳/吸奶/自挤 → `MilkCum_MomTeaChat`（地图 `lastTick` 冷却，防读档 TicksGame 回退锁死）。 |
-| 乳腺护理 | `WorkGiver_BreastCare`（Doctor）+ 自护 JobGiver；走 `AccessExecutor.PreparePortToils`（束臂/密封/关泵 + 临时开口）；减 I、轻度 Mastitis、排淤积不产出；伴侣额外 `MilkCum_BreastCarePartner`；结算在 Wait 后 `Do`。 |
+| 紧急代哺 | `allowEmergencyWetNursing`；生母不可哺时关系良好泌乳者走 `BodyFluid_ForcedBreastfeed`；`BodyFluid_EmergencyWetNurse` 用 `TryGainSocial(..., other)`。 |
+| 妈妈茶话 | 同房 ≥2 泌乳者同时哺乳/吸奶/自挤 → `BodyFluid_MomTeaChat`（地图 `lastTick` 冷却，防读档 TicksGame 回退锁死）。 |
+| 乳腺护理 | `WorkGiver_BreastCare`（Doctor）+ 自护 JobGiver；走 `AccessExecutor.PreparePortToils`（束臂/密封/关泵 + 临时开口）；减 I、轻度 Mastitis、排淤积不产出；伴侣额外 `BodyFluid_BreastCarePartner`；结算在 Wait 后 `Do`。 |
 | 认奶 | `GameComponent_MilkFlavorMemory`；熟悉/挑食记忆。 |
 | 偷喝 | `enableMilkTheft` + `JobGiver_StealMilk`；跳过伴侣/直系血亲/`allowedConsumers`；补营养；暗爽或撞见羞耻；结算在 Wait 后 `Do`。 |
-| 依恋 | 底层 `(feeder,baby)` 积分多对不归零；`MilkCum_NursingAttachment` 三档（3/8/15）**stackLimit=1** 只展示当前主依恋（积分最高的宝宝），主易主时换 Thought 对象。 |
+| 依恋 | 底层 `(feeder,baby)` 积分多对不归零；`BodyFluid_NursingAttachment` 三档（3/8/15）**stackLimit=1** 只展示当前主依恋（积分最高的宝宝），主易主时换 Thought 对象。 |
 | 哺乳伦理尴尬 | `TryMilkEthicsAwkward`：姻亲/远亲；乳母关系且被哺方已成年；**未经授权**的成人吸奶；成人直系/同胞仅在**未勾**吸奶/吃制品名单时尴尬（勾了即知情同意）。豁免：牧场戒律、伴侣、未成年↔生父母养育。 |
-| 主题崩溃 | `MilkCum_UncontrolledVent`：水位&lt;25% 自愈；**胸部锁** → 不强派 Milk，原地罩内闷胀渗漏（少量泄压+污渍+`MilkCum_LockedBraVentMuffled`）；否则机挤或角落排空。`MilkCum_RefuseMilking` ~30000 tick：**只拒他人三类**——手挤、机挤、主动吸奶（`WorkGiver_MilkCumMilk` + `JobGiver`/`Menu` ActiveSuckle）；自挤/泵/亲喂婴儿不拦。 |
+| 主题崩溃 | `BodyFluid_UncontrolledVent`：水位&lt;25% 自愈；**胸部锁** → 不强派 Milk，原地罩内闷胀渗漏（少量泄压+污渍+`BodyFluid_LockedBraVentMuffled`）；否则机挤或角落排空。`BodyFluid_RefuseMilking` ~30000 tick：**只拒他人三类**——手挤、机挤、主动吸奶（`WorkGiver_BodyFluidMilk` + `JobGiver`/`Menu` ActiveSuckle）；自挤/泵/亲喂婴儿不拦。 |
 
 ### 12.16 羁绊与奶制品特化（Batch 3）
 
 - **哺乳伦理尴尬**：见 §12.15 `TryMilkEthicsAwkward`（含姻亲远亲 + 成年直系/同胞 + 成年乳亲 + 未授权成人吸奶）。
-- **乳母/乳兄弟姐妹**：同一 `GameComponent_MilkFlavorMemory` 记 `(wetNurse,baby)→nurseCount`（非生母完整亲喂递增）；≥10 确立乳母。同乳母确立的孩子互为乳兄/乳姐妹。社交称谓 `AppendMilkKinshipLabels`；情境社交 `MilkCum_WetNurseBond` / `MilkCum_MilkSiblingBond`。
-- **异种风味**：`CompShowProducer.flavorOrigin`（0/1/2/3）；真菌/植人/异常奶挤出或入奶酪酸奶配方时继承。Fungoid：腐败增速×0.5（挂 `CompRottable.TickInterval`，覆盖 Rare/背包/远行队）+ 食用减少量 ToxicBuildup；Phytokin：+Rest + `MilkCum_PhytokinDairyRefresh`；Alien：市价×1.15 + `MilkCum_AlienDairyEerie`（牧场戒律免负面）。
+- **乳母/乳兄弟姐妹**：同一 `GameComponent_MilkFlavorMemory` 记 `(wetNurse,baby)→nurseCount`（非生母完整亲喂递增）；≥10 确立乳母。同乳母确立的孩子互为乳兄/乳姐妹。社交称谓 `AppendMilkKinshipLabels`；情境社交 `BodyFluid_WetNurseBond` / `BodyFluid_MilkSiblingBond`。
+- **异种风味**：`CompShowProducer.flavorOrigin`（0/1/2/3）；真菌/植人/异常奶挤出或入奶酪酸奶配方时继承。Fungoid：腐败增速×0.5（挂 `CompRottable.TickInterval`，覆盖 Rare/背包/远行队）+ 食用减少量 ToxicBuildup；Phytokin：+Rest + `BodyFluid_PhytokinDairyRefresh`；Alien：市价×1.15 + `BodyFluid_AlienDairyEerie`（牧场戒律免负面）。
 - **配方盖章**：`GenRecipe.MakeRecipeProducts` Postfix 直接遍历本轮产物盖产主/种族/初乳/风味/质量（巴氏保底 0.55）；勿在 `Notify_IterationCompleted` 扫格（产物尚未落地，会漏盖或覆写旧件）。
-- **冻存母乳**：`MilkCum_FrozenBreastMilk`（`daysToRotStart=60`）；`MilkCum_PackFrozenBreastMilk` 可接受人奶/异种奶（Fungoid/Phytokin/Alien），仅优质及以上（质量开时，选料 `Bill.IsFixedOrAllowedIngredient` + `RecipeProductProducerPatch` 的 MakeRecipeProducts Prefix 退料）；`MilkCum_ThawFrozenBreastMilk` 还原人奶并继承盖章。袋可直接饮用/瓶喂，走 `NotifyMilkConsumed` / 初乳免疫。无产主异种奶加工靠 `FlavorFromDef` 早扫。无盖章不与不同 `craftedAtTick` 堆叠。
+- **冻存母乳**：`BodyFluid_FrozenBreastMilk`（`daysToRotStart=60`）；`BodyFluid_PackFrozenBreastMilk` 可接受人奶/异种奶（Fungoid/Phytokin/Alien），仅优质及以上（质量开时，选料 `Bill.IsFixedOrAllowedIngredient` + `RecipeProductProducerPatch` 的 MakeRecipeProducts Prefix 退料）；`BodyFluid_ThawFrozenBreastMilk` 还原人奶并继承盖章。袋可直接饮用/瓶喂，走 `NotifyMilkConsumed` / 初乳免疫。无产主异种奶加工靠 `FlavorFromDef` 早扫。无盖章不与不同 `craftedAtTick` 堆叠。
 - **会话静态字典**：`EmTransientCache.PruneIfDue`（`GameComponent_MilkFlavorMemory` 每 ~2500 tick）修剪房间氛围/代哺冷却、偷喝冷却、拘束临时开锁与泄漏冷却、`LactatingStateCache`；按记录 tick 年龄与回退清理，不入档。
 
 ### 12.17 RJW 拘束 / Hololock 胸部与生殖器锁具（Batch 4）
@@ -517,13 +517,13 @@ flowchart TB
 |------|------|
 | 贞操封精 | `WearingGenitalChastity`（含**带锁吸精泵关**；认临时开锁）。统一入口 **`AccessPolicy` + `AccessExecutor`**（`Vagina` / `Penis` 端口）：密封钥→关吸精泵→临时开口。默认禁泄精/漏精；漏精仅 Severity≥0.95 临界渗；脱下排出部分 Cumflation + 污渍。`Comp_SealCum.CanStartDeflateJob` 查未封堵 + `AccessPolicy.Evaluate` 的 `Vagina` 端口 |
 | 便携吸精泵 | 共用 `Comp_PortableGenitalPumpBase`：开着从器官**库存**（上限=`FluidAmount`×1，1 日自然补满，高潮清零）抽取装瓶，取空或无阴茎时显示空吸；**Oscillation 开启时**抽精每游戏时释放 0.15 `Cumpilation_BlueBalls` 严重度（`OnPumpingTick`）；BlueBalls/Drained 的产能倍率已由 RJW `partFluidMultiplier` 体现，不再二次乘；无锁自管；带锁开关在体液权限弹窗走 `AccessExecutor.TryDispatchPartControl`；带锁仅 `blocks_penis`（关=`IsLockedGenitalPumpSealed`）；泄精 `PreparePortToils` / 手术 `TryBeginPortSession` 会先关泵。Def 仅 `Integrations/RJW`；**BeltsOnSkinBondage**+Genitals/Legs；其它层贞操件 `IsOtherGenitalChastityBlocking` 兜底 |
-| 便携吸阴泵 | 共用 `Comp_PortableGenitalPumpBase`：开着抽阴道 `GirlCum` 库存装 `MilkCum_GirlCum`，并按泵速同步扣 **Cumflation** 装精液瓶（`HediffComp_SourceStorage` 流体）；无锁自管；带锁仅 `blocks_vagina`（关=`IsLockedGenitalPumpSealed`）；`AccessExecutor` 关泵/临时开口一并覆盖。同层互斥吸精泵；贴图 `PortableVaginaPump` + `ApparelBodyParts/MilkCum_*VaginaPump`（仅 `Vagina_*`）。SAR 见 `Base_*` 会拆掉原版 worn 节点；泵不是 `bondage_gear_def`，须让 SAR `CanDrawNow` 放行便携泵，否则身上空白。`Vagina_*` 用身上泵图居中，不能只留小白点。 |
+| 便携吸阴泵 | 共用 `Comp_PortableGenitalPumpBase`：开着抽阴道 `GirlCum` 库存装 `BodyFluid_GirlCum`，并按泵速同步扣 **Cumflation** 装精液瓶（`HediffComp_SourceStorage` 流体）；无锁自管；带锁仅 `blocks_vagina`（关=`IsLockedGenitalPumpSealed`）；`AccessExecutor` 关泵/临时开口一并覆盖。同层互斥吸精泵；贴图 `PortableVaginaPump` + `ApparelBodyParts/BodyFluid_*VaginaPump`（仅 `Vagina_*`）。SAR 见 `Base_*` 会拆掉原版 worn 节点；泵不是 `bondage_gear_def`，须让 SAR `CanDrawNow` 放行便携泵，否则身上空白。`Vagina_*` 用身上泵图居中，不能只留小白点。 |
 | 束臂 | `hands_blocked` → `AllowSelfHand=false`（他人/机挤/便携泵仍可） |
 | 胸部密封 | 带锁吸奶泵关着 → `IsBreastChastityLocked`。统一入口 **`AccessGate.CanReachBreasts` + `AccessExecutor.PreparePortToils`**：名单→束臂→密封/钥→关泵；Job 临时开口；指定窗灰勾看持钥。带锁开关在体液权限弹窗走 `AccessExecutor.TryDispatchPartControl`。闷渗 / 涨奶 Thought 仍认密封。`DrainForConsume` 兜底；持钥 Wait~100t；`P≥0.85` θ×1.4 |
 | 带锁吸奶泵 | Hololock + 泵 Comp；`BeltsOnSkinBondage` 与乳饰/泵互斥（不顶 OnSkin 衬衫）；`ForcesLivestockThought`；**开关**=仅 Holokey（选中持钥者或穿戴者，不扫全图）；**开**=强制抽/空吸；**关**=上表胸部密封（≠无锁泵关） |
 | 指定窗锁具 | 单行灰勾保留白名单；表头全选/清空对无钥匙行跳过；悬停拼「无钥匙」+「白名单保留」 |
-| 钥匙专属 | 伴侣/`MilkCum_ExclusiveNursingBond` + 胸部临时开锁 → `MilkCum_KeyholderExclusiveRelief`；**仅**当前 Job 为 `Milk`/`MilkCum_ActiveSuckle` 且不在对应意愿名单时跳过安抚（护理/亲喂/精侧开锁照发）。强吸结算（ActiveSuckle）只发 `MilkCum_ForcedMilking`，不发正面哺乳/文化加分。憋胀 `MilkCum_LockedEngorgedRestless`；公共渗漏 `MilkCum_LockedLeakPublicShame`（`ExemptsLivestockShame` 豁免） |
-| 持钥能力 | **胸部**：配对钥 → 接触/开关；Job 内临时开锁。**持钥强行**：有胸部锁具门禁且持钥时，右键强制挤/吸可跳过意愿名单；囚犯/奴隶挤奶 AI 亦可自动强挤；自由殖民者不自动。不在名单则产主 `MilkCum_ForcedMilking`。**精液**：配对钥 → 泄精/手术临时开锁与泵开关。罩与泵不同时穿（贴肤互斥）；各自 stamp。 |
+| 钥匙专属 | 伴侣/`BodyFluid_ExclusiveNursingBond` + 胸部临时开锁 → `BodyFluid_KeyholderExclusiveRelief`；**仅**当前 Job 为 `Milk`/`BodyFluid_ActiveSuckle` 且不在对应意愿名单时跳过安抚（护理/亲喂/精侧开锁照发）。强吸结算（ActiveSuckle）只发 `BodyFluid_ForcedMilking`，不发正面哺乳/文化加分。憋胀 `BodyFluid_LockedEngorgedRestless`；公共渗漏 `BodyFluid_LockedLeakPublicShame`（`ExemptsLivestockShame` 豁免） |
+| 持钥能力 | **胸部**：配对钥 → 接触/开关；Job 内临时开锁。**持钥强行**：有胸部锁具门禁且持钥时，右键强制挤/吸可跳过意愿名单；囚犯/奴隶挤奶 AI 亦可自动强挤；自由殖民者不自动。不在名单则产主 `BodyFluid_ForcedMilking`。**精液**：配对钥 → 泄精/手术临时开锁与泵开关。罩与泵不同时穿（贴肤互斥）；各自 stamp。 |
 
 ---
 

@@ -64,7 +64,7 @@
 		<useIngredients>true</useIngredients>
 		<ingredients>
 			<li>
-				<thing>MilkCum_HumanMilk</thing>
+				<thing>BodyFluid_HumanMilk</thing>
 				<countNeeded>5</countNeeded>
 			</li>
 		</ingredients>
@@ -88,10 +88,10 @@
 		<autoExtract>false</autoExtract>
 	</PipeSystem.ProcessDef>
 	<!-- <ItemProcessor.CombinationDef MayRequire="vanillaexpanded.vcooke,oskarpotocki.vfe.mechanoid">
-		<defName>VFMilkCum_IndustrialCheesePress_HumanMilkCheese</defName>
-		<building>VFMilkCum_IndustrialCheesePress</building>
+		<defName>VFBodyFluid_IndustrialCheesePress_HumanMilkCheese</defName>
+		<building>VFBodyFluid_IndustrialCheesePress</building>
 		<items>
-			<li>MilkCum_HumanMilk</li>
+			<li>BodyFluid_HumanMilk</li>
 		</items>
 		<amount>
 			<li>50</li>

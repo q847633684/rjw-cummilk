@@ -8,7 +8,7 @@
 			<xpath>Defs/BodyDef[defName="Human" or corePart[def="Torso" and parts/li[def="Waist"] and parts/li[def="Pelvis"]]]/corePart/parts/li[def="Chest" and parts]/parts</xpath>
 			<value>
 				<li>
-					<def>MilkCum_LeftBreast</def>
+					<def>BodyFluid_LeftBreast</def>
 					<coverage>0.10</coverage>
 					<height>Top</height>
 					<depth>Outside</depth>
@@ -18,7 +18,7 @@
 					</groups>
 					<parts>
 						<li>
-							<def>MilkCum_LeftNipple</def>
+							<def>BodyFluid_LeftNipple</def>
 							<coverage>0.08</coverage>
 							<height>Top</height>
 							<depth>Outside</depth>
@@ -30,7 +30,7 @@
 					</parts>
 				</li>
 				<li>
-					<def>MilkCum_RightBreast</def>
+					<def>BodyFluid_RightBreast</def>
 					<coverage>0.10</coverage>
 					<height>Top</height>
 					<depth>Outside</depth>
@@ -40,7 +40,7 @@
 					</groups>
 					<parts>
 						<li>
-							<def>MilkCum_RightNipple</def>
+							<def>BodyFluid_RightNipple</def>
 							<coverage>0.08</coverage>
 							<height>Top</height>
 							<depth>Outside</depth>
@@ -62,7 +62,7 @@
 			<value>
 				<parts>
 					<li>
-						<def>MilkCum_LeftBreast</def>
+						<def>BodyFluid_LeftBreast</def>
 						<coverage>0.10</coverage>
 						<height>Top</height>
 						<depth>Outside</depth>
@@ -72,7 +72,7 @@
 						</groups>
 						<parts>
 							<li>
-								<def>MilkCum_LeftNipple</def>
+								<def>BodyFluid_LeftNipple</def>
 								<coverage>0.08</coverage>
 								<height>Top</height>
 								<depth>Outside</depth>
@@ -84,7 +84,7 @@
 						</parts>
 					</li>
 					<li>
-						<def>MilkCum_RightBreast</def>
+						<def>BodyFluid_RightBreast</def>
 						<coverage>0.10</coverage>
 						<height>Top</height>
 						<depth>Outside</depth>
@@ -94,7 +94,7 @@
 						</groups>
 						<parts>
 							<li>
-								<def>MilkCum_RightNipple</def>
+								<def>BodyFluid_RightNipple</def>
 								<coverage>0.08</coverage>
 								<height>Top</height>
 								<depth>Outside</depth>

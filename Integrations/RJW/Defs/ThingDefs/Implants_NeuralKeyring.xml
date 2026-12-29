@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<HediffDef ParentName="ImplantHediffBase">
-		<defName>MilkCum_NeuralKeyring</defName>
+		<defName>BodyFluid_NeuralKeyring</defName>
 		<label>neural keyring</label>
 		<labelNoun>a neural keyring</labelNoun>
 		<description>Holographic keys surgically implanted directly into the brain. Brain keys grant everyday control (pump toggles, nanosuit form shifts, temporary access) but cannot be exported or used to unlock/unequip gear directly. Removing the last key clears this implant automatically.</description>
 		<comps>
-			<li Class="MilkCum.RJW.HediffCompProperties_NeuralKeyring" />
+			<li Class="BodyFluid.RJW.HediffCompProperties_NeuralKeyring" />
 		</comps>
 	</HediffDef>
 
 	<HediffDef>
-		<defName>MilkCum_NeuralKeyRejection</defName>
+		<defName>BodyFluid_NeuralKeyRejection</defName>
 		<label>neural key rejection</label>
 		<labelNoun>neural key rejection stasis</labelNoun>
 		<description>Severe holographic rejection triggered by implanting a key stamped to a different producer. The brain has entered permanent metabolic stasis with near-zero consciousness and drastically slowed hunger. Only awakening surgery can reverse it.</description>
@@ -36,7 +36,7 @@
 	</HediffDef>
 
 	<HediffDef>
-		<defName>MilkCum_NeuralUnbindShock</defName>
+		<defName>BodyFluid_NeuralUnbindShock</defName>
 		<label>neural unbind shock</label>
 		<labelNoun>neural unbind shock</labelNoun>
 		<description>Acute cognitive trauma suffered by the keyholder during co-op neural unbinding surgery. Recovers over roughly a day.</description>
@@ -69,7 +69,7 @@
 	</HediffDef>
 
 	<HediffDef>
-		<defName>MilkCum_LatexStripTrauma</defName>
+		<defName>BodyFluid_LatexStripTrauma</defName>
 		<label>hololock strip trauma</label>
 		<labelNoun>hololock strip trauma</labelNoun>
 		<description>Tissue bruising and surface irritation from stripping a hololocked garment during co-op neural unbinding surgery. Recovers over roughly a day and a half.</description>

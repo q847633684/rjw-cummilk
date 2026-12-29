@@ -25,5 +25,5 @@
 
 ## 药品 / 泌乳 Def 联动
 
-- 药品 Def 字段（`CompProperties_Drug`、`MilkCumLactatingDrugExtension`、`outcomeDoers`）详见 `docs/reference/drugs.md` 与 `docs/reference/vanilla-rjw-owned.md`。
+- 药品 Def 字段（`CompProperties_Drug`、`BodyFluidLactatingDrugExtension`、`outcomeDoers`）详见 `docs/reference/drugs.md` 与 `docs/reference/vanilla-rjw-owned.md`。
 - 权限与部位终版口径详见 `docs/reference/permissions-and-anatomy.md`。

@@ -1,6 +1,6 @@
 <LanguageData>
-    <MilkCum_Pipe>管道</MilkCum_Pipe>
-    <MilkCum_Tap>龍頭</MilkCum_Tap>
-    <MilkCum_Hidden>隱藏</MilkCum_Hidden>
-    <MilkCum_Valve>閥門</MilkCum_Valve>
+    <BodyFluid_Pipe>管道</BodyFluid_Pipe>
+    <BodyFluid_Tap>龍頭</BodyFluid_Tap>
+    <BodyFluid_Hidden>隱藏</BodyFluid_Hidden>
+    <BodyFluid_Valve>閥門</BodyFluid_Valve>
 </LanguageData>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
-	<!-- Insert MilkCum columns before RemainingSpace on RJW's pawn tables.
+	<!-- Insert BodyFluid columns before RemainingSpace on RJW's pawn tables.
 	     Colonists/Property final order: VerticalLine, Fullness, Restrictions, Dev. Animals: VerticalLine, Fullness, Dev (no per-animal permissions column). -->
 	<Operation Class="PatchOperationSequence">
 		<success>Always</success>

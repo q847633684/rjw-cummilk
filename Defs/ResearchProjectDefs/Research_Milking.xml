@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<ResearchTabDef>
-		<defName>MilkCum_ResearchTab</defName>
-		<label>MilkCum</label>
+		<defName>BodyFluid_ResearchTab</defName>
+		<label>Body Fluids</label>
 	</ResearchTabDef>
 
 	<!-- 统一总入口。 -->
 	<ResearchProjectDef>
-		<defName>MilkCum_Research_BasicMilking</defName>
+		<defName>BodyFluid_Research_BasicMilking</defName>
 		<label>basic milking and fluid collection</label>
 		<description>Manual milking, basic dairy hygiene, and simple fluid collection. Unlocks the hand milking pump, nursing pads, mastitis salve, human milk products, semen cooking, and the basic cum bucket.</description>
 		<baseCost>300</baseCost>
 		<techLevel>Neolithic</techLevel>
-		<tab>MilkCum_ResearchTab</tab>
+		<tab>BodyFluid_ResearchTab</tab>
 		<researchViewX>0</researchViewX>
 		<researchViewY>5</researchViewY>
 		<tags>
@@ -21,14 +21,14 @@
 	</ResearchProjectDef>
 
 	<ResearchProjectDef>
-		<defName>MilkCum_Research_BasicFluidDrugs</defName>
+		<defName>BodyFluid_Research_BasicFluidDrugs</defName>
 		<label>basic fluid drugs</label>
 		<description>Simple drugs made from body fluids. Unlocks lubricant gel, intimate scent oil, oxytocin spray, semen booster, and galactagogues at a drug lab.</description>
 		<baseCost>500</baseCost>
 		<techLevel>Industrial</techLevel>
-		<tab>MilkCum_ResearchTab</tab>
+		<tab>BodyFluid_ResearchTab</tab>
 		<prerequisites>
-			<li>MilkCum_Research_BasicMilking</li>
+			<li>BodyFluid_Research_BasicMilking</li>
 			<li>DrugProduction</li>
 		</prerequisites>
 		<researchViewX>1</researchViewX>
@@ -36,14 +36,14 @@
 	</ResearchProjectDef>
 
 	<ResearchProjectDef>
-		<defName>MilkCum_Research_AdvancedLactation</defName>
+		<defName>BodyFluid_Research_AdvancedLactation</defName>
 		<label>advanced lactation drugs</label>
 		<description>Stronger lactation induction. Unlocks prolactin and lucilactin.</description>
 		<baseCost>900</baseCost>
 		<techLevel>Industrial</techLevel>
-		<tab>MilkCum_ResearchTab</tab>
+		<tab>BodyFluid_ResearchTab</tab>
 		<prerequisites>
-			<li>MilkCum_Research_BasicFluidDrugs</li>
+			<li>BodyFluid_Research_BasicFluidDrugs</li>
 			<li>MedicineProduction</li>
 		</prerequisites>
 		<researchViewX>2</researchViewX>
@@ -51,14 +51,14 @@
 	</ResearchProjectDef>
 
 	<ResearchProjectDef>
-		<defName>MilkCum_Research_ReproductiveMedicine</defName>
+		<defName>BodyFluid_Research_ReproductiveMedicine</defName>
 		<label>reproductive medicine</label>
 		<description>Clinical reproductive care. Unlocks donor insemination syringes and surgery, and clinical treatment of mastitis.</description>
 		<baseCost>800</baseCost>
 		<techLevel>Industrial</techLevel>
-		<tab>MilkCum_ResearchTab</tab>
+		<tab>BodyFluid_ResearchTab</tab>
 		<prerequisites>
-			<li>MilkCum_Research_BasicMilking</li>
+			<li>BodyFluid_Research_BasicMilking</li>
 			<li>MedicineProduction</li>
 		</prerequisites>
 		<researchViewX>1</researchViewX>
@@ -66,14 +66,14 @@
 	</ResearchProjectDef>
 
 	<ResearchProjectDef>
-		<defName>MilkCum_Research_BasicPiercing</defName>
+		<defName>BodyFluid_Research_BasicPiercing</defName>
 		<label>basic piercing</label>
 		<description>Simple piercing work. Unlocks piercing surgeries, studs, rings, wooden nipple pins, and basic nipple rings.</description>
 		<baseCost>500</baseCost>
 		<techLevel>Medieval</techLevel>
-		<tab>MilkCum_ResearchTab</tab>
+		<tab>BodyFluid_ResearchTab</tab>
 		<prerequisites>
-			<li>MilkCum_Research_BasicMilking</li>
+			<li>BodyFluid_Research_BasicMilking</li>
 			<li>Smithing</li>
 		</prerequisites>
 		<researchViewX>1</researchViewX>
@@ -81,14 +81,14 @@
 	</ResearchProjectDef>
 
 	<ResearchProjectDef>
-		<defName>MilkCum_Research_AdvancedPiercing</defName>
+		<defName>BodyFluid_Research_AdvancedPiercing</defName>
 		<label>advanced piercing</label>
 		<description>Decorative and linked piercing jewelry. Unlocks body chains, dangles, bells, weights, plugs, leash rings, wands, corset lacing, and heavy nipple rings.</description>
 		<baseCost>900</baseCost>
 		<techLevel>Industrial</techLevel>
-		<tab>MilkCum_ResearchTab</tab>
+		<tab>BodyFluid_ResearchTab</tab>
 		<prerequisites>
-			<li>MilkCum_Research_BasicPiercing</li>
+			<li>BodyFluid_Research_BasicPiercing</li>
 			<li>Machining</li>
 		</prerequisites>
 		<researchViewX>2</researchViewX>
@@ -96,14 +96,14 @@
 	</ResearchProjectDef>
 
 	<ResearchProjectDef>
-		<defName>MilkCum_Research_NonPiercingGear</defName>
+		<defName>BodyFluid_Research_NonPiercingGear</defName>
 		<label>non-piercing gear</label>
 		<description>Gear that does not need a piercing. Unlocks nipple stickers, intimate tape, nipple clamps, and non-powered plugs.</description>
 		<baseCost>350</baseCost>
 		<techLevel>Medieval</techLevel>
-		<tab>MilkCum_ResearchTab</tab>
+		<tab>BodyFluid_ResearchTab</tab>
 		<prerequisites>
-			<li>MilkCum_Research_BasicMilking</li>
+			<li>BodyFluid_Research_BasicMilking</li>
 			<li>Smithing</li>
 		</prerequisites>
 		<researchViewX>1</researchViewX>
@@ -111,14 +111,14 @@
 	</ResearchProjectDef>
 
 	<ResearchProjectDef>
-		<defName>MilkCum_Research_IntimateApparel</defName>
+		<defName>BodyFluid_Research_IntimateApparel</defName>
 		<label>intimate apparel</label>
 		<description>Simple and complex intimate clothing. Unlocks dresses, tops, skirts, and panties.</description>
 		<baseCost>400</baseCost>
 		<techLevel>Medieval</techLevel>
-		<tab>MilkCum_ResearchTab</tab>
+		<tab>BodyFluid_ResearchTab</tab>
 		<prerequisites>
-			<li>MilkCum_Research_NonPiercingGear</li>
+			<li>BodyFluid_Research_NonPiercingGear</li>
 			<li>ComplexClothing</li>
 		</prerequisites>
 		<researchViewX>2</researchViewX>
@@ -126,28 +126,28 @@
 	</ResearchProjectDef>
 
 	<ResearchProjectDef>
-		<defName>MilkCum_Research_BasicBondage</defName>
+		<defName>BodyFluid_Research_BasicBondage</defName>
 		<label>basic bondage</label>
 		<description>Single-def bondage gear ready for dynamic locking. Unlocks crafting armbinders, legbinders, blindfolds, gags, chastity belts, and chastity cages.</description>
 		<baseCost>400</baseCost>
 		<techLevel>Medieval</techLevel>
-		<tab>MilkCum_ResearchTab</tab>
+		<tab>BodyFluid_ResearchTab</tab>
 		<prerequisites>
-			<li>MilkCum_Research_IntimateApparel</li>
+			<li>BodyFluid_Research_IntimateApparel</li>
 		</prerequisites>
 		<researchViewX>3</researchViewX>
 		<researchViewY>2.75</researchViewY>
 	</ResearchProjectDef>
 
 	<ResearchProjectDef>
-		<defName>MilkCum_Research_AdvancedBondage</defName>
+		<defName>BodyFluid_Research_AdvancedBondage</defName>
 		<label>lockable bondage</label>
 		<description>Hololock restraint systems and linked restraints. Unlocks fitting hololocks onto lockable bondage gear and portable pumps, chain harnesses, and nipple wrist cuffs.</description>
 		<baseCost>800</baseCost>
 		<techLevel>Industrial</techLevel>
-		<tab>MilkCum_ResearchTab</tab>
+		<tab>BodyFluid_ResearchTab</tab>
 		<prerequisites>
-			<li>MilkCum_Research_BasicBondage</li>
+			<li>BodyFluid_Research_BasicBondage</li>
 			<li>Machining</li>
 		</prerequisites>
 		<researchViewX>4</researchViewX>
@@ -155,15 +155,15 @@
 	</ResearchProjectDef>
 
 	<ResearchProjectDef>
-		<defName>MilkCum_Research_ElectricToys</defName>
+		<defName>BodyFluid_Research_ElectricToys</defName>
 		<label>electric toys</label>
 		<description>Powered stimulation gear. Unlocks nipple vibrators and vaginal or anal vibrators.</description>
 		<baseCost>700</baseCost>
 		<techLevel>Industrial</techLevel>
-		<tab>MilkCum_ResearchTab</tab>
+		<tab>BodyFluid_ResearchTab</tab>
 		<prerequisites>
-			<li>MilkCum_Research_IntimateApparel</li>
-			<li>MilkCum_Research_AdvancedLactation</li>
+			<li>BodyFluid_Research_IntimateApparel</li>
+			<li>BodyFluid_Research_AdvancedLactation</li>
 			<li>Electricity</li>
 			<li>Machining</li>
 		</prerequisites>
@@ -172,15 +172,15 @@
 	</ResearchProjectDef>
 
 	<ResearchProjectDef>
-		<defName>MilkCum_Research_BasicFuckMachines</defName>
+		<defName>BodyFluid_Research_BasicFuckMachines</defName>
 		<label>basic mount stimulators</label>
 		<description>Manual mount stimulators. Unlocks the wooden mount, drain stool, and saddle mount.</description>
 		<baseCost>450</baseCost>
 		<techLevel>Industrial</techLevel>
-		<tab>MilkCum_ResearchTab</tab>
+		<tab>BodyFluid_ResearchTab</tab>
 		<prerequisites>
-			<li>MilkCum_Research_IntimateApparel</li>
-			<li>MilkCum_Research_BasicFluidDrugs</li>
+			<li>BodyFluid_Research_IntimateApparel</li>
+			<li>BodyFluid_Research_BasicFluidDrugs</li>
 			<li>ComplexFurniture</li>
 		</prerequisites>
 		<researchViewX>3</researchViewX>
@@ -188,16 +188,16 @@
 	</ResearchProjectDef>
 
 	<ResearchProjectDef>
-		<defName>MilkCum_Research_ElectricFuckMachines</defName>
+		<defName>BodyFluid_Research_ElectricFuckMachines</defName>
 		<label>powered mount stimulators</label>
 		<description>Powered mount stimulators. Unlocks the automatic mount chair.</description>
 		<baseCost>850</baseCost>
 		<techLevel>Industrial</techLevel>
-		<tab>MilkCum_ResearchTab</tab>
+		<tab>BodyFluid_ResearchTab</tab>
 		<prerequisites>
-			<li>MilkCum_Research_BasicFuckMachines</li>
-			<li>MilkCum_Research_ElectricToys</li>
-			<li>MilkCum_Research_AdvancedLactation</li>
+			<li>BodyFluid_Research_BasicFuckMachines</li>
+			<li>BodyFluid_Research_ElectricToys</li>
+			<li>BodyFluid_Research_AdvancedLactation</li>
 			<li>MicroelectronicsBasics</li>
 		</prerequisites>
 		<researchViewX>4</researchViewX>
@@ -205,16 +205,16 @@
 	</ResearchProjectDef>
 
 	<ResearchProjectDef>
-		<defName>MilkCum_Research_WearablePumps</defName>
+		<defName>BodyFluid_Research_WearablePumps</defName>
 		<label>wearable pumps</label>
 		<description>Wearable collection pumps. Unlocks portable breast, vagina, and cum pumps.</description>
 		<baseCost>650</baseCost>
 		<techLevel>Industrial</techLevel>
-		<tab>MilkCum_ResearchTab</tab>
+		<tab>BodyFluid_ResearchTab</tab>
 		<prerequisites>
-			<li>MilkCum_Research_IntimateApparel</li>
-			<li>MilkCum_Research_ElectricFuckMachines</li>
-			<li>MilkCum_Research_AdvancedLactation</li>
+			<li>BodyFluid_Research_IntimateApparel</li>
+			<li>BodyFluid_Research_ElectricFuckMachines</li>
+			<li>BodyFluid_Research_AdvancedLactation</li>
 			<li>MicroelectronicsBasics</li>
 		</prerequisites>
 		<researchViewX>5</researchViewX>
@@ -222,56 +222,56 @@
 	</ResearchProjectDef>
 
 	<ResearchProjectDef>
-		<defName>MilkCum_Research_BedsidePumpStation</defName>
+		<defName>BodyFluid_Research_BedsidePumpStation</defName>
 		<label>bedside pump station</label>
 		<description>A bedside station that collects output from wearable pumps.</description>
 		<baseCost>800</baseCost>
 		<techLevel>Industrial</techLevel>
-		<tab>MilkCum_ResearchTab</tab>
+		<tab>BodyFluid_ResearchTab</tab>
 		<prerequisites>
-			<li>MilkCum_Research_WearablePumps</li>
+			<li>BodyFluid_Research_WearablePumps</li>
 		</prerequisites>
 		<researchViewX>6</researchViewX>
 		<researchViewY>4.25</researchViewY>
 	</ResearchProjectDef>
 
 	<ResearchProjectDef>
-		<defName>MilkCum_Research_ElectricMilking</defName>
+		<defName>BodyFluid_Research_ElectricMilking</defName>
 		<label>electric milking</label>
 		<description>Powered humanlike milking and advanced fluid collection. Unlocks the electric milking pump and the advanced cum bucket.</description>
 		<baseCost>750</baseCost>
 		<techLevel>Industrial</techLevel>
-		<tab>MilkCum_ResearchTab</tab>
+		<tab>BodyFluid_ResearchTab</tab>
 		<prerequisites>
-			<li>MilkCum_Research_ElectricFuckMachines</li>
+			<li>BodyFluid_Research_ElectricFuckMachines</li>
 		</prerequisites>
 		<researchViewX>5</researchViewX>
 		<researchViewY>5.75</researchViewY>
 	</ResearchProjectDef>
 
 	<ResearchProjectDef>
-		<defName>MilkCum_Research_MilkPipelines</defName>
+		<defName>BodyFluid_Research_MilkPipelines</defName>
 		<label>animal milk pipelines</label>
 		<description>Animal milking stations and pipe networks for automatic animal milk transfer. Pipe buildings require Vanilla Expanded Framework.</description>
 		<baseCost>1000</baseCost>
 		<techLevel>Industrial</techLevel>
-		<tab>MilkCum_ResearchTab</tab>
+		<tab>BodyFluid_ResearchTab</tab>
 		<prerequisites>
-			<li>MilkCum_Research_ElectricMilking</li>
+			<li>BodyFluid_Research_ElectricMilking</li>
 		</prerequisites>
 		<researchViewX>6</researchViewX>
 		<researchViewY>5.75</researchViewY>
 	</ResearchProjectDef>
 
 	<ResearchProjectDef>
-		<defName>MilkCum_Research_LatexTailoring</defName>
+		<defName>BodyFluid_Research_LatexTailoring</defName>
 		<label>latex tailoring</label>
 		<description>Process harvested latex into tailored garments and communal care furniture. Unlocks standard latex clothing, standalone catsuits/robes/harnesses/hoods, active latex nursing beds, the liquid latex pool, and the latex hot tub.</description>
 		<baseCost>600</baseCost>
 		<techLevel>Industrial</techLevel>
-		<tab>MilkCum_ResearchTab</tab>
+		<tab>BodyFluid_ResearchTab</tab>
 		<prerequisites>
-			<li>MilkCum_Research_IntimateApparel</li>
+			<li>BodyFluid_Research_IntimateApparel</li>
 			<li>Machining</li>
 		</prerequisites>
 		<researchViewX>3</researchViewX>
@@ -279,15 +279,15 @@
 	</ResearchProjectDef>
 
 	<ResearchProjectDef>
-		<defName>MilkCum_Research_ActiveLatex</defName>
+		<defName>BodyFluid_Research_ActiveLatex</defName>
 		<label>active latex engineering</label>
 		<description>Stabilize donor-stamped body fluids into concentrated active latex essence. Unlocks active latex synthesis, Route 1A upgrades, standard latex vacuum suits, the active latex immersion tube, and the universal fluid feeding machine.</description>
 		<baseCost>1000</baseCost>
 		<techLevel>Industrial</techLevel>
-		<tab>MilkCum_ResearchTab</tab>
+		<tab>BodyFluid_ResearchTab</tab>
 		<prerequisites>
-			<li>MilkCum_Research_LatexTailoring</li>
-			<li>MilkCum_Research_BasicFluidDrugs</li>
+			<li>BodyFluid_Research_LatexTailoring</li>
+			<li>BodyFluid_Research_BasicFluidDrugs</li>
 			<li>MicroelectronicsBasics</li>
 		</prerequisites>
 		<researchViewX>4</researchViewX>
@@ -295,29 +295,29 @@
 	</ResearchProjectDef>
 
 	<ResearchProjectDef>
-		<defName>MilkCum_Research_LatexFacilities</defName>
+		<defName>BodyFluid_Research_LatexFacilities</defName>
 		<label>latex sensory and showcase pods</label>
 		<description>Combine active latex interfaces with neural restraint engineering. Unlocks the active latex recreation pod and active latex display pod.</description>
 		<baseCost>900</baseCost>
 		<techLevel>Industrial</techLevel>
-		<tab>MilkCum_ResearchTab</tab>
+		<tab>BodyFluid_ResearchTab</tab>
 		<prerequisites>
-			<li>MilkCum_Research_ActiveLatex</li>
-			<li>MilkCum_Research_AdvancedBondage</li>
+			<li>BodyFluid_Research_ActiveLatex</li>
+			<li>BodyFluid_Research_AdvancedBondage</li>
 		</prerequisites>
 		<researchViewX>5</researchViewX>
 		<researchViewY>1.00</researchViewY>
 	</ResearchProjectDef>
 
 	<ResearchProjectDef>
-		<defName>MilkCum_Research_TransparentLatex</defName>
+		<defName>BodyFluid_Research_TransparentLatex</defName>
 		<label>optical transparent active latex</label>
 		<description>Weave hyperweave into active latex membranes for superior durability and clarity. Unlocks Route 1B transparent active latex upgrades and armored latex vacuum suits and helmets.</description>
 		<baseCost>1200</baseCost>
 		<techLevel>Spacer</techLevel>
-		<tab>MilkCum_ResearchTab</tab>
+		<tab>BodyFluid_ResearchTab</tab>
 		<prerequisites>
-			<li>MilkCum_Research_ActiveLatex</li>
+			<li>BodyFluid_Research_ActiveLatex</li>
 			<li>Fabrication</li>
 		</prerequisites>
 		<researchViewX>5</researchViewX>
@@ -325,14 +325,14 @@
 	</ResearchProjectDef>
 
 	<ResearchProjectDef>
-		<defName>MilkCum_Research_ActiveExosuits</defName>
+		<defName>BodyFluid_Research_ActiveExosuits</defName>
 		<label>active latex heavy exosuits</label>
 		<description>Fuse active latex matrices with powered armor cores. Unlocks the active cyber heavy exosuit and helmet, the active pet heavy exosuit, and the carbon armor suit.</description>
 		<baseCost>1800</baseCost>
 		<techLevel>Spacer</techLevel>
-		<tab>MilkCum_ResearchTab</tab>
+		<tab>BodyFluid_ResearchTab</tab>
 		<prerequisites>
-			<li>MilkCum_Research_TransparentLatex</li>
+			<li>BodyFluid_Research_TransparentLatex</li>
 			<li>PoweredArmor</li>
 		</prerequisites>
 		<researchViewX>6</researchViewX>
@@ -340,16 +340,16 @@
 	</ResearchProjectDef>
 
 	<ResearchProjectDef>
-		<defName>MilkCum_Research_NanoBodysuit</defName>
+		<defName>BodyFluid_Research_NanoBodysuit</defName>
 		<label>active nano bodysuit</label>
 		<description>An apex active latex nano suit assembled from all six morph pieces and portable pumps, switching smoothly between glossy obsidian and optical transparent appearances across every body and hood form.</description>
 		<baseCost>1800</baseCost>
 		<techLevel>Spacer</techLevel>
-		<tab>MilkCum_ResearchTab</tab>
+		<tab>BodyFluid_ResearchTab</tab>
 		<prerequisites>
-			<li>MilkCum_Research_WearablePumps</li>
-			<li>MilkCum_Research_AdvancedBondage</li>
-			<li>MilkCum_Research_TransparentLatex</li>
+			<li>BodyFluid_Research_WearablePumps</li>
+			<li>BodyFluid_Research_AdvancedBondage</li>
+			<li>BodyFluid_Research_TransparentLatex</li>
 		</prerequisites>
 		<researchViewX>6</researchViewX>
 		<researchViewY>3.5</researchViewY>

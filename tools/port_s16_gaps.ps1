@@ -21,11 +21,11 @@ foreach ($rel in $textureDirs) {
 }
 
 function Convert-S16Xml([string]$text) {
-    $text = $text -replace 's16_extension\.CompProperties_HediffApparel', 'MilkCum.Milk.Comps.CompProperties_HediffApparel'
-    $text = $text -replace 's16_extension\.HediffCompProperties_ResetSeverity', 'MilkCum.Milk.Comps.HediffCompProperties_ResetSeverity'
-    $text = $text -replace 's16_extension\.HediffCompProperties_ItemSpawner', 'MilkCum.Milk.Comps.HediffCompProperties_ItemSpawner'
-    $text = $text -replace 's16_extension\.HediffCompProperties_SexNeed', 'MilkCum.Milk.Comps.HediffCompProperties_SexNeed'
-    $text = $text -replace '<thingToSpawn>S16GirlCum</thingToSpawn>', '<thingToSpawn>MilkCum_GirlCum</thingToSpawn>'
+    $text = $text -replace 's16_extension\.CompProperties_HediffApparel', 'BodyFluid.Gear.CompProperties_HediffApparel'
+    $text = $text -replace 's16_extension\.HediffCompProperties_ResetSeverity', 'BodyFluid.Lactation.HediffCompProperties_ResetSeverity'
+    $text = $text -replace 's16_extension\.HediffCompProperties_ItemSpawner', 'BodyFluid.Lactation.HediffCompProperties_ItemSpawner'
+    $text = $text -replace 's16_extension\.HediffCompProperties_SexNeed', 'BodyFluid.Lactation.HediffCompProperties_SexNeed'
+    $text = $text -replace '<thingToSpawn>S16GirlCum</thingToSpawn>', '<thingToSpawn>BodyFluid_GirlCum</thingToSpawn>'
     $text = $text -replace '<li>S16_CraftingSpot</li>', @'
 <li>CraftingSpot</li>
                 <li>HandTailoringBench</li>
@@ -33,7 +33,7 @@ function Convert-S16Xml([string]$text) {
                 <li>TableMachining</li>
                 <li>ElectricSmithy</li>
 '@
-    $text = $text -replace '<li>S16_Underwear</li>', '<li>MilkCum_Underwear</li>'
+    $text = $text -replace '<li>S16_Underwear</li>', '<li>BodyFluid_Underwear</li>'
     $recipeUsersArmor = @'
 <li>FabricationBench</li>
                 <li>TableMachining</li>
@@ -73,7 +73,7 @@ foreach ($kv in $defCopies.GetEnumerator()) {
     Copy-DefFile $kv.Key $kv.Value
 }
 
-# Nipple piercing: drop duplicate jewelry (milkcum already has ring/barbell).
+# Nipple piercing: drop duplicate jewelry (bodyfluid already has ring/barbell).
 $npSrc = Join-Path $S16 'Defs\Apparel\Apparel_NipplePiercing.xml'
 $npDst = Join-Path $Dst 'Defs\Apparel\Apparel_NipplePiercing.xml'
 $np = Get-Content -LiteralPath $npSrc -Raw -Encoding UTF8

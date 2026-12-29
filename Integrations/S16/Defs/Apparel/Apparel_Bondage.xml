@@ -46,7 +46,7 @@
 	  <gender>Female</gender>
     </apparel>
 	<comps>	
-		<li Class="MilkCum.Milk.Comps.CompProperties_HediffApparel">
+		<li Class="BodyFluid.Gear.CompProperties_HediffApparel">
 			<hediffDef>S16_ChainHarnessAHed</hediffDef>
 			<partsToAffect>
 					<li>Torso</li>
@@ -61,13 +61,13 @@
 		<li>TableMachining</li>
       </recipeUsers>
 	<researchPrerequisites>
-      <li>MilkCum_Research_AdvancedBondage</li>
+      <li>BodyFluid_Research_AdvancedBondage</li>
       <li>Smithing</li>
     </researchPrerequisites>
     </recipeMaker>
   </ThingDef>
   
-	<rjw.bondage_gear_def ParentName="MilkCum_BondageGearBase">
+	<rjw.bondage_gear_def ParentName="BodyFluid_BondageGearBase">
     <defName>S16_NippleWristCuffs</defName>
     <label>nipple wrist cuffs</label>
     <description>Metallic wrist cuffs linked by chains to nipple clamps. Can be fitted with a hololock.</description>
@@ -124,7 +124,7 @@
 		<li>TableMachining</li>
       </recipeUsers>
 	<researchPrerequisites>
-      <li>MilkCum_Research_AdvancedBondage</li>
+      <li>BodyFluid_Research_AdvancedBondage</li>
       <li>Smithing</li>
     </researchPrerequisites>
     </recipeMaker>

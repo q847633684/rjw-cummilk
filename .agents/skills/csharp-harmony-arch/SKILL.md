@@ -1,6 +1,6 @@
 ---
 name: csharp-harmony-arch
-description: Apply rjw-cummilk (MilkCum / 乳井) C# and Harmony architecture conventions when editing .cs files in Source/. Covers namespaces, MilkCumDefOf, PatchBootstrap order, Toil/cache pitfalls, and build/test commands.
+description: Apply rjw-cummilk (BodyFluid / 乳井) C# and Harmony architecture conventions when editing .cs files in Source/. Covers namespaces, BodyFluidDefOf, PatchBootstrap order, Toil/cache pitfalls, and build/test commands.
 ---
 
 # C# 与 Harmony 架构规范（rjw-cummilk）
@@ -9,44 +9,44 @@ description: Apply rjw-cummilk (MilkCum / 乳井) C# and Harmony architecture co
 
 ## 1. 工程与命名空间映射
 
-解决方案：`Source/MilkCum.sln`（**4 个工程**，仅 `1.7` / `net10.0` / `TreatWarningsAsErrors=true`）。统一使用 **file-scoped namespace**（`namespace X;`）。
+解决方案：`Source/BodyFluid.sln`（**4 个工程**，仅 `1.7` / `net10.0` / `TreatWarningsAsErrors=true`）。统一使用 **file-scoped namespace**（`namespace X;`）。
 
 | 目录（`Source/` 下） | 命名空间 | 输出程序集 |
 |---|---|---|
-| `MilkCum/Core` | `MilkCum.Core` | `Versions/1.7/Assemblies/MilkCum.dll` |
-| `MilkCum/UI` | `MilkCum.UI` | 同上 |
-| `MilkCum/Compat` | `MilkCum.Compat` | 同上（外部软桥，零对方 DLL 引用、不进 Scribe） |
-| `MilkCum/Data` | 保持历史命名空间 **`MilkCum.Milk.Data`**（30 个零运行时纯公式） | 同上 |
-| `MilkCum/Lactation/**` | 保持 **`MilkCum.Milk.*`**（主乳池核心、泌乳/哺乳、泵/挤奶机、权限底座） | 同上 |
-| `MilkCum/Gameplay/{Fluids,Latex,Bond,Gear}/**` | 保持 **`MilkCum.Milk.*`**（4 大玩法纵向切片：多体液 / 乳胶 / 同胞双修 / 锁具装备） | 同上 |
-| `MilkCum/Modules/Cumpilation/**` | **`Cumpilation.*`**（历史例外：Def 类名依赖） | 同上 |
-| `MilkCum/Modules/RJW` | `MilkCum.RJW`（含 `FuckMachine/`、`HarmonyPatches/`） | 同上 |
-| `MilkCum/Modules/RJW/RjwEx` | **`rjwex`**（例外：与上游 rjw-ex Def 类型名互斥） | 同上 |
-| `MilkCum/Modules/ACI/**` | `MilkCum.ACI.*`（Keyed 文案键保持 `ACI.` 前缀） | 同上 |
-| `MilkCum/Modules/KCD/**` | **`KCDsPiercings`**（例外：收编 KCD Def 类型名依赖） | 同上 |
-| `PipeSystem` | `MilkCum.PipeSystem` | **独立** `Versions/1.7/Integrations/PipeSystem/Assemblies/MilkCum_PipeSystem.dll` |
-| `OnaholeIntegration` | `MilkCum.OnaholeIntegration` | **独立** `Versions/1.7/Integrations/Onahole/Assemblies/MilkCum_Onahole.dll` |
-| `MilkCum.Tests` | `MilkCum.Tests` | 仅链接 `Source/MilkCum/Data/` 纯计算，禁引 RimWorld 运行时 |
+| `BodyFluid/Core` | `BodyFluid.Core` | `Versions/1.7/Assemblies/BodyFluid.dll` |
+| `BodyFluid/UI` | `BodyFluid.UI` | 同上 |
+| `BodyFluid/Compat` | `BodyFluid.Compat` | 同上（外部软桥，零对方 DLL 引用、不进 Scribe） |
+| `BodyFluid/Data` | 保持历史命名空间 **`BodyFluid.Milk.Data`**（30 个零运行时纯公式） | 同上 |
+| `BodyFluid/Lactation/**` | 保持 **`BodyFluid.Milk.*`**（主乳池核心、泌乳/哺乳、泵/挤奶机、权限底座） | 同上 |
+| `BodyFluid/Gameplay/{Fluids,Latex,Bond,Gear}/**` | 保持 **`BodyFluid.Milk.*`**（4 大玩法纵向切片：多体液 / 乳胶 / 同胞双修 / 锁具装备） | 同上 |
+| `BodyFluid/Modules/Cumpilation/**` | **`Cumpilation.*`**（历史例外：Def 类名依赖） | 同上 |
+| `BodyFluid/Modules/RJW` | `BodyFluid.RJW`（含 `FuckMachine/`、`HarmonyPatches/`） | 同上 |
+| `BodyFluid/Modules/RJW/RjwEx` | **`rjwex`**（例外：与上游 rjw-ex Def 类型名互斥） | 同上 |
+| `BodyFluid/Modules/ACI/**` | `BodyFluid.ACI.*`（Keyed 文案键保持 `ACI.` 前缀） | 同上 |
+| `BodyFluid/Modules/KCD/**` | **`KCDsPiercings`**（例外：收编 KCD Def 类型名依赖） | 同上 |
+| `PipeSystem` | `BodyFluid.PipeSystem` | **独立** `Versions/1.7/Integrations/PipeSystem/Assemblies/BodyFluid_PipeSystem.dll` |
+| `OnaholeIntegration` | `BodyFluid.OnaholeIntegration` | **独立** `Versions/1.7/Integrations/Onahole/Assemblies/BodyFluid_Onahole.dll` |
+| `BodyFluid.Tests` | `BodyFluid.Tests` | 仅链接 `Source/BodyFluid/Data/` 纯计算，禁引 RimWorld 运行时 |
 
-外部兼容目录边界：软桥 C# 只放 `Source/MilkCum/Compat/<Mod>Compat.cs`；纯 XML 兼容放顶层 `Mods/`；自带大模块放 `Integrations/`（详阅 `docs/reference/mod-compat.md`）。
+外部兼容目录边界：软桥 C# 只放 `Source/BodyFluid/Compat/<Mod>Compat.cs`；纯 XML 兼容放顶层 `Mods/`；自带大模块放 `Integrations/`（详阅 `docs/reference/mod-compat.md`）。
 
 ## 2. Def 引用与设置/存档
 
-- **必载的本 mod Def**：一律走 `MilkCum.Core.MilkCumDefOf`。
-- **可选集成例外**：条件加载的 `MilkCum_` Def（`Mods/`、`Integrations/`、VRE、PipeSystem、GirlCum 等）可用 `GetNamedSilentFail` 或 `[MayRequire]` 字段。
+- **必载的本 mod Def**：一律走 `BodyFluid.Core.BodyFluidDefOf`。
+- **可选集成例外**：条件加载的 `BodyFluid_` Def（`Mods/`、`Integrations/`、VRE、PipeSystem、GirlCum 等）可用 `GetNamedSilentFail` 或 `[MayRequire]` 字段。
 - **原版 / 其他 mod Def**：用 `DefOf` 或 `DefDatabase<T>.GetNamed`。
-- **设置与存档**：设置集中于 `MilkCumSettings`，存档键 `"MilkCum.XXX"`；**禁止**旧存档迁移/双写旧键/读档回填。
+- **设置与存档**：设置集中于 `BodyFluidSettings`，存档键 `"BodyFluid.XXX"`；**禁止**旧存档迁移/双写旧键/读档回填。
 
 ## 3. Harmony 注册规范（唯一主入口）
 
-唯一主入口：`MilkCum.Core.PatchBootstrap.ApplyAll`（由 `MilkCumBootstrap` 调用）。**禁止**全程序集盲扫 `PatchClassProcessor`；**禁止**为 RJW / VME / KCD 等另起 Harmony ID（仅独立 `MilkCum_PipeSystem.dll` 可自挂）。
+唯一主入口：`BodyFluid.Core.PatchBootstrap.ApplyAll`（由 `BodyFluidBootstrap` 调用）。**禁止**全程序集盲扫 `PatchClassProcessor`；**禁止**为 RJW / VME / KCD 等另起 Harmony ID（仅独立 `BodyFluid_PipeSystem.dll` 可自挂）。
 
-实际注册顺序（对照 `Source/MilkCum/Core/PatchBootstrap.cs`）：
-1. `PackageIdAlias`（`MilkCumMod` 构造期 `ApplyEarly`）
-2. `Milk` 命名空间有界枚举：`MilkCum.Milk.{HarmonyPatches,Comps,Helpers,SiblingBond}`（跳过 `CompMilkable_Patch`）+ 手动 `Patch_Bill_PawnAllowedToStartAnew_WornLatexUpgrade`、`CompMilkable_Patch`、`JobDriver_Ingest_MilkProductCheck`、`ProlactinAddictionPatch`
+实际注册顺序（对照 `Source/BodyFluid/Core/PatchBootstrap.cs`）：
+1. `PackageIdAlias`（`BodyFluidMod` 构造期 `ApplyEarly`）
+2. `Milk` 命名空间有界枚举：`BodyFluid.Milk.{HarmonyPatches,Comps,Helpers,SiblingBond}`（跳过 `CompMilkable_Patch`）+ 手动 `Patch_Bill_PawnAllowedToStartAnew_WornLatexUpgrade`、`CompMilkable_Patch`、`JobDriver_Ingest_MilkProductCheck`、`ProlactinAddictionPatch`
 3. `Cumpilation.*` + `CumpilationIntegration.ApplyPatches`
-4. `MilkCum.Compat` 属性补丁 + 显式 `ApplyPatches`（`Menstruation`、`Vme`、`NiceHealthTab`、`DurAftermathVisuals`、`Onahole`、`RimworldAnimations`、`DubsBadHygiene`、`RjwGenes`、`SiblingGenes`、`Sexperience`、`Gonadz`、`AnatomyXRay`）
-5. `RjwPatchBootstrap.Apply`（`MilkCum.RJW` + `rjwex`）
+4. `BodyFluid.Compat` 属性补丁 + 显式 `ApplyPatches`（`Menstruation`、`Vme`、`NiceHealthTab`、`DurAftermathVisuals`、`Onahole`、`RimworldAnimations`、`DubsBadHygiene`、`RjwGenes`、`SiblingGenes`、`Sexperience`、`Gonadz`、`AnatomyXRay`）
+5. `RjwPatchBootstrap.Apply`（`BodyFluid.RJW` + `rjwex`）
 6. `KCDsPiercings` 有界枚举（`5b`）
 7. `AciPatchBootstrap.Apply`（仅 `ModsConfig.BiotechActive`）
 8. `HarmonyPatchSelfCheck.RunAll`
@@ -71,5 +71,5 @@ description: Apply rjw-cummilk (MilkCum / 乳井) C# and Harmony architecture co
 
 - [ ] 命名空间与目录 1:1（例外仅 `Cumpilation.*` / `rjwex` / `KCDsPiercings`）
 - [ ] Harmony 只经 `PatchBootstrap`；新增反射目标同步更新 `HarmonyPatchSelfCheck`
-- [ ] `dotnet build Source/MilkCum.sln -c 1.7 -m:1` 零警告零错误（日常沿用 RJW 1.6 回退）
-- [ ] 改了 `Milk/Data/` 纯计算后，运行 `dotnet test Source/MilkCum.Tests/MilkCum.Tests.csproj -c 1.7` 全部通过
+- [ ] `dotnet build Source/BodyFluid.sln -c 1.7 -m:1` 零警告零错误（日常沿用 RJW 1.6 回退）
+- [ ] 改了 `Milk/Data/` 纯计算后，运行 `dotnet test Source/BodyFluid.Tests/BodyFluid.Tests.csproj -c 1.7` 全部通过

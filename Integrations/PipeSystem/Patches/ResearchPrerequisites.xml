@@ -2,10 +2,10 @@
 <Patch>
 	<!-- 奶管网建筑需「奶管道」研究（复审自动化线） -->
 	<Operation Class="PatchOperationAdd">
-		<xpath>Defs/ThingDef[defName="MilkCum_MilkPipe" or defName="MilkCum_UndergroundMilkPipe" or defName="MilkCum_MilkValve" or defName="MilkCum_MilkTap" or defName="MilkCum_MilkContainer"]</xpath>
+		<xpath>Defs/ThingDef[defName="BodyFluid_MilkPipe" or defName="BodyFluid_UndergroundMilkPipe" or defName="BodyFluid_MilkValve" or defName="BodyFluid_MilkTap" or defName="BodyFluid_MilkContainer"]</xpath>
 		<value>
 			<researchPrerequisites>
-				<li>MilkCum_Research_MilkPipelines</li>
+				<li>BodyFluid_Research_MilkPipelines</li>
 			</researchPrerequisites>
 		</value>
 	</Operation>

@@ -1,6 +1,6 @@
 <Defs>
-    <ThingDef ParentName="BuildingBase" Name="MilkCum_MilkingBase" Abstract="True">
-        <thingClass>MilkCum.Core.Building_Milking</thingClass>
+    <ThingDef ParentName="BuildingBase" Name="BodyFluid_MilkingBase" Abstract="True">
+        <thingClass>BodyFluid.Lactation.Building_Milking</thingClass>
         <rotatable>false</rotatable>
         <scatterableOnMapGen>false</scatterableOnMapGen>
         <designationCategory>Production</designationCategory>
@@ -15,7 +15,7 @@
             <artificialForMeditationPurposes>false</artificialForMeditationPurposes>
         </building>
     </ThingDef>
-    <ThingDef ParentName="MilkCum_MilkingBase" Name="MilkCum_MilkingMachine" Abstract="True">
+    <ThingDef ParentName="BodyFluid_MilkingBase" Name="BodyFluid_MilkingMachine" Abstract="True">
         <altitudeLayer>Building</altitudeLayer>
         <building>
             <preventDeteriorationOnTop>true</preventDeteriorationOnTop>
@@ -25,7 +25,7 @@
                     <disallowNotEverStorable>true</disallowNotEverStorable>
                     <thingDefs>
                         <li>Milk</li>
-                        <li>MilkCum_HumanMilk</li>
+                        <li>BodyFluid_HumanMilk</li>
                     </thingDefs>
                 </filter>
             </fixedStorageSettings>
@@ -35,14 +35,14 @@
                     <disallowNotEverStorable>true</disallowNotEverStorable>
                     <thingDefs>
                         <li>Milk</li>
-                        <li>MilkCum_HumanMilk</li>
+                        <li>BodyFluid_HumanMilk</li>
                     </thingDefs>
                 </filter>
             </defaultStorageSettings>
         </building>
     </ThingDef>
-    <ThingDef ParentName="MilkCum_MilkingMachine">
-        <defName>MilkCum_MilkingPump</defName>
+    <ThingDef ParentName="BodyFluid_MilkingMachine">
+        <defName>BodyFluid_MilkingPump</defName>
         <label>milking pump</label>
         <description>A hand milking pump for humanlikes. Milk drops beside the pump and does not enter pipes.</description>
         <drawerType>MapMeshAndRealTime</drawerType>
@@ -62,15 +62,15 @@
         </costList>
         <comps>
             <li Class="CompProperties_Styleable" />
-            <li Class="MilkCum.Milk.Comps.CompProperties_MilkingManualVisual" />
+            <li Class="BodyFluid.Lactation.CompProperties_MilkingManualVisual" />
         </comps>
         <researchPrerequisites>
-            <li>MilkCum_Research_BasicMilking</li>
+            <li>BodyFluid_Research_BasicMilking</li>
         </researchPrerequisites>
     </ThingDef>
 
-    <ThingDef ParentName="MilkCum_MilkingMachine">
-        <defName>MilkCum_MilkingElectric</defName>
+    <ThingDef ParentName="BodyFluid_MilkingMachine">
+        <defName>BodyFluid_MilkingElectric</defName>
         <label>Electric milking pump</label>
         <description>A powered milking pump for humanlikes. Milk drops beside the pump and does not enter pipes.</description>
         <drawerType>MapMeshAndRealTime</drawerType>
@@ -81,7 +81,7 @@
         </graphicData>
 		<statBases>
 			<WorkToBuild>100</WorkToBuild>
-			<!-- BUG-11：同 MilkCum_MilkingPump，迁移至 statBases。 -->
+			<!-- BUG-11：同 BodyFluid_MilkingPump，迁移至 statBases。 -->
 			<AnimalGatherYield>1</AnimalGatherYield>
 			<AnimalGatherSpeed>1</AnimalGatherSpeed>
 		</statBases>
@@ -93,19 +93,19 @@
             </li>
             <li Class="CompProperties_Flickable" />
             <li Class="CompProperties_Styleable" />
-            <li Class="MilkCum.Milk.Comps.CompProperties_MilkingElectricVisual" />
+            <li Class="BodyFluid.Lactation.CompProperties_MilkingElectricVisual" />
         </comps>
         <costList>
             <Steel>20</Steel>
             <ComponentIndustrial>1</ComponentIndustrial>
         </costList>
         <researchPrerequisites>
-            <li>MilkCum_Research_ElectricMilking</li>
+            <li>BodyFluid_Research_ElectricMilking</li>
         </researchPrerequisites>
     </ThingDef>
 
-    <ThingDef ParentName="MilkCum_MilkingMachine">
-        <defName>MilkCum_AnimalMilkingStation</defName>
+    <ThingDef ParentName="BodyFluid_MilkingMachine">
+        <defName>BodyFluid_AnimalMilkingStation</defName>
         <label>animal milking station</label>
         <description>Bring milkable animals here to milk them. Animal milk enters a connected milk pipe network, or drops beside the station if the pipe is missing or full.</description>
         <drawerType>MapMeshAndRealTime</drawerType>
@@ -140,14 +140,14 @@
             </defaultStorageSettings>
         </building>
         <comps>
-            <li Class="MilkCum.Milk.Comps.CompProperties_AnimalMilkingVisual" />
+            <li Class="BodyFluid.Lactation.CompProperties_AnimalMilkingVisual" />
         </comps>
         <costList>
             <Steel>35</Steel>
             <ComponentIndustrial>1</ComponentIndustrial>
         </costList>
         <researchPrerequisites>
-            <li>MilkCum_Research_MilkPipelines</li>
+            <li>BodyFluid_Research_MilkPipelines</li>
         </researchPrerequisites>
     </ThingDef>
 </Defs>

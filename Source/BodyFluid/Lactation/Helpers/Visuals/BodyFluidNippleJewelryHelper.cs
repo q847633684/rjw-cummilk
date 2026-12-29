@@ -1,0 +1,36 @@
+using RimWorld;
+using Verse;
+
+namespace BodyFluid.Lactation;
+
+/// <summary>乳井胸口乳头饰品（与 S16 同类互斥）。</summary>
+public static class BodyFluidNippleJewelryHelper
+{
+    public const string JewelryTag = "BodyFluid_NippleJewelry";
+
+    public static bool IsBodyFluidNippleJewelry(ThingDef def) =>
+        def?.IsApparel == true && def.apparel.tags != null && def.apparel.tags.Contains(JewelryTag);
+
+    public static bool IsS16ConflictingNippleApparel(ThingDef def)
+    {
+        if (def?.apparel == null) return false;
+        var tags = def.apparel.tags;
+        if (tags == null) return false;
+        return tags.Contains("S16_NipplePiercing") || tags.Contains("S16_Stickers") || tags.Contains("S16_NippleVibrator");
+    }
+
+    /// <summary>穿上乳井饰品时卸下同类的 S16 胸口饰品（保留在库存）。</summary>
+    public static void DropS16Conflicts(Pawn pawn)
+    {
+        if (pawn?.apparel == null) return;
+        var worn = pawn.apparel.WornApparel;
+        if (worn == null || worn.Count == 0) return;
+        for (int i = worn.Count - 1; i >= 0; i--)
+        {
+            var a = worn[i];
+            if (a == null || !IsS16ConflictingNippleApparel(a.def)) continue;
+            if (!pawn.Spawned || pawn.Map == null) continue;
+            pawn.apparel.TryDrop(a, out _, pawn.Position, true);
+        }
+    }
+}

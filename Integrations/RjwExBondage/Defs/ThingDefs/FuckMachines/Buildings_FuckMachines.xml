@@ -6,8 +6,8 @@
 		<parent>Buildings</parent>
 	</ThingCategoryDef>
 
-	<ThingDef Name="MilkCum_FuckMachineBase" ParentName="BuildingBase" Abstract="True">
-		<thingClass>MilkCum.RJW.Building_FuckMachine</thingClass>
+	<ThingDef Name="BodyFluid_FuckMachineBase" ParentName="BuildingBase" Abstract="True">
+		<thingClass>BodyFluid.RJW.Building_FuckMachine</thingClass>
 		<drawerType>MapMeshAndRealTime</drawerType>
 		<tickerType>Normal</tickerType>
 		<scatterableOnMapGen>false</scatterableOnMapGen>
@@ -30,7 +30,7 @@
 		<passability>PassThroughOnly</passability>
 		<socialPropernessMatters>false</socialPropernessMatters>
 		<researchPrerequisites>
-			<li>MilkCum_Research_BasicFuckMachines</li>
+			<li>BodyFluid_Research_BasicFuckMachines</li>
 		</researchPrerequisites>
 		<!-- 非罐机：储位关闭（不收任何物） -->
 		<building>
@@ -49,12 +49,12 @@
 			</defaultStorageSettings>
 		</building>
 		<comps>
-			<li Class="MilkCum.RJW.CompProperties_FuckMachineVisual"/>
+			<li Class="BodyFluid.RJW.CompProperties_FuckMachineVisual"/>
 		</comps>
 	</ThingDef>
 
 	<!-- 木制：低质、无强度 Gizmo、不耗电 -->
-	<ThingDef ParentName="MilkCum_FuckMachineBase">
+	<ThingDef ParentName="BodyFluid_FuckMachineBase">
 		<defName>FuckMachineWooden</defName>
 		<label>wooden mount stimulator</label>
 		<description>A simple wooden mount with a fixed phallus. Male users take it anally; female users choose vagina or anus on the building. Orifices sealed by plugs or chastity gear cannot be used. Manual work — tiring, modest satisfaction. Produces girl cum bottles on climax (collect only, no injection).</description>
@@ -89,7 +89,7 @@
 		<techLevel>Medieval</techLevel>
 		<constructionSkillPrerequisite>5</constructionSkillPrerequisite>
 		<modExtensions>
-			<li Class="MilkCum.RJW.FuckMachineProps">
+			<li Class="BodyFluid.RJW.FuckMachineProps">
 				<forced>false</forced>
 				<allowIntensityGizmo>false</allowIntensityGizmo>
 				<powered>false</powered>
@@ -102,7 +102,7 @@
 	</ThingDef>
 
 	<!-- 鞍式：强度 Gizmo -->
-	<ThingDef ParentName="MilkCum_FuckMachineBase">
+	<ThingDef ParentName="BodyFluid_FuckMachineBase">
 		<!-- 保留旧 Cumpilation defName，供 Fluids 等外部模组直接识别（方案 B） -->
 		<defName>chair_with_cumbucket</defName>
 		<!-- uiOrder / StyleDominance / designationHotKey：供 Fluids Buildings_Cum 补丁 Replace/Remove，避免打空报错 -->
@@ -165,7 +165,7 @@
 		<techLevel>Industrial</techLevel>
 		<constructionSkillPrerequisite>8</constructionSkillPrerequisite>
 		<modExtensions>
-			<li Class="MilkCum.RJW.FuckMachineProps">
+			<li Class="BodyFluid.RJW.FuckMachineProps">
 				<forced>false</forced>
 				<allowIntensityGizmo>true</allowIntensityGizmo>
 				<powered>false</powered>
@@ -179,14 +179,14 @@
 	</ThingDef>
 
 	<!-- 自动椅：拘束 + 耗电 + 强度 + 精液罐 -->
-	<ThingDef ParentName="MilkCum_FuckMachineBase">
+	<ThingDef ParentName="BodyFluid_FuckMachineBase">
 		<!-- 保留旧 Cumpilation defName，供 Fluids 等外部模组直接识别（方案 B） -->
 		<defName>autochair_with_cumtank</defName>
 		<!-- designationHotKey：供 Fluids Buildings_Cum Remove，避免打空报错 -->
 		<uiOrder>2440</uiOrder>
 		<designationHotKey>Misc</designationHotKey>
 		<label>autochair mount stimulator</label>
-		<description>A restrained powered chair with dual phalluses and an integrated tank. Supports single or dual-orifice (vagina + anus) mode and switches between Inject (consume stored cum bottles to inflate/stuff, controlled by producer's consumer list) and Drain (deflate cumflation into stored cum bottles). When MilkCum's girl-cum pack is active, also collects girl cum on climax (collect only — not injectable). Does not milk breasts.</description>
+		<description>A restrained powered chair with dual phalluses and an integrated tank. Supports single or dual-orifice (vagina + anus) mode and switches between Inject (consume stored cum bottles to inflate/stuff, controlled by producer's consumer list) and Drain (deflate cumflation into stored cum bottles). When BodyFluid's girl-cum pack is active, also collects girl cum on climax (collect only — not injectable). Does not milk breasts.</description>
 		<graphicData>
 			<texPath>Buildings/FuckMachines/AutoChair/FMAutoChair</texPath>
 			<graphicClass>Graphic_Multi</graphicClass>
@@ -250,10 +250,10 @@
 		<techLevel>Industrial</techLevel>
 		<constructionSkillPrerequisite>12</constructionSkillPrerequisite>
 		<researchPrerequisites>
-			<li>MilkCum_Research_ElectricFuckMachines</li>
+			<li>BodyFluid_Research_ElectricFuckMachines</li>
 		</researchPrerequisites>
 		<modExtensions>
-			<li Class="MilkCum.RJW.FuckMachineProps">
+			<li Class="BodyFluid.RJW.FuckMachineProps">
 				<forced>true</forced>
 				<allowIntensityGizmo>true</allowIntensityGizmo>
 				<powered>true</powered>
@@ -267,7 +267,7 @@
 		</modExtensions>
 	</ThingDef>
 	<!-- 凳式：仅泻精储位（单孔，无强度，不耗电）。defName 保持旧 Cumpilation 名。 -->
-	<ThingDef ParentName="MilkCum_FuckMachineBase">
+	<ThingDef ParentName="BodyFluid_FuckMachineBase">
 		<defName>stool_with_cumbucket</defName>
 		<!-- uiOrder / Styleable / designationHotKey：供 Fluids Buildings_Cum 补丁，避免 Remove 打空 -->
 		<uiOrder>2420</uiOrder>
@@ -343,7 +343,7 @@
 		<techLevel>Medieval</techLevel>
 		<constructionSkillPrerequisite>4</constructionSkillPrerequisite>
 		<modExtensions>
-			<li Class="MilkCum.RJW.FuckMachineProps">
+			<li Class="BodyFluid.RJW.FuckMachineProps">
 				<forced>false</forced>
 				<allowIntensityGizmo>false</allowIntensityGizmo>
 				<powered>false</powered>

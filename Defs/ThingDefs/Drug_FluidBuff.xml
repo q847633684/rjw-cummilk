@@ -6,7 +6,7 @@
     <label>semen booster</label>
     <description>This (non-prescription) supplement temporarily increases semen and other genital fluid output for about 2 days.</description>
     <graphicData>
-      <texPath>Things/Item/Drug/MilkCum_Lecithin</texPath>
+      <texPath>Things/Item/Drug/BodyFluid_Lecithin</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>0.65</drawSize>
     </graphicData>
@@ -35,7 +35,7 @@
 		</outcomeDoers>
     </ingestible>
     <recipeMaker>
-      <researchPrerequisite>MilkCum_Research_BasicFluidDrugs</researchPrerequisite>
+      <researchPrerequisite>BodyFluid_Research_BasicFluidDrugs</researchPrerequisite>
       <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
       <workSkill>Intellectual</workSkill>
       <skillRequirements>
@@ -70,7 +70,7 @@
     <label>galactagogues</label>
     <description>This (non-prescription) supplement temporarily increases the activity of the mammary glands, resulting in higher milk production for ~3 Days.</description>
     <graphicData>
-      <texPath>Things/Item/Drug/MilkCum_Galactogogues</texPath>
+      <texPath>Things/Item/Drug/BodyFluid_Galactogogues</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>0.75</drawSize>
     </graphicData>
@@ -101,7 +101,7 @@
 		</outcomeDoers>
     </ingestible>
     <recipeMaker>
-      <researchPrerequisite>MilkCum_Research_BasicFluidDrugs</researchPrerequisite>
+      <researchPrerequisite>BodyFluid_Research_BasicFluidDrugs</researchPrerequisite>
       <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
       <workSkill>Intellectual</workSkill>
       <skillRequirements>

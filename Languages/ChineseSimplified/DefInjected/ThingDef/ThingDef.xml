@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <LanguageData>
-  <MilkCum_HumanMilk.label>人奶</MilkCum_HumanMilk.label>
-  <MilkCum_MilkingPump.label>挤奶泵</MilkCum_MilkingPump.label>
-  <MilkCum_MilkingElectric.label>电动挤奶泵</MilkCum_MilkingElectric.label>
+  <BodyFluid_HumanMilk.label>人奶</BodyFluid_HumanMilk.label>
+  <BodyFluid_MilkingPump.label>挤奶泵</BodyFluid_MilkingPump.label>
+  <BodyFluid_MilkingElectric.label>电动挤奶泵</BodyFluid_MilkingElectric.label>
 
   <!-- ========== 乳井 Objects ========== -->
   <Cumpilation_Cum.label>精液</Cumpilation_Cum.label>
@@ -17,18 +17,18 @@
   <VCE_HumanMilkCheese.label>陈年人奶干酪</VCE_HumanMilkCheese.label>
 
   <!-- 奶管系统 -->
-  <MilkCum_MilkPipe.label>奶管</MilkCum_MilkPipe.label>
-  <MilkCum_MilkPipe.description>用于输送奶的轻型钢管。</MilkCum_MilkPipe.description>
-  <MilkCum_UndergroundMilkPipe.label>隐蔽奶管</MilkCum_UndergroundMilkPipe.label>
-  <MilkCum_UndergroundMilkPipe.description>用于输送奶的隐蔽钢管。</MilkCum_UndergroundMilkPipe.description>
-  <MilkCum_MilkTap.label>奶龙头</MilkCum_MilkTap.label>
-  <MilkCum_MilkTap.description>从连接的储罐倒出奶的龙头。</MilkCum_MilkTap.description>
-  <MilkCum_AnimalMilkingStation.label>动物挤奶站</MilkCum_AnimalMilkingStation.label>
-  <MilkCum_AnimalMilkingStation.description>把可挤奶的动物带到站旁挤奶。动物奶优先进入相连的奶管，没接管或罐满时落在站旁。</MilkCum_AnimalMilkingStation.description>
-  <MilkCum_MilkContainer.label>奶罐</MilkCum_MilkContainer.label>
-  <MilkCum_MilkContainer.description>储存奶的大型储罐。</MilkCum_MilkContainer.description>
-  <MilkCum_MilkValve.label>奶阀</MilkCum_MilkValve.label>
-  <MilkCum_MilkValve.description>控制奶流开关。</MilkCum_MilkValve.description>
+  <BodyFluid_MilkPipe.label>奶管</BodyFluid_MilkPipe.label>
+  <BodyFluid_MilkPipe.description>用于输送奶的轻型钢管。</BodyFluid_MilkPipe.description>
+  <BodyFluid_UndergroundMilkPipe.label>隐蔽奶管</BodyFluid_UndergroundMilkPipe.label>
+  <BodyFluid_UndergroundMilkPipe.description>用于输送奶的隐蔽钢管。</BodyFluid_UndergroundMilkPipe.description>
+  <BodyFluid_MilkTap.label>奶龙头</BodyFluid_MilkTap.label>
+  <BodyFluid_MilkTap.description>从连接的储罐倒出奶的龙头。</BodyFluid_MilkTap.description>
+  <BodyFluid_AnimalMilkingStation.label>动物挤奶站</BodyFluid_AnimalMilkingStation.label>
+  <BodyFluid_AnimalMilkingStation.description>把可挤奶的动物带到站旁挤奶。动物奶优先进入相连的奶管，没接管或罐满时落在站旁。</BodyFluid_AnimalMilkingStation.description>
+  <BodyFluid_MilkContainer.label>奶罐</BodyFluid_MilkContainer.label>
+  <BodyFluid_MilkContainer.description>储存奶的大型储罐。</BodyFluid_MilkContainer.description>
+  <BodyFluid_MilkValve.label>奶阀</BodyFluid_MilkValve.label>
+  <BodyFluid_MilkValve.description>控制奶流开关。</BodyFluid_MilkValve.description>
 
   <!-- 家具：精液收集 -->
 

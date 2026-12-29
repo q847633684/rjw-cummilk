@@ -1,6 +1,6 @@
 # 游戏内人工检查清单（QA_CHECKLIST）
 
-> 现有单元测试仅覆盖 `Source/MilkCum/Milk/Data/` 纯计算，不加载游戏程序集。本文件是全仓唯一实机人工核对清单（已合并原根 `游戏内检查清单.md`、`01-总待办` 文末验收项、`来自Gemini.md` 抽查项及 `03`/`04`/`05`/`16.x` 目视项）。
+> 现有单元测试仅覆盖 `Source/BodyFluid/Milk/Data/` 纯计算，不加载游戏程序集。本文件是全仓唯一实机人工核对清单（已合并原根 `游戏内检查清单.md`、`01-总待办` 文末验收项、`来自Gemini.md` 抽查项及 `03`/`04`/`05`/`16.x` 目视项）。
 
 准备：殖民地人形，已泌乳，健康页可见左右乳状态；建议开启开发者模式便于布置基因、Hediff 与悬停检查。
 
@@ -12,7 +12,7 @@
   - 通过：每对都有左右乳状态，第二对起标签带 `(2)` 序号；悬停第二对左乳只显本侧奶量。
 - [ ] **1.2 只炎一侧时的奶质**：单对乳房开启乳汁质量，仅一侧入 `mastitisInflamedSides`；先挤低炎侧后从健康侧取奶。
   - 通过：健康侧产出质量不被压至 `0.35`；扣到炎侧时才可压至 `0.35` 或以下。
-- [ ] **1.3 治好一处乳腺炎后另一处侧绑定仍在**：准备乳房落于不同部位（如 `Chest` 与 `MechChest`）的角色各挂 `MilkCum_Mastitis`，只治好一处。
+- [ ] **1.3 治好一处乳腺炎后另一处侧绑定仍在**：准备乳房落于不同部位（如 `Chest` 与 `MechChest`）的角色各挂 `BodyFluid_Mastitis`，只治好一处。
   - 通过：已愈部位炎侧标记消失且健康侧不再罚流；未愈部位侧绑定与降速仍在。
 - [ ] **1.4 奶牛分轨与胃容量 / 耐受恢复**：
   - 通过：未挂 `Lactating` 的普通奶牛/牦牛按各自 `milkIntervalDays` 正常产奶与被挤奶；信息卡 `MaxNutrition` 显示胃容量扩容；催乳素耐受提示显示原版恢复天数且无报错。
@@ -27,7 +27,7 @@
 
 ## 三、真实身体部位、权限与新档回归
 
-- [ ] **3.1 `03` 真实左右乳 4 叶节点实机无红字**（`Chest → MilkCum_Left/RightBreast → MilkCum_Left/RightNipple`），健康页隐藏原生贴纸不连坐隐藏侧状态。
+- [ ] **3.1 `03` 真实左右乳 4 叶节点实机无红字**（`Chest → BodyFluid_Left/RightBreast → BodyFluid_Left/RightNipple`），健康页隐藏原生贴纸不连坐隐藏侧状态。
 - [ ] **3.2 `04` 真实膀胱/直肠与 `AnatomyNodeDef` 实机无红字**（仅人形挂载，动物无幽灵部位，与 `RJW.GonadzReloaded` 软桥共存无报错）。
 - [ ] **3.3 `05` `7.1` 覆盖层目视确认**（溢出/湿痕/状态叠层）。
 - [ ] **3.4 三类受限角色弹窗测试**：囚犯、奴隶、倒地小人均可通过 RJW 顶栏或右键菜单正常打开指定窗并改参。
@@ -42,8 +42,8 @@
 - [ ] **4.5 `16.5` 无 SAR 吸阴泵穿戴贴合**：五体型裆位，`_0..5` 随尺寸变化，北向可见泵。
 - [ ] **4.6 `16.6` 阴道塞穿戴与物品图**：正背面落在阴部，物品图透明底灰底座金钮。
 - [ ] **4.7 `TianTian.AnatomyXRay` 独立拆分软桥回归**：
-  - **单装乳井（不启用 `TianTian.AnatomyXRay`）**：启动无红字，健康页 / 快捷菜单 / 权限窗不出现 X-Ray 空按钮，泌乳/体液/锁具全部核心玩法正常。
-  - **双模同装（`TianTian.MilkCum` + `TianTian.AnatomyXRay`）**：日志输出 `[MilkCum] Connected to TianTian.AnatomyXRay via AnatomyXRayCompat soft-bridge.`，乳井的实时乳池、乳腺炎、缺乳头、便携吸奶泵、四腔室体液与右键权限菜单在独立 X-Ray 窗内正常联动（X-Ray 2.0 详细视觉清单见 `../rjw-anatomy-xray/docs/QA_CHECKLIST.md`）。
+  - **单装体液（不启用 `TianTian.AnatomyXRay`）**：启动无红字，健康页 / 快捷菜单 / 权限窗不出现 X-Ray 空按钮，泌乳/体液/锁具全部核心玩法正常。
+  - **双模同装（`TianTian.BodyFluids` + `TianTian.AnatomyXRay`）**：日志输出 `[BodyFluid] Connected to TianTian.AnatomyXRay via AnatomyXRayCompat soft-bridge.`，体液的实时乳池、乳腺炎、缺乳头、便携吸奶泵、四腔室体液与右键权限菜单在独立 X-Ray 窗内正常联动（X-Ray 2.0 详细视觉清单见 `../rjw-anatomy-xray/docs/QA_CHECKLIST.md`）。
 
 ---
 

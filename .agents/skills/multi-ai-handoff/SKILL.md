@@ -19,7 +19,7 @@ description: Run code reviews, pre-push verification, task breakdown, and multi-
    检查项：`dotnet build -c 1.7 -m:1`、`dotnet test`、Keyed EN/ZH 1:1、全量 XML 解析、无 `Versions/Assemblies/` 幽灵目录。
 3. **三分类审阅输出**（有条目必含 `文件:行号 | 严重度 | 证据 | 最优修复`；无问题写「无」）：
    - **真 bug**：必须修（崩溃、越权、逻辑错误、违反硬红线）。未发布阶段的「旧档读不了」**不是**真 bug。
-   - **风格问题**：应改（如 `OnGUI` 未缓存贴图、未走 `MilkCumDefOf`、与参考文档不一致）。
+   - **风格问题**：应改（如 `OnGUI` 未缓存贴图、未走 `BodyFluidDefOf`、与参考文档不一致）。
    - **值得但非必需**：改进空间（仓库瘦身、性能微调等）。
 4. **应用反误报豁免**：输出前对照 `docs/PROGRESS.md` 的「Won't-Do」与「技术豁免与反误报规则」，严禁把已知取舍误报为 bug 或缺口。
 

@@ -2,7 +2,7 @@
 <Defs>
 	<JobDef>
 		<defName>ReceiveFM</defName>
-		<driverClass>MilkCum.RJW.JobDriver_ReceiveFuckMachineInject</driverClass>
+		<driverClass>BodyFluid.RJW.JobDriver_ReceiveFuckMachineInject</driverClass>
 		<reportString>receiving injection from autochair tank</reportString>
 		<casualInterruptible>false</casualInterruptible>
 	</JobDef>

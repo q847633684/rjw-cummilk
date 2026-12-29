@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_RefuelLivingLatexTube.label>补充活性乳胶浸泡舱</BodyFluid_RefuelLivingLatexTube.label>
+	<BodyFluid_RefuelLivingLatexTube.verb>补充</BodyFluid_RefuelLivingLatexTube.verb>
+	<BodyFluid_RefuelLivingLatexTube.gerund>补充</BodyFluid_RefuelLivingLatexTube.gerund>
+	<BodyFluid_RefuelFluidFeedMachine.label>补充通用自动流体喂食机</BodyFluid_RefuelFluidFeedMachine.label>
+	<BodyFluid_RefuelFluidFeedMachine.verb>补充</BodyFluid_RefuelFluidFeedMachine.verb>
+	<BodyFluid_RefuelFluidFeedMachine.gerund>补充</BodyFluid_RefuelFluidFeedMachine.gerund>
+	<BodyFluid_UseFluidFeedMachine.label>使用流体喂食机进食</BodyFluid_UseFluidFeedMachine.label>
+	<BodyFluid_UseFluidFeedMachine.verb>使用</BodyFluid_UseFluidFeedMachine.verb>
+	<BodyFluid_UseFluidFeedMachine.gerund>进食</BodyFluid_UseFluidFeedMachine.gerund>
+</LanguageData>

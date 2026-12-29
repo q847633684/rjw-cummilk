@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<HediffDef>
-		<defName>MilkCum_LatexBedRested</defName>
+		<defName>BodyFluid_LatexBedRested</defName>
 		<label>active latex bed comfort</label>
 		<description>Rested inside a supple active latex nursing bed that cushioned the skin and eased active suit tension.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -16,7 +16,7 @@
 	</HediffDef>
 
 	<HediffDef>
-		<defName>MilkCum_LatexBedMuggy</defName>
+		<defName>BodyFluid_LatexBedMuggy</defName>
 		<label>muggy latex sheets</label>
 		<description>Slept on non-breathable latex sheets without protective latex apparel or skin adaptation.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -31,7 +31,7 @@
 	</HediffDef>
 
 	<HediffDef>
-		<defName>MilkCum_LatexRecPodSoothe</defName>
+		<defName>BodyFluid_LatexRecPodSoothe</defName>
 		<label>sensory pod soothing</label>
 		<description>Calming neural resonance from an active latex recreation pod dulls assimilation rejection discomfort.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -51,7 +51,7 @@
 	</HediffDef>
 
 	<HediffDef>
-		<defName>MilkCum_LatexRecPodResonance</defName>
+		<defName>BodyFluid_LatexRecPodResonance</defName>
 		<label>simulated donor resonance</label>
 		<description>A recreation pod tuned to the donor's signature sustains a gentle comforting resonance even while the donor is away.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -66,7 +66,7 @@
 	</HediffDef>
 
 	<HediffDef>
-		<defName>MilkCum_LatexGlossCoating</defName>
+		<defName>BodyFluid_LatexGlossCoating</defName>
 		<label>glossy latex film</label>
 		<description>A slick, shiny latex film left from soaking in a liquid latex pool. Provides mild armor and beauty enhancement for half a day.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -90,7 +90,7 @@
 	</HediffDef>
 
 	<HediffDef>
-		<defName>MilkCum_LatexDisplayStasis</defName>
+		<defName>BodyFluid_LatexDisplayStasis</defName>
 		<label>display pod stasis</label>
 		<description>Suspended inside an active latex display pod at minimal metabolic consumption while freezing mood and pausing active suit decay.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -104,14 +104,14 @@
 	</HediffDef>
 
 	<HediffDef>
-		<defName>MilkCum_Hediff_LatexVacuumBed</defName>
+		<defName>BodyFluid_Hediff_LatexVacuumBed</defName>
 		<label>latex vacuum bed coupling</label>
 		<description>Coupled to the negative-pressure membrane of an active latex nursing bed.</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>false</isBad>
 		<everCurableByItem>false</everCurableByItem>
 		<comps>
-			<li Class="MilkCum.Milk.Comps.HediffCompProperties_LatexVacuumBed" />
+			<li Class="BodyFluid.Latex.HediffCompProperties_LatexVacuumBed" />
 		</comps>
 		<stages>
 			<li>
@@ -142,7 +142,7 @@
 	</HediffDef>
 
 	<HediffDef>
-		<defName>MilkCum_LatexStageResonance</defName>
+		<defName>BodyFluid_LatexStageResonance</defName>
 		<label>paired assimilation resonance</label>
 		<description>A mutually bound partner crossed an assimilation threshold, sending a warming neural echo that eases tension and speeds assimilation.</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -157,7 +157,7 @@
 	</HediffDef>
 
 	<HediffDef>
-		<defName>MilkCum_LatexMutualAfterglow</defName>
+		<defName>BodyFluid_LatexMutualAfterglow</defName>
 		<label>mutual latex afterglow</label>
 		<description>Lingering synchronized warmth shared by two fully assimilated, mutually bound partners.</description>
 		<hediffClass>HediffWithComps</hediffClass>

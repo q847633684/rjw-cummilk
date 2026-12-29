@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- #12 胸部护理 / 乳饰 / 吸奶器 → BeltsOnSkinBondage + ChestBPG -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[
+			defName="BodyFluid_NursingPad" or defName="BodyFluid_LactationStimBra" or defName="BodyFluid_PortableBreastPump" or
+			defName="BodyFluid_NippleRing" or defName="BodyFluid_NippleBarbell" or defName="BodyFluid_NippleClamp" or defName="BodyFluid_NipplePastie" or defName="BodyFluid_NippleVibrator"
+		]/apparel/bodyPartGroups</xpath>
+		<value><bodyPartGroups><li>ChestBPG</li></bodyPartGroups></value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[
+			defName="BodyFluid_NursingPad" or defName="BodyFluid_LactationStimBra" or defName="BodyFluid_PortableBreastPump" or
+			defName="BodyFluid_NippleRing" or defName="BodyFluid_NippleBarbell" or defName="BodyFluid_NippleClamp" or defName="BodyFluid_NipplePastie" or defName="BodyFluid_NippleVibrator"
+		]/apparel/layers</xpath>
+		<value><layers><li>BeltsOnSkinBondage</li></layers></value>
+	</Operation>
+
+	<!-- 内裤线 -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="BodyFluid_AbsorbentUnderwear" or defName="RDF_Underwear" or defName="LL_LivingLatexUnderwear" or defName="LL_TransparentLivingLatexUnderwear"]/apparel/bodyPartGroups</xpath>
+		<value><bodyPartGroups><li>GenitalsBPG</li><li>AnusBPG</li></bodyPartGroups></value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="RDF_LatexBra" or defName="LL_LivingLatexBra" or defName="LL_TransparentLivingLatexBra"]/apparel/bodyPartGroups</xpath>
+		<value><bodyPartGroups><li>ChestBPG</li></bodyPartGroups></value>
+	</Operation>
+
+	<!-- 束带 Middle → BeltsOnSkinBondage，部位 Torso+Shoulders -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="BodyFluid_NanoHarness" or defName="LL_LivingLatexHarness" or defName="LL_TransparentLivingLatexHarness"]/apparel/layers</xpath>
+		<value><layers><li>BeltsOnSkinBondage</li></layers></value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="BodyFluid_NanoHarness" or defName="LL_LivingLatexHarness" or defName="LL_TransparentLivingLatexHarness"]/apparel/bodyPartGroups</xpath>
+		<value><bodyPartGroups><li>Torso</li><li>Shoulders</li></bodyPartGroups></value>
+	</Operation>
+
+	<!-- 导尿管层：可插入（尿道），与 RJW 插入层并列占用 -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="BodyFluid_Catheter"]/apparel/layers</xpath>
+		<value><layers><li>BodyFluid_UrethralInsertable</li></layers></value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="BodyFluid_Catheter"]/apparel/bodyPartGroups</xpath>
+		<value><bodyPartGroups><li>GenitalsBPG</li></bodyPartGroups></value>
+	</Operation>
+
+	<!-- 泌乳刺激文胸独立图标 -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="BodyFluid_LactationStimBra"]/graphicData/texPath</xpath>
+		<value><texPath>Things/Item/Apparel/BodyFluid_LactationStimBra</texPath></value>
+	</Operation>
+</Patch>

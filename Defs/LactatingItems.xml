@@ -1,6 +1,6 @@
 <Defs>
     <!-- 继承 MakeableDrugBase 以触发原版物品信息面板的完整成瘾/化学物质区块显示 -->
-    <ThingDef Name="MilkCum_DrugBase" ParentName="MakeableDrugBase" Abstract="True">
+    <ThingDef Name="BodyFluid_DrugBase" ParentName="MakeableDrugBase" Abstract="True">
         <graphicData>
             <graphicClass>Graphic_StackCount</graphicClass>
             <drawSize>0.8</drawSize>
@@ -39,10 +39,10 @@
         <!-- 勿在抽象基类写 CompProperties_Drug：子类会追加第二个空 Comp，GetCompProperties 取到无 chemical 的那个。各药在自己 Def 里写 comps。 -->
     </ThingDef>
 
-    <ThingDef ParentName="MilkCum_DrugBase">
-        <defName>MilkCum_Prolactin</defName>
+    <ThingDef ParentName="BodyFluid_DrugBase">
+        <defName>BodyFluid_Prolactin</defName>
         <recipeMaker>
-            <researchPrerequisite>MilkCum_Research_AdvancedLactation</researchPrerequisite>
+            <researchPrerequisite>BodyFluid_Research_AdvancedLactation</researchPrerequisite>
             <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
             <workSkill>Intellectual</workSkill>
             <skillRequirements>
@@ -54,8 +54,8 @@
         </recipeMaker>
         <label>Prolactin</label>
         <descriptionHyperlinks>
-            <HediffDef>MilkCum_Prolactin_Tolerance</HediffDef>
-            <HediffDef>MilkCum_Prolactin_Addiction</HediffDef>
+            <HediffDef>BodyFluid_Prolactin_Tolerance</HediffDef>
+            <HediffDef>BodyFluid_Prolactin_Addiction</HediffDef>
         </descriptionHyperlinks>
         <techLevel>Industrial</techLevel>
         <graphicData>
@@ -76,12 +76,12 @@
                 <li Class="IngestionOutcomeDoer_GiveHediff">
                     <hediffDef>Lactating</hediffDef>
                     <severity>0.5</severity>
-                    <toleranceChemical>MilkCum_Prolactin_Chemical</toleranceChemical>
+                    <toleranceChemical>BodyFluid_Prolactin_Chemical</toleranceChemical>
                 </li>
                 <!-- 兴奋/增益已并入泌乳期：有耐受或成瘾时 Lactating 阶段给意识/操纵/移动 +10%，与泌乳期同长，不再单独给短期 High -->
                 <!-- 耐受 +0.044，按体型分摊 -->
                 <li Class="IngestionOutcomeDoer_GiveHediff">
-                    <hediffDef>MilkCum_Prolactin_Tolerance</hediffDef>
+                    <hediffDef>BodyFluid_Prolactin_Tolerance</hediffDef>
                     <severity>0.044</severity>
                     <divideByBodySize>true</divideByBodySize>
                 </li>
@@ -89,7 +89,7 @@
                 <li Class="IngestionOutcomeDoer_OffsetNeed">
                     <need>Joy</need>
                     <offset>0.3</offset>
-                    <toleranceChemical>MilkCum_Prolactin_Chemical</toleranceChemical>
+                    <toleranceChemical>BodyFluid_Prolactin_Chemical</toleranceChemical>
                 </li>
             </outcomeDoers>
         </ingestible>
@@ -100,7 +100,7 @@
         </costList>
         <modExtensions>
             <!-- 普通催乳素：标准吸收、约 7 日 U、单剂不触发兴奋、泌乳期弱增益 -->
-            <li Class="MilkCum.Milk.Defs.MilkCumLactatingDrugExtension">
+            <li Class="BodyFluid.Lactation.BodyFluidLactatingDrugExtension">
                 <baselineReserveDays>7</baselineReserveDays>
                 <absorptionDelayFactor>1</absorptionDelayFactor>
                 <skipAbsorptionDelay>false</skipAbsorptionDelay>
@@ -112,7 +112,7 @@
         </modExtensions>
         <comps>
             <li Class="CompProperties_Drug">
-                <chemical>MilkCum_Prolactin_Chemical</chemical>
+                <chemical>BodyFluid_Prolactin_Chemical</chemical>
                 <addictiveness>0.04</addictiveness>
                 <minToleranceToAddict>0.03</minToleranceToAddict>
                 <existingAddictionSeverityOffset>0.2</existingAddictionSeverityOffset>
@@ -128,10 +128,10 @@
         </comps>
     </ThingDef>
 
-    <ThingDef ParentName="MilkCum_DrugBase">
-        <defName>MilkCum_Lucilactin</defName>
+    <ThingDef ParentName="BodyFluid_DrugBase">
+        <defName>BodyFluid_Lucilactin</defName>
         <recipeMaker>
-            <researchPrerequisite>MilkCum_Research_AdvancedLactation</researchPrerequisite>
+            <researchPrerequisite>BodyFluid_Research_AdvancedLactation</researchPrerequisite>
             <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
             <workSkill>Intellectual</workSkill>
             <skillRequirements>
@@ -163,10 +163,10 @@
                     <hediffDef>Lactating</hediffDef>
                     <severity>2</severity>
                 </li>
-                <!-- 兴奋/增益同泌乳期，不再单独给 MilkCum_Prolactin_High -->
+                <!-- 兴奋/增益同泌乳期，不再单独给 BodyFluid_Prolactin_High -->
                 <!-- 耐受 +0.176（0.044×4），按体型 -->
                 <li Class="IngestionOutcomeDoer_GiveHediff">
-                    <hediffDef>MilkCum_Prolactin_Tolerance</hediffDef>
+                    <hediffDef>BodyFluid_Prolactin_Tolerance</hediffDef>
                     <severity>0.176</severity>
                     <divideByBodySize>true</divideByBodySize>
                 </li>
@@ -174,19 +174,19 @@
                 <li Class="IngestionOutcomeDoer_OffsetNeed">
                     <need>Joy</need>
                     <offset>1.2</offset>
-                    <toleranceChemical>MilkCum_Prolactin_Chemical</toleranceChemical>
+                    <toleranceChemical>BodyFluid_Prolactin_Chemical</toleranceChemical>
                 </li>
             </outcomeDoers>
         </ingestible>
         <costList>
-            <MilkCum_Prolactin>4</MilkCum_Prolactin>
+            <BodyFluid_Prolactin>4</BodyFluid_Prolactin>
             <MedicineIndustrial>4</MedicineIndustrial>
             <Luciferium>4</Luciferium>
             <HumpShroom>4</HumpShroom>
         </costList>
         <modExtensions>
             <!-- 强效：更快吸收、更长 U、severity 2 触兴奋、泌乳期强增益 -->
-            <li Class="MilkCum.Milk.Defs.MilkCumLactatingDrugExtension">
+            <li Class="BodyFluid.Lactation.BodyFluidLactatingDrugExtension">
                 <baselineReserveDays>14</baselineReserveDays>
                 <absorptionDelayFactor>0.5</absorptionDelayFactor>
                 <skipAbsorptionDelay>false</skipAbsorptionDelay>
@@ -198,7 +198,7 @@
         </modExtensions>
         <comps>
             <li Class="CompProperties_Drug">
-                <chemical>MilkCum_Prolactin_Chemical</chemical>
+                <chemical>BodyFluid_Prolactin_Chemical</chemical>
                 <addictiveness>1</addictiveness>
                 <minToleranceToAddict>0</minToleranceToAddict>
                 <existingAddictionSeverityOffset>1</existingAddictionSeverityOffset>
@@ -215,10 +215,10 @@
     </ThingDef>
 
     <!-- 促排剂：不涨耐受、专门抬喷乳（不写开奶 Severity） -->
-    <ThingDef ParentName="MilkCum_DrugBase">
-        <defName>MilkCum_OxytocinSpray</defName>
+    <ThingDef ParentName="BodyFluid_DrugBase">
+        <defName>BodyFluid_OxytocinSpray</defName>
         <recipeMaker>
-            <researchPrerequisite>MilkCum_Research_BasicFluidDrugs</researchPrerequisite>
+            <researchPrerequisite>BodyFluid_Research_BasicFluidDrugs</researchPrerequisite>
             <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
             <workSkill>Intellectual</workSkill>
             <skillRequirements>
@@ -232,7 +232,7 @@
         <description>A short-acting nasal spray that triggers milk ejection without raising prolactin tolerance or inducing lactation on its own.</description>
         <techLevel>Industrial</techLevel>
         <graphicData>
-            <texPath>Things/Item/Ingestible/MilkCum_OxytocinSpray</texPath>
+            <texPath>Things/Item/Ingestible/BodyFluid_OxytocinSpray</texPath>
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
@@ -240,7 +240,7 @@
             <WorkToMake>400</WorkToMake>
         </statBases>
         <tradeTags>
-            <li>MilkCum_LactationDrug</li>
+            <li>BodyFluid_LactationDrug</li>
         </tradeTags>
         <ingestible>
             <drugCategory>Medical</drugCategory>
@@ -249,7 +249,7 @@
             <ingestReportString>Using {0}.</ingestReportString>
             <outcomeDoers>
                 <li Class="IngestionOutcomeDoer_GiveHediff">
-                    <hediffDef>MilkCum_OxytocinLetdown</hediffDef>
+                    <hediffDef>BodyFluid_OxytocinLetdown</hediffDef>
                     <severity>1</severity>
                 </li>
             </outcomeDoers>
@@ -267,7 +267,7 @@
             </li>
         </comps>
         <modExtensions>
-            <li Class="MilkCum.Milk.Defs.MilkCumLactatingDrugExtension">
+            <li Class="BodyFluid.Lactation.BodyFluidLactatingDrugExtension">
                 <marksDrugInduced>false</marksDrugInduced>
                 <appliesDrugLactationBurden>false</appliesDrugLactationBurden>
             </li>
@@ -276,11 +276,11 @@
 
     <!-- 乳腺炎药膏：降低炎症与乳腺炎严重度 -->
     <ThingDef ParentName="MedicineBase">
-        <defName>MilkCum_MastitisSalve</defName>
+        <defName>BodyFluid_MastitisSalve</defName>
         <label>mastitis salve</label>
         <description>A topical salve that eases breast clogging and inflammation. Apply by ingesting (medicine use).</description>
         <graphicData>
-            <texPath>Things/Item/Ingestible/MilkCum_MastitisSalve</texPath>
+            <texPath>Things/Item/Ingestible/BodyFluid_MastitisSalve</texPath>
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <statBases>
@@ -290,7 +290,7 @@
         </statBases>
         <techLevel>Neolithic</techLevel>
         <tradeTags>
-            <li>MilkCum_LactationDrug</li>
+            <li>BodyFluid_LactationDrug</li>
         </tradeTags>
         <!-- MedicineBase 已含 Medicine 分类，勿再写 thingCategories 否则 duplicate -->
         <ingestible>
@@ -301,14 +301,14 @@
             <ingestCommandString>Apply {0}</ingestCommandString>
             <ingestReportString>Applying {0}.</ingestReportString>
             <outcomeDoers>
-                <li Class="MilkCum.Milk.Helpers.IngestionOutcomeDoer_TreatMastitis">
+                <li Class="BodyFluid.Lactation.IngestionOutcomeDoer_TreatMastitis">
                     <inflammationReduce>0.3</inflammationReduce>
                     <mastitisSeverityReduce>0.25</mastitisSeverityReduce>
                 </li>
             </outcomeDoers>
         </ingestible>
         <recipeMaker>
-            <researchPrerequisite>MilkCum_Research_BasicMilking</researchPrerequisite>
+            <researchPrerequisite>BodyFluid_Research_BasicMilking</researchPrerequisite>
             <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
             <workSkill>Intellectual</workSkill>
             <recipeUsers>

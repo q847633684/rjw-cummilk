@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-	<MilkCum.DeflateInto>Deflate into {0}</MilkCum.DeflateInto>
-	<MilkCum.DeflateIntoNotInflated>Deflate into {0} (not inflated)</MilkCum.DeflateIntoNotInflated>
+	<BodyFluid.DeflateInto>Deflate into {0}</BodyFluid.DeflateInto>
+	<BodyFluid.DeflateIntoNotInflated>Deflate into {0} (not inflated)</BodyFluid.DeflateIntoNotInflated>
 
 </LanguageData>

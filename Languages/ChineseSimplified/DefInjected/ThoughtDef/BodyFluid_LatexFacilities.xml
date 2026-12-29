@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_LivingLatexRejectionThought.stages.0.label>活性乳胶排异反应</BodyFluid_LivingLatexRejectionThought.stages.0.label>
+	<BodyFluid_LivingLatexRejectionThought.stages.0.description>浸泡舱里的活性乳胶来自错误的产主，我的胶衣像灼烧一样刺激皮肤，胃里阵阵翻腾。</BodyFluid_LivingLatexRejectionThought.stages.0.description>
+	<BodyFluid_FluidFeedVoluntary.stages.0.label>通过喂食机补充营养</BodyFluid_FluidFeedVoluntary.stages.0.label>
+	<BodyFluid_FluidFeedVoluntary.stages.0.description>用喂食机软管快速省力地补充了营养。</BodyFluid_FluidFeedVoluntary.stages.0.description>
+	<BodyFluid_FluidFeedVoluntary.stages.1.label>享用喂食机温奶</BodyFluid_FluidFeedVoluntary.stages.1.label>
+	<BodyFluid_FluidFeedVoluntary.stages.1.description>自动喂食机输送的温热乳汁令人意外地安心舒适。</BodyFluid_FluidFeedVoluntary.stages.1.description>
+	<BodyFluid_FluidFeedForced.stages.0.label>遭喂食机强制灌喂</BodyFluid_FluidFeedForced.stages.0.label>
+	<BodyFluid_FluidFeedForced.stages.0.description>我被押到自动喂食机前，被强行用软管把液体灌进了喉咙。</BodyFluid_FluidFeedForced.stages.0.description>
+</LanguageData>

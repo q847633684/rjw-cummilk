@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_RefuelLivingLatexTube.reportString>refilling living latex tube with TargetB.</BodyFluid_RefuelLivingLatexTube.reportString>
+	<BodyFluid_EnterLivingLatexTube.reportString>entering living latex tube.</BodyFluid_EnterLivingLatexTube.reportString>
+	<BodyFluid_CarryToLivingLatexTube.reportString>carrying TargetA to living latex tube.</BodyFluid_CarryToLivingLatexTube.reportString>
+	<BodyFluid_RefuelFluidFeedMachine.reportString>refilling fluid feeding machine with TargetB.</BodyFluid_RefuelFluidFeedMachine.reportString>
+	<BodyFluid_UseFluidFeedMachine.reportString>feeding from fluid feeding machine.</BodyFluid_UseFluidFeedMachine.reportString>
+	<BodyFluid_ForceFluidFeedMachine.reportString>feeding TargetA at fluid feeding machine.</BodyFluid_ForceFluidFeedMachine.reportString>
+</LanguageData>

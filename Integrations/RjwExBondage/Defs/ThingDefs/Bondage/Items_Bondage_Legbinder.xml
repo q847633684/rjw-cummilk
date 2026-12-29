@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 
 <Defs>
-	<rjwex.legbinder_gear_def ParentName="MilkCum_BondageGearBase">
+	<BodyFluid.Gear.legbinder_gear_def ParentName="BodyFluid_BondageGearBase">
 		<defName>Legbinder</defName>
 		<label>legbinder</label>
 		<description>A legbinder that prevents any pawn it's attached to from using their legs. Can be fitted with a hololock.</description>
@@ -17,7 +17,7 @@
 			<Steel>10</Steel>
 		</costList>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_BasicBondage</researchPrerequisite>
+			<researchPrerequisite>BodyFluid_Research_BasicBondage</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<soundWorking>Recipe_Tailor</soundWorking>
@@ -63,5 +63,5 @@
 		<BoundBodyPartGroupDefs>
 			<li>Legs</li>
 		</BoundBodyPartGroupDefs>
-	</rjwex.legbinder_gear_def>
+	</BodyFluid.Gear.legbinder_gear_def>
 </Defs>

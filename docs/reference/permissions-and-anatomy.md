@@ -1,7 +1,7 @@
 # 真实身体部位、XML 器官树与统一权限（终版架构口径）
 
 > 本文件汇总原 `03` / `04` / `06` 的已拍板终版口径，作为现行按需真源。完整历史施工单见 `docs/archive/batches/`。
-> **已纠偏记录**：① `RJW.GonadzReloaded` 已在 `b36bbec4` 解除互斥，改走 `Compat/GonadzCompat.cs` 软反射桥共存；② 男女尿道实现为 XML `AnatomyNodeDef`（`MilkCum_Node_UrethraMale/Female`），非真实 `BodyPartDef`。
+> **已纠偏记录**：① `RJW.GonadzReloaded` 已在 `b36bbec4` 解除互斥，改走 `Compat/GonadzCompat.cs` 软反射桥共存；② 男女尿道实现为 XML `AnatomyNodeDef`（`BodyFluid_Node_UrethraMale/Female`），非真实 `BodyPartDef`。
 
 ---
 
@@ -10,31 +10,31 @@
 ### 1.1 真实 `BodyPartDef` 层（`Defs/BodyPartDefs/`，0 异性幽灵部位）
 
 - **胸部（`BodyParts_Breasts.xml`，直挂 RJW 原生 `Chest`，无冗余中间父壳）**：
-  - `Chest` → `MilkCum_LeftBreast`（8 HP, 40%）→ `MilkCum_LeftNipple`（4 HP, 20%）
-  - `Chest` → `MilkCum_RightBreast`（8 HP, 40%）→ `MilkCum_RightNipple`（4 HP, 20%）
+  - `Chest` → `BodyFluid_LeftBreast`（8 HP, 40%）→ `BodyFluid_LeftNipple`（4 HP, 20%）
+  - `Chest` → `BodyFluid_RightBreast`（8 HP, 40%）→ `BodyFluid_RightNipple`（4 HP, 20%）
   - 挂载补丁用 `PatchOperationConditional`；奶量细账唯一口径 `(parentBreastLoadID, Side)`；单侧支持大小/奶种/胸型/倍率 4 项覆盖。
 - **腔室（`BodyParts_Chambers.xml`，仅人形 `defName="Human"` 挂载）**：
-  - `Pelvis` → `MilkCum_Bladder`（唯一膀胱，无双膀胱、无连坐删膀胱）
-  - `Anus` → `MilkCum_Rectum`（唯一直肠）
+  - `Pelvis` → `BodyFluid_Bladder`（唯一膀胱，无双膀胱、无连坐删膀胱）
+  - `Anus` → `BodyFluid_Rectum`（唯一直肠）
 - **原生贴纸隐藏防死锁**：在 `Hediff.get_Visible` Postfix 隐藏原生 `Breasts`/`Penis`/`Vagina`/`Anus` 时，`BreastSideSync.IsSideVisible` 与 `GenitalStateSync.IsGenitalStateVisible` 必须带线程重入守卫跳过自身 Postfix。
 
 ### 1.2 XML `AnatomyNodeDef` 精细器官树（`Defs/AnatomyNodeDefs/AnatomyNodes_Reproductive.xml`，共 22 节点）
 
 由 `Comp_PawnAnatomy` 按角色实际持有的 RJW `Penis` / `Vagina` / `Anus` Hediff 的 `parentLoadID` 动态实例化：
-- **男性线**：`MilkCum_Node_Penis`、`MilkCum_Node_UrethraMale`、`MilkCum_Node_Prostate`、`MilkCum_Node_Scrotum`、`MilkCum_Node_LeftTestis`、`MilkCum_Node_RightTestis`、`MilkCum_Node_VasDeferens`、`MilkCum_Node_SeminalVesicle`
-- **女性线**：`MilkCum_Node_LabiaMajora`、`MilkCum_Node_LabiaMinora`、`MilkCum_Node_Vagina`、`MilkCum_Node_Hymen`（`canRegrow = false`）、`MilkCum_Node_Cervix`、`MilkCum_Node_Uterus`、`MilkCum_Node_LeftFallopianTube`、`MilkCum_Node_RightFallopianTube`、`MilkCum_Node_LeftOvary`、`MilkCum_Node_RightOvary`、`MilkCum_Node_UrethraFemale`、`MilkCum_Node_ClitoralHood`、`MilkCum_Node_Clitoris`
-- **肛周线**：`MilkCum_Node_AnalSphincter`
+- **男性线**：`BodyFluid_Node_Penis`、`BodyFluid_Node_UrethraMale`、`BodyFluid_Node_Prostate`、`BodyFluid_Node_Scrotum`、`BodyFluid_Node_LeftTestis`、`BodyFluid_Node_RightTestis`、`BodyFluid_Node_VasDeferens`、`BodyFluid_Node_SeminalVesicle`
+- **女性线**：`BodyFluid_Node_LabiaMajora`、`BodyFluid_Node_LabiaMinora`、`BodyFluid_Node_Vagina`、`BodyFluid_Node_Hymen`（`canRegrow = false`）、`BodyFluid_Node_Cervix`、`BodyFluid_Node_Uterus`、`BodyFluid_Node_LeftFallopianTube`、`BodyFluid_Node_RightFallopianTube`、`BodyFluid_Node_LeftOvary`、`BodyFluid_Node_RightOvary`、`BodyFluid_Node_UrethraFemale`、`BodyFluid_Node_ClitoralHood`、`BodyFluid_Node_Clitoris`
+- **肛周线**：`BodyFluid_Node_AnalSphincter`
 
-双性尿道路由：有阴茎走 `MilkCum_Node_UrethraMale`，仅阴道走 `MilkCum_Node_UrethraFemale`，**均连向唯一 `MilkCum_Bladder`**。
+双性尿道路由：有阴茎走 `BodyFluid_Node_UrethraMale`，仅阴道走 `BodyFluid_Node_UrethraFemale`，**均连向唯一 `BodyFluid_Bladder`**。
 
 ### 1.3 模组互斥与共存口径
 
 - **互斥（`About.xml` `<incompatibleWith>`）**：`teheeitsme525.rjwgenderorgansmod`（RJW Balls and Ovaries）、`rimworld.ekss.rjwex`、`ROBTRG.RJWGirlCumPlus`、`kcd.piercings`、`Euclidean.s16.core`、`Slug.GIY` 等（以 `About/About.xml` 为准）。
-- **已改共存**：`RJW.GonadzReloaded` 已移至 `<loadAfter>`，通过 `Source/MilkCum/Compat/GonadzCompat.cs` 软反射桥对接。
+- **已改共存**：`RJW.GonadzReloaded` 已移至 `<loadAfter>`，通过 `Source/BodyFluid/Compat/GonadzCompat.cs` 软反射桥对接。
 
 ---
 
-## 2. 三模块解耦统一权限（`Source/MilkCum/Milk/Permissions/`）
+## 2. 三模块解耦统一权限（`Source/BodyFluid/Milk/Permissions/`）
 
 旧权限 5 文件（`BreastAccess.cs`、`GenitalAccess.cs`、`PartAccessUtility.cs`、`CatheterControlDispatch.cs`、`BondageMilkingToils.cs`）已全部删除，统一改走 `[Flags] UnifiedBodyPort`（7 端口：左乳 / 右乳 / 阴茎 / 阴道 / 统一尿道 / 肛门 / 头部口）：
 

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_LatexBedRested.label>active latex bed comfort</BodyFluid_LatexBedRested.label>
+	<BodyFluid_LatexBedRested.description>Rested inside a supple active latex nursing bed that cushioned the skin and eased active suit tension.</BodyFluid_LatexBedRested.description>
+
+	<BodyFluid_LatexBedMuggy.label>muggy latex sheets</BodyFluid_LatexBedMuggy.label>
+	<BodyFluid_LatexBedMuggy.description>Slept on non-breathable latex sheets without protective latex apparel or skin adaptation.</BodyFluid_LatexBedMuggy.description>
+
+	<BodyFluid_LatexRecPodSoothe.label>sensory pod soothing</BodyFluid_LatexRecPodSoothe.label>
+	<BodyFluid_LatexRecPodSoothe.description>Calming neural resonance from an active latex recreation pod dulls assimilation rejection discomfort.</BodyFluid_LatexRecPodSoothe.description>
+
+	<BodyFluid_LatexRecPodResonance.label>simulated donor resonance</BodyFluid_LatexRecPodResonance.label>
+	<BodyFluid_LatexRecPodResonance.description>A recreation pod tuned to the donor's signature sustains a gentle comforting resonance even while the donor is away.</BodyFluid_LatexRecPodResonance.description>
+
+	<BodyFluid_LatexGlossCoating.label>glossy latex film</BodyFluid_LatexGlossCoating.label>
+	<BodyFluid_LatexGlossCoating.description>A slick, shiny latex film left from soaking in a liquid latex pool. Provides mild armor and beauty enhancement for half a day.</BodyFluid_LatexGlossCoating.description>
+
+	<BodyFluid_LatexDisplayStasis.label>display pod stasis</BodyFluid_LatexDisplayStasis.label>
+	<BodyFluid_LatexDisplayStasis.description>Suspended inside an active latex display pod at minimal metabolic consumption while freezing mood and pausing active suit decay.</BodyFluid_LatexDisplayStasis.description>
+</LanguageData>

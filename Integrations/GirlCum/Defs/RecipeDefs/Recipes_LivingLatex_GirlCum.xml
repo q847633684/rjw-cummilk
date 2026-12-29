@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<RecipeDef>
-		<defName>MilkCum_SynthesizeLivingLatex_GirlCum</defName>
+		<defName>BodyFluid_SynthesizeLivingLatex_GirlCum</defName>
 		<label>synthesize living latex essence (girl cum)</label>
 		<description>Culture raw latex with 5 units of girl cum to produce one unit of active latex essence stamped with the donor's identity and the girl cum lineage.</description>
 		<jobString>Synthesizing living latex.</jobString>
@@ -15,7 +15,7 @@
 			<li>DrugLab</li>
 			<li>BiofuelRefinery</li>
 		</recipeUsers>
-		<researchPrerequisite>MilkCum_Research_ActiveLatex</researchPrerequisite>
+		<researchPrerequisite>BodyFluid_Research_ActiveLatex</researchPrerequisite>
 		<ingredients>
 			<li>
 				<filter>
@@ -28,7 +28,7 @@
 			<li>
 				<filter>
 					<thingDefs>
-						<li>MilkCum_GirlCum</li>
+						<li>BodyFluid_GirlCum</li>
 					</thingDefs>
 				</filter>
 				<count>5</count>
@@ -37,11 +37,11 @@
 		<fixedIngredientFilter>
 			<thingDefs>
 				<li>Latex</li>
-				<li>MilkCum_GirlCum</li>
+				<li>BodyFluid_GirlCum</li>
 			</thingDefs>
 		</fixedIngredientFilter>
 		<products>
-			<MilkCum_LivingLatex>1</MilkCum_LivingLatex>
+			<BodyFluid_LivingLatex>1</BodyFluid_LivingLatex>
 		</products>
 	</RecipeDef>
 </Defs>

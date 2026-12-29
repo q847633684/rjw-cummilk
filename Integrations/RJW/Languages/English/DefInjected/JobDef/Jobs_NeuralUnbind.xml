@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-	<MilkCum_CoopNeuralUnbind.reportString>performing co-op neural unbinding on TargetA.</MilkCum_CoopNeuralUnbind.reportString>
-	<MilkCum_WaitCoopUnbind.reportString>assisting neural unbinding for TargetA.</MilkCum_WaitCoopUnbind.reportString>
-	<MilkCum_InstallHololock.reportString>fitting hololock on TargetA.</MilkCum_InstallHololock.reportString>
+	<BodyFluid_CoopNeuralUnbind.reportString>performing co-op neural unbinding on TargetA.</BodyFluid_CoopNeuralUnbind.reportString>
+	<BodyFluid_WaitCoopUnbind.reportString>assisting neural unbinding for TargetA.</BodyFluid_WaitCoopUnbind.reportString>
+	<BodyFluid_InstallHololock.reportString>fitting hololock on TargetA.</BodyFluid_InstallHololock.reportString>
 </LanguageData>

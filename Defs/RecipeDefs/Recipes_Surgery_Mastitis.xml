@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<RecipeDef>
-		<defName>MilkCum_TreatMastitis</defName>
+		<defName>BodyFluid_TreatMastitis</defName>
 		<label>treat mastitis</label>
 		<description>Drain and treat clogged or inflamed breasts. Requires milking-station research.</description>
-		<workerClass>MilkCum.Milk.Jobs.Recipe_TreatMastitis</workerClass>
+		<workerClass>BodyFluid.Lactation.Recipe_TreatMastitis</workerClass>
 		<jobString>Treating mastitis.</jobString>
 		<soundWorking>Recipe_Surgery</soundWorking>
 		<workSpeedStat>MedicalOperationSpeed</workSpeedStat>
@@ -22,7 +22,7 @@
 		<skillRequirements>
 			<Medicine>4</Medicine>
 		</skillRequirements>
-		<researchPrerequisite>MilkCum_Research_ReproductiveMedicine</researchPrerequisite>
+		<researchPrerequisite>BodyFluid_Research_ReproductiveMedicine</researchPrerequisite>
 		<ingredients>
 			<li>
 				<filter>
@@ -39,7 +39,7 @@
 			</categories>
 		</fixedIngredientFilter>
 		<modExtensions>
-			<li Class="MilkCum.Milk.Defs.DefModExtension_SurgeryAccess">
+			<li Class="BodyFluid.Lactation.DefModExtension_SurgeryAccess">
 				<port>None</port>
 				<keepOpenAfter>true</keepOpenAfter>
 				<isMedical>true</isMedical>

@@ -4,7 +4,7 @@
 	     Route 1A: Ordinary Latex -> Active Latex (Tailor Benches)
 	     ============================================================ -->
 	<RecipeDef>
-		<defName>MilkCum_UpgradeActiveCatsuit</defName>
+		<defName>BodyFluid_UpgradeActiveCatsuit</defName>
 		<label>upgrade to active latex catsuit</label>
 		<description>Infuse a latex catsuit with active latex essence and stabilizing neutroamine, upgrading it into an active latex catsuit stamped with the essence donor and lineage while preserving best quality.</description>
 		<jobString>Upgrading latex catsuit.</jobString>
@@ -18,12 +18,12 @@
 			<li>ElectricTailoringBench</li>
 			<li>HandTailoringBench</li>
 		</recipeUsers>
-		<researchPrerequisite>MilkCum_Research_ActiveLatex</researchPrerequisite>
+		<researchPrerequisite>BodyFluid_Research_ActiveLatex</researchPrerequisite>
 		<ingredients>
 			<li>
 				<filter>
 					<thingDefs>
-						<li>MilkCum_NanoSuit</li>
+						<li>BodyFluid_NanoSuit</li>
 					</thingDefs>
 				</filter>
 				<count>1</count>
@@ -31,7 +31,7 @@
 			<li>
 				<filter>
 					<thingDefs>
-						<li>MilkCum_LivingLatex</li>
+						<li>BodyFluid_LivingLatex</li>
 					</thingDefs>
 				</filter>
 				<count>16</count>
@@ -47,8 +47,8 @@
 		</ingredients>
 		<fixedIngredientFilter>
 			<thingDefs>
-				<li>MilkCum_NanoSuit</li>
-				<li>MilkCum_LivingLatex</li>
+				<li>BodyFluid_NanoSuit</li>
+				<li>BodyFluid_LivingLatex</li>
 				<li>Neutroamine</li>
 			</thingDefs>
 		</fixedIngredientFilter>
@@ -58,7 +58,7 @@
 	</RecipeDef>
 
 	<RecipeDef>
-		<defName>MilkCum_UpgradeActiveHarness</defName>
+		<defName>BodyFluid_UpgradeActiveHarness</defName>
 		<label>upgrade to active latex harness</label>
 		<description>Infuse a latex harness with active latex essence and stabilizing neutroamine, upgrading it into an active latex harness stamped with the essence donor and lineage while preserving best quality.</description>
 		<jobString>Upgrading latex harness.</jobString>
@@ -72,12 +72,12 @@
 			<li>ElectricTailoringBench</li>
 			<li>HandTailoringBench</li>
 		</recipeUsers>
-		<researchPrerequisite>MilkCum_Research_ActiveLatex</researchPrerequisite>
+		<researchPrerequisite>BodyFluid_Research_ActiveLatex</researchPrerequisite>
 		<ingredients>
 			<li>
 				<filter>
 					<thingDefs>
-						<li>MilkCum_NanoHarness</li>
+						<li>BodyFluid_NanoHarness</li>
 					</thingDefs>
 				</filter>
 				<count>1</count>
@@ -85,7 +85,7 @@
 			<li>
 				<filter>
 					<thingDefs>
-						<li>MilkCum_LivingLatex</li>
+						<li>BodyFluid_LivingLatex</li>
 					</thingDefs>
 				</filter>
 				<count>8</count>
@@ -101,8 +101,8 @@
 		</ingredients>
 		<fixedIngredientFilter>
 			<thingDefs>
-				<li>MilkCum_NanoHarness</li>
-				<li>MilkCum_LivingLatex</li>
+				<li>BodyFluid_NanoHarness</li>
+				<li>BodyFluid_LivingLatex</li>
 				<li>Neutroamine</li>
 			</thingDefs>
 		</fixedIngredientFilter>
@@ -112,7 +112,7 @@
 	</RecipeDef>
 
 	<RecipeDef>
-		<defName>MilkCum_UpgradeActiveKittenMask</defName>
+		<defName>BodyFluid_UpgradeActiveKittenMask</defName>
 		<label>upgrade to active latex kitten mask</label>
 		<description>Infuse a latex cat hood with active latex essence and stabilizing neutroamine, upgrading it into an active latex kitten mask stamped with the essence donor and lineage while preserving best quality.</description>
 		<jobString>Upgrading latex cat hood.</jobString>
@@ -126,12 +126,12 @@
 			<li>ElectricTailoringBench</li>
 			<li>HandTailoringBench</li>
 		</recipeUsers>
-		<researchPrerequisite>MilkCum_Research_ActiveLatex</researchPrerequisite>
+		<researchPrerequisite>BodyFluid_Research_ActiveLatex</researchPrerequisite>
 		<ingredients>
 			<li>
 				<filter>
 					<thingDefs>
-						<li>MilkCum_NanoHoodCat</li>
+						<li>BodyFluid_NanoHoodCat</li>
 					</thingDefs>
 				</filter>
 				<count>1</count>
@@ -139,7 +139,7 @@
 			<li>
 				<filter>
 					<thingDefs>
-						<li>MilkCum_LivingLatex</li>
+						<li>BodyFluid_LivingLatex</li>
 					</thingDefs>
 				</filter>
 				<count>6</count>
@@ -155,8 +155,8 @@
 		</ingredients>
 		<fixedIngredientFilter>
 			<thingDefs>
-				<li>MilkCum_NanoHoodCat</li>
-				<li>MilkCum_LivingLatex</li>
+				<li>BodyFluid_NanoHoodCat</li>
+				<li>BodyFluid_LivingLatex</li>
 				<li>Neutroamine</li>
 			</thingDefs>
 		</fixedIngredientFilter>
@@ -169,7 +169,7 @@
 	     Route 1B: Active Latex -> Transparent Active Latex
 	     ============================================================ -->
 	<RecipeDef>
-		<defName>MilkCum_UpgradeTransparentCatsuit</defName>
+		<defName>BodyFluid_UpgradeTransparentCatsuit</defName>
 		<label>upgrade to transparent active latex catsuit</label>
 		<description>Weave hyperweave and stabilizing neutroamine into an existing active latex catsuit, upgrading it into a transparent active latex catsuit while preserving donor stamp, lineage, and best quality.</description>
 		<jobString>Upgrading active latex catsuit.</jobString>
@@ -183,7 +183,7 @@
 			<li>ElectricTailoringBench</li>
 			<li>HandTailoringBench</li>
 		</recipeUsers>
-		<researchPrerequisite>MilkCum_Research_TransparentLatex</researchPrerequisite>
+		<researchPrerequisite>BodyFluid_Research_TransparentLatex</researchPrerequisite>
 		<ingredients>
 			<li>
 				<filter>
@@ -223,7 +223,7 @@
 	</RecipeDef>
 
 	<RecipeDef>
-		<defName>MilkCum_UpgradeTransparentHarness</defName>
+		<defName>BodyFluid_UpgradeTransparentHarness</defName>
 		<label>upgrade to transparent active latex harness</label>
 		<description>Weave hyperweave and stabilizing neutroamine into an existing active latex harness, upgrading it into a transparent active latex harness while preserving donor stamp, lineage, and best quality.</description>
 		<jobString>Upgrading active latex harness.</jobString>
@@ -237,7 +237,7 @@
 			<li>ElectricTailoringBench</li>
 			<li>HandTailoringBench</li>
 		</recipeUsers>
-		<researchPrerequisite>MilkCum_Research_TransparentLatex</researchPrerequisite>
+		<researchPrerequisite>BodyFluid_Research_TransparentLatex</researchPrerequisite>
 		<ingredients>
 			<li>
 				<filter>
@@ -277,7 +277,7 @@
 	</RecipeDef>
 
 	<RecipeDef>
-		<defName>MilkCum_UpgradeTransparentKittenMask</defName>
+		<defName>BodyFluid_UpgradeTransparentKittenMask</defName>
 		<label>upgrade to transparent active latex kitten mask</label>
 		<description>Weave hyperweave and stabilizing neutroamine into an existing active latex kitten mask, upgrading it into a transparent active latex kitten mask while preserving donor stamp, lineage, and best quality.</description>
 		<jobString>Upgrading active latex kitten mask.</jobString>
@@ -291,7 +291,7 @@
 			<li>ElectricTailoringBench</li>
 			<li>HandTailoringBench</li>
 		</recipeUsers>
-		<researchPrerequisite>MilkCum_Research_TransparentLatex</researchPrerequisite>
+		<researchPrerequisite>BodyFluid_Research_TransparentLatex</researchPrerequisite>
 		<ingredients>
 			<li>
 				<filter>
@@ -335,7 +335,7 @@
 	     (RJW patch adds Portable Cum & Vagina Pumps)
 	     ============================================================ -->
 	<RecipeDef>
-		<defName>MilkCum_UpgradeActiveNanoBodysuit</defName>
+		<defName>BodyFluid_UpgradeActiveNanoBodysuit</defName>
 		<label>assemble active nano bodysuit</label>
 		<description>Integrate a complete transparent active latex set, robe, full hood, open-mouth hood, portable pump modules, active latex essence, and spacer components into an active nano bodysuit capable of toggling glossy obsidian and optical transparent modes across all six morph forms. All transparent active garments and essence must share the same donor.</description>
 		<jobString>Assembling active nano bodysuit.</jobString>
@@ -348,7 +348,7 @@
 		<recipeUsers>
 			<li>FabricationBench</li>
 		</recipeUsers>
-		<researchPrerequisite>MilkCum_Research_NanoBodysuit</researchPrerequisite>
+		<researchPrerequisite>BodyFluid_Research_NanoBodysuit</researchPrerequisite>
 		<skillRequirements>
 			<Crafting>8</Crafting>
 		</skillRequirements>
@@ -380,7 +380,7 @@
 			<li>
 				<filter>
 					<thingDefs>
-						<li>MilkCum_NanoRobe</li>
+						<li>BodyFluid_NanoRobe</li>
 					</thingDefs>
 				</filter>
 				<count>1</count>
@@ -388,7 +388,7 @@
 			<li>
 				<filter>
 					<thingDefs>
-						<li>MilkCum_NanoHood</li>
+						<li>BodyFluid_NanoHood</li>
 					</thingDefs>
 				</filter>
 				<count>1</count>
@@ -396,7 +396,7 @@
 			<li>
 				<filter>
 					<thingDefs>
-						<li>MilkCum_NanoGloryHoleHood</li>
+						<li>BodyFluid_NanoGloryHoleHood</li>
 					</thingDefs>
 				</filter>
 				<count>1</count>
@@ -404,7 +404,7 @@
 			<li>
 				<filter>
 					<thingDefs>
-						<li>MilkCum_PortableBreastPump</li>
+						<li>BodyFluid_PortableBreastPump</li>
 					</thingDefs>
 				</filter>
 				<count>1</count>
@@ -412,7 +412,7 @@
 			<li>
 				<filter>
 					<thingDefs>
-						<li>MilkCum_LivingLatex</li>
+						<li>BodyFluid_LivingLatex</li>
 					</thingDefs>
 				</filter>
 				<count>6</count>
@@ -447,18 +447,18 @@
 				<li>LL_TransparentLivingLatexCatsuit</li>
 				<li>LL_TransparentLivingLatexHarness</li>
 				<li>LL_TransparentLivingLatexKittenMask</li>
-				<li>MilkCum_NanoRobe</li>
-				<li>MilkCum_NanoHood</li>
-				<li>MilkCum_NanoGloryHoleHood</li>
-				<li>MilkCum_PortableBreastPump</li>
-				<li>MilkCum_LivingLatex</li>
+				<li>BodyFluid_NanoRobe</li>
+				<li>BodyFluid_NanoHood</li>
+				<li>BodyFluid_NanoGloryHoleHood</li>
+				<li>BodyFluid_PortableBreastPump</li>
+				<li>BodyFluid_LivingLatex</li>
 				<li>Plasteel</li>
 				<li>Steel</li>
 				<li>ComponentSpacer</li>
 			</thingDefs>
 		</fixedIngredientFilter>
 		<products>
-			<MilkCum_NanoBodysuit>1</MilkCum_NanoBodysuit>
+			<BodyFluid_NanoBodysuit>1</BodyFluid_NanoBodysuit>
 		</products>
 	</RecipeDef>
 
@@ -466,7 +466,7 @@
 	     Route 2: Vacuum -> Armored Vacuum -> Active Cyber Heavy Exosuit
 	     ============================================================ -->
 	<RecipeDef>
-		<defName>MilkCum_UpgradeArmoredVacSuit</defName>
+		<defName>BodyFluid_UpgradeArmoredVacSuit</defName>
 		<label>upgrade to armored latex vacuum suit</label>
 		<description>Reinforce a latex vacuum suit with powered plasteel armor plating and spacer components, preserving best quality.</description>
 		<jobString>Upgrading vacuum suit.</jobString>
@@ -479,7 +479,7 @@
 		<recipeUsers>
 			<li>FabricationBench</li>
 		</recipeUsers>
-		<researchPrerequisite>MilkCum_Research_TransparentLatex</researchPrerequisite>
+		<researchPrerequisite>BodyFluid_Research_TransparentLatex</researchPrerequisite>
 		<ingredients>
 			<li>
 				<filter>
@@ -519,7 +519,7 @@
 	</RecipeDef>
 
 	<RecipeDef>
-		<defName>MilkCum_UpgradeArmoredVacHelmet</defName>
+		<defName>BodyFluid_UpgradeArmoredVacHelmet</defName>
 		<label>upgrade to armored latex vacuum helmet</label>
 		<description>Reinforce a latex vacuum helmet with powered plasteel armor plating and spacer components, preserving best quality.</description>
 		<jobString>Upgrading vacuum helmet.</jobString>
@@ -532,7 +532,7 @@
 		<recipeUsers>
 			<li>FabricationBench</li>
 		</recipeUsers>
-		<researchPrerequisite>MilkCum_Research_TransparentLatex</researchPrerequisite>
+		<researchPrerequisite>BodyFluid_Research_TransparentLatex</researchPrerequisite>
 		<ingredients>
 			<li>
 				<filter>
@@ -572,7 +572,7 @@
 	</RecipeDef>
 
 	<RecipeDef>
-		<defName>MilkCum_UpgradeActiveCyberExosuit</defName>
+		<defName>BodyFluid_UpgradeActiveCyberExosuit</defName>
 		<label>upgrade to active cyber heavy exosuit</label>
 		<description>Integrate active latex essence, an AI persona core, and heavy armor reinforcement into an armored latex vacuum suit. Inherits the essence donor stamp and preserves best quality.</description>
 		<jobString>Upgrading armored vacuum suit.</jobString>
@@ -585,7 +585,7 @@
 		<recipeUsers>
 			<li>FabricationBench</li>
 		</recipeUsers>
-		<researchPrerequisite>MilkCum_Research_ActiveExosuits</researchPrerequisite>
+		<researchPrerequisite>BodyFluid_Research_ActiveExosuits</researchPrerequisite>
 		<skillRequirements>
 			<Crafting>12</Crafting>
 		</skillRequirements>
@@ -601,7 +601,7 @@
 			<li>
 				<filter>
 					<thingDefs>
-						<li>MilkCum_LivingLatex</li>
+						<li>BodyFluid_LivingLatex</li>
 					</thingDefs>
 				</filter>
 				<count>28</count>
@@ -650,7 +650,7 @@
 		<fixedIngredientFilter>
 			<thingDefs>
 				<li>RDF_ArmoredVacSuit</li>
-				<li>MilkCum_LivingLatex</li>
+				<li>BodyFluid_LivingLatex</li>
 				<li>Neutroamine</li>
 				<li>Plasteel</li>
 				<li>Uranium</li>
@@ -659,12 +659,12 @@
 			</thingDefs>
 		</fixedIngredientFilter>
 		<products>
-			<MilkCum_CyberBitchSuit>1</MilkCum_CyberBitchSuit>
+			<BodyFluid_CyberBitchSuit>1</BodyFluid_CyberBitchSuit>
 		</products>
 	</RecipeDef>
 
 	<RecipeDef>
-		<defName>MilkCum_UpgradeActiveCyberHelmet</defName>
+		<defName>BodyFluid_UpgradeActiveCyberHelmet</defName>
 		<label>upgrade to active cyber exosuit helmet</label>
 		<description>Integrate active latex essence and heavy reinforcement into an armored latex vacuum helmet. Inherits the essence donor stamp and preserves best quality.</description>
 		<jobString>Upgrading armored vacuum helmet.</jobString>
@@ -677,7 +677,7 @@
 		<recipeUsers>
 			<li>FabricationBench</li>
 		</recipeUsers>
-		<researchPrerequisite>MilkCum_Research_ActiveExosuits</researchPrerequisite>
+		<researchPrerequisite>BodyFluid_Research_ActiveExosuits</researchPrerequisite>
 		<skillRequirements>
 			<Crafting>12</Crafting>
 		</skillRequirements>
@@ -693,7 +693,7 @@
 			<li>
 				<filter>
 					<thingDefs>
-						<li>MilkCum_LivingLatex</li>
+						<li>BodyFluid_LivingLatex</li>
 					</thingDefs>
 				</filter>
 				<count>10</count>
@@ -726,14 +726,14 @@
 		<fixedIngredientFilter>
 			<thingDefs>
 				<li>RDF_ArmoredVacHelmet</li>
-				<li>MilkCum_LivingLatex</li>
+				<li>BodyFluid_LivingLatex</li>
 				<li>Neutroamine</li>
 				<li>Uranium</li>
 				<li>ComponentSpacer</li>
 			</thingDefs>
 		</fixedIngredientFilter>
 		<products>
-			<MilkCum_CyberBitchSuitHelmet>1</MilkCum_CyberBitchSuitHelmet>
+			<BodyFluid_CyberBitchSuitHelmet>1</BodyFluid_CyberBitchSuitHelmet>
 		</products>
 	</RecipeDef>
 
@@ -741,7 +741,7 @@
 	     Route 3: Active Latex Catsuit -> Active Pet Heavy Exosuit
 	     ============================================================ -->
 	<RecipeDef>
-		<defName>MilkCum_UpgradeActivePetExosuit</defName>
+		<defName>BodyFluid_UpgradeActivePetExosuit</defName>
 		<label>upgrade to active pet heavy exosuit</label>
 		<description>Build an armored fox-pattern heavy exosuit shell around an existing active latex catsuit. The base catsuit and active latex essence must share the same donor.</description>
 		<jobString>Upgrading active catsuit into heavy exosuit.</jobString>
@@ -754,7 +754,7 @@
 		<recipeUsers>
 			<li>FabricationBench</li>
 		</recipeUsers>
-		<researchPrerequisite>MilkCum_Research_ActiveExosuits</researchPrerequisite>
+		<researchPrerequisite>BodyFluid_Research_ActiveExosuits</researchPrerequisite>
 		<ingredients>
 			<li>
 				<filter>
@@ -767,7 +767,7 @@
 			<li>
 				<filter>
 					<thingDefs>
-						<li>MilkCum_LivingLatex</li>
+						<li>BodyFluid_LivingLatex</li>
 					</thingDefs>
 				</filter>
 				<count>12</count>
@@ -808,7 +808,7 @@
 		<fixedIngredientFilter>
 			<thingDefs>
 				<li>LL_LivingLatexCatsuit</li>
-				<li>MilkCum_LivingLatex</li>
+				<li>BodyFluid_LivingLatex</li>
 				<li>Neutroamine</li>
 				<li>Plasteel</li>
 				<li>Uranium</li>
@@ -821,7 +821,7 @@
 	</RecipeDef>
 
 	<RecipeDef>
-		<defName>MilkCum_UpgradeActiveBra</defName>
+		<defName>BodyFluid_UpgradeActiveBra</defName>
 		<label>upgrade to active latex bra</label>
 		<description>Infuse a latex bra with active latex essence, upgrading it into an active latex bra with built-in breast pump controls.</description>
 		<jobString>Upgrading latex bra.</jobString>
@@ -835,20 +835,20 @@
 			<li>ElectricTailoringBench</li>
 			<li>HandTailoringBench</li>
 		</recipeUsers>
-		<researchPrerequisite>MilkCum_Research_ActiveLatex</researchPrerequisite>
+		<researchPrerequisite>BodyFluid_Research_ActiveLatex</researchPrerequisite>
 		<ingredients>
 			<li><filter><thingDefs><li>RDF_LatexBra</li></thingDefs></filter><count>1</count></li>
-			<li><filter><thingDefs><li>MilkCum_LivingLatex</li></thingDefs></filter><count>10</count></li>
+			<li><filter><thingDefs><li>BodyFluid_LivingLatex</li></thingDefs></filter><count>10</count></li>
 			<li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>5</count></li>
 		</ingredients>
 		<fixedIngredientFilter>
-			<thingDefs><li>RDF_LatexBra</li><li>MilkCum_LivingLatex</li><li>Neutroamine</li></thingDefs>
+			<thingDefs><li>RDF_LatexBra</li><li>BodyFluid_LivingLatex</li><li>Neutroamine</li></thingDefs>
 		</fixedIngredientFilter>
 		<products><LL_LivingLatexBra>1</LL_LivingLatexBra></products>
 	</RecipeDef>
 
 	<RecipeDef>
-		<defName>MilkCum_UpgradeTransparentBra</defName>
+		<defName>BodyFluid_UpgradeTransparentBra</defName>
 		<label>upgrade to transparent active latex bra</label>
 		<description>Refine an active latex bra with hyperweave into a transparent active latex bra.</description>
 		<jobString>Upgrading active latex bra.</jobString>
@@ -862,7 +862,7 @@
 			<li>ElectricTailoringBench</li>
 			<li>HandTailoringBench</li>
 		</recipeUsers>
-		<researchPrerequisite>MilkCum_Research_TransparentLatex</researchPrerequisite>
+		<researchPrerequisite>BodyFluid_Research_TransparentLatex</researchPrerequisite>
 		<ingredients>
 			<li><filter><thingDefs><li>LL_LivingLatexBra</li></thingDefs></filter><count>1</count></li>
 			<li><filter><thingDefs><li>Hyperweave</li></thingDefs></filter><count>12</count></li>
@@ -875,7 +875,7 @@
 	</RecipeDef>
 
 	<RecipeDef>
-		<defName>MilkCum_UpgradeActiveUnderwear</defName>
+		<defName>BodyFluid_UpgradeActiveUnderwear</defName>
 		<label>upgrade to active latex underwear</label>
 		<description>Infuse latex underwear with active latex essence, adding lower-body pumps, catheter, and plug controls.</description>
 		<jobString>Upgrading latex underwear.</jobString>
@@ -889,20 +889,20 @@
 			<li>ElectricTailoringBench</li>
 			<li>HandTailoringBench</li>
 		</recipeUsers>
-		<researchPrerequisite>MilkCum_Research_ActiveLatex</researchPrerequisite>
+		<researchPrerequisite>BodyFluid_Research_ActiveLatex</researchPrerequisite>
 		<ingredients>
 			<li><filter><thingDefs><li>RDF_Underwear</li></thingDefs></filter><count>1</count></li>
-			<li><filter><thingDefs><li>MilkCum_LivingLatex</li></thingDefs></filter><count>10</count></li>
+			<li><filter><thingDefs><li>BodyFluid_LivingLatex</li></thingDefs></filter><count>10</count></li>
 			<li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>5</count></li>
 		</ingredients>
 		<fixedIngredientFilter>
-			<thingDefs><li>RDF_Underwear</li><li>MilkCum_LivingLatex</li><li>Neutroamine</li></thingDefs>
+			<thingDefs><li>RDF_Underwear</li><li>BodyFluid_LivingLatex</li><li>Neutroamine</li></thingDefs>
 		</fixedIngredientFilter>
 		<products><LL_LivingLatexUnderwear>1</LL_LivingLatexUnderwear></products>
 	</RecipeDef>
 
 	<RecipeDef>
-		<defName>MilkCum_UpgradeTransparentUnderwear</defName>
+		<defName>BodyFluid_UpgradeTransparentUnderwear</defName>
 		<label>upgrade to transparent active latex underwear</label>
 		<description>Refine active latex underwear with hyperweave into a transparent active latex underwear.</description>
 		<jobString>Upgrading active latex underwear.</jobString>
@@ -916,7 +916,7 @@
 			<li>ElectricTailoringBench</li>
 			<li>HandTailoringBench</li>
 		</recipeUsers>
-		<researchPrerequisite>MilkCum_Research_TransparentLatex</researchPrerequisite>
+		<researchPrerequisite>BodyFluid_Research_TransparentLatex</researchPrerequisite>
 		<ingredients>
 			<li><filter><thingDefs><li>LL_LivingLatexUnderwear</li></thingDefs></filter><count>1</count></li>
 			<li><filter><thingDefs><li>Hyperweave</li></thingDefs></filter><count>12</count></li>

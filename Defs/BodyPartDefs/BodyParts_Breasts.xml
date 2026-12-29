@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<BodyPartDef>
-		<defName>MilkCum_LeftBreast</defName>
+		<defName>BodyFluid_LeftBreast</defName>
 		<label>left breast</label>
 		<hitPoints>12</hitPoints>
 		<frostbiteVulnerability>0.15</frostbiteVulnerability>
@@ -11,14 +11,14 @@
 		<bleedRate>0.5</bleedRate>
 		<canSuggestAmputation>false</canSuggestAmputation>
 		<modExtensions>
-			<li Class="MilkCum.Milk.Defs.DefModExtension_AnatomyPartMeta">
+			<li Class="BodyFluid.Lactation.DefModExtension_AnatomyPartMeta">
 				<canRegrow>true</canRegrow>
 			</li>
 		</modExtensions>
 	</BodyPartDef>
 
 	<BodyPartDef>
-		<defName>MilkCum_RightBreast</defName>
+		<defName>BodyFluid_RightBreast</defName>
 		<label>right breast</label>
 		<hitPoints>12</hitPoints>
 		<frostbiteVulnerability>0.15</frostbiteVulnerability>
@@ -28,14 +28,14 @@
 		<bleedRate>0.5</bleedRate>
 		<canSuggestAmputation>false</canSuggestAmputation>
 		<modExtensions>
-			<li Class="MilkCum.Milk.Defs.DefModExtension_AnatomyPartMeta">
+			<li Class="BodyFluid.Lactation.DefModExtension_AnatomyPartMeta">
 				<canRegrow>true</canRegrow>
 			</li>
 		</modExtensions>
 	</BodyPartDef>
 
 	<BodyPartDef>
-		<defName>MilkCum_LeftNipple</defName>
+		<defName>BodyFluid_LeftNipple</defName>
 		<label>left nipple</label>
 		<hitPoints>6</hitPoints>
 		<frostbiteVulnerability>0.15</frostbiteVulnerability>
@@ -45,14 +45,14 @@
 		<bleedRate>0.2</bleedRate>
 		<canSuggestAmputation>false</canSuggestAmputation>
 		<modExtensions>
-			<li Class="MilkCum.Milk.Defs.DefModExtension_AnatomyPartMeta">
+			<li Class="BodyFluid.Lactation.DefModExtension_AnatomyPartMeta">
 				<canRegrow>true</canRegrow>
 			</li>
 		</modExtensions>
 	</BodyPartDef>
 
 	<BodyPartDef>
-		<defName>MilkCum_RightNipple</defName>
+		<defName>BodyFluid_RightNipple</defName>
 		<label>right nipple</label>
 		<hitPoints>6</hitPoints>
 		<frostbiteVulnerability>0.15</frostbiteVulnerability>
@@ -62,7 +62,7 @@
 		<bleedRate>0.2</bleedRate>
 		<canSuggestAmputation>false</canSuggestAmputation>
 		<modExtensions>
-			<li Class="MilkCum.Milk.Defs.DefModExtension_AnatomyPartMeta">
+			<li Class="BodyFluid.Lactation.DefModExtension_AnatomyPartMeta">
 				<canRegrow>true</canRegrow>
 			</li>
 		</modExtensions>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_LivingLatexRejectionThought.stages.0.label>living latex rejection</BodyFluid_LivingLatexRejectionThought.stages.0.label>
+	<BodyFluid_LivingLatexRejectionThought.stages.0.description>The immersion tube's fluid came from the wrong donor. My suit seared against my skin and made my stomach churn.</BodyFluid_LivingLatexRejectionThought.stages.0.description>
+	<BodyFluid_FluidFeedVoluntary.stages.0.label>fed by fluid dispenser</BodyFluid_FluidFeedVoluntary.stages.0.label>
+	<BodyFluid_FluidFeedVoluntary.stages.0.description>A quick, convenient feeding cycle through the machine hose.</BodyFluid_FluidFeedVoluntary.stages.0.description>
+	<BodyFluid_FluidFeedVoluntary.stages.1.label>warm milk from dispenser</BodyFluid_FluidFeedVoluntary.stages.1.label>
+	<BodyFluid_FluidFeedVoluntary.stages.1.description>That warm milk from the feeding station was surprisingly soothing.</BodyFluid_FluidFeedVoluntary.stages.1.description>
+	<BodyFluid_FluidFeedForced.stages.0.label>force-fed by machine</BodyFluid_FluidFeedForced.stages.0.label>
+	<BodyFluid_FluidFeedForced.stages.0.description>I was restrained at a feeding machine and had fluid pumped down my throat through a hose.</BodyFluid_FluidFeedForced.stages.0.description>
+</LanguageData>

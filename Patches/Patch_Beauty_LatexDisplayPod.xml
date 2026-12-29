@@ -3,7 +3,7 @@
 	<Operation Class="PatchOperationAdd">
 		<xpath>Defs/StatDef[defName="Beauty"]/parts</xpath>
 		<value>
-			<li Class="MilkCum.Milk.Buildings.StatPart_LatexDisplayBeauty" />
+			<li Class="BodyFluid.Latex.StatPart_LatexDisplayBeauty" />
 		</value>
 	</Operation>
 </Patch>

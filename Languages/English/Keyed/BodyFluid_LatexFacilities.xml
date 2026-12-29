@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid.LivingLatexTube.EjectedEarly>{0} exited {1} early (progress and remaining fluid preserved).</BodyFluid.LivingLatexTube.EjectedEarly>
+	<BodyFluid.LivingLatexTube.PowerLossEject>{1} lost power or broke down and safely ejected {0} (remaining living latex essence stays inside).</BodyFluid.LivingLatexTube.PowerLossEject>
+	<BodyFluid.LivingLatexTube.Rejection>Rejection alert: {0}'s living latex (donor {1}) does not match the tube essence (donor {2}); repair and assimilation blocked.</BodyFluid.LivingLatexTube.Rejection>
+	<BodyFluid.LivingLatexTube.InspectFluid>Stored living latex essence: {0}/{1} ({2})</BodyFluid.LivingLatexTube.InspectFluid>
+	<BodyFluid.LivingLatexTube.InspectProducer>Current bath donor: {0}</BodyFluid.LivingLatexTube.InspectProducer>
+	<BodyFluid.LivingLatexTube.ProducerNone>none</BodyFluid.LivingLatexTube.ProducerNone>
+	<BodyFluid.LivingLatexTube.InspectPreferred>Preferred donor: {0}</BodyFluid.LivingLatexTube.InspectPreferred>
+	<BodyFluid.LivingLatexTube.InspectMode>Mode: {0}</BodyFluid.LivingLatexTube.InspectMode>
+	<BodyFluid.LivingLatexTube.InspectOccupant>Occupant: {0}</BodyFluid.LivingLatexTube.InspectOccupant>
+	<BodyFluid.LivingLatexTube.ModeMaintenance>Maintenance</BodyFluid.LivingLatexTube.ModeMaintenance>
+	<BodyFluid.LivingLatexTube.ModeStasis>Stasis / Display</BodyFluid.LivingLatexTube.ModeStasis>
+	<BodyFluid.LivingLatexTube.AutoRefuel>Auto-refill living latex essence</BodyFluid.LivingLatexTube.AutoRefuel>
+	<BodyFluid.LivingLatexTube.AutoRefuelDesc>When enabled, haulers automatically refill matching donor and lineage living latex essence. Each fill locks to one donor and lineage and auto-clears when empty; empty unlocked tubes prioritize donors matching damaged worn living latex suits.</BodyFluid.LivingLatexTube.AutoRefuelDesc>
+	<BodyFluid.LivingLatexTube.ModeDesc>Toggle between Maintenance (auto-ejects when repairs and assimilation finish) and Stasis / Display (0.05x hunger, paused mood fluctuation).</BodyFluid.LivingLatexTube.ModeDesc>
+	<BodyFluid.LivingLatexTube.SetProducer>Donor lock: {0}</BodyFluid.LivingLatexTube.SetProducer>
+	<BodyFluid.LivingLatexTube.ProducerAuto>Auto (lock on first fill)</BodyFluid.LivingLatexTube.ProducerAuto>
+	<BodyFluid.LivingLatexTube.SetProducerDesc>Optionally restrict this tube to accept living latex from one specific donor, or leave on automatic locking.</BodyFluid.LivingLatexTube.SetProducerDesc>
+	<BodyFluid.LivingLatexTube.WakeEject>Wake &amp; eject</BodyFluid.LivingLatexTube.WakeEject>
+	<BodyFluid.LivingLatexTube.WakeEjectDesc>Safely eject {0} immediately (already-repaired durability and remaining fluid are kept).</BodyFluid.LivingLatexTube.WakeEjectDesc>
+	<BodyFluid.LivingLatexTube.DrainReclaim>Drain &amp; reclaim essence ({0})</BodyFluid.LivingLatexTube.DrainReclaim>
+	<BodyFluid.LivingLatexTube.DrainReclaimDesc>Drain the tube and spawn {0} stamped living latex essence vials preserving donor and lineage, clearing the bath lock.</BodyFluid.LivingLatexTube.DrainReclaimDesc>
+	<BodyFluid.LivingLatexTube.ProducerConflict>{0} (conflicts with current bath donor)</BodyFluid.LivingLatexTube.ProducerConflict>
+	<BodyFluid.LivingLatexTube.MenuUnpowered>Cannot enter tube (unpowered or broken down)</BodyFluid.LivingLatexTube.MenuUnpowered>
+	<BodyFluid.LivingLatexTube.MenuOccupied>Cannot enter tube (occupied)</BodyFluid.LivingLatexTube.MenuOccupied>
+	<BodyFluid.LivingLatexTube.MenuEnterMaintenance>Enter tube (Maintenance)</BodyFluid.LivingLatexTube.MenuEnterMaintenance>
+	<BodyFluid.LivingLatexTube.MenuEnterStasis>Enter tube (Stasis / Display)</BodyFluid.LivingLatexTube.MenuEnterStasis>
+	<BodyFluid.LivingLatexTube.MenuCarryPawn>Carry {0} to living latex tube</BodyFluid.LivingLatexTube.MenuCarryPawn>
+
+	<BodyFluid.FluidFeedMachine.InspectNutrition>Nutrition stored: {0}/{1}</BodyFluid.FluidFeedMachine.InspectNutrition>
+	<BodyFluid.FluidFeedMachine.InspectFluid>Current fluid: {0}</BodyFluid.FluidFeedMachine.InspectFluid>
+	<BodyFluid.FluidFeedMachine.InspectProducer>Producer stamp: {0}</BodyFluid.FluidFeedMachine.InspectProducer>
+	<BodyFluid.FluidFeedMachine.AutoRefuel>Auto-refill fluid</BodyFluid.FluidFeedMachine.AutoRefuel>
+	<BodyFluid.FluidFeedMachine.AutoRefuelDesc>When enabled, haulers automatically refill accepted nutritional fluids (animal milk, human milk, cum, or girl cum; never living latex).</BodyFluid.FluidFeedMachine.AutoRefuelDesc>
+	<BodyFluid.FluidFeedMachine.AllowVoluntary>Allow voluntary meals</BodyFluid.FluidFeedMachine.AllowVoluntary>
+	<BodyFluid.FluidFeedMachine.AllowVoluntaryDesc>Allow colonists to feed via the hose port voluntarily (respecting producer restrictions). Works through locked or gagged hoods without unlocking.</BodyFluid.FluidFeedMachine.AllowVoluntaryDesc>
+	<BodyFluid.FluidFeedMachine.AllowPrisoner>Allow prisoner/slave feeding</BodyFluid.FluidFeedMachine.AllowPrisoner>
+	<BodyFluid.FluidFeedMachine.AllowPrisonerDesc>Allow wardens to bring prisoners, slaves, or downed pawns to the machine for forced feeding cycles.</BodyFluid.FluidFeedMachine.AllowPrisonerDesc>
+	<BodyFluid.FluidFeedMachine.DrainReclaim>Drain &amp; reclaim fluid</BodyFluid.FluidFeedMachine.DrainReclaim>
+	<BodyFluid.FluidFeedMachine.DrainReclaimDesc>Drain {0} back onto the ground with its producer stamp so you can switch fluid types.</BodyFluid.FluidFeedMachine.DrainReclaimDesc>
+	<BodyFluid.FluidFeedMachine.MenuUnpowered>Cannot use feeding machine (unpowered or broken down)</BodyFluid.FluidFeedMachine.MenuUnpowered>
+	<BodyFluid.FluidFeedMachine.MenuEmpty>Cannot use feeding machine (empty)</BodyFluid.FluidFeedMachine.MenuEmpty>
+	<BodyFluid.FluidFeedMachine.MenuDisallowed>Cannot use feeding machine (disabled or restricted producer)</BodyFluid.FluidFeedMachine.MenuDisallowed>
+	<BodyFluid.FluidFeedMachine.MenuUseVoluntary>Feed via hose ({0})</BodyFluid.FluidFeedMachine.MenuUseVoluntary>
+	<BodyFluid.FluidFeedMachine.MenuForceFeedPawn>Force-feed {0} at feeding machine</BodyFluid.FluidFeedMachine.MenuForceFeedPawn>
+</LanguageData>

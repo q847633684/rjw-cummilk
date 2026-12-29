@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<ThoughtDef>
-		<defName>MilkCum_LivingLatexStateThought</defName>
+		<defName>BodyFluid_LivingLatexStateThought</defName>
 		<workerClass>ThoughtWorker_Hediff</workerClass>
-		<hediff>MilkCum_LivingLatexState</hediff>
+		<hediff>BodyFluid_LivingLatexState</hediff>
 		<stages>
 			<li>
 				<label>active latex cracking and pinching</label>

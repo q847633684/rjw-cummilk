@@ -2,18 +2,18 @@
 <Defs>
 	<!-- Loaded only when Integrations/RJW is active because UsedCondom comes from RJW. -->
 	<ThingDef ParentName="ApparelMakeableBase">
-		<defName>MilkCum_CondomBelt</defName>
+		<defName>BodyFluid_CondomBelt</defName>
 		<label>condom belt</label>
 		<description>A belt and a set of piercings with a bunch of used condoms tied to them.</description>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_IntimateApparel</researchPrerequisite>
+			<researchPrerequisite>BodyFluid_Research_IntimateApparel</researchPrerequisite>
 			<recipeUsers>
 				<li>ElectricTailoringBench</li>
 				<li>HandTailoringBench</li>
 			</recipeUsers>
 		</recipeMaker>
 		<graphicData>
-			<texPath>Things/Pawn/Humanlike/Apparel/MilkCum_CondomBelt/CondomBelt_Female_0_south</texPath>
+			<texPath>Things/Pawn/Humanlike/Apparel/BodyFluid_CondomBelt/CondomBelt_Female_0_south</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<techLevel>Medieval</techLevel>
@@ -40,7 +40,7 @@
 			<bodyPartGroups>
 				<li>Torso</li>
 			</bodyPartGroups>
-			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/MilkCum_CondomBelt/CondomBelt</wornGraphicPath>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/BodyFluid_CondomBelt/CondomBelt</wornGraphicPath>
 			<anyTechLevelCanUseForWarmth>true</anyTechLevelCanUseForWarmth>
 			<gender>Female</gender>
 			<layers>

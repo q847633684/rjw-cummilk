@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <BodyFluid_LubricantGel.label>润滑凝胶</BodyFluid_LubricantGel.label>
+  <BodyFluid_LubricantGel.description>用潮吹液与草药基料炼成的滑润凝胶。骑乘或戴大号肛塞前使用，可减轻疲劳消耗、缓和塞感。不成瘾。</BodyFluid_LubricantGel.description>
+  <BodyFluid_LubricantGel.ingestCommandString>涂抹{0}</BodyFluid_LubricantGel.ingestCommandString>
+  <BodyFluid_LubricantGel.ingestReportString>正在涂抹{0}。</BodyFluid_LubricantGel.ingestReportString>
+
+  <BodyFluid_GirlCumScent.label>亲密气味精油</BodyFluid_GirlCumScent.label>
+  <BodyFluid_GirlCumScent.description>从同一产主潮吹液提纯的个人气味精油。产主或伴侣使用感到安心；陌生人使用会尴尬。不是飘飘然的毒品。</BodyFluid_GirlCumScent.description>
+  <BodyFluid_GirlCumScent.ingestCommandString>使用{0}</BodyFluid_GirlCumScent.ingestCommandString>
+  <BodyFluid_GirlCumScent.ingestReportString>正在使用{0}。</BodyFluid_GirlCumScent.ingestReportString>
+</LanguageData>

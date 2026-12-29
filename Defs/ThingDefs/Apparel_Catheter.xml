@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <ThingDef ParentName="ApparelNoQualityBase">
-    <defName>MilkCum_Catheter</defName>
+    <defName>BodyFluid_Catheter</defName>
     <label>catheter</label>
     <description>A simple catheter with a two-position valve. Flow direction comes from sterile bag hang height: low drains, high infuses. Can be locked.</description>
     <techLevel>Industrial</techLevel>
     <graphicData>
-      <texPath>Things/Item/Apparel/MilkCum_Catheter</texPath>
+      <texPath>Things/Item/Apparel/BodyFluid_Catheter</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <statBases>
@@ -20,7 +20,7 @@
       <Steel>5</Steel>
     </costList>
     <recipeMaker>
-      <researchPrerequisite>MilkCum_Research_NonPiercingGear</researchPrerequisite>
+      <researchPrerequisite>BodyFluid_Research_NonPiercingGear</researchPrerequisite>
       <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
       <workSkill>Crafting</workSkill>
       <recipeUsers>
@@ -31,7 +31,7 @@
       </recipeUsers>
     </recipeMaker>
     <thingCategories>
-      <li>MilkCum_PumpsPlugs</li>
+      <li>BodyFluid_PumpsPlugs</li>
     </thingCategories>
     <apparel>
       <countsAsClothingForNudity>false</countsAsClothingForNudity>
@@ -39,17 +39,17 @@
         <li>GenitalsBPG</li>
       </bodyPartGroups>
       <layers>
-        <li>MilkCum_UrethralInsertable</li>
+        <li>BodyFluid_UrethralInsertable</li>
       </layers>
       <tags>
-        <li>MilkCum</li>
+        <li>BodyFluid</li>
         <li>Industrial</li>
       </tags>
       <developmentalStageFilter>Adult</developmentalStageFilter>
     </apparel>
     <comps>
-      <li Class="MilkCum.Milk.Fluids.CompProperties_Catheter" />
-      <li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+      <li Class="BodyFluid.Fluids.CompProperties_Catheter" />
+      <li Class="BodyFluid.Gear.CompProperties_LockableApparel">
         <blocksUrethraWhenLocked>true</blocksUrethraWhenLocked>
       </li>
     </comps>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 尿道可插入层（对齐 RJW Anal/Vaginal insertable drawOrder 区间）。 -->
+	<ApparelLayerDef>
+		<defName>BodyFluid_UrethralInsertable</defName>
+		<label>urethral insertable</label>
+		<drawOrder>3</drawOrder>
+	</ApparelLayerDef>
+</Defs>

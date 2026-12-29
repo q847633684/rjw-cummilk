@@ -1,43 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<IssueDef>
-		<defName>MilkCum_MilkingEthics</defName>
+		<defName>BodyFluid_MilkingEthics</defName>
 		<label>milking ethics</label>
 		<iconPath>Things/Item/Ingestible/HumanMilk</iconPath>
 	</IssueDef>
 
 	<PreceptDef>
-		<defName>MilkCum_Milking_Sacred</defName>
+		<defName>BodyFluid_Milking_Sacred</defName>
 		<label>sacred milking</label>
 		<description>Milking and nursing are sacred. Forced milking is a sin; consensual nursing is blessed.</description>
-		<issue>MilkCum_MilkingEthics</issue>
+		<issue>BodyFluid_MilkingEthics</issue>
 		<preceptClass>Precept</preceptClass>
 		<displayOrderInIssue>0</displayOrderInIssue>
 		<impact>Medium</impact>
 	</PreceptDef>
 
 	<PreceptDef>
-		<defName>MilkCum_Milking_RanchUtility</defName>
+		<defName>BodyFluid_Milking_RanchUtility</defName>
 		<label>ranch milking</label>
 		<description>Milk is a colony resource. Collection of high-fullness producers is expected duty.</description>
-		<issue>MilkCum_MilkingEthics</issue>
+		<issue>BodyFluid_MilkingEthics</issue>
 		<preceptClass>Precept</preceptClass>
 		<displayOrderInIssue>10</displayOrderInIssue>
 		<impact>Low</impact>
 	</PreceptDef>
 
 	<PreceptDef>
-		<defName>MilkCum_Milking_Taboo</defName>
+		<defName>BodyFluid_Milking_Taboo</defName>
 		<label>milking taboo</label>
 		<description>Human milking is shameful. Lactating colonists feel guilt.</description>
-		<issue>MilkCum_MilkingEthics</issue>
+		<issue>BodyFluid_MilkingEthics</issue>
 		<preceptClass>Precept</preceptClass>
 		<displayOrderInIssue>20</displayOrderInIssue>
 		<impact>Medium</impact>
 	</PreceptDef>
 
 	<ThoughtDef>
-		<defName>MilkCum_Ideo_ForcedMilkingSin</defName>
+		<defName>BodyFluid_Ideo_ForcedMilkingSin</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<durationDays>1</durationDays>
 		<stackLimit>3</stackLimit>
@@ -51,7 +51,7 @@
 	</ThoughtDef>
 
 	<ThoughtDef>
-		<defName>MilkCum_Ideo_ConsensualNursingBlessed</defName>
+		<defName>BodyFluid_Ideo_ConsensualNursingBlessed</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<durationDays>0.5</durationDays>
 		<stackLimit>2</stackLimit>
@@ -65,8 +65,8 @@
 	</ThoughtDef>
 
 	<ThoughtDef>
-		<defName>MilkCum_Ideo_MilkingTabooGuilt</defName>
-		<workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_MilkingTaboo</workerClass>
+		<defName>BodyFluid_Ideo_MilkingTabooGuilt</defName>
+		<workerClass>BodyFluid.Lactation.ThoughtWorker_MilkingTaboo</workerClass>
 		<stages>
 			<li>
 				<label>milking taboo</label>
@@ -77,7 +77,7 @@
 	</ThoughtDef>
 
 	<ThoughtDef>
-		<defName>MilkCum_Ideo_RanchMilkingDuty</defName>
+		<defName>BodyFluid_Ideo_RanchMilkingDuty</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<durationDays>0.35</durationDays>
 		<stackLimit>2</stackLimit>

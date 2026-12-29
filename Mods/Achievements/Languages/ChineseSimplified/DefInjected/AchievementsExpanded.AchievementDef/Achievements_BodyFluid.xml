@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <BodyFluid_Achievement_FirstSip.label>初尝甘霖</BodyFluid_Achievement_FirstSip.label>
+  <BodyFluid_Achievement_FirstSip.description>让殖民者累计饮用人奶 10 次。</BodyFluid_Achievement_FirstSip.description>
+  <BodyFluid_Achievement_YogurtRun.label>发酵达人</BodyFluid_Achievement_YogurtRun.label>
+  <BodyFluid_Achievement_YogurtRun.description>累计制作人奶酸奶 25 次。</BodyFluid_Achievement_YogurtRun.description>
+  <BodyFluid_Achievement_LactatingColony.label>乳香殖民地</BodyFluid_Achievement_LactatingColony.label>
+  <BodyFluid_Achievement_LactatingColony.description>拥有一名处于泌乳状态的殖民者。</BodyFluid_Achievement_LactatingColony.description>
+</LanguageData>

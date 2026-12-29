@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
 	<!--Base-->
-	<rjwex.anal_plug_def Name="StandardAnalPlugBase" ParentName="AnalPlugBase" Abstract="True">
+	<BodyFluid.Gear.anal_plug_def Name="StandardAnalPlugBase" ParentName="AnalPlugBase" Abstract="True">
 		<techLevel>Neolithic</techLevel>
 		<stuffCategories>
 			<li>Metallic</li>
@@ -15,7 +15,7 @@
 			<effectWorking>Smith</effectWorking>
 			<soundWorking>Recipe_Smith</soundWorking>
 			<unfinishedThingDef>UnfinishedArmor</unfinishedThingDef>
-			<researchPrerequisite>MilkCum_Research_NonPiercingGear</researchPrerequisite>
+			<researchPrerequisite>BodyFluid_Research_NonPiercingGear</researchPrerequisite>
 			<recipeUsers>
 				<li>CraftingSpot</li>
 				<li>TableStonecutter</li>
@@ -24,10 +24,10 @@
 				<li>TableMachining</li>
 			</recipeUsers>
 		</recipeMaker>
-	</rjwex.anal_plug_def>
+	</BodyFluid.Gear.anal_plug_def>
 
 	<!--S-size-->
-	<rjwex.anal_plug_def ParentName="StandardAnalPlugBase">
+	<BodyFluid.Gear.anal_plug_def ParentName="StandardAnalPlugBase">
 		<defName>AnalPlugSmall</defName>
 		<label>small anal plug</label>
 		<description>A smooth polished anal plug in small size. Can be crafted from wood, stone, or metal.</description>
@@ -46,10 +46,10 @@
 		<retentionBonus>0.08</retentionBonus>
 		<stretchTarget>0.25</stretchTarget>
 		<prostateBoost>0.20</prostateBoost>
-	</rjwex.anal_plug_def>
+	</BodyFluid.Gear.anal_plug_def>
 
 	<!--M-size-->
-	<rjwex.anal_plug_def ParentName="StandardAnalPlugBase">
+	<BodyFluid.Gear.anal_plug_def ParentName="StandardAnalPlugBase">
 		<defName>AnalPlugMedium</defName>
 		<label>medium anal plug</label>
 		<description>A smooth polished anal plug in medium size. Can be crafted from wood, stone, or metal.</description>
@@ -68,10 +68,10 @@
 		<retentionBonus>0.14</retentionBonus>
 		<stretchTarget>0.45</stretchTarget>
 		<prostateBoost>0.28</prostateBoost>
-	</rjwex.anal_plug_def>
+	</BodyFluid.Gear.anal_plug_def>
 
 	<!--L-size-->
-	<rjwex.anal_plug_def ParentName="StandardAnalPlugBase">
+	<BodyFluid.Gear.anal_plug_def ParentName="StandardAnalPlugBase">
 		<defName>AnalPlugLarge</defName>
 		<label>large anal plug</label>
 		<description>A smooth polished anal plug in large size. Can be crafted from wood, stone, or metal.</description>
@@ -90,5 +90,5 @@
 		<retentionBonus>0.20</retentionBonus>
 		<stretchTarget>0.65</stretchTarget>
 		<prostateBoost>0.34</prostateBoost>
-	</rjwex.anal_plug_def>
+	</BodyFluid.Gear.anal_plug_def>
 </Defs>

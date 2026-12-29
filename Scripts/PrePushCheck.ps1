@@ -17,7 +17,7 @@ function Fail([string]$msg) {
     $script:failed = $true
 }
 
-$buildArgs = @("$root\Source\MilkCum.sln", '-c', '1.7', '-m:1', '--nologo')
+$buildArgs = @("$root\Source\BodyFluid.sln", '-c', '1.7', '-m:1', '--nologo')
 if ($RequireRjw17) {
     $buildArgs += '-p:RequireRjw17=true'
 }
@@ -25,11 +25,11 @@ Write-Host ("== dotnet build " + ($buildArgs -join ' ') + " ==") -ForegroundColo
 dotnet build @buildArgs
 if ($LASTEXITCODE -ne 0) { Fail 'dotnet build failed' }
 
-Write-Host '== dotnet test Source\MilkCum.Tests -c 1.7 ==' -ForegroundColor Cyan
-dotnet test "$root\Source\MilkCum.Tests\MilkCum.Tests.csproj" -c 1.7 --nologo --no-build
+Write-Host '== dotnet test Source\BodyFluid.Tests -c 1.7 ==' -ForegroundColor Cyan
+dotnet test "$root\Source\BodyFluid.Tests\BodyFluid.Tests.csproj" -c 1.7 --nologo --no-build
 if ($LASTEXITCODE -ne 0) {
     # 若 no-build 找不到测试程序集（如首次），再带 build 跑一次
-    dotnet test "$root\Source\MilkCum.Tests\MilkCum.Tests.csproj" -c 1.7 --nologo
+    dotnet test "$root\Source\BodyFluid.Tests\BodyFluid.Tests.csproj" -c 1.7 --nologo
 }
 if ($LASTEXITCODE -ne 0) { Fail 'dotnet test failed' }
 

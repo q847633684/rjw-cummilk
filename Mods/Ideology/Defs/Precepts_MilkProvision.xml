@@ -3,26 +3,26 @@
 	<!-- 人奶供给（供给端）：与人奶饮食（消费端）配对。
 	     不并入人奶饮食/挤奶伦理的单选槽，否则会顶掉原有档位；做法同集体挤奶仪式单独挂 Issue。 -->
 	<IssueDef>
-		<defName>MilkCum_MilkProvision</defName>
+		<defName>BodyFluid_MilkProvision</defName>
 		<label>providing human milk</label>
 		<iconPath>Things/Item/Ingestible/HumanMilk</iconPath>
 	</IssueDef>
 
 	<PreceptDef>
-		<defName>MilkCum_MilkProvision_Respected</defName>
+		<defName>BodyFluid_MilkProvision_Respected</defName>
 		<label>milk providers respected</label>
 		<description>Those who provide human milk or human milk products to others are respected. Believers think more highly of whoever's milk they drank or were nursed with.</description>
-		<issue>MilkCum_MilkProvision</issue>
+		<issue>BodyFluid_MilkProvision</issue>
 		<preceptClass>Precept</preceptClass>
 		<displayOrderInIssue>0</displayOrderInIssue>
 		<impact>Medium</impact>
 	</PreceptDef>
 
 	<PreceptDef>
-		<defName>MilkCum_MilkProvision_Neutral</defName>
+		<defName>BodyFluid_MilkProvision_Neutral</defName>
 		<label>milk providers neutral</label>
 		<description>Providing human milk to others carries no special respect or stigma.</description>
-		<issue>MilkCum_MilkProvision</issue>
+		<issue>BodyFluid_MilkProvision</issue>
 		<preceptClass>Precept</preceptClass>
 		<displayOrderInIssue>5</displayOrderInIssue>
 		<defaultSelectionWeight>3</defaultSelectionWeight>
@@ -30,17 +30,17 @@
 	</PreceptDef>
 
 	<PreceptDef>
-		<defName>MilkCum_MilkProvision_Despised</defName>
+		<defName>BodyFluid_MilkProvision_Despised</defName>
 		<label>milk providers despised</label>
 		<description>Those who provide human milk or human milk products to others are despised. Believers think less of whoever's milk they drank or were nursed with.</description>
-		<issue>MilkCum_MilkProvision</issue>
+		<issue>BodyFluid_MilkProvision</issue>
 		<preceptClass>Precept</preceptClass>
 		<displayOrderInIssue>10</displayOrderInIssue>
 		<impact>Medium</impact>
 	</PreceptDef>
 
 	<ThoughtDef>
-		<defName>MilkCum_Ideo_MilkProviderRespected</defName>
+		<defName>BodyFluid_Ideo_MilkProviderRespected</defName>
 		<thoughtClass>Thought_MemorySocial</thoughtClass>
 		<durationDays>5</durationDays>
 		<stackLimit>3</stackLimit>
@@ -54,7 +54,7 @@
 	</ThoughtDef>
 
 	<ThoughtDef>
-		<defName>MilkCum_Ideo_MilkProviderDespised</defName>
+		<defName>BodyFluid_Ideo_MilkProviderDespised</defName>
 		<thoughtClass>Thought_MemorySocial</thoughtClass>
 		<durationDays>5</durationDays>
 		<stackLimit>3</stackLimit>
@@ -69,7 +69,7 @@
 
 	<!-- 挤奶伦理 × 手挤/机挤：被挤者的心情记忆 -->
 	<ThoughtDef>
-		<defName>MilkCum_Ideo_SacredHandMilked</defName>
+		<defName>BodyFluid_Ideo_SacredHandMilked</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<durationDays>0.5</durationDays>
 		<stackLimit>1</stackLimit>
@@ -83,7 +83,7 @@
 	</ThoughtDef>
 
 	<ThoughtDef>
-		<defName>MilkCum_Ideo_SacredMachineMilked</defName>
+		<defName>BodyFluid_Ideo_SacredMachineMilked</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<durationDays>0.5</durationDays>
 		<stackLimit>1</stackLimit>
@@ -97,7 +97,7 @@
 	</ThoughtDef>
 
 	<ThoughtDef>
-		<defName>MilkCum_Ideo_RanchHandMilked</defName>
+		<defName>BodyFluid_Ideo_RanchHandMilked</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<durationDays>0.35</durationDays>
 		<stackLimit>1</stackLimit>
@@ -111,7 +111,7 @@
 	</ThoughtDef>
 
 	<ThoughtDef>
-		<defName>MilkCum_Ideo_RanchMachineMilked</defName>
+		<defName>BodyFluid_Ideo_RanchMachineMilked</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<durationDays>0.35</durationDays>
 		<stackLimit>1</stackLimit>
@@ -125,7 +125,7 @@
 	</ThoughtDef>
 
 	<ThoughtDef>
-		<defName>MilkCum_Ideo_TabooHandMilked</defName>
+		<defName>BodyFluid_Ideo_TabooHandMilked</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<durationDays>0.5</durationDays>
 		<stackLimit>1</stackLimit>
@@ -139,7 +139,7 @@
 	</ThoughtDef>
 
 	<ThoughtDef>
-		<defName>MilkCum_Ideo_TabooMachineMilked</defName>
+		<defName>BodyFluid_Ideo_TabooMachineMilked</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<durationDays>0.5</durationDays>
 		<stackLimit>1</stackLimit>

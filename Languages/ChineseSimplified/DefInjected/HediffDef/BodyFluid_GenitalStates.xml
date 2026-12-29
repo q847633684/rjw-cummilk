@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_GenitalTestes.label>睾丸</BodyFluid_GenitalTestes.label>
+	<BodyFluid_GenitalTestes.description>记录实时精子活力与生育状态，并直接按 RJW 原生流体量映射显示预期单次排精量。</BodyFluid_GenitalTestes.description>
+	<BodyFluid_GenitalTestes.stages.0.label>无精 / 结扎</BodyFluid_GenitalTestes.stages.0.label>
+	<BodyFluid_GenitalTestes.stages.1.label>虚弱</BodyFluid_GenitalTestes.stages.1.label>
+	<BodyFluid_GenitalTestes.stages.2.label>正常</BodyFluid_GenitalTestes.stages.2.label>
+	<BodyFluid_GenitalTestes.stages.3.label>充沛</BodyFluid_GenitalTestes.stages.3.label>
+
+	<BodyFluid_GenitalPenisState.label>阴茎状态</BodyFluid_GenitalPenisState.label>
+	<BodyFluid_GenitalPenisState.description>记录当前就绪状态、不应期冷却以及泵具或贞操锁闭状态。</BodyFluid_GenitalPenisState.description>
+	<BodyFluid_GenitalPenisState.stages.0.label>就绪</BodyFluid_GenitalPenisState.stages.0.label>
+	<BodyFluid_GenitalPenisState.stages.1.label>充血</BodyFluid_GenitalPenisState.stages.1.label>
+	<BodyFluid_GenitalPenisState.stages.2.label>不应期</BodyFluid_GenitalPenisState.stages.2.label>
+	<BodyFluid_GenitalPenisState.stages.3.label>锁闭</BodyFluid_GenitalPenisState.stages.3.label>
+
+	<BodyFluid_GenitalVulva.label>外阴</BodyFluid_GenitalVulva.label>
+	<BodyFluid_GenitalVulva.description>联动湿润状态与外口封堵情况，并按 RJW 原生流体量映射显示预期爱液量。</BodyFluid_GenitalVulva.description>
+	<BodyFluid_GenitalVulva.stages.0.label>干爽</BodyFluid_GenitalVulva.stages.0.label>
+	<BodyFluid_GenitalVulva.stages.1.label>微润</BodyFluid_GenitalVulva.stages.1.label>
+	<BodyFluid_GenitalVulva.stages.2.label>湿润</BodyFluid_GenitalVulva.stages.2.label>
+	<BodyFluid_GenitalVulva.stages.3.label>泛滥</BodyFluid_GenitalVulva.stages.3.label>
+
+	<BodyFluid_GenitalVagina.label>阴道</BodyFluid_GenitalVagina.label>
+	<BodyFluid_GenitalVagina.description>汇总腔内体液充盈度、供体来源清单、封口状态与受孕就绪提示。</BodyFluid_GenitalVagina.description>
+	<BodyFluid_GenitalVagina.stages.0.label>空闲</BodyFluid_GenitalVagina.stages.0.label>
+	<BodyFluid_GenitalVagina.stages.1.label>微量残留</BodyFluid_GenitalVagina.stages.1.label>
+	<BodyFluid_GenitalVagina.stages.2.label>充盈</BodyFluid_GenitalVagina.stages.2.label>
+	<BodyFluid_GenitalVagina.stages.3.label>饱胀</BodyFluid_GenitalVagina.stages.3.label>
+	<BodyFluid_GenitalVagina.stages.4.label>已封口</BodyFluid_GenitalVagina.stages.4.label>
+</LanguageData>

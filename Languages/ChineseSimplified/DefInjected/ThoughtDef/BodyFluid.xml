@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <BodyFluid_Prolactin_Joy.stages.0.label>化学温暖</BodyFluid_Prolactin_Joy.stages.0.label>
+  <BodyFluid_Prolactin_Joy.stages.0.description>催乳素让我感到温暖和放松。</BodyFluid_Prolactin_Joy.stages.0.description>
+  <BodyFluid_Prolactin_HighThought.stages.0.label>催乳素兴奋</BodyFluid_Prolactin_HighThought.stages.0.label>
+  <BodyFluid_Prolactin_HighThought.stages.0.description>身体暖暖的，有点飘。</BodyFluid_Prolactin_HighThought.stages.0.description>
+  <BodyFluid_AddictionState.stages.0.label>催乳素满足</BodyFluid_AddictionState.stages.0.label>
+  <BodyFluid_AddictionState.stages.0.description>身体得到了足够的催乳素，状态平稳。</BodyFluid_AddictionState.stages.0.description>
+  <BodyFluid_AddictionState.stages.1.label>催乳素戒断</BodyFluid_AddictionState.stages.1.label>
+  <BodyFluid_AddictionState.stages.1.description>我真的需要再服一剂。没有它我的身体感觉不完整。</BodyFluid_AddictionState.stages.1.description>
+  <BodyFluid_HadSexWhileLactating.stages.0.label>泌乳期性事</BodyFluid_HadSexWhileLactating.stages.0.label>
+  <BodyFluid_HadSexWhileLactating.stages.0.description>刚经历过性事，身体仍处于泌乳期。</BodyFluid_HadSexWhileLactating.stages.0.description>
+  <BodyFluid_ForcedMilking.stages.0.label>被强制挤奶</BodyFluid_ForcedMilking.stages.0.label>
+  <BodyFluid_ForcedMilking.stages.0.description>有人在我未允许的情况下挤了我的奶。</BodyFluid_ForcedMilking.stages.0.description>
+  <BodyFluid_PartnerAteMyProduct.stages.0.label>伴侣吃了我的产物</BodyFluid_PartnerAteMyProduct.stages.0.label>
+  <BodyFluid_PartnerAteMyProduct.stages.0.description>伴侣吃了我产的奶/精液制品，有点开心。</BodyFluid_PartnerAteMyProduct.stages.0.description>
+  <BodyFluid_StrangerAteMyProduct.stages.0.label>陌生人吃了我的产物</BodyFluid_StrangerAteMyProduct.stages.0.label>
+  <BodyFluid_StrangerAteMyProduct.stages.0.description>没什么关系的人喝了我产的奶/精液制品，有点羞耻又被冒犯。</BodyFluid_StrangerAteMyProduct.stages.0.description>
+  <BodyFluid_AteStrangersMilk.stages.0.label>喝了陌生人的奶</BodyFluid_AteStrangersMilk.stages.0.label>
+  <BodyFluid_AteStrangersMilk.stages.0.description>刚吃到没什么关系的人产的奶/精液制品，有点别扭。</BodyFluid_AteStrangersMilk.stages.0.description>
+  <BodyFluid_AllowedMilking.stages.0.label>被允许的人挤奶</BodyFluid_AllowedMilking.stages.0.label>
+  <BodyFluid_AllowedMilking.stages.0.description>我允许的人帮我挤奶了，感到安心。</BodyFluid_AllowedMilking.stages.0.description>
+  <BodyFluid_MilkPoolFull.stages.0.label>奶水过满</BodyFluid_MilkPoolFull.stages.0.label>
+  <BodyFluid_MilkPoolFull.stages.0.description>乳房涨得有点难受，该挤奶了。</BodyFluid_MilkPoolFull.stages.0.description>
+  <BodyFluid_LongTimeNotMilked.stages.0.label>很久没挤奶</BodyFluid_LongTimeNotMilked.stages.0.label>
+  <BodyFluid_LongTimeNotMilked.stages.0.description>已经很久没挤奶了，有点胀痛。</BodyFluid_LongTimeNotMilked.stages.0.description>
+  <BodyFluid_Mastitis_Thought.stages.0.label>轻度乳腺炎</BodyFluid_Mastitis_Thought.stages.0.label>
+  <BodyFluid_Mastitis_Thought.stages.0.description>乳房有些堵塞或不适，产奶不畅。</BodyFluid_Mastitis_Thought.stages.0.description>
+  <BodyFluid_MilkOverflow.stages.0.label>奶水溢出</BodyFluid_MilkOverflow.stages.0.label>
+  <BodyFluid_MilkOverflow.stages.0.description>乳房太满，奶水溢出来了。</BodyFluid_MilkOverflow.stages.0.description>
+  <BodyFluid_NursedBy.stages.0.label>被哺乳</BodyFluid_NursedBy.stages.0.label>
+  <BodyFluid_NursedBy.stages.0.description>刚被哺乳过，感到安心。</BodyFluid_NursedBy.stages.0.description>
+  <BodyFluid_NursedSomeone.stages.0.label>哺乳了他人</BodyFluid_NursedSomeone.stages.0.label>
+  <BodyFluid_NursedSomeone.stages.0.description>刚哺乳了对方，有种被需要的感觉。</BodyFluid_NursedSomeone.stages.0.description>
+  <BodyFluid_HighToleranceLowMilk.stages.0.label>耐受高储备少</BodyFluid_HighToleranceLowMilk.stages.0.label>
+  <BodyFluid_HighToleranceLowMilk.stages.0.description>催乳素耐受高了，回乳储备或产量偏低，有点郁闷。</BodyFluid_HighToleranceLowMilk.stages.0.description>
+  <BodyFluid_TreatedAsMilkLivestock.stages.0.label>像产奶牲畜一样</BodyFluid_TreatedAsMilkLivestock.stages.0.label>
+  <BodyFluid_TreatedAsMilkLivestock.stages.0.description>只准机器抽、还经常胀着——感觉自己不像人，像牲口。</BodyFluid_TreatedAsMilkLivestock.stages.0.description>
+  <BodyFluid_ExclusiveNursingBond.stages.0.label>专属哺乳</BodyFluid_ExclusiveNursingBond.stages.0.label>
+  <BodyFluid_ExclusiveNursingBond.stages.0.description>只被对方哺乳 / 只哺乳对方，有种被悉心照料的亲近感。</BodyFluid_ExclusiveNursingBond.stages.0.description>
+  <BodyFluid_PoorMilkIngested.stages.0.label>劣质乳汁</BodyFluid_PoorMilkIngested.stages.0.label>
+  <BodyFluid_PoorMilkIngested.stages.0.description>这奶味道不对，苦涩或发馊，很膈应。</BodyFluid_PoorMilkIngested.stages.0.description>
+  <BodyFluid_GoodMilkIngested.stages.0.label>优质乳汁</BodyFluid_GoodMilkIngested.stages.0.label>
+  <BodyFluid_GoodMilkIngested.stages.0.description>这奶口感很好，令人安心。</BodyFluid_GoodMilkIngested.stages.0.description>
+  <BodyFluid_GoodMilkIngested.stages.1.label>极优乳汁</BodyFluid_GoodMilkIngested.stages.1.label>
+  <BodyFluid_GoodMilkIngested.stages.1.description>这奶格外醇厚，吃完整个人都暖了。</BodyFluid_GoodMilkIngested.stages.1.description>
+  <BodyFluid_FirstLactationDrug.stages.0.label>首次药物泌乳</BodyFluid_FirstLactationDrug.stages.0.label>
+  <BodyFluid_FirstLactationDrug.stages.0.description>第一次通过药物进入泌乳期。</BodyFluid_FirstLactationDrug.stages.0.description>
+  <BodyFluid_FirstLactationBirth.stages.0.label>首次分娩泌乳</BodyFluid_FirstLactationBirth.stages.0.label>
+  <BodyFluid_FirstLactationBirth.stages.0.description>分娩后第一次进入泌乳期。</BodyFluid_FirstLactationBirth.stages.0.description>
+  <BodyFluid_LongTermDrugLactation.stages.0.label>长期药物泌乳</BodyFluid_LongTermDrugLactation.stages.0.label>
+  <BodyFluid_LongTermDrugLactation.stages.0.description>已经依赖药物维持泌乳一段时间了。</BodyFluid_LongTermDrugLactation.stages.0.description>
+</LanguageData>

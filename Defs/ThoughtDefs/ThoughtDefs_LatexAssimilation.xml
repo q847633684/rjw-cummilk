@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<ThoughtDef>
-		<defName>MilkCum_LatexLayerRejection_Layer1</defName>
-		<workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_LatexLayerRejection_Layer1</workerClass>
+		<defName>BodyFluid_LatexLayerRejection_Layer1</defName>
+		<workerClass>BodyFluid.Latex.ThoughtWorker_LatexLayerRejection_Layer1</workerClass>
 		<stages>
 			<li>
 				<label>skin latex discomfort</label>
@@ -23,8 +23,8 @@
 	</ThoughtDef>
 
 	<ThoughtDef>
-		<defName>MilkCum_LatexLayerRejection_Layer2</defName>
-		<workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_LatexLayerRejection_Layer2</workerClass>
+		<defName>BodyFluid_LatexLayerRejection_Layer2</defName>
+		<workerClass>BodyFluid.Latex.ThoughtWorker_LatexLayerRejection_Layer2</workerClass>
 		<stages>
 			<li>
 				<label>surface latex discomfort</label>
@@ -45,8 +45,8 @@
 	</ThoughtDef>
 
 	<ThoughtDef>
-		<defName>MilkCum_LatexLayerRejection_Layer3</defName>
-		<workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_LatexLayerRejection_Layer3</workerClass>
+		<defName>BodyFluid_LatexLayerRejection_Layer3</defName>
+		<workerClass>BodyFluid.Latex.ThoughtWorker_LatexLayerRejection_Layer3</workerClass>
 		<stages>
 			<li>
 				<label>organ latex discomfort</label>
@@ -67,8 +67,8 @@
 	</ThoughtDef>
 
 	<ThoughtDef>
-		<defName>MilkCum_LatexLayerRejection_Layer4</defName>
-		<workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_LatexLayerRejection_Layer4</workerClass>
+		<defName>BodyFluid_LatexLayerRejection_Layer4</defName>
+		<workerClass>BodyFluid.Latex.ThoughtWorker_LatexLayerRejection_Layer4</workerClass>
 		<stages>
 			<li>
 				<label>skeletal latex ache</label>
@@ -89,8 +89,8 @@
 	</ThoughtDef>
 
 	<ThoughtDef>
-		<defName>MilkCum_LatexLayerRejection_Layer5</defName>
-		<workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_LatexLayerRejection_Layer5</workerClass>
+		<defName>BodyFluid_LatexLayerRejection_Layer5</defName>
+		<workerClass>BodyFluid.Latex.ThoughtWorker_LatexLayerRejection_Layer5</workerClass>
 		<stages>
 			<li>
 				<label>neural latex tingling</label>
@@ -111,8 +111,8 @@
 	</ThoughtDef>
 
 	<ThoughtDef>
-		<defName>MilkCum_LatexResonance_Mild</defName>
-		<workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_LatexResonance_Mild</workerClass>
+		<defName>BodyFluid_LatexResonance_Mild</defName>
+		<workerClass>BodyFluid.Latex.ThoughtWorker_LatexResonance_Mild</workerClass>
 		<stages>
 			<li>
 				<label>mild producer resonance</label>
@@ -123,8 +123,8 @@
 	</ThoughtDef>
 
 	<ThoughtDef>
-		<defName>MilkCum_LatexResonance_Strong</defName>
-		<workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_LatexResonance_Strong</workerClass>
+		<defName>BodyFluid_LatexResonance_Strong</defName>
+		<workerClass>BodyFluid.Latex.ThoughtWorker_LatexResonance_Strong</workerClass>
 		<stages>
 			<li>
 				<label>strong producer resonance</label>
@@ -135,8 +135,8 @@
 	</ThoughtDef>
 
 	<ThoughtDef>
-		<defName>MilkCum_LatexSkinApparelPreference</defName>
-		<workerClass>MilkCum.Milk.Thoughts.ThoughtWorker_LatexSkinApparelPreference</workerClass>
+		<defName>BodyFluid_LatexSkinApparelPreference</defName>
+		<workerClass>BodyFluid.Latex.ThoughtWorker_LatexSkinApparelPreference</workerClass>
 		<stages>
 			<li>
 				<label>wearing latex apparel</label>

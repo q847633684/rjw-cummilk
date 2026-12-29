@@ -40,7 +40,7 @@
 	  <gender>Female</gender>
     </apparel>
 	<comps>
-		<li Class="MilkCum.Milk.Comps.CompProperties_HediffApparel">
+		<li Class="BodyFluid.Gear.CompProperties_HediffApparel">
 			<hediffDef>S16_DressIIHed</hediffDef>
 			<partsToAffect>
 					<li>Torso</li>
@@ -50,7 +50,7 @@
     </comps>
 	<recipeMaker>
 	<researchPrerequisites>
-      <li>MilkCum_Research_IntimateApparel</li>
+      <li>BodyFluid_Research_IntimateApparel</li>
     </researchPrerequisites>
     </recipeMaker>
   </ThingDef>

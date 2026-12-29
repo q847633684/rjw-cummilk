@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid.LivingLatexTube.EjectedEarly>{0} 已提前离开 {1}（已完成进度与剩余液量均已保留）。</BodyFluid.LivingLatexTube.EjectedEarly>
+	<BodyFluid.LivingLatexTube.PowerLossEject>{1} 断电或故障，已安全弹出 {0}（剩余活性原液仍保留在舱内）。</BodyFluid.LivingLatexTube.PowerLossEject>
+	<BodyFluid.LivingLatexTube.Rejection>排异警告：{0} 身上的活性乳胶（产主 {1}）与舱内活性原液（产主 {2}）不匹配，已阻断修复与同化。</BodyFluid.LivingLatexTube.Rejection>
+	<BodyFluid.LivingLatexTube.InspectFluid>舱内活性原液：{0}/{1}（{2}）</BodyFluid.LivingLatexTube.InspectFluid>
+	<BodyFluid.LivingLatexTube.InspectProducer>当前液池产主：{0}</BodyFluid.LivingLatexTube.InspectProducer>
+	<BodyFluid.LivingLatexTube.ProducerNone>无</BodyFluid.LivingLatexTube.ProducerNone>
+	<BodyFluid.LivingLatexTube.InspectPreferred>锁定产主偏好：{0}</BodyFluid.LivingLatexTube.InspectPreferred>
+	<BodyFluid.LivingLatexTube.InspectMode>运行模式：{0}</BodyFluid.LivingLatexTube.InspectMode>
+	<BodyFluid.LivingLatexTube.InspectOccupant>当前乘员：{0}</BodyFluid.LivingLatexTube.InspectOccupant>
+	<BodyFluid.LivingLatexTube.ModeMaintenance>常规维护</BodyFluid.LivingLatexTube.ModeMaintenance>
+	<BodyFluid.LivingLatexTube.ModeStasis>休眠托管 / 活性陈列</BodyFluid.LivingLatexTube.ModeStasis>
+	<BodyFluid.LivingLatexTube.AutoRefuel>自动补充活性原液</BodyFluid.LivingLatexTube.AutoRefuel>
+	<BodyFluid.LivingLatexTube.AutoRefuelDesc>开启后搬运工会自动搬入产主与基底匹配的活性乳胶原液。每次加液锁定单一产主与基底，排空后自动清空解锁；空舱且未指定偏好时优先匹配殖民者受损胶衣的产主。</BodyFluid.LivingLatexTube.AutoRefuelDesc>
+	<BodyFluid.LivingLatexTube.ModeDesc>在「常规维护」（修复满且同化完成后自动弹出）与「休眠托管 / 活性陈列」（低饥饿 0.05×、冻结心情波动，保持悬浮展示）之间切换。</BodyFluid.LivingLatexTube.ModeDesc>
+	<BodyFluid.LivingLatexTube.SetProducer>产主偏好：{0}</BodyFluid.LivingLatexTube.SetProducer>
+	<BodyFluid.LivingLatexTube.ProducerAuto>自动（首次加液锁定）</BodyFluid.LivingLatexTube.ProducerAuto>
+	<BodyFluid.LivingLatexTube.SetProducerDesc>可选指定该浸泡舱仅接收某位产主的活性乳胶，或保持自动模式。</BodyFluid.LivingLatexTube.SetProducerDesc>
+	<BodyFluid.LivingLatexTube.WakeEject>唤醒弹出</BodyFluid.LivingLatexTube.WakeEject>
+	<BodyFluid.LivingLatexTube.WakeEjectDesc>立即将 {0} 从浸泡舱内安全弹出（保留已修复耐久与剩余液体）。</BodyFluid.LivingLatexTube.WakeEjectDesc>
+	<BodyFluid.LivingLatexTube.DrainReclaim>排空回收活性原液（{0}）</BodyFluid.LivingLatexTube.DrainReclaim>
+	<BodyFluid.LivingLatexTube.DrainReclaimDesc>排空浸泡舱并将 {0} 瓶保留产主与基底印记的活性乳胶原液退回地面，同时清空当前产主/基底锁定。</BodyFluid.LivingLatexTube.DrainReclaimDesc>
+	<BodyFluid.LivingLatexTube.ProducerConflict>{0}（与舱内现有液体产主冲突）</BodyFluid.LivingLatexTube.ProducerConflict>
+	<BodyFluid.LivingLatexTube.MenuUnpowered>无法进入浸泡舱（未通电或故障）</BodyFluid.LivingLatexTube.MenuUnpowered>
+	<BodyFluid.LivingLatexTube.MenuOccupied>无法进入浸泡舱（已被占用）</BodyFluid.LivingLatexTube.MenuOccupied>
+	<BodyFluid.LivingLatexTube.MenuEnterMaintenance>进入浸泡舱（常规维护）</BodyFluid.LivingLatexTube.MenuEnterMaintenance>
+	<BodyFluid.LivingLatexTube.MenuEnterStasis>进入浸泡舱（休眠托管 / 活性陈列）</BodyFluid.LivingLatexTube.MenuEnterStasis>
+	<BodyFluid.LivingLatexTube.MenuCarryPawn>将 {0} 送入活性乳胶浸泡舱</BodyFluid.LivingLatexTube.MenuCarryPawn>
+
+	<BodyFluid.FluidFeedMachine.InspectNutrition>营养储量：{0}/{1}</BodyFluid.FluidFeedMachine.InspectNutrition>
+	<BodyFluid.FluidFeedMachine.InspectFluid>当前流体：{0}</BodyFluid.FluidFeedMachine.InspectFluid>
+	<BodyFluid.FluidFeedMachine.InspectProducer>产主印记：{0}</BodyFluid.FluidFeedMachine.InspectProducer>
+	<BodyFluid.FluidFeedMachine.AutoRefuel>自动补充流体</BodyFluid.FluidFeedMachine.AutoRefuel>
+	<BodyFluid.FluidFeedMachine.AutoRefuelDesc>开启后搬运工会自动补充动物奶、人乳、精液或潮吹液（不含活性乳胶）。</BodyFluid.FluidFeedMachine.AutoRefuelDesc>
+	<BodyFluid.FluidFeedMachine.AllowVoluntary>允许自愿进食</BodyFluid.FluidFeedMachine.AllowVoluntary>
+	<BodyFluid.FluidFeedMachine.AllowVoluntaryDesc>允许殖民者通过软管口自愿进食（受产主食用名单约束）。佩戴上锁封口头套时可免解锁直接喂食。</BodyFluid.FluidFeedMachine.AllowVoluntaryDesc>
+	<BodyFluid.FluidFeedMachine.AllowPrisoner>允许囚犯/奴隶灌喂</BodyFluid.FluidFeedMachine.AllowPrisoner>
+	<BodyFluid.FluidFeedMachine.AllowPrisonerDesc>允许看守将囚犯、奴隶或倒地者带至喂食机执行强制灌喂。</BodyFluid.FluidFeedMachine.AllowPrisonerDesc>
+	<BodyFluid.FluidFeedMachine.DrainReclaim>排空回收流体</BodyFluid.FluidFeedMachine.DrainReclaim>
+	<BodyFluid.FluidFeedMachine.DrainReclaimDesc>排空机器中的 {0} 并以原产主印记退回地面，以便切换流体类型。</BodyFluid.FluidFeedMachine.DrainReclaimDesc>
+	<BodyFluid.FluidFeedMachine.MenuUnpowered>无法使用喂食机（未通电或故障）</BodyFluid.FluidFeedMachine.MenuUnpowered>
+	<BodyFluid.FluidFeedMachine.MenuEmpty>无法使用喂食机（液池为空）</BodyFluid.FluidFeedMachine.MenuEmpty>
+	<BodyFluid.FluidFeedMachine.MenuDisallowed>无法使用喂食机（已禁用或产主限制）</BodyFluid.FluidFeedMachine.MenuDisallowed>
+	<BodyFluid.FluidFeedMachine.MenuUseVoluntary>通过软管进食（{0}）</BodyFluid.FluidFeedMachine.MenuUseVoluntary>
+	<BodyFluid.FluidFeedMachine.MenuForceFeedPawn>将 {0} 带至喂食机强制灌喂</BodyFluid.FluidFeedMachine.MenuForceFeedPawn>
+</LanguageData>

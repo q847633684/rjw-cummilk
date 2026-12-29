@@ -81,14 +81,14 @@
       <li Class="HediffCompProperties_SeverityPerDay">
         <severityPerDay>0.5</severityPerDay>
       </li>
-	  <li Class="MilkCum.Milk.Comps.HediffCompProperties_ResetSeverity">
+	  <li Class="BodyFluid.Lactation.HediffCompProperties_ResetSeverity">
 	  <resetsUponReaching>0.99</resetsUponReaching>
 	  <resetsTo>0.01</resetsTo>
 	  <resetIfBelow>false</resetIfBelow>
 	  </li>
-	  <li Class="MilkCum.Milk.Comps.HediffCompProperties_ItemSpawner">
+	  <li Class="BodyFluid.Lactation.HediffCompProperties_ItemSpawner">
           <DaysForItemSpawning>0.5</DaysForItemSpawning>
-		<thingToSpawn>MilkCum_GirlCum</thingToSpawn>
+		<thingToSpawn>BodyFluid_GirlCum</thingToSpawn>
 		<spawnCount>1</spawnCount>
 	  </li>
     </comps>

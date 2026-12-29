@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<RecipeDef>
-		<defName>MilkCum_SynthesizeLivingLatex_HumanMilk</defName>
+		<defName>BodyFluid_SynthesizeLivingLatex_HumanMilk</defName>
 		<label>synthesize living latex essence (human milk)</label>
 		<description>Culture raw latex with human milk to produce one concentrated unit of living latex essence (0.85 essence) stamped with the donor's identity and the human milk lineage.</description>
 		<jobString>Synthesizing living latex.</jobString>
@@ -15,7 +15,7 @@
 			<li>DrugLab</li>
 			<li>BiofuelRefinery</li>
 		</recipeUsers>
-		<researchPrerequisite>MilkCum_Research_ActiveLatex</researchPrerequisite>
+		<researchPrerequisite>BodyFluid_Research_ActiveLatex</researchPrerequisite>
 		<ingredients>
 			<li>
 				<filter>
@@ -28,7 +28,7 @@
 			<li>
 				<filter>
 					<thingDefs>
-						<li>MilkCum_HumanMilk</li>
+						<li>BodyFluid_HumanMilk</li>
 					</thingDefs>
 				</filter>
 				<count>1</count>
@@ -37,16 +37,16 @@
 		<fixedIngredientFilter>
 			<thingDefs>
 				<li>Latex</li>
-				<li>MilkCum_HumanMilk</li>
+				<li>BodyFluid_HumanMilk</li>
 			</thingDefs>
 		</fixedIngredientFilter>
 		<products>
-			<MilkCum_LivingLatex>1</MilkCum_LivingLatex>
+			<BodyFluid_LivingLatex>1</BodyFluid_LivingLatex>
 		</products>
 	</RecipeDef>
 
 	<RecipeDef>
-		<defName>MilkCum_SynthesizeLivingLatex_Cum</defName>
+		<defName>BodyFluid_SynthesizeLivingLatex_Cum</defName>
 		<label>synthesize living latex essence (cum)</label>
 		<description>Culture raw latex with 5 units of cum to produce one unit of active latex essence stamped with the donor's identity and the cum lineage.</description>
 		<jobString>Synthesizing living latex.</jobString>
@@ -60,7 +60,7 @@
 			<li>DrugLab</li>
 			<li>BiofuelRefinery</li>
 		</recipeUsers>
-		<researchPrerequisite>MilkCum_Research_ActiveLatex</researchPrerequisite>
+		<researchPrerequisite>BodyFluid_Research_ActiveLatex</researchPrerequisite>
 		<ingredients>
 			<li>
 				<filter>
@@ -86,7 +86,7 @@
 			</thingDefs>
 		</fixedIngredientFilter>
 		<products>
-			<MilkCum_LivingLatex>1</MilkCum_LivingLatex>
+			<BodyFluid_LivingLatex>1</BodyFluid_LivingLatex>
 		</products>
 	</RecipeDef>
 </Defs>

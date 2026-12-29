@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_LatexAssimilationController.label>living latex assimilation</BodyFluid_LatexAssimilationController.label>
+	<BodyFluid_LatexAssimilationController.description>Tracks strict single-producer sequential living latex assimilation across five anatomical layers: skin, limbs and surface organs/extremities, deep viscera, deep bones and spine, and the brain. Missing body parts are excluded from total percentage. Replaced bionic/archotech/artificial organs are coated seamlessly without overwriting their existing stats.</BodyFluid_LatexAssimilationController.description>
+
+	<BodyFluid_LatexPart_Skin.label>latex-assimilated skin</BodyFluid_LatexPart_Skin.label>
+	<BodyFluid_LatexPart_Skin.description>Living latex infiltrating and cross-linking with the epidermal layer. Stage 1-2 cause discomfort; stage 3-4 grant elastic armor, reduced bleeding, temperature tolerance, and pain resistance.</BodyFluid_LatexPart_Skin.description>
+	<BodyFluid_LatexPart_Skin.stages.0.label>foreign discomfort</BodyFluid_LatexPart_Skin.stages.0.label>
+	<BodyFluid_LatexPart_Skin.stages.1.label>severe rejection</BodyFluid_LatexPart_Skin.stages.1.label>
+	<BodyFluid_LatexPart_Skin.stages.2.label>elasticizing</BodyFluid_LatexPart_Skin.stages.2.label>
+	<BodyFluid_LatexPart_Skin.stages.3.label>fully elasticized</BodyFluid_LatexPart_Skin.stages.3.label>
+	<BodyFluid_LatexPart_Skin.stages.4.label>fully elasticized</BodyFluid_LatexPart_Skin.stages.4.label>
+
+	<BodyFluid_LatexPart_Arm.label>latex-assimilated arm</BodyFluid_LatexPart_Arm.label>
+	<BodyFluid_LatexPart_Arm.description>High-elasticity living latex tendons weaving through the arm (or coating an artificial limb). Paired organ values are halved per side.</BodyFluid_LatexPart_Arm.description>
+	<BodyFluid_LatexPart_Arm.stages.0.label>foreign discomfort</BodyFluid_LatexPart_Arm.stages.0.label>
+	<BodyFluid_LatexPart_Arm.stages.1.label>severe rejection</BodyFluid_LatexPart_Arm.stages.1.label>
+	<BodyFluid_LatexPart_Arm.stages.2.label>reinforced tendons</BodyFluid_LatexPart_Arm.stages.2.label>
+	<BodyFluid_LatexPart_Arm.stages.3.label>fully reinforced</BodyFluid_LatexPart_Arm.stages.3.label>
+	<BodyFluid_LatexPart_Arm.stages.4.label>fully reinforced</BodyFluid_LatexPart_Arm.stages.4.label>
+
+	<BodyFluid_LatexPart_Leg.label>latex-assimilated leg</BodyFluid_LatexPart_Leg.label>
+	<BodyFluid_LatexPart_Leg.description>High-elasticity living latex musculature reinforcing the leg (or coating an artificial limb). Paired organ values are halved per side.</BodyFluid_LatexPart_Leg.description>
+	<BodyFluid_LatexPart_Leg.stages.0.label>foreign discomfort</BodyFluid_LatexPart_Leg.stages.0.label>
+	<BodyFluid_LatexPart_Leg.stages.1.label>severe rejection</BodyFluid_LatexPart_Leg.stages.1.label>
+	<BodyFluid_LatexPart_Leg.stages.2.label>reinforced tendons</BodyFluid_LatexPart_Leg.stages.2.label>
+	<BodyFluid_LatexPart_Leg.stages.3.label>fully reinforced</BodyFluid_LatexPart_Leg.stages.3.label>
+	<BodyFluid_LatexPart_Leg.stages.4.label>fully reinforced</BodyFluid_LatexPart_Leg.stages.4.label>
+
+	<BodyFluid_LatexPart_Eye.label>latex-assimilated eye</BodyFluid_LatexPart_Eye.label>
+	<BodyFluid_LatexPart_Eye.description>Crystal-clear living latex cornea and optical gel enhancing visual acuity (or coating a bionic/archotech eye). Paired organ values are halved per side.</BodyFluid_LatexPart_Eye.description>
+	<BodyFluid_LatexPart_Eye.stages.0.label>blurred discomfort</BodyFluid_LatexPart_Eye.stages.0.label>
+	<BodyFluid_LatexPart_Eye.stages.1.label>optical rejection</BodyFluid_LatexPart_Eye.stages.1.label>
+	<BodyFluid_LatexPart_Eye.stages.2.label>refractive clarity</BodyFluid_LatexPart_Eye.stages.2.label>
+	<BodyFluid_LatexPart_Eye.stages.3.label>fully assimilated</BodyFluid_LatexPart_Eye.stages.3.label>
+	<BodyFluid_LatexPart_Eye.stages.4.label>fully assimilated</BodyFluid_LatexPart_Eye.stages.4.label>
+
+	<BodyFluid_LatexPart_Jaw.label>latex-assimilated jaw</BodyFluid_LatexPart_Jaw.label>
+	<BodyFluid_LatexPart_Jaw.description>Supple, high-torque living latex musculature reinforcing the jaw and vocal resonance (or coating an artificial jaw). Finalized jaws significantly improve eating, speech, and social presence.</BodyFluid_LatexPart_Jaw.description>
+	<BodyFluid_LatexPart_Jaw.stages.0.label>stiff discomfort</BodyFluid_LatexPart_Jaw.stages.0.label>
+	<BodyFluid_LatexPart_Jaw.stages.1.label>severe rejection</BodyFluid_LatexPart_Jaw.stages.1.label>
+	<BodyFluid_LatexPart_Jaw.stages.2.label>elastic articulation</BodyFluid_LatexPart_Jaw.stages.2.label>
+	<BodyFluid_LatexPart_Jaw.stages.3.label>fully assimilated</BodyFluid_LatexPart_Jaw.stages.3.label>
+	<BodyFluid_LatexPart_Jaw.stages.4.label>fully assimilated</BodyFluid_LatexPart_Jaw.stages.4.label>
+
+	<BodyFluid_LatexPart_Extremity.label>latex-assimilated extremity</BodyFluid_LatexPart_Extremity.label>
+	<BodyFluid_LatexPart_Extremity.description>Fine living latex cross-linking through a minor extremity or surface structure. Grants elastic anti-fracture and anti-dismemberment protection from stage 4 onward without adding pain or stat clutter.</BodyFluid_LatexPart_Extremity.description>
+	<BodyFluid_LatexPart_Extremity.stages.0.label>infiltrating</BodyFluid_LatexPart_Extremity.stages.0.label>
+	<BodyFluid_LatexPart_Extremity.stages.1.label>cross-linking</BodyFluid_LatexPart_Extremity.stages.1.label>
+	<BodyFluid_LatexPart_Extremity.stages.2.label>elasticizing</BodyFluid_LatexPart_Extremity.stages.2.label>
+	<BodyFluid_LatexPart_Extremity.stages.3.label>fully assimilated</BodyFluid_LatexPart_Extremity.stages.3.label>
+	<BodyFluid_LatexPart_Extremity.stages.4.label>fully assimilated</BodyFluid_LatexPart_Extremity.stages.4.label>
+
+	<BodyFluid_LatexPart_Breasts.label>latex-assimilated breasts</BodyFluid_LatexPart_Breasts.label>
+	<BodyFluid_LatexPart_Breasts.description>Living latex lining the mammary tissue (or coating bionic/archotech breasts). Higher stages accelerate lactation efficiency and reduce mastitis risk while leaving existing implants intact.</BodyFluid_LatexPart_Breasts.description>
+	<BodyFluid_LatexPart_Breasts.stages.0.label>tingling discomfort</BodyFluid_LatexPart_Breasts.stages.0.label>
+	<BodyFluid_LatexPart_Breasts.stages.1.label>swollen rejection</BodyFluid_LatexPart_Breasts.stages.1.label>
+	<BodyFluid_LatexPart_Breasts.stages.2.label>enhanced lactation</BodyFluid_LatexPart_Breasts.stages.2.label>
+	<BodyFluid_LatexPart_Breasts.stages.3.label>fully assimilated</BodyFluid_LatexPart_Breasts.stages.3.label>
+	<BodyFluid_LatexPart_Breasts.stages.4.label>fully assimilated</BodyFluid_LatexPart_Breasts.stages.4.label>
+
+	<BodyFluid_LatexPart_Genitals.label>latex-assimilated mucosa</BodyFluid_LatexPart_Genitals.label>
+	<BodyFluid_LatexPart_Genitals.description>Living latex lining the intimate mucosal tissue (or coating bionic/archotech implants). Values are halved per part so genitals and anus combine cleanly to the full bonus.</BodyFluid_LatexPart_Genitals.description>
+	<BodyFluid_LatexPart_Genitals.stages.0.label>foreign sensation</BodyFluid_LatexPart_Genitals.stages.0.label>
+	<BodyFluid_LatexPart_Genitals.stages.1.label>feverish rejection</BodyFluid_LatexPart_Genitals.stages.1.label>
+	<BodyFluid_LatexPart_Genitals.stages.2.label>hyper-elastic lining</BodyFluid_LatexPart_Genitals.stages.2.label>
+	<BodyFluid_LatexPart_Genitals.stages.3.label>fully assimilated</BodyFluid_LatexPart_Genitals.stages.3.label>
+	<BodyFluid_LatexPart_Genitals.stages.4.label>fully assimilated</BodyFluid_LatexPart_Genitals.stages.4.label>
+
+	<BodyFluid_LatexPart_Stomach.label>latex-assimilated stomach</BodyFluid_LatexPart_Stomach.label>
+	<BodyFluid_LatexPart_Stomach.description>Living latex coating the gastric lining. Higher stages drastically reduce food poisoning risk and improve metabolic efficiency while slightly slowing dry solid ingestion.</BodyFluid_LatexPart_Stomach.description>
+	<BodyFluid_LatexPart_Stomach.stages.0.label>mild nausea</BodyFluid_LatexPart_Stomach.stages.0.label>
+	<BodyFluid_LatexPart_Stomach.stages.1.label>visceral rejection</BodyFluid_LatexPart_Stomach.stages.1.label>
+	<BodyFluid_LatexPart_Stomach.stages.2.label>purifying lining</BodyFluid_LatexPart_Stomach.stages.2.label>
+	<BodyFluid_LatexPart_Stomach.stages.3.label>fully assimilated</BodyFluid_LatexPart_Stomach.stages.3.label>
+	<BodyFluid_LatexPart_Stomach.stages.4.label>fully assimilated</BodyFluid_LatexPart_Stomach.stages.4.label>
+
+	<BodyFluid_LatexPart_Lung.label>latex-assimilated lung</BodyFluid_LatexPart_Lung.label>
+	<BodyFluid_LatexPart_Lung.description>Semi-permeable living latex alveoli reinforcing the lung. Paired organ values are halved per side.</BodyFluid_LatexPart_Lung.description>
+	<BodyFluid_LatexPart_Lung.stages.0.label>chest tightness</BodyFluid_LatexPart_Lung.stages.0.label>
+	<BodyFluid_LatexPart_Lung.stages.1.label>visceral rejection</BodyFluid_LatexPart_Lung.stages.1.label>
+	<BodyFluid_LatexPart_Lung.stages.2.label>filtered respiration</BodyFluid_LatexPart_Lung.stages.2.label>
+	<BodyFluid_LatexPart_Lung.stages.3.label>fully assimilated</BodyFluid_LatexPart_Lung.stages.3.label>
+	<BodyFluid_LatexPart_Lung.stages.4.label>fully assimilated</BodyFluid_LatexPart_Lung.stages.4.label>
+
+	<BodyFluid_LatexPart_Kidney.label>latex-assimilated kidney</BodyFluid_LatexPart_Kidney.label>
+	<BodyFluid_LatexPart_Kidney.description>Dialytic living latex membranes augmenting renal filtration. Paired organ values are halved per side.</BodyFluid_LatexPart_Kidney.description>
+	<BodyFluid_LatexPart_Kidney.stages.0.label>mild ache</BodyFluid_LatexPart_Kidney.stages.0.label>
+	<BodyFluid_LatexPart_Kidney.stages.1.label>visceral rejection</BodyFluid_LatexPart_Kidney.stages.1.label>
+	<BodyFluid_LatexPart_Kidney.stages.2.label>augmented filtration</BodyFluid_LatexPart_Kidney.stages.2.label>
+	<BodyFluid_LatexPart_Kidney.stages.3.label>fully assimilated</BodyFluid_LatexPart_Kidney.stages.3.label>
+	<BodyFluid_LatexPart_Kidney.stages.4.label>fully assimilated</BodyFluid_LatexPart_Kidney.stages.4.label>
+
+	<BodyFluid_LatexPart_Liver.label>latex-assimilated liver</BodyFluid_LatexPart_Liver.label>
+	<BodyFluid_LatexPart_Liver.description>Living latex enzymatic conduits reinforcing hepatic detoxification and toxin resistance.</BodyFluid_LatexPart_Liver.description>
+	<BodyFluid_LatexPart_Liver.stages.0.label>mild fatigue</BodyFluid_LatexPart_Liver.stages.0.label>
+	<BodyFluid_LatexPart_Liver.stages.1.label>visceral rejection</BodyFluid_LatexPart_Liver.stages.1.label>
+	<BodyFluid_LatexPart_Liver.stages.2.label>active detox</BodyFluid_LatexPart_Liver.stages.2.label>
+	<BodyFluid_LatexPart_Liver.stages.3.label>fully assimilated</BodyFluid_LatexPart_Liver.stages.3.label>
+	<BodyFluid_LatexPart_Liver.stages.4.label>fully assimilated</BodyFluid_LatexPart_Liver.stages.4.label>
+
+	<BodyFluid_LatexPart_Heart.label>latex-assimilated heart</BodyFluid_LatexPart_Heart.label>
+	<BodyFluid_LatexPart_Heart.description>High-resilience living latex myocardium reinforcing circulation and hemorrhage tolerance.</BodyFluid_LatexPart_Heart.description>
+	<BodyFluid_LatexPart_Heart.stages.0.label>mild palpitations</BodyFluid_LatexPart_Heart.stages.0.label>
+	<BodyFluid_LatexPart_Heart.stages.1.label>visceral rejection</BodyFluid_LatexPart_Heart.stages.1.label>
+	<BodyFluid_LatexPart_Heart.stages.2.label>reinforced pulse</BodyFluid_LatexPart_Heart.stages.2.label>
+	<BodyFluid_LatexPart_Heart.stages.3.label>fully assimilated</BodyFluid_LatexPart_Heart.stages.3.label>
+	<BodyFluid_LatexPart_Heart.stages.4.label>fully assimilated</BodyFluid_LatexPart_Heart.stages.4.label>
+
+	<BodyFluid_LatexPart_Spine.label>latex-assimilated spine</BodyFluid_LatexPart_Spine.label>
+	<BodyFluid_LatexPart_Spine.description>Shock-absorbing living latex discs and tendons reinforcing the vertebral column (or coating a bionic spine). At stage 4 and beyond, clears chronic bad back conditions and markedly improves mobility, manipulation, and carrying capacity.</BodyFluid_LatexPart_Spine.description>
+	<BodyFluid_LatexPart_Spine.stages.0.label>stiff back</BodyFluid_LatexPart_Spine.stages.0.label>
+	<BodyFluid_LatexPart_Spine.stages.1.label>visceral rejection</BodyFluid_LatexPart_Spine.stages.1.label>
+	<BodyFluid_LatexPart_Spine.stages.2.label>elastic vertebrae</BodyFluid_LatexPart_Spine.stages.2.label>
+	<BodyFluid_LatexPart_Spine.stages.3.label>fully assimilated</BodyFluid_LatexPart_Spine.stages.3.label>
+	<BodyFluid_LatexPart_Spine.stages.4.label>fully assimilated</BodyFluid_LatexPart_Spine.stages.4.label>
+
+	<BodyFluid_LatexPart_MinorBone.label>latex-assimilated bone</BodyFluid_LatexPart_MinorBone.label>
+	<BodyFluid_LatexPart_MinorBone.description>Dense elastic living latex matrix sheathing a skeletal bone. Grants anti-fracture damage mitigation from stage 4 onward without adding pain or stat clutter.</BodyFluid_LatexPart_MinorBone.description>
+	<BodyFluid_LatexPart_MinorBone.stages.0.label>infiltrating</BodyFluid_LatexPart_MinorBone.stages.0.label>
+	<BodyFluid_LatexPart_MinorBone.stages.1.label>cross-linking</BodyFluid_LatexPart_MinorBone.stages.1.label>
+	<BodyFluid_LatexPart_MinorBone.stages.2.label>reinforcing</BodyFluid_LatexPart_MinorBone.stages.2.label>
+	<BodyFluid_LatexPart_MinorBone.stages.3.label>fully assimilated</BodyFluid_LatexPart_MinorBone.stages.3.label>
+	<BodyFluid_LatexPart_MinorBone.stages.4.label>fully assimilated</BodyFluid_LatexPart_MinorBone.stages.4.label>
+
+	<BodyFluid_LatexPart_Brain.label>latex-assimilated brain</BodyFluid_LatexPart_Brain.label>
+	<BodyFluid_LatexPart_Brain.description>Final-layer neural symbiosis between living latex filaments and the cerebral cortex. Early remodeling causes severe headaches; completed symbiosis sharply boosts consciousness, learning, research, psychic sensitivity, social presence, and mental fortitude.</BodyFluid_LatexPart_Brain.description>
+	<BodyFluid_LatexPart_Brain.stages.0.label>neural numbness</BodyFluid_LatexPart_Brain.stages.0.label>
+	<BodyFluid_LatexPart_Brain.stages.1.label>remodeling rejection</BodyFluid_LatexPart_Brain.stages.1.label>
+	<BodyFluid_LatexPart_Brain.stages.2.label>neural overclocking</BodyFluid_LatexPart_Brain.stages.2.label>
+	<BodyFluid_LatexPart_Brain.stages.3.label>full neural symbiosis</BodyFluid_LatexPart_Brain.stages.3.label>
+	<BodyFluid_LatexPart_Brain.stages.4.label>full neural symbiosis</BodyFluid_LatexPart_Brain.stages.4.label>
+
+	<BodyFluid_LivingLatexEntity.label>living latex entity</BodyFluid_LivingLatexEntity.label>
+	<BodyFluid_LivingLatexEntity.description>All present target organs across all five anatomical layers have reached 100% living latex assimilation. Unlocks faster immersion tube healing (including old scars), extremity and bone regrowth, slowed suit decay (0.35x), elastic damage mitigation (-25%), and remote producer neural direct control.</BodyFluid_LivingLatexEntity.description>
+
+
+	<BodyFluid_LatexInfusion_HumanMilk.label>human milk essence infusion</BodyFluid_LatexInfusion_HumanMilk.label>
+	<BodyFluid_LatexInfusion_HumanMilk.description>Soaking in human-milk living latex essence accelerates tissue repair, boosts immunity gain, and soothes pain for 2.5 days. Replaced if soaking in another lineage bath.</BodyFluid_LatexInfusion_HumanMilk.description>
+
+	<BodyFluid_LatexInfusion_Cum.label>cum essence infusion</BodyFluid_LatexInfusion_Cum.label>
+	<BodyFluid_LatexInfusion_Cum.description>Soaking in cum living latex essence temporarily hardens subdermal resilience, adding sharp and blunt armor plus pain shock tolerance for 2.5 days. Replaced if soaking in another lineage bath.</BodyFluid_LatexInfusion_Cum.description>
+
+	<BodyFluid_LatexInfusion_GirlCum.label>girl cum essence infusion</BodyFluid_LatexInfusion_GirlCum.label>
+	<BodyFluid_LatexInfusion_GirlCum.description>Soaking in girl-cum living latex essence boosts agility, melee dodge, and immersion tube essence absorption efficiency (1.15x) for 2.5 days. Replaced if soaking in another lineage bath.</BodyFluid_LatexInfusion_GirlCum.description>
+</LanguageData>

@@ -2,7 +2,7 @@
 <Defs>
 
   <HediffDef>
-    <defName>MilkCum_FluidWomb</defName>
+    <defName>BodyFluid_FluidWomb</defName>
     <hediffClass>HediffWithComps</hediffClass>
     <label>womb infusion</label>
     <labelNoun>womb infusion</labelNoun>
@@ -13,7 +13,7 @@
     <isBad>true</isBad>
     <tendable>false</tendable>
     <comps>
-      <li Class="MilkCum.Milk.Fluids.HediffCompProperties_FluidInfusion">
+      <li Class="BodyFluid.Fluids.HediffCompProperties_FluidInfusion">
         <chamber>Womb</chamber>
       </li>
     </comps>
@@ -45,7 +45,7 @@
   </HediffDef>
 
   <HediffDef>
-    <defName>MilkCum_MilkBladder</defName>
+    <defName>BodyFluid_MilkBladder</defName>
     <hediffClass>HediffWithComps</hediffClass>
     <label>bladder infusion</label>
     <labelNoun>bladder infusion</labelNoun>
@@ -56,7 +56,7 @@
     <isBad>true</isBad>
     <tendable>false</tendable>
     <comps>
-      <li Class="MilkCum.Milk.Fluids.HediffCompProperties_FluidInfusion">
+      <li Class="BodyFluid.Fluids.HediffCompProperties_FluidInfusion">
         <chamber>Bladder</chamber>
       </li>
     </comps>
@@ -88,7 +88,7 @@
   </HediffDef>
 
   <HediffDef>
-    <defName>MilkCum_MilkStuffed</defName>
+    <defName>BodyFluid_MilkStuffed</defName>
     <hediffClass>HediffWithComps</hediffClass>
     <label>anal infusion</label>
     <labelNoun>anal infusion</labelNoun>
@@ -99,7 +99,7 @@
     <isBad>true</isBad>
     <tendable>false</tendable>
     <comps>
-      <li Class="MilkCum.Milk.Fluids.HediffCompProperties_FluidInfusion">
+      <li Class="BodyFluid.Fluids.HediffCompProperties_FluidInfusion">
         <chamber>Anus</chamber>
       </li>
     </comps>
@@ -131,7 +131,7 @@
   </HediffDef>
 
   <HediffDef>
-    <defName>MilkCum_CatheterLinkQualityBuff</defName>
+    <defName>BodyFluid_CatheterLinkQualityBuff</defName>
     <label>rich partner fluid</label>
     <description>Absorbed high-quality milk, prolactin-boosted fluid, or fluid from a fully assimilated latex partner leaves a short lift in pace and immunity.</description>
     <hediffClass>HediffWithComps</hediffClass>

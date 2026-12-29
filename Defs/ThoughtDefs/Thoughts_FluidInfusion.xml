@@ -2,7 +2,7 @@
 <Defs>
 
   <ThoughtDef>
-    <defName>MilkCum_FluidFullnessDiscomfort</defName>
+    <defName>BodyFluid_FluidFullnessDiscomfort</defName>
     <durationDays>0.25</durationDays>
     <stackLimit>1</stackLimit>
     <stages>
@@ -15,7 +15,7 @@
   </ThoughtDef>
 
   <ThoughtDef>
-    <defName>MilkCum_FluidUrineShame</defName>
+    <defName>BodyFluid_FluidUrineShame</defName>
     <durationDays>0.4</durationDays>
     <stackLimit>2</stackLimit>
     <stackedEffectMultiplier>0.75</stackedEffectMultiplier>
@@ -29,7 +29,7 @@
   </ThoughtDef>
 
   <ThoughtDef>
-    <defName>MilkCum_EnjoysFluidFullness</defName>
+    <defName>BodyFluid_EnjoysFluidFullness</defName>
     <durationDays>0.3</durationDays>
     <stackLimit>1</stackLimit>
     <stages>
@@ -42,7 +42,7 @@
   </ThoughtDef>
 
   <ThoughtDef>
-    <defName>MilkCum_MasochistFluidExcitement</defName>
+    <defName>BodyFluid_MasochistFluidExcitement</defName>
     <durationDays>0.3</durationDays>
     <stackLimit>1</stackLimit>
     <stages>
@@ -55,7 +55,7 @@
   </ThoughtDef>
 
   <ThoughtDef>
-    <defName>MilkCum_FluidInfusionIrritation</defName>
+    <defName>BodyFluid_FluidInfusionIrritation</defName>
     <durationDays>0.5</durationDays>
     <stackLimit>2</stackLimit>
     <stages>
@@ -68,7 +68,7 @@
   </ThoughtDef>
 
   <ThoughtDef>
-    <defName>MilkCum_CatheterHygieneDiscomfort</defName>
+    <defName>BodyFluid_CatheterHygieneDiscomfort</defName>
     <durationDays>0.35</durationDays>
     <stackLimit>1</stackLimit>
     <stages>
@@ -81,7 +81,7 @@
   </ThoughtDef>
 
   <ThoughtDef>
-    <defName>MilkCum_CatheterLinkCompanionship</defName>
+    <defName>BodyFluid_CatheterLinkCompanionship</defName>
     <durationDays>0.2</durationDays>
     <stackLimit>1</stackLimit>
     <stages>
@@ -94,7 +94,7 @@
   </ThoughtDef>
 
   <ThoughtDef>
-    <defName>MilkCum_CatheterLinkMissPartner</defName>
+    <defName>BodyFluid_CatheterLinkMissPartner</defName>
     <durationDays>0.5</durationDays>
     <stackLimit>1</stackLimit>
     <stages>

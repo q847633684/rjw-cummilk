@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <BodyFluid_ComfortLactatingPartner.reportString>正在安抚 TargetA。</BodyFluid_ComfortLactatingPartner.reportString>
+  <BodyFluid_BreastCare.reportString>正在缓解乳胀。</BodyFluid_BreastCare.reportString>
+  <BodyFluid_StealMilk.reportString>正在偷喝 TargetA。</BodyFluid_StealMilk.reportString>
+  <BodyFluid_TakeFromBedsideStation.reportString>正在从 TargetA 取出 TargetB。</BodyFluid_TakeFromBedsideStation.reportString>
+  <BodyFluid_EatFromBedsideStation.reportString>正在从 TargetA 取出 TargetB 食用。</BodyFluid_EatFromBedsideStation.reportString>
+</LanguageData>

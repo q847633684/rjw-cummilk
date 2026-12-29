@@ -2,43 +2,43 @@
 <Defs>
 	<!-- 人奶饮膳：消费端，与牧场戒律（产）分工 -->
 	<IssueDef>
-		<defName>MilkCum_MilkDiet</defName>
+		<defName>BodyFluid_MilkDiet</defName>
 		<label>human milk diet</label>
 		<iconPath>Things/Item/Ingestible/HumanMilk</iconPath>
 	</IssueDef>
 
 	<PreceptDef>
-		<defName>MilkCum_MilkDiet_Required</defName>
+		<defName>BodyFluid_MilkDiet_Required</defName>
 		<label>human milk meals required</label>
 		<description>Believers should include human milk products in their diet. Eating them affirms the creed.</description>
-		<issue>MilkCum_MilkDiet</issue>
+		<issue>BodyFluid_MilkDiet</issue>
 		<preceptClass>Precept</preceptClass>
 		<displayOrderInIssue>0</displayOrderInIssue>
 		<impact>Medium</impact>
 	</PreceptDef>
 
 	<PreceptDef>
-		<defName>MilkCum_MilkDiet_Neutral</defName>
+		<defName>BodyFluid_MilkDiet_Neutral</defName>
 		<label>human milk meals neutral</label>
 		<description>Human milk products are treated as ordinary food with no special praise or stigma.</description>
-		<issue>MilkCum_MilkDiet</issue>
+		<issue>BodyFluid_MilkDiet</issue>
 		<preceptClass>Precept</preceptClass>
 		<displayOrderInIssue>5</displayOrderInIssue>
 		<impact>Low</impact>
 	</PreceptDef>
 
 	<PreceptDef>
-		<defName>MilkCum_MilkDiet_Forbidden</defName>
+		<defName>BodyFluid_MilkDiet_Forbidden</defName>
 		<label>human milk meals forbidden</label>
 		<description>Consuming human milk products is taboo. Believers feel guilt after eating them.</description>
-		<issue>MilkCum_MilkDiet</issue>
+		<issue>BodyFluid_MilkDiet</issue>
 		<preceptClass>Precept</preceptClass>
 		<displayOrderInIssue>10</displayOrderInIssue>
 		<impact>Medium</impact>
 	</PreceptDef>
 
 	<ThoughtDef>
-		<defName>MilkCum_Ideo_MilkDietRequired</defName>
+		<defName>BodyFluid_Ideo_MilkDietRequired</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<durationDays>0.5</durationDays>
 		<stackLimit>3</stackLimit>
@@ -52,7 +52,7 @@
 	</ThoughtDef>
 
 	<ThoughtDef>
-		<defName>MilkCum_Ideo_MilkDietForbidden</defName>
+		<defName>BodyFluid_Ideo_MilkDietForbidden</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<durationDays>1</durationDays>
 		<stackLimit>3</stackLimit>
@@ -67,33 +67,33 @@
 
 	<!-- 角色：乳母 / 挤奶师（轻量 multi-role，无禁用工作） -->
 	<PreceptDef ParentName="PreceptRoleMultiBase">
-		<defName>MilkCum_IdeoRole_WetNurse</defName>
+		<defName>BodyFluid_IdeoRole_WetNurse</defName>
 		<label>wet nurse</label>
 		<description>A colony wet nurse. Breastfeeding efficiency is ×1.25; nursing and caring for producers brings duty satisfaction.</description>
-		<iconPath>UI/Roles/MilkCum_WetNurse</iconPath>
+		<iconPath>UI/Roles/BodyFluid_WetNurse</iconPath>
 		<nameMaker>NamerRoleMedicalSpecialist</nameMaker>
 		<roleTags>
-			<li>MilkCum_WetNurse</li>
+			<li>BodyFluid_WetNurse</li>
 		</roleTags>
 		<displayOrderInImpact>40</displayOrderInImpact>
 		<roleDisabledWorkTags />
 	</PreceptDef>
 
 	<PreceptDef ParentName="PreceptRoleMultiBase">
-		<defName>MilkCum_IdeoRole_Milker</defName>
+		<defName>BodyFluid_IdeoRole_Milker</defName>
 		<label>milker</label>
 		<description>A dedicated milker. Milking speed is ×1.25 and mastitis pressure ×0.65; collecting from high-fullness producers is proper duty.</description>
-		<iconPath>UI/Roles/MilkCum_Milker</iconPath>
+		<iconPath>UI/Roles/BodyFluid_Milker</iconPath>
 		<nameMaker>NamerRoleAnimalsSpecialist</nameMaker>
 		<roleTags>
-			<li>MilkCum_Milker</li>
+			<li>BodyFluid_Milker</li>
 		</roleTags>
 		<displayOrderInImpact>41</displayOrderInImpact>
 		<roleDisabledWorkTags />
 	</PreceptDef>
 
 	<ThoughtDef>
-		<defName>MilkCum_Ideo_WetNurseDuty</defName>
+		<defName>BodyFluid_Ideo_WetNurseDuty</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<durationDays>0.4</durationDays>
 		<stackLimit>2</stackLimit>
@@ -107,7 +107,7 @@
 	</ThoughtDef>
 
 	<ThoughtDef>
-		<defName>MilkCum_Ideo_MilkerDuty</defName>
+		<defName>BodyFluid_Ideo_MilkerDuty</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<durationDays>0.4</durationDays>
 		<stackLimit>2</stackLimit>
@@ -122,29 +122,29 @@
 
 	<!-- 仪式：共沐哺乳 / 定期收奶（复用 DateRitual 行为） -->
 	<RitualOutcomeEffectDef>
-		<defName>MilkCum_MilkingCeremonyOutcome</defName>
+		<defName>BodyFluid_MilkingCeremonyOutcome</defName>
 		<description>Depending on ritual quality, lactating participants gain a short letdown boost. Mood between {MINMOOD} and {MAXMOOD} for {MOODDAYS} days.</description>
-		<workerClass>MilkCum.Milk.Ideology.RitualOutcomeEffectWorker_MilkCum_MilkingCeremony</workerClass>
+		<workerClass>BodyFluid.Lactation.RitualOutcomeEffectWorker_BodyFluid_MilkingCeremony</workerClass>
 		<allowAttachableOutcome>true</allowAttachableOutcome>
 		<outcomeChances>
 			<li>
 				<label>Awkward</label>
 				<chance>0.1</chance>
-				<memory>MilkCum_MilkingCeremony_Bad</memory>
+				<memory>BodyFluid_MilkingCeremony_Bad</memory>
 				<description>The {0} felt awkward and unresolved.</description>
 				<positivityIndex>-1</positivityIndex>
 			</li>
 			<li>
 				<label>Calm</label>
 				<chance>0.55</chance>
-				<memory>MilkCum_MilkingCeremony_Good</memory>
+				<memory>BodyFluid_MilkingCeremony_Good</memory>
 				<description>The {0} was calm. Producers feel ready to let down.</description>
 				<positivityIndex>1</positivityIndex>
 			</li>
 			<li>
 				<label>Blessed</label>
 				<chance>0.35</chance>
-				<memory>MilkCum_MilkingCeremony_Great</memory>
+				<memory>BodyFluid_MilkingCeremony_Great</memory>
 				<description>The {0} was blessed. Letdown flows freely among the flock.</description>
 				<positivityIndex>2</positivityIndex>
 			</li>
@@ -164,7 +164,7 @@
 	</RitualOutcomeEffectDef>
 
 	<ThoughtDef>
-		<defName>MilkCum_MilkingCeremony_Bad</defName>
+		<defName>BodyFluid_MilkingCeremony_Bad</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<durationDays>1</durationDays>
 		<stackLimit>1</stackLimit>
@@ -177,7 +177,7 @@
 		</stages>
 	</ThoughtDef>
 	<ThoughtDef>
-		<defName>MilkCum_MilkingCeremony_Good</defName>
+		<defName>BodyFluid_MilkingCeremony_Good</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<durationDays>1.5</durationDays>
 		<stackLimit>1</stackLimit>
@@ -190,7 +190,7 @@
 		</stages>
 	</ThoughtDef>
 	<ThoughtDef>
-		<defName>MilkCum_MilkingCeremony_Great</defName>
+		<defName>BodyFluid_MilkingCeremony_Great</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<durationDays>2</durationDays>
 		<stackLimit>1</stackLimit>
@@ -204,7 +204,7 @@
 	</ThoughtDef>
 
 	<RitualPatternDef ParentName="CelebrationPartyChat">
-		<defName>MilkCum_MilkingCeremony</defName>
+		<defName>BodyFluid_MilkingCeremony</defName>
 		<nameMaker>NamerRitualFestival</nameMaker>
 		<shortDescOverride>communal milking rite</shortDescOverride>
 		<descOverride>A communal milking / nursing rite. Lactating participants who succeed gain a short letdown boost. Invite producers and allowed consumers.</descOverride>
@@ -212,62 +212,62 @@
 		<canStartAnytime>true</canStartAnytime>
 		<ritualObligationTargetFilter>GatheringSpotOrAltar</ritualObligationTargetFilter>
 		<ritualBehavior>DateRitual</ritualBehavior>
-		<ritualOutcomeEffect>MilkCum_MilkingCeremonyOutcome</ritualOutcomeEffect>
+		<ritualOutcomeEffect>BodyFluid_MilkingCeremonyOutcome</ritualOutcomeEffect>
 		<tags>
-			<li>MilkCum_MilkingCeremony</li>
+			<li>BodyFluid_MilkingCeremony</li>
 		</tags>
-		<patternGroupTag>MilkCum_MilkingCeremony</patternGroupTag>
+		<patternGroupTag>BodyFluid_MilkingCeremony</patternGroupTag>
 	</RitualPatternDef>
 
 	<!-- 体液与采集伦理：覆盖精液、潮吹液、强榨泵与灌注 -->
 	<IssueDef>
-		<defName>MilkCum_FluidEthics</defName>
+		<defName>BodyFluid_FluidEthics</defName>
 		<label>body fluid ethics</label>
 		<iconPath>Things/Item/GatheredCum</iconPath>
 	</IssueDef>
 
 	<PreceptDef>
-		<defName>MilkCum_FluidEthics_Sacred</defName>
+		<defName>BodyFluid_FluidEthics_Sacred</defName>
 		<label>sacred intimacy</label>
 		<description>Body fluids are intimate gifts reserved for partners. Forced pumping violates dignity; sharing with a partner is blessed.</description>
-		<issue>MilkCum_FluidEthics</issue>
+		<issue>BodyFluid_FluidEthics</issue>
 		<preceptClass>Precept</preceptClass>
 		<displayOrderInIssue>0</displayOrderInIssue>
 		<impact>Medium</impact>
 	</PreceptDef>
 
 	<PreceptDef>
-		<defName>MilkCum_FluidEthics_Utility</defName>
+		<defName>BodyFluid_FluidEthics_Utility</defName>
 		<label>utilitarian collection</label>
 		<description>Body fluids are practical biological resources. Pumping and sharing carry no social stigma.</description>
-		<issue>MilkCum_FluidEthics</issue>
+		<issue>BodyFluid_FluidEthics</issue>
 		<preceptClass>Precept</preceptClass>
 		<displayOrderInIssue>10</displayOrderInIssue>
 		<impact>Low</impact>
 	</PreceptDef>
 
 	<PreceptDef>
-		<defName>MilkCum_FluidEthics_Hedonistic</defName>
+		<defName>BodyFluid_FluidEthics_Hedonistic</defName>
 		<label>hedonistic indulgence</label>
 		<description>Consuming body fluids, forced pumping, and infusions are celebrated pleasures that suppress shame.</description>
-		<issue>MilkCum_FluidEthics</issue>
+		<issue>BodyFluid_FluidEthics</issue>
 		<preceptClass>Precept</preceptClass>
 		<displayOrderInIssue>20</displayOrderInIssue>
 		<impact>Medium</impact>
 	</PreceptDef>
 
 	<PreceptDef>
-		<defName>MilkCum_FluidEthics_Taboo</defName>
+		<defName>BodyFluid_FluidEthics_Taboo</defName>
 		<label>fluid taboo</label>
 		<description>Consuming sexual fluids or running active genital pumps is shameful and impure.</description>
-		<issue>MilkCum_FluidEthics</issue>
+		<issue>BodyFluid_FluidEthics</issue>
 		<preceptClass>Precept</preceptClass>
 		<displayOrderInIssue>30</displayOrderInIssue>
 		<impact>Medium</impact>
 	</PreceptDef>
 
 	<ThoughtDef>
-		<defName>MilkCum_Ideo_FluidSacredViolation</defName>
+		<defName>BodyFluid_Ideo_FluidSacredViolation</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<durationDays>1</durationDays>
 		<stackLimit>3</stackLimit>
@@ -281,7 +281,7 @@
 	</ThoughtDef>
 
 	<ThoughtDef>
-		<defName>MilkCum_Ideo_FluidSacredBlessed</defName>
+		<defName>BodyFluid_Ideo_FluidSacredBlessed</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<durationDays>0.5</durationDays>
 		<stackLimit>2</stackLimit>
@@ -295,7 +295,7 @@
 	</ThoughtDef>
 
 	<ThoughtDef>
-		<defName>MilkCum_Ideo_FluidHedonisticThrill</defName>
+		<defName>BodyFluid_Ideo_FluidHedonisticThrill</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<durationDays>0.5</durationDays>
 		<stackLimit>3</stackLimit>
@@ -309,7 +309,7 @@
 	</ThoughtDef>
 
 	<ThoughtDef>
-		<defName>MilkCum_Ideo_FluidTabooDisgust</defName>
+		<defName>BodyFluid_Ideo_FluidTabooDisgust</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<durationDays>1</durationDays>
 		<stackLimit>2</stackLimit>
@@ -323,7 +323,7 @@
 	</ThoughtDef>
 
 	<ThoughtDef>
-		<defName>MilkCum_Ideo_WetNurseSoothed</defName>
+		<defName>BodyFluid_Ideo_WetNurseSoothed</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<durationDays>0.5</durationDays>
 		<stackLimit>2</stackLimit>
@@ -338,19 +338,19 @@
 
 	<!-- 把仪式挂到独立仪式 Issue，避免和挤奶伦理单选槽冲突 -->
 	<IssueDef>
-		<defName>MilkCum_MilkingRituals</defName>
+		<defName>BodyFluid_MilkingRituals</defName>
 		<label>milking rituals</label>
 		<iconPath>UI/Icons/Rituals/RitualFestival</iconPath>
 	</IssueDef>
 
 	<PreceptDef>
-		<defName>MilkCum_Milking_CommunalRite</defName>
+		<defName>BodyFluid_Milking_CommunalRite</defName>
 		<label>communal milking rites</label>
 		<description>The flock holds communal milking / nursing ceremonies for bonding and letdown.</description>
-		<issue>MilkCum_MilkingRituals</issue>
+		<issue>BodyFluid_MilkingRituals</issue>
 		<preceptClass>Precept</preceptClass>
 		<displayOrderInIssue>5</displayOrderInIssue>
 		<impact>Low</impact>
-		<ritualPatternBase>MilkCum_MilkingCeremony</ritualPatternBase>
+		<ritualPatternBase>BodyFluid_MilkingCeremony</ritualPatternBase>
 	</PreceptDef>
 </Defs>

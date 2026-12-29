@@ -4,10 +4,10 @@
 	     Active Latex Nursing Beds (Single 1x2 & Double 2x2)
 	     ============================================================ -->
 	<ThingDef ParentName="BedWithQualityBase">
-		<defName>MilkCum_LatexBedSingle</defName>
+		<defName>BodyFluid_LatexBedSingle</defName>
 		<label>active latex nursing bed</label>
 		<description>A powered single nursing bed lined with an adaptive latex membrane. Sleeps restore minor durability on active latex garments while pausing natural decay, soothe skin-assimilated sleepers, link with bedside pump stations, and improve surgical outcomes for neural-key and latex procedures.</description>
-		<thingClass>MilkCum.Milk.Buildings.Building_LatexBed</thingClass>
+		<thingClass>BodyFluid.Latex.Building_LatexBed</thingClass>
 		<tickerType>Rare</tickerType>
 		<graphicData>
 			<texPath>Things/Building/LatexBed/Bed1</texPath>
@@ -39,7 +39,7 @@
 			<bed_healPerDay>8</bed_healPerDay>
 		</building>
 		<researchPrerequisites>
-			<li>MilkCum_Research_LatexTailoring</li>
+			<li>BodyFluid_Research_LatexTailoring</li>
 		</researchPrerequisites>
 		<designationCategory>Furniture</designationCategory>
 		<comps>
@@ -53,12 +53,12 @@
 					<li>EndTable</li>
 					<li>Dresser</li>
 					<li>VitalsMonitor</li>
-					<li>MilkCum_BedsidePumpStation</li>
+					<li>BodyFluid_BedsidePumpStation</li>
 				</linkableFacilities>
 			</li>
 		</comps>
 		<modExtensions>
-			<li Class="MilkCum.Milk.Buildings.DefModExtension_LatexBed">
+			<li Class="BodyFluid.Latex.DefModExtension_LatexBed">
 				<poweredHealPerRareTick>2</poweredHealPerRareTick>
 				<unpoweredHealPerRareTick>1</unpoweredHealPerRareTick>
 				<restedDurationTicks>15000</restedDurationTicks>
@@ -71,10 +71,10 @@
 	</ThingDef>
 
 	<ThingDef ParentName="BedWithQualityBase">
-		<defName>MilkCum_LatexBedDouble</defName>
+		<defName>BodyFluid_LatexBedDouble</defName>
 		<label>active latex double nursing bed</label>
 		<description>A powered double nursing bed lined with an adaptive latex membrane. Sleeps restore minor durability on active latex garments while pausing natural decay, soothe skin-assimilated sleepers, link with bedside pump stations, and improve surgical outcomes for neural-key and latex procedures.</description>
-		<thingClass>MilkCum.Milk.Buildings.Building_LatexBed</thingClass>
+		<thingClass>BodyFluid.Latex.Building_LatexBed</thingClass>
 		<tickerType>Rare</tickerType>
 		<graphicData>
 			<texPath>Things/Building/LatexBed/Bed2</texPath>
@@ -106,7 +106,7 @@
 			<bed_healPerDay>8</bed_healPerDay>
 		</building>
 		<researchPrerequisites>
-			<li>MilkCum_Research_LatexTailoring</li>
+			<li>BodyFluid_Research_LatexTailoring</li>
 		</researchPrerequisites>
 		<designationCategory>Furniture</designationCategory>
 		<comps>
@@ -120,12 +120,12 @@
 					<li>EndTable</li>
 					<li>Dresser</li>
 					<li>VitalsMonitor</li>
-					<li>MilkCum_BedsidePumpStation</li>
+					<li>BodyFluid_BedsidePumpStation</li>
 				</linkableFacilities>
 			</li>
 		</comps>
 		<modExtensions>
-			<li Class="MilkCum.Milk.Buildings.DefModExtension_LatexBed">
+			<li Class="BodyFluid.Latex.DefModExtension_LatexBed">
 				<poweredHealPerRareTick>2</poweredHealPerRareTick>
 				<unpoweredHealPerRareTick>1</unpoweredHealPerRareTick>
 				<restedDurationTicks>15000</restedDurationTicks>
@@ -141,10 +141,10 @@
 	     Active Latex Recreation Pod (2x2)
 	     ============================================================ -->
 	<ThingDef ParentName="BuildingBase">
-		<defName>MilkCum_LatexRecreationPod</defName>
+		<defName>BodyFluid_LatexRecreationPod</defName>
 		<label>active latex recreation pod</label>
 		<description>A powered sensory relaxation pod that restores joy and eases assimilation rejection discomfort with a 12-hour soothing effect. Can optionally simulate donor resonance when configured with a colony donor and gently harvest excess human milk.</description>
-		<thingClass>MilkCum.Milk.Buildings.Building_LatexRecreationPod</thingClass>
+		<thingClass>BodyFluid.Latex.Building_LatexRecreationPod</thingClass>
 		<graphicData>
 			<texPath>Things/Building/LatexRecreationPod/VacuumCube_Ready</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -176,7 +176,7 @@
 		</costList>
 		<designationCategory>Joy</designationCategory>
 		<researchPrerequisites>
-			<li>MilkCum_Research_LatexFacilities</li>
+			<li>BodyFluid_Research_LatexFacilities</li>
 		</researchPrerequisites>
 		<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
 		<minifiedDef>MinifiedThing</minifiedDef>
@@ -192,7 +192,7 @@
 			<li Class="CompProperties_Breakdownable" />
 		</comps>
 		<modExtensions>
-			<li Class="MilkCum.Milk.Buildings.DefModExtension_LatexRecreationPod">
+			<li Class="BodyFluid.Latex.DefModExtension_LatexRecreationPod">
 				<joyPerHour>0.40</joyPerHour>
 				<sexPerHour>0.35</sexPerHour>
 				<milkDrainPerHour>0.25</milkDrainPerHour>
@@ -205,10 +205,10 @@
 	     Liquid Latex Pool (9x5) & Latex Hot Tub (2x2)
 	     ============================================================ -->
 	<ThingDef ParentName="BuildingBase">
-		<defName>MilkCum_LatexPool</defName>
+		<defName>BodyFluid_LatexPool</defName>
 		<label>liquid latex pool</label>
 		<description>A spacious communal latex pool accommodating up to 4 colonists at once. Toggle between Ordinary Latex mode (social recreation, 12-hour glossy protective film, and dip-molding a latex catsuit for 60 Latex) and Active Essence mode (single donor and lineage per fill; group active suit repair and Layer 1 skin assimilation only).</description>
-		<thingClass>MilkCum.Milk.Buildings.Building_LatexPool</thingClass>
+		<thingClass>BodyFluid.Latex.Building_LatexPool</thingClass>
 		<graphicData>
 			<texPath>Things/Building/LatexPool/LatexPool_south</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -238,14 +238,14 @@
 		</costList>
 		<designationCategory>Joy</designationCategory>
 		<researchPrerequisites>
-			<li>MilkCum_Research_LatexTailoring</li>
+			<li>BodyFluid_Research_LatexTailoring</li>
 		</researchPrerequisites>
 		<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
 		<comps>
 			<li Class="CompProperties_Flickable" />
 		</comps>
 		<modExtensions>
-			<li Class="MilkCum.Milk.Buildings.DefModExtension_LatexPool">
+			<li Class="BodyFluid.Latex.DefModExtension_LatexPool">
 				<maxOrdinaryCapacity>120</maxOrdinaryCapacity>
 				<maxActiveCapacity>68</maxActiveCapacity>
 				<maxSoakers>4</maxSoakers>
@@ -255,10 +255,10 @@
 	</ThingDef>
 
 	<ThingDef ParentName="BuildingBase">
-		<defName>MilkCum_LatexHotTub</defName>
+		<defName>BodyFluid_LatexHotTub</defName>
 		<label>latex hot tub</label>
 		<description>A compact 2x2 communal latex hot tub for up to 2 colonists. Supports Ordinary Latex mode (social recreation, 12-hour glossy film) and Active Essence mode (single donor and lineage per fill; group active suit repair and Layer 1 skin assimilation only).</description>
-		<thingClass>MilkCum.Milk.Buildings.Building_LatexPool</thingClass>
+		<thingClass>BodyFluid.Latex.Building_LatexPool</thingClass>
 		<graphicData>
 			<texPath>Things/Building/LatexPool/LatexHotTub</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -288,7 +288,7 @@
 		</costList>
 		<designationCategory>Joy</designationCategory>
 		<researchPrerequisites>
-			<li>MilkCum_Research_LatexTailoring</li>
+			<li>BodyFluid_Research_LatexTailoring</li>
 		</researchPrerequisites>
 		<constructionSkillPrerequisite>5</constructionSkillPrerequisite>
 		<minifiedDef>MinifiedThing</minifiedDef>
@@ -299,7 +299,7 @@
 			<li Class="CompProperties_Flickable" />
 		</comps>
 		<modExtensions>
-			<li Class="MilkCum.Milk.Buildings.DefModExtension_LatexPool">
+			<li Class="BodyFluid.Latex.DefModExtension_LatexPool">
 				<maxOrdinaryCapacity>40</maxOrdinaryCapacity>
 				<maxActiveCapacity>20</maxActiveCapacity>
 				<maxSoakers>2</maxSoakers>
@@ -312,10 +312,10 @@
 	     Active Latex Display Pod (1x1 Showcase & Standby Hangar)
 	     ============================================================ -->
 	<ThingDef ParentName="BuildingBase">
-		<defName>MilkCum_LatexDisplayPod</defName>
+		<defName>BodyFluid_LatexDisplayPod</defName>
 		<label>active latex display pod</label>
 		<description>A powered showcase and standby pod. Occupants enter low-metabolism stasis (0.05x hunger, frozen mood, zero active suit decay) while projecting dynamic room beauty (+8 to +35) and gently suppressing nearby slaves. Fully assimilated occupants can be remotely deployed by their donor holding a brain neural key.</description>
-		<thingClass>MilkCum.Milk.Buildings.Building_LatexDisplayPod</thingClass>
+		<thingClass>BodyFluid.Latex.Building_LatexDisplayPod</thingClass>
 		<graphicData>
 			<texPath>Things/Building/LatexDisplayPod/DisplayPod_Base</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -347,7 +347,7 @@
 		</costList>
 		<designationCategory>Furniture</designationCategory>
 		<researchPrerequisites>
-			<li>MilkCum_Research_LatexFacilities</li>
+			<li>BodyFluid_Research_LatexFacilities</li>
 		</researchPrerequisites>
 		<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
 		<minifiedDef>MinifiedThing</minifiedDef>

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<ThingDef ParentName="ResourceBase">
-		<defName>MilkCum_LivingLatex</defName>
+		<defName>BodyFluid_LivingLatex</defName>
 		<label>active latex essence</label>
 		<description>Concentrated bio-reactive liquid latex cultured from 1 raw latex and either 1 human milk vial or 5 cum/girl-cum units. Retains the donor's identity and fluid lineage stamp, and stacks only when both match. Used for crafting active latex garments, fueling immersion tubes, and emergency smear repairs (80 HP per vial).</description>
 		<graphicData>
-			<texPath>Things/Item/Resource/MilkCum_LivingLatex</texPath>
+			<texPath>Things/Item/Resource/BodyFluid_LivingLatex</texPath>
 			<graphicClass>Graphic_StackCount</graphicClass>
 		</graphicData>
 		<stackLimit>30</stackLimit>
@@ -19,8 +19,8 @@
 			<li>Manufactured</li>
 		</thingCategories>
 		<comps>
-			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexFluid" />
+			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
+			<li Class="BodyFluid.Latex.CompProperties_LivingLatexFluid" />
 		</comps>
 	</ThingDef>
 </Defs>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<StyleCategoryDef>
+		<defName>BodyFluid_ClassicStyle</defName>
+		<label>classic milking pump</label>
+		<iconPath>Things/Building/Production/MilkingPump_Classic</iconPath>
+		<thingDefStyles>
+			<li>
+				<thingDef>BodyFluid_MilkingPump</thingDef>
+				<styleDef>BodyFluid_Style_MilkingPump_Classic</styleDef>
+			</li>
+			<li>
+				<thingDef>BodyFluid_MilkingElectric</thingDef>
+				<styleDef>BodyFluid_Style_MilkingElectric_Classic</styleDef>
+			</li>
+		</thingDefStyles>
+	</StyleCategoryDef>
+</Defs>

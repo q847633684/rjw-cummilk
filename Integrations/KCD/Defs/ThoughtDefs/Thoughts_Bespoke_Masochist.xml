@@ -13,11 +13,11 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_Septum_Weighted_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_Septum</hediff>
     <nullifyingTraits><li>Ascetic</li></nullifyingTraits>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Weighted</jewelry>
       </li>
     </modExtensions>
@@ -30,11 +30,11 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_Septum_Leash_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_Septum</hediff>
     <nullifyingTraits><li>Ascetic</li></nullifyingTraits>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Leash</jewelry>
       </li>
     </modExtensions>
@@ -48,11 +48,11 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_Tongue_Weighted_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_Tongue</hediff>
     <nullifyingTraits><li>Ascetic</li></nullifyingTraits>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Weighted</jewelry>
       </li>
     </modExtensions>
@@ -65,11 +65,11 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_Tongue_Leash_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_Tongue</hediff>
     <nullifyingTraits><li>Ascetic</li></nullifyingTraits>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Leash</jewelry>
       </li>
     </modExtensions>
@@ -84,10 +84,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_VCH_Dangle_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_VCH</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Dangle</jewelry>
         <replaces>KCD_Thought_Piercing_VCH_Masochist</replaces>
       </li>
@@ -101,10 +101,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_VCH_Bell_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_VCH</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Bell</jewelry>
         <replaces>KCD_Thought_Piercing_VCH_Masochist</replaces>
       </li>
@@ -118,10 +118,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_VCH_Weighted_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_VCH</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Weighted</jewelry>
         <replaces>KCD_Thought_Piercing_VCH_Masochist</replaces>
       </li>
@@ -135,10 +135,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_VCH_Leash_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_VCH</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Leash</jewelry>
         <replaces>KCD_Thought_Piercing_VCH_Masochist</replaces>
       </li>
@@ -154,10 +154,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_Frenum_Dangle_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_Frenum</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Dangle</jewelry>
         <replaces>KCD_Thought_Piercing_Frenum_Masochist</replaces>
       </li>
@@ -171,10 +171,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_Frenum_Bell_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_Frenum</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Bell</jewelry>
         <replaces>KCD_Thought_Piercing_Frenum_Masochist</replaces>
       </li>
@@ -188,10 +188,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_Frenum_Weighted_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_Frenum</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Weighted</jewelry>
         <replaces>KCD_Thought_Piercing_Frenum_Masochist</replaces>
       </li>
@@ -205,10 +205,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_Frenum_Leash_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_Frenum</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Leash</jewelry>
         <replaces>KCD_Thought_Piercing_Frenum_Masochist</replaces>
       </li>
@@ -224,10 +224,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_Guiche_Dangle_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_Guiche</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Dangle</jewelry>
         <replaces>KCD_Thought_Piercing_Guiche_Masochist</replaces>
       </li>
@@ -241,10 +241,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_Guiche_Bell_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_Guiche</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Bell</jewelry>
         <replaces>KCD_Thought_Piercing_Guiche_Masochist</replaces>
       </li>
@@ -258,10 +258,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_Guiche_Weighted_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_Guiche</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Weighted</jewelry>
         <replaces>KCD_Thought_Piercing_Guiche_Masochist</replaces>
       </li>
@@ -275,10 +275,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_Guiche_Leash_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_Guiche</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Leash</jewelry>
         <replaces>KCD_Thought_Piercing_Guiche_Masochist</replaces>
       </li>
@@ -294,10 +294,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_ClitGlans_Dangle_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_ClitGlans</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Dangle</jewelry>
         <replaces>KCD_Thought_Piercing_ClitGlans_Masochist</replaces>
       </li>
@@ -311,10 +311,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_ClitGlans_Bell_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_ClitGlans</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Bell</jewelry>
         <replaces>KCD_Thought_Piercing_ClitGlans_Masochist</replaces>
       </li>
@@ -328,10 +328,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_ClitGlans_Weighted_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_ClitGlans</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Weighted</jewelry>
         <replaces>KCD_Thought_Piercing_ClitGlans_Masochist</replaces>
       </li>
@@ -345,10 +345,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_ClitGlans_Leash_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_ClitGlans</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Leash</jewelry>
         <replaces>KCD_Thought_Piercing_ClitGlans_Masochist</replaces>
       </li>
@@ -364,11 +364,11 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_Navel_Weighted_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_Navel</hediff>
     <nullifyingTraits><li>Ascetic</li></nullifyingTraits>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Weighted</jewelry>
       </li>
     </modExtensions>
@@ -381,11 +381,11 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_Navel_Leash_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_Navel</hediff>
     <nullifyingTraits><li>Ascetic</li></nullifyingTraits>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Leash</jewelry>
       </li>
     </modExtensions>
@@ -398,11 +398,11 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_Navel_Wand_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_Navel</hediff>
     <nullifyingTraits><li>Ascetic</li></nullifyingTraits>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Wand</jewelry>
       </li>
     </modExtensions>
@@ -415,11 +415,11 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_Navel_Plug_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_Navel</hediff>
     <nullifyingTraits><li>Ascetic</li></nullifyingTraits>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Plug</jewelry>
       </li>
     </modExtensions>
@@ -434,10 +434,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_Nipple_Dangle_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_Nipple</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Dangle</jewelry>
         <replaces>KCD_Thought_Piercing_Nipple_Masochist</replaces>
       </li>
@@ -451,10 +451,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_Nipple_Bell_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_Nipple</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Bell</jewelry>
         <replaces>KCD_Thought_Piercing_Nipple_Masochist</replaces>
       </li>
@@ -468,10 +468,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_Nipple_Weighted_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_Nipple</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Weighted</jewelry>
         <replaces>KCD_Thought_Piercing_Nipple_Masochist</replaces>
       </li>
@@ -485,10 +485,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_Nipple_Leash_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_Nipple</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Leash</jewelry>
         <replaces>KCD_Thought_Piercing_Nipple_Masochist</replaces>
       </li>
@@ -502,10 +502,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_Nipple_Wand_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_Nipple</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Wand</jewelry>
         <replaces>KCD_Thought_Piercing_Nipple_Masochist</replaces>
       </li>
@@ -519,10 +519,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_Nipple_Plug_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_Nipple</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Plug</jewelry>
         <replaces>KCD_Thought_Piercing_Nipple_Masochist</replaces>
       </li>
@@ -538,10 +538,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_PA_Dangle_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_PA</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Dangle</jewelry>
         <replaces>KCD_Thought_Piercing_PA_Masochist</replaces>
       </li>
@@ -555,10 +555,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_PA_Bell_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_PA</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Bell</jewelry>
         <replaces>KCD_Thought_Piercing_PA_Masochist</replaces>
       </li>
@@ -572,10 +572,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_PA_Weighted_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_PA</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Weighted</jewelry>
         <replaces>KCD_Thought_Piercing_PA_Masochist</replaces>
       </li>
@@ -589,10 +589,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_PA_Leash_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_PA</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Leash</jewelry>
         <replaces>KCD_Thought_Piercing_PA_Masochist</replaces>
       </li>
@@ -606,10 +606,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_PA_Wand_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_PA</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Wand</jewelry>
         <replaces>KCD_Thought_Piercing_PA_Masochist</replaces>
       </li>
@@ -623,10 +623,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_PA_Plug_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_PA</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Plug</jewelry>
         <replaces>KCD_Thought_Piercing_PA_Masochist</replaces>
       </li>
@@ -642,10 +642,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_Albertina_Dangle_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_Albertina</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Dangle</jewelry>
         <replaces>KCD_Thought_Piercing_Albertina_Masochist</replaces>
       </li>
@@ -659,10 +659,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_Albertina_Bell_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_Albertina</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Bell</jewelry>
         <replaces>KCD_Thought_Piercing_Albertina_Masochist</replaces>
       </li>
@@ -676,10 +676,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_Albertina_Weighted_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_Albertina</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Weighted</jewelry>
         <replaces>KCD_Thought_Piercing_Albertina_Masochist</replaces>
       </li>
@@ -693,10 +693,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_Albertina_Leash_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_Albertina</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Leash</jewelry>
         <replaces>KCD_Thought_Piercing_Albertina_Masochist</replaces>
       </li>
@@ -710,10 +710,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_Albertina_Wand_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_Albertina</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Wand</jewelry>
         <replaces>KCD_Thought_Piercing_Albertina_Masochist</replaces>
       </li>
@@ -727,10 +727,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_Albertina_Plug_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_Albertina</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Plug</jewelry>
         <replaces>KCD_Thought_Piercing_Albertina_Masochist</replaces>
       </li>
@@ -746,10 +746,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_Prostate_Weighted_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_Prostate</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Weighted</jewelry>
         <replaces>KCD_Thought_Piercing_Prostate_Masochist</replaces>
       </li>
@@ -763,10 +763,10 @@
 
   <ThoughtDef ParentName="KCD_MasochistThoughtBase">
     <defName>KCD_Thought_Piercing_Prostate_Leash_Masochist</defName>
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingJewelry</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingJewelry</workerClass>
     <hediff>KCD_Piercing_Prostate</hediff>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingThoughtExtension">
+      <li Class="BodyFluid.KCD.PiercingThoughtExtension">
         <jewelry>KCD_Jewelry_Leash</jewelry>
         <replaces>KCD_Thought_Piercing_Prostate_Masochist</replaces>
       </li>

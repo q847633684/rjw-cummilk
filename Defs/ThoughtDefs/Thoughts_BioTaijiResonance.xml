@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<ThoughtDef>
-		<defName>MilkCum_SiblingPartnerFluidComfort</defName>
+		<defName>BodyFluid_SiblingPartnerFluidComfort</defName>
 		<durationDays>0.5</durationDays>
 		<stackLimit>2</stackLimit>
 		<stages>
@@ -14,7 +14,7 @@
 	</ThoughtDef>
 
 	<ThoughtDef>
-		<defName>MilkCum_SiblingOutsiderFluidAversion</defName>
+		<defName>BodyFluid_SiblingOutsiderFluidAversion</defName>
 		<durationDays>0.5</durationDays>
 		<stackLimit>2</stackLimit>
 		<stages>

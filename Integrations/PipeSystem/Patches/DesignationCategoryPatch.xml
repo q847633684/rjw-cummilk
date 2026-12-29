@@ -7,45 +7,45 @@
         <match Class="PatchOperationSequence">
             <operations>
                 <li Class="PatchOperationReplace">
-                    <xpath>Defs/ThingDef[defName="MilkCum_MilkPipe"]/designationCategory</xpath>
+                    <xpath>Defs/ThingDef[defName="BodyFluid_MilkPipe"]/designationCategory</xpath>
                     <value>
                         <designationCategory>VCHE_PipeNetworks</designationCategory>
                     </value>
                 </li>
                 <li Class="PatchOperationReplace">
-                    <xpath>Defs/ThingDef[defName="MilkCum_UndergroundMilkPipe"]/designationCategory</xpath>
+                    <xpath>Defs/ThingDef[defName="BodyFluid_UndergroundMilkPipe"]/designationCategory</xpath>
                     <value>
                         <designationCategory>VCHE_PipeNetworks</designationCategory>
                     </value>
                 </li>
                 <li Class="PatchOperationReplace">
                     <xpath>
-                        Defs/PipeSystem.PipeNetDef[defName="MilkCum_MilkNet"]/designator/designationCategoryDef</xpath>
+                        Defs/PipeSystem.PipeNetDef[defName="BodyFluid_MilkNet"]/designator/designationCategoryDef</xpath>
                     <value>
                         <designationCategoryDef>VCHE_PipeNetworks</designationCategoryDef>
                     </value>
                 </li>
                 <li Class="PatchOperationReplace">
-                    <xpath>Defs/ThingDef[defName="MilkCum_MilkContainer"]/designationCategory</xpath>
+                    <xpath>Defs/ThingDef[defName="BodyFluid_MilkContainer"]/designationCategory</xpath>
                     <value>
                         <designationCategory>VCHE_PipeNetworks</designationCategory>
                     </value>
                 </li>
                 <li Class="PatchOperationReplace">
-                    <xpath>Defs/ThingDef[defName="MilkCum_MilkValve"]/designationCategory</xpath>
+                    <xpath>Defs/ThingDef[defName="BodyFluid_MilkValve"]/designationCategory</xpath>
                     <value>
                         <designationCategory>VCHE_PipeNetworks</designationCategory>
                     </value>
                 </li>
                 <li Class="PatchOperationReplace">
-                    <xpath>Defs/ThingDef[defName="MilkCum_MilkTap"]/designationCategory</xpath>
+                    <xpath>Defs/ThingDef[defName="BodyFluid_MilkTap"]/designationCategory</xpath>
                     <value>
                         <designationCategory>VCHE_PipeNetworks</designationCategory>
                     </value>
                 </li>
-                <!-- 勿删除 MilkCum_PipeNetworks：与 VCHE 合并后若 Remove，KeyPrefs 会刷「找不到 DesignationCategoryDef」 -->
+                <!-- 勿删除 BodyFluid_PipeNetworks：与 VCHE 合并后若 Remove，KeyPrefs 会刷「找不到 DesignationCategoryDef」 -->
                 <li Class="PatchOperationReplace">
-                    <xpath>Defs/DesignationCategoryDef[defName="MilkCum_PipeNetworks"]/specialDesignatorClasses</xpath>
+                    <xpath>Defs/DesignationCategoryDef[defName="BodyFluid_PipeNetworks"]/specialDesignatorClasses</xpath>
                     <value>
                         <specialDesignatorClasses />
                     </value>

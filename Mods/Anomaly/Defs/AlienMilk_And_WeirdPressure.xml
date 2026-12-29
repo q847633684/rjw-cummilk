@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<ThingDef ParentName="OrganicProductBase">
-		<defName>MilkCum_AlienMilk</defName>
+		<defName>BodyFluid_AlienMilk</defName>
 		<label>alien milk</label>
 		<description>Strange milk drawn from a held entity. Nutritious but unsettling.</description>
 		<graphicData>
@@ -23,7 +23,7 @@
 				<daysToRotStart>8</daysToRotStart>
 				<rotDestroys>true</rotDestroys>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
+			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
 		</comps>
 		<ingestible>
 			<preferability>MealSimple</preferability>
@@ -35,13 +35,13 @@
 			<li>FoodMeals</li>
 		</thingCategories>
 		<tradeTags>
-			<li>MilkCum_DairyProduct</li>
+			<li>BodyFluid_DairyProduct</li>
 			<li>ExoticMisc</li>
 		</tradeTags>
 	</ThingDef>
 
 	<HediffDef>
-		<defName>MilkCum_WeirdMilkPressure</defName>
+		<defName>BodyFluid_WeirdMilkPressure</defName>
 		<label>uncanny milk pressure</label>
 		<description>Prolonged engorgement and untreated clogging have drawn a strange pressure. Mood and focus suffer until treated or milked down.</description>
 		<hediffClass>HediffWithComps</hediffClass>

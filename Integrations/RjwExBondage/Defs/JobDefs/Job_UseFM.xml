@@ -2,7 +2,7 @@
 <Defs>
 	<JobDef>
 		<defName>UseFM</defName>
-		<driverClass>MilkCum.RJW.JobDriver_UseFuckMachine</driverClass>
+		<driverClass>BodyFluid.RJW.JobDriver_UseFuckMachine</driverClass>
 		<reportString>using mount stimulator</reportString>
 		<casualInterruptible>false</casualInterruptible>
 	</JobDef>

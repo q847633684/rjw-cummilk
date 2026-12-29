@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-	<!-- 7.7: 清洁人奶污物时按概率产出 MilkCum_HumanMilk（无 fluidDef，仅 filth→thingDef） -->
+	<!-- 7.7: 清洁人奶污物时按概率产出 BodyFluid_HumanMilk（无 fluidDef，仅 filth→thingDef） -->
 	<Cumpilation.Gathering.FluidGatheringDef>
-		<defName>MilkCum_HumanMilk_FromFilth</defName>
-		<thingDef>MilkCum_HumanMilk</thingDef>
+		<defName>BodyFluid_HumanMilk_FromFilth</defName>
+		<thingDef>BodyFluid_HumanMilk</thingDef>
 		<canBeRetrievedFromFilth>true</canBeRetrievedFromFilth>
-		<filth>MilkCum_HumanMilkFilth</filth>
+		<filth>BodyFluid_HumanMilkFilth</filth>
 		<!-- 12 × OverflowFilthThreshold(0.10) = 1.20 瓶原料 → 1 瓶产物，约 83% 回收，防刷营养 -->
 		<filthNecessaryForOneUnit>12</filthNecessaryForOneUnit>
 	</Cumpilation.Gathering.FluidGatheringDef>

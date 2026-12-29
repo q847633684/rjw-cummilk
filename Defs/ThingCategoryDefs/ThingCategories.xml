@@ -1,50 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
     <ThingCategoryDef>
-        <defName>MilkCum_Lewd</defName>
+        <defName>BodyFluid_Lewd</defName>
         <label>lewd gear</label>
         <parent>Items</parent>
     </ThingCategoryDef>
 
     <ThingCategoryDef>
-        <defName>MilkCum_FluidCare</defName>
+        <defName>BodyFluid_FluidCare</defName>
         <label>fluid care apparel</label>
-        <parent>MilkCum_Lewd</parent>
+        <parent>BodyFluid_Lewd</parent>
     </ThingCategoryDef>
 
     <ThingCategoryDef>
-        <defName>MilkCum_PumpsPlugs</defName>
+        <defName>BodyFluid_PumpsPlugs</defName>
         <label>pumps and plugs</label>
-        <parent>MilkCum_Lewd</parent>
+        <parent>BodyFluid_Lewd</parent>
     </ThingCategoryDef>
 
     <ThingCategoryDef>
-        <defName>MilkCum_Nipple</defName>
+        <defName>BodyFluid_Nipple</defName>
         <label>nipple jewelry</label>
-        <parent>MilkCum_Lewd</parent>
+        <parent>BodyFluid_Lewd</parent>
     </ThingCategoryDef>
 
     <ThingCategoryDef>
-        <defName>MilkCum_Vibrators</defName>
+        <defName>BodyFluid_Vibrators</defName>
         <label>vibrators</label>
-        <parent>MilkCum_Lewd</parent>
+        <parent>BodyFluid_Lewd</parent>
     </ThingCategoryDef>
 
     <ThingCategoryDef>
-        <defName>MilkCum_ActiveLatex</defName>
+        <defName>BodyFluid_ActiveLatex</defName>
         <label>active latex and nano gear</label>
-        <parent>MilkCum_Lewd</parent>
+        <parent>BodyFluid_Lewd</parent>
     </ThingCategoryDef>
 
     <ThingCategoryDef>
-        <defName>MilkCum_LatexWear</defName>
+        <defName>BodyFluid_LatexWear</defName>
         <label>latex wear</label>
-        <parent>MilkCum_Lewd</parent>
+        <parent>BodyFluid_Lewd</parent>
     </ThingCategoryDef>
 
     <ThingCategoryDef>
-        <defName>MilkCum_S16Wear</defName>
+        <defName>BodyFluid_S16Wear</defName>
         <label>S16 lewd apparel</label>
-        <parent>MilkCum_Lewd</parent>
+        <parent>BodyFluid_Lewd</parent>
     </ThingCategoryDef>
 </Defs>

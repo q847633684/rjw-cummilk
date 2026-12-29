@@ -1,6 +1,6 @@
 <Defs>
   <FleckDef ParentName="FleckBase_Thrown">
-    <defName>MilkCum_MilkChestDrop</defName>
+    <defName>BodyFluid_MilkChestDrop</defName>
     <graphicData>
       <texPath>Things/Mote/MilkChestDrop</texPath>
     </graphicData>

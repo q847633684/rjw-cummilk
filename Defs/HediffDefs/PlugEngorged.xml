@@ -3,7 +3,7 @@
 	<!-- OPT-03：塞子×胀奶 两档状态 Hediff（原生 MoveSpeed statFactors + ThoughtWorker_Hediff 绑定），
 	     由 PlugEngorgementHelper.UpdatePlugEngorgedHediff 按压力挂摘调档（0.45 挂 / 0.8 重档）。 -->
 	<HediffDef>
-		<defName>MilkCum_PlugEngorged</defName>
+		<defName>BodyFluid_PlugEngorged</defName>
 		<label>plugged and engorged</label>
 		<description>Wearing a plug while breasts or belly are engorged is uncomfortable and slows movement.</description>
 		<scenarioCanAdd>false</scenarioCanAdd>

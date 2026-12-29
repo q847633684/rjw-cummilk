@@ -43,7 +43,7 @@
             <gender>Female</gender>
         </apparel>
         <comps>
-            <li Class="MilkCum.Milk.Comps.CompProperties_HediffApparel">
+            <li Class="BodyFluid.Gear.CompProperties_HediffApparel">
                 <hediffDef>S16PantiesIHed</hediffDef>
                 <partsToAffect>
                     <li>Genitals</li>
@@ -53,7 +53,7 @@
         </comps>
         <recipeMaker>
             <researchPrerequisites>
-                <li>MilkCum_Research_IntimateApparel</li>
+                <li>BodyFluid_Research_IntimateApparel</li>
             </researchPrerequisites>
         </recipeMaker>
     </ThingDef>
@@ -100,7 +100,7 @@
             <gender>Female</gender>
         </apparel>
         <comps>
-            <li Class="MilkCum.Milk.Comps.CompProperties_HediffApparel">
+            <li Class="BodyFluid.Gear.CompProperties_HediffApparel">
                 <hediffDef>S16PantiesIIHed</hediffDef>
                 <partsToAffect>
                     <li>Genitals</li>
@@ -110,7 +110,7 @@
         </comps>
         <recipeMaker>
             <researchPrerequisites>
-                <li>MilkCum_Research_IntimateApparel</li>
+                <li>BodyFluid_Research_IntimateApparel</li>
             </researchPrerequisites>
         </recipeMaker>
     </ThingDef>
@@ -157,7 +157,7 @@
             <gender>Female</gender>
         </apparel>
         <comps>
-            <li Class="MilkCum.Milk.Comps.CompProperties_HediffApparel">
+            <li Class="BodyFluid.Gear.CompProperties_HediffApparel">
                 <hediffDef>S16PantiesIIHed</hediffDef>
                 <partsToAffect>
                     <li>Genitals</li>
@@ -167,7 +167,7 @@
         </comps>
         <recipeMaker>
             <researchPrerequisites>
-                <li>MilkCum_Research_IntimateApparel</li>
+                <li>BodyFluid_Research_IntimateApparel</li>
             </researchPrerequisites>
         </recipeMaker>
     </ThingDef>
@@ -215,7 +215,7 @@
             <gender>Female</gender>
         </apparel>
         <comps>
-            <li Class="MilkCum.Milk.Comps.CompProperties_HediffApparel">
+            <li Class="BodyFluid.Gear.CompProperties_HediffApparel">
                 <hediffDef>S16PantiesIIIHed</hediffDef>
                 <partsToAffect>
                     <li>Genitals</li>
@@ -225,7 +225,7 @@
         </comps>
         <recipeMaker>
             <researchPrerequisites>
-                <li>MilkCum_Research_NonPiercingGear</li>
+                <li>BodyFluid_Research_NonPiercingGear</li>
             </researchPrerequisites>
         </recipeMaker>
     </ThingDef>

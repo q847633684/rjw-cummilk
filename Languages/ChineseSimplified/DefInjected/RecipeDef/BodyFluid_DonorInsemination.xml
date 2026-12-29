@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_MakeDonorSyringe.label>灌装供体授精注射器</BodyFluid_MakeDonorSyringe.label>
+	<BodyFluid_MakeDonorSyringe.description>将带产主标记的精液瓶封装入无菌注射器，用于人工授精。</BodyFluid_MakeDonorSyringe.description>
+	<BodyFluid_MakeDonorSyringe.jobString>正在灌装供体授精注射器。</BodyFluid_MakeDonorSyringe.jobString>
+
+	<BodyFluid_DonorInseminationSurgery.label>供体人工授精手术</BodyFluid_DonorInseminationSurgery.label>
+	<BodyFluid_DonorInseminationSurgery.description>使用供体授精注射器为成年人实施人工授精。医生医术越高成功率越高，感染风险也低于自行注射。</BodyFluid_DonorInseminationSurgery.description>
+	<BodyFluid_DonorInseminationSurgery.jobString>正在实施供体人工授精手术。</BodyFluid_DonorInseminationSurgery.jobString>
+</LanguageData>

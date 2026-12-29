@@ -20,7 +20,7 @@
     <match Class="PatchOperationAdd">
       <xpath>Defs/StatDef[defName="SlaveSuppressionFallRate"]/parts</xpath>
       <value>
-        <li Class="KCDsPiercings.StatPart_BodyModSuppression" />
+        <li Class="BodyFluid.KCD.StatPart_BodyModSuppression" />
       </value>
     </match>
   </Operation>

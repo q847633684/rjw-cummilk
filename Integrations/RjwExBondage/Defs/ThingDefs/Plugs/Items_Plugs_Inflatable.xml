@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
 	<!--Variable-size lockable (single Def dynamic lock)-->
-	<rjwex.anal_plug_def ParentName="AnalPlugBase">
+	<BodyFluid.Gear.anal_plug_def ParentName="AnalPlugBase">
 		<defName>AnalPlugExpandable</defName>
 		<label>expandable anal plug</label>
 		<description>An expandable anal plug. Can be fitted with a hololock.</description>
@@ -21,7 +21,7 @@
 		<stretchTarget>0.55</stretchTarget>
 		<prostateBoost>0.30</prostateBoost>
 		<comps>
-			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<blocksAnusWhenLocked>true</blocksAnusWhenLocked>
 			</li>
 		</comps>
@@ -29,7 +29,7 @@
 			<li>Leathery</li>
 		</stuffCategories>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_NonPiercingGear</researchPrerequisite>
+			<researchPrerequisite>BodyFluid_Research_NonPiercingGear</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Smith</effectWorking>
@@ -43,5 +43,5 @@
 		<costList>
 			<ComponentIndustrial>1</ComponentIndustrial>
 		</costList>
-	</rjwex.anal_plug_def>
+	</BodyFluid.Gear.anal_plug_def>
 </Defs>

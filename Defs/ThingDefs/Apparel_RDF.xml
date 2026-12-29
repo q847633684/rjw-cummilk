@@ -20,7 +20,7 @@
 			<Latex>32</Latex>
 		</costList>
 		<thingCategories>
-			<li>MilkCum_LatexWear</li>
+			<li>BodyFluid_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>120</MaxHitPoints>
@@ -37,7 +37,7 @@
 			<PawnBeauty>0.8</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
+			<researchPrerequisite>BodyFluid_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -69,7 +69,7 @@
 			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
 				<li>IndustrialBasic</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -100,7 +100,7 @@
 			<Latex>45</Latex>
 		</costList>
 		<thingCategories>
-			<li>MilkCum_LatexWear</li>
+			<li>BodyFluid_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>120</MaxHitPoints>
@@ -117,7 +117,7 @@
 			<PawnBeauty>0.8</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
+			<researchPrerequisite>BodyFluid_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -149,7 +149,7 @@
 			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
 				<li>IndustrialBasic</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -180,7 +180,7 @@
 			<Latex>24</Latex>
 		</costList>
 		<thingCategories>
-			<li>MilkCum_LatexWear</li>
+			<li>BodyFluid_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>120</MaxHitPoints>
@@ -197,7 +197,7 @@
 			<PawnBeauty>0.5</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
+			<researchPrerequisite>BodyFluid_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -229,7 +229,7 @@
 			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
 				<li>IndustrialBasic</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -260,7 +260,7 @@
 			<Latex>20</Latex>
 		</costList>
 		<thingCategories>
-			<li>MilkCum_LatexWear</li>
+			<li>BodyFluid_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>120</MaxHitPoints>
@@ -277,7 +277,7 @@
 			<PawnBeauty>0.5</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
+			<researchPrerequisite>BodyFluid_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -309,7 +309,7 @@
 			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
 				<li>IndustrialBasic</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -340,7 +340,7 @@
 			<Latex>34</Latex>
 		</costList>
 		<thingCategories>
-			<li>MilkCum_LatexWear</li>
+			<li>BodyFluid_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>120</MaxHitPoints>
@@ -357,7 +357,7 @@
 			<PawnBeauty>0.8</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
+			<researchPrerequisite>BodyFluid_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -389,7 +389,7 @@
 			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
 				<li>IndustrialBasic</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -420,7 +420,7 @@
 			<Latex>50</Latex>
 		</costList>
 		<thingCategories>
-			<li>MilkCum_LatexWear</li>
+			<li>BodyFluid_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>120</MaxHitPoints>
@@ -437,7 +437,7 @@
 			<PawnBeauty>0.6</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
+			<researchPrerequisite>BodyFluid_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -469,7 +469,7 @@
 			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
 				<li>IndustrialBasic</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -500,7 +500,7 @@
 			<Latex>42</Latex>
 		</costList>
 		<thingCategories>
-			<li>MilkCum_LatexWear</li>
+			<li>BodyFluid_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>120</MaxHitPoints>
@@ -517,7 +517,7 @@
 			<PawnBeauty>0.6</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
+			<researchPrerequisite>BodyFluid_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -550,7 +550,7 @@
 			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
 				<li>IndustrialBasic</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -581,7 +581,7 @@
 			<Latex>42</Latex>
 		</costList>
 		<thingCategories>
-			<li>MilkCum_LatexWear</li>
+			<li>BodyFluid_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>120</MaxHitPoints>
@@ -598,7 +598,7 @@
 			<PawnBeauty>0.9</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
+			<researchPrerequisite>BodyFluid_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -631,7 +631,7 @@
 			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
 				<li>IndustrialBasic</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -662,7 +662,7 @@
 			<Latex>70</Latex>
 		</costList>
 		<thingCategories>
-			<li>MilkCum_LatexWear</li>
+			<li>BodyFluid_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>120</MaxHitPoints>
@@ -679,7 +679,7 @@
 			<PawnBeauty>1.0</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
+			<researchPrerequisite>BodyFluid_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -712,7 +712,7 @@
 			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
 				<li>IndustrialBasic</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -743,7 +743,7 @@
 			<Latex>100</Latex>
 		</costList>
 		<thingCategories>
-			<li>MilkCum_LatexWear</li>
+			<li>BodyFluid_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>120</MaxHitPoints>
@@ -760,7 +760,7 @@
 			<PawnBeauty>0.8</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
+			<researchPrerequisite>BodyFluid_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -793,7 +793,7 @@
 			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
 				<li>IndustrialBasic</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -824,7 +824,7 @@
 			<Latex>75</Latex>
 		</costList>
 		<thingCategories>
-			<li>MilkCum_LatexWear</li>
+			<li>BodyFluid_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>180</MaxHitPoints>
@@ -843,7 +843,7 @@
 			<GeneralLaborSpeed>0.05</GeneralLaborSpeed>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
+			<researchPrerequisite>BodyFluid_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -876,7 +876,7 @@
 			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
 				<li>IndustrialBasic</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -907,7 +907,7 @@
 			<Latex>36</Latex>
 		</costList>
 		<thingCategories>
-			<li>MilkCum_LatexWear</li>
+			<li>BodyFluid_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>120</MaxHitPoints>
@@ -924,7 +924,7 @@
 			<PawnBeauty>0.5</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
+			<researchPrerequisite>BodyFluid_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -960,7 +960,7 @@
 			</renderSkipFlags>
 			<tags>
 				<li>IndustrialBasic</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -972,7 +972,7 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 				<blocksOralWhenLocked>true</blocksOralWhenLocked>
 			</li>
@@ -995,7 +995,7 @@
 			<Latex>34</Latex>
 		</costList>
 		<thingCategories>
-			<li>MilkCum_LatexWear</li>
+			<li>BodyFluid_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>120</MaxHitPoints>
@@ -1012,7 +1012,7 @@
 			<PawnBeauty>0.5</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
+			<researchPrerequisite>BodyFluid_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -1048,7 +1048,7 @@
 			</renderSkipFlags>
 			<tags>
 				<li>IndustrialBasic</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -1060,7 +1060,7 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 				<blocksOralWhenLocked>true</blocksOralWhenLocked>
 			</li>
@@ -1083,7 +1083,7 @@
 			<Latex>32</Latex>
 		</costList>
 		<thingCategories>
-			<li>MilkCum_LatexWear</li>
+			<li>BodyFluid_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>120</MaxHitPoints>
@@ -1100,7 +1100,7 @@
 			<PawnBeauty>0.5</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
+			<researchPrerequisite>BodyFluid_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -1136,7 +1136,7 @@
 			</renderSkipFlags>
 			<tags>
 				<li>IndustrialBasic</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -1148,7 +1148,7 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 			</li>
 		</comps>
@@ -1169,7 +1169,7 @@
 			<Latex>65</Latex>
 		</costList>
 		<thingCategories>
-			<li>MilkCum_LatexWear</li>
+			<li>BodyFluid_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>120</MaxHitPoints>
@@ -1183,7 +1183,7 @@
 			<EquipDelay>2</EquipDelay>
 		</statBases>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
+			<researchPrerequisite>BodyFluid_Research_LatexTailoring</researchPrerequisite>
 			<useIngredientsForColor>false</useIngredientsForColor>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
@@ -1210,7 +1210,7 @@
 			</layers>
 			<tags>
 				<li>IndustrialBasic</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -1234,7 +1234,7 @@
 		<description>A glossy doll hood with a fixed blonde ponytail, an open eye cutout, and fixed tongue detail. The eye cutout is transparent so the wearer's actual eyes remain visible.</description>
 		<techLevel>Industrial</techLevel>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
+			<researchPrerequisite>BodyFluid_Research_LatexTailoring</researchPrerequisite>
 			<recipeUsers>
 				<li>ElectricTailoringBench</li>
 				<li>HandTailoringBench</li>
@@ -1250,7 +1250,7 @@
 		</costList>
 		<tradeability>Sellable</tradeability>
 		<thingCategories>
-			<li>MilkCum_LatexWear</li>
+			<li>BodyFluid_LatexWear</li>
 		</thingCategories>
 		<tradeTags>
 			<li>BasicClothing</li>
@@ -1281,7 +1281,7 @@
 			</layers>
 			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -1293,7 +1293,7 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 			</li>
 		</comps>
@@ -1315,7 +1315,7 @@
 			<Latex>55</Latex>
 		</costList>
 		<thingCategories>
-			<li>MilkCum_LatexWear</li>
+			<li>BodyFluid_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>110</MaxHitPoints>
@@ -1332,7 +1332,7 @@
 			<PawnBeauty>1.2</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
+			<researchPrerequisite>BodyFluid_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -1365,7 +1365,7 @@
 			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
 				<li>Tribal</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -1396,7 +1396,7 @@
 			<Latex>50</Latex>
 		</costList>
 		<thingCategories>
-			<li>MilkCum_LatexWear</li>
+			<li>BodyFluid_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>110</MaxHitPoints>
@@ -1413,7 +1413,7 @@
 			<PawnBeauty>1.2</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
+			<researchPrerequisite>BodyFluid_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -1446,7 +1446,7 @@
 			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
 				<li>Tribal</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -1478,7 +1478,7 @@
 			<ComponentIndustrial>3</ComponentIndustrial>
 		</costList>
 		<thingCategories>
-			<li>MilkCum_LatexWear</li>
+			<li>BodyFluid_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>240</MaxHitPoints>
@@ -1493,7 +1493,7 @@
 			<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.32</VacuumResistance>
 		</statBases>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_ActiveLatex</researchPrerequisite>
+			<researchPrerequisite>BodyFluid_Research_ActiveLatex</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -1520,7 +1520,7 @@
 			<tags>
 				<li>IndustrialBasic</li>
 				<li>SizedApparel_FullCover</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -1548,7 +1548,7 @@
 			<ComponentIndustrial>2</ComponentIndustrial>
 		</costList>
 		<thingCategories>
-			<li>MilkCum_LatexWear</li>
+			<li>BodyFluid_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>180</MaxHitPoints>
@@ -1563,7 +1563,7 @@
 			<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.68</VacuumResistance>
 		</statBases>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_ActiveLatex</researchPrerequisite>
+			<researchPrerequisite>BodyFluid_Research_ActiveLatex</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -1584,7 +1584,7 @@
 				<li>Overhead</li>
 			</layers>
 			<tags>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Worker</li>
@@ -1608,7 +1608,7 @@
 		<generateCommonality>0.01</generateCommonality>
 		<tradeability>All</tradeability>
 		<thingCategories>
-			<li>MilkCum_LatexWear</li>
+			<li>BodyFluid_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MarketValue>3200</MarketValue>
@@ -1644,7 +1644,7 @@
 				<li>SpacerMilitary</li>
 				<li>HideBody</li>
 				<li>SizedApparel_FullCover</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Soldier</li>
@@ -1669,7 +1669,7 @@
 		<generateCommonality>0.01</generateCommonality>
 		<tradeability>All</tradeability>
 		<thingCategories>
-			<li>MilkCum_LatexWear</li>
+			<li>BodyFluid_LatexWear</li>
 		</thingCategories>
 		<statBases>
 			<MarketValue>1400</MarketValue>
@@ -1695,7 +1695,7 @@
 			</layers>
 			<tags>
 				<li>SpacerMilitary</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Soldier</li>
@@ -1720,7 +1720,7 @@
 		<generateCommonality>0.005</generateCommonality>
 		<tradeability>All</tradeability>
 		<thingCategories>
-			<li>MilkCum_ActiveLatex</li>
+			<li>BodyFluid_ActiveLatex</li>
 		</thingCategories>
 		<statBases>
 			<MarketValue>5800</MarketValue>
@@ -1763,7 +1763,7 @@
 				<li>SpacerMilitary</li>
 				<li>HideBody</li>
 				<li>SizedApparel_FullCover</li>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 			</tags>
 			<defaultOutfitTags>
 				<li>Soldier</li>
@@ -1776,21 +1776,21 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_NanoBodysuit" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
+			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit" />
+			<li Class="BodyFluid.Latex.CompProperties_NanoBodysuit" />
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 				<blocksOralWhenLocked>true</blocksOralWhenLocked>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_PortableBreastPump">
+			<li Class="BodyFluid.Lactation.CompProperties_PortableBreastPump">
 				<unitsPerHour>0.4</unitsPerHour>
 				<minFullness>0.05</minFullness>
 				<letdownMult>1.15</letdownMult>
 				<inflammationPulse>-0.005</inflammationPulse>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_PortableCumPump" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_PortableVaginaPump" />
+			<li Class="BodyFluid.Lactation.CompProperties_PortableCumPump" />
+			<li Class="BodyFluid.Lactation.CompProperties_PortableVaginaPump" />
 		</comps>
 	</ThingDef>
 
@@ -1824,7 +1824,7 @@
 			<PawnBeauty>0.8</PawnBeauty>
 		</equippedStatOffsets>
 		<recipeMaker>
-			<researchPrerequisite>MilkCum_Research_LatexTailoring</researchPrerequisite>
+			<researchPrerequisite>BodyFluid_Research_LatexTailoring</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 			<workSkill>Crafting</workSkill>
 			<effectWorking>Tailor</effectWorking>
@@ -1838,7 +1838,7 @@
 			<displayPriority>220</displayPriority>
 		</recipeMaker>
 		<thingCategories>
-			<li>MilkCum_LatexWear</li>
+			<li>BodyFluid_LatexWear</li>
 		</thingCategories>
 		<!--
 	      IMPLEMENTATION NOTE — "STRIP ON EQUIP":
@@ -1857,7 +1857,7 @@
 				<li>BeltsOnSkinBondage</li>
 			</layers>
 			<tags>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 			</tags>
 			<renderSkipFlags>
 				<li>None</li>
@@ -1876,7 +1876,7 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 			</li>
 		</comps>

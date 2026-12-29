@@ -10,21 +10,21 @@ description: Validate and edit RimWorld Mod XML files (Defs, Patches, Mods, Inte
 ## 1. 通用 XML 硬规矩
 
 - **编码与格式**：UTF-8、4 空格缩进、属性值一律双引号、所有标签闭合；文档路径使用正斜杠 `/`。
-- **Def 命名**：根节点 `<Defs>`；每个 Def 必须有唯一 `<defName>`（按 DefType 唯一），新增本模 Def 带 `MilkCum_` 前缀（PascalCase）；复用继承用 `ParentName`。
+- **Def 命名**：根节点 `<Defs>`；每个 Def 必须有唯一 `<defName>`（按 DefType 唯一），新增本模 Def 带 `BodyFluid_` 前缀（PascalCase）；复用继承用 `ParentName`。
 - **可见文本**：英文写在 `Defs/`，中文在 `Languages/ChineseSimplified/DefInjected/`，避免玩家看到裸 `defName`。
 - **跨 Mod 引用防红字（必查）**：`Defs/` 根目录**禁止**裸引用 RJW / DLC / 外部 Mod 的 `ApparelLayerDef`、`ThingDef` 或 `BodyPartDef`；必须加 `MayRequire`，或放进对应 `Integrations/*/` / `Mods/*/`。
 
 ## 2. 身体部位与器官树边界
 
 - 真实 `BodyPartDef` **仅保留 6 个男女通用节点**（`Defs/BodyPartDefs/`）：
-  - `Chest` 下：`MilkCum_LeftBreast` / `MilkCum_RightBreast` → `MilkCum_LeftNipple` / `MilkCum_RightNipple`
-  - 人形 `Pelvis` 下：`MilkCum_Bladder`；`Anus` 下：`MilkCum_Rectum`
+  - `Chest` 下：`BodyFluid_LeftBreast` / `BodyFluid_RightBreast` → `BodyFluid_LeftNipple` / `BodyFluid_RightNipple`
+  - 人形 `Pelvis` 下：`BodyFluid_Bladder`；`Anus` 下：`BodyFluid_Rectum`
 - 精细生殖/肛周器官一律走 XML **`AnatomyNodeDef`**（`Defs/AnatomyNodeDefs/AnatomyNodes_Reproductive.xml`，目前 22 个节点），禁止再向 `Human` `BodyDef` 硬塞性别互斥 `BodyPartDef`。
-- **挂载 Patch**：向 `BodyDef` 追加 `<parts>` 时必须使用 `PatchOperationConditional` 先判断 `<parts>` 是否已存在，并确保各层子 `coverage` 合计 ≤ 100%；`MilkCum_Bladder` / `MilkCum_Rectum` 补丁 XPath 必须限定 `defName="Human"` 避免误伤动物。
+- **挂载 Patch**：向 `BodyDef` 追加 `<parts>` 时必须使用 `PatchOperationConditional` 先判断 `<parts>` 是否已存在，并确保各层子 `coverage` 合计 ≤ 100%；`BodyFluid_Bladder` / `BodyFluid_Rectum` 补丁 XPath 必须限定 `defName="Human"` 避免误伤动物。
 
 ## 3. 服装层（`<layers>`）与部位组（`<bodyPartGroups>`）
 
-- `<layers>` 管深浅：仅贴身/插入层（`BeltsOnSkinBondage`、`Bondage`、S16 对应层、`AnalInsertableBondage`、`VaginalInsertableBondage`、`MilkCum_UrethralInsertable`）参与内置设备/开口机制。
+- `<layers>` 管深浅：仅贴身/插入层（`BeltsOnSkinBondage`、`Bondage`、S16 对应层、`AnalInsertableBondage`、`VaginalInsertableBondage`、`BodyFluid_UrethralInsertable`）参与内置设备/开口机制。
 - `<bodyPartGroups>` 管穿戴互斥覆盖，内部零件（前列腺/子宫/膀胱等）不单建覆盖组；声明了 `openings` 的部位以开口门禁为准。
 - 新增 `PatchOperation*` 前核对目标 `defName` 是否真实存在，防止静默空跑的死 XPath。
 - **严禁混用 `<layers>` 与 `<thingCategories>`**：`<layers>` 只填 `ApparelLayerDef`（如 `BeltsOnSkinBondage`），`<thingCategories>` 只填 `ThingCategoryDef`（如 `S16_Underwear`）；误将层级名写入 `<thingCategories>` 会直接触发游戏启动交叉引用红字。

@@ -1,12 +1,17 @@
 using System.Collections.Generic;
 using System.Text;
-using MilkCum.Core;
-using MilkCum.Milk.Helpers;
+using BodyFluid.Core;
 using PipeSystem;
 using RimWorld;
 using Verse;
+using BodyFluid.Data;
+using BodyFluid.Lactation;
+using BodyFluid.Fluids;
+using BodyFluid.Latex;
+using BodyFluid.Bond;
+using BodyFluid.Gear;
 
-namespace MilkCum.PipeSystem;
+namespace BodyFluid.PipeSystem;
 
 /// <summary>有挤奶台但未接到牛奶管网储存时提示（动物奶进管道；人奶仍落格）。</summary>
 public class Alert_MilkingPipeDisconnected : Alert
@@ -23,7 +28,7 @@ public class Alert_MilkingPipeDisconnected : Alert
     {
         if (!_milkNetResolved)
         {
-            _milkNetDef = DefDatabase<PipeNetDef>.GetNamedSilentFail("MilkCum_MilkNet");
+            _milkNetDef = DefDatabase<PipeNetDef>.GetNamedSilentFail("BodyFluid_MilkNet");
             _milkNetResolved = true;
         }
         return _milkNetDef;
@@ -44,12 +49,12 @@ public class Alert_MilkingPipeDisconnected : Alert
         defaultPriority = AlertPriority.Medium;
     }
 
-    public override string GetLabel() => "MilkCum.AlertPipeDisconnectedLabel".Translate();
+    public override string GetLabel() => "BodyFluid.AlertPipeDisconnectedLabel".Translate();
 
     public override TaggedString GetExplanation()
     {
         var sb = new StringBuilder();
-        sb.AppendLine("MilkCum.AlertPipeDisconnectedDesc".Translate());
+        sb.AppendLine("BodyFluid.AlertPipeDisconnectedDesc".Translate());
         foreach (Thing t in culprits)
             sb.AppendLine("  - " + t.LabelCap);
         return sb.ToString();
@@ -69,7 +74,7 @@ public class Alert_MilkingPipeDisconnected : Alert
         // 单次遍历收集所有己方动物挤奶站；无台直接返回，避免白扫全图 Pawn。
         foreach (Building_Milking milking in map.listerBuildings.AllBuildingsColonistOfClass<Building_Milking>())
         {
-            if (milking.Spawned && milking.def == MilkCumDefOf.MilkCum_AnimalMilkingStation)
+            if (milking.Spawned && milking.def == BodyFluidDefOf.BodyFluid_AnimalMilkingStation)
                 stationBuf.Add(milking);
         }
         if (stationBuf.Count == 0) return AlertReport.Inactive;
@@ -77,7 +82,7 @@ public class Alert_MilkingPipeDisconnected : Alert
         ThingDef vanillaMilk = VanillaMilkDef();
         if (vanillaMilk == null) return AlertReport.Inactive;
 
-        // 仅当存在会产「动物奶管网」产物的可挤单位时才警报（排除人类/机械体；人奶本就不进 MilkCum_MilkNet）
+        // 仅当存在会产「动物奶管网」产物的可挤单位时才警报（排除人类/机械体；人奶本就不进 BodyFluid_MilkNet）
         bool anyPipeMilkAnimal = false;
         foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
         {

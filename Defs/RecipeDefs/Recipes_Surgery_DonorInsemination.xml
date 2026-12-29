@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<RecipeDef>
-		<defName>MilkCum_DonorInseminationSurgery</defName>
+		<defName>BodyFluid_DonorInseminationSurgery</defName>
 		<label>donor insemination</label>
 		<description>Medically inseminate an adult using a loaded donor syringe. Higher success when the surgeon is skilled; lower infection risk than self-injection.</description>
-		<workerClass>MilkCum.Milk.Jobs.Recipe_DonorInsemination</workerClass>
+		<workerClass>BodyFluid.Fluids.Recipe_DonorInsemination</workerClass>
 		<jobString>Performing donor insemination.</jobString>
 		<soundWorking>Recipe_Surgery</soundWorking>
 		<workSpeedStat>MedicalOperationSpeed</workSpeedStat>
@@ -13,9 +13,9 @@
 		<targetsBodyPart>false</targetsBodyPart>
 		<isViolation>false</isViolation>
 		<anesthetize>true</anesthetize>
-		<uiIconThing>MilkCum_DonorInseminationSyringe</uiIconThing>
+		<uiIconThing>BodyFluid_DonorInseminationSyringe</uiIconThing>
 		<descriptionHyperlinks>
-			<ThingDef>MilkCum_DonorInseminationSyringe</ThingDef>
+			<ThingDef>BodyFluid_DonorInseminationSyringe</ThingDef>
 		</descriptionHyperlinks>
 		<recipeUsers>
 			<li>Human</li>
@@ -26,12 +26,12 @@
 		<skillRequirements>
 			<Medicine>4</Medicine>
 		</skillRequirements>
-		<researchPrerequisite>MilkCum_Research_ReproductiveMedicine</researchPrerequisite>
+		<researchPrerequisite>BodyFluid_Research_ReproductiveMedicine</researchPrerequisite>
 		<ingredients>
 			<li>
 				<filter>
 					<thingDefs>
-						<li>MilkCum_DonorInseminationSyringe</li>
+						<li>BodyFluid_DonorInseminationSyringe</li>
 					</thingDefs>
 				</filter>
 				<count>1</count>
@@ -39,11 +39,11 @@
 		</ingredients>
 		<fixedIngredientFilter>
 			<thingDefs>
-				<li>MilkCum_DonorInseminationSyringe</li>
+				<li>BodyFluid_DonorInseminationSyringe</li>
 			</thingDefs>
 		</fixedIngredientFilter>
 		<modExtensions>
-			<li Class="MilkCum.Milk.Defs.DefModExtension_SurgeryAccess">
+			<li Class="BodyFluid.Lactation.DefModExtension_SurgeryAccess">
 				<port>Vagina</port>
 				<keepOpenAfter>true</keepOpenAfter>
 				<isMedical>true</isMedical>
@@ -52,10 +52,10 @@
 	</RecipeDef>
 
 	<RecipeDef>
-		<defName>MilkCum_SemenInjectionSurgery</defName>
+		<defName>BodyFluid_SemenInjectionSurgery</defName>
 		<label>semen infusion</label>
 		<description>Medically infuse a high-volume semen syringe into an adult. Fills the vaginal cavity, records the donor source, and attempts conception with lower infection risk.</description>
-		<workerClass>MilkCum.Milk.Jobs.Recipe_SemenInjection</workerClass>
+		<workerClass>BodyFluid.Fluids.Recipe_SemenInjection</workerClass>
 		<jobString>Performing semen infusion.</jobString>
 		<soundWorking>Recipe_Surgery</soundWorking>
 		<workSpeedStat>MedicalOperationSpeed</workSpeedStat>
@@ -64,9 +64,9 @@
 		<targetsBodyPart>false</targetsBodyPart>
 		<isViolation>false</isViolation>
 		<anesthetize>true</anesthetize>
-		<uiIconThing>MilkCum_SemenInjectionSyringe</uiIconThing>
+		<uiIconThing>BodyFluid_SemenInjectionSyringe</uiIconThing>
 		<descriptionHyperlinks>
-			<ThingDef>MilkCum_SemenInjectionSyringe</ThingDef>
+			<ThingDef>BodyFluid_SemenInjectionSyringe</ThingDef>
 		</descriptionHyperlinks>
 		<recipeUsers>
 			<li>Human</li>
@@ -77,12 +77,12 @@
 		<skillRequirements>
 			<Medicine>4</Medicine>
 		</skillRequirements>
-		<researchPrerequisite>MilkCum_Research_ReproductiveMedicine</researchPrerequisite>
+		<researchPrerequisite>BodyFluid_Research_ReproductiveMedicine</researchPrerequisite>
 		<ingredients>
 			<li>
 				<filter>
 					<thingDefs>
-						<li>MilkCum_SemenInjectionSyringe</li>
+						<li>BodyFluid_SemenInjectionSyringe</li>
 					</thingDefs>
 				</filter>
 				<count>1</count>
@@ -90,11 +90,11 @@
 		</ingredients>
 		<fixedIngredientFilter>
 			<thingDefs>
-				<li>MilkCum_SemenInjectionSyringe</li>
+				<li>BodyFluid_SemenInjectionSyringe</li>
 			</thingDefs>
 		</fixedIngredientFilter>
 		<modExtensions>
-			<li Class="MilkCum.Milk.Defs.DefModExtension_SurgeryAccess">
+			<li Class="BodyFluid.Lactation.DefModExtension_SurgeryAccess">
 				<port>Vagina</port>
 				<keepOpenAfter>true</keepOpenAfter>
 				<isMedical>true</isMedical>

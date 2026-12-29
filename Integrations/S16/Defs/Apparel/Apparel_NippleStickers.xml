@@ -26,7 +26,7 @@
       <SexSatisfaction>0.1</SexSatisfaction>
     </equippedStatOffsets>
     <thingCategories>
-      <li>MilkCum_Nipple</li>
+      <li>BodyFluid_Nipple</li>
     </thingCategories>
     <apparel>
       <countsAsClothingForNudity>false</countsAsClothingForNudity>
@@ -44,7 +44,7 @@
       <gender>Female</gender>
     </apparel>
     <comps>
-      <li Class="MilkCum.Milk.Comps.CompProperties_HediffApparel">
+      <li Class="BodyFluid.Gear.CompProperties_HediffApparel">
         <hediffDef>S16DressIIIHed</hediffDef>
         <partsToAffect>
           <li>Chest</li>
@@ -52,7 +52,7 @@
       </li>
     </comps>
     <recipeMaker>
-      <researchPrerequisite>MilkCum_Research_NonPiercingGear</researchPrerequisite>
+      <researchPrerequisite>BodyFluid_Research_NonPiercingGear</researchPrerequisite>
     </recipeMaker>
   </ThingDef>
 
@@ -82,7 +82,7 @@
       <SexSatisfaction>0.1</SexSatisfaction>
     </equippedStatOffsets>
     <thingCategories>
-      <li>MilkCum_Nipple</li>
+      <li>BodyFluid_Nipple</li>
     </thingCategories>
     <apparel>
       <countsAsClothingForNudity>false</countsAsClothingForNudity>
@@ -100,7 +100,7 @@
       <gender>Female</gender>
     </apparel>
     <comps>
-      <li Class="MilkCum.Milk.Comps.CompProperties_HediffApparel">
+      <li Class="BodyFluid.Gear.CompProperties_HediffApparel">
         <hediffDef>S16DressIVHed</hediffDef>
         <partsToAffect>
           <li>Chest</li>
@@ -108,7 +108,7 @@
       </li>
     </comps>
     <recipeMaker>
-      <researchPrerequisite>MilkCum_Research_NonPiercingGear</researchPrerequisite>
+      <researchPrerequisite>BodyFluid_Research_NonPiercingGear</researchPrerequisite>
     </recipeMaker>
   </ThingDef>
   
@@ -138,7 +138,7 @@
       <SexSatisfaction>0.1</SexSatisfaction>
     </equippedStatOffsets>
     <thingCategories>
-      <li>MilkCum_Nipple</li>
+      <li>BodyFluid_Nipple</li>
     </thingCategories>
     <apparel>
       <countsAsClothingForNudity>false</countsAsClothingForNudity>
@@ -156,7 +156,7 @@
       <gender>Female</gender>
     </apparel>
     <comps>
-      <li Class="MilkCum.Milk.Comps.CompProperties_HediffApparel">
+      <li Class="BodyFluid.Gear.CompProperties_HediffApparel">
         <hediffDef>S16DressVHed</hediffDef>
         <partsToAffect>
           <li>Chest</li>
@@ -164,7 +164,7 @@
       </li>
     </comps>
     <recipeMaker>
-      <researchPrerequisite>MilkCum_Research_NonPiercingGear</researchPrerequisite>
+      <researchPrerequisite>BodyFluid_Research_NonPiercingGear</researchPrerequisite>
     </recipeMaker>
   </ThingDef>
 </Defs>

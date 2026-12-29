@@ -10,10 +10,10 @@
 		<techLevel>Industrial</techLevel>
 		<graphicData>
 			<texPath>Things/Pawn/Humanlike/Apparel/RDFLatexBra/RDFLatexBra_south</texPath>
-			<graphicClass>MilkCum.Milk.Helpers.Graphic_ActiveLatexSingle</graphicClass>
+			<graphicClass>BodyFluid.Latex.Graphic_ActiveLatexSingle</graphicClass>
 		</graphicData>
 		<thingCategories>
-			<li>MilkCum_ActiveLatex</li>
+			<li>BodyFluid_ActiveLatex</li>
 		</thingCategories>
 		<statBases>
 			<MarketValue>650</MarketValue>
@@ -31,7 +31,7 @@
 				<li>BeltsOnSkinBondage</li>
 			</layers>
 			<tags>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 				<li>LL_LivingLatex</li>
 			</tags>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
@@ -40,22 +40,22 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit">
+			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
+			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit">
 				<visualMode>ActiveOpaque</visualMode>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_NanoBodysuit">
+			<li Class="BodyFluid.Latex.CompProperties_NanoBodysuit">
 				<pieceScope>Upper</pieceScope>
 				<pumps>Breast</pumps>
 				<plugs>None</plugs>
 				<infusions>Breasts</infusions>
 				<openings>Breasts</openings>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<blocksBreastsWhenLocked>true</blocksBreastsWhenLocked>
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_PortableBreastPump">
+			<li Class="BodyFluid.Lactation.CompProperties_PortableBreastPump">
 				<unitsPerHour>0.35</unitsPerHour>
 				<minFullness>0.05</minFullness>
 				<letdownMult>1.1</letdownMult>
@@ -73,11 +73,11 @@
 		<tickerType>Rare</tickerType>
 		<graphicData>
 			<texPath>Things/Pawn/Humanlike/Apparel/RDFLatexBra/RDFLatexBra_south</texPath>
-			<graphicClass>MilkCum.Milk.Helpers.Graphic_TransparentLatexSingle</graphicClass>
+			<graphicClass>BodyFluid.Latex.Graphic_TransparentLatexSingle</graphicClass>
 			<shaderType>Transparent</shaderType>
 		</graphicData>
 		<thingCategories>
-			<li>MilkCum_ActiveLatex</li>
+			<li>BodyFluid_ActiveLatex</li>
 		</thingCategories>
 		<statBases>
 			<MarketValue>900</MarketValue>
@@ -95,7 +95,7 @@
 				<li>BeltsOnSkinBondage</li>
 			</layers>
 			<tags>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 				<li>LL_LivingLatex</li>
 			</tags>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
@@ -104,22 +104,22 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit">
+			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
+			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit">
 				<visualMode>ActiveTransparent</visualMode>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_NanoBodysuit">
+			<li Class="BodyFluid.Latex.CompProperties_NanoBodysuit">
 				<pieceScope>Upper</pieceScope>
 				<pumps>Breast</pumps>
 				<plugs>None</plugs>
 				<infusions>Breasts</infusions>
 				<openings>Breasts</openings>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<blocksBreastsWhenLocked>true</blocksBreastsWhenLocked>
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_PortableBreastPump">
+			<li Class="BodyFluid.Lactation.CompProperties_PortableBreastPump">
 				<unitsPerHour>0.35</unitsPerHour>
 				<minFullness>0.05</minFullness>
 				<letdownMult>1.1</letdownMult>
@@ -137,10 +137,10 @@
 		<tickerType>Rare</tickerType>
 		<graphicData>
 			<texPath>Things/Pawn/Humanlike/Apparel/RDFUnderwear/RDFUnderwear_south</texPath>
-			<graphicClass>MilkCum.Milk.Helpers.Graphic_ActiveLatexSingle</graphicClass>
+			<graphicClass>BodyFluid.Latex.Graphic_ActiveLatexSingle</graphicClass>
 		</graphicData>
 		<thingCategories>
-			<li>MilkCum_ActiveLatex</li>
+			<li>BodyFluid_ActiveLatex</li>
 		</thingCategories>
 		<statBases>
 			<MarketValue>720</MarketValue>
@@ -159,7 +159,7 @@
 				<li>BeltsOnSkinBondage</li>
 			</layers>
 			<tags>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 				<li>LL_LivingLatex</li>
 			</tags>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
@@ -168,26 +168,26 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit">
+			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
+			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit">
 				<visualMode>ActiveOpaque</visualMode>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_NanoBodysuit">
+			<li Class="BodyFluid.Latex.CompProperties_NanoBodysuit">
 				<pieceScope>Lower</pieceScope>
 				<pumps>Cum, Vagina</pumps>
 				<plugs>Anus, Vagina</plugs>
 				<infusions>Vagina, Anus, Bladder</infusions>
 				<openings>Genitals, Urethra, Anus</openings>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<blocksPenisWhenLocked>true</blocksPenisWhenLocked>
 				<blocksVaginaWhenLocked>true</blocksVaginaWhenLocked>
 				<blocksAnusWhenLocked>true</blocksAnusWhenLocked>
 				<blocksUrethraWhenLocked>true</blocksUrethraWhenLocked>
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_PortableCumPump" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_PortableVaginaPump" />
+			<li Class="BodyFluid.Lactation.CompProperties_PortableCumPump" />
+			<li Class="BodyFluid.Lactation.CompProperties_PortableVaginaPump" />
 		</comps>
 	</ThingDef>
 
@@ -200,11 +200,11 @@
 		<tickerType>Rare</tickerType>
 		<graphicData>
 			<texPath>Things/Pawn/Humanlike/Apparel/RDFUnderwear/RDFUnderwear_south</texPath>
-			<graphicClass>MilkCum.Milk.Helpers.Graphic_TransparentLatexSingle</graphicClass>
+			<graphicClass>BodyFluid.Latex.Graphic_TransparentLatexSingle</graphicClass>
 			<shaderType>Transparent</shaderType>
 		</graphicData>
 		<thingCategories>
-			<li>MilkCum_ActiveLatex</li>
+			<li>BodyFluid_ActiveLatex</li>
 		</thingCategories>
 		<statBases>
 			<MarketValue>980</MarketValue>
@@ -223,7 +223,7 @@
 				<li>BeltsOnSkinBondage</li>
 			</layers>
 			<tags>
-				<li>MilkCum_LatexApparel</li>
+				<li>BodyFluid_LatexApparel</li>
 				<li>LL_LivingLatex</li>
 			</tags>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
@@ -232,26 +232,26 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_LivingLatexSuit">
+			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
+			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit">
 				<visualMode>ActiveTransparent</visualMode>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_NanoBodysuit">
+			<li Class="BodyFluid.Latex.CompProperties_NanoBodysuit">
 				<pieceScope>Lower</pieceScope>
 				<pumps>Cum, Vagina</pumps>
 				<plugs>Anus, Vagina</plugs>
 				<infusions>Vagina, Anus, Bladder</infusions>
 				<openings>Genitals, Urethra, Anus</openings>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_LockableApparel">
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<blocksPenisWhenLocked>true</blocksPenisWhenLocked>
 				<blocksVaginaWhenLocked>true</blocksVaginaWhenLocked>
 				<blocksAnusWhenLocked>true</blocksAnusWhenLocked>
 				<blocksUrethraWhenLocked>true</blocksUrethraWhenLocked>
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_PortableCumPump" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_PortableVaginaPump" />
+			<li Class="BodyFluid.Lactation.CompProperties_PortableCumPump" />
+			<li Class="BodyFluid.Lactation.CompProperties_PortableVaginaPump" />
 		</comps>
 	</ThingDef>
 </Defs>

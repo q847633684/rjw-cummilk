@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <BodyFluid_Catheter.label>导尿管</BodyFluid_Catheter.label>
+  <BodyFluid_Catheter.description>两档阀门导尿管。无菌袋低挂引流、高挂灌入。可上锁。</BodyFluid_Catheter.description>
+  <BodyFluid_SterileBag.label>无菌袋</BodyFluid_SterileBag.label>
+  <BodyFluid_SterileBag.description>泵与导尿管共用集液袋。这是携带物品，不是服装：挂在导尿管或已穿的泵上。开阀后低挂引流、高挂灌入。按液体着色。</BodyFluid_SterileBag.description>
+
+</LanguageData>

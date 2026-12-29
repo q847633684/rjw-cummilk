@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<ThingDef ParentName="ResourceBase">
-		<defName>MilkCum_FrozenSemenStraw</defName>
+		<defName>BodyFluid_FrozenSemenStraw</defName>
 		<label>frozen semen straw</label>
 		<description>A sealed cryogenic straw containing concentrated semen from a single donor. Holds zero vitality decay at or below 0 °C or inside an active cryo semen bank, allowing deceased or distant donors to sire future offspring.</description>
 		<tickerType>Rare</tickerType>
@@ -20,8 +20,8 @@
 			<li>Manufactured</li>
 		</thingCategories>
 		<comps>
-			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
-			<li Class="MilkCum.Milk.Comps.CompProperties_DonorSemen">
+			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
+			<li Class="BodyFluid.Lactation.CompProperties_DonorSemen">
 				<decayPerDayRoom>0.06</decayPerDayRoom>
 				<decayPerDayChilled>0.01</decayPerDayChilled>
 				<decayPerDayFrozen>0.0</decayPerDayFrozen>
@@ -31,7 +31,7 @@
 	</ThingDef>
 
 	<RecipeDef>
-		<defName>MilkCum_MakeFrozenSemenStraw</defName>
+		<defName>BodyFluid_MakeFrozenSemenStraw</defName>
 		<label>freeze semen straw</label>
 		<description>Seal 3 units of fresh semen from a single donor with neutroamine into a cryogenic straw for long-term cold storage.</description>
 		<jobString>Freezing semen straw.</jobString>
@@ -41,7 +41,7 @@
 		<effectWorking>Cook</effectWorking>
 		<soundWorking>Recipe_Drug</soundWorking>
 		<allowMixingIngredients>false</allowMixingIngredients>
-		<researchPrerequisite>MilkCum_Research_ReproductiveMedicine</researchPrerequisite>
+		<researchPrerequisite>BodyFluid_Research_ReproductiveMedicine</researchPrerequisite>
 		<recipeUsers>
 			<li>DrugLab</li>
 		</recipeUsers>
@@ -70,13 +70,13 @@
 			</thingDefs>
 		</fixedIngredientFilter>
 		<products>
-			<MilkCum_FrozenSemenStraw>1</MilkCum_FrozenSemenStraw>
+			<BodyFluid_FrozenSemenStraw>1</BodyFluid_FrozenSemenStraw>
 		</products>
 	</RecipeDef>
 
 	<ThingDef ParentName="BuildingBase">
-		<defName>MilkCum_CryoSemenBank</defName>
-		<thingClass>MilkCum.Milk.Buildings.Building_CryoSemenBank</thingClass>
+		<defName>BodyFluid_CryoSemenBank</defName>
+		<thingClass>BodyFluid.Fluids.Building_CryoSemenBank</thingClass>
 		<label>cryo semen bank</label>
 		<description>A compact liquid-nitrogen cryogenic vessel (50 W, holds up to 12 stacks). Keeps stored fresh semen, frozen straws, and donor syringes at zero vitality decay and halts rotting. Retains 3 days of residual cooling after a power outage.</description>
 		<graphicData>
@@ -111,9 +111,9 @@
 					<disallowNotEverStorable>true</disallowNotEverStorable>
 					<thingDefs>
 						<li>Cumpilation_Cum</li>
-						<li>MilkCum_FrozenSemenStraw</li>
-						<li>MilkCum_DonorInseminationSyringe</li>
-						<li>MilkCum_SemenInjectionSyringe</li>
+						<li>BodyFluid_FrozenSemenStraw</li>
+						<li>BodyFluid_DonorInseminationSyringe</li>
+						<li>BodyFluid_SemenInjectionSyringe</li>
 					</thingDefs>
 				</filter>
 			</fixedStorageSettings>
@@ -122,9 +122,9 @@
 				<filter>
 					<thingDefs>
 						<li>Cumpilation_Cum</li>
-						<li>MilkCum_FrozenSemenStraw</li>
-						<li>MilkCum_DonorInseminationSyringe</li>
-						<li>MilkCum_SemenInjectionSyringe</li>
+						<li>BodyFluid_FrozenSemenStraw</li>
+						<li>BodyFluid_DonorInseminationSyringe</li>
+						<li>BodyFluid_SemenInjectionSyringe</li>
 					</thingDefs>
 				</filter>
 			</defaultStorageSettings>
@@ -144,7 +144,7 @@
 			<li Class="CompProperties_Breakdownable" />
 		</comps>
 		<researchPrerequisites>
-			<li>MilkCum_Research_ReproductiveMedicine</li>
+			<li>BodyFluid_Research_ReproductiveMedicine</li>
 		</researchPrerequisites>
 	</ThingDef>
 </Defs>

@@ -20,7 +20,7 @@ for p in root.rglob("*.xml"):
             "<apparel>" in chunk
             or "bondage_gear_def" in chunk
             or "anal_plug_def" in chunk
-            or dn.startswith(("MilkCum_", "S16"))
+            or dn.startswith(("BodyFluid_", "S16"))
         ):
             if 'Abstract="True"' in chunk[:400]:
                 continue

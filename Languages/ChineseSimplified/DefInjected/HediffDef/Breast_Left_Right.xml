@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-	<MilkCum_BreastSideLeft.label>左乳</MilkCum_BreastSideLeft.label>
-	<MilkCum_BreastSideLeft.description>左乳蓄奶状态。虚拟奶池侧，不是独立身体部位，也不是性器。</MilkCum_BreastSideLeft.description>
-	<MilkCum_BreastSideLeft.stages.0.label>干瘪</MilkCum_BreastSideLeft.stages.0.label>
-	<MilkCum_BreastSideLeft.stages.1.label>蓄奶</MilkCum_BreastSideLeft.stages.1.label>
-	<MilkCum_BreastSideLeft.stages.2.label>满胀</MilkCum_BreastSideLeft.stages.2.label>
-	<MilkCum_BreastSideLeft.stages.3.label>撑大</MilkCum_BreastSideLeft.stages.3.label>
-	<MilkCum_BreastSideRight.label>右乳</MilkCum_BreastSideRight.label>
-	<MilkCum_BreastSideRight.description>右乳蓄奶状态。虚拟奶池侧，不是独立身体部位，也不是性器。</MilkCum_BreastSideRight.description>
-	<MilkCum_BreastSideRight.stages.0.label>干瘪</MilkCum_BreastSideRight.stages.0.label>
-	<MilkCum_BreastSideRight.stages.1.label>蓄奶</MilkCum_BreastSideRight.stages.1.label>
-	<MilkCum_BreastSideRight.stages.2.label>满胀</MilkCum_BreastSideRight.stages.2.label>
-	<MilkCum_BreastSideRight.stages.3.label>撑大</MilkCum_BreastSideRight.stages.3.label>
+	<BodyFluid_BreastSideLeft.label>左乳</BodyFluid_BreastSideLeft.label>
+	<BodyFluid_BreastSideLeft.description>左乳蓄奶状态。虚拟奶池侧，不是独立身体部位，也不是性器。</BodyFluid_BreastSideLeft.description>
+	<BodyFluid_BreastSideLeft.stages.0.label>干瘪</BodyFluid_BreastSideLeft.stages.0.label>
+	<BodyFluid_BreastSideLeft.stages.1.label>蓄奶</BodyFluid_BreastSideLeft.stages.1.label>
+	<BodyFluid_BreastSideLeft.stages.2.label>满胀</BodyFluid_BreastSideLeft.stages.2.label>
+	<BodyFluid_BreastSideLeft.stages.3.label>撑大</BodyFluid_BreastSideLeft.stages.3.label>
+	<BodyFluid_BreastSideRight.label>右乳</BodyFluid_BreastSideRight.label>
+	<BodyFluid_BreastSideRight.description>右乳蓄奶状态。虚拟奶池侧，不是独立身体部位，也不是性器。</BodyFluid_BreastSideRight.description>
+	<BodyFluid_BreastSideRight.stages.0.label>干瘪</BodyFluid_BreastSideRight.stages.0.label>
+	<BodyFluid_BreastSideRight.stages.1.label>蓄奶</BodyFluid_BreastSideRight.stages.1.label>
+	<BodyFluid_BreastSideRight.stages.2.label>满胀</BodyFluid_BreastSideRight.stages.2.label>
+	<BodyFluid_BreastSideRight.stages.3.label>撑大</BodyFluid_BreastSideRight.stages.3.label>
 </LanguageData>

@@ -16,7 +16,7 @@
        bespoke reaction has been written for the particular jewelry the pawn is wearing. Those live
        in Thoughts_Bespoke.xml. -->
   <ThoughtDef Abstract="True" Name="KCD_BodyModThoughtBase">
-    <workerClass>KCDsPiercings.ThoughtWorker_PiercingSite</workerClass>
+    <workerClass>BodyFluid.KCD.ThoughtWorker_PiercingSite</workerClass>
     <validWhileDespawned>true</validWhileDespawned>
     <stackLimit>1</stackLimit>
   </ThoughtDef>

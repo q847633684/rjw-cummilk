@@ -3,42 +3,42 @@
   <!-- 原版 Lactating：悬停详情在 CompTipStringExtra，此处仅短描述。 -->
   <Lactating.description>正在泌乳，可挤奶或哺乳；满池后产奶减缓，饥饿时暂停。</Lactating.description>
 
-  <!-- 催乳素耐受 MilkCum_Prolactin_Tolerance -->
-  <MilkCum_Prolactin_Tolerance.label>催乳素耐受</MilkCum_Prolactin_Tolerance.label>
+  <!-- 催乳素耐受 BodyFluid_Prolactin_Tolerance -->
+  <BodyFluid_Prolactin_Tolerance.label>催乳素耐受</BodyFluid_Prolactin_Tolerance.label>
 
-  <!-- 催乳素兴奋 MilkCum_Prolactin_High -->
-  <MilkCum_Prolactin_High.label>催乳素兴奋</MilkCum_Prolactin_High.label>
+  <!-- 催乳素兴奋 BodyFluid_Prolactin_High -->
+  <BodyFluid_Prolactin_High.label>催乳素兴奋</BodyFluid_Prolactin_High.label>
 
-  <!-- 催乳素成瘾 MilkCum_Prolactin_Addiction -->
-  <MilkCum_Prolactin_Addiction.label>催乳素成瘾</MilkCum_Prolactin_Addiction.label>
+  <!-- 催乳素成瘾 BodyFluid_Prolactin_Addiction -->
+  <BodyFluid_Prolactin_Addiction.label>催乳素成瘾</BodyFluid_Prolactin_Addiction.label>
 
   <!-- 乳井健康状态（Def 正文已英文化） -->
-  <MilkCum_Mastitis.label>乳腺炎</MilkCum_Mastitis.label>
-  <MilkCum_Mastitis.description>乳腺堵塞或轻度炎症，产奶不畅；长时间满池、环境不洁或胸部受伤可能诱发。挤奶或保持池位较低可缓解。</MilkCum_Mastitis.description>
-  <MilkCum_Mastitis.stages.0.label>轻微堵塞</MilkCum_Mastitis.stages.0.label>
-  <MilkCum_Mastitis.stages.1.label>轻度乳腺炎</MilkCum_Mastitis.stages.1.label>
-  <MilkCum_Mastitis.stages.2.label>乳腺炎</MilkCum_Mastitis.stages.2.label>
-  <MilkCum_BreastsEngorged.label>乳房胀满</MilkCum_BreastsEngorged.label>
-  <MilkCum_BreastsEngorged.description>乳房奶水过满，操作略不便；挤奶或吸奶后可缓解。（脚步发沉见撑大满度，与胀满 hediff 分开。）</MilkCum_BreastsEngorged.description>
-  <MilkCum_BreastsEngorged.stages.0.label>胀满</MilkCum_BreastsEngorged.stages.0.label>
-  <MilkCum_DrugLactationBurden.label>药物泌乳负担</MilkCum_DrugLactationBurden.label>
-  <MilkCum_DrugLactationBurden.description>长期使用泌乳药物带来的轻微身体负担，行动与操作略受影响。</MilkCum_DrugLactationBurden.description>
-  <MilkCum_DrugLactationBurden.stages.0.label>负担</MilkCum_DrugLactationBurden.stages.0.label>
-  <MilkCum_LactatingGain.label>泌乳增益</MilkCum_LactatingGain.label>
-  <MilkCum_LactatingGain.description>药物诱发泌乳时，设置开启后给予的意识、操纵、移动轻微加成。</MilkCum_LactatingGain.description>
-  <MilkCum_LactatingGain.stages.0.label>增益</MilkCum_LactatingGain.stages.0.label>
-  <MilkCum_AbsorptionDelay.label>吸收延迟</MilkCum_AbsorptionDelay.label>
-  <MilkCum_AbsorptionDelay.description>泌乳药物尚未完全吸收，泌乳即将生效。</MilkCum_AbsorptionDelay.description>
-  <MilkCum_AbsorptionDelay.stages.0.label>吸收中</MilkCum_AbsorptionDelay.stages.0.label>
-  <MilkCum_ColostrumImmunity.label>初乳免疫</MilkCum_ColostrumImmunity.label>
-  <MilkCum_ColostrumImmunity.description>近期摄入初乳带来的轻度免疫支持，抗病速度略有提升。</MilkCum_ColostrumImmunity.description>
-  <MilkCum_ColostrumImmunity.stages.0.label>增强</MilkCum_ColostrumImmunity.stages.0.label>
-  <MilkCum_OxytocinLetdown.label>催产素喷乳</MilkCum_OxytocinLetdown.label>
-  <MilkCum_OxytocinLetdown.description>短时抬高喷乳，不增加催乳素耐受。</MilkCum_OxytocinLetdown.description>
-  <MilkCum_OxytocinLetdown.stages.0.label>喷乳就绪</MilkCum_OxytocinLetdown.stages.0.label>
-  <MilkCum_RitualLetdownBoost.label>仪式喷乳</MilkCum_RitualLetdownBoost.label>
-  <MilkCum_RitualLetdownBoost.description>集体挤奶仪式后的短时喷乳增益。</MilkCum_RitualLetdownBoost.description>
-  <MilkCum_RitualLetdownBoost.stages.0.label>赐福喷乳</MilkCum_RitualLetdownBoost.stages.0.label>
+  <BodyFluid_Mastitis.label>乳腺炎</BodyFluid_Mastitis.label>
+  <BodyFluid_Mastitis.description>乳腺堵塞或轻度炎症，产奶不畅；长时间满池、环境不洁或胸部受伤可能诱发。挤奶或保持池位较低可缓解。</BodyFluid_Mastitis.description>
+  <BodyFluid_Mastitis.stages.0.label>轻微堵塞</BodyFluid_Mastitis.stages.0.label>
+  <BodyFluid_Mastitis.stages.1.label>轻度乳腺炎</BodyFluid_Mastitis.stages.1.label>
+  <BodyFluid_Mastitis.stages.2.label>乳腺炎</BodyFluid_Mastitis.stages.2.label>
+  <BodyFluid_BreastsEngorged.label>乳房胀满</BodyFluid_BreastsEngorged.label>
+  <BodyFluid_BreastsEngorged.description>乳房奶水过满，操作略不便；挤奶或吸奶后可缓解。（脚步发沉见撑大满度，与胀满 hediff 分开。）</BodyFluid_BreastsEngorged.description>
+  <BodyFluid_BreastsEngorged.stages.0.label>胀满</BodyFluid_BreastsEngorged.stages.0.label>
+  <BodyFluid_DrugLactationBurden.label>药物泌乳负担</BodyFluid_DrugLactationBurden.label>
+  <BodyFluid_DrugLactationBurden.description>长期使用泌乳药物带来的轻微身体负担，行动与操作略受影响。</BodyFluid_DrugLactationBurden.description>
+  <BodyFluid_DrugLactationBurden.stages.0.label>负担</BodyFluid_DrugLactationBurden.stages.0.label>
+  <BodyFluid_LactatingGain.label>泌乳增益</BodyFluid_LactatingGain.label>
+  <BodyFluid_LactatingGain.description>药物诱发泌乳时，设置开启后给予的意识、操纵、移动轻微加成。</BodyFluid_LactatingGain.description>
+  <BodyFluid_LactatingGain.stages.0.label>增益</BodyFluid_LactatingGain.stages.0.label>
+  <BodyFluid_AbsorptionDelay.label>吸收延迟</BodyFluid_AbsorptionDelay.label>
+  <BodyFluid_AbsorptionDelay.description>泌乳药物尚未完全吸收，泌乳即将生效。</BodyFluid_AbsorptionDelay.description>
+  <BodyFluid_AbsorptionDelay.stages.0.label>吸收中</BodyFluid_AbsorptionDelay.stages.0.label>
+  <BodyFluid_ColostrumImmunity.label>初乳免疫</BodyFluid_ColostrumImmunity.label>
+  <BodyFluid_ColostrumImmunity.description>近期摄入初乳带来的轻度免疫支持，抗病速度略有提升。</BodyFluid_ColostrumImmunity.description>
+  <BodyFluid_ColostrumImmunity.stages.0.label>增强</BodyFluid_ColostrumImmunity.stages.0.label>
+  <BodyFluid_OxytocinLetdown.label>催产素喷乳</BodyFluid_OxytocinLetdown.label>
+  <BodyFluid_OxytocinLetdown.description>短时抬高喷乳，不增加催乳素耐受。</BodyFluid_OxytocinLetdown.description>
+  <BodyFluid_OxytocinLetdown.stages.0.label>喷乳就绪</BodyFluid_OxytocinLetdown.stages.0.label>
+  <BodyFluid_RitualLetdownBoost.label>仪式喷乳</BodyFluid_RitualLetdownBoost.label>
+  <BodyFluid_RitualLetdownBoost.description>集体挤奶仪式后的短时喷乳增益。</BodyFluid_RitualLetdownBoost.description>
+  <BodyFluid_RitualLetdownBoost.stages.0.label>赐福喷乳</BodyFluid_RitualLetdownBoost.stages.0.label>
   <Lactating_Drug.label>药物泌乳</Lactating_Drug.label>
   <Lactating_Drug.stages.0.label>泌乳中</Lactating_Drug.stages.0.label>
   <Lactating_Permanent.label>永久泌乳</Lactating_Permanent.label>
@@ -168,9 +168,9 @@
   <Cumpilation_SlugStuffed.stages.2.label>满</Cumpilation_SlugStuffed.stages.2.label>
   <Cumpilation_SlugStuffed.stages.3.label>过度饱腹</Cumpilation_SlugStuffed.stages.3.label>
 
-  <MilkCum_BodyFluidFacade.label>体表体液</MilkCum_BodyFluidFacade.label>
-  <MilkCum_BodyFluidFacade.description>乳汁、精液或潮吹液沾在身上。</MilkCum_BodyFluidFacade.description>
-  <MilkCum_BodyFluidFacade.stages.0.label>潮湿</MilkCum_BodyFluidFacade.stages.0.label>
-  <MilkCum_BodyFluidFacade.stages.1.label>湿透</MilkCum_BodyFluidFacade.stages.1.label>
-  <MilkCum_BodyFluidFacade.stages.2.label>滴落</MilkCum_BodyFluidFacade.stages.2.label>
+  <BodyFluid_BodyFluidFacade.label>体表体液</BodyFluid_BodyFluidFacade.label>
+  <BodyFluid_BodyFluidFacade.description>乳汁、精液或潮吹液沾在身上。</BodyFluid_BodyFluidFacade.description>
+  <BodyFluid_BodyFluidFacade.stages.0.label>潮湿</BodyFluid_BodyFluidFacade.stages.0.label>
+  <BodyFluid_BodyFluidFacade.stages.1.label>湿透</BodyFluid_BodyFluidFacade.stages.1.label>
+  <BodyFluid_BodyFluidFacade.stages.2.label>滴落</BodyFluid_BodyFluidFacade.stages.2.label>
 </LanguageData>

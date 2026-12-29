@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-	<MilkCum_ImplantHolokeyInBrain.label>implant holokey in brain</MilkCum_ImplantHolokeyInBrain.label>
-	<MilkCum_ImplantHolokeyInBrain.description>Surgically bind a physical Holokey into the patient's brain neural memory. Grants everyday control over the matching locked gear (not direct unlock/removal). If the key belongs to a different producer, the patient enters permanent rejection stasis and the Holokey is preserved.</MilkCum_ImplantHolokeyInBrain.description>
-	<MilkCum_ImplantHolokeyInBrain.jobString>Implanting holokey in brain.</MilkCum_ImplantHolokeyInBrain.jobString>
-	<MilkCum_ReviveNeuralRejection.label>awaken from neural key rejection</MilkCum_ReviveNeuralRejection.label>
-	<MilkCum_ReviveNeuralRejection.description>Stabilize the patient's cortex and purge permanent stasis caused by non-producer holokey rejection.</MilkCum_ReviveNeuralRejection.description>
-	<MilkCum_ReviveNeuralRejection.jobString>Awakening from neural key rejection.</MilkCum_ReviveNeuralRejection.jobString>
-	<MilkCum_ForceRemoveLockedApparel.label>force-remove hololocked apparel</MilkCum_ForceRemoveLockedApparel.label>
-	<MilkCum_ForceRemoveLockedApparel.description>Cut away one hololocked garment without its key. Destroys the hololock with no refund and carries a risk of minor burns.</MilkCum_ForceRemoveLockedApparel.description>
-	<MilkCum_ForceRemoveLockedApparel.jobString>Force-removing hololocked apparel.</MilkCum_ForceRemoveLockedApparel.jobString>
+	<BodyFluid_ImplantHolokeyInBrain.label>implant holokey in brain</BodyFluid_ImplantHolokeyInBrain.label>
+	<BodyFluid_ImplantHolokeyInBrain.description>Surgically bind a physical Holokey into the patient's brain neural memory. Grants everyday control over the matching locked gear (not direct unlock/removal). If the key belongs to a different producer, the patient enters permanent rejection stasis and the Holokey is preserved.</BodyFluid_ImplantHolokeyInBrain.description>
+	<BodyFluid_ImplantHolokeyInBrain.jobString>Implanting holokey in brain.</BodyFluid_ImplantHolokeyInBrain.jobString>
+	<BodyFluid_ReviveNeuralRejection.label>awaken from neural key rejection</BodyFluid_ReviveNeuralRejection.label>
+	<BodyFluid_ReviveNeuralRejection.description>Stabilize the patient's cortex and purge permanent stasis caused by non-producer holokey rejection.</BodyFluid_ReviveNeuralRejection.description>
+	<BodyFluid_ReviveNeuralRejection.jobString>Awakening from neural key rejection.</BodyFluid_ReviveNeuralRejection.jobString>
+	<BodyFluid_ForceRemoveLockedApparel.label>force-remove hololocked apparel</BodyFluid_ForceRemoveLockedApparel.label>
+	<BodyFluid_ForceRemoveLockedApparel.description>Cut away one hololocked garment without its key. Destroys the hololock with no refund and carries a risk of minor burns.</BodyFluid_ForceRemoveLockedApparel.description>
+	<BodyFluid_ForceRemoveLockedApparel.jobString>Force-removing hololocked apparel.</BodyFluid_ForceRemoveLockedApparel.jobString>
 </LanguageData>

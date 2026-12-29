@@ -5,14 +5,14 @@
 		<match Class="PatchOperationAdd">
 			<xpath>Defs/StatDef[defName="MaxNutrition"]/parts</xpath>
 			<value>
-				<li Class="MilkCum.Milk.Comps.StatPart_LactationMaxNutrition" />
+				<li Class="BodyFluid.Lactation.StatPart_LactationMaxNutrition" />
 			</value>
 		</match>
 		<nomatch Class="PatchOperationAdd">
 			<xpath>Defs/StatDef[defName="MaxNutrition"]</xpath>
 			<value>
 				<parts>
-					<li Class="MilkCum.Milk.Comps.StatPart_LactationMaxNutrition" />
+					<li Class="BodyFluid.Lactation.StatPart_LactationMaxNutrition" />
 				</parts>
 			</value>
 		</nomatch>

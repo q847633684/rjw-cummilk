@@ -25,20 +25,20 @@
 					</nomatch>
 				</li>
 				<li Class="PatchOperationConditional">
-					<xpath>Defs/ThingDef[defName="MilkCum_FrozenSemenStraw"]/ingestible</xpath>
+					<xpath>Defs/ThingDef[defName="BodyFluid_FrozenSemenStraw"]/ingestible</xpath>
 					<match Class="PatchOperationSequence">
 						<operations>
 							<li Class="PatchOperationConditional">
-								<xpath>Defs/ThingDef[defName="MilkCum_FrozenSemenStraw"]/ingestible/outcomeDoers</xpath>
+								<xpath>Defs/ThingDef[defName="BodyFluid_FrozenSemenStraw"]/ingestible/outcomeDoers</xpath>
 								<nomatch Class="PatchOperationAdd">
-									<xpath>Defs/ThingDef[defName="MilkCum_FrozenSemenStraw"]/ingestible</xpath>
+									<xpath>Defs/ThingDef[defName="BodyFluid_FrozenSemenStraw"]/ingestible</xpath>
 									<value><outcomeDoers /></value>
 								</nomatch>
 							</li>
 							<li Class="PatchOperationConditional">
-								<xpath>Defs/ThingDef[defName="MilkCum_FrozenSemenStraw"]/ingestible/outcomeDoers/li[@Class="RJW_Genes.IngestionOutcomeDoer_LifeForceOffset"]</xpath>
+								<xpath>Defs/ThingDef[defName="BodyFluid_FrozenSemenStraw"]/ingestible/outcomeDoers/li[@Class="RJW_Genes.IngestionOutcomeDoer_LifeForceOffset"]</xpath>
 								<nomatch Class="PatchOperationAdd">
-									<xpath>Defs/ThingDef[defName="MilkCum_FrozenSemenStraw"]/ingestible/outcomeDoers</xpath>
+									<xpath>Defs/ThingDef[defName="BodyFluid_FrozenSemenStraw"]/ingestible/outcomeDoers</xpath>
 									<value>
 										<li Class="RJW_Genes.IngestionOutcomeDoer_LifeForceOffset" MayRequire="Vegapnk.rjw.genes">
 											<FertilinPerUnit>2</FertilinPerUnit>

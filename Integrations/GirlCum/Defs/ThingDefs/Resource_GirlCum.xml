@@ -2,14 +2,14 @@
 <Defs>
 	<!-- 本模自有潮吹液瓶；与 Girl Cum Plus 硬互斥。易坏于精液；无成瘾。 -->
 	<ThingDef ParentName="OrganicProductBase">
-		<defName>MilkCum_GirlCum</defName>
+		<defName>BodyFluid_GirlCum</defName>
 		<label>girl cum</label>
 		<description>Gathered girl cum. Spoils faster than cum at room temperature; keep it cool or use it soon.</description>
 		<thingCategories>
 			<li>AnimalProductRaw</li>
 		</thingCategories>
 		<graphicData>
-			<texPath>Things/Item/MilkCum_GirlCum</texPath>
+			<texPath>Things/Item/BodyFluid_GirlCum</texPath>
 			<drawSize>1</drawSize>
 			<graphicClass>Graphic_StackCount</graphicClass>
 		</graphicData>
@@ -52,7 +52,7 @@
 				<daysToRotStart>1.5</daysToRotStart>
 				<rotDestroys>true</rotDestroys>
 			</li>
-			<li Class="MilkCum.Milk.Comps.CompProperties_ShowProducer" />
+			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
 		</comps>
 	</ThingDef>
 </Defs>

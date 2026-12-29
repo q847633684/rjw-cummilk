@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-	<MilkCum.Milk.Defs.LatexAssimilationCostDef>
-		<defName>MilkCum_DefaultLatexAssimilationCosts</defName>
+	<BodyFluid.Lactation.LatexAssimilationCostDef>
+		<defName>BodyFluid_DefaultLatexAssimilationCosts</defName>
 		<label>default active latex assimilation costs</label>
 		<tubeEssencePerHour>0.85</tubeEssencePerHour>
 		<passiveSuitEssencePerDay>0.35</passiveSuitEssencePerDay>
@@ -52,5 +52,5 @@
 			<!-- Layer 5: Brain / CNS -->
 			<li><bodyPartDefName>Brain</bodyPartDefName><essenceCost>17.00</essenceCost></li>
 		</partCosts>
-	</MilkCum.Milk.Defs.LatexAssimilationCostDef>
+	</BodyFluid.Lactation.LatexAssimilationCostDef>
 </Defs>

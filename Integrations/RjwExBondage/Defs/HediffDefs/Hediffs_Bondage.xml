@@ -60,7 +60,7 @@
 	
 	<HediffDef ParentName="BondageBase">
 		<defName>ChastityCage</defName>
-		<hediffClass>rjwex.ChastityCage</hediffClass>
+		<hediffClass>BodyFluid.Gear.ChastityCage</hediffClass>
 		<label>chastity cage</label>
 		<labelNoun>a chastity cage</labelNoun>
 		<description>A chastity cage. Restricts access to the penis for both partners and the wearer.</description>

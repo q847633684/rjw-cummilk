@@ -10,7 +10,7 @@
 |------|----------|----------|
 | baselineMilkDurationDays | 没有有效排空时，单次普通催乳素写入的回乳储备天数。**默认 7**。规律排空时不按此天数结束。U 管停止排空后的剩余储备，Severity 管产量 | 与 birthInducedMilkDurationDays、激素层状态机 |
 | defaultFlowMultiplierForHumanlike | 流速倍率（flowPerDay 乘数）；**默认 1**（BaseDrive 0.5 → 双侧约 1 瓶/天）；同时影响灌满期营养/能量消耗。在「基础设置 → 乳房与池」调整 | 与 baselineMilkDurationDays、双池流速、乳房容量模拟计算、种族覆盖 |
-| lactatingGainEnabled / CapModPercent | 总开关 + 缺药扩展时的增益回退；实际幅度优先 `MilkCumLactatingDrugExtension.lactatingGainCapModPercent`（Prolactin 0.05 / Lucilactin 0.15）。负担仍随药物泌乳按药标记挂 | ApplyDrugInducedLactationEffects / Hediff_LactatingGain |
+| lactatingGainEnabled / CapModPercent | 总开关 + 缺药扩展时的增益回退；实际幅度优先 `BodyFluidLactatingDrugExtension.lactatingGainCapModPercent`（Prolactin 0.05 / Lucilactin 0.15）。负担仍随药物泌乳按药标记挂 | ApplyDrugInducedLactationEffects / Hediff_LactatingGain |
 | （环境流速，非设置项） | `GetEffectiveEnvironmentFlowMultiplier`：退奶平均值×应激×Cum/泵×产后曲线×昼夜×失血×口渴；进水/悬停/额外饥饿同调。各侧再乘该侧退奶比例 | 与 enableCumMilkPhysiologyLoop、DBH 口渴、weaningFactor |
 | birthInducedMilkDurationDays | 分娩诱发泌乳的参考持续天数（B_T_分娩）；仅作参考展示 | 与 baselineMilkDurationDays、池模型说明 |
 | lactatingEfficiencyMultiplierPerStack | 挤奶与吸奶的平坦产出倍率，**默认 1.0**。不再按 Severity 层数叠乘。产量由 `yieldMult(Severity)` 决定 | Gathered 的件数、GreedyConsume 返回的营养 |
@@ -47,7 +47,7 @@
 
 | 参数 | 影响逻辑 | 建议联动 |
 |------|----------|----------|
-| allowToleranceAffectMilk | 是否让催乳素耐受影响泌乳；关闭则 E_tol = 1 | 与 MilkCum_Prolactin_Tolerance、GetProlactinToleranceFactor |
+| allowToleranceAffectMilk | 是否让催乳素耐受影响泌乳；关闭则 E_tol = 1 | 与 BodyFluid_Prolactin_Tolerance、GetProlactinToleranceFactor |
 | toleranceFlowImpactExponent | E_tol(t) = [max(1−t, 0.05)]^exponent；1=线性，&lt;1 更平滑 | 与耐受 Hediff 严重度、流速/剩余天数 |
 
 ---

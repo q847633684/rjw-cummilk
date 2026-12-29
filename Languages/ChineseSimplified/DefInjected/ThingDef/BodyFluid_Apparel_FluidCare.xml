@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  <BodyFluid_NippleRing.label>乳环</BodyFluid_NippleRing.label>
+  <BodyFluid_NippleRing.description>穿在乳头上的金属环。乳房很满时可能沿环多渗一点奶污，不改变产奶量与池容量。</BodyFluid_NippleRing.description>
+
+  <BodyFluid_NippleBarbell.label>乳头杠铃</BodyFluid_NippleBarbell.label>
+  <BodyFluid_NippleBarbell.description>穿在乳头上的杠铃饰品。该侧很满时可能多滴一点奶污，不改变产奶量与池容量。</BodyFluid_NippleBarbell.description>
+
+  <BodyFluid_NippleClamp.label>泌乳短链乳夹</BodyFluid_NippleClamp.label>
+  <BodyFluid_NippleClamp.description>夹在两侧乳头上的金属夹，中间短链相连。很满的一侧可能多滴一点奶污，不改变产奶量与池容量。</BodyFluid_NippleClamp.description>
+
+  <BodyFluid_NipplePastie.label>纯色乳贴</BodyFluid_NipplePastie.label>
+  <BodyFluid_NipplePastie.description>粘在乳头上的贴片，仅外观；不改变产奶量与池容量。</BodyFluid_NipplePastie.description>
+
+  <BodyFluid_NippleVibrator.label>泌乳震动乳贴</BodyFluid_NippleVibrator.label>
+  <BodyFluid_NippleVibrator.description>贴在两侧乳头上的小震动垫。穿着时轻刺激、略抬喷乳反射，偶尔能看到轻微反应；不改变产奶量与池容量。</BodyFluid_NippleVibrator.description>
+
+  <BodyFluid_NursingPad.label>哺乳垫</BodyFluid_NursingPad.label>
+  <BodyFluid_NursingPad.description>薄垫接住溢乳，避免落地。湿透后需更换。贴肤穿着，可与文胸和泵叠穿。</BodyFluid_NursingPad.description>
+  <BodyFluid_LactationStimBra.label>刺激蕾丝文胸</BodyFluid_LactationStimBra.label>
+  <BodyFluid_LactationStimBra.description>轻度刺激，帮助奶阵与流速；本身不泵奶。</BodyFluid_LactationStimBra.description>
+  <BodyFluid_AbsorbentUnderwear.label>吸附内裤</BodyFluid_AbsorbentUnderwear.label>
+  <BodyFluid_AbsorbentUnderwear.description>裆部吸收垫，先接住生殖器渗漏。饱和后更换。穿在内衣层，外裤可盖。与同层的便携生殖器泵互斥。</BodyFluid_AbsorbentUnderwear.description>
+</LanguageData>

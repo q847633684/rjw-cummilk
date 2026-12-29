@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<WorkGiverDef>
-		<defName>MilkCum_RefuelLivingLatexTube</defName>
+		<defName>BodyFluid_RefuelLivingLatexTube</defName>
 		<label>refill living latex tube</label>
-		<giverClass>MilkCum.Milk.WorkGivers.WorkGiver_RefuelLivingLatexTube</giverClass>
+		<giverClass>BodyFluid.Latex.WorkGiver_RefuelLivingLatexTube</giverClass>
 		<workType>Hauling</workType>
 		<verb>refill</verb>
 		<gerund>refilling</gerund>
@@ -14,9 +14,9 @@
 	</WorkGiverDef>
 
 	<WorkGiverDef>
-		<defName>MilkCum_RefuelFluidFeedMachine</defName>
+		<defName>BodyFluid_RefuelFluidFeedMachine</defName>
 		<label>refill fluid feeding machine</label>
-		<giverClass>MilkCum.Milk.WorkGivers.WorkGiver_RefuelFluidFeedMachine</giverClass>
+		<giverClass>BodyFluid.Latex.WorkGiver_RefuelFluidFeedMachine</giverClass>
 		<workType>Hauling</workType>
 		<verb>refill</verb>
 		<gerund>refilling</gerund>
@@ -27,9 +27,9 @@
 	</WorkGiverDef>
 
 	<WorkGiverDef>
-		<defName>MilkCum_UseFluidFeedMachine</defName>
+		<defName>BodyFluid_UseFluidFeedMachine</defName>
 		<label>feed from fluid feeding machine</label>
-		<giverClass>MilkCum.Milk.WorkGivers.WorkGiver_UseFluidFeedMachine</giverClass>
+		<giverClass>BodyFluid.Latex.WorkGiver_UseFluidFeedMachine</giverClass>
 		<workType>BasicWorker</workType>
 		<verb>use</verb>
 		<gerund>feeding from</gerund>

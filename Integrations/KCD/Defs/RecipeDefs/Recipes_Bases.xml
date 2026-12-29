@@ -9,7 +9,7 @@
     <!-- Every install runs through our worker rather than Recipe_InstallImplant directly:
          it copies the material and quality of the consumed jewelry onto the hediff, and
          on the six genital recipes it also gates the bill on the pawn's anatomy. -->
-    <workerClass>KCDsPiercings.Recipe_CosmeticSurgery</workerClass>
+    <workerClass>BodyFluid.KCD.Recipe_CosmeticSurgery</workerClass>
     <dontShowIfAnyIngredientMissing>true</dontShowIfAnyIngredientMissing>
     <workSkill>Medicine</workSkill>
     <workSkillLearnFactor>0.5</workSkillLearnFactor>
@@ -21,13 +21,13 @@
     <skillRequirements>
       <Medicine>2</Medicine>
     </skillRequirements>
-    <researchPrerequisite>MilkCum_Research_BasicPiercing</researchPrerequisite>
+    <researchPrerequisite>BodyFluid_Research_BasicPiercing</researchPrerequisite>
     <recipeUsers>
       <li>Human</li>
       <li MayRequire="Ludeon.RimWorld.Anomaly">CreepJoiner</li>
     </recipeUsers>
     <modExtensions>
-      <li Class="MilkCum.Milk.Defs.DefModExtension_SurgeryAccess">
+      <li Class="BodyFluid.Lactation.DefModExtension_SurgeryAccess">
         <port>None</port>
         <keepOpenAfter>true</keepOpenAfter>
         <isMedical>true</isMedical>
@@ -64,7 +64,7 @@
       <categories><li>Medicine</li></categories>
     </fixedIngredientFilter>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingSiteJewelryFilterExtension">
+      <li Class="BodyFluid.KCD.PiercingSiteJewelryFilterExtension">
         <jewelryCategories><li>KCD_PiercingJewelry_Universal</li></jewelryCategories>
       </li>
     </modExtensions>
@@ -83,7 +83,7 @@
       <categories><li>Medicine</li></categories>
     </fixedIngredientFilter>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingSiteJewelryFilterExtension">
+      <li Class="BodyFluid.KCD.PiercingSiteJewelryFilterExtension">
         <jewelryCategories>
           <li>KCD_PiercingJewelry_Universal</li>
           <li>KCD_PiercingJewelry_Hanging</li>
@@ -105,7 +105,7 @@
       <categories><li>Medicine</li></categories>
     </fixedIngredientFilter>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingSiteJewelryFilterExtension">
+      <li Class="BodyFluid.KCD.PiercingSiteJewelryFilterExtension">
         <jewelryCategories>
           <li>KCD_PiercingJewelry_Universal</li>
           <li>KCD_PiercingJewelry_Tension</li>
@@ -127,7 +127,7 @@
       <categories><li>Medicine</li></categories>
     </fixedIngredientFilter>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingSiteJewelryFilterExtension">
+      <li Class="BodyFluid.KCD.PiercingSiteJewelryFilterExtension">
         <jewelryCategories>
           <li>KCD_PiercingJewelry_Universal</li>
           <li>KCD_PiercingJewelry_Hanging</li>
@@ -150,7 +150,7 @@
       <categories><li>Medicine</li></categories>
     </fixedIngredientFilter>
     <modExtensions>
-      <li Class="KCDsPiercings.PiercingSiteJewelryFilterExtension">
+      <li Class="BodyFluid.KCD.PiercingSiteJewelryFilterExtension">
         <jewelryCategories>
           <li>KCD_PiercingJewelry_Universal</li>
           <li>KCD_PiercingJewelry_Hanging</li>
@@ -167,7 +167,7 @@
        A botched removal destroys it. Now that jewelry is a crafted good rather than five steel off the pile,
        silently eating a legendary gold dangle would read as a bug. -->
   <RecipeDef Abstract="True" Name="KCD_CosmeticRemovalBase" ParentName="SurgeryFlesh">
-    <workerClass>KCDsPiercings.Recipe_CosmeticRemoval</workerClass>
+    <workerClass>BodyFluid.KCD.Recipe_CosmeticRemoval</workerClass>
     <workSkill>Medicine</workSkill>
     <workSkillLearnFactor>0.5</workSkillLearnFactor>
     <anesthetize>false</anesthetize>
@@ -197,7 +197,7 @@
       </categories>
     </fixedIngredientFilter>
     <modExtensions>
-      <li Class="MilkCum.Milk.Defs.DefModExtension_SurgeryAccess">
+      <li Class="BodyFluid.Lactation.DefModExtension_SurgeryAccess">
         <port>None</port>
         <keepOpenAfter>true</keepOpenAfter>
         <isMedical>true</isMedical>

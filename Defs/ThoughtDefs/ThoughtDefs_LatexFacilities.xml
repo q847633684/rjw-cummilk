@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<ThoughtDef>
-		<defName>MilkCum_LivingLatexRejectionThought</defName>
+		<defName>BodyFluid_LivingLatexRejectionThought</defName>
 		<durationDays>0.5</durationDays>
 		<stackLimit>2</stackLimit>
 		<stages>
@@ -14,7 +14,7 @@
 	</ThoughtDef>
 
 	<ThoughtDef>
-		<defName>MilkCum_FluidFeedVoluntary</defName>
+		<defName>BodyFluid_FluidFeedVoluntary</defName>
 		<durationDays>0.35</durationDays>
 		<stackLimit>1</stackLimit>
 		<stages>
@@ -32,7 +32,7 @@
 	</ThoughtDef>
 
 	<ThoughtDef>
-		<defName>MilkCum_FluidFeedForced</defName>
+		<defName>BodyFluid_FluidFeedForced</defName>
 		<durationDays>0.5</durationDays>
 		<stackLimit>2</stackLimit>
 		<stages>

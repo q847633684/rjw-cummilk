@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <AssemblyName>MilkCum_Onahole</AssemblyName>
+    <AssemblyName>BodyFluid_Onahole</AssemblyName>
     <OutDir>../../Versions/$(Configuration)/Integrations/Onahole/Assemblies/</OutDir>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <GenerateDependencyFile>false</GenerateDependencyFile>
@@ -11,7 +11,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\MilkCum\MilkCum.csproj">
+    <ProjectReference Include="..\BodyFluid\BodyFluid.csproj">
       <Private>false</Private>
     </ProjectReference>
     <Reference Include="RJW_Onahole" Condition="Exists('$(RJWOnaholePath)')">

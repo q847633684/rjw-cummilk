@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_EnterLatexRecPod.reportString>正在进入活性乳胶娱乐舱。</BodyFluid_EnterLatexRecPod.reportString>
+	<BodyFluid_CarryToLatexRecPod.reportString>正在将 TargetA 抱入活性乳胶娱乐舱。</BodyFluid_CarryToLatexRecPod.reportString>
+	<BodyFluid_EnterLatexDisplayPod.reportString>正在进入活性乳胶展示舱。</BodyFluid_EnterLatexDisplayPod.reportString>
+	<BodyFluid_CarryToLatexDisplayPod.reportString>正在将 TargetA 抱入活性乳胶展示舱。</BodyFluid_CarryToLatexDisplayPod.reportString>
+	<BodyFluid_RefuelLatexPool.reportString>正在向 TargetA 注入液体。</BodyFluid_RefuelLatexPool.reportString>
+	<BodyFluid_SoakLatexPool.reportString>正在乳胶池中泡浴。</BodyFluid_SoakLatexPool.reportString>
+	<BodyFluid_DipMoldLatexSuit.reportString>正在池中浸渍成形乳胶紧身衣。</BodyFluid_DipMoldLatexSuit.reportString>
+</LanguageData>

@@ -9,25 +9,25 @@
                     <li Class="ThinkNode_ConditionalPrisoner">
                         <invert>true</invert>
                         <subNodes>
-                            <li Class="MilkCum.Milk.Givers.JobGiver_BreastFeedAdult"></li>
-                            <li Class="MilkCum.Milk.Givers.JobGiver_MilkSelf"></li>
-                            <li Class="MilkCum.Milk.Givers.JobGiver_ActiveSuckle"></li>
-                            <li Class="MilkCum.Milk.Givers.JobGiver_PartnerEmptyAssist"></li>
-                            <li Class="MilkCum.Milk.Givers.JobGiver_ComfortLactatingPartner"></li>
-                            <li Class="MilkCum.Milk.Givers.JobGiver_BreastCare"></li>
-                            <li Class="MilkCum.Milk.Givers.JobGiver_StealMilk"></li>
-				<li Class="MilkCum.Milk.Givers.JobGiver_CatheterAutonomy"></li>
-				<li Class="MilkCum.Milk.Givers.JobGiver_CatheterLinkWorkBias"></li>
-				<li Class="MilkCum.Milk.Givers.JobGiver_PumpAutonomy"></li>
-				<li Class="MilkCum.Milk.Givers.JobGiver_SemiAssimResupply"></li>
-				<li Class="MilkCum.Milk.Givers.JobGiver_AskKeyholderUnlockPump"></li>
+                            <li Class="BodyFluid.Lactation.JobGiver_BreastFeedAdult"></li>
+                            <li Class="BodyFluid.Lactation.JobGiver_MilkSelf"></li>
+                            <li Class="BodyFluid.Lactation.JobGiver_ActiveSuckle"></li>
+                            <li Class="BodyFluid.Lactation.JobGiver_PartnerEmptyAssist"></li>
+                            <li Class="BodyFluid.Lactation.JobGiver_ComfortLactatingPartner"></li>
+                            <li Class="BodyFluid.Lactation.JobGiver_BreastCare"></li>
+                            <li Class="BodyFluid.Lactation.JobGiver_StealMilk"></li>
+				<li Class="BodyFluid.Fluids.JobGiver_CatheterAutonomy"></li>
+				<li Class="BodyFluid.Fluids.JobGiver_CatheterLinkWorkBias"></li>
+				<li Class="BodyFluid.Lactation.JobGiver_PumpAutonomy"></li>
+				<li Class="BodyFluid.Latex.JobGiver_SemiAssimResupply"></li>
+				<li Class="BodyFluid.Gear.JobGiver_AskKeyholderUnlockPump"></li>
                         </subNodes>
                     </li>
                 </subNodes>
             </li>
             <li Class="ThinkNode_ConditionalPrisoner">
                 <subNodes>
-                    <li Class="MilkCum.Milk.Givers.JobGiver_MilkSelf"></li>
+                    <li Class="BodyFluid.Lactation.JobGiver_MilkSelf"></li>
                 </subNodes>
             </li>
         </value>
@@ -36,10 +36,10 @@
     <Operation Class="PatchOperationInsert">
         <xpath>Defs/ThinkTreeDef[defName="Animal"]/thinkRoot/subNodes/li[insertTag="Animal_PreMain"]</xpath>
         <value>
-            <li Class="MilkCum.Milk.Givers.JobGiver_MilkCumBreastfeed"></li>
-            <li Class="MilkCum.Milk.Givers.JobGiver_BreastFeedAdult"></li>
-            <li Class="MilkCum.Milk.Givers.JobGiver_MilkSelf"></li>
-            <li Class="MilkCum.Milk.Givers.JobGiver_ActiveSuckle"></li>
+            <li Class="BodyFluid.Lactation.JobGiver_BodyFluidBreastfeed"></li>
+            <li Class="BodyFluid.Lactation.JobGiver_BreastFeedAdult"></li>
+            <li Class="BodyFluid.Lactation.JobGiver_MilkSelf"></li>
+            <li Class="BodyFluid.Lactation.JobGiver_ActiveSuckle"></li>
         </value>
     </Operation>
     <!-- Mechanoids-->
@@ -48,10 +48,10 @@
             and ./emergency="true"]</xpath>
         <order>Append</order>
         <value>
-            <li Class="MilkCum.Milk.Givers.JobGiver_MilkCumBreastfeed"></li>
-            <li Class="MilkCum.Milk.Givers.JobGiver_BreastFeedAdult"></li>
-            <li Class="MilkCum.Milk.Givers.JobGiver_MilkSelf"></li>
-            <li Class="MilkCum.Milk.Givers.JobGiver_ActiveSuckle"></li>
+            <li Class="BodyFluid.Lactation.JobGiver_BodyFluidBreastfeed"></li>
+            <li Class="BodyFluid.Lactation.JobGiver_BreastFeedAdult"></li>
+            <li Class="BodyFluid.Lactation.JobGiver_MilkSelf"></li>
+            <li Class="BodyFluid.Lactation.JobGiver_ActiveSuckle"></li>
         </value>
     </Operation>
 </Patch>

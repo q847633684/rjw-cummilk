@@ -11,7 +11,7 @@
       <li Class="HediffCompProperties_SeverityPerDay">
         <severityPerDay>0.75</severityPerDay>
       </li>
-      <li Class="MilkCum.Milk.Comps.HediffCompProperties_SexNeed">
+      <li Class="BodyFluid.Lactation.HediffCompProperties_SexNeed">
         <sexAdjustment>-1</sexAdjustment>
         <finishAdjustment>100.0</finishAdjustment>
       </li>
@@ -19,14 +19,14 @@
         <stateEffecter>S16Vibrated</stateEffecter>
         <severityIndices>0~5</severityIndices>
       </li>
-	  <li Class="MilkCum.Milk.Comps.HediffCompProperties_ResetSeverity">
+	  <li Class="BodyFluid.Lactation.HediffCompProperties_ResetSeverity">
 	  <resetsUponReaching>0.99</resetsUponReaching>
 	  <resetsTo>0.01</resetsTo>
 	  <resetIfBelow>false</resetIfBelow>
 	  </li>
-	  <li Class="MilkCum.Milk.Comps.HediffCompProperties_ItemSpawner">
+	  <li Class="BodyFluid.Lactation.HediffCompProperties_ItemSpawner">
           <DaysForItemSpawning>0.1</DaysForItemSpawning>
-		<thingToSpawn>MilkCum_GirlCum</thingToSpawn>
+		<thingToSpawn>BodyFluid_GirlCum</thingToSpawn>
 		<spawnCount>1</spawnCount>
 	  </li>
     </comps>
@@ -263,7 +263,7 @@
       <li Class="HediffCompProperties_SeverityPerDay">
         <severityPerDay>1</severityPerDay>
       </li>
-      <li Class="MilkCum.Milk.Comps.HediffCompProperties_SexNeed">
+      <li Class="BodyFluid.Lactation.HediffCompProperties_SexNeed">
         <sexAdjustment>-1.5</sexAdjustment>
         <finishAdjustment>100.0</finishAdjustment>
       </li>
@@ -271,14 +271,14 @@
         <stateEffecter>S16Vibrated</stateEffecter>
         <severityIndices>0~5</severityIndices>
       </li>
-	  <li Class="MilkCum.Milk.Comps.HediffCompProperties_ResetSeverity">
+	  <li Class="BodyFluid.Lactation.HediffCompProperties_ResetSeverity">
 	  <resetsUponReaching>0.99</resetsUponReaching>
 	  <resetsTo>0.01</resetsTo>
 	  <resetIfBelow>false</resetIfBelow>
 	  </li>
-	  <li Class="MilkCum.Milk.Comps.HediffCompProperties_ItemSpawner">
+	  <li Class="BodyFluid.Lactation.HediffCompProperties_ItemSpawner">
           <DaysForItemSpawning>0.05</DaysForItemSpawning>
-		<thingToSpawn>MilkCum_GirlCum</thingToSpawn>
+		<thingToSpawn>BodyFluid_GirlCum</thingToSpawn>
 		<spawnCount>1</spawnCount>
 	  </li>
     </comps>
@@ -515,7 +515,7 @@
       <li Class="HediffCompProperties_SeverityPerDay">
         <severityPerDay>0.5</severityPerDay>
       </li>
-      <li Class="MilkCum.Milk.Comps.HediffCompProperties_SexNeed">
+      <li Class="BodyFluid.Lactation.HediffCompProperties_SexNeed">
         <sexAdjustment>-1</sexAdjustment>
         <finishAdjustment>100.0</finishAdjustment>
       </li>
@@ -523,14 +523,14 @@
         <stateEffecter>S16Vibrated</stateEffecter>
         <severityIndices>0~5</severityIndices>
       </li>
-	  <li Class="MilkCum.Milk.Comps.HediffCompProperties_ResetSeverity">
+	  <li Class="BodyFluid.Lactation.HediffCompProperties_ResetSeverity">
 	  <resetsUponReaching>0.99</resetsUponReaching>
 	  <resetsTo>0.01</resetsTo>
 	  <resetIfBelow>false</resetIfBelow>
 	  </li>
-	  <li Class="MilkCum.Milk.Comps.HediffCompProperties_ItemSpawner">
+	  <li Class="BodyFluid.Lactation.HediffCompProperties_ItemSpawner">
           <DaysForItemSpawning>0.2</DaysForItemSpawning>
-		<thingToSpawn>MilkCum_GirlCum</thingToSpawn>
+		<thingToSpawn>BodyFluid_GirlCum</thingToSpawn>
 		<spawnCount>1</spawnCount>
 	  </li>
     </comps>
@@ -759,7 +759,7 @@
       <li Class="HediffCompProperties_SeverityPerDay">
         <severityPerDay>0.5</severityPerDay>
       </li>
-      <li Class="MilkCum.Milk.Comps.HediffCompProperties_SexNeed">
+      <li Class="BodyFluid.Lactation.HediffCompProperties_SexNeed">
         <sexAdjustment>-1</sexAdjustment>
         <finishAdjustment>100.0</finishAdjustment>
       </li>
@@ -767,14 +767,14 @@
         <stateEffecter>S16Vibrated</stateEffecter>
         <severityIndices>0~5</severityIndices>
       </li>
-	  <li Class="MilkCum.Milk.Comps.HediffCompProperties_ResetSeverity">
+	  <li Class="BodyFluid.Lactation.HediffCompProperties_ResetSeverity">
 	  <resetsUponReaching>0.99</resetsUponReaching>
 	  <resetsTo>0.01</resetsTo>
 	  <resetIfBelow>false</resetIfBelow>
 	  </li>
-	  <li Class="MilkCum.Milk.Comps.HediffCompProperties_ItemSpawner">
+	  <li Class="BodyFluid.Lactation.HediffCompProperties_ItemSpawner">
           <DaysForItemSpawning>0.2</DaysForItemSpawning>
-		<thingToSpawn>MilkCum_GirlCum</thingToSpawn>
+		<thingToSpawn>BodyFluid_GirlCum</thingToSpawn>
 		<spawnCount>1</spawnCount>
 	  </li>
     </comps>
@@ -1019,7 +1019,7 @@
       <li Class="HediffCompProperties_SeverityPerDay">
         <severityPerDay>1.5</severityPerDay>
       </li>
-      <li Class="MilkCum.Milk.Comps.HediffCompProperties_SexNeed">
+      <li Class="BodyFluid.Lactation.HediffCompProperties_SexNeed">
         <sexAdjustment>-1.5</sexAdjustment>
         <finishAdjustment>100.0</finishAdjustment>
       </li>
@@ -1027,14 +1027,14 @@
         <stateEffecter>S16Vibrated</stateEffecter>
         <severityIndices>0~5</severityIndices>
       </li>
-	  <li Class="MilkCum.Milk.Comps.HediffCompProperties_ResetSeverity">
+	  <li Class="BodyFluid.Lactation.HediffCompProperties_ResetSeverity">
 	  <resetsUponReaching>0.99</resetsUponReaching>
 	  <resetsTo>0.01</resetsTo>
 	  <resetIfBelow>false</resetIfBelow>
 	  </li>
-	  <li Class="MilkCum.Milk.Comps.HediffCompProperties_ItemSpawner">
+	  <li Class="BodyFluid.Lactation.HediffCompProperties_ItemSpawner">
         <DaysForItemSpawning>0.05</DaysForItemSpawning>
-		<thingToSpawn>MilkCum_GirlCum</thingToSpawn>
+		<thingToSpawn>BodyFluid_GirlCum</thingToSpawn>
 		<spawnCount>2</spawnCount>
 	  </li>
     </comps>
@@ -1271,7 +1271,7 @@
       <li Class="HediffCompProperties_SeverityPerDay">
         <severityPerDay>1.75</severityPerDay>
       </li>
-      <li Class="MilkCum.Milk.Comps.HediffCompProperties_SexNeed">
+      <li Class="BodyFluid.Lactation.HediffCompProperties_SexNeed">
         <sexAdjustment>-1.5</sexAdjustment>
         <finishAdjustment>100.0</finishAdjustment>
       </li>
@@ -1279,14 +1279,14 @@
         <stateEffecter>S16Vibrated</stateEffecter>
         <severityIndices>0~5</severityIndices>
       </li>
-	  <li Class="MilkCum.Milk.Comps.HediffCompProperties_ResetSeverity">
+	  <li Class="BodyFluid.Lactation.HediffCompProperties_ResetSeverity">
 	  <resetsUponReaching>0.99</resetsUponReaching>
 	  <resetsTo>0.01</resetsTo>
 	  <resetIfBelow>false</resetIfBelow>
 	  </li>
-	  <li Class="MilkCum.Milk.Comps.HediffCompProperties_ItemSpawner">
+	  <li Class="BodyFluid.Lactation.HediffCompProperties_ItemSpawner">
         <DaysForItemSpawning>0.04</DaysForItemSpawning>
-		<thingToSpawn>MilkCum_GirlCum</thingToSpawn>
+		<thingToSpawn>BodyFluid_GirlCum</thingToSpawn>
 		<spawnCount>2</spawnCount>
 	  </li>
     </comps>

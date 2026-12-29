@@ -49,7 +49,7 @@
 	  <gender>Female</gender>
     </apparel>
     <comps>
-      <li Class="MilkCum.Milk.Comps.CompProperties_HediffApparel">
+      <li Class="BodyFluid.Gear.CompProperties_HediffApparel">
         <hediffDef>S16_ArmorIHed</hediffDef>
         <partsToAffect>
           <li>Torso</li>
@@ -59,7 +59,7 @@
     </comps>
 	<recipeMaker>
       <unfinishedThingDef>UnfinishedTechArmor</unfinishedThingDef>
-      <researchPrerequisite>MilkCum_Research_ActiveExosuits</researchPrerequisite>
+      <researchPrerequisite>BodyFluid_Research_ActiveExosuits</researchPrerequisite>
 	  <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
       <workSkill>Crafting</workSkill>
       <effectWorking>Tailor</effectWorking>
