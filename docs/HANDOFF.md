@@ -15,37 +15,38 @@
 
 ## 最近交接
 
-## [2026-12-28 15:50] Antigravity | Domain: UI 与 X-Ray / 核心配置 / 外部兼容 / 本地化 | Base: a86c8bec -> WIP（未提交）
-- **完成内容**（方案 1 落地：统一 Netter/Thieme 画风全身正面总览 + 6 大单器官独立详图 + 内腔精准流体弯月面 + NHT 一键切换原版）：
-  1. **补齐 3 套同画风核心母版并导出 `Assets/XRayV2/{FullBody,Organs,Head}/`**：新增 `FullBody_F/M/Futa.png`（像素对齐三态全身总览）、独立单器官 `Organ_{Bladder,UterusVagina,PenisProstate,Rectum,Stomach}.png` 与内腔精准 `*_Mask.png`（紧贴肌壁内缘，杜绝液位溢染肌层/卵巢/韧带/脂肪），并收紧 `Head_Side_Mask.png`。
-  2. **Nice Health Tab 一键切换原版 ⇄ 图谱**：`MilkCumSettings` 新增 `nhtUseAtlasOverview`（默认 `true`，仅当前键读写）；`NiceHealthTabDollOverlay` 右上角置顶「切回原版 / 切到图谱」钮，切回原版时放行 `SuppressNhtRjwPanel_Prefix` / `SuppressStrayAnusPart_Prefix` 完整兼容 NHT 及所有次模组；图谱模式下绘制全身总览与原版部位筛选点/乳井单器官热区。
-  3. **单器官独立详图管线**：`XRayV2Renderer` 新增 `GetFullBodyTexture` 与 `RenderSingleOrgan`（复用 `XRayV2CavityIndex` + `BlendCavity` 自底向上流体弯月面 + 三滤镜）；`Window_AnatomyXRay` / `AnatomyXRayCanvas` 扩展 `Bladder`/`UterusVagina`/`PenisProstate`/`Rectum`/`Stomach` 视图；EN/ZH Keyed 1:1 增补 8 键（共 1645 键）。
-  4. **流体 QA 与原型同步**：`opt1_fluid_fill_qa_sheet.png` 目视通过全部 6 器官 0%/50%/90% 液位与 3 态全身图；同步更新 `opt1_anatomy_prototype.html`。
-- **改动文件**：`Assets/XRayV2/{FullBody,Organs,Head}/*`、`Source/MilkCum/Core/MilkCumSettings.cs`、`Source/MilkCum/Compat/NiceHealthTabDollOverlay.cs`、`Source/MilkCum/UI/{XRayV2Renderer,Window_AnatomyXRay,AnatomyXRayCanvas}.cs`、`Languages/{English,ChineseSimplified}/Keyed/lang.xml`、`docs/HANDOFF.md`。
-- **验证证据**：见本轮 `Scripts\PrePushCheck.ps1` 输出与 `opt1_fluid_fill_qa_sheet.png`。
-- **遗留 / 交给下一棒**：可按需进一步为各单器官详图补齐独立叠层（导尿球囊/肛塞/双胞胎居中裁切/胃部乳液）。
-- **待实机验证**：NHT 右上角「切回原版 / 切到图谱」即时切换与重启保存、原版 NHT 次模组兼容性、全身总览各热点筛选与单器官独立详图弹出、各器官自底向上流体充盈效果。
+## [2026-12-29 21:44] Antigravity (Swarm) | Domain: 核心配置 / UI 与 X-Ray / 外部兼容与 XML / 纯计算 | Base: 1c4dd7cf -> WIP（未提交）
+- **完成内容**（X-Ray 2.0 正式拆分为独立模组 `TianTian.AnatomyXRay` + 乳井瘦身为纯反射软桥 + v5.0 统一分层总纲落地）：
+  1. **独立模组 `Mods/rjw-anatomy-xray`（`TianTian.AnatomyXRay`）创建并验收全绿**：完整迁入 `Assets/XRayV2/`（642 PNG）、`Defs/XRayOverlayDefs/`、`Defs/XRayToolAnimDefs/`（全部 XML 节点改为 `AnatomyXRay.Defs.*`，0 残留旧类标签）、28 个 `AnatomyXRay.*` 源码文件、8 套纯计算单测（220/220 通过）及独立 `Languages/{English,ChineseSimplified}/Keyed/AnatomyXRay.xml`（13 键 1:1）；零 `MilkCum.dll` 依赖，单一 Harmony ID `TianTian.AnatomyXRay`，提供跨 Mod 公共反射 API `AnatomyXRay.API.AnatomyXRayBridge`。
+  2. **乳井（`rjw-cummilk-main`）彻底清理冗余并接入软桥**：删除 `Assets/XRayV2/`、`Defs/XRayOverlayDefs/`、`Defs/XRayToolAnimDefs/`、27 个 X-Ray 源码/数学/测试文件、3 项 X-Ray 专属设置与 4 对迁出 Keyed 键；新增零硬引用反射软桥 `Source/MilkCum/Compat/AnatomyXRayCompat.cs`，重路由 10 处调用点（未安装独立模组时自动隐藏 X-Ray 按钮并静默降级）。
+  3. **v5.0 总纲与原型路径同步**：在 `rjw-anatomy-xray/docs/XRAYV2_MASTER_PLAN.md` 写入 v5.0 Sized Apparel 统一分层架构总规划与三阶段路线图，本仓 `docs/XRAYV2_MASTER_PLAN.md` 更新为迁移指引；更新 `build_embedded_prototype.py` 指向 `rjw-anatomy-xray/Assets/XRayV2` 并复验离线原型（196 内联 WebP，1.15 MB，0 `file:///` 外链）。
+- **改动文件**：
+  - `rjw-cummilk-main`：新增 `Source/MilkCum/Compat/AnatomyXRayCompat.cs`；删除 `Assets/XRayV2/`、`Defs/{XRayOverlayDefs,XRayToolAnimDefs}/` 与 27 个 X-Ray `.cs`；更新 `Source/MilkCum/{Core,Compat,UI,Milk}/*` 软桥调用、`Source/MilkCum.Tests/MilkCum.Tests.csproj`、`Languages/*/Keyed/lang.xml`、`docs/{XRAYV2_MASTER_PLAN,PROGRESS,HANDOFF,QA_CHECKLIST}.md`。
+  - `rjw-anatomy-xray`：新建全套独立模组骨架、`Assets/XRayV2/`、`Defs/`、`Source/AnatomyXRay{,.Tests}/`、`Languages/`、`Scripts/PrePushCheck.ps1`、`docs/{XRAYV2_MASTER_PLAN,HANDOFF,QA_CHECKLIST}.md`。
+- **验证证据**：
+  - `rjw-cummilk-main\Scripts\PrePushCheck.ps1` → **`PrePushCheck OK`**（0 警告 0 错误，**115/115** 单测通过，Keyed `1657` 键 1:1，XML OK，无幽灵目录，0 硬引用 `AnatomyXRay.dll`）。
+  - `rjw-anatomy-xray\Scripts\PrePushCheck.ps1` → **`PrePushCheck OK`**（0 警告 0 错误，**220/220** 单测通过，Keyed `13` 键 1:1，XML `8` 文件 OK，0 硬引用 `MilkCum.dll`）。
+- **遗留 / 交给下一棒**：双模组已完成硬边界拆分；后续 X-Ray v5.0 Phase 1–3 迭代请在 `Mods/rjw-anatomy-xray` 内独立推进，乳井侧仅在需要新增推送字段时扩展 `AnatomyXRayCompat.cs`。
+- **待实机验证**：乳井单装（不装 `TianTian.AnatomyXRay`）无红字且无空按钮；乳井 + `TianTian.AnatomyXRay` 同装时软桥数据推送与右键菜单联动正常（详单见两仓 `docs/QA_CHECKLIST.md`）。
 
-## [2026-12-28 12:52] Antigravity | Domain: UI 与 X-Ray / 纯计算 / 文档 | Base: a86c8bec -> WIP（未提交）
-- **完成内容**（免费 `Z-Anatomy + HuBMAP HRA` 3D 真剖面锁位与 Mask ＋ Netter/Thieme 2D 医学图谱精绘混合管线全量落地 `Assets/XRayV2/`）：
-  1. **补齐 5 个 HuBMAP HRA（CC-BY 4.0）补充器官 GLB**（隔离于 `C:\Users\21061\Downloads\XRayV2_Master\HRA_Organs\`）：`VH_M_Prostate.glb`、`VH_M_Pelvis.glb`、`VH_M_Urinary_Bladder.glb`、`SBU_M_Intestine_Large.glb`、`VH_F_Ligaments_Uterus_Ovaries.glb`。
-  2. **6 套核心 3D 真剖面底图 + 线性 RGB Mask + Netter/Thieme 2D 精绘全量批导**（均经 `read_file` 目视验收）：
-     - `Mammary/`：`Breast_Front`（双乳 `R/G` 对称腺体）、13 档罩杯/胸型（`CupB..L_Teardrop_L` + `CupD_Round/Perky/Heavy_L`，胸壁/肋骨 `u >= u_wall` 像素级锁定，`CupL` 左缘零裁切，`Mask` 前端 10px 弧度渐隐消除竖直截断）、`FlowS`、`Growth`、`anchors_nipple.json`。
-     - `Pelvis/`：15 档女性状态（形态学闭合 `G` 宫腔/阴道 Mask 增强流体与双胞胎裁切锚定）、10 档男性状态（Z-Anatomy 24 网格 + HRA 高精前列腺/直肠）、`Futa_Base` 双性剖面 + `*_Growth.png`。
-     - `Head/`：`Head_Side` + `Mask` + `Growth`。
-  3. **滤镜融合权重与模拟器同步**：`XRayV2OpticalMath.ApplyColorFilter` 调整为 `WarmPinkSoft` `0.18f`（保留 82% 医学图谱自然本色）、`ColdCyanMedical` / `DarkBioScan` `0.72f`；同步 `xrayv2_showcase.html` 并重新打包。
-- **改动文件**：`Assets/XRayV2/{Mammary,Pelvis,Head}/*`、`Source/MilkCum/Milk/Data/XRayV2OpticalMath.cs`、`docs/{HANDOFF,ART_BACKLOG}.md`（及临时验证脚本/验看图留存会话 `scratch/`）。
-- **验证证据**：`Scripts\PrePushCheck.ps1` → **`PrePushCheck OK`**（0 警告 0 错误，**179/179** 单测通过，Keyed EN/ZH 1637 键 1:1，XML OK）；生产总览 `prod_atlas_contact_sheet.png` 12 格全数目视通过。
-- **遗留 / 交给下一棒**：无代码/构建阻塞；`Textures/UI/XRay/` 下旧版 4 张缺失切面图（肛交/勃起射精/阴道充盈）如后续需要可按同一混合管线补制。
-- **待实机验证**：游戏内 `WarmPinkSoft`（医学图谱本色）/ `ColdCyanMedical` / `DarkBioScan` 三滤镜实时切换、乳房正面双乳⇄侧面剖面及 13 档罩杯/乳头锚点、`F_Womb3` 双胞胎裁切、`M_All3` 与 `Futa_Base` 三腔流体与 `Head_Side` 热区。
+## [2026-12-29 20:32] Antigravity (Swarm) | Domain: UI 与 X-Ray / 纯计算 / 外部兼容与 XML / 本地化 | Base: 1c4dd7cf -> WIP（未提交）
+- **完成内容**（X-Ray 2.0 v4.0 全里程碑 M0–M6 闭环完工 + `Wan2.2-TI2V-5B` + 5B NSFW LoRA 外观插入视频管线升级）：
+  1. **M2 外观插入 `Wan2.2-TI2V-5B` + 5B NSFW LoRA 真实视频重制（无 Blender 切线）**：下载并接入 3 款原生 5B LoRA（`DR34ML4Y_TI2V_5B_V1` / `missionary-pov-wan2.2_5b-v1.0-vfxai` / `wan2.2_5B_it2v_greek`）与可复用工作流 `tools/comfy_workflows/wan22_ti2v_5b_gguf.json`；生成真实有机插入视频并提取 12 帧单调半周期 + 外缘 24px 像素锁底替换 `Assets/XRayV2/Tools/Ext_Vaginal_Penis/Frame_00..11.png`（`DR34ML4Y`）与无手版 `Assets/XRayV2/Tools/Ext_Anal_Penis/Frame_00..11.png`（`wan2.2_5B_it2v_greek`，全部 `outer-24px maxDelta=0`）；保留纯 AI 深置微震动 `Ext_Vaginal_Vibrator` 与静态 `AnusExt_Plug_External`（验收图 `m24_ext_thrust_2x2_qa_cn.png`、`m24_wan22_raw_frames_qa_cn.png`）。
+  2. **M2 终版补齐、零穿模 `*_NoTintMask.png` 与 Option ③ 外显**：单阴茎 `PelvisFx_Penis_Pump.png`；7 套整块羽化硬件配对 `*_NoTintMask.png`（0% 穿模）+ 5 套暖乳白精液；新增 `BreastExt_MultiBreast.png`（严格躯干裁切零臂缝溢色）与 `BreastExt_Udder.png`；移除 `ExtAnalPlug`/`AnalPlug` 抽插 Def。
+  3. **M3 乳腺纯解剖 + 3 阶义乳 / M4 真扩容子宫与戏剧化膀胱居中导尿管 / M5 静态剖面与锁底内部动图**：全量落地 `Cutaway_Side_{NonLactating,Lactating,Engorged}`、`Mammary_{Prosthetic,Bionic,Archotech}_L`、`FX/Mastitis_Hotspot.png`、`Uterus_Stage_00..05`、0% 穿出实体胎儿（人类/双胎/6 物种）、`Bladder_{Normal,Full,Distended}` + 居中尿道轴心 `Catheter_Foley_{F,M}_{Back,Front}`、`Vagina/Rectum` 3 层剖面、静态 `Overlays/AnalPlug_Sphincter.png` 与 4 套内部工具 ROI 锁底 12 帧动图。
+  4. **M6.3 / M6.4 引擎双轨隔离与 12 帧全嵌入离线原型**：`ExteriorAnatomyMath.cs` + `AnatomyCutawayMath.cs`（**335/335** 单测通过）；`XRayV2Renderer` 落地 `RenderSingleOrganCutaway`、`*_NoTintMask.png`、`HasMultiBreast`/`HasUdderBreast` 与双乳特写裁剪 `RenderBilateralChestCloseup`；`NiceHealthTabDollOverlay` 外视图隐藏胃/膀胱及原版内脏点；`opt1_anatomy_prototype.html` 升级为 **1.15 MB / 196 张 Base64 WebP**（含 `Ext_Vaginal_Penis` & `Ext_Anal_Penis` 完整 12 帧 Ping-Pong 播放，0 `file:///` 图片外链）。
+- **改动文件**：`Assets/XRayV2/{FullBody,Exterior,Mammary,Organs,Overlays,Catheter,Linked,FX,Head,Tools}/*`、`tools/comfy_workflows/wan22_ti2v_5b_gguf.json`、`Defs/XRayToolAnimDefs/{XRayToolAnims_Core,XRayToolAnims_Exterior,XRayToolAnims_Internal}.xml`、`Source/MilkCum/Milk/Data/{ExteriorAnatomyMath,AnatomyCutawayMath}.cs`、`Source/MilkCum.Tests/{MilkCum.Tests.csproj,ExteriorAnatomyMathTests,AnatomyCutawayMathTests}.cs`、`Source/MilkCum/Milk/Defs/XRayToolAnimDef.cs`、`Source/MilkCum/UI/{XRayToolAnimRegistry,XRayV2Renderer,Window_AnatomyXRay,AnatomyXRayCanvas}.cs`、`Source/MilkCum/Compat/NiceHealthTabDollOverlay.cs`、`Languages/{ChineseSimplified,English}/Keyed/lang.xml`、`docs/{XRAYV2_MASTER_PLAN,PROGRESS,HANDOFF,QA_CHECKLIST}.md`。
+- **验证证据**：`Scripts\PrePushCheck.ps1` → **`PrePushCheck OK`**（0 警告 0 错误，**335/335** 单测通过，Keyed EN/ZH `1661` 键 1:1，全量 XML OK，无 `Versions/Assemblies/` 幽灵目录）；确认 **0** 残留 ComfyUI 后台 python 进程；`opt1_anatomy_prototype.html` 静态校验通过（196 内联 WebP，0 `file:///` 图片外链）。
+- **遗留 / 交给下一棒**：X-Ray 2.0 M0–M6 与 `Wan2.2-TI2V-5B` 外观插入视频升级已全部验收闭环，下一步可进游戏执行 `docs/QA_CHECKLIST.md` 4.8–4.16 实机目视验收并按需提交 Git，或推进独立后置轨 M7（`docs/ART_BACKLOG.md` 16.7–16.19）。
+- **待实机验证**：已同步登记至 `docs/QA_CHECKLIST.md`（4.11–4.16）。
 
-## [2026-12-28 08:38] Antigravity | Domain: UI 与 X-Ray / 纯计算 / XML / 工具 | Base: a86c8bec -> WIP（未提交）
-- **完成内容**（接入官方 NIH/HuBMAP HRA 真实女性 3D 解剖模型 + 根治双胞胎裁空 Bug + 模拟器升级与合成目视验收）：
-  1. **下载并装配 HuBMAP HRA CC-BY 4.0 女性高精度 3D 模型**（隔离于模组外 `C:\Users\21061\Downloads\XRayV2_Master\HRA_Organs\`，10 个 `.glb` 共 `40.55 MB`）：用真实 sculpted `VH_F_mammary_gland_L/R`（每侧 443k 顶点，含脂肪包壳、151k 顶点腺叶、69k 顶点输乳管、23k 顶点输乳窦、Cooper 韧带、乳头/乳晕）、`VH_F_uterus`（11 子网格）、卵巢、输卵管、女性膀胱、直肠/乙状结肠全面替换原脚本拼装的球/柱占位几何体；并挂接 `3×3×3` `Lattice_Breast_L` 晶格变形（支持 `Cup_B..L` 与 `Shape_Round/Perky/Heavy`，`render_xrayv2.py` 原生支持 `LATTICE` Shape Key 与变形后 `VH_F_nipple_L` 顶点锚点导出）。
-  2. **重渲全套 HRA 核心资产与动态 Mask（`Assets/XRayV2/`）**：`Mammary/{Breast_Front,CupB..L_Teardrop_L,CupD_Round/Perky/Heavy_L}`（含精准 R/G/B Mask、`FlowS`、`Growth` 及 13 组 `anchors_nipple.json`）、`Pelvis/Futa_Base*`（隐藏 `Hip bone`/`Femur`，三腔 R/G/B 零穿模）、`Head/Head_Side*`、`Tools/{BreastPump_L,Anal_Plug,Uterine_Probe}` 12 帧 Ping-Pong + 动态 Mask、`Overlays/{IUD,Oral_Gag,Insect_Egg_00..05}`；保留原有 25 档精美 2D `Pelvis/F_*`/`M_*` 未覆盖。
-  3. **根治「扩展骨盆档位下双胞胎被裁空」Bug + 重制高清双胞胎贴片**：`XRayOverlayDef` 新增 `anchorToClipMask`（默认 `true`），`XRayOverlayMatchMath` 新增 `ComputeClipAnchoredPlacement`，`XRayOverlayRegistry` 在 `clipToChamberMask` 生效时按当前帧腔室 Mask 包围盒自动居中并自适应缩放，补齐 2 个单测；`XRayOverlays_V2Assets.xml` 显式配置；从仓库原有高质量 `Textures/UI/XRay/Fetus/Fetus_Twins_Mid.png` 提取中性灰阶 Straight-Alpha `Assets/XRayV2/Overlays/Fetus_Twins.png`（512×512）。
-  4. **更新交互模拟器并完成 4 场景合成图目视验收**：更新 `xrayv2_showcase.html`（`computeClipAnchoredPlacement` + 预设 3 优化 + 重新打包 77 张贴图/Mask + 13 锚点，2.43 MB，`node --check` 通过），并以 `qa_render_presets.py` 导出并逐张目视确认 4 张合成效果图（双乳总览、吸奶器、三腔导尿管夹心+居中双胞胎、Futa 活体乳胶）。
-- **改动文件**：`Source/MilkCum/Milk/Defs/XRayOverlayDef.cs`、`Source/MilkCum/Milk/Data/XRayOverlayMatchMath.cs`、`Source/MilkCum/UI/XRayOverlayRegistry.cs`、`Source/MilkCum.Tests/XRayOverlayMatchMathTests.cs`、`Defs/XRayOverlayDefs/XRayOverlays_V2Assets.xml`、`tools/blender_xrayv2/{schema.py,render_xrayv2.py,init_human_master.py,README.md}`、`Assets/XRayV2/{Mammary,Pelvis/Futa_Base*,Head,Tools,Overlays}/*`、`docs/HANDOFF.md`。
-- **验证证据**：`Scripts\PrePushCheck.ps1` → **`PrePushCheck OK`**（`dotnet build` 0 警告 0 错误，`dotnet test` **179/179** 通过，Keyed EN/ZH 1637 键 1:1，XML 通过，无 `Versions/Assemblies/` 幽灵）。
-- **遗留 / 交给下一棒**：`CupL` 乳头锚点轻贴左缘（`x=0.0`，`B..K` 均完全在画幅内）；如需进一步精修 `Pelvis/Futa_Base` 视觉连贯度（如阴道-宫颈口衔接与男体海绵体截面）可继续在 `Human_Master.blend` 微调重渲。
-- **待实机验证**：游戏内 `F_Womb3`/`F_All3` 下双胞胎居中裁切显示、HRA 双乳总览⇄侧面剖面、吸奶器 12 帧 Ping-Pong、`Futa_Base` 三腔流体与活体乳胶蔓延。
+## [2026-12-29 01:40] Antigravity | Domain: UI 与 X-Ray / 外部兼容 / 纯计算单测 | Base: a86c8bec -> WIP（未提交）
+- **完成内容**（M2.1/M2.2/M2.5 全性别多体型外视图 + Belly 2.1 全量 48 张 + M2.3 乳房外观分层试产 16 张 + 独立代码审计 7 项修复）：
+  1. **全性别 × 多体型外视图（12 张）入库 `Assets/XRayV2/FullBody/`**：`FullBody_Exterior_{F,M,Futa}.png` 与 `FullBody_Exterior_{F,M,Futa}_{Thin,Fat,Hulk}.png`，垂直头/胸/肚脐/盆腔/脚底与内视图 1:1 锁定。
+  2. **累加肚子 2.1 全量 48 张替换入库 `Assets/XRayV2/FullBody/`**：依据用户 5 处批注完成 8 套底图逐像素标尺校准，重心下移至下腹梨形区并硬锁 `y_top`（防胸/胸肌穿模）与 `y_bottom`（防生殖器穿模），加臂间安全夹紧杜绝虚影翼。
+  3. **M2.3 真实外观乳房分层试产（16 张零破坏入库 `Assets/XRayV2/Exterior/Breasts/`）**：`BreastExt_Cup{B,D,F,H,L}.png`、`AreolaExt_Areola00..04.png`、`NippleExt_{Standard,Protruding,Hypertrophic,Flat,Inverted,Missing_Scar}.png`（精修 `Areola03/04` 与 `Missing_Scar`）。
+  4. **独立只读代码审计与 7 项实锤修复**：`XRayV2Renderer`（`GetFullBodyTexture` 零每帧磁盘 I/O、外视图/肚层值元组缓存、`GetLosslessAssetTexture` 异常防 `Texture2D` 泄漏、`ToolAnimAssetPack.GrowthTried`）、`AnatomyXRayCanvas`（跨档 Futa `_pelvisPreferMale` 残留与 `showMale` 互斥）、`Window_AnatomyXRay`（仅 `Mammary` 设置侧乳）、`NiceHealthTabDollOverlay`（缓存 `Cumpilation_Cumstuffed`、`RaceProps?.` 防空、悬停延迟翻译）、`BellyDistensionMathTests` 扩充至 **253/253** 单测通过。
+- **改动文件**：`Assets/XRayV2/FullBody/{FullBody_Exterior_*,Belly_*}.png`、`Assets/XRayV2/Exterior/Breasts/*.png`、`Source/MilkCum/UI/{XRayV2Renderer,AnatomyXRayCanvas,Window_AnatomyXRay}.cs`、`Source/MilkCum/Compat/NiceHealthTabDollOverlay.cs`、`Source/MilkCum.Tests/BellyDistensionMathTests.cs`、`docs/{XRAYV2_MASTER_PLAN,HANDOFF,QA_CHECKLIST}.md`。
+- **验证证据**：`Scripts\PrePushCheck.ps1` → **`PrePushCheck OK`**（0 警告 0 错误，**253/253** 单测通过，Keyed EN/ZH `1647` 键 1:1，XML OK）；已关闭本地 ComfyUI。
+- **遗留 / 交给下一棒**：待用户晨间审阅 `m26_belly_v21_all8_qa_cn.png` 与 `m23_breast_exterior_qa_cn.png`（确认是否放大 `CupL` 并扩展 `CupC/E/G/I/J/K` 及接 C# 外观乳房叠层）。
+- **待实机验证**：NHT 外视图 12 张多体型切换、Belly 2.1 动态 0..6 级叠加与徽标提示、双性 Futa 切换存档后宫腔/孕期叠层正常显示。

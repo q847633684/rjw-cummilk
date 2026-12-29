@@ -203,4 +203,4 @@ Gonadz 用 `IsActive("vegapnk.cumpilation")` 再反射 `CumflationUtility`。它
 - **保留对方 309 张纸娃娃手绘 PNG**：乳井零 C# 纸娃娃简笔画，也不在 NHT 内脏视图画奶量/腔室液位条（仅叠加溢乳垫/便携泵/湿痕真 PNG 与缺失/乳腺炎/锁闭坏状态微标）。
 - **接管右侧面板槽位**：屏蔽 `NHTRJWGenitalia.PanelRenderer`（`DrawMainDollPrefix` / `DrawOverlayPostfix`）、`AnusWindow.Prepare` 及 `NHTRJW_Anus_*`/`NHTRJW_OuterAnus_*` 游离贴图；改放乳井 **正向双乳** + **骨盆三腔室（含顶部 Menstruation 经期进度条）** 两个直开全窗按钮（左键直开全窗、右键快捷操控），移除左上冗余「操控▾」按钮。
 - **X-Ray 全窗深度联动**：左右双乳/骨盆主图/侧栏/底栏均支持右键直达权限与设备菜单；深度读取 `RJW Menstruation` 周期条、排卵、受精信息、活精、供体列表、妊娠物种/父母及 `清洗` / `月经窗` 入口；人类孕期直接回归 `W1–W3 / M1–M10` 真医学切面 PNG。
-- **乳腺 X-Ray 2.0**：支持 `Assets/XRayV2/Mammary/Cup{B..L}_{L,R}.png` 与 `*_Mask.png`（缺省自动由 10 档乳腺镂空 PNG 转为光学腺体管线）。
+- **独立 X-Ray 2.0 软桥**：通过 `Compat/AnatomyXRayCompat.cs` 无硬引用反射对接 `TianTian.AnatomyXRay`（`AnatomyXRay.API.AnatomyXRayBridge`）；未安装时静默降级为 no-op。

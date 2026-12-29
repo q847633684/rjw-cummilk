@@ -1,9 +1,9 @@
 ---
 name: localization-and-art
-description: Maintain rjw-cummilk Keyed/DefInjected localization files, textures, SAR body-part overlays, XRayV2 assets, and Python art/audit scripts in tools/. Use when editing Languages/, Textures/, Assets/XRayV2/, or tools/*.py.
+description: Maintain rjw-cummilk Keyed/DefInjected localization files, textures, SAR body-part overlays, and Python art/audit scripts in tools/. Use when editing Languages/, Textures/, or tools/*.py.
 ---
 
-# 本地化、贴图与 XRayV2 资源规范（rjw-cummilk）
+# 本地化、贴图与 SAR 资源规范（rjw-cummilk）
 
 > 注意：按团队共享禁区，**不做翻译润色/翻译审阅任务**；本 Skill 仅用于代码联动时的键名对齐、XML 结构合规与资源路径维护。
 
@@ -34,8 +34,7 @@ description: Maintain rjw-cummilk Keyed/DefInjected localization files, textures
   - 维护 BM（`PortableBreastPump`）、PM（`PortableCumPump`）、VM（`PortableVaginaPump`）。
   - BM 必须加 `SizedApparel_IgnorBreastSize`；PM/VM 加 `SizedApparel_ShowPrivateCrotch`。
   - 无 SAR 时三泵按各自根目录与尺寸档回退（BM `_0..6`，PM/VM `_0..5`）。
-- **X-Ray 2.0 资产（`Assets/XRayV2/`）**：
-  - 由 `Source/MilkCum/UI/XRayV2Renderer.cs` 按需直读无损 RGBA32 PNG，**不**放入 `Textures/`（避免启动显存暴涨与 DXT 压缩色带）。
+- **X-Ray 2.0 资产与管线**：已独立拆出至 `../rjw-anatomy-xray`（见 `docs/XRAYV2_MASTER_PLAN.md` 与 `docs/xray-art-pipeline.md`），本仓仅保留乳井本体贴图与 SAR 穿戴层。
 - **原始素材**：未入包的源图/视频/GIF 暂存在 `协同工作/{RawXRay,xray,图库}/`（含 `图库/纳米衣贴图/说明.md`），勿放入运行时 `Textures/`。
 - **挂起贴图清单**：详见 `docs/ART_BACKLOG.md`。
 

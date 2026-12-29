@@ -27,6 +27,7 @@ description: Validate and edit RimWorld Mod XML files (Defs, Patches, Mods, Inte
 - `<layers>` 管深浅：仅贴身/插入层（`BeltsOnSkinBondage`、`Bondage`、S16 对应层、`AnalInsertableBondage`、`VaginalInsertableBondage`、`MilkCum_UrethralInsertable`）参与内置设备/开口机制。
 - `<bodyPartGroups>` 管穿戴互斥覆盖，内部零件（前列腺/子宫/膀胱等）不单建覆盖组；声明了 `openings` 的部位以开口门禁为准。
 - 新增 `PatchOperation*` 前核对目标 `defName` 是否真实存在，防止静默空跑的死 XPath。
+- **严禁混用 `<layers>` 与 `<thingCategories>`**：`<layers>` 只填 `ApparelLayerDef`（如 `BeltsOnSkinBondage`），`<thingCategories>` 只填 `ThingCategoryDef`（如 `S16_Underwear`）；误将层级名写入 `<thingCategories>` 会直接触发游戏启动交叉引用红字。
 
 ## 4. `LoadFolders.xml` 与 `About.xml` 对齐
 

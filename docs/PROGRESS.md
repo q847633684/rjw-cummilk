@@ -1,11 +1,16 @@
 # 乳井（rjw-cummilk）总进度与状态（PROGRESS）
 
-> HEAD: `main`（已提交） | 更新时间: 2026-12-28 04:50 (北京时间)
+> HEAD: `1c4dd7cf`（WIP 未提交） | 更新时间: 2026-12-29 21:44 (北京时间)
 > 本文件是唯一活跃进度与状态真源。历史记录见 `docs/archive/`，多 AI 交接见 `docs/HANDOFF.md`，实机人工验收见 `docs/QA_CHECKLIST.md`，挂起贴图见 `docs/ART_BACKLOG.md`。
 
-## 1. 近期落地（已入库）
+## 1. 近期落地（已入库 / WIP 待提交）
 
-- **X-Ray 2.0 Blender 5.3.1 3D 管线与阶段 1–4 全链路升级**：
+- **X-Ray 2.0 独立模组拆分（v5.0）— 拆出至 `Mods/rjw-anatomy-xray`（`TianTian.AnatomyXRay`），乳井瘦身为纯反射软桥**：
+  - 全量迁移 `Assets/XRayV2/`（642 PNG）、`Defs/XRayOverlayDefs/`、`Defs/XRayToolAnimDefs/`、27 个 X-Ray 源码/纯计算/测试文件与 3 项 X-Ray 专属设置至独立模组 `TianTian.AnatomyXRay`（零强依赖 `MilkCum.dll`，单 Harmony ID `TianTian.AnatomyXRay`，`PrePushCheck OK` / `220/220` 单测通过）。
+  - 乳井侧删除全部冗余 X-Ray 资产与代码，仅新增无硬引用反射软桥 `Source/MilkCum/Compat/AnatomyXRayCompat.cs`（对接 `AnatomyXRay.API.AnatomyXRayBridge`，推送实时泌乳/腔室/乳腺炎/导尿管/穿戴状态与右键菜单回调；未装独立模组时静默降级）。
+  - X-Ray 主总纲、工具脚本（`blender_xrayv2/`、`comfy_workflows/`、`comfy_xray_runner.py`、`xray_layer_extractor.py`）与管线规范 `xray-art-pipeline.md` 已全量迁出至 `../rjw-anatomy-xray/`，本仓重定向桩与 96 张未引用旧 `Textures/UI/XRay/` PNG 已清理。
+  - 双模组总单测 100% 保留：`MilkCum.Tests` **115/115** + `AnatomyXRay.Tests` **220/220** = **335/335**，双仓 `PrePushCheck.ps1` 全绿。
+- **X-Ray 2.0 历史落地（已完整迁移至 `TianTian.AnatomyXRay`）**：
   - `tools/blender_xrayv2/{schema,init_human_master,render_xrayv2}.py`、`manifest_default.json`、`README.md`（源工程 `Human_Master.blend` 隔离存放于模组包外）
   - `Assets/XRayV2/`（283 张无损 PNG、80 张 1/2 分辨率 Raw Mask、13 组 `Anchor_Nipple` 锚点，38.51 MB）
   - 数据驱动 `XRayToolAnimDef` / `XRayToolAnimRegistry` / `XRayToolAnimMatchMath` 与 `XRayOverlayDef` 扩展（`minMultiCount`/`maxMultiCount`、`clipToChamberMask`、`frameCount`/`fps`、`buildingDefNames`）
@@ -33,15 +38,6 @@
 ### 真 bug
 
 无（0 项；静态核验，未经游戏内验证）。
-
-### 月经系统深度联动（X-Ray 动图与数据全对齐，0 软桥复用）
-
-- [x] **排卵 / 受精 3 帧动画 / 分裂 / 着床序列帧播放器与卵巢 3 态切换**（`AnatomyXRayTextures` + `AnatomyXRayCanvas.DrawMenstruationCycleOverlays`，V2 与 Cutout 双路径生效）。
-- [x] **人类孕期动态增强与多胎视觉**：临产入盆（≥95% → `Fetus_Labor_Engaged`）、双胎早中晚（`Fetus_Twins_Early/Mid/Late`）。
-- [x] **经期出血叠加层与虫卵寄生 4 档渐进渲染**（`Womb_Bleeding_Overlay`、`Insect_Egged_00..03`）。
-- [x] **非人胚胎自有医学图谱匹配**：`Fetus_Canine/Feline/Bovine/Insect/Mechanoid/Slime`（零外部贴图复用）。
-- [x] **侧栏补齐生育历史统计**（`MilkCum.XRayBirthHistory` 读取 `xxx.CountOfBirthHuman/Animal/Egg`）。
-- [x] **仿生乳腺切面自动切换**（`XRay_Mammary_Bionic_Cutout_{L,R}`）。
 
 ### 风格问题 / 值得改进
 
@@ -83,12 +79,11 @@
 - `Patches/` 注入的 `RecipeDef`（如 `MilkCum_BottleHumanMilkToVanillaMilk`）不算 `MilkCumDefOf` 缺失
 - `Languages/English/DefInjected/` 现存 21 个乳胶系 XML（保持现状，不盲目删除或扩写）
 
-## 5. 仓库基线指标（2026-12-27 实测）
+## 5. 仓库基线指标（2026-12-29 拆分后实测）
 
-- 源码：`635` `.cs`（`MilkCum` 612 + `MilkCum.Tests` 20 + `PipeSystem` 2 + `OnaholeIntegration` 1），解决方案 `Source/MilkCum.sln` 共 4 工程
-- 本地化主包 Keyed：`5` 文件，`EN=1586 / ZH=1586`（1:1 零差异）
+- 本地化主包 Keyed：`5` 文件，`EN=1657 / ZH=1657`（1:1 零差异；X-Ray 专属键已迁至 `TianTian.AnatomyXRay`）
 - 身体架构：`6` 通用真实 `BodyPartDef` + `22` XML `AnatomyNodeDef`
-- 外部兼容：`11` `Mods/*` + `11` `Integrations/*`
+- 外部兼容：`11` `Mods/*` + `11` `Integrations/*` + `Compat/AnatomyXRayCompat.cs`（独立模组无硬引用软桥）
 - 目标环境：RimWorld `1.7`（`net10.0`），日常编译沿用 RJW `1.6` 程序集回退
-- 最新验证：`PrePushCheck.ps1` **全部通过**（`dotnet build` 4 工程 0 警告 0 错误、`dotnet test` 144/144 通过、Keyed 1586 键 1:1、XML 0 错误、无 `Versions/Assemblies/` 幽灵目录）
-- 已知待跟进：`Versions/1.7/Assemblies/` 下含 `MilkCum.dll`、`MilkCum_PipeSystem.dll`、`MilkCum_Onahole.dll`
+- 最新验证：`PrePushCheck.ps1` **全部通过**（`dotnet build` 4 工程 0 警告 0 错误、`dotnet test` **115/115** 通过，独立仓 `AnatomyXRay.Tests` **220/220** 通过、Keyed **1657** 键 1:1、XML 0 错误、无 `Versions/Assemblies/` 幽灵目录）
+- 已知待跟进：`Versions/1.7/Assemblies/` 下含 `MilkCum.dll`、`MilkCum_PipeSystem.dll`、`MilkCum_Onahole.dll`；独立 X-Ray 实机清单已同步建档至 `../rjw-anatomy-xray/docs/QA_CHECKLIST.md`

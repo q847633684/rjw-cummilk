@@ -47,4 +47,14 @@ description: Run code reviews, pre-push verification, task breakdown, and multi-
 ## 4. 并行开发 Domain 边界
 
 同一时刻一个 Domain 只允许一个 AI 修改（详单见 `AGENTS.md` §4）：
-`核心配置` / `纯计算` / `部位与权限` / `业务玩法` / `UI 与 X-Ray` / `外部兼容与 XML` / `本地化与工具`。
+`核心配置` / `纯计算` / `部位与权限` / `业务玩法` / `UI 与软桥` / `外部兼容与 XML` / `本地化与工具`。
+
+## 5. RimWorld MCP 与 `Player.log` 全量体检规范
+
+- **双 MCP 分工**：`rimworld-modder` 负责多 Mod 索引、XPath 冲突、本地化覆盖度与引用排查（调懒加载工具前先读 `C:\Users\21061\.gemini\antigravity\mcp\rimworld-modder\<tool>.json`）；`rimsage` 负责查原版源码与 Def 精确签名。
+- **实机日志优先与时间戳核验**：体检必查 `C:\Users\21061\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Player.log`，且须比对 `Player.log` 与 `ModsConfig.xml` 的修改时间，排除已由新排序解决的旧报错；`ModsConfig.xml` 的 `<knownExpansions>` 不属于 `<activeMods>` 重复项，严禁误删。
+- **`rimworld-modder` 已知静态误报（禁止盲目“修复”）**：
+  - `lint_xml` 对 `Abstract="True"` 父 Def 报缺 `<defName>`、对 `<shadowData><volume>(x,y,z)</volume></shadowData>` 报类型错；
+  - `find_broken_references` 将 `exclusionTags` / `tradeTags` / `displayCategory` 自由标签及外部 RJW `SexFluidDef` 报为断链；
+  - `find_unused_assets` 将 C# 动态拼接路径贴图（SAR 罩杯、LatexBed 状态图）报为未使用。
+- **PowerShell 5.1 内联 Python 脚本规范**：跑多行或含引号/`<`/`>` 的审计脚本时，禁止用 `python -c "..."`（PS 5.1 会吞引号/重定向），一律改用单引号 here-string：`@' ... '@ | python -`。

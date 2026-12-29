@@ -35,9 +35,9 @@ public static class Patch_JobDriver_Sex_Animate_BodyFluidRemind
         TryRemind(pawn);
         if (partner != null)
             TryRemind(partner);
-        MilkCum.UI.SexXRayStateTracker.RecordStroke(pawn, partner);
+        MilkCum.Compat.AnatomyXRayCompat.RecordSexStroke(pawn, partner);
         if (partner != null)
-            MilkCum.UI.SexXRayStateTracker.RecordStroke(partner, pawn);
+            MilkCum.Compat.AnatomyXRayCompat.RecordSexStroke(partner, pawn);
     }
 
     static void TryRemind(Pawn p)

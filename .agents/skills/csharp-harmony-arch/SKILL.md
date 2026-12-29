@@ -58,6 +58,12 @@ description: Apply rjw-cummilk (MilkCum / 乳井) C# and Harmony architecture co
 3. **切档清缓存**：新增任何按 `thingIDNumber` / `loadID` / `Pawn` 的静态瞬态字典时，必须在 `StartedNewGame` / `LoadedGame` 清理入口复位，禁止保存长期 `Pawn` 硬引用防内存泄漏。
 4. **隐藏原生贴纸防死锁**：在 `Hediff.get_Visible` Postfix 隐藏原生 `Breasts`/`Penis`/`Vagina`/`Anus` 时，`BreastSideSync` / `GenitalStateSync` 必须带线程重入守卫跳过自身 Postfix。
 5. **权限三模块**：身体交互一律走 `BodyPortResolver` → `AccessPolicy` → `AccessExecutor`（`[Flags] UnifiedBodyPort`），禁在业务/UI/建筑中再写私有锁或开口判定。
+6. **UI / 跨 Mod 交互约定（先定案再编码，防重复造轮子）**：
+   - 改动 NHT / X-Ray / 右键菜单布局或跨 Mod 替换策略前，须先输出方案或原型预览，**等用户拍板后再改代码**。
+   - 既定交互分工：**地图右键**（`FloatMenuOptionProvider_NanoControl`）仅放折叠锁具管理（含自持钥匙自解锁，白名单留在 RJW 菜单）；**X-Ray 右键**（`NiceHealthTabQuickMenu`，`fromXRay: true`）走折叠子菜单，已锁仅提示持钥者解锁、未锁直控；**NHT 纸娃娃**不重复绘制液体进度条（仅保留异常状态提示）。
+   - **未成年门控**统一复用本 Mod 全局门控，禁止在 UI / Compat 中各自写私有年龄判断。
+6. **Harmony 迭代器 Postfix 透传**：补丁目标返回 `IEnumerable<T>`（如 `GenRecipe.MakeRecipeProducts`）时，Postfix 必须写成透传迭代器 `static IEnumerable<T> Postfix(IEnumerable<T> __result, ...)` 并逐项 `yield return`，严禁在 `static void` Postfix 中消费 `__result` 导致重复执行。
+7. **核实 Harmony 目标参数名与原版属性前置守卫**：编写原版或 `Compat/` 外部软桥补丁前，须通过 `rimsage:read_csharp_symbol` 或目标程序集核对精确参数名与类型（例如原版 `CompArt.JustCreatedBy(Pawn pawn)` 参数名为 `pawn` 而非 `creator`、`RJW_Genes` 的 `TransferFertilin(SexProps props, ...)` 接收 `SexProps`）；读取 `CompArt.Title` 等带内部断言的原版属性前须先校验 `__instance.Active && __instance.CanShowArt`。
 
 ## 5. 编辑后验证
 

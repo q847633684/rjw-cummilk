@@ -34,7 +34,6 @@ public static class NiceHealthTabCompat
             {
                 TryIgnoreBenignHediffs();
                 TryInstallDefaultHumanIndexGuard(harmony);
-                NiceHealthTabDollOverlay.TryInstall(harmony);
             }
             var healthUtil = typeof(HealthCardUtility);
             _drawHealthCard = AccessTools.Method(healthUtil, "DrawPawnHealthCard",
@@ -287,16 +286,16 @@ public static class NiceHealthTabCompat
             if (Widgets.ButtonText(new Rect(curX, y, ctrlW, btnH), ctrlLbl))
                 NiceHealthTabQuickMenu.OpenOverview(pawn);
 
-            curX -= gap;
-            string xrayLbl = "MilkCum.NhtOpenXRayBtn".Translate();
-            float xrayW = Mathf.Max(54f, Text.CalcSize(xrayLbl).x + 10f);
-            curX -= xrayW;
-            if (Widgets.ButtonText(new Rect(curX, y, xrayW, btnH), xrayLbl))
+            if (AnatomyXRayCompat.IsActive)
             {
-                AnatomyXRayTab tab = pawn.IsLactating()
-                    ? AnatomyXRayTab.Mammary
-                    : AnatomyXRayTab.Pelvic;
-                Window_AnatomyXRay.Open(pawn, tab);
+                curX -= gap;
+                string xrayLbl = "MilkCum.NhtOpenXRayBtn".Translate();
+                float xrayW = Mathf.Max(54f, Text.CalcSize(xrayLbl).x + 10f);
+                curX -= xrayW;
+                if (Widgets.ButtonText(new Rect(curX, y, xrayW, btnH), xrayLbl))
+                {
+                    AnatomyXRayCompat.TryOpenWindow(pawn, pawn.IsLactating() ? "Mammary" : "Pelvic");
+                }
             }
 
             curX -= gap;
@@ -310,8 +309,6 @@ public static class NiceHealthTabCompat
                     : FluidAccessPartFocus.All;
                 Window_ProducerRestrictions.OpenFocused(pawn, focus);
             }
-
-            NiceHealthTabDollOverlay.DrawTaijiMedallionIfRelevant(new Rect(curX - 30f, y - 3f, 26f, 26f), pawn);
         }
         finally
         {

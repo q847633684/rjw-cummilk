@@ -618,19 +618,15 @@ public class Building_LivingLatexTube : Building_LatexOccupantPod, IProducerFlui
                 var ctrl = LatexAssimilationSystem.GetController(occ);
                 if (ctrl != null && ctrl.regrowthProgress > 0.001f)
                 {
-                    AnatomyXRayTextures.EnsureInitialized();
-                    if (AnatomyXRayTextures.SoftGlow != null)
-                    {
-                        float pulse = 0.22f + 0.16f * Mathf.Sin(Time.realtimeSinceStartup * 3.2f);
-                        Color rgCol = new(0.45f, 0.96f, 0.78f, pulse);
-                        MilkCumMapVisualHelper.DrawBillboardPublic(
-                            AnatomyXRayTextures.SoftGlow,
-                            drawLoc + new Vector3(0f, 0f, 0.06f),
-                            new Vector2(1.4f, 1.4f),
-                            0f,
-                            rgCol,
-                            baseY + 0.16f);
-                    }
+                    float pulse = 0.22f + 0.16f * Mathf.Sin(Time.realtimeSinceStartup * 3.2f);
+                    Color rgCol = new(0.45f, 0.96f, 0.78f, pulse);
+                    MilkCumMapVisualHelper.DrawBillboardPublic(
+                        BaseContent.WhiteTex,
+                        drawLoc + new Vector3(0f, 0f, 0.06f),
+                        new Vector2(1.4f, 1.4f),
+                        0f,
+                        rgCol,
+                        baseY + 0.16f);
                 }
             }
         }

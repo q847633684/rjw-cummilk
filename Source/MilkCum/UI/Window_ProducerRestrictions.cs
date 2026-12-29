@@ -109,7 +109,7 @@ public partial class Window_ProducerRestrictions : Window
             if (windows[i] is Window_ProducerRestrictions w && w.producer == pawn)
                 w.snapDirty = true;
         }
-        Window_AnatomyXRay.NotifyStateChanged(pawn);
+        MilkCum.Compat.AnatomyXRayCompat.NotifyStateChanged(pawn);
     }
 
     void InvalidateRows()

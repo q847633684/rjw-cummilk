@@ -28,10 +28,6 @@ public static class MilkCumBootstrap
         EventHelper.OnPostLoadLong += Init;
         EventHelper.OnPostNewGame += AciSessionReset.Reset;
         EventHelper.OnPostLoadGame += AciSessionReset.Reset;
-        EventHelper.OnPostNewGame += XRayV2Renderer.ClearTransientCaches;
-        EventHelper.OnPostLoadGame += XRayV2Renderer.ClearTransientCaches;
-        EventHelper.OnPostNewGame += AnatomyXRayCanvas.ClearTransientCaches;
-        EventHelper.OnPostLoadGame += AnatomyXRayCanvas.ClearTransientCaches;
 
         using (StartupProfiler.Scope(nameof(PatchBootstrap)))
             PatchBootstrap.ApplyAll(MilkCumMod.Harmony);

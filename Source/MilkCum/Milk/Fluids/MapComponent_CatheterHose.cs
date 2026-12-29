@@ -82,8 +82,7 @@ public class MapComponent_CatheterHose : MapComponent
 
             if (isRetreating)
             {
-                AnatomyXRayTextures.EnsureInitialized();
-                Texture2D glow = AnatomyXRayTextures.SoftGlow;
+                Texture2D glow = BaseContent.WhiteTex;
                 if (glow != null)
                 {
                     Vector3 control = 0.5f * (pa + pb) + new Vector3(0f, 0f, -sag);

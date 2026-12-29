@@ -36,7 +36,6 @@
 | `Mods/` | 外部 Mod / DLC 纯 XML 兼容层 | 由 `LoadFolders.xml` 按 `IfModActive` 加载 |
 | `Integrations/` | 自带可插拔大模块（XML + 贴图） | 11 个模块（`RJW`/`S16`/`KCD`/`RjwExBondage` 等） |
 | `Languages/` | `English` & `ChineseSimplified` 本地化 | 主包 5 Keyed EN/ZH 必须 1:1 对齐 |
-| `Assets/` | 运行时按需直读无损资产（如 `XRayV2`） | 不走 `Textures/` DXT 压缩 |
 | `CompatStubs/` | 旧 packageId 占位空壳（`vegapnk.cumpilation` / `akaster.equalmilking`） | `Stub.Cumpilation` 在主模前，`Stub.EqualMilking` 在后 |
 
 ## 3. 按需路由表（做哪块，只读哪一份）
@@ -46,7 +45,7 @@
 | 修改 `Source/**/*.cs`、Harmony、Comp、Compat | `.agents/skills/csharp-harmony-arch/SKILL.md` | `references/code-entry-map.md`、`docs/reference/mod-compat.md` |
 | 修改 `Defs/`、`Patches/`、`Mods/`、`Integrations/` XML | `.agents/skills/rimworld-xml-defs/SKILL.md` | `references/def-cheatsheet.md`、`docs/reference/permissions-and-anatomy.md` |
 | 修改泌乳/体液/耐受/同化/药品/权限数值或公式 | `.agents/skills/balance-and-mechanics/SKILL.md` | `docs/reference/{lactation-math,settings-params,drugs,vanilla-rjw-owned,mechanics-notes}.md` |
-| 修改 `Languages/`、贴图、SAR、XRayV2、`tools/*.py` | `.agents/skills/localization-and-art/SKILL.md` | `docs/ART_BACKLOG.md` |
+| 修改 `Languages/`、贴图、SAR、`tools/*.py` | `.agents/skills/localization-and-art/SKILL.md` | `docs/ART_BACKLOG.md` |
 | 代码审阅、多 AI 交接、更新进度、推送预检 | `.agents/skills/multi-ai-handoff/SKILL.md` | `docs/PROGRESS.md`、`docs/HANDOFF.md`、`docs/QA_CHECKLIST.md` |
 
 - **历史档案**：`docs/archive/` 仅作只读溯源，**严禁**当作活跃待办执行。
@@ -60,7 +59,7 @@
    - **纯计算**：`Source/MilkCum/Milk/Data/`、`Source/MilkCum.Tests/`
    - **部位与权限**：`Defs/BodyPartDefs/`、`Defs/AnatomyNodeDefs/`、`Milk/Permissions/`、`Milk/Helpers/AccessGate.cs`
    - **业务玩法**：`Milk/{Comps,Fluids,Givers,Jobs,Buildings,SiblingBond,Thoughts}/`、`Cumpilation/`、`ACI/`、`KCD/`、`RJW/`
-   - **UI 与 X-Ray**：`Source/MilkCum/UI/`、`Compat/NiceHealthTab*`、`Assets/XRayV2/`、`Textures/UI/`
+   - **UI 与软桥**：`Source/MilkCum/UI/`、`Compat/NiceHealthTab*`、`Compat/AnatomyXRayCompat.cs`、`Textures/UI/`
    - **外部兼容与 XML**：`Source/MilkCum/Compat/`、`Mods/`、`Integrations/`、`Patches/`、`PipeSystem/`、`OnaholeIntegration/`
    - **本地化与工具**：`Languages/`、`Integrations/*/Languages/`、`Scripts/`、`tools/`
 3. **统一交接与收口**：

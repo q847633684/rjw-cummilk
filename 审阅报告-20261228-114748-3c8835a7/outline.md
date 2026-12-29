@@ -136,7 +136,7 @@
 
 **写作指导**：区分「当前已利用漏洞」与「扩展面加固」，说明源资产隔离在包外的合规做法，署名项标注待确认而非断言违规。
 
-## 异常处理：前 20 个命中文件累计 38 处空 catch
+## 异常处理：处数可计量的 9 个文件累计 38 处空 catch，全仓总数待补
 
 **论点**：空 catch 集中于 FluidAccessSnapshot.cs（9 处）与 MenstruationCompat.cs（3 处），本轮新增的三条 Record 读取软桥同样静默吞错、无 WarningOnce，与同仓 TryLoadLosslessAsset 的一次性告警实践形成反差。
 

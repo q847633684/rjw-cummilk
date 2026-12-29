@@ -57,7 +57,7 @@ public static class Patch_TransferFluids_Unified
                     totalMl += comp.FluidAmount * mult;
             }
             if (totalMl > 0.01f)
-                MilkCum.UI.SexXRayStateTracker.RecordEjaculation(props.pawn, props.partner, props.sexType, totalMl, props.usedCondom);
+                MilkCum.Compat.AnatomyXRayCompat.RecordSexStroke(props.pawn, props.partner);
         });
     }
 

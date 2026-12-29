@@ -53,13 +53,13 @@ internal static class NiceHealthTabQuickMenu
         if (BodyPortResolver.IsPortLocked(target, port))
         {
             opts.Add(MakeLockedOption(target, port));
-            if (!fromXRay)
+            if (!fromXRay && AnatomyXRayCompat.IsActive)
             {
                 opts.Add(new FloatMenuOption(
                     "MilkCum.NhtMenuOpenXRay".Translate(),
-                    () => Window_AnatomyXRay.Open(
+                    () => AnatomyXRayCompat.TryOpenWindow(
                         target,
-                        (port & UnifiedBodyPort.Breasts) != 0 ? AnatomyXRayTab.Mammary : AnatomyXRayTab.Pelvic)));
+                        (port & UnifiedBodyPort.Breasts) != 0 ? "Mammary" : "Pelvic")));
             }
             Find.WindowStack?.Add(new FloatMenu(opts));
             return;
@@ -76,14 +76,14 @@ internal static class NiceHealthTabQuickMenu
         else if (port == UnifiedBodyPort.Head)
             AddHeadOptions(opts, target, nano);
 
-        if (!fromXRay)
-        {
-            opts.Add(new FloatMenuOption(
-                "MilkCum.NhtMenuOpenXRay".Translate(),
-                () => Window_AnatomyXRay.Open(
-                    target,
-                    (port & UnifiedBodyPort.Breasts) != 0 ? AnatomyXRayTab.Mammary : AnatomyXRayTab.Pelvic)));
-        }
+            if (!fromXRay && AnatomyXRayCompat.IsActive)
+            {
+                opts.Add(new FloatMenuOption(
+                    "MilkCum.NhtMenuOpenXRay".Translate(),
+                    () => AnatomyXRayCompat.TryOpenWindow(
+                        target,
+                        (port & UnifiedBodyPort.Breasts) != 0 ? "Mammary" : "Pelvic")));
+            }
 
         if (opts.Count == 0)
             opts.Add(new FloatMenuOption("MilkCum.XRayMenuNoControls".Translate(), null));
@@ -175,10 +175,10 @@ internal static class NiceHealthTabQuickMenu
         AddContractOptions(contractOpts, target);
         AddFolder(opts, "MilkCum.XRayFolderContract".Translate(), contractOpts);
 
-        if (!fromXRay)
+        if (!fromXRay && AnatomyXRayCompat.IsActive)
         {
             opts.Add(new FloatMenuOption("MilkCum.NhtMenuOpenXRay".Translate(), () =>
-                Window_AnatomyXRay.Open(target, target.IsLactating() ? AnatomyXRayTab.Mammary : AnatomyXRayTab.Pelvic)));
+                AnatomyXRayCompat.TryOpenWindow(target, target.IsLactating() ? "Mammary" : "Pelvic")));
         }
 
         Find.WindowStack?.Add(new FloatMenu(opts));
@@ -190,8 +190,11 @@ internal static class NiceHealthTabQuickMenu
         if (target == null || target.Destroyed || !target.RaceProps.Humanlike) return;
         var opts = new List<FloatMenuOption>(4);
         AddContractOptions(opts, target);
-        opts.Add(new FloatMenuOption("MilkCum.NhtMenuOpenXRay".Translate(), () =>
-            Window_AnatomyXRay.Open(target, target.IsLactating() ? AnatomyXRayTab.Mammary : AnatomyXRayTab.Pelvic)));
+        if (AnatomyXRayCompat.IsActive)
+        {
+            opts.Add(new FloatMenuOption("MilkCum.NhtMenuOpenXRay".Translate(), () =>
+                AnatomyXRayCompat.TryOpenWindow(target, target.IsLactating() ? "Mammary" : "Pelvic")));
+        }
         Find.WindowStack?.Add(new FloatMenu(opts));
     }
 
