@@ -1,7 +1,9 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
 using HarmonyLib;
 using BodyFluid.Core;
 using RimWorld;
@@ -102,6 +104,86 @@ public static class Patch_SizedApparel_PortablePumpTransparent
         Graphic stylized = LatexApparelVisualCache.StylizeWornGraphic(__result.graphic, __result.sourceApparel);
         if (!ReferenceEquals(stylized, __result.graphic))
             __result = new ApparelGraphicRecord(stylized, __result.sourceApparel);
+    }
+}
+
+/// <summary>
+/// 软桥：活体乳胶内衣/内裤（含透明版）共用 RDF_LatexBra / RDF_Underwear 的新版 SAR 分部位贴图，
+/// 避免额外保留 792 张旧版整件罩杯图副本。若 SAR PreCache 抢先写入负缓存，等待其结束后清理对应键。
+/// </summary>
+[HarmonyPatch]
+public static class Patch_SizedApparel_ApparelBodyPartAlias
+{
+    private static MethodBase _target;
+
+    public static bool Prepare()
+    {
+        Type utilType = AccessTools.TypeByName("SizedApparel.SizedApparelUtility");
+        _target = utilType != null ? AccessTools.Method(utilType, "CheckApparelPartGraphicExists") : null;
+        if (_target != null)
+            ScheduleStaleCacheCleanup();
+        return _target != null;
+    }
+
+    public static MethodBase TargetMethod() => _target;
+
+    public static void Prefix(ref string defName)
+    {
+        if (ApparelVisualStyleRegistry.TryGetSarAlias(defName, out string alias))
+            defName = alias;
+    }
+
+    private static void ScheduleStaleCacheCleanup()
+    {
+        try
+        {
+            Type preCacheType = AccessTools.TypeByName("SizedApparel.PreCache");
+            FieldInfo tasksField = preCacheType != null ? AccessTools.Field(preCacheType, "tasks") : null;
+            if (tasksField?.GetValue(null) is List<Task> taskList && taskList.Count > 0)
+            {
+                Task[] running = taskList.ToArray();
+                Task.WhenAll(running).ContinueWith(_ => LongEventHandler.ExecuteWhenFinished(ClearAliasedApparelPartCache));
+                return;
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.Warning($"[BodyFluid] SAR PreCache wait skipped: {ex.Message}");
+        }
+        LongEventHandler.ExecuteWhenFinished(ClearAliasedApparelPartCache);
+    }
+
+    private static void ClearAliasedApparelPartCache()
+    {
+        try
+        {
+            Type dbType = AccessTools.TypeByName("SizedApparel.SizedApparelsDatabase");
+            FieldInfo cacheField = dbType != null ? AccessTools.Field(dbType, "SupportedApparelPartResultPath") : null;
+            if (cacheField?.GetValue(null) is not IDictionary dict || dict.Count == 0)
+                return;
+
+            List<object> toRemove = null;
+            PropertyInfo defProp = null;
+            foreach (object key in dict.Keys)
+            {
+                if (key == null) continue;
+                defProp ??= AccessTools.Property(key.GetType(), "def");
+                if (defProp?.GetValue(key) is ThingDef td && ApparelVisualStyleRegistry.TryGetSarAlias(td.defName, out _))
+                {
+                    toRemove ??= new List<object>();
+                    toRemove.Add(key);
+                }
+            }
+            if (toRemove != null)
+            {
+                for (int i = 0; i < toRemove.Count; i++)
+                    dict.Remove(toRemove[i]);
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.Warning($"[BodyFluid] SAR ApparelPart cache cleanup skipped: {ex.Message}");
+        }
     }
 }
 

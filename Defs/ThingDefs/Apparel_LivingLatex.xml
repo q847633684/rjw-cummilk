@@ -74,9 +74,7 @@
 				<compClass>CompColorable</compClass>
 			</li>
 			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
-			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit">
-				<visualMode>ActiveOpaque</visualMode>
-			</li>
+			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit" />
 			<li Class="BodyFluid.Latex.CompProperties_NanoBodysuit" />
 			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<blocksBreastsWhenLocked>true</blocksBreastsWhenLocked>
@@ -95,6 +93,11 @@
 			<li Class="BodyFluid.Lactation.CompProperties_PortableCumPump" />
 			<li Class="BodyFluid.Lactation.CompProperties_PortableVaginaPump" />
 		</comps>
+		<modExtensions>
+			<li Class="BodyFluid.Latex.DefModExtension_ApparelVisualStyle">
+				<visualMode>ActiveOpaque</visualMode>
+			</li>
+		</modExtensions>
 	</ThingDef>
 
 	<ThingDef ParentName="ApparelMakeableBase">
@@ -163,9 +166,7 @@
 				<compClass>CompColorable</compClass>
 			</li>
 			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
-			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit">
-				<visualMode>ActiveOpaque</visualMode>
-			</li>
+			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit" />
 			<li Class="BodyFluid.Latex.CompProperties_NanoBodysuit" />
 			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<blocksBreastsWhenLocked>true</blocksBreastsWhenLocked>
@@ -184,6 +185,11 @@
 			<li Class="BodyFluid.Lactation.CompProperties_PortableCumPump" />
 			<li Class="BodyFluid.Lactation.CompProperties_PortableVaginaPump" />
 		</comps>
+		<modExtensions>
+			<li Class="BodyFluid.Latex.DefModExtension_ApparelVisualStyle">
+				<visualMode>ActiveOpaque</visualMode>
+			</li>
+		</modExtensions>
 	</ThingDef>
 
 	<ThingDef ParentName="HatMakeableBase">
@@ -252,14 +258,17 @@
 				<compClass>CompColorable</compClass>
 			</li>
 			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
-			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit">
-				<visualMode>ActiveOpaque</visualMode>
-			</li>
+			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit" />
 			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 				<blocksOralWhenLocked>true</blocksOralWhenLocked>
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="BodyFluid.Latex.DefModExtension_ApparelVisualStyle">
+				<visualMode>ActiveOpaque</visualMode>
+			</li>
+		</modExtensions>
 	</ThingDef>
 
 	<ThingDef ParentName="ApparelMakeableBase">
@@ -333,9 +342,7 @@
 				<compClass>CompColorable</compClass>
 			</li>
 			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
-			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit">
-				<visualMode>ActiveTransparent</visualMode>
-			</li>
+			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit" />
 			<li Class="BodyFluid.Latex.CompProperties_NanoBodysuit" />
 			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<blocksBreastsWhenLocked>true</blocksBreastsWhenLocked>
@@ -354,6 +361,11 @@
 			<li Class="BodyFluid.Lactation.CompProperties_PortableCumPump" />
 			<li Class="BodyFluid.Lactation.CompProperties_PortableVaginaPump" />
 		</comps>
+		<modExtensions>
+			<li Class="BodyFluid.Latex.DefModExtension_ApparelVisualStyle">
+				<visualMode>ActiveTransparent</visualMode>
+			</li>
+		</modExtensions>
 	</ThingDef>
 
 	<ThingDef ParentName="ApparelMakeableBase">
@@ -423,9 +435,7 @@
 				<compClass>CompColorable</compClass>
 			</li>
 			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
-			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit">
-				<visualMode>ActiveTransparent</visualMode>
-			</li>
+			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit" />
 			<li Class="BodyFluid.Latex.CompProperties_NanoBodysuit" />
 			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<blocksBreastsWhenLocked>true</blocksBreastsWhenLocked>
@@ -444,6 +454,11 @@
 			<li Class="BodyFluid.Lactation.CompProperties_PortableCumPump" />
 			<li Class="BodyFluid.Lactation.CompProperties_PortableVaginaPump" />
 		</comps>
+		<modExtensions>
+			<li Class="BodyFluid.Latex.DefModExtension_ApparelVisualStyle">
+				<visualMode>ActiveTransparent</visualMode>
+			</li>
+		</modExtensions>
 	</ThingDef>
 
 	<ThingDef ParentName="HatMakeableBase">
@@ -513,13 +528,17 @@
 				<compClass>CompColorable</compClass>
 			</li>
 			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
-			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit">
-				<visualMode>ActiveTransparent</visualMode>
-			</li>
+			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit" />
 			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 				<blocksOralWhenLocked>true</blocksOralWhenLocked>
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="BodyFluid.Latex.DefModExtension_ApparelVisualStyle">
+				<visualMode>ActiveTransparent</visualMode>
+				<revealUnderwearInSar>false</revealUnderwearInSar>
+			</li>
+		</modExtensions>
 	</ThingDef>
 </Defs>

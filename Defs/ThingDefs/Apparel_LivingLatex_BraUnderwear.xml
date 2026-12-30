@@ -62,6 +62,12 @@
 				<inflammationPulse>-0.004</inflammationPulse>
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="BodyFluid.Latex.DefModExtension_ApparelVisualStyle">
+				<visualMode>ActiveOpaque</visualMode>
+				<sarApparelPartAlias>RDF_LatexBra</sarApparelPartAlias>
+			</li>
+		</modExtensions>
 	</ThingDef>
 
 	<ThingDef ParentName="ApparelMakeableBase">
@@ -126,6 +132,12 @@
 				<inflammationPulse>-0.004</inflammationPulse>
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="BodyFluid.Latex.DefModExtension_ApparelVisualStyle">
+				<visualMode>ActiveTransparent</visualMode>
+				<sarApparelPartAlias>RDF_LatexBra</sarApparelPartAlias>
+			</li>
+		</modExtensions>
 	</ThingDef>
 
 	<ThingDef ParentName="ApparelMakeableBase">
@@ -189,6 +201,12 @@
 			<li Class="BodyFluid.Lactation.CompProperties_PortableCumPump" />
 			<li Class="BodyFluid.Lactation.CompProperties_PortableVaginaPump" />
 		</comps>
+		<modExtensions>
+			<li Class="BodyFluid.Latex.DefModExtension_ApparelVisualStyle">
+				<visualMode>ActiveOpaque</visualMode>
+				<sarApparelPartAlias>RDF_Underwear</sarApparelPartAlias>
+			</li>
+		</modExtensions>
 	</ThingDef>
 
 	<ThingDef ParentName="ApparelMakeableBase">
@@ -253,5 +271,11 @@
 			<li Class="BodyFluid.Lactation.CompProperties_PortableCumPump" />
 			<li Class="BodyFluid.Lactation.CompProperties_PortableVaginaPump" />
 		</comps>
+		<modExtensions>
+			<li Class="BodyFluid.Latex.DefModExtension_ApparelVisualStyle">
+				<visualMode>ActiveTransparent</visualMode>
+				<sarApparelPartAlias>RDF_Underwear</sarApparelPartAlias>
+			</li>
+		</modExtensions>
 	</ThingDef>
 </Defs>

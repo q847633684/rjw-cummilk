@@ -49,7 +49,10 @@ public static class StartupThingDefScan
                 ThingDefsDeflate.CollectDef(def);
 
             if (def.modExtensions != null && def.modExtensions.Count > 0)
+            {
                 SightBlockerCache.CollectDef(def);
+                ApparelVisualStyleRegistry.CollectDef(def);
+            }
         }
     }
 }
