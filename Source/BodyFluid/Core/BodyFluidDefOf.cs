@@ -241,11 +241,15 @@ public static class BodyFluidDefOf
     public static ThoughtDef BodyFluid_NursingAttachment;
     public static ThoughtDef BodyFluid_MilkFlavorFamiliar;
     public static ThoughtDef BodyFluid_MilkFlavorUnfamiliar;
+    [MayRequire("rim.job.world")]
     public static ThoughtDef BodyFluid_GirlCumScentComfort;
+    [MayRequire("rim.job.world")]
     public static ThoughtDef BodyFluid_GirlCumScentAwkward;
+    [MayRequire("rim.job.world")]
     public static ThoughtDef BodyFluid_GirlCumScentComfortMild;
     public static HediffDef Cumpilation_ActiveMammaries;
     public static HediffDef Cumpilation_ActiveCowpersGland;
+    [MayRequire("rim.job.world")]
     public static HediffDef BodyFluid_Lubricated;
     public static ThoughtDef BodyFluid_MilkTheftThrill;
     public static ThoughtDef BodyFluid_UncontrolledVentShame;

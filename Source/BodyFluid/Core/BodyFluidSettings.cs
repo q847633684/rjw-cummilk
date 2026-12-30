@@ -64,7 +64,6 @@ internal partial class BodyFluidSettings : ModSettings
     public static float lactatingGainCapModPercent = 0.10f;
     // RJW 联动（仅当 rim.job.world 激活时生效）
     public static bool rjwBreastSizeEnabled = true;
-    /// <summary>乳房容量系数：左右乳容量 = RJW Severity × 本系数；默认 1.5（标准 0.50+0.15 → 单侧约 0.975 瓶）。</summary>
     /// <summary>单侧储奶率（相对 RJW 原生单侧乳房体积 mL）。默认 0.55，滑条 0.25～1.20。</summary>
     public static float rjwBreastStorageRatio = BreastVolumeMath.DefaultMilkStorageRatio;
     /// <summary>尺寸→流速：默认 SoftSqrt（写实）；FullFluidMultiplier 跟 RJW 全量 FM。</summary>
@@ -342,7 +341,9 @@ internal partial class BodyFluidSettings : ModSettings
         Scribe_Values.Look(ref birthInducedMilkDurationDays, "BodyFluid.BirthInducedMilkDurationDays", 10f);
         Scribe_Values.Look(ref aiPreferHighFullnessTargets, "BodyFluid.AiPreferHighFullnessTargets", true);
         Scribe_Collections.Look(ref raceCanAlwaysLactate, "BodyFluid.RaceCanAlwaysLactate", LookMode.Value);
+        raceCanAlwaysLactate ??= new List<string>();
         Scribe_Collections.Look(ref raceCannotLactate, "BodyFluid.RaceCannotLactate", LookMode.Value);
+        raceCannotLactate ??= new List<string>();
         Scribe_Values.Look(ref defaultFlowMultiplierForHumanlike, "BodyFluid.DefaultFlowMultiplierForHumanlike", 1f);
         Scribe_Values.Look(ref enablePressureFactor, "BodyFluid.EnablePressureFactor", false);
         Scribe_Values.Look(ref pressureFactorPc, "BodyFluid.PressureFactorPc", 0.85f);
@@ -595,7 +596,7 @@ internal partial class BodyFluidSettings : ModSettings
     public static void ApplyPresetSimple(bool showMessage = true)
         => ApplyPlaystylePreset(PlaystylePreset.Simple, fourLayer: false, toleranceDynamic: false,
             sexBoostLetdown: false, sexAddsBoost: false, animalMastitis: false, mastitisMtbDays: 30f,
-            oscillation: true, fertilityStage: false, "BodyFluid.PresetSimpleApplied", showMessage);
+            oscillation: false, fertilityStage: false, "BodyFluid.PresetSimpleApplied", showMessage);
 
     /// <summary>推荐预设：写实——四层模型 + 高潮液波动（仅人）+ 性爱促泌。</summary>
     public static void ApplyPresetRealistic(bool showMessage = true)

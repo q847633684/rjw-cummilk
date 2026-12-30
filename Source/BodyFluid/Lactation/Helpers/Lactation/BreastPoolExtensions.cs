@@ -278,7 +278,7 @@ public static class BreastPoolExtensions
     {
         if (pawn == null) return false;
         var nano = NanoBodysuitUtility.GetWornCompForPart(pawn, NanoBodysuitQueryPart.Breasts);
-        return nano != null && nano.BodyForm != NanoBodyForm.None && !nano.OpenBreasts;
+        return nano != null && nano.IsBodyLayerActive && nano.HasOpeningCapability(NanoOpeningFlags.Breasts) && !nano.OpenBreasts;
     }
 
     /// <summary>左池容量：虚拟左池，不修改 Hediff。</summary>

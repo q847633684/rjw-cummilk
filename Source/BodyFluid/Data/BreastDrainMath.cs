@@ -33,6 +33,8 @@ public static class BreastDrainMath
         if (preferHealthy && leftInflamed != rightInflamed)
             return !leftInflamed;
 
+        if (!float.IsFinite(leftFullness)) leftFullness = 0f;
+        if (!float.IsFinite(rightFullness)) rightFullness = 0f;
         if (leftFullness > rightFullness + FullnessCloseEps) return true;
         if (rightFullness > leftFullness + FullnessCloseEps) return false;
 
@@ -60,7 +62,9 @@ public static class BreastDrainMath
         bool? priorityPreferLeft = null)
     {
         var result = new List<(string key, float taken)>(2);
-        if (amount <= 0f) return result;
+        if (!float.IsFinite(amount) || amount <= 0f) return result;
+        if (!float.IsFinite(leftFullness)) leftFullness = 0f;
+        if (!float.IsFinite(rightFullness)) rightFullness = 0f;
         bool leftFirst = PreferLeftFirst(leftFullness, rightFullness, sidePreference, leftInflamed, rightInflamed, preferHealthy, priorityPreferLeft);
         string firstKey = leftFirst ? leftKey : rightKey;
         string secondKey = leftFirst ? rightKey : leftKey;
@@ -105,6 +109,8 @@ public static class BreastDrainMath
         int tierB = SideDrainPriorityTier(bPriority, bInflamed, preferHealthy);
         if (tierA != tierB) return tierA.CompareTo(tierB);
 
+        if (!float.IsFinite(aFullness)) aFullness = 0f;
+        if (!float.IsFinite(bFullness)) bFullness = 0f;
         if (Math.Abs(aFullness - bFullness) > FullnessCloseEps)
             return bFullness.CompareTo(aFullness);
 

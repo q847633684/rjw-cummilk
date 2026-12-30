@@ -2,50 +2,25 @@ using HarmonyLib;
 using BodyFluid.ACI;
 using BodyFluid.Core;
 using RimWorld;
-using System.Collections.Generic;
 using Verse;
 using UnityEngine;
-using Verse.AI;
-using BodyFluid.Data;
-using BodyFluid.Lactation;
-using BodyFluid.Fluids;
-using BodyFluid.Latex;
-using BodyFluid.Gear;
 
 namespace BodyFluid.Bond;
 
 [HarmonyPatch]
 static class Patch_SiblingBondExpansion
 {
-    [HarmonyPatch(typeof(GenRecipe), nameof(GenRecipe.MakeRecipeProducts))]
-    [HarmonyPostfix]
-    static IEnumerable<Thing> RecipeProducts(IEnumerable<Thing> __result, Pawn worker)
-    {
-        if (__result == null) yield break;
-        foreach (Thing t in __result)
-        {
-            if (worker != null && t?.def?.IsNutritionGivingIngestible == true)
-                SiblingBondMealHelper.OnMealProduced(worker, t);
-            yield return t;
-        }
-    }
-
-    [HarmonyPatch(typeof(Thing), nameof(Thing.Ingested))]
-    [HarmonyPostfix]
-    static void AfterIngest(Thing __instance, Pawn ingester)
-    {
-        if (ingester?.Map == null || __instance?.def?.IsNutritionGivingIngestible != true) return;
-        if (!SiblingBondUtility.TryGetAdultSiblingPartner(ingester, out Pawn partner)) return;
-        if (!partner.Spawned || partner.Map != ingester.Map) return;
-        if (partner.CurJob?.def == JobDefOf.Ingest || ingester.Position.InHorDistOf(partner.Position, 3.5f))
-            SiblingBondMealHelper.OnAteWithPartner(ingester, partner);
-    }
-
     [HarmonyPatch(typeof(InteractionWorker_RomanceAttempt), "RandomSelectionWeight")]
     [HarmonyPostfix]
     static void ClosedCircleRomance(Pawn initiator, Pawn recipient, ref float __result)
     {
         if (__result <= 0f) return;
+        if (SiblingExclusivityHelper.IsOutsiderBlocked(initiator, recipient, SiblingExclusivityHelper.BlockContext.Gift)
+            || SiblingExclusivityHelper.IsOutsiderBlocked(recipient, initiator, SiblingExclusivityHelper.BlockContext.Gift))
+        {
+            __result = 0f;
+            return;
+        }
         float f1 = SiblingBondIdeologyHelper.OutsiderMarriageRomanceFactor(initiator, recipient);
         float f2 = SiblingBondIdeologyHelper.OutsiderMarriageRomanceFactor(recipient, initiator);
         __result *= Mathf.Min(f1, f2);
@@ -113,13 +88,4 @@ static class Patch_SiblingBondExpansion
         if (__instance.Active && __instance.CanShowArt && Rand.Chance(0.45f) && !__instance.Title.NullOrEmpty())
             __instance.Title = "BodyFluid.SiblingBond.ArtTitleSuffix".Translate(__instance.Title);
     }
-
-    [HarmonyPatch(typeof(Need_Rest), nameof(Need_Rest.TickResting))]
-    [HarmonyPrefix]
-    static void CoSleepRestBoost(Pawn ___pawn, ref float restEffectiveness)
-    {
-        if (___pawn == null || restEffectiveness <= 0f) return;
-        restEffectiveness *= SiblingBondEnvironmentHelper.CoSleepRestMultiplier(___pawn);
-    }
-
 }

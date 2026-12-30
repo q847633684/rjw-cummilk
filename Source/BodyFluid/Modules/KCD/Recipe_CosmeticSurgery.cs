@@ -43,7 +43,9 @@ namespace BodyFluid.KCD;
             {
                 HediffSet health = pawn.health.hediffSet;
                 foreach (BodyPartRecord record in MedicalRecipesUtility.GetFixedPartsToApplyOn(recipe, pawn, r =>
-                             health.GetNotMissingParts().Contains(r)))
+                             health.GetNotMissingParts().Contains(r)
+                             && !health.hediffs.Any(hediff => hediff.Part == r
+                                 && (hediff.def.defName == "KCD_Piercing_Nipple_Botched" || !recipe.CompatibleWithHediff(hediff.def)))))
                 {
                     if (CanPierceNippleSide(pawn, nipExt.side)) yield return record;
                 }
@@ -60,6 +62,9 @@ namespace BodyFluid.KCD;
 
         static bool CanPierceNippleSide(Pawn pawn, NipplePierceSide side)
         {
+            if (pawn?.health?.hediffSet?.hediffs != null
+                && pawn.health.hediffSet.hediffs.Any(h => h.def?.defName == "KCD_Piercing_Nipple_Botched"))
+                return false;
             if (pawn.HasRealBreastLeafParts())
             {
                 bool leftIntact = pawn.GetBreastSidePart(isLeft: true, nipple: true) != null;

@@ -73,9 +73,12 @@ public static class ChildcareHelper
             float nonNutritionConsumed = hediffComp_Chargeable.GreedyConsume(toConsumeInTicks);
             // 进度按池单位：累计 breastfedAmount，× MilkAmount ≥ 1 时记一次完整哺乳
             milkable.breastfedAmount += nonNutritionConsumed / Mathf.Max(1f, feeder.MilkAmount());
-            return nonNutritionConsumed != wanted
+            bool okNonNutri = nonNutritionConsumed != wanted
                 && Mathf.Approximately(nonNutritionConsumed, toConsumeInTicks)
                 && !Mathf.Approximately(milkable.breastfedAmount * feeder.MilkAmount(), 1f);
+            if (okNonNutri && feeder != null)
+                BodyFluid.RJW.RJWLustIntegration.OnSuckleFromLactatingPawn(feeder, baby);
+            return okNonNutri;
         }
         float toConsume = Mathf.Min(toConsumeInTicks, wanted);
         float consumed = baby.TryConsumeBreastMilk(hediffComp_Chargeable, toConsume);
@@ -90,7 +93,10 @@ public static class ChildcareHelper
         float nutriPer = MilkNutrition.PerPoolUnit(feeder);
         float poolDrained = nutriPer > 1E-6f ? consumed / nutriPer : consumed;
         milkable.breastfedAmount += poolDrained / Mathf.Max(1f, feeder.MilkAmount());
-        return consumed != wanted && Mathf.Approximately(consumed, toConsume);
+        bool ok = consumed != wanted && Mathf.Approximately(consumed, toConsume);
+        if (ok && feeder != null)
+            BodyFluid.RJW.RJWLustIntegration.OnSuckleFromLactatingPawn(feeder, baby);
+        return ok;
     }
     /// <summary>吸奶期间 ForceWait 续期长度；须覆盖拉长后的 breastfeedTime。</summary>
     public const int SuckleForceWaitTicks = 800;
@@ -123,6 +129,7 @@ public static class ChildcareHelper
         toil.FailOn(() => !BodyFluid.Lactation.AccessPolicy.CanUsePort(pawn, pawn, BodyFluid.Data.UnifiedBodyPort.Breasts, out _));
         toil.AddFinishAction(delegate { BodyFluid.Lactation.AccessExecutor.Restore(gateSession); });
         toil.AddBreastfeedActions(pawn, baby, readyForNextToil, pinFeeder: false);
+        toil.AddFinishAction(() => BodyFluid.RJW.RJWLustIntegration.OnBreastfeedComplete(pawn, baby));
         return toil;
     }
 
@@ -151,7 +158,9 @@ public static class ChildcareHelper
         toil.handlingFacing = true;
         toil.defaultCompleteMode = ToilCompleteMode.Never;
         toil.WithEffect(EffecterDefOf.Breastfeeding, TargetIndex.A);
-        toil.WithEffect(pawn.MilkDef().ingestible.ingestEffectEat, TargetIndex.A);
+        EffecterDef ingestEat = pawn?.MilkDef()?.ingestible?.ingestEffectEat;
+        if (ingestEat != null)
+            toil.WithEffect(ingestEat, TargetIndex.A);
         toil.FailOnDestroyedOrNull(TargetIndex.A);
     }
 
@@ -231,22 +240,27 @@ public static class ChildcareHelper
     {
         return delegate
         {
-            var milkCompEarly = pawn.Comp_BodyFluidMilkable();
-            float amountFed = milkCompEarly.breastfedAmount * pawn.MilkAmount();
-            // 成人吸奶碰到炎侧：疼痛+炎症；婴儿路径不记
-            if ((isActiveSuckle || !baby.IsBabyForNursing())
-                && milkCompEarly.qualityPoolDrainedKeysValid
-                && milkCompEarly.qualityPoolDrainedKeys.Count > 0)
+            var milkCompEarly = pawn?.Comp_BodyFluidMilkable();
+            float amountFed = 0f;
+            float completeThreshold = 1f;
+            if (milkCompEarly != null)
             {
-                LactationSocialHelper.NotifyInflamedSideContact(
-                    pawn, milkCompEarly.qualityPoolDrainedKeys.ToList());
+                amountFed = milkCompEarly.breastfedAmount * pawn.MilkAmount();
+                // 成人吸奶碰到炎侧：疼痛+炎症；婴儿路径不记
+                if ((isActiveSuckle || !baby.IsBabyForNursing())
+                    && milkCompEarly.qualityPoolDrainedKeysValid
+                    && milkCompEarly.qualityPoolDrainedKeys.Count > 0)
+                {
+                    LactationSocialHelper.NotifyInflamedSideContact(
+                        pawn, milkCompEarly.qualityPoolDrainedKeys.ToList());
+                }
+                milkCompEarly.breastfedAmount = 0f;
+                // 小胸 maxFullness<1 时：吸干整池也达不到绝对 1，改用 Min(1, maxFullness) 作为完整哺乳门槛
+                completeThreshold = Mathf.Min(1f, Mathf.Max(0.001f, milkCompEarly.maxFullness));
+                if (amountFed < completeThreshold - float.Epsilon)
+                    LactationPhysiologyHelper.EndSessionDrain(milkCompEarly);
             }
-            milkCompEarly.breastfedAmount = 0f;
-            // 小胸 maxFullness<1 时：吸干整池也达不到绝对 1，改用 Min(1, maxFullness) 作为完整哺乳门槛
-            float completeThreshold = Mathf.Min(1f, Mathf.Max(0.001f, milkCompEarly.maxFullness));
-            if (amountFed < completeThreshold - float.Epsilon)
-                LactationPhysiologyHelper.EndSessionDrain(milkCompEarly);
-            if (amountFed >= completeThreshold - float.Epsilon)
+            if (milkCompEarly != null && amountFed >= completeThreshold - float.Epsilon)
             {
                 // ActiveSuckle + 不在吸奶名单 = 持钥强行；勿与亲喂/紧急奶妈路径混用
                 bool forcedSuckle = isActiveSuckle
@@ -310,7 +324,7 @@ public static class ChildcareHelper
                 LactationSocialHelper.EvaluateKinshipFluidEthics(pawn, baby, LactationSocialHelper.FluidEthicsAction.DirectSuckle);
                 LactationSocialHelper.NotifyDairyWetNurseEthics(pawn, baby);
                 ThingDef milkDef = pawn.MilkDef();
-                if (milkDef.ingestible.outcomeDoers != null)
+                if (milkDef?.ingestible?.outcomeDoers != null)
                 {
                     foreach (IngestionOutcomeDoer ingestionOutcomeDoer in milkDef.ingestible.outcomeDoers)
                     {
@@ -336,11 +350,15 @@ public static class ChildcareHelper
     }
     private static Func<float> GetBreastfeedProgress(Pawn pawn, Pawn baby)
     {
-        if (pawn.MilkDef().ingestible.CachedNutrition > 0)
+        if ((pawn?.MilkDef()?.ingestible?.CachedNutrition ?? 0f) > 0f)
         {
-            return () => baby.needs?.food?.CurLevelPercentage ?? baby.needs.energy.CurLevelPercentage;
+            return () => baby?.needs?.food?.CurLevelPercentage ?? baby?.needs?.energy?.CurLevelPercentage ?? 0f;
         }
-        return () => pawn.Comp_BodyFluidMilkable().breastfedAmount / (1f / pawn.MilkAmount());
+        return () =>
+        {
+            var milkComp = pawn?.Comp_BodyFluidMilkable();
+            return milkComp != null ? milkComp.breastfedAmount / (1f / Mathf.Max(0.001f, pawn.MilkAmount())) : 0f;
+        };
     }
     internal static bool IsMomsFault(this BreastfeedFailReason? reason)
     {

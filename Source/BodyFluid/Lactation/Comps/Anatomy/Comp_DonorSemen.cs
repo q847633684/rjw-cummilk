@@ -154,4 +154,16 @@ public class Comp_DonorSemen : ThingComp
             vitality = (v1 * curCount + v2 * count) / total;
         lastDecayTick = Find.TickManager?.TicksGame ?? lastDecayTick;
     }
+
+    public override void PostSplitOff(Thing piece)
+    {
+        base.PostSplitOff(piece);
+        var other = piece?.TryGetComp<Comp_DonorSemen>();
+        if (other == null) return;
+        other.donor = donor;
+        other.donorKind = donorKind;
+        other.vitality = vitality;
+        other.filledAtTick = filledAtTick;
+        other.lastDecayTick = lastDecayTick;
+    }
 }

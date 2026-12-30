@@ -177,7 +177,7 @@ internal static class ApplyPatches
                 if (m == null || m.IsSpecialName) continue;
                 string mn = m.Name;
                 // 仅出液相关；不挂 CompTick，避免同帧误盖其它 MakeThing
-                if (mn != "ConvertResourceToThing" && mn != "SpawnThing"
+                if (mn != "ConvertResourceToThing" && mn != "SpawnThing" && mn != "OutputResource"
                     && mn.IndexOf("Convert", System.StringComparison.OrdinalIgnoreCase) < 0
                     && mn.IndexOf("Spawn", System.StringComparison.OrdinalIgnoreCase) < 0)
                     continue;

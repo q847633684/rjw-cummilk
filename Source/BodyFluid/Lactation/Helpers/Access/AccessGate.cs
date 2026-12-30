@@ -85,18 +85,18 @@ public static class AccessGate
     public static bool WhitelistOpenFor(Pawn actor, Pawn target, bool listed)
         => WhitelistOpenFor(actor, target, listed, UnifiedBodyPort.None);
 
-    /// <summary>白名单是否因该部位仍锁着而关闭。整衣主锁本身不算；部位解开后恢复原来的勾选。</summary>
+    /// <summary>白名单是否因该部位仍锁闭而关闭。整衣主锁本身及「开启但锁定」状态不算；部位解开后恢复原来的勾选。</summary>
     public static bool HasPartWhitelistLock(Pawn target, UnifiedBodyPort port)
     {
         if (target == null) return false;
         if ((port & UnifiedBodyPort.Genitals) != 0)
-            return BodyFluid.Lactation.BodyPortResolver.IsPortLocked(target, UnifiedBodyPort.Genitals);
+            return BodyFluid.Lactation.BodyPortResolver.IsPortLockedShut(target, UnifiedBodyPort.Genitals);
         if ((port & UnifiedBodyPort.Anus) != 0)
-            return BodyFluid.Lactation.BodyPortResolver.IsPortLocked(target, UnifiedBodyPort.Anus);
+            return BodyFluid.Lactation.BodyPortResolver.IsPortLockedShut(target, UnifiedBodyPort.Anus);
         if ((port & UnifiedBodyPort.Urethra) != 0)
-            return BodyFluid.Lactation.BodyPortResolver.IsPortLocked(target, UnifiedBodyPort.Urethra);
+            return BodyFluid.Lactation.BodyPortResolver.IsPortLockedShut(target, UnifiedBodyPort.Urethra);
         // 乳房名单，以及未指定部位时，只看胸部自己的锁。
-        return BodyFluid.Lactation.BodyPortResolver.IsPortLocked(target, UnifiedBodyPort.Breasts);
+        return BodyFluid.Lactation.BodyPortResolver.IsPortLockedShut(target, UnifiedBodyPort.Breasts);
     }
 
     public static bool WhitelistOpenFor(Pawn actor, Pawn target, bool listed, UnifiedBodyPort port)
@@ -147,6 +147,7 @@ public static class AccessGate
     public static bool IsKeyholderForPart(Pawn actor, Pawn target, UnifiedBodyPort port)
     {
         if (actor == null || target == null) return false;
+        if (BodyFluid.Lactation.BodyPortResolver.IsBlockedBySiblingMutualLock(actor, target, isEmergency: false)) return false;
         if (BodyFluid.Lactation.BodyPortResolver.IsRemoteControlAllowed(actor, target, port)) return true;
         bool matchedAny = false;
         Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(target);
@@ -552,11 +553,10 @@ public static class AccessGate
     public static bool CanUnlockPart(Pawn actor, Pawn target, UnifiedBodyPort part)
     {
         if (actor == null || target == null) return false;
+        if (actor == target && !PartIsLocked(target, part)) return true;
+        if (BodyPortResolver.IsBlockedBySiblingMutualLock(actor, target, isEmergency: false)) return false;
         if (actor == target)
-        {
-            if (!PartIsLocked(target, part)) return true;
             return BodyFluid.Lactation.BodyPortResolver.HoldsAllRequiredKeys(actor, target, part == UnifiedBodyPort.None ? UnifiedBodyPort.All : part, physicalOnly: true);
-        }
         return IsKeyholderForPart(actor, target, part == UnifiedBodyPort.Head ? UnifiedBodyPort.Head : part);
     }
 

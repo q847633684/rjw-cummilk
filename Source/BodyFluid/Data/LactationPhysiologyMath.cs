@@ -30,7 +30,7 @@ public static class LactationPhysiologyMath
     /// <summary>仅营养不良（Hediff）压流速；普通饥饿不降产。</summary>
     public static float MalnutritionFlowMult(float malnutritionSeverity)
     {
-        if (malnutritionSeverity <= 0.01f) return 1f;
+        if (!float.IsFinite(malnutritionSeverity) || malnutritionSeverity <= 0.01f) return 1f;
         float t = malnutritionSeverity;
         if (t > 1f) t = 1f;
         return Lerp(1f, 0.72f, t);
@@ -73,7 +73,7 @@ public static class LactationPhysiologyMath
 
     public static float BloodLossFlowMult(float severity)
     {
-        if (severity <= 0.30f) return 1f;
+        if (!float.IsFinite(severity) || severity <= 0.30f) return 1f;
         float t = (severity - 0.30f) / 0.70f;
         if (t < 0f) t = 0f;
         if (t > 1f) t = 1f;
@@ -82,6 +82,7 @@ public static class LactationPhysiologyMath
 
     public static float RemainingRatio(float remainingDays, float baselineDays)
     {
+        if (!float.IsFinite(remainingDays) || !float.IsFinite(baselineDays)) return 0f;
         float denom = baselineDays < 0.01f ? 0.01f : baselineDays;
         return Clamp01(remainingDays / denom);
     }
@@ -148,7 +149,7 @@ public static class LactationPhysiologyMath
     /// <summary>胀满发情：相对撑大顶的 P∈[0.5,1] 映射为每日 Need_Sex 降幅（正值表示应减去的量）。</summary>
     public static float HighPressureLustDecayPerDay(float pressureVsStretch)
     {
-        if (pressureVsStretch < 0.5f) return 0f;
+        if (!float.IsFinite(pressureVsStretch) || pressureVsStretch < 0.5f) return 0f;
         float t = InverseLerp(0.5f, 1f, pressureVsStretch);
         if (t > 1f) t = 1f;
         return Lerp(0f, 0.06f, t);
@@ -158,6 +159,7 @@ public static class LactationPhysiologyMath
     public static float AmbientTempLetdownMult(float tempC, bool inWarmBath)
     {
         if (inWarmBath) return 1.18f;
+        if (!float.IsFinite(tempC)) return 1.0f;
         if (tempC < 5f) return Lerp(0.78f, 1.0f, Clamp01((tempC + 15f) / 20f));
         if (tempC >= 26f && tempC <= 40f) return Lerp(1.0f, 1.12f, Clamp01((tempC - 26f) / 10f));
         if (tempC > 40f && tempC <= 45f) return 1.12f;
@@ -167,7 +169,7 @@ public static class LactationPhysiologyMath
 
     static float Clamp01(float value)
     {
-        if (value < 0f) return 0f;
+        if (!float.IsFinite(value) || value < 0f) return 0f;
         if (value > 1f) return 1f;
         return value;
     }

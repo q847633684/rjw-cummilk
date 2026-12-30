@@ -21,7 +21,7 @@ public class LactationPoolState
     }
 
     /// <summary>
-    /// 双池进水：先填满两侧基础容量；仅当两侧都满（≥基础容量）后才允许撑大（至 stretchCap），超出部分溢出。返回本 tick 溢出量。
+    /// 路线 A 左右独立双池进水：左右两池各自先填满基础容量再撑大至 stretchCap，超出部分独立溢出。返回本 tick 总溢出量。
     /// </summary>
     public float TickGrowth(float flowLeftPerTick, float flowRightPerTick,
         float leftBaseCap, float rightBaseCap, float stretchCapLeft, float stretchCapRight)
@@ -60,10 +60,13 @@ public class LactationPoolState
     /// </summary>
     public void TickShrink(float leftBaseCap, float rightBaseCap, float shrinkFactor)
     {
-        if (LeftFullness > leftBaseCap)
-            LeftFullness = leftBaseCap + (LeftFullness - leftBaseCap) * shrinkFactor;
-        if (RightFullness > rightBaseCap)
-            RightFullness = rightBaseCap + (RightFullness - rightBaseCap) * shrinkFactor;
+        float factor = float.IsFinite(shrinkFactor) ? Mathf.Clamp01(shrinkFactor) : 1f;
+        float leftBase = float.IsFinite(leftBaseCap) ? Mathf.Max(0f, leftBaseCap) : 0f;
+        float rightBase = float.IsFinite(rightBaseCap) ? Mathf.Max(0f, rightBaseCap) : 0f;
+        if (LeftFullness > leftBase)
+            LeftFullness = leftBase + (LeftFullness - leftBase) * factor;
+        if (RightFullness > rightBase)
+            RightFullness = rightBase + (RightFullness - rightBase) * factor;
     }
 
     /// <summary>
@@ -85,6 +88,11 @@ public class LactationPoolState
     /// <summary>单乳池进水：当前水位 + 本 tick 流速，先填至 baseCap 再允许撑大至 stretchCap，超出部分溢出。返回 (新水位, 本 tick 溢出量)。</summary>
     public static (float newFullness, float overflow) SingleBreastTickGrowth(float currentFullness, float flowPerTick, float baseCap, float stretchCap)
     {
+        if (!float.IsFinite(baseCap) || baseCap < 0f) baseCap = 0f;
+        if (!float.IsFinite(stretchCap) || stretchCap < baseCap) stretchCap = baseCap;
+        if (!float.IsFinite(currentFullness)) currentFullness = 0f;
+        if (!float.IsFinite(flowPerTick) || flowPerTick < 0f) flowPerTick = 0f;
+
         currentFullness = Mathf.Clamp(currentFullness, 0f, stretchCap);
         float roomBase = Mathf.Max(0f, baseCap - currentFullness);
         float add = Mathf.Min(flowPerTick, roomBase);
@@ -92,7 +100,7 @@ public class LactationPoolState
         float newVal = currentFullness + add;
         float stretchRoom = Mathf.Max(0f, stretchCap - newVal);
         float addStretch = Mathf.Min(remainder, stretchRoom);
-        float overflow = flowPerTick - add - addStretch;
+        float overflow = Mathf.Max(0f, flowPerTick - add - addStretch);
         return (newVal + addStretch, overflow);
     }
 }

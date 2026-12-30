@@ -20,6 +20,11 @@ public static class CatheterFlowUtility
     const float InfusePerRare = 0.01f;
     static readonly Dictionary<int, int> LastFlowTick = new();
 
+    internal static void ClearTransientCaches()
+    {
+        LastFlowTick.Clear();
+    }
+
     public static void TickCatheter(Pawn pawn, int rareTicks)
     {
         if (pawn == null) return;

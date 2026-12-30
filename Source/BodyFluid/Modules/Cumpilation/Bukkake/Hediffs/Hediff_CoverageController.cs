@@ -91,6 +91,15 @@ public class Hediff_CoverageController : HediffWithComps
         }
 
         this.Severity = totalSplashSeverity / spawnProps.summedSeverityRequiredForFullController;
+        if (pawn != null)
+            global::Cumpilation.Bukkake.Visuals.BukkakeTierCache.Refresh(pawn, this);
+    }
+
+    public override void PostRemoved()
+    {
+        base.PostRemoved();
+        if (pawn != null)
+            global::Cumpilation.Bukkake.Visuals.BukkakeTierCache.Remove(pawn, def);
     }
 
     public static List<HediffDef> FindHediffDefsThatSpawnController(HediffDef controller)

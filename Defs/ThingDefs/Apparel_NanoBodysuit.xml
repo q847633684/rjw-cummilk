@@ -4,7 +4,6 @@
 		<defName>BodyFluid_NanoBodysuit</defName>
 		<label>active nano bodysuit</label>
 		<description>A skintight active latex nano suit that can retract, seal into a full latex suit, or reshape into a robe or harness, switching smoothly between glossy obsidian and optical transparent appearances across all six body and hood forms. The hood is switched separately. While sealed it restricts movement and keeps the built-in pumps, breast seal, and anal plug running. A hololock can be fitted later.</description>
-		<thingClass>BodyFluid.Latex.Apparel_NanoBodysuit</thingClass>
 		<tickerType>Rare</tickerType>
 		<techLevel>Spacer</techLevel>
 		<smeltable>false</smeltable>

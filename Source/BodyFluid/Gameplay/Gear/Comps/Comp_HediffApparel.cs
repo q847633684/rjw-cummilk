@@ -44,9 +44,6 @@ public class CompProperties_HediffApparel : CompProperties
 /// <summary>穿着时为 pawn 添加/维护装备关联 Hediff（自 S16 Extensions 收编）。</summary>
 public class Comp_HediffApparel : ThingComp
 {
-    public const string AddHediffsToPawnSignal = "HediffApparel_AddHediffsToPawnSignal";
-    public const string RemoveHediffsFromPawnSignal = "HediffApparel_RemoveHediffsFromPawnSignal";
-
     float lastSeverity = -1f;
     Pawn lastWearer;
 
@@ -143,22 +140,18 @@ public class Comp_HediffApparel : ThingComp
         RemoveHediffs(lastWearer);
     }
 
-    public override void ReceiveCompSignal(string signal)
+    public override void Notify_Equipped(Pawn pawn)
     {
-        switch (signal)
-        {
-            case AddHediffsToPawnSignal:
-                lastWearer = parent is Apparel apparel ? apparel.Wearer : null;
-                AddHediffs(lastWearer);
-                break;
-            case RemoveHediffsFromPawnSignal:
-                RemoveHediffs(lastWearer);
-                lastWearer = null;
-                break;
-            default:
-                base.ReceiveCompSignal(signal);
-                break;
-        }
+        base.Notify_Equipped(pawn);
+        lastWearer = pawn;
+        AddHediffs(pawn);
+    }
+
+    public override void Notify_Unequipped(Pawn pawn)
+    {
+        RemoveHediffs(pawn ?? lastWearer);
+        lastWearer = null;
+        base.Notify_Unequipped(pawn);
     }
 
     public override void CompTickRare()

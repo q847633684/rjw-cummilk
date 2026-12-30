@@ -526,6 +526,7 @@
     <BodyFluid.SiblingBond.CatheterRejoined>{0} 与 {1} 重新接上了对连。</BodyFluid.SiblingBond.CatheterRejoined>
     <BodyFluid.SiblingBond.RejectSexOnlyYou>亲密只认我的同胞伴侣。</BodyFluid.SiblingBond.RejectSexOnlyYou>
     <BodyFluid.SiblingBond.PartnerLeaving>{0} 不愿让 {1} 独自离图——他们是一体的。</BodyFluid.SiblingBond.PartnerLeaving>
+    <BodyFluid.SiblingBond.CoSleepRestStat>同胞共眠</BodyFluid.SiblingBond.CoSleepRestStat>
     <BodyFluid.SiblingBond.ArtTitleSuffix>{0}（并肩）</BodyFluid.SiblingBond.ArtTitleSuffix>
     <BodyFluid.SiblingBond.GuardJealousy>{0} 对 {1} 插手同胞伴侣感到护短不满。</BodyFluid.SiblingBond.GuardJealousy>
     <BodyFluid.FluidAccessKeyholderKin>{0}（{1}保管）</BodyFluid.FluidAccessKeyholderKin>
@@ -865,6 +866,7 @@
     <BodyFluid.NanoHoodForm>头套：{0}</BodyFluid.NanoHoodForm>
     <BodyFluid.NanoHoodLock>头套锁</BodyFluid.NanoHoodLock>
     <BodyFluid.NanoSuitBodyLocked>纳米衣处于连体衣包裹，且身体形态已上锁。</BodyFluid.NanoSuitBodyLocked>
+    <BodyFluid.NanoSuitHoodLocked>口部被封堵或纳米头套已上锁。</BodyFluid.NanoSuitHoodLocked>
     <BodyFluid.NanoMouthLockedAlert>纳米头套锁住嘴且饥饿</BodyFluid.NanoMouthLockedAlert>
     <BodyFluid.NanoMouthLockedAlertDesc>有殖民者饥饿，但纳米头套盖住嘴且已上锁。请解锁头套或喂食。</BodyFluid.NanoMouthLockedAlertDesc>
     <BodyFluid.Lock.InspectEngraving>刻字：{0}</BodyFluid.Lock.InspectEngraving>
@@ -1513,6 +1515,7 @@
   <BodyFluid.XRayMenuCleanWombOn>标记阴道清洗</BodyFluid.XRayMenuCleanWombOn>
   <BodyFluid.XRayMenuCleanWombOff>取消阴道清洗</BodyFluid.XRayMenuCleanWombOff>
   <BodyFluid.XRayMenuOpenWombWindow>打开月经子宫窗</BodyFluid.XRayMenuOpenWombWindow>
+  <BodyFluid.MenstruationWashBlocked>生殖道受阻，无法清洗子宫。</BodyFluid.MenstruationWashBlocked>
   <BodyFluid.XRayBirthHistory>生育: 人{0} · 兽{1} · 卵{2}</BodyFluid.XRayBirthHistory>
   <BodyFluid.XRayDevReloadBtn>重载 XRay</BodyFluid.XRayDevReloadBtn>
   <BodyFluid.XRayDevReloadTip>Dev 模式：清空缓存并免重启热重载 Assets/XRayV2 与扩展 Def 索引</BodyFluid.XRayDevReloadTip>

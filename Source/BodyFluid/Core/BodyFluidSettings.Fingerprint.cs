@@ -98,6 +98,12 @@ internal partial class BodyFluidSettings
         B(enableLactationSocial);
         B(allowEmergencyWetNursing);
         B(enableMilkTheft);
+        I((int)apparelOverflowMode);
+        B(enableSlaveMilkingSuppression);
+        B(enablePartnerJealousy);
+        B(enableCelebrityMilkPremium);
+        B(enableWeatherLactationMods);
+        B(enableWarmMilkDrinkThought);
         B(allowAnimalMastitis);
         B(allowMastitis);
         F(mastitisBaseMtbDays);
@@ -117,6 +123,7 @@ internal partial class BodyFluidSettings
         F(pressureFactorB);
         F(pressureFactorMin);
         B(enableLetdownReflex);
+        B(enableBioTaijiResonance);
         F(letdownReflexDecayLambda);
         F(letdownReflexStimulusDeltaR);
         F(letdownReflexMin);

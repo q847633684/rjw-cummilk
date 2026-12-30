@@ -26,7 +26,15 @@ public class Comp_Catheter : ThingComp
 
     public bool ValveOpen => valveOpen;
     public BagHangPosition HangPos => hangPos;
-    public Thing AttachedBag => attachedBag;
+    public Thing AttachedBag
+    {
+        get
+        {
+            if (attachedBag != null && attachedBag.Destroyed)
+                attachedBag = null;
+            return attachedBag;
+        }
+    }
     public Apparel Apparel => parent as Apparel;
     public Pawn Wearer => Apparel?.Wearer;
 
@@ -64,7 +72,7 @@ public class Comp_Catheter : ThingComp
 
     public bool AttachBag(Thing bag)
     {
-        if (bag == null || attachedBag != null) return false;
+        if (bag == null || bag.Destroyed || AttachedBag != null) return false;
         if (bag.TryGetComp<Comp_SterileBag>() == null) return false;
         // 从地图/其他持有人背包移入穿戴者背包后再挂到引用上
         Pawn wearer = Wearer;
@@ -80,10 +88,22 @@ public class Comp_Catheter : ThingComp
 
     public Thing DetachBag()
     {
-        Thing bag = attachedBag;
+        Thing bag = AttachedBag;
         attachedBag = null;
         Window_ProducerRestrictions.NotifyStateChanged(Wearer);
         return bag;
+    }
+
+    public override void Notify_Unequipped(Pawn pawn)
+    {
+        DetachBag();
+        base.Notify_Unequipped(pawn);
+    }
+
+    public override void PostDestroy(DestroyMode mode, Map previousMap)
+    {
+        DetachBag();
+        base.PostDestroy(mode, previousMap);
     }
 
     public override void CompTickRare()
@@ -109,8 +129,9 @@ public class Comp_Catheter : ThingComp
             ? "BodyFluid.CatheterValveOpenLabel".Translate()
             : "BodyFluid.CatheterValveClosedLabel".Translate();
         string hang = HangLabel(hangPos);
-        string bag = attachedBag != null
-            ? attachedBag.LabelCap
+        Thing bagThing = AttachedBag;
+        string bag = bagThing != null
+            ? bagThing.LabelCap
             : "BodyFluid.SterileBagEmpty".Translate();
         return valve + " · " + hang + " · " + bag;
     }

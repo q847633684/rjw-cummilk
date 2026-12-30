@@ -33,18 +33,68 @@ if ($LASTEXITCODE -ne 0) {
 }
 if ($LASTEXITCODE -ne 0) { Fail 'dotnet test failed' }
 
-Write-Host '== Keyed EN/CN keys 1:1 ==' -ForegroundColor Cyan
-$en = Select-String -Path "$root\Languages\English\Keyed\*.xml" -Pattern '<([^/>\s]+)>' -AllMatches |
-    ForEach-Object { $_.Matches } | ForEach-Object { $_.Groups[1].Value } |
-    Where-Object { $_ -notin @('LanguageData', '?xml') } | Sort-Object -Unique
-$cn = Select-String -Path "$root\Languages\ChineseSimplified\Keyed\*.xml" -Pattern '<([^/>\s]+)>' -AllMatches |
-    ForEach-Object { $_.Matches } | ForEach-Object { $_.Groups[1].Value } |
-    Where-Object { $_ -notin @('LanguageData', '?xml') } | Sort-Object -Unique
-$onlyEn = Compare-Object $en $cn | Where-Object SideIndicator -eq '<=' | ForEach-Object InputObject
-$onlyCn = Compare-Object $en $cn | Where-Object SideIndicator -eq '=>' | ForEach-Object InputObject
-if ($onlyEn) { Fail ("Keyed only in English: " + ($onlyEn -join ', ')) }
-if ($onlyCn) { Fail ("Keyed only in ChineseSimplified: " + ($onlyCn -join ', ')) }
-if (-not $onlyEn -and -not $onlyCn) { Write-Host "Keyed OK ($($en.Count) keys)" }
+Write-Host '== Keyed EN/CN keys 1:1 (DOM + duplicate check) ==' -ForegroundColor Cyan
+function Read-KeyedScopeKeys([string]$dirPath, [string]$scopeLabel) {
+    $keys = New-Object System.Collections.Generic.List[string]
+    $seen = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::Ordinal)
+    $dups = New-Object System.Collections.Generic.List[string]
+    $files = @(Get-ChildItem -LiteralPath $dirPath -Filter *.xml -File | Sort-Object Name)
+    foreach ($file in $files) {
+        try {
+            [xml]$doc = Get-Content -LiteralPath $file.FullName -Raw -Encoding UTF8
+        } catch {
+            Fail "Keyed XML parse ($scopeLabel): $($file.FullName) :: $($_.Exception.Message)"
+            continue
+        }
+        if ($null -eq $doc.DocumentElement -or $doc.DocumentElement.Name -ne 'LanguageData') {
+            Fail "Keyed root must be <LanguageData> ($scopeLabel): $($file.FullName)"
+            continue
+        }
+        foreach ($node in $doc.DocumentElement.ChildNodes) {
+            if ($node.NodeType -ne [System.Xml.XmlNodeType]::Element) { continue }
+            $k = $node.Name
+            $keys.Add($k)
+            if (-not $seen.Add($k) -and -not $dups.Contains($k)) {
+                $dups.Add($k)
+            }
+        }
+    }
+    if ($dups.Count -gt 0) {
+        Fail ("Duplicate Keyed keys in ${scopeLabel}: " + ($dups -join ', '))
+    }
+    return @($seen)
+}
+
+function Test-KeyedParity([string]$scopeName, [string]$enDir, [string]$cnDir) {
+    $hasEn = Test-Path -LiteralPath $enDir
+    $hasCn = Test-Path -LiteralPath $cnDir
+    if (-not $hasEn -and -not $hasCn) { return }
+    if (-not $hasEn) { Fail "${scopeName}: missing English Keyed dir ($enDir)"; return }
+    if (-not $hasCn) { Fail "${scopeName}: missing ChineseSimplified Keyed dir ($cnDir)"; return }
+
+    $en = @(Read-KeyedScopeKeys $enDir "$scopeName/English")
+    $cn = @(Read-KeyedScopeKeys $cnDir "$scopeName/ChineseSimplified")
+
+    $enSet = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::Ordinal)
+    foreach ($k in $en) { [void]$enSet.Add($k) }
+    $cnSet = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::Ordinal)
+    foreach ($k in $cn) { [void]$cnSet.Add($k) }
+
+    $onlyEn = @($en | Where-Object { -not $cnSet.Contains($_) } | Sort-Object)
+    $onlyCn = @($cn | Where-Object { -not $enSet.Contains($_) } | Sort-Object)
+    if ($onlyEn.Count -gt 0) { Fail ("$scopeName Keyed only in English: " + ($onlyEn -join ', ')) }
+    if ($onlyCn.Count -gt 0) { Fail ("$scopeName Keyed only in ChineseSimplified: " + ($onlyCn -join ', ')) }
+    if ($onlyEn.Count -eq 0 -and $onlyCn.Count -eq 0) {
+        Write-Host "$scopeName Keyed OK ($($en.Count) keys)"
+    }
+}
+
+Test-KeyedParity 'Main' "$root\Languages\English\Keyed" "$root\Languages\ChineseSimplified\Keyed"
+if (Test-Path -LiteralPath "$root\Integrations") {
+    Get-ChildItem -LiteralPath "$root\Integrations" -Directory | Sort-Object Name | ForEach-Object {
+        Test-KeyedParity ("Integrations/$($_.Name)") (Join-Path $_.FullName 'Languages\English\Keyed') (Join-Path $_.FullName 'Languages\ChineseSimplified\Keyed')
+    }
+}
 
 Write-Host '== XML parse ==' -ForegroundColor Cyan
 Get-ChildItem -Path $root -Recurse -Filter *.xml |

@@ -120,9 +120,13 @@ public class Comp_NanoBodysuit : ThingComp
     public bool VaginalPlugWorn => vaginalPlugWorn;
     public bool CatheterValveOpen => catheterValveOpen;
     public BodyFluid.Fluids.BagHangPosition CatheterHangPos => catheterHangPos;
-    public Thing AttachedSterileBag => attachedSterileBag;
+    public Thing AttachedSterileBag => attachedSterileBag != null && !attachedSterileBag.Destroyed ? attachedSterileBag : null;
     public bool HasBuiltInCatheter => hasBuiltInCatheter;
     public bool IsCatheterControlLocked => UrethraLocked;
+
+    public bool IsFullBodyMorph => PieceScope == NanoPieceScope.FullBody
+        || (PieceScope == NanoPieceScope.Auto && NanoBodysuitUtility.IsFullBodyNanoApparel(Suit?.def));
+    public bool IsBodyLayerActive => Suit?.def != null && (!IsFullBodyMorph || bodyForm != NanoBodyForm.None);
 
     public bool HasOpeningCapability(NanoOpeningFlags flag) => (Props.openings & flag) == flag;
     public bool HasPumpCapability(NanoPumpFlags flag) => (Props.pumps & flag) == flag;
@@ -198,8 +202,9 @@ public class Comp_NanoBodysuit : ThingComp
         Scribe_Values.Look(ref aiOpenedAnus, "BodyFluid.NanoAiOpenAnus", false);
     }
 
-    public void NotifyEquipped(Pawn pawn)
+    public override void Notify_Equipped(Pawn pawn)
     {
+        base.Notify_Equipped(pawn);
         ApplyPieceScopeDefaults();
         SyncEffects(pawn);
         Dirty(pawn);
@@ -214,6 +219,9 @@ public class Comp_NanoBodysuit : ThingComp
             hasBuiltInCatheter = false;
             genitalPumpMode = NanoPumpMode.Off;
             addedPlug = false;
+            plugWorn = false;
+            bodyForm = NanoBodyForm.None;
+            hoodForm = NanoHoodForm.None;
             genitalsLocked = anusLocked = urethraLocked = false;
             openGenitals = openAnus = openUrethra = false;
         }
@@ -227,10 +235,25 @@ public class Comp_NanoBodysuit : ThingComp
         }
     }
 
-    public void NotifyUnequipped(Pawn pawn)
+    public override void Notify_Unequipped(Pawn pawn)
     {
+        Thing bag = DetachSterileBag();
+        if (bag != null && !bag.Destroyed && pawn != null)
+            BodyFluid.Fluids.CatheterUtility.MoveBagToWearerInventory(pawn, bag, dropNearIfFull: true);
         ClearEffects(pawn);
         Dirty(pawn);
+        base.Notify_Unequipped(pawn);
+    }
+
+    public override void PostDestroy(DestroyMode mode, Map previousMap)
+    {
+        Thing bag = DetachSterileBag();
+        if (bag != null && !bag.Destroyed && bag.holdingOwner == null && !bag.Spawned
+            && previousMap != null && parent != null && parent.PositionHeld.InBounds(previousMap))
+        {
+            GenPlace.TryPlaceThing(bag, parent.PositionHeld, previousMap, ThingPlaceMode.Near);
+        }
+        base.PostDestroy(mode, previousMap);
     }
 
     public override void CompTickRare()
@@ -635,7 +658,9 @@ public class Comp_NanoBodysuit : ThingComp
 
     public bool AttachSterileBag(Thing bag)
     {
-        if (bag == null || attachedSterileBag != null) return false;
+        if (attachedSterileBag != null && attachedSterileBag.Destroyed)
+            attachedSterileBag = null;
+        if (bag == null || bag.Destroyed || AttachedSterileBag != null) return false;
         if (bag.TryGetComp<BodyFluid.Fluids.Comp_SterileBag>() == null) return false;
         Pawn wearer = Suit?.Wearer;
         if (wearer != null)
@@ -653,7 +678,7 @@ public class Comp_NanoBodysuit : ThingComp
         Thing bag = attachedSterileBag;
         attachedSterileBag = null;
         BodyFluid.UI.Window_ProducerRestrictions.NotifyStateChanged(Suit?.Wearer);
-        return bag;
+        return bag != null && !bag.Destroyed ? bag : null;
     }
 
     void MarkSwitched()
@@ -702,12 +727,16 @@ public class Comp_NanoBodysuit : ThingComp
     void SyncEffects(Pawn pawn)
     {
         if (pawn?.health?.hediffSet == null) return;
-        bool bodyActive = bodyForm != NanoBodyForm.None && Suit?.Wearer == pawn;
-        bool wrapped = bodyForm == NanoBodyForm.Suit && Suit?.Wearer == pawn;
-        SetHediff(pawn, BodyFluidDefOf.BodyFluid_NanoSuitWrapped, wrapped);
-        SetHediff(pawn, BodyFluidDefOf.BodyFluid_NanoHoodMouth, Suit?.Wearer == pawn && MouthCovered);
-        SetHediff(pawn, BodyFluidDefOf.BodyFluid_NanoHoodEars, Suit?.Wearer == pawn && EarsCovered);
-        SyncPlug(pawn, bodyActive && plugWorn);
+        bool isWorn = Suit?.Wearer == pawn;
+        bool bodyActive = isWorn && (!IsFullBodyMorph || bodyForm != NanoBodyForm.None);
+        bool wrapped = isWorn && IsFullBodyMorph && bodyForm == NanoBodyForm.Suit;
+        bool keepWrapped = wrapped || HasOtherWornNanoState(pawn, checkWrapped: true);
+        bool keepMouth = (isWorn && MouthCovered) || HasOtherWornNanoState(pawn, checkMouth: true);
+        bool keepEars = (isWorn && EarsCovered) || HasOtherWornNanoState(pawn, checkEars: true);
+        SetHediff(pawn, BodyFluidDefOf.BodyFluid_NanoSuitWrapped, keepWrapped);
+        SetHediff(pawn, BodyFluidDefOf.BodyFluid_NanoHoodMouth, keepMouth);
+        SetHediff(pawn, BodyFluidDefOf.BodyFluid_NanoHoodEars, keepEars);
+        SyncPlug(pawn, bodyActive && HasPlugCapability(NanoPlugFlags.Anus) && plugWorn);
         SyncPumps(bodyActive);
     }
 
@@ -715,15 +744,35 @@ public class Comp_NanoBodysuit : ThingComp
     {
         SyncPumps(false);
         if (pawn?.health?.hediffSet == null) return;
-        SetHediff(pawn, BodyFluidDefOf.BodyFluid_NanoSuitWrapped, false);
-        SetHediff(pawn, BodyFluidDefOf.BodyFluid_NanoHoodMouth, false);
-        SetHediff(pawn, BodyFluidDefOf.BodyFluid_NanoHoodEars, false);
+        if (!HasOtherWornNanoState(pawn, checkWrapped: true))
+            SetHediff(pawn, BodyFluidDefOf.BodyFluid_NanoSuitWrapped, false);
+        if (!HasOtherWornNanoState(pawn, checkMouth: true))
+            SetHediff(pawn, BodyFluidDefOf.BodyFluid_NanoHoodMouth, false);
+        if (!HasOtherWornNanoState(pawn, checkEars: true))
+            SetHediff(pawn, BodyFluidDefOf.BodyFluid_NanoHoodEars, false);
         SyncPlug(pawn, false);
+    }
+
+    bool HasOtherWornNanoState(Pawn pawn, bool checkWrapped = false, bool checkMouth = false, bool checkEars = false)
+    {
+        var worn = pawn?.apparel?.WornApparel;
+        if (worn == null) return false;
+        for (int i = 0; i < worn.Count; i++)
+        {
+            Apparel ap = worn[i];
+            if (ap == null || ap == Suit) continue;
+            Comp_NanoBodysuit other = ap.TryGetComp<Comp_NanoBodysuit>();
+            if (other == null) continue;
+            if (checkWrapped && other.IsFullBodyMorph && other.BodyForm == NanoBodyForm.Suit) return true;
+            if (checkMouth && other.MouthCovered) return true;
+            if (checkEars && other.EarsCovered) return true;
+        }
+        return false;
     }
 
     void SyncPumps(bool bodyActive)
     {
-        bool runBreast = bodyActive && NanoBodysuitUtility.NanoPumpShouldRun(Suit, breast: true);
+        bool runBreast = bodyActive && HasPumpCapability(NanoPumpFlags.Breast) && NanoBodysuitUtility.NanoPumpShouldRun(Suit, breast: true);
         Comp_PortableBreastPump breast = parent.TryGetComp<Comp_PortableBreastPump>();
         if (breast != null)
         {
@@ -732,18 +781,20 @@ public class Comp_NanoBodysuit : ThingComp
         }
 
         bool runGenital = bodyActive && NanoBodysuitUtility.NanoPumpShouldRun(Suit, breast: false);
+        bool runCum = runGenital && HasPumpCapability(NanoPumpFlags.Cum);
         Comp_PortableCumPump cum = parent.TryGetComp<Comp_PortableCumPump>();
         if (cum != null)
         {
-            cum.SetAutoPump(runGenital);
-            cum.SetForcedMode(runGenital && genitalPumpMode == NanoPumpMode.Forced);
+            cum.SetAutoPump(runCum);
+            cum.SetForcedMode(runCum && genitalPumpMode == NanoPumpMode.Forced);
         }
 
+        bool runVag = runGenital && HasPumpCapability(NanoPumpFlags.Vagina);
         Comp_PortableVaginaPump vag = parent.TryGetComp<Comp_PortableVaginaPump>();
         if (vag != null)
         {
-            vag.SetAutoPump(runGenital);
-            vag.SetForcedMode(runGenital && genitalPumpMode == NanoPumpMode.Forced);
+            vag.SetAutoPump(runVag);
+            vag.SetForcedMode(runVag && genitalPumpMode == NanoPumpMode.Forced);
         }
     }
 

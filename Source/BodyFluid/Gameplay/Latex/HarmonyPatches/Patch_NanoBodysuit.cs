@@ -1,4 +1,5 @@
 using System.Reflection;
+using BodyFluid.Core;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
@@ -18,6 +19,18 @@ public static class Patch_NanoBodysuitGraphic
     {
         if (!NanoBodysuitUtility.IsNanoSuit(apparel)) return true;
         Comp_NanoBodysuit comp = apparel.TryGetComp<Comp_NanoBodysuit>();
+        if (comp != null && comp.BodyStyle == NanoVisualStyle.Invisible)
+        {
+            rec = new ApparelGraphicRecord(null, apparel);
+            __result = false;
+            return false;
+        }
+
+        bool usesMorphSuitPath = apparel.def == BodyFluidDefOf.BodyFluid_NanoBodysuit
+            || (apparel.def?.apparel?.wornGraphicPath?.Contains("BodyFluid_NanoSuit") ?? false);
+        if (!usesMorphSuitPath)
+            return true;
+
         string basePath = NanoBodysuitUtility.BodyPath(comp);
         if (basePath.NullOrEmpty())
         {

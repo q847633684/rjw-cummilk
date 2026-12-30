@@ -14,15 +14,15 @@ public static class ForemilkHindmilkMath
     /// <summary>排空深度 0~1：本次会话中该侧第 ord 件（0-based）相对会话初满度的位置。</summary>
     public static float Depth01(float sessionStartFullness, int emitOrdinalZeroBased)
     {
-        if (sessionStartFullness <= 1e-6f || emitOrdinalZeroBased < 0) return 0f;
+        if (!float.IsFinite(sessionStartFullness) || sessionStartFullness <= 1e-6f || emitOrdinalZeroBased < 0) return 0f;
         return Mathf.Clamp01((emitOrdinalZeroBased + 0.5f) / sessionStartFullness);
     }
 
     /// <summary>由深度调制已算好的基础奶质（含乳腺炎等），用于盖章与营养/市价系数。</summary>
     public static float ModulateQuality(float baseQuality, float depth01)
     {
-        if (baseQuality < 0f) return -1f;
-        depth01 = Mathf.Clamp01(depth01);
+        if (!float.IsFinite(baseQuality) || baseQuality < 0f) return -1f;
+        depth01 = float.IsFinite(depth01) ? Mathf.Clamp01(depth01) : 0f;
         float fore = baseQuality * ForeQualityScale;
         float hind = Mathf.Min(1f, baseQuality * HindQualityScale + HindQualityAdd);
         return Mathf.Lerp(fore, hind, depth01);
@@ -31,7 +31,7 @@ public static class ForemilkHindmilkMath
     /// <summary>与现有质量→营养/市价口径一致：0.5 + 0.5×质量。</summary>
     public static float NutritionAndValueFactor(float stampedQuality)
     {
-        if (stampedQuality < 0f) return 1f;
+        if (!float.IsFinite(stampedQuality) || stampedQuality < 0f) return 1f;
         return 0.5f + 0.5f * Mathf.Clamp01(stampedQuality);
     }
 }

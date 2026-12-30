@@ -1,31 +1,16 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace BodyFluid.Data;
 
 /// <summary>双池左右聚合容量与舒适满口径（更满侧满度÷该侧基础容量）。</summary>
-public static class BreastPoolSideMetrics
+public static partial class BreastPoolSideMetrics
 {
     public const float ComfortFillLine = 0.95f;
 
-    public static void AggregateBaseCaps(IReadOnlyList<BreastPoolEntry> entries, float adaptMult, out float leftCap, out float rightCap)
-    {
-        leftCap = 0f;
-        rightCap = 0f;
-        if (entries == null || adaptMult <= 0f) return;
-        for (int i = 0; i < entries.Count; i++)
-        {
-            var e = entries[i];
-            float c = e.Capacity * adaptMult;
-            if (e.IsLeft) leftCap += c;
-            else rightCap += c;
-        }
-    }
-
     public static float SideComfortRatio(float fullness, float baseCap)
     {
-        if (baseCap < 1e-4f) return 0f;
-        return fullness / baseCap;
+        if (!float.IsFinite(fullness) || !float.IsFinite(baseCap) || baseCap < 1e-4f) return 0f;
+        return Mathf.Max(0f, fullness) / baseCap;
     }
 
     public static float PeakSideComfortRatio(float leftFull, float rightFull, float leftCap, float rightCap)
@@ -33,8 +18,9 @@ public static class BreastPoolSideMetrics
 
     public static bool AnySideAtOrAboveComfortLine(float leftFull, float rightFull, float leftCap, float rightCap, float line = ComfortFillLine)
     {
-        if (leftCap > 1e-4f && SideComfortRatio(leftFull, leftCap) >= line) return true;
-        if (rightCap > 1e-4f && SideComfortRatio(rightFull, rightCap) >= line) return true;
+        if (!float.IsFinite(line)) return false;
+        if (float.IsFinite(leftCap) && leftCap > 1e-4f && SideComfortRatio(leftFull, leftCap) >= line) return true;
+        if (float.IsFinite(rightCap) && rightCap > 1e-4f && SideComfortRatio(rightFull, rightCap) >= line) return true;
         return false;
     }
 
@@ -42,6 +28,7 @@ public static class BreastPoolSideMetrics
     public static int NextTicksFullPoolPeakSide(float leftFull, float rightFull, float leftCap, float rightCap,
         int ticksFullPool, int deltaTicks, float comfortLine = ComfortFillLine)
     {
+        if (!float.IsFinite(comfortLine)) return 0;
         float peak = PeakSideComfortRatio(leftFull, rightFull, leftCap, rightCap);
         if (peak >= comfortLine)
             return ticksFullPool + deltaTicks;

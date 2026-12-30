@@ -7,6 +7,47 @@ namespace BodyFluid.Bond;
 /// <summary>与原版关系追踪器同步：不覆盖血缘，记录伴侣变动并更新可逆状态。</summary>
 public static class RelationSyncGuard
 {
+    public readonly struct TransitionSuppression
+    {
+        public readonly Pawn PawnA;
+        public readonly Pawn PawnB;
+        public readonly PawnRelationDef Def;
+
+        public TransitionSuppression(Pawn pawnA, Pawn pawnB, PawnRelationDef def)
+        {
+            PawnA = pawnA;
+            PawnB = pawnB;
+            Def = def;
+        }
+    }
+
+    [ThreadStatic] static Pawn _suppressPawnA;
+    [ThreadStatic] static Pawn _suppressPawnB;
+    [ThreadStatic] static PawnRelationDef _suppressDef;
+
+    public static TransitionSuppression PushTransitionSuppression(Pawn pawnA, Pawn pawnB, PawnRelationDef def)
+    {
+        var previous = new TransitionSuppression(_suppressPawnA, _suppressPawnB, _suppressDef);
+        _suppressPawnA = pawnA;
+        _suppressPawnB = pawnB;
+        _suppressDef = def;
+        return previous;
+    }
+
+    public static void PopTransitionSuppression(TransitionSuppression previous)
+    {
+        _suppressPawnA = previous.PawnA;
+        _suppressPawnB = previous.PawnB;
+        _suppressDef = previous.Def;
+    }
+
+    static bool IsTransitionSuppressed(Pawn pawn, Pawn other, PawnRelationDef def)
+    {
+        if (_suppressDef == null || def != _suppressDef || pawn == null || other == null) return false;
+        return (pawn == _suppressPawnA && other == _suppressPawnB)
+            || (pawn == _suppressPawnB && other == _suppressPawnA);
+    }
+
     public static void OnDirectRelationAdded(Pawn pawn, Pawn other, PawnRelationDef def)
     {
         if (pawn == null || other == null || def == null) return;
@@ -26,6 +67,7 @@ public static class RelationSyncGuard
     public static void OnDirectRelationRemoved(Pawn pawn, Pawn other, PawnRelationDef def)
     {
         if (pawn == null || other == null) return;
+        if (IsTransitionSuppressed(pawn, other, def)) return;
         if (!SiblingBondUtility.IsSiblingRelation(pawn, other)) return;
         if (def != PawnRelationDefOf.Lover && def != PawnRelationDefOf.Spouse && def != PawnRelationDefOf.Fiance) return;
         var gc = GameComponent_SiblingBond.Ensure();

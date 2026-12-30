@@ -526,6 +526,7 @@
     <BodyFluid.SiblingBond.CatheterRejoined>{0} and {1} rejoined their catheter link.</BodyFluid.SiblingBond.CatheterRejoined>
     <BodyFluid.SiblingBond.RejectSexOnlyYou>I only accept intimacy with my sibling-partner.</BodyFluid.SiblingBond.RejectSexOnlyYou>
     <BodyFluid.SiblingBond.PartnerLeaving>{0} refuses to let {1} leave alone—they move as one.</BodyFluid.SiblingBond.PartnerLeaving>
+    <BodyFluid.SiblingBond.CoSleepRestStat>Sibling co-sleep</BodyFluid.SiblingBond.CoSleepRestStat>
     <BodyFluid.SiblingBond.ArtTitleSuffix>{0} (side by side)</BodyFluid.SiblingBond.ArtTitleSuffix>
     <BodyFluid.SiblingBond.GuardJealousy>{0} resents {1} meddling with their sibling-partner.</BodyFluid.SiblingBond.GuardJealousy>
     <BodyFluid.FluidAccessKeyholderKin>{0} ({1} holds keys)</BodyFluid.FluidAccessKeyholderKin>
@@ -914,6 +915,7 @@
     <BodyFluid.NanoHoodForm>Hood: {0}</BodyFluid.NanoHoodForm>
     <BodyFluid.NanoHoodLock>Hood lock</BodyFluid.NanoHoodLock>
     <BodyFluid.NanoSuitBodyLocked>The nano suit is sealed and the body form is locked.</BodyFluid.NanoSuitBodyLocked>
+    <BodyFluid.NanoSuitHoodLocked>The mouth is blocked or the nano hood is locked.</BodyFluid.NanoSuitHoodLocked>
     <BodyFluid.NanoMouthLockedAlert>Nano hood locked and hungry</BodyFluid.NanoMouthLockedAlert>
     <BodyFluid.NanoMouthLockedAlertDesc>A colonist is hungry while the nano hood covers the mouth and that hood is locked. Unlock the hood or feed them.</BodyFluid.NanoMouthLockedAlertDesc>
     <BodyFluid.Lock.InspectEngraving>Engraving: {0}</BodyFluid.Lock.InspectEngraving>
@@ -1513,6 +1515,7 @@
   <BodyFluid.XRayMenuCleanWombOn>Mark vaginal cleaning</BodyFluid.XRayMenuCleanWombOn>
   <BodyFluid.XRayMenuCleanWombOff>Cancel vaginal cleaning</BodyFluid.XRayMenuCleanWombOff>
   <BodyFluid.XRayMenuOpenWombWindow>Open menstruation womb window</BodyFluid.XRayMenuOpenWombWindow>
+  <BodyFluid.MenstruationWashBlocked>Genital access is blocked; cannot clean the womb.</BodyFluid.MenstruationWashBlocked>
   <BodyFluid.XRayBirthHistory>Births: H {0} · A {1} · E {2}</BodyFluid.XRayBirthHistory>
   <BodyFluid.XRayDevReloadBtn>Reload XRay</BodyFluid.XRayDevReloadBtn>
   <BodyFluid.XRayDevReloadTip>Dev mode: clear caches and hot-reload Assets/XRayV2 plus overlay/tool indexes without restarting</BodyFluid.XRayDevReloadTip>

@@ -131,7 +131,10 @@ public partial class Comp_BodyFluidMilkable : CompMilkable
             return Mathf.Max(0.01f, maxFullness * PoolModelConstants.StretchCapFactor);
         float sum = 0f;
         for (int i = 0; i < entries.Count; i++)
-            sum += entries[i].Capacity * adaptMult * entries[i].StretchCapFactor;
+        {
+            var e = entries[i];
+            sum += e.Capacity * GetSideAdaptationMultiplier(e.Key, e.Capacity, adaptMult) * e.StretchCapFactor;
+        }
         return sum;
     }
 
@@ -168,7 +171,7 @@ public partial class Comp_BodyFluidMilkable : CompMilkable
             BreastPoolEntry e = entries[i];
             if (e.Capacity <= 1e-4f) continue;
             if (!e.AutoStopWithoutOverflow) return false;
-            float stretch = e.Capacity * adapt * e.StretchCapFactor;
+            float stretch = e.Capacity * GetSideAdaptationMultiplier(e.Key, e.Capacity, adapt) * e.StretchCapFactor;
             if (GetFullnessForKey(e.Key) < stretch - 1e-4f) return false;
             any = true;
         }
@@ -256,7 +259,7 @@ public partial class Comp_BodyFluidMilkable : CompMilkable
         {
             var e = entries[i];
             if (!breastFullness.TryGetValue(e.Key, out float cur)) continue;
-            float baseCap = e.Capacity * adaptMult;
+            float baseCap = e.Capacity * GetSideAdaptationMultiplier(e.Key, e.Capacity, adaptMult);
             if (cur <= baseCap) continue;
             float next = baseCap + (cur - baseCap) * shrinkFactor;
             reabsorbed += cur - next;
@@ -473,7 +476,7 @@ public partial class Comp_BodyFluidMilkable : CompMilkable
         {
             var e = entries[i];
             if (!breastFullness.TryGetValue(e.Key, out float cur)) continue;
-            float stretch = e.Capacity * adaptMult * e.StretchCapFactor;
+            float stretch = e.Capacity * GetSideAdaptationMultiplier(e.Key, e.Capacity, adaptMult) * e.StretchCapFactor;
             if (cur > stretch + 1E-4f)
             {
                 breastFullness[e.Key] = stretch;
@@ -615,7 +618,7 @@ public partial class Comp_BodyFluidMilkable : CompMilkable
                     for (int k = start; k < i; k++)
                     {
                         BreastPoolEntry e = entries[k];
-                        float baseCap = e.Capacity * adaptMult;
+                        float baseCap = e.Capacity * GetSideAdaptationMultiplier(e.Key, e.Capacity, adaptMult);
                         float stretchCap = baseCap * e.StretchCapFactor;
                         float current = breastFullness.TryGetValue(e.Key, out float v) ? v : 0f;
                         float pressure = SidePressureFactor(e.AutoStopWithoutOverflow, current, stretchCap);
@@ -650,7 +653,7 @@ public partial class Comp_BodyFluidMilkable : CompMilkable
             {
                 BreastPoolEntry e = entries[i];
                 if (!breastFullness.TryGetValue(e.Key, out float cur)) continue;
-                float baseCap = e.Capacity * adaptMult;
+                float baseCap = e.Capacity * GetSideAdaptationMultiplier(e.Key, e.Capacity, adaptMult);
                 if (cur > baseCap)
                     breastFullness[e.Key] = baseCap + (cur - baseCap) * shrinkFactor;
             }
@@ -677,7 +680,7 @@ public partial class Comp_BodyFluidMilkable : CompMilkable
             {
                 var e = entries[i];
                 if (string.IsNullOrEmpty(e.Key)) continue;
-                float baseCap = e.Capacity * adaptMult;
+                float baseCap = e.Capacity * GetSideAdaptationMultiplier(e.Key, e.Capacity, adaptMult);
                 if (baseCap <= 1e-4f) continue;
                 float ratio = GetFullnessForKey(e.Key) / baseCap;
                 int prev = ticksFullPoolBySide.TryGetValue(e.Key, out int pt) ? pt : 0;
@@ -689,18 +692,32 @@ public partial class Comp_BodyFluidMilkable : CompMilkable
         }
         else
         {
-            BreastPoolSideMetrics.AggregateBaseCaps(entries, adaptMult, out float aggLeftCap, out float aggRightCap);
+            AggregateSideAdaptedBaseCaps(entries, adaptMult, out float aggLeftCap, out float aggRightCap);
             ticksFullPool = BreastPoolSideMetrics.NextTicksFullPoolPeakSide(leftFullness, rightFullness, aggLeftCap, aggRightCap, ticksFullPool, deltaTicks);
         }
         SyncBaseFullness();
         FinishPoolTick(entries, overflowTotal, adaptMult, lactatingComp, deltaTicks);
     }
 
+    void AggregateSideAdaptedBaseCaps(IReadOnlyList<BreastPoolEntry> entries, float adaptMult, out float leftCap, out float rightCap)
+    {
+        leftCap = 0f;
+        rightCap = 0f;
+        if (entries == null || adaptMult <= 0f) return;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            var e = entries[i];
+            float c = e.Capacity * GetSideAdaptationMultiplier(e.Key, e.Capacity, adaptMult);
+            if (e.IsLeft) leftCap += c;
+            else rightCap += c;
+        }
+    }
+
     void FinishPoolTick(IReadOnlyList<BreastPoolEntry> entries, float overflowTotal, float adaptMult, HediffComp_BodyFluidLactating lactatingComp, int deltaTicks)
     {
         if (BodyFluidSettings.enableInflammationModel)
         {
-            BreastPoolSideMetrics.AggregateBaseCaps(entries, adaptMult, out float capL, out float capR);
+            AggregateSideAdaptedBaseCaps(entries, adaptMult, out float capL, out float capR);
             float pressureP = BreastPoolSideMetrics.PeakSideComfortRatio(leftFullness, rightFullness, capL, capR);
             lactatingComp.UpdateInflammation(pressureP, deltaTicks / 2500f, ticksFullPool);
             lactatingComp.TryTriggerMastitisFromInflammation();
@@ -727,7 +744,7 @@ public partial class Comp_BodyFluidMilkable : CompMilkable
             var entry = entries[i];
             if (entry.Capacity <= 1e-4f || string.IsNullOrEmpty(entry.Key)) continue;
 
-            float stretch = entry.Capacity * adaptMult * entry.StretchCapFactor;
+            float stretch = entry.Capacity * GetSideAdaptationMultiplier(entry.Key, entry.Capacity, adaptMult) * entry.StretchCapFactor;
             if (stretch <= 1e-4f) continue;
             float fill = GetFullnessForKey(entry.Key);
             if (fill < stretch * FullThreshold) continue;
@@ -925,7 +942,7 @@ public partial class Comp_BodyFluidMilkable : CompMilkable
         {
             var e = entries[i];
             if (string.IsNullOrEmpty(e.Key)) continue;
-            float cap = e.Capacity * adaptMult;
+            float cap = e.Capacity * GetSideAdaptationMultiplier(e.Key, e.Capacity, adaptMult);
             if (cap < 1e-4f) continue;
             float ratio = GetFullnessForKey(e.Key) / cap;
             keepKeys.Add(e.Key);

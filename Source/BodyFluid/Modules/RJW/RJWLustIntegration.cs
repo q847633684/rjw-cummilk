@@ -114,28 +114,6 @@ public static class RJWLustIntegration
     }
 }
 
-[HarmonyPatch(typeof(ChildcareHelper), nameof(ChildcareHelper.SuckleFromLactatingPawn))]
-public static class ChildcareHelper_SuckleFromLactatingPawn_Patch
-{
-    [HarmonyPostfix]
-    static void Postfix(bool __result, Pawn baby, Pawn feeder)
-    {
-        if (!__result || feeder == null) return;
-        RJWLustIntegration.OnSuckleFromLactatingPawn(feeder, baby);
-    }
-}
-
-[HarmonyPatch(typeof(ChildcareHelper), nameof(ChildcareHelper.Breastfeed))]
-public static class ChildcareHelper_Breastfeed_Patch
-{
-    [HarmonyPostfix]
-    static void Postfix(ref Verse.AI.Toil __result, Pawn pawn, Pawn baby)
-    {
-        if (__result == null || pawn == null) return;
-        __result.AddFinishAction(() => RJWLustIntegration.OnBreastfeedComplete(pawn, baby));
-    }
-}
-
 [HarmonyPatch]
 public static class Need_Sex_NeedInterval_Patch
 {

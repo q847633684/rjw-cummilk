@@ -45,6 +45,14 @@ public static class MeditationCalculator
         return geneBasedMultiplier * familyProximityBonus * themeSpecificBonus;
     }
 
+    internal static void TryApplyThemeMoodletOnTick(Pawn pawn, bool meditationBonusesEnabled, LoreTheme currentLoreTheme)
+    {
+        if (!ModsConfig.RoyaltyActive || !MeetsBaseRequirements(pawn, meditationBonusesEnabled))
+            return;
+        if (GetThemeSpecificBonusCached(pawn, currentLoreTheme) > 1f)
+            TryApplyThemeMoodlet(pawn, currentLoreTheme);
+    }
+
     /// <summary>OPT-04：主题加成按 (Pawn, tick) 缓存；同 tick 内 OnGUI/每 tick 调用只做一次全图扫描。</summary>
     private static float GetThemeSpecificBonusCached(Pawn pawn, LoreTheme currentTheme)
     {

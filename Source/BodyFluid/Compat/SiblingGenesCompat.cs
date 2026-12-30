@@ -31,6 +31,12 @@ public static class SiblingGenesCompat
     static readonly HashSet<int> SpawnedTwinBabyIds = new();
     static readonly Dictionary<long, int> LastTwinBirthTickByPair = new();
 
+    internal static void ClearTransientCaches()
+    {
+        SpawnedTwinBabyIds.Clear();
+        LastTwinBirthTickByPair.Clear();
+    }
+
     public static void ApplyPatches(Harmony harmony)
     {
         if (harmony == null || _pheromonePatched) return;

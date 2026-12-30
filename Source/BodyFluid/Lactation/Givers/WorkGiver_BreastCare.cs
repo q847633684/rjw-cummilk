@@ -46,6 +46,8 @@ public class WorkGiver_BreastCare : WorkGiver_Scanner
         if (t.Thing is Pawn patient
             && LovePartnerRelationUtility.LovePartnerRelationExists(pawn, patient))
             prio += 1f;
+        if (t.Thing is Pawn carePatient)
+            prio += SiblingBondUtility.GetCareBonus(pawn, carePatient);
         return prio;
     }
 

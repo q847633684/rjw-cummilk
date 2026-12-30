@@ -42,11 +42,20 @@ internal static class NiceHealthTabQuickMenu
         return new FloatMenuOption("BodyFluid.XRayMenuLockedNeedUnlock".Translate(holders), null);
     }
 
+    static NanoBodysuitQueryPart ToQueryPart(UnifiedBodyPort port)
+    {
+        if ((port & UnifiedBodyPort.Breasts) != 0) return NanoBodysuitQueryPart.Breasts;
+        if (port == UnifiedBodyPort.Urethra) return NanoBodysuitQueryPart.Bladder;
+        if ((port & UnifiedBodyPort.Genitals) != 0) return NanoBodysuitQueryPart.Genitals;
+        if (port == UnifiedBodyPort.Anus) return NanoBodysuitQueryPart.Anus;
+        return NanoBodysuitQueryPart.Default;
+    }
+
     public static void OpenForPort(Pawn target, UnifiedBodyPort port, Pawn explicitActor = null, bool fromXRay = false)
     {
         _ = explicitActor;
         if (target == null || target.Destroyed || !target.RaceProps.Humanlike) return;
-        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(target);
+        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornCompForPart(target, ToQueryPart(port));
         var opts = new List<FloatMenuOption>(10);
 
         if (BodyPortResolver.IsPortLocked(target, port))
@@ -95,6 +104,27 @@ internal static class NiceHealthTabQuickMenu
         _ = explicitActor;
         if (target == null || target.Destroyed || !target.RaceProps.Humanlike) return;
         Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(target);
+        var wornNanos = new List<Comp_NanoBodysuit>(2);
+        var wornApparel = target.apparel?.WornApparel;
+        if (wornApparel != null)
+        {
+            for (int i = 0; i < wornApparel.Count; i++)
+            {
+                Comp_NanoBodysuit c = wornApparel[i]?.TryGetComp<Comp_NanoBodysuit>();
+                if (c != null) wornNanos.Add(c);
+            }
+        }
+        bool hasActiveNano = false;
+        bool anyNanoLocked = false;
+        for (int i = 0; i < wornNanos.Count; i++)
+        {
+            Comp_NanoBodysuit c = wornNanos[i];
+            if (!c.IsBodyLayerActive) continue;
+            hasActiveNano = true;
+            if (c.IsHololocked || c.BreastsLocked || c.GenitalsLocked || c.AnusLocked || c.UrethraLocked || c.HoodLocked)
+                anyNanoLocked = true;
+        }
+        bool showFullMorphControls = nano != null && nano.IsFullBodyMorph && nano.BodyForm != NanoBodyForm.None;
         var opts = new List<FloatMenuOption>(14);
 
         float overallAssim = FluidInfusionUtility.GetOverallAssimilation(target);
@@ -111,9 +141,8 @@ internal static class NiceHealthTabQuickMenu
         opts.Add(new FloatMenuOption("▸ " + "BodyFluid.FluidAccessFuncAnus".Translate(), () => OpenForPort(target, UnifiedBodyPort.Anus, fromXRay: fromXRay)));
         opts.Add(new FloatMenuOption("▸ " + "BodyFluid.NhtTipMouth".Translate(), () => OpenForPort(target, UnifiedBodyPort.Head, fromXRay: fromXRay)));
 
-        if (nano != null && nano.BodyForm != NanoBodyForm.None)
+        if (showFullMorphControls || hasActiveNano)
         {
-            bool anyNanoLocked = nano.IsHololocked || nano.BreastsLocked || nano.GenitalsLocked || nano.AnusLocked || nano.UrethraLocked || nano.HoodLocked;
             if (anyNanoLocked)
             {
                 opts.Add(MakeLockedOption(target, UnifiedBodyPort.All));
@@ -123,42 +152,55 @@ internal static class NiceHealthTabQuickMenu
                 var suitOpts = new List<FloatMenuOption>(4);
                 suitOpts.Add(new FloatMenuOption("BodyFluid.NhtMenuQuickOpenAll".Translate(), () =>
                 {
-                    nano.SetOpening(
-                        breasts: nano.HasOpeningCapability(NanoOpeningFlags.Breasts) ? true : null,
-                        genitals: nano.HasOpeningCapability(NanoOpeningFlags.Genitals) ? true : null,
-                        anus: nano.HasOpeningCapability(NanoOpeningFlags.Anus) ? true : null,
-                        urethra: nano.HasOpeningCapability(NanoOpeningFlags.Urethra) ? true : null,
-                        byKeyholder: true);
-                    if (nano.HasOpeningCapability(NanoOpeningFlags.Head))
-                        nano.SetOpenMouth(true, byKeyholder: true);
+                    for (int i = 0; i < wornNanos.Count; i++)
+                    {
+                        Comp_NanoBodysuit c = wornNanos[i];
+                        if (!c.IsBodyLayerActive) continue;
+                        c.SetOpening(
+                            breasts: c.HasOpeningCapability(NanoOpeningFlags.Breasts) ? true : null,
+                            genitals: c.HasOpeningCapability(NanoOpeningFlags.Genitals) ? true : null,
+                            anus: c.HasOpeningCapability(NanoOpeningFlags.Anus) ? true : null,
+                            urethra: c.HasOpeningCapability(NanoOpeningFlags.Urethra) ? true : null,
+                            byKeyholder: true);
+                        if (c.HasOpeningCapability(NanoOpeningFlags.Head))
+                            c.SetOpenMouth(true, byKeyholder: true);
+                    }
                     Window_ProducerRestrictions.NotifyStateChanged(target);
                 }));
                 suitOpts.Add(new FloatMenuOption("BodyFluid.NhtMenuQuickCloseAll".Translate(), () =>
                 {
-                    nano.SetOpening(
-                        breasts: nano.HasOpeningCapability(NanoOpeningFlags.Breasts) ? false : null,
-                        genitals: nano.HasOpeningCapability(NanoOpeningFlags.Genitals) ? false : null,
-                        anus: nano.HasOpeningCapability(NanoOpeningFlags.Anus) ? false : null,
-                        urethra: nano.HasOpeningCapability(NanoOpeningFlags.Urethra) ? false : null,
-                        byKeyholder: true);
-                    if (nano.HasOpeningCapability(NanoOpeningFlags.Head))
-                        nano.SetOpenMouth(false, byKeyholder: true);
+                    for (int i = 0; i < wornNanos.Count; i++)
+                    {
+                        Comp_NanoBodysuit c = wornNanos[i];
+                        if (!c.IsBodyLayerActive) continue;
+                        c.SetOpening(
+                            breasts: c.HasOpeningCapability(NanoOpeningFlags.Breasts) ? false : null,
+                            genitals: c.HasOpeningCapability(NanoOpeningFlags.Genitals) ? false : null,
+                            anus: c.HasOpeningCapability(NanoOpeningFlags.Anus) ? false : null,
+                            urethra: c.HasOpeningCapability(NanoOpeningFlags.Urethra) ? false : null,
+                            byKeyholder: true);
+                        if (c.HasOpeningCapability(NanoOpeningFlags.Head))
+                            c.SetOpenMouth(false, byKeyholder: true);
+                    }
                     Window_ProducerRestrictions.NotifyStateChanged(target);
                 }));
 
-                NanoBodyForm nextForm = NextBodyForm(nano.BodyForm);
-                suitOpts.Add(new FloatMenuOption("BodyFluid.NhtMenuCycleBodyForm".Translate(Comp_NanoBodysuit.BodyLabel(nextForm)), () =>
+                if (showFullMorphControls)
                 {
-                    nano.SetBodyForm(nextForm, false, true);
-                    Window_ProducerRestrictions.NotifyStateChanged(target);
-                }));
+                    NanoBodyForm nextForm = NextBodyForm(nano.BodyForm);
+                    suitOpts.Add(new FloatMenuOption("BodyFluid.NhtMenuCycleBodyForm".Translate(Comp_NanoBodysuit.BodyLabel(nextForm)), () =>
+                    {
+                        nano.SetBodyForm(nextForm, false, true);
+                        Window_ProducerRestrictions.NotifyStateChanged(target);
+                    }));
 
-                NanoVisualStyle nextStyle = NextStyle(nano.BodyStyle);
-                suitOpts.Add(new FloatMenuOption("BodyFluid.NhtMenuCycleBodyStyle".Translate(Comp_NanoBodysuit.StyleLabel(nextStyle)), () =>
-                {
-                    nano.SetBodyStyle(nextStyle, true);
-                    Window_ProducerRestrictions.NotifyStateChanged(target);
-                }));
+                    NanoVisualStyle nextStyle = NextStyle(nano.BodyStyle);
+                    suitOpts.Add(new FloatMenuOption("BodyFluid.NhtMenuCycleBodyStyle".Translate(Comp_NanoBodysuit.StyleLabel(nextStyle)), () =>
+                    {
+                        nano.SetBodyStyle(nextStyle, true);
+                        Window_ProducerRestrictions.NotifyStateChanged(target);
+                    }));
+                }
                 AddFolder(opts, "BodyFluid.XRayFolderSuitMaster".Translate(), suitOpts);
             }
         }
@@ -166,7 +208,7 @@ internal static class NiceHealthTabQuickMenu
         if (!BodyPortResolver.IsPortLocked(target, UnifiedBodyPort.Urethra))
         {
             var bagOpts = new List<FloatMenuOption>(3);
-            AddSterileBagOptions(bagOpts, target, nano);
+            AddSterileBagOptions(bagOpts, target, NanoBodysuitUtility.GetWornCompForPart(target, NanoBodysuitQueryPart.Bladder));
             AddFolder(opts, "BodyFluid.XRayFolderSterileBag".Translate(), bagOpts);
         }
 
@@ -213,7 +255,7 @@ internal static class NiceHealthTabQuickMenu
     static void AddBreastOptions(List<FloatMenuOption> opts, Pawn target, Comp_NanoBodysuit nano)
     {
         var pumpOpts = new List<FloatMenuOption>(3);
-        if (nano != null && nano.BodyForm != NanoBodyForm.None)
+        if (nano != null && nano.IsBodyLayerActive)
         {
             if (nano.HasOpeningCapability(NanoOpeningFlags.Breasts))
             {
@@ -225,11 +267,14 @@ internal static class NiceHealthTabQuickMenu
                     Window_ProducerRestrictions.NotifyStateChanged(target);
                 }));
             }
-            AddNanoPumpModeOptions(pumpOpts, nano.BreastPumpMode, mode =>
+            if (nano.HasPumpCapability(NanoPumpFlags.Breast))
             {
-                nano.SetBreastPumpMode(mode, byKeyholder: true);
-                Window_ProducerRestrictions.NotifyStateChanged(target);
-            });
+                AddNanoPumpModeOptions(pumpOpts, nano.BreastPumpMode, mode =>
+                {
+                    nano.SetBreastPumpMode(mode, byKeyholder: true);
+                    Window_ProducerRestrictions.NotifyStateChanged(target);
+                });
+            }
         }
         else
         {
@@ -294,7 +339,7 @@ internal static class NiceHealthTabQuickMenu
 
     static void AddUrethraOptions(List<FloatMenuOption> opts, Pawn target, Comp_NanoBodysuit nano)
     {
-        if (nano != null && nano.BodyForm != NanoBodyForm.None && nano.HasOpeningCapability(NanoOpeningFlags.Urethra))
+        if (nano != null && nano.IsBodyLayerActive && nano.HasOpeningCapability(NanoOpeningFlags.Urethra))
         {
             bool nextOpen = !nano.OpenUrethra;
             opts.Add(new FloatMenuOption((nextOpen ? "BodyFluid.NhtMenuOpenUrethra" : "BodyFluid.NhtMenuCloseUrethra").Translate(), () =>
@@ -351,7 +396,7 @@ internal static class NiceHealthTabQuickMenu
     static void AddGenitalOptions(List<FloatMenuOption> opts, Pawn target, Comp_NanoBodysuit nano)
     {
         var gearOpts = new List<FloatMenuOption>(6);
-        if (nano != null && nano.BodyForm != NanoBodyForm.None)
+        if (nano != null && nano.IsBodyLayerActive)
         {
             if (nano.HasOpeningCapability(NanoOpeningFlags.Genitals))
             {
@@ -362,11 +407,14 @@ internal static class NiceHealthTabQuickMenu
                     Window_ProducerRestrictions.NotifyStateChanged(target);
                 }));
             }
-            AddNanoPumpModeOptions(gearOpts, nano.GenitalPumpMode, mode =>
+            if (nano.HasPumpCapability(NanoPumpFlags.Cum) || nano.HasPumpCapability(NanoPumpFlags.Vagina))
             {
-                nano.SetGenitalPumpMode(mode, byKeyholder: true);
-                Window_ProducerRestrictions.NotifyStateChanged(target);
-            });
+                AddNanoPumpModeOptions(gearOpts, nano.GenitalPumpMode, mode =>
+                {
+                    nano.SetGenitalPumpMode(mode, byKeyholder: true);
+                    Window_ProducerRestrictions.NotifyStateChanged(target);
+                });
+            }
             if (!nano.OpenGenitals && nano.HasPlugCapability(NanoPlugFlags.Vagina))
             {
                 bool nextPlug = !nano.VaginalPlugWorn;
@@ -470,7 +518,7 @@ internal static class NiceHealthTabQuickMenu
 
     static void AddAnusOptions(List<FloatMenuOption> opts, Pawn target, Comp_NanoBodysuit nano)
     {
-        if (nano == null || nano.BodyForm == NanoBodyForm.None) return;
+        if (nano == null || !nano.IsBodyLayerActive) return;
         if (nano.HasOpeningCapability(NanoOpeningFlags.Anus))
         {
             bool nextOpen = !nano.OpenAnus;
@@ -532,7 +580,7 @@ internal static class NiceHealthTabQuickMenu
                 || CatheterUtility.TryGetActiveCatheter(target, out _, out _, out _, out _)
                 || Comp_PortableBreastPump.GetWornBreastPump(target) != null
                 || Comp_PortableGenitalPumpBase.GetWornGenitalPump(target, lockedOnly: false) != null
-                || (nano != null && nano.BodyForm != NanoBodyForm.None);
+                || (nano != null && nano.HasBuiltInCatheter && nano.IsBodyLayerActive);
             if (!allowAttach) return;
             opts.Add(new FloatMenuOption(
                 "BodyFluid.PumpExtSterileBag".Translate() + ": " + "BodyFluid.FluidAccessBagHangShort".Translate(),

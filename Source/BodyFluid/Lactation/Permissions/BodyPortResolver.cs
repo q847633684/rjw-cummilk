@@ -118,14 +118,12 @@ public static class BodyPortResolver
                 Comp_NanoBodysuit nano = ap.TryGetComp<Comp_NanoBodysuit>();
                 if (nano != null)
                 {
-                    if (nano.IsHololocked)
+                    EvaluateNanoLayer(nano, singlePort, ref allOpen, ref hasPartLock, ref hasInnerLock, ref failKey);
+                    if (NanoCoversPort(nano, singlePort) && nano.IsHololocked)
                     {
                         hasMasterLock = true;
                         CheckKeyForGear(actor, ap, ref actorHasAllKeys, ref actorHasPhysicalKeys);
                     }
-                    EvaluateNanoLayer(nano, singlePort, ref allOpen, ref hasPartLock, ref hasInnerLock, ref failKey);
-                    if (NanoCoversPort(nano, singlePort) && nano.IsHololocked)
-                        CheckKeyForGear(actor, ap, ref actorHasAllKeys, ref actorHasPhysicalKeys);
                     continue;
                 }
 
@@ -297,7 +295,7 @@ public static class BodyPortResolver
         ref bool hasInnerLock,
         ref string failKey)
     {
-        if (nano.BodyForm == NanoBodyForm.None && port != UnifiedBodyPort.Head)
+        if (nano.IsFullBodyMorph && nano.BodyForm == NanoBodyForm.None && port != UnifiedBodyPort.Head)
             return;
 
         switch (port)
@@ -482,6 +480,21 @@ public static class BodyPortResolver
             UnifiedBodyPort single = SinglePortOrder[i];
             if ((port & single) == 0) continue;
             if (GetPortFacts(target, single, actor: null).HasAnyPartOrInnerLock)
+                return true;
+        }
+        return false;
+    }
+
+    /// <summary>端口是否被锁闭以致无法正常使用（排除「开启但锁定」状态）。</summary>
+    public static bool IsPortLockedShut(Pawn target, UnifiedBodyPort port)
+    {
+        if (target == null || port == UnifiedBodyPort.None) return false;
+        for (int i = 0; i < SinglePortOrder.Length; i++)
+        {
+            UnifiedBodyPort single = SinglePortOrder[i];
+            if ((port & single) == 0) continue;
+            PortLockFacts f = GetPortFacts(target, single, actor: null);
+            if (f.HasInnerLock || (f.HasPartLock && !f.IsOpen))
                 return true;
         }
         return false;

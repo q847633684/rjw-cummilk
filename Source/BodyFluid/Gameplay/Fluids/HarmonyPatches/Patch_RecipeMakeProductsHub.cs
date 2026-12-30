@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using BodyFluid.Bond;
 using BodyFluid.Latex;
 using HarmonyLib;
 using RimWorld;
@@ -6,7 +7,7 @@ using Verse;
 
 namespace BodyFluid.Fluids;
 
-/// <summary>三处配方产出补丁归口到同一个 MakeRecipeProducts 入口。</summary>
+/// <summary>配方产出唯一 Hub：合并活体乳胶、产主盖章、供体针筒与同胞羁绊餐食通知。</summary>
 [HarmonyPatch(typeof(GenRecipe), nameof(GenRecipe.MakeRecipeProducts))]
 public static class Patch_RecipeMakeProductsHub
 {
@@ -27,5 +28,17 @@ public static class Patch_RecipeMakeProductsHub
         Patch_RecipeProductProducer.Postfix(recipeDef, worker, ingredients, ref __result);
         Patch_LivingLatexRecipes.Postfix(recipeDef, ingredients, ref __result);
         Patch_Recipe_DonorSyringe_CopyDonor.Postfix(recipeDef, ingredients, worker, dominantIngredient, ref __result);
+        if (worker != null && __result != null)
+            __result = WrapSiblingBondMeals(worker, __result);
+    }
+
+    static IEnumerable<Thing> WrapSiblingBondMeals(Pawn worker, IEnumerable<Thing> source)
+    {
+        foreach (Thing t in source)
+        {
+            if (t?.def?.IsNutritionGivingIngestible == true)
+                SiblingBondMealHelper.OnMealProduced(worker, t);
+            yield return t;
+        }
     }
 }

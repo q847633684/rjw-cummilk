@@ -116,6 +116,7 @@ public static class NanoBodysuitUtility
         Comp_NanoBodysuit full = null;
         Comp_NanoBodysuit upper = null;
         Comp_NanoBodysuit lower = null;
+        Comp_NanoBodysuit nonPieceFallback = null;
         for (int i = 0; i < worn.Count; i++)
         {
             Apparel a = worn[i];
@@ -127,13 +128,15 @@ public static class NanoBodysuitUtility
                 upper = comp;
             else if (IsLowerPieceNano(a.def))
                 lower = comp;
+            else
+                nonPieceFallback ??= comp;
         }
 
         if (full != null) return full;
         return part switch
         {
-            NanoBodysuitQueryPart.Breasts => upper,
-            NanoBodysuitQueryPart.Genitals or NanoBodysuitQueryPart.Bladder or NanoBodysuitQueryPart.Anus => lower,
+            NanoBodysuitQueryPart.Breasts => upper ?? nonPieceFallback,
+            NanoBodysuitQueryPart.Genitals or NanoBodysuitQueryPart.Bladder or NanoBodysuitQueryPart.Anus => lower ?? nonPieceFallback,
             _ => GetWornComp(pawn),
         };
     }
@@ -210,7 +213,11 @@ public static class NanoBodysuitUtility
     {
         if (!IsNanoSuit(apparel)) return true;
         Comp_NanoBodysuit nano = apparel.TryGetComp<Comp_NanoBodysuit>();
-        if (nano == null || nano.BodyForm == NanoBodyForm.None) return false;
+        if (nano == null || !nano.IsBodyLayerActive) return false;
+        bool hasCap = breast
+            ? nano.HasPumpCapability(NanoPumpFlags.Breast)
+            : (nano.HasPumpCapability(NanoPumpFlags.Cum) || nano.HasPumpCapability(NanoPumpFlags.Vagina));
+        if (!hasCap) return false;
         if (breast)
         {
             if (nano.OpenBreasts || nano.BreastPumpMode == NanoPumpMode.Off) return false;
@@ -233,11 +240,15 @@ public static class NanoBodysuitUtility
     public static bool TryOpenBodyForAccess(Pawn wearer, JobDef need, out string failKey)
     {
         failKey = null;
-        Comp_NanoBodysuit comp = GetWornComp(wearer);
-        if (comp == null || comp.BodyForm == NanoBodyForm.None) return true;
+        Comp_NanoBodysuit comp = IsBreastNeedJob(need)
+            ? GetWornCompForPart(wearer, NanoBodysuitQueryPart.Breasts)
+            : (IsToiletNeedJob(need) || IsBodyNeedJob(need)
+                ? GetWornCompForPart(wearer, NanoBodysuitQueryPart.Genitals)
+                : GetWornComp(wearer));
+        if (comp == null || !comp.IsBodyLayerActive) return true;
         if (IsBreastNeedJob(need))
         {
-            if (comp.OpenBreasts) return true;
+            if (!comp.HasOpeningCapability(NanoOpeningFlags.Breasts) || comp.OpenBreasts) return true;
             if (comp.BreastsLocked)
             {
                 failKey = "BodyFluid.NanoSuitBodyLocked";
@@ -247,14 +258,19 @@ public static class NanoBodysuitUtility
         }
         if (IsToiletNeedJob(need) || IsBodyNeedJob(need))
         {
-            if (comp.OpenGenitals && comp.OpenAnus) return true;
+            bool needGen = comp.HasOpeningCapability(NanoOpeningFlags.Genitals) && !comp.OpenGenitals;
+            bool needAnus = comp.HasOpeningCapability(NanoOpeningFlags.Anus) && !comp.OpenAnus;
+            if (!needGen && !needAnus) return true;
             // 私处/后庭开口忽略整衣主锁；仅看部位锁
-            if (comp.GenitalsLocked || comp.AnusLocked)
+            if ((needGen && comp.GenitalsLocked) || (needAnus && comp.AnusLocked))
             {
                 failKey = "BodyFluid.NanoSuitBodyLocked";
                 return false;
             }
-            return comp.SetOpening(genitals: true, anus: true, ai: true);
+            return comp.SetOpening(
+                genitals: needGen ? true : (bool?)null,
+                anus: needAnus ? true : (bool?)null,
+                ai: true);
         }
         return TryOpenBodyForAccess(wearer, AiBodyOpenForm(need), out failKey);
     }
@@ -263,7 +279,7 @@ public static class NanoBodysuitUtility
     {
         failKey = null;
         Comp_NanoBodysuit comp = GetWornComp(wearer);
-        if (comp == null || comp.BodyForm == NanoBodyForm.None) return true;
+        if (comp == null || !comp.IsFullBodyMorph || comp.BodyForm == NanoBodyForm.None) return true;
         if (comp.IsHololocked)
         {
             failKey = "BodyFluid.NanoSuitBodyLocked";

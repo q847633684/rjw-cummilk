@@ -26,4 +26,14 @@ public class HediffComp_SpawnOrAdjustControllerHediff : HediffComp
 {
     public HediffCompProperties_SpawnOrAdjustControllerHediff Props => (HediffCompProperties_SpawnOrAdjustControllerHediff)this.props;
 
+    public override void CompPostPostRemoved()
+    {
+        base.CompPostPostRemoved();
+        if (Pawn?.health?.hediffSet == null || Props?.controller == null) return;
+        Hediff matched = Pawn.health.hediffSet.GetFirstHediffOfDef(Props.controller);
+        if (matched is Hediff_CoverageController parentCtrl)
+            global::Cumpilation.Bukkake.Visuals.BukkakeTierCache.Refresh(Pawn, parentCtrl);
+        else
+            global::Cumpilation.Bukkake.Visuals.BukkakeTierCache.Remove(Pawn, Props.controller);
+    }
 }

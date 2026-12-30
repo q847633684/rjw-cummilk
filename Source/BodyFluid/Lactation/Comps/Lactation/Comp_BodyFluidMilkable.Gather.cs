@@ -249,7 +249,7 @@ public partial class Comp_BodyFluidMilkable : CompMilkable
             if (Pawn.HasRealBreastLeafParts() && Pawn.IsNippleSideMissing(e.IsLeft)) continue;
             if (onlyKeys != null && onlyKeys.Count > 0 && !onlyKeys.Contains(e.Key)) continue;
             float cur = GetFullnessForKey(e.Key);
-            float baseCap = e.Capacity * adaptMult;
+            float baseCap = e.Capacity * GetSideAdaptationMultiplier(e.Key, e.Capacity, adaptMult);
             float overflow = Mathf.Max(0f, cur - baseCap);
             if (overflow <= 1e-4f) continue;
             // mult>1：撑大余量放大切入基础容量，仍不抽成负
@@ -515,7 +515,7 @@ public partial class Comp_BodyFluidMilkable : CompMilkable
         {
             var e = entries[order[oi]];
             if (string.IsNullOrEmpty(e.Key) || !CanDrainSideOutlet(e, sideOptions)) continue;
-            float cap = e.Capacity * adaptMult;
+            float cap = e.Capacity * GetSideAdaptationMultiplier(e.Key, e.Capacity, adaptMult);
             if (cap <= 0f) continue;
             float f = GetFullnessForKey(e.Key);
             if (!hasFallback)
@@ -536,7 +536,7 @@ public partial class Comp_BodyFluidMilkable : CompMilkable
         {
             sideKey = fallback.Key;
             fullness = fallbackFull;
-            sideCapacity = fallback.Capacity * adaptMult;
+            sideCapacity = fallback.Capacity * GetSideAdaptationMultiplier(fallback.Key, fallback.Capacity, adaptMult);
             return true;
         }
         return false;
@@ -600,7 +600,7 @@ public partial class Comp_BodyFluidMilkable : CompMilkable
             }
             sideKey = chosen.Key;
             fullness = chosenF;
-            sideCapacity = chosen.Capacity * adaptMult;
+            sideCapacity = chosen.Capacity * GetSideAdaptationMultiplier(chosen.Key, chosen.Capacity, adaptMult);
             return !string.IsNullOrEmpty(sideKey) && sideCapacity > 0f;
         }
 
@@ -608,7 +608,7 @@ public partial class Comp_BodyFluidMilkable : CompMilkable
         if (string.IsNullOrEmpty(e0.Key) || !CanDrainSideOutlet(e0, sideOptions)) return false;
         sideKey = e0.Key;
         fullness = GetFullnessForKey(sideKey);
-        sideCapacity = e0.Capacity * adaptMult;
+        sideCapacity = e0.Capacity * GetSideAdaptationMultiplier(e0.Key, e0.Capacity, adaptMult);
         return sideCapacity > 0f;
     }
 
@@ -644,14 +644,21 @@ public partial class Comp_BodyFluidMilkable : CompMilkable
         float amountToTake;
         if (maxFullness >= 1f)
         {
-            // 大乳：只取整瓶，小数残量留池不白扣
+            // 大乳：只取整瓶，小数残量留池不白扣；强制挤奶时抽入 gatherCarryover
             int whole = Mathf.FloorToInt(available);
-            if (whole <= 0)
+            if (whole > 0)
+            {
+                amountToTake = whole;
+            }
+            else if (doer?.CurJob?.playerForced == true && available > 0f)
+            {
+                amountToTake = available;
+            }
+            else
             {
                 SyncBaseFullness();
                 return;
             }
-            amountToTake = whole;
         }
         else
         {

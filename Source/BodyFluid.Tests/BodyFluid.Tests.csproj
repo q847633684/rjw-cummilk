@@ -15,6 +15,7 @@
   <ItemGroup>
     <!-- 仅链纯公式文件，避免拉整模游戏逻辑进测试 -->
     <Compile Include="..\BodyFluid\Data\LactationPoolState.cs" Link="LactationPoolState.cs" />
+    <Compile Include="..\BodyFluid\Data\BreastPoolSideMetrics.cs" Link="BreastPoolSideMetrics.cs" />
     <Compile Include="..\BodyFluid\Data\BreastDrainMath.cs" Link="BreastDrainMath.cs" />
     <Compile Include="..\BodyFluid\Data\BreastSidePreference.cs" Link="BreastSidePreference.cs" />
     <Compile Include="..\BodyFluid\Data\LactationHormoneMath.cs" Link="LactationHormoneMath.cs" />

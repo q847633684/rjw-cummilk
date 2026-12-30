@@ -55,10 +55,11 @@ public static class DualCultivationMath
     public const float QiDeviationThreshold = 85f;
 
     public static float ClampYinYang(float value)
-        => Math.Clamp(value, MinYinYang, MaxYinYang);
+        => float.IsFinite(value) ? Math.Clamp(value, MinYinYang, MaxYinYang) : 0f;
 
     public static YinYangZone ClassifyZone(float yinYang)
     {
+        if (!float.IsFinite(yinYang)) return YinYangZone.Equilibrium;
         if (yinYang <= -OverloadThreshold) return YinYangZone.YinStasis;
         if (yinYang < -EquilibriumHalfWidth) return YinYangZone.MildYin;
         if (yinYang <= EquilibriumHalfWidth) return YinYangZone.Equilibrium;
@@ -68,7 +69,8 @@ public static class DualCultivationMath
 
     public static float PullTowardZero(float cur, float step)
     {
-        if (step <= 0f) return ClampYinYang(cur);
+        cur = ClampYinYang(cur);
+        if (!float.IsFinite(step) || step <= 0f) return cur;
         if (Math.Abs(cur) <= step) return 0f;
         return cur > 0f ? cur - step : cur + step;
     }
@@ -85,8 +87,9 @@ public static class DualCultivationMath
         float qualityFactor = 1f,
         bool isTwinPartnerSource = false)
     {
-        if (absorbedMl <= 0f) return 0f;
-        float q = Math.Clamp(qualityFactor, 0.5f, 2.0f);
+        if (!float.IsFinite(absorbedMl) || absorbedMl <= 0f) return 0f;
+        if (!float.IsFinite(currentYinYang)) currentYinYang = 0f;
+        float q = float.IsFinite(qualityFactor) ? Math.Clamp(qualityFactor, 0.5f, 2.0f) : 1f;
         float delta = fluidKindCode switch
         {
             1 => 0.80f * absorbedMl * q,    // Cum -> +Yang (10 mL = +8)
@@ -135,7 +138,7 @@ public static class DualCultivationMath
     };
 
     public static bool ShouldTriggerOverload(float yinYang)
-        => Math.Abs(yinYang) >= QiDeviationThreshold;
+        => float.IsFinite(yinYang) && Math.Abs(yinYang) >= QiDeviationThreshold;
 
     /// <summary>
     /// 自动阴阳调和方向偏置：
@@ -143,6 +146,7 @@ public static class DualCultivationMath
     /// </summary>
     public static int ComputeAutoHarmonizeBias(float yyA, float yyB)
     {
+        if (!float.IsFinite(yyA) || !float.IsFinite(yyB)) return 0;
         float diff = yyA - yyB;
         if (Math.Abs(diff) < 10f) return 0;
         return diff > 0f ? 1 : -1;
@@ -151,6 +155,12 @@ public static class DualCultivationMath
     /// <summary>互绑软管物理阴阳平衡传输：守恒移液（deltaA + deltaB == 0），温差不足 12 不传输。</summary>
     public static void ComputeHoseBalanceTransfer(float yinYangA, float yinYangB, out float deltaA, out float deltaB)
     {
+        if (!float.IsFinite(yinYangA) || !float.IsFinite(yinYangB))
+        {
+            deltaA = 0f;
+            deltaB = 0f;
+            return;
+        }
         float diff = yinYangA - yinYangB;
         if (Math.Abs(diff) < 12f)
         {

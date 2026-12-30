@@ -61,7 +61,7 @@ public class Gene_MilkTypeData : IExposable
         geneDef.exclusionTags = new List<string> { "MilkType" };
         geneDef.statFactors = new List<StatModifier>();
         geneDef.statOffsets = new List<StatModifier>();
-        if (geneDef.Icon == BaseContent.BadTex)
+        if (geneDef.Icon == BaseContent.BadTex && cachedIcon != null)
         {
             cachedIcon.SetValue(geneDef, TextureHelper.GenMilkGeneIcon(ThingDef));
         }
@@ -92,11 +92,11 @@ public class Gene_MilkTypeData : IExposable
     }
     /// <summary>与设置页展示一致的等效产奶量倍率（(1+偏移)×倍率）。</summary>
     public float EquivalentMilkAmountMultiplier() =>
-        Mathf.Max(0f, 1f + milkAmountOffset) * milkAmountFactor;
+        Mathf.Max(0f, 1f + milkAmountOffset) * Mathf.Max(0f, milkAmountFactor);
 
     /// <summary>与设置页展示一致的等效泌乳效率倍率。</summary>
     public float EquivalentMilkEfficiencyMultiplier() =>
-        Mathf.Max(0f, 1f + milkEfficiencyOffset) * milkEfficiencyFactor;
+        Mathf.Max(0f, 1f + milkEfficiencyOffset) * Mathf.Max(0f, milkEfficiencyFactor);
 
     public string StatSummary()
     {

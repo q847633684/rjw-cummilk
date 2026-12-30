@@ -240,6 +240,18 @@ public static class RJWSexAndFertility
     internal static void ApplyForPair(Pawn initiator, Pawn partner, xxx.rjwSextype sexType = xxx.rjwSextype.None, object sexProps = null)
     {
         if (initiator == null) return;
+        if (SiblingExclusivityHelper.IsOutsiderBlocked(initiator, partner, SiblingExclusivityHelper.BlockContext.SexInteraction))
+        {
+            SiblingBondAdultExtrasHelper.NotifyOutsiderMeddle(initiator, partner);
+            if (initiator.IsColonistPlayerControlled)
+                Messages.Message("BodyFluid.SiblingBond.RejectSexOnlyYou".Translate(), initiator, MessageTypeDefOf.RejectInput);
+            return;
+        }
+        if (SiblingExclusivityHelper.IsOutsiderBlocked(partner, initiator, SiblingExclusivityHelper.BlockContext.SexInteraction))
+        {
+            SiblingBondAdultExtrasHelper.NotifyOutsiderMeddle(partner, initiator);
+            return;
+        }
         bool breast = IsBreastContactSex(sexType, sexProps);
         float letdownMult = GetBreastContactStimulusMult(sexType, sexProps);
         GiveSexSatisfactionAfterNursing(initiator);
@@ -260,12 +272,13 @@ public static class RJWSexAndFertility
             initiator.GetAnatomyComp()?.BreakHymen(fromSex: true);
             partner?.GetAnatomyComp()?.BreakHymen(fromSex: true);
         }
-        // 同胞伴侣生理/社交副作用在 Patch_SiblingBond.AfterSex 触发，避免 RJW 块硬依赖 SiblingBond。
         if (BodyFluidSettings.rjwLactatingInSexDescriptionEnabled)
         {
             TryGainLactatingSexMemory(initiator);
             if (partner != null) TryGainLactatingSexMemory(partner);
         }
+        if (partner != null)
+            SiblingPhysiologyHelper.OnIntimateInteraction(initiator, partner);
     }
 
     /// <summary>性爱结束后：吸吮方在产主白名单且产主未锁胸时，轻扣一点奶抬 R。</summary>

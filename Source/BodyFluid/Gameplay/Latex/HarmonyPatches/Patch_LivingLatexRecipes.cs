@@ -637,19 +637,3 @@ public static class Patch_LivingLatexRecipes
         }
     }
 }
-
-[HarmonyPatch(typeof(Thing), nameof(Thing.HitPoints), MethodType.Setter)]
-public static class Patch_LivingLatexSuit_HitPointsFloor
-{
-    public static void Prefix(Thing __instance, ref int value)
-    {
-        if (value >= 1) return;
-        if (Scribe.mode != LoadSaveMode.Inactive) return;
-        if (__instance?.def?.useHitPoints != true) return;
-        if (__instance is not Apparel ap) return;
-        Pawn wearer = ap.Wearer;
-        if (wearer == null || wearer.Dead || wearer.Destroyed) return;
-        if (ap.TryGetComp<Comp_LivingLatexSuit>() == null) return;
-        value = 1;
-    }
-}

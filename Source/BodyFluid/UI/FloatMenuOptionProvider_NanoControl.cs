@@ -44,10 +44,19 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
         bool armbinder = BodyPortResolver.IsWearingArmbinder(actor);
 
         var lockOpts = new List<FloatMenuOption>(10);
-        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(target);
-
-        if (nano != null && nano.IsHololocked)
+        var worn = target.apparel.WornApparel;
+        int hololockedNanoCount = 0;
+        for (int i = 0; i < worn.Count; i++)
         {
+            Comp_NanoBodysuit c = worn[i]?.TryGetComp<Comp_NanoBodysuit>();
+            if (c != null && c.IsHololocked) hololockedNanoCount++;
+        }
+
+        for (int i = 0; i < worn.Count; i++)
+        {
+            Comp_NanoBodysuit nano = worn[i]?.TryGetComp<Comp_NanoBodysuit>();
+            if (nano == null || !nano.IsHololocked) continue;
+
             TryAddNanoPartLockOption(lockOpts, actor, target, nano, isSelf, canTouch,
                 UnifiedBodyPort.Breasts, NanoOpeningFlags.Breasts,
                 "BodyFluid.FluidAccessFuncBreasts", nano.BreastsLocked,
@@ -76,6 +85,8 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
             if (nano.Suit != null && RjwBondageHelper.HasMatchingPhysicalHolokey(actor, nano.Suit))
             {
                 string masterLabel = "BodyFluid.FluidAccessMasterUnlock".Translate();
+                if (hololockedNanoCount > 1)
+                    masterLabel = $"{masterLabel} ({nano.Suit.LabelCap})";
                 if (armbinder)
                 {
                     lockOpts.Add(new FloatMenuOption(
@@ -89,11 +100,12 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
                 else
                 {
                     string modeTag = isSelf ? "" : $" ({"BodyFluid.MapLockModeWalk".Translate()})";
+                    Comp_NanoBodysuit capturedNano = nano;
                     lockOpts.Add(new FloatMenuOption(masterLabel + modeTag, () =>
                     {
                         Action doUnlock = () =>
                         {
-                            if (nano.Suit.TryGetComp<Comp_LockableApparel>()?.UnlockAndReturnLock(
+                            if (capturedNano.Suit.TryGetComp<Comp_LockableApparel>()?.UnlockAndReturnLock(
                                     actor, usedPhysicalKey: null, dropApparel: false, allowNeuralKey: false) == true)
                                 Window_ProducerRestrictions.NotifyStateChanged(target);
                         };
@@ -108,11 +120,10 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
             }
         }
 
-        var worn = target.apparel.WornApparel;
         for (int i = 0; i < worn.Count; i++)
         {
             Apparel ap = worn[i];
-            if (ap == null || ap == nano?.Suit) continue;
+            if (ap == null || ap.TryGetComp<Comp_NanoBodysuit>() != null) continue;
             Comp_LockableApparel lc = ap.TryGetComp<Comp_LockableApparel>();
             if (lc == null || !lc.IsLocked) continue;
 

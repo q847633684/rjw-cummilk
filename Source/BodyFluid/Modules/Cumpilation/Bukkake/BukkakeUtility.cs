@@ -91,6 +91,11 @@ public class BukkakeUtility
         Hediff splash = HediffMaker.MakeHediff(splashDef, receiver, bodyPart);
         splash.Severity = Math.Min(severity, 1.0f);
         receiver.health.AddHediff(splash);
+        if (receiver?.health != null)
+        {
+            bool head = HediffComp_BukkakeSurfaceWet.IsHeadBodyPart(bodyPart);
+            BukkakeSurfaceDryHelper.NotifySplash(receiver, head, !head, splashDef);
+        }
     }
 
     public static void AddAndCalculateControllers(HediffDef splashDef, Pawn carrier)
@@ -269,6 +274,14 @@ public class BukkakeUtility
         }
 
         targetParts = targetParts.Where(f => f != null && (receiver.health?.hediffSet == null || !receiver.health.hediffSet.PartIsMissing(f))).ToList();
+        if (targetParts.Count == 0 && receiver != null && props != null
+            && (props.sexType == xxx.rjwSextype.Fellatio || props.sexType == xxx.rjwSextype.Cunnilingus))
+        {
+            BodyPartRecord jaw = receiver.RaceProps?.body?.AllParts?.Find(x => x.def == JawDef)
+                ?? receiver.RaceProps?.body?.AllParts?.Find(x => x.def == BodyPartDefOf.Head);
+            if (jaw != null)
+                targetParts.Add(jaw);
+        }
         //ModLog.Debug($"Got {targetParts.Count} for {receiver} pawns Bukkake with {props.sexType}");
         return targetParts;
     }

@@ -180,7 +180,8 @@ public class JobDriver_BodyFluidMilk : JobDriver_Milk
                     gatherSpeedCache *= BodyFluid.Compat.RjwGenesCompat.OrgasmRushDrainFactor(Target);
             }
             gatherProgress += gatherSpeedCache + (MilkBuilding?.SpeedOffset() ?? 0f);
-            if (MilkBuilding != null && (MilkBuilding.def == BodyFluidDefOf.BodyFluid_MilkingElectric
+            if (MilkBuilding != null && (MilkBuilding.def == BodyFluidDefOf.BodyFluid_MilkingPump
+                || MilkBuilding.def == BodyFluidDefOf.BodyFluid_MilkingElectric
                 || MilkBuilding.def == BodyFluidDefOf.BodyFluid_AnimalMilkingStation))
                 MilkBuilding.SyncMilkingVisual(Target, gatherProgress, workTotal);
             if (!(gatherProgress >= workTotal))
@@ -226,12 +227,19 @@ public class JobDriver_BodyFluidMilk : JobDriver_Milk
         }
         wait.AddEndCondition(delegate
         {
-
             if (Target == null || Target.Destroyed) return JobCondition.Incompletable;
             Comp_BodyFluidMilkable comp = Target.Comp_BodyFluidMilkable();
-            if (comp != null && comp.ActiveAndFull)
+            if (comp != null)
             {
-                return JobCondition.Ongoing;
+                if (job.playerForced)
+                {
+                    if (comp.IsActiveNow && (comp.UseVanillaAnimalTrack ? comp.Fullness > 0.001f : comp.TotalPoolEquivalent() > 0.001f))
+                        return JobCondition.Ongoing;
+                }
+                else if (comp.ActiveAndFull)
+                {
+                    return JobCondition.Ongoing;
+                }
             }
 
             return JobCondition.Incompletable;

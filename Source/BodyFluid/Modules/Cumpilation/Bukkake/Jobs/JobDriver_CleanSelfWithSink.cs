@@ -98,7 +98,7 @@ public class JobDriver_CleanSelfWithSink : JobDriver
             if (resetProgress)
             {
                 progress = 0f;
-                BukkakeSurfaceDryHelper.TryAdultFullBodyWashVisibleFluids(pawn, FluidSink);
+                BukkakeSurfaceDryHelper.TryClearDryingTopLayerOnBodyWash(pawn);
             }
             severitycache = hediffcache.Severity;
             if (float.IsNaN(severitycache)) //TODO: Figure out WHY NaN is here

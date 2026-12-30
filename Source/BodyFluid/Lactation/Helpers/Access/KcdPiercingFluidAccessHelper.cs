@@ -25,7 +25,8 @@ public static class KcdPiercingFluidAccessHelper
             Hediff h = list[i];
             if (h == null) continue;
             if (h.def != NippleDef && h.def != NippleBotched) continue;
-            if (h.Severity < 0.99f) return true;
+            if (h is BodyFluid.KCD.Hediff_Piercing hp && hp.HolePermanent) continue;
+            if (h.Severity < BodyFluid.KCD.PiercingEffectRules.HealedSeverityThreshold) return true;
         }
         return false;
     }

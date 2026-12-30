@@ -134,13 +134,6 @@ public static class HarmonyPatchSelfCheck
                 "WorkGiver_Breastfeed.PotentialWorkThingsGlobal");
 
             CheckPatched(harmony,
-                AccessTools.Method(typeof(BodyFluid.Lactation.PawnMilkQueryExtensions), nameof(BodyFluid.Lactation.PawnMilkQueryExtensions.MilkAmount)),
-                "PawnMilkQueryExtensions.MilkAmount");
-            CheckPatched(harmony,
-                AccessTools.Method(typeof(BodyFluid.Lactation.PawnMilkQueryExtensions), nameof(BodyFluid.Lactation.PawnMilkQueryExtensions.MilkDef)),
-                "PawnMilkQueryExtensions.MilkDef");
-
-            CheckPatched(harmony,
                 AccessTools.Method(typeof(Need_Food), nameof(Need_Food.GetTipString)),
                 "Need_Food.GetTipString");
             CheckPatched(harmony,
@@ -180,9 +173,6 @@ public static class HarmonyPatchSelfCheck
             CheckPatched(harmony,
                 AccessTools.Method(typeof(Pawn_ApparelTracker), nameof(Pawn_ApparelTracker.IsLocked)),
                 "Pawn_ApparelTracker.IsLocked");
-            CheckPatched(harmony,
-                AccessTools.Method(typeof(PawnRenderer), "RenderPawnAt"),
-                "PawnRenderer.RenderPawnAt");
             CheckPatched(harmony,
                 AccessTools.Method(typeof(Pawn_JobTracker), nameof(Pawn_JobTracker.StartJob)),
                 "Pawn_JobTracker.StartJob");

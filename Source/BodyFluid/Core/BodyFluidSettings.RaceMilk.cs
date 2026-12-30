@@ -103,6 +103,7 @@ internal partial class BodyFluidSettings : ModSettings
     #region Internal setting getters
     internal static bool IsMilkable(string name)
     {
+        if (string.IsNullOrEmpty(name)) return false;
         if (raceCannotLactate != null && raceCannotLactate.Contains(name))
             return false;
         if (raceCanAlwaysLactate != null && raceCanAlwaysLactate.Contains(name))
@@ -115,6 +116,7 @@ internal partial class BodyFluidSettings : ModSettings
     }
     internal static bool IsMilkable(Pawn pawn)
     {
+        if (pawn?.def?.defName == null) return false;
         return IsMilkable(pawn.def.defName);
     }
     /// <summary>这些产物默认在名字上标产主。已有存档里玩家关掉的标记不会被改回来。</summary>
@@ -182,7 +184,7 @@ internal partial class BodyFluidSettings : ModSettings
     }
     internal static bool CanBreastfeedEver(Pawn mom, Pawn baby)
     {
-        if (mom == baby) { return false; }
+        if (mom == null || baby == null || mom == baby || mom.RaceProps == null || baby.RaceProps == null) { return false; }
         if (mom.RaceProps.Humanlike && !mom.IsAdult()) { return false; }
         if (mom.RaceProps.Humanlike && humanlikeBreastfeed.AllowBreastfeeding)
         {
@@ -281,6 +283,7 @@ internal partial class BodyFluidSettings : ModSettings
     }
     internal static float GetMilkAmount(Pawn pawn)
     {
+        if (pawn?.def?.defName == null) return 0f;
         return namesToProducts.GetWithFallback(pawn.def.defName, new RaceMilkType()).milkAmount;
     }
     /// <summary>当前催乳素耐受严重度 t ∈ [0,1]；完全由游戏内 Hediff/Comp 决定。</summary>

@@ -1,35 +1,24 @@
 using System.Collections.Generic;
 using System.Linq;
-using HarmonyLib;
 using BodyFluid.Core;
-using rjw;
-using rjw.Modules.Interactions;
-using UnityEngine;
-using Verse;
 using BodyFluid.Data;
 using BodyFluid.Lactation;
-using BodyFluid.Fluids;
-using BodyFluid.Latex;
-using BodyFluid.Bond;
-using BodyFluid.Gear;
+using rjw;
+using rjw.Modules.Interactions;
+using Verse;
 
 namespace BodyFluid.RJW;
 
 /// <summary>
-/// 挤奶上限乘乳房流体分量：SoftSqrt 用 Def×partFluid（不含尺寸）；
-/// FullFluidMultiplier 用完整 Comp.FluidMultiplier。Fluid.consumable 可覆盖奶 Def。
+/// 挤奶上限与奶 Def 的 RJW 乳房流体分量修正（原 Patch_ExtensionHelper_MilkAmount 自补丁直接内联调用）。
 /// </summary>
-[HarmonyPatch]
-public static class Patch_ExtensionHelper_MilkAmount
+public static class RjwMilkAmountHelper
 {
-    [HarmonyPostfix]
-    [HarmonyPatch(typeof(PawnMilkQueryExtensions), nameof(PawnMilkQueryExtensions.MilkAmount))]
-    public static void MilkAmount_Postfix(Pawn pawn, ref float __result)
+    public static void ApplyMilkAmountMultiplier(Pawn pawn, ref float result)
     {
         IEnumerable<ISexPartHediff> breasts = BreastsOf(pawn);
         if (breasts.EnumerableNullOrEmpty()) return;
 
-        // 关尺寸：与池 fluid=1 对齐，每对贡献 1，不吃 FM；不挂流体为零警报
         if (!BodyFluidSettings.rjwBreastSizeEnabled)
         {
             int pairs = 0;
@@ -42,11 +31,11 @@ public static class Patch_ExtensionHelper_MilkAmount
             if (pairs <= 0)
             {
                 Alert_FluidMultiplier.Culprits.Remove(pawn);
-                __result = 0f;
+                result = 0f;
                 return;
             }
             Alert_FluidMultiplier.Culprits.Remove(pawn);
-            __result *= pairs;
+            result *= pairs;
             return;
         }
 
@@ -58,7 +47,6 @@ public static class Patch_ExtensionHelper_MilkAmount
         {
             Hediff hed = b as Hediff;
             if (hed != null && RJWBreastTypeProfile.Get(hed.def).ExcludeFromMilkPool) continue;
-            // SoftSqrt：未钳 Def×part（与流速基倍同源）；Full：原始 Comp.FM。Alert 看 rawSum，乘子再 Clamp 0～3。
             float m = fullFm
                 ? (b?.GetPartComp()?.FluidMultiplier ?? 0f)
                 : BreastPoolExtensions.GetSizeIndependentBreastFluidBaseRaw(hed);
@@ -69,40 +57,38 @@ public static class Patch_ExtensionHelper_MilkAmount
         if (n <= 0)
         {
             Alert_FluidMultiplier.Culprits.Remove(pawn);
-            __result = 0f;
+            result = 0f;
             return;
         }
         if (rawSum <= 0f)
             Alert_FluidMultiplier.Culprits.Add(pawn);
         else
             Alert_FluidMultiplier.Culprits.Remove(pawn);
-        __result *= multiplier;
+        result *= multiplier;
     }
 
-    [HarmonyPrefix]
-    [HarmonyPatch(typeof(PawnMilkQueryExtensions), nameof(PawnMilkQueryExtensions.MilkDef))]
-    public static bool MilkDef_Prefix(Pawn pawn, ref ThingDef __result)
+    public static bool TryOverrideMilkDef(Pawn pawn, out ThingDef result)
     {
-        if (pawn == null) return true;
+        result = null;
+        if (pawn == null) return false;
         if (ModsConfig.AnomalyActive && pawn.IsEntity && BodyFluidDefOf.BodyFluid_AlienMilk != null)
-            return true;
+            return false;
         if (pawn.genes?.GenesListForReading.Any(x => x.Active && x.def.defName.StartsWith(Constants.MILK_TYPE_PREFIX)) == true)
-            return true;
+            return false;
 
-        __result = null;
         IEnumerable<ISexPartHediff> breasts = BreastsOf(pawn);
-        if (breasts.EnumerableNullOrEmpty()) return true;
+        if (breasts.EnumerableNullOrEmpty()) return false;
 
         foreach (ISexPartHediff breast in breasts)
         {
             if (breast is Hediff excluded && RJWBreastTypeProfile.Get(excluded.def).ExcludeFromMilkPool) continue;
             if (breast.GetPartComp()?.Fluid?.consumable is ThingDef consumable && consumable.defName != "Milk")
             {
-                __result = consumable;
-                return false;
+                result = consumable;
+                return true;
             }
         }
-        return true;
+        return false;
     }
 
     static IEnumerable<ISexPartHediff> BreastsOf(Pawn pawn)

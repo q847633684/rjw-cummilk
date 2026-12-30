@@ -36,10 +36,10 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
         if (clickedThing?.def == BodyFluidDefOf.BodyFluid_SterileBag && clickedThing.Spawned)
         {
             bool hasCath = CatheterUtility.TryGetActiveCatheter(sel, out _, out _, out Thing existing, out _);
-            var nanoSelf = NanoBodysuitUtility.GetWornComp(sel);
+            var nanoSelf = NanoBodysuitUtility.GetWornCompForPart(sel, NanoBodysuitQueryPart.Bladder);
             bool hasPump = Comp_PortableBreastPump.GetWornBreastPump(sel) != null
                 || Comp_PortableGenitalPumpBase.GetWornGenitalPump(sel, lockedOnly: false) != null
-                || (nanoSelf != null && nanoSelf.BodyForm != NanoBodyForm.None && !CatheterUtility.IsBuiltInHiddenByOpenUrethra(sel));
+                || (nanoSelf != null && nanoSelf.HasBuiltInCatheter && nanoSelf.IsBodyLayerActive && !CatheterUtility.IsBuiltInHiddenByOpenUrethra(sel));
             if (!hasCath && !hasPump) yield break;
             if (existing != null || (nanoSelf != null && nanoSelf.AttachedSterileBag != null)) yield break;
             if (!sel.CanReach(clickedThing, PathEndMode.ClosestTouch, Danger.Deadly)) yield break;
@@ -88,10 +88,10 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
         bool armbound = BodyPortResolver.IsWearingArmbinder(sel);
         Thing bagInInv = FindBagInInventory(sel);
         bool targetHasCath = CatheterUtility.TryGetActiveCatheter(target, out _, out _, out Thing existingBag, out _);
-        var nanoT = NanoBodysuitUtility.GetWornComp(target);
+        var nanoT = NanoBodysuitUtility.GetWornCompForPart(target, NanoBodysuitQueryPart.Bladder);
         bool targetHasPump = Comp_PortableBreastPump.GetWornBreastPump(target) != null
             || Comp_PortableGenitalPumpBase.GetWornGenitalPump(target, lockedOnly: false) != null
-            || (nanoT != null && nanoT.BodyForm != NanoBodyForm.None && !CatheterUtility.IsBuiltInHiddenByOpenUrethra(target));
+            || (nanoT != null && nanoT.HasBuiltInCatheter && nanoT.IsBodyLayerActive && !CatheterUtility.IsBuiltInHiddenByOpenUrethra(target));
         if (bagInInv != null && (targetHasCath || targetHasPump) && existingBag == null && (nanoT == null || nanoT.AttachedSterileBag == null))
         {
             string hangLabel = "BodyFluid.SterileBagHangOnOther".Translate(target.LabelShort);
@@ -171,7 +171,9 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
 
     static string InfuseBlockReason(Pawn actor, Pawn target, FluidInfusionChamber chamber)
     {
-        var nano = NanoBodysuitUtility.GetWornComp(target);
+        var nano = NanoBodysuitUtility.GetWornCompForPart(
+            target,
+            chamber == FluidInfusionChamber.Anus ? NanoBodysuitQueryPart.Anus : NanoBodysuitQueryPart.Genitals);
         UnifiedBodyPort port = chamber == FluidInfusionChamber.Anus ? UnifiedBodyPort.Anus : UnifiedBodyPort.Vagina;
         var facts = BodyPortResolver.GetPortFacts(target, port, actor);
         var decision = AccessPolicy.Evaluate(new AccessRequest

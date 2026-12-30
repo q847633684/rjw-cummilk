@@ -1,21 +1,20 @@
 using System.Reflection;
+using BodyFluid.Data;
+using BodyFluid.Fluids;
+using BodyFluid.Gear;
 using HarmonyLib;
 using RimWorld;
 using Verse;
-using BodyFluid.Data;
-using BodyFluid.Fluids;
-using BodyFluid.Latex;
-using BodyFluid.Bond;
-using BodyFluid.Gear;
 
 namespace BodyFluid.Lactation;
 
 /// <summary>
-/// 真菌风味制品腐败进度增速减半。挂私有 TickInterval，覆盖 Rare 与 Interval（背包/远行队同路径）。
-/// 见 记忆库/逻辑.md §12.16。
+/// Unified CompRottable.TickInterval patch:
+/// - Freezes rot while stored in an active cryo semen bank.
+/// - Halves rot speed for fungoid-origin milk products.
 /// </summary>
 [HarmonyPatch]
-public static class Patch_MilkFlavorRot
+public static class Patch_CompRottable_Unified
 {
     static MethodBase TargetMethod()
         => AccessTools.Method(typeof(CompRottable), "TickInterval", new[] { typeof(int) });
@@ -23,14 +22,21 @@ public static class Patch_MilkFlavorRot
     static bool Prepare() => TargetMethod() != null;
 
     [HarmonyPrefix]
-    static void Prefix(CompRottable __instance, out float __state)
+    static bool Prefix(CompRottable __instance, out float __state)
     {
+        if (Building_CryoSemenBank.IsInActiveCryoBank(__instance.parent))
+        {
+            __state = -1f;
+            return false;
+        }
         __state = __instance.RotProgress;
+        return true;
     }
 
     [HarmonyPostfix]
     static void Postfix(CompRottable __instance, float __state)
     {
+        if (__state < 0f) return;
         var show = __instance.parent?.TryGetComp<Comp_ShowProducer>();
         if (show?.flavorOrigin != MilkFlavorOrigin.Fungoid) return;
         float delta = __instance.RotProgress - __state;

@@ -55,7 +55,7 @@ public class WorkGiver_BodyFluidMilk : WorkGiver_Milk
                 return false;
             if (!forced && !animalComp.ActiveAndFull)
                 return false;
-            if (forced && !animalComp.IsActiveNow)
+            if (forced && (!animalComp.IsActiveNow || animalComp.Fullness <= 0.01f))
                 return false;
             return pawn.CanReserve(target, 1, -1, null, forced);
         }
@@ -136,6 +136,8 @@ public class WorkGiver_BodyFluidMilk : WorkGiver_Milk
         Comp_BodyFluidMilkable comp = target.Comp_BodyFluidMilkable();
         // 强制指令保留原来的找点顺序，未满时仍先给出缺机器提示。
         if (!forced && !CanAutoMilkNow(comp, target))
+            return false;
+        if (forced && (comp?.IsActiveNow != true || comp.TotalPoolEquivalent() <= 0.01f))
             return false;
 
         spot = NursingSpotHelper.PickMilkingSpot(pawn, target, hand, machine);

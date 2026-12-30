@@ -162,6 +162,35 @@ public class Comp_LivingLatexSuit : ThingComp
         return lineageLine + "\n" + activityLine;
     }
 
+    public override void Notify_Equipped(Pawn pawn)
+    {
+        base.Notify_Equipped(pawn);
+        if (pawn != null) SyncPawnLivingLatexHediffs(pawn);
+    }
+
+    public override void Notify_Unequipped(Pawn pawn)
+    {
+        if (pawn != null) SyncPawnLivingLatexHediffs(pawn);
+        base.Notify_Unequipped(pawn);
+    }
+
+    public override void PostPreApplyDamage(ref DamageInfo dinfo, out bool absorbed)
+    {
+        base.PostPreApplyDamage(ref dinfo, out absorbed);
+        if (absorbed || parent?.def?.useHitPoints != true) return;
+        if (parent is not Apparel ap) return;
+        Pawn wearer = ap.Wearer;
+        if (wearer == null || wearer.Dead || wearer.Destroyed) return;
+        if (parent.HitPoints <= 1)
+        {
+            absorbed = true;
+            return;
+        }
+        float maxAllowed = parent.HitPoints - 1;
+        if (dinfo.Amount > maxAllowed)
+            dinfo.SetAmount(maxAllowed);
+    }
+
     public override void CompTickRare()
     {
         base.CompTickRare();

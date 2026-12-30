@@ -222,54 +222,6 @@ public static class MilkingSprayVisualHelper
     }
 }
 
-
-/// <summary>溢奶湿衣叠层 + 体表挂液（同一 RenderPawnAt 后缀）。</summary>
-[HarmonyPatch]
-public static class Patch_PawnRenderer_RealisticOverlays
-{
-    static MethodBase _target;
-    static AccessTools.FieldRef<PawnRenderer, Pawn> _pawnField;
-
-    public static bool Prepare()
-    {
-        _target = AccessTools.Method(typeof(PawnRenderer), "RenderPawnAt");
-        if (_target == null) return false;
-        _pawnField = AccessTools.FieldRefAccess<PawnRenderer, Pawn>("pawn");
-        return true;
-    }
-
-    public static MethodBase TargetMethod() => _target;
-
-    public static void Postfix(PawnRenderer __instance)
-    {
-        Pawn pawn = _pawnField(__instance);
-        if (pawn?.Map == null || !pawn.Spawned) return;
-        if (pawn.Dead || !pawn.RaceProps.Humanlike) return;
-        if (!PawnRenderPoseVisualHelper.ShouldDrawChestOverlay(pawn)) return;
-        PawnRenderPoseVisualHelper.SyncApparelForRenderPass(pawn);
-
-        var milk = pawn.Comp_BodyFluidMilkable();
-        if (milk != null && RealisticOverflowWetHelper.MaxWet01(milk) >= 0.08f
-            && TorsoOuterApparelWetHelper.HasVisibleTorsoLayer(pawn))
-        {
-            float wetAlt = AltitudeLayer.Pawn.AltitudeFor() + 0.028f;
-            BreastWetVisualHelper.DrawChestWetLayers(pawn, milk, wetAlt);
-        }
-
-        PortablePumpCupOverlayHelper.Draw(pawn, AltitudeLayer.Pawn.AltitudeFor() + 0.032f);
-
-        if (BodyFluidDefOf.BodyFluid_BodyFluidFacade == null) return;
-        var h = pawn.health?.hediffSet?.GetFirstHediffOfDef(BodyFluidDefOf.BodyFluid_BodyFluidFacade);
-        var comp = h?.TryGetComp<HediffComp_BodyFluidFacade>();
-        if (comp == null) return;
-        var levels = comp.Levels;
-        if (levels.Max01 < 0.06f) return;
-        float flash = BodyFluidVisualHelper.ActivityFlash01(pawn);
-        float fluidAlt = AltitudeLayer.Pawn.AltitudeFor() + 0.025f;
-        BodyFluidMapVisualHelper.DrawBodyFluidRemind(pawn, levels, flash, fluidAlt);
-    }
-}
-
 internal static class TorsoOuterApparelWetHelper
 {
     public static bool HasVisibleTorsoLayer(Pawn pawn)

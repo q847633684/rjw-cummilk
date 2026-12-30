@@ -30,6 +30,7 @@ public static class AnatomyRoutingMath
     /// <summary>按真实 mL 与单瓶营养严格 1:1 计算吸收营养 / 同化 HP。</summary>
     public static float ComputeNutritionForMl(float absorbedMl, float mlPerBottle, float nutritionPerBottle)
     {
+        if (!float.IsFinite(absorbedMl) || !float.IsFinite(mlPerBottle) || !float.IsFinite(nutritionPerBottle)) return 0f;
         if (absorbedMl <= 0f || mlPerBottle <= 0.001f || nutritionPerBottle <= 0f) return 0f;
         return (absorbedMl / mlPerBottle) * nutritionPerBottle;
     }
@@ -54,8 +55,9 @@ public static class AnatomyRoutingMath
     /// <summary>三腔室共享上限：剩余容量 = 上限 - 本系统已占 - 其他系统(Cumpilation等)已占。</summary>
     public static float ComputeSharedChamberRemainingMl(float maxCapMl, float infusionMl, float otherSystemMl)
     {
-        float inf = infusionMl < 0f ? 0f : infusionMl;
-        float oth = otherSystemMl < 0f ? 0f : otherSystemMl;
+        if (!float.IsFinite(maxCapMl) || maxCapMl <= 0f) return 0f;
+        float inf = float.IsFinite(infusionMl) && infusionMl > 0f ? infusionMl : 0f;
+        float oth = float.IsFinite(otherSystemMl) && otherSystemMl > 0f ? otherSystemMl : 0f;
         float rem = maxCapMl - inf - oth;
         return rem > 0f ? rem : 0f;
     }
@@ -83,6 +85,7 @@ public static class AnatomyRoutingMath
     /// <summary>1:1:1 同化换算：1 营养 = 1 同化 HP = 1 活性衣耐久。</summary>
     public static float FluidMlToAssimilationHp(float ml, float unitMl, float thingNutrition)
     {
+        if (!float.IsFinite(ml) || !float.IsFinite(unitMl) || !float.IsFinite(thingNutrition)) return 0f;
         if (ml <= 0f || unitMl <= 0f || thingNutrition <= 0f) return 0f;
         return (ml / unitMl) * thingNutrition;
     }

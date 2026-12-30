@@ -140,11 +140,12 @@ public class CumflationUtility
         return true;
     }
 
-    public static bool CanCumflate(ISexPartHediff part) => CanCumflate(part.GetPartComp().Fluid);
+    public static bool CanCumflate(ISexPartHediff part) => CanCumflate(part?.GetPartComp()?.Fluid);
 
     public static bool CanCumflate(SexFluidDef def)
     {
-        return def.tags.Select(tag => tag.ToLower()).Any(tag => tag == "cancumflate");
+        if (def?.tags == null) return false;
+        return def.tags.Any(tag => string.Equals(tag, "cancumflate", StringComparison.OrdinalIgnoreCase));
     }
 
     /// <summary>

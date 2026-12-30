@@ -32,7 +32,8 @@ public static class BreastAsymmetryMath
 
     public static void SplitCapacity(float hediffCap, float leftWeight, out float leftCap, out float rightCap)
     {
-        if (hediffCap < 0f) hediffCap = 0f;
+        if (!float.IsFinite(hediffCap) || hediffCap < 0f) hediffCap = 0f;
+        if (!float.IsFinite(leftWeight)) leftWeight = 1f;
         if (leftWeight < MinLeftWeight) leftWeight = MinLeftWeight;
         if (leftWeight > MaxLeftWeight) leftWeight = MaxLeftWeight;
         leftCap = hediffCap * leftWeight;
@@ -42,8 +43,8 @@ public static class BreastAsymmetryMath
     /// <summary>满度相对撑大硬顶 → 侧状态 Severity ∈ [0,1]。</summary>
     public static float SideSeverityFromFill(float fullness, float baseCap, float stretchCapFactor)
     {
-        if (baseCap <= 1e-5f) return 0f;
-        float stretch = stretchCapFactor > 0.01f ? stretchCapFactor : 1.2f;
+        if (!float.IsFinite(fullness) || !float.IsFinite(baseCap) || baseCap <= 1e-5f) return 0f;
+        float stretch = float.IsFinite(stretchCapFactor) && stretchCapFactor > 0.01f ? stretchCapFactor : 1.2f;
         float stretchCap = baseCap * stretch;
         if (stretchCap <= 1e-5f) return 0f;
         float v = fullness / stretchCap;

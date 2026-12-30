@@ -117,11 +117,18 @@ public static class PawnMilkQueryExtensions
 
     public static ThingDef MilkDef(this Pawn pawn)
     {
+        if (BodyFluid.RJW.RjwMilkAmountHelper.TryOverrideMilkDef(pawn, out ThingDef rjwDef))
+            return rjwDef;
         if (BodyFluid.Compat.RjwGenesCompat.HasCumBreasts(pawn))
             return DefDatabase<ThingDef>.GetNamedSilentFail("Cumpilation_Cum") ?? BodyFluidSettings.GetMilkProductDef(pawn);
         return BodyFluidSettings.GetMilkProductDef(pawn);
     }
-    public static float MilkAmount(this Pawn pawn) => BodyFluidSettings.GetMilkAmount(pawn);
+    public static float MilkAmount(this Pawn pawn)
+    {
+        float amt = BodyFluidSettings.GetMilkAmount(pawn);
+        BodyFluid.RJW.RjwMilkAmountHelper.ApplyMilkAmountMultiplier(pawn, ref amt);
+        return amt;
+    }
     public static bool MilkTypeCanBreastfeed(this Pawn mom) => BodyFluidSettings.MilkTypeCanBreastfeed(mom);
     public static bool CanBreastfeedEver(this Pawn mom, Pawn baby) => BodyFluidSettings.CanBreastfeedEver(mom, baby);
 }
