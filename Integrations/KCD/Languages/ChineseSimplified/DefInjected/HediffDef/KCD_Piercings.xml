@@ -68,4 +68,92 @@
 
 	<KCD_ModScar.label>穿孔撕裂疤痕</KCD_ModScar.label>
 	<KCD_ModScar.description>因位置不当的穿孔被强行拆除后留下的撕裂疤痕。</KCD_ModScar.description>
+
+	<KCD_Piercing_Lobe.stages.0.label>新穿</KCD_Piercing_Lobe.stages.0.label>
+	<KCD_Piercing_Lobe.stages.1.label>愈合中</KCD_Piercing_Lobe.stages.1.label>
+	<KCD_Piercing_Lobe.stages.2.label>已愈合</KCD_Piercing_Lobe.stages.2.label>
+
+	<KCD_Piercing_Helix.stages.0.label>新穿</KCD_Piercing_Helix.stages.0.label>
+	<KCD_Piercing_Helix.stages.1.label>愈合中</KCD_Piercing_Helix.stages.1.label>
+	<KCD_Piercing_Helix.stages.2.label>已愈合</KCD_Piercing_Helix.stages.2.label>
+
+	<KCD_Piercing_Conch.stages.0.label>新穿</KCD_Piercing_Conch.stages.0.label>
+	<KCD_Piercing_Conch.stages.1.label>愈合中</KCD_Piercing_Conch.stages.1.label>
+	<KCD_Piercing_Conch.stages.2.label>已愈合</KCD_Piercing_Conch.stages.2.label>
+
+	<KCD_Piercing_Tragus.stages.0.label>新穿</KCD_Piercing_Tragus.stages.0.label>
+	<KCD_Piercing_Tragus.stages.1.label>愈合中</KCD_Piercing_Tragus.stages.1.label>
+	<KCD_Piercing_Tragus.stages.2.label>已愈合</KCD_Piercing_Tragus.stages.2.label>
+
+	<KCD_Piercing_Daith.stages.0.label>新穿</KCD_Piercing_Daith.stages.0.label>
+	<KCD_Piercing_Daith.stages.1.label>愈合中</KCD_Piercing_Daith.stages.1.label>
+	<KCD_Piercing_Daith.stages.2.label>已愈合</KCD_Piercing_Daith.stages.2.label>
+
+	<KCD_Piercing_Rook.stages.0.label>新穿</KCD_Piercing_Rook.stages.0.label>
+	<KCD_Piercing_Rook.stages.1.label>愈合中</KCD_Piercing_Rook.stages.1.label>
+	<KCD_Piercing_Rook.stages.2.label>已愈合</KCD_Piercing_Rook.stages.2.label>
+
+	<KCD_Piercing_Nostril.stages.0.label>新穿</KCD_Piercing_Nostril.stages.0.label>
+	<KCD_Piercing_Nostril.stages.1.label>愈合中</KCD_Piercing_Nostril.stages.1.label>
+	<KCD_Piercing_Nostril.stages.2.label>已愈合</KCD_Piercing_Nostril.stages.2.label>
+
+	<KCD_Piercing_Septum.stages.0.label>新穿</KCD_Piercing_Septum.stages.0.label>
+	<KCD_Piercing_Septum.stages.1.label>愈合中</KCD_Piercing_Septum.stages.1.label>
+	<KCD_Piercing_Septum.stages.2.label>已愈合</KCD_Piercing_Septum.stages.2.label>
+
+	<KCD_Piercing_Labret.stages.0.label>新穿</KCD_Piercing_Labret.stages.0.label>
+	<KCD_Piercing_Labret.stages.1.label>愈合中</KCD_Piercing_Labret.stages.1.label>
+	<KCD_Piercing_Labret.stages.2.label>已愈合</KCD_Piercing_Labret.stages.2.label>
+
+	<KCD_Piercing_Philtrum.stages.0.label>新穿</KCD_Piercing_Philtrum.stages.0.label>
+	<KCD_Piercing_Philtrum.stages.1.label>愈合中</KCD_Piercing_Philtrum.stages.1.label>
+	<KCD_Piercing_Philtrum.stages.2.label>已愈合</KCD_Piercing_Philtrum.stages.2.label>
+
+	<KCD_Piercing_SnakeBites.stages.0.label>新穿</KCD_Piercing_SnakeBites.stages.0.label>
+	<KCD_Piercing_SnakeBites.stages.1.label>愈合中</KCD_Piercing_SnakeBites.stages.1.label>
+	<KCD_Piercing_SnakeBites.stages.2.label>已愈合</KCD_Piercing_SnakeBites.stages.2.label>
+
+	<KCD_Piercing_Tongue.stages.0.label>新穿</KCD_Piercing_Tongue.stages.0.label>
+	<KCD_Piercing_Tongue.stages.1.label>愈合中</KCD_Piercing_Tongue.stages.1.label>
+	<KCD_Piercing_Tongue.stages.2.label>已愈合</KCD_Piercing_Tongue.stages.2.label>
+
+	<KCD_Piercing_Navel.stages.0.label>新穿</KCD_Piercing_Navel.stages.0.label>
+	<KCD_Piercing_Navel.stages.1.label>愈合中</KCD_Piercing_Navel.stages.1.label>
+	<KCD_Piercing_Navel.stages.2.label>已愈合</KCD_Piercing_Navel.stages.2.label>
+
+	<KCD_Piercing_Corset.stages.0.label>新穿</KCD_Piercing_Corset.stages.0.label>
+	<KCD_Piercing_Corset.stages.1.label>愈合中</KCD_Piercing_Corset.stages.1.label>
+	<KCD_Piercing_Corset.stages.2.label>已愈合</KCD_Piercing_Corset.stages.2.label>
+
+	<KCD_Piercing_Nipple.stages.0.label>新穿</KCD_Piercing_Nipple.stages.0.label>
+	<KCD_Piercing_Nipple.stages.1.label>愈合中</KCD_Piercing_Nipple.stages.1.label>
+	<KCD_Piercing_Nipple.stages.2.label>已愈合</KCD_Piercing_Nipple.stages.2.label>
+
+	<KCD_Piercing_PA.stages.0.label>新穿</KCD_Piercing_PA.stages.0.label>
+	<KCD_Piercing_PA.stages.1.label>愈合中</KCD_Piercing_PA.stages.1.label>
+	<KCD_Piercing_PA.stages.2.label>已愈合</KCD_Piercing_PA.stages.2.label>
+
+	<KCD_Piercing_VCH.stages.0.label>新穿</KCD_Piercing_VCH.stages.0.label>
+	<KCD_Piercing_VCH.stages.1.label>愈合中</KCD_Piercing_VCH.stages.1.label>
+	<KCD_Piercing_VCH.stages.2.label>已愈合</KCD_Piercing_VCH.stages.2.label>
+
+	<KCD_Piercing_Albertina.stages.0.label>新穿</KCD_Piercing_Albertina.stages.0.label>
+	<KCD_Piercing_Albertina.stages.1.label>愈合中</KCD_Piercing_Albertina.stages.1.label>
+	<KCD_Piercing_Albertina.stages.2.label>已愈合</KCD_Piercing_Albertina.stages.2.label>
+
+	<KCD_Piercing_Frenum.stages.0.label>新穿</KCD_Piercing_Frenum.stages.0.label>
+	<KCD_Piercing_Frenum.stages.1.label>愈合中</KCD_Piercing_Frenum.stages.1.label>
+	<KCD_Piercing_Frenum.stages.2.label>已愈合</KCD_Piercing_Frenum.stages.2.label>
+
+	<KCD_Piercing_Guiche.stages.0.label>新穿</KCD_Piercing_Guiche.stages.0.label>
+	<KCD_Piercing_Guiche.stages.1.label>愈合中</KCD_Piercing_Guiche.stages.1.label>
+	<KCD_Piercing_Guiche.stages.2.label>已愈合</KCD_Piercing_Guiche.stages.2.label>
+
+	<KCD_Piercing_ClitGlans.stages.0.label>新穿</KCD_Piercing_ClitGlans.stages.0.label>
+	<KCD_Piercing_ClitGlans.stages.1.label>愈合中</KCD_Piercing_ClitGlans.stages.1.label>
+	<KCD_Piercing_ClitGlans.stages.2.label>已愈合</KCD_Piercing_ClitGlans.stages.2.label>
+
+	<KCD_Piercing_Prostate.stages.0.label>新穿</KCD_Piercing_Prostate.stages.0.label>
+	<KCD_Piercing_Prostate.stages.1.label>愈合中</KCD_Piercing_Prostate.stages.1.label>
+	<KCD_Piercing_Prostate.stages.2.label>已愈合</KCD_Piercing_Prostate.stages.2.label>
 </LanguageData>

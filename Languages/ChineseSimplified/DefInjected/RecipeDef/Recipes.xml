@@ -1,8 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 	<BodyFluid_TreatMastitis.label>治疗乳腺炎</BodyFluid_TreatMastitis.label>
+	<BodyFluid_TreatMastitis.description>排空并治疗堵塞或发炎的乳房。需要挤奶站研究。</BodyFluid_TreatMastitis.description>
+	<BodyFluid_TreatMastitis.jobString>正在治疗乳腺炎。</BodyFluid_TreatMastitis.jobString>
 	<ExtractCum.label>抽取腹内精液</ExtractCum.label>
+	<ExtractCum.description>从该角色胀满的阴道中抽出精液。</ExtractCum.description>
+	<ExtractCum.jobString>正在抽取精液。</ExtractCum.jobString>
 	<BodyFluid_CookHumanMilkYogurt.label>制作人奶酸奶</BodyFluid_CookHumanMilkYogurt.label>
+	<BodyFluid_CookHumanMilkYogurt.description>将人奶发酵成人奶酸奶。</BodyFluid_CookHumanMilkYogurt.description>
+	<BodyFluid_CookHumanMilkYogurt.jobString>正在制作酸奶。</BodyFluid_CookHumanMilkYogurt.jobString>
 	<BodyFluid_CookHumanMilkCheese.label>制作人奶奶酪</BodyFluid_CookHumanMilkCheese.label>
+	<BodyFluid_CookHumanMilkCheese.description>将人奶凝成奶酪。</BodyFluid_CookHumanMilkCheese.description>
+	<BodyFluid_CookHumanMilkCheese.jobString>正在制作奶酪。</BodyFluid_CookHumanMilkCheese.jobString>
 	<BodyFluid_BrewHumanMilkMash.label>酿造人奶发酵醪</BodyFluid_BrewHumanMilkMash.label>
+	<BodyFluid_BrewHumanMilkMash.description>用人奶制备用于酿造的发酵醪。</BodyFluid_BrewHumanMilkMash.description>
+	<BodyFluid_BrewHumanMilkMash.jobString>正在制作奶醪。</BodyFluid_BrewHumanMilkMash.jobString>
 </LanguageData>

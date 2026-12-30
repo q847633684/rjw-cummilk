@@ -1,13 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 	<BodyFluid_Lactation_Enhanced.label>高产泌乳</BodyFluid_Lactation_Enhanced.label>
+	<BodyFluid_Lactation_Enhanced.labelShortAdj>高产泌乳</BodyFluid_Lactation_Enhanced.labelShortAdj>
+	<BodyFluid_Lactation_Enhanced.description>携带此基因者泌乳能力更强。</BodyFluid_Lactation_Enhanced.description>
 	<BodyFluid_Lactation_Poor.label>低产泌乳</BodyFluid_Lactation_Poor.label>
+	<BodyFluid_Lactation_Poor.labelShortAdj>低产泌乳</BodyFluid_Lactation_Poor.labelShortAdj>
+	<BodyFluid_Lactation_Poor.description>携带此基因者泌乳能力较弱。</BodyFluid_Lactation_Poor.description>
 	<BodyFluid_Permanent_Lactation.label>永久泌乳</BodyFluid_Permanent_Lactation.label>
+	<BodyFluid_Permanent_Lactation.labelShortAdj>永久泌乳</BodyFluid_Permanent_Lactation.labelShortAdj>
+	<BodyFluid_Permanent_Lactation.description>携带此基因者会永久泌乳。</BodyFluid_Permanent_Lactation.description>
 	<BodyFluid_BirthLactation_Nurturing.label>产后丰乳</BodyFluid_BirthLactation_Nurturing.label>
+	<BodyFluid_BirthLactation_Nurturing.labelShortAdj>产后丰乳</BodyFluid_BirthLactation_Nurturing.labelShortAdj>
+	<BodyFluid_BirthLactation_Nurturing.description>分娩后泌乳驱动力与初始奶量更强。</BodyFluid_BirthLactation_Nurturing.description>
 	<BodyFluid_BirthLactation_Depleted.label>产后亏乳</BodyFluid_BirthLactation_Depleted.label>
+	<BodyFluid_BirthLactation_Depleted.labelShortAdj>产后亏乳</BodyFluid_BirthLactation_Depleted.labelShortAdj>
+	<BodyFluid_BirthLactation_Depleted.description>分娩后身体亏空，泌乳驱动力与初始奶量更弱。</BodyFluid_BirthLactation_Depleted.description>
 	<BodyFluid_Letdown_Keen.label>敏锐喷乳</BodyFluid_Letdown_Keen.label>
+	<BodyFluid_Letdown_Keen.labelShortAdj>敏锐喷乳</BodyFluid_Letdown_Keen.labelShortAdj>
+	<BodyFluid_Letdown_Keen.description>挤奶与哺乳时喷乳反应更强，喷乳反射上升更快。</BodyFluid_Letdown_Keen.description>
 	<BodyFluid_Letdown_Dull.label>迟钝喷乳</BodyFluid_Letdown_Dull.label>
+	<BodyFluid_Letdown_Dull.labelShortAdj>迟钝喷乳</BodyFluid_Letdown_Dull.labelShortAdj>
+	<BodyFluid_Letdown_Dull.description>喷乳迟缓，挤奶后喷乳反射上升较慢。</BodyFluid_Letdown_Dull.description>
 	<BodyFluid_Mastitis_Resistant.label>乳腺炎抗性</BodyFluid_Mastitis_Resistant.label>
+	<BodyFluid_Mastitis_Resistant.labelShortAdj>乳腺炎抗性</BodyFluid_Mastitis_Resistant.labelShortAdj>
+	<BodyFluid_Mastitis_Resistant.description>不易乳腺堵塞与发炎，乳腺炎风险明显更低。</BodyFluid_Mastitis_Resistant.description>
 	<BodyFluid_Mastitis_Prone.label>乳腺炎易感</BodyFluid_Mastitis_Prone.label>
+	<BodyFluid_Mastitis_Prone.labelShortAdj>乳腺炎易感</BodyFluid_Mastitis_Prone.labelShortAdj>
+	<BodyFluid_Mastitis_Prone.description>容易乳腺堵塞与发炎，乳腺炎风险更高。</BodyFluid_Mastitis_Prone.description>
 	<BodyFluid_Low_Prolactin_Tolerance.label>稳态催乳响应</BodyFluid_Low_Prolactin_Tolerance.label>
+	<BodyFluid_Low_Prolactin_Tolerance.labelShortAdj>稳态催乳</BodyFluid_Low_Prolactin_Tolerance.labelShortAdj>
+	<BodyFluid_Low_Prolactin_Tolerance.description>催乳素耐受积累更慢，药物催乳效果维持更久。</BodyFluid_Low_Prolactin_Tolerance.description>
 </LanguageData>

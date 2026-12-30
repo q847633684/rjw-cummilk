@@ -1,12 +1,14 @@
 # 体液（Body Fluids / TianTian.BodyFluids）总进度与状态（PROGRESS）
 
-> HEAD: `9ff748d5` + 本轮 WIP（性腺尺寸接入排精、生育、郁结与健康页） | 更新时间: 2026-12-30 19:20 (北京时间)
+> HEAD: `e45fc7ad` + 本轮 WIP（性腺尺寸接入排精、生育、郁结与健康页） | 更新时间: 2026-12-30 21:06 (北京时间)
+> 实机验收见 `docs/QA_CHECKLIST.md` 6.11：总结论仍不通过。生育双乘已改代码，待重启目视；女性年龄曲线仍未生效。
 > 本文件是唯一活跃进度与状态真源。历史记录见 `docs/archive/`，多 AI 交接见 `docs/HANDOFF.md`，实机人工验收见 `docs/QA_CHECKLIST.md`，挂起贴图见 `docs/ART_BACKLOG.md`。
 
 ## 1. 近期落地（已入库）
 
 - **性腺尺寸接入现行系统（2026-12-30 WIP）**：
   - [x] 左右睾丸/卵巢按角色稳定掷直径，阴囊掷松弛；睾丸直径缩放 RJW 排精量，卵巢/睾丸完好度与直径进入生育，阴囊松弛影响容积与郁结，健康页悬停显示。
+  - [x] 原版怀孕开启时，RJW 生育 Postfix 不再重复乘性腺倍率（`RJWSexAndFertility.cs`）。待重启后核对健康页不再出现 182%。
 - **Gonadz Reloaded 改回互斥（2026-12-30 WIP）**：
   - [x] 删除 `Compat/GonadzCompat.cs` 及流速/生育/解剖同步/设置页全部软桥调用；`About.xml` 将 `RJW.GonadzReloaded` 写回 `<incompatibleWith>`。
 - **实机未翻译与社交卡报错（2026-12-30 WIP）**：

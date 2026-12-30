@@ -40,10 +40,13 @@
   <BodyFluid_RitualLetdownBoost.description>集体挤奶仪式后的短时喷乳增益。</BodyFluid_RitualLetdownBoost.description>
   <BodyFluid_RitualLetdownBoost.stages.0.label>赐福喷乳</BodyFluid_RitualLetdownBoost.stages.0.label>
   <BodyFluid_Lactating_Drug.label>药物泌乳</BodyFluid_Lactating_Drug.label>
+  <BodyFluid_Lactating_Drug.description>药物诱发的泌乳。</BodyFluid_Lactating_Drug.description>
   <BodyFluid_Lactating_Drug.stages.0.label>泌乳中</BodyFluid_Lactating_Drug.stages.0.label>
   <BodyFluid_Lactating_Permanent.label>永久泌乳</BodyFluid_Lactating_Permanent.label>
+  <BodyFluid_Lactating_Permanent.description>永久泌乳。</BodyFluid_Lactating_Permanent.description>
   <BodyFluid_Lactating_Permanent.stages.0.label>泌乳中</BodyFluid_Lactating_Permanent.stages.0.label>
   <BodyFluid_Heavy_Lactating_Permanent.label>重度永久泌乳</BodyFluid_Heavy_Lactating_Permanent.label>
+  <BodyFluid_Heavy_Lactating_Permanent.description>重度永久泌乳。</BodyFluid_Heavy_Lactating_Permanent.description>
   <BodyFluid_Heavy_Lactating_Permanent.stages.0.label>泌乳中</BodyFluid_Heavy_Lactating_Permanent.stages.0.label>
 
   <!-- ========== 乳井 Health Conditions ========== -->
@@ -60,6 +63,7 @@
   <!-- Cumpilation_Hediff_BukkakeController 精液覆盖 -->
   <Cumpilation_Hediff_BukkakeController.label>精液覆盖</Cumpilation_Hediff_BukkakeController.label>
   <Cumpilation_Hediff_BukkakeController.description>身上沾满精液。</Cumpilation_Hediff_BukkakeController.description>
+  <Cumpilation_Hediff_BukkakeController.stages.0.label>微量</Cumpilation_Hediff_BukkakeController.stages.0.label>
   <Cumpilation_Hediff_BukkakeController.stages.1.label>少量</Cumpilation_Hediff_BukkakeController.stages.1.label>
   <Cumpilation_Hediff_BukkakeController.stages.2.label>较多</Cumpilation_Hediff_BukkakeController.stages.2.label>
   <Cumpilation_Hediff_BukkakeController.stages.3.label>满身</Cumpilation_Hediff_BukkakeController.stages.3.label>
@@ -67,10 +71,15 @@
   <!-- Cumpilation_Hediff_SpunkkakeController 虫精覆盖 -->
   <Cumpilation_Hediff_SpunkkakeController.label>虫精覆盖</Cumpilation_Hediff_SpunkkakeController.label>
   <Cumpilation_Hediff_SpunkkakeController.description>身上沾满虫精。</Cumpilation_Hediff_SpunkkakeController.description>
+  <Cumpilation_Hediff_SpunkkakeController.stages.0.label>微量</Cumpilation_Hediff_SpunkkakeController.stages.0.label>
+  <Cumpilation_Hediff_SpunkkakeController.stages.1.label>少量</Cumpilation_Hediff_SpunkkakeController.stages.1.label>
+  <Cumpilation_Hediff_SpunkkakeController.stages.2.label>较多</Cumpilation_Hediff_SpunkkakeController.stages.2.label>
+  <Cumpilation_Hediff_SpunkkakeController.stages.3.label>满身</Cumpilation_Hediff_SpunkkakeController.stages.3.label>
 
   <!-- Cumpilation_Hediff_GirlcumkakeController 爱液覆盖 -->
   <Cumpilation_Hediff_GirlcumkakeController.label>潮吹液覆盖</Cumpilation_Hediff_GirlcumkakeController.label>
   <Cumpilation_Hediff_GirlcumkakeController.description>身上沾满潮吹液。</Cumpilation_Hediff_GirlcumkakeController.description>
+  <Cumpilation_Hediff_GirlcumkakeController.stages.0.label>微量</Cumpilation_Hediff_GirlcumkakeController.stages.0.label>
   <Cumpilation_Hediff_GirlcumkakeController.stages.1.label>湿润</Cumpilation_Hediff_GirlcumkakeController.stages.1.label>
   <Cumpilation_Hediff_GirlcumkakeController.stages.2.label>浸湿</Cumpilation_Hediff_GirlcumkakeController.stages.2.label>
   <Cumpilation_Hediff_GirlcumkakeController.stages.3.label>湿透</Cumpilation_Hediff_GirlcumkakeController.stages.3.label>
@@ -96,6 +105,7 @@
 
   <!-- Deflating 泄精中 -->
   <Deflating.label>泄精中</Deflating.label>
+  <Deflating.description>该角色正在泄出体内积存的体液。</Deflating.description>
 
   <!-- Cumpilation_Cumstuffed 精液饱腹 -->
   <Cumpilation_Cumstuffed.label>精液饱腹</Cumpilation_Cumstuffed.label>
@@ -111,11 +121,16 @@
   <Cumpilation_InsectSpunkStuffed.label>虫精饱腹</Cumpilation_InsectSpunkStuffed.label>
   <Cumpilation_InsectSpunkStuffed.labelNoun>虫精饱腹</Cumpilation_InsectSpunkStuffed.labelNoun>
   <Cumpilation_InsectSpunkStuffed.description>虫子产的可不止卵。</Cumpilation_InsectSpunkStuffed.description>
+  <Cumpilation_InsectSpunkStuffed.stages.0.label>轻微鼓胀</Cumpilation_InsectSpunkStuffed.stages.0.label>
+  <Cumpilation_InsectSpunkStuffed.stages.1.label>鼓胀</Cumpilation_InsectSpunkStuffed.stages.1.label>
+  <Cumpilation_InsectSpunkStuffed.stages.2.label>满</Cumpilation_InsectSpunkStuffed.stages.2.label>
+  <Cumpilation_InsectSpunkStuffed.stages.3.label>过度饱腹</Cumpilation_InsectSpunkStuffed.stages.3.label>
 
   <!-- Cumpilation_BlueBalls 蛋疼 -->
   <Cumpilation_BlueBalls.label>蛋疼</Cumpilation_BlueBalls.label>
   <Cumpilation_BlueBalls.labelNoun>蛋疼</Cumpilation_BlueBalls.labelNoun>
   <Cumpilation_BlueBalls.description>压力在积聚。</Cumpilation_BlueBalls.description>
+  <Cumpilation_BlueBalls.stages.0.label>可忽略</Cumpilation_BlueBalls.stages.0.label>
   <Cumpilation_BlueBalls.stages.1.label>可觉察</Cumpilation_BlueBalls.stages.1.label>
   <Cumpilation_BlueBalls.stages.2.label>肿胀</Cumpilation_BlueBalls.stages.2.label>
   <Cumpilation_BlueBalls.stages.3.label>胀痛</Cumpilation_BlueBalls.stages.3.label>
@@ -124,6 +139,7 @@
   <Cumpilation_Drained.label>耗尽</Cumpilation_Drained.label>
   <Cumpilation_Drained.labelNoun>耗尽</Cumpilation_Drained.labelNoun>
   <Cumpilation_Drained.description>最近被榨干了——干得漂亮，但注意别过度使用。</Cumpilation_Drained.description>
+  <Cumpilation_Drained.stages.0.label>可忽略</Cumpilation_Drained.stages.0.label>
   <Cumpilation_Drained.stages.1.label>紧张</Cumpilation_Drained.stages.1.label>
   <Cumpilation_Drained.stages.2.label>空虚</Cumpilation_Drained.stages.2.label>
   <Cumpilation_Drained.stages.3.label>痛苦</Cumpilation_Drained.stages.3.label>
@@ -132,6 +148,7 @@
   <Cumpilation_Wet.label>湿润</Cumpilation_Wet.label>
   <Cumpilation_Wet.labelNoun>湿润</Cumpilation_Wet.labelNoun>
   <Cumpilation_Wet.description>刺激会（暂时）增加阴道的流体量。</Cumpilation_Wet.description>
+  <Cumpilation_Wet.stages.0.label>正常</Cumpilation_Wet.stages.0.label>
   <Cumpilation_Wet.stages.1.label>濡湿</Cumpilation_Wet.stages.1.label>
   <Cumpilation_Wet.stages.2.label>浸湿</Cumpilation_Wet.stages.2.label>
   <Cumpilation_Wet.stages.3.label>滴沥</Cumpilation_Wet.stages.3.label>

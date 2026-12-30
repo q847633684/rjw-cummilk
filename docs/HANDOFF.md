@@ -15,24 +15,27 @@
 
 ## 最近交接
 
-## [2026-12-30 19:20] Grok 4.7 | Domain: 业务玩法 / 纯计算 / UI | Base: 9ff748d5 -> WIP
-- **完成内容**：把睾丸直径、卵巢直径、阴囊松弛接入现行系统。RJW 仍算基础排精量，阴茎 `GetFluidAmount` 再乘睾丸产量；卵巢/睾丸完好度与直径进入原版 Fertility、RJW 生育与供精；阴囊松弛决定容积并修正郁结速度；健康页悬停显示。
-- **改动文件**：`AnatomyRoutingMath.cs`、`AnatomyAndSideDrainTests.cs`、`Comp_PawnAnatomy.cs`、`GenitalStateSync.cs`、`Patch_SexPart_GonadFluidYield.cs`、`RJWSexAndFertility.cs`、`RjwInseminationHelper.cs`、`StatPart_BodyFluidGonadFertility.cs`、`Patches/StatPart_BodyFluidGonadFertility.xml`、`HarmonyPatchSelfCheck.cs`、`Languages/{English,ChineseSimplified}/Keyed/lang.xml`、`Defs/HediffDefs/Genital_FourPart_States.xml`、`docs/{PROGRESS,HANDOFF,QA_CHECKLIST,reference/permissions-and-anatomy}.md`
-- **验证证据**：`dotnet build Source/BodyFluid.sln -c 1.7 -m:1` 0 警告 0 错误；`dotnet test` 124/124；主包 Keyed 1813 1:1；相关 XML 解析通过；DLL 含 `Patch_SexPart_GonadFluidYield` 与 `StatPart_BodyFluidGonadFertility`。
-- **遗留 / 交给下一棒**：未提交。激素条和阴囊过大减速未做。
-- **待实机验证**：`docs/QA_CHECKLIST.md` **3.6**
+## [2026-12-30 21:06] Grok 4.7 | Domain: 业务玩法 | Base: e45fc7ad -> WIP
+- **完成内容**：修复原版怀孕路径下 RJW 生育能力把本模性腺倍率乘两次的问题。`UseVanillaPregnancy` 且人形时，Postfix 不再乘 `GetGonadFertilityScale()`；关闭原版怀孕或非人形时仍由 Postfix 乘一次。
+- **改动文件**：`Source/BodyFluid/Modules/RJW/RJWSexAndFertility.cs`、`docs/HANDOFF.md`、`docs/PROGRESS.md`、`docs/QA_CHECKLIST.md`
+- **验证证据**：`dotnet build Source/BodyFluid.sln -c 1.7 -m:1` 0 警告 0 错误。未改 `Data/`，未跑单测。
+- **遗留 / 交给下一棒**：女性 Fertility 年龄曲线仍未生效，需另查。重启游戏后复测 Natalya/Anna 健康页生育能力。
+- **待实机验证**：开原版怀孕时，卵巢倍率 135% 的角色健康页应回到约 135%，不再是 182%。
 
-## [2026-12-30 18:55] Grok 4.7 | Domain: 业务玩法 / 纯计算 | Base: 9ff748d5 -> WIP
-- **完成内容**：确认本模没有另做真实阴茎。在左右睾丸、左右卵巢、阴囊 `AnatomyNodeDef` 上预留直径/松弛字段与实例存档，默认 4.5 cm / 3.0 cm / 1.3。
-- **改动文件**：`AnatomyNodeDef.cs`、`Comp_PawnAnatomy.cs`、`AnatomyRoutingMath.cs`、`AnatomyAndSideDrainTests.cs`、`Defs/AnatomyNodeDefs/AnatomyNodes_Reproductive.xml`、`docs/{PROGRESS,HANDOFF,reference/permissions-and-anatomy}.md`
-- **验证证据**：`dotnet build Source/BodyFluid.sln -c 1.7 -m:1` 0 警告 0 错误；`dotnet test` 123/123；`AnatomyNodes_Reproductive.xml` 解析通过。
-- **遗留 / 交给下一棒**：字段已在下一轮接入玩法。
-- **待实机验证**：无
+## [2026-12-30 20:25] Grok 4.7 | Domain: 代码审阅 / 验收 | Base: e45fc7ad -> WIP
+- **完成内容**：按用户要求把第六节和 `1.1`–`5.7` 能跑的实机项跑完并回填检查表。确认生育双乘、女性年龄曲线失效；Mags 状态行在 240 tick 后出现。NHT / Giddy-Up 重启后已中文，NMM 气泡仍英文。总结论不通过。
+- **改动文件**：`docs/QA_CHECKLIST.md`、`docs/HANDOFF.md`、`docs/PROGRESS.md`
+- **验证证据**：GABS 读档 `BodyFluid_QA_gonad`；Anna 阴道悬停卵巢 135%、健康页 182%；Bastian 睾丸左 3.0 / 右 6.5 cm、产量 ×1.12、生育力属性 85%；Jelle 结扎后活力 0、排精约 9.3 mL；母牛无本模幽灵部位；设置 6 页签中文。本档「临床生殖医疗」未完成。
+- **遗留 / 交给下一棒**：先修 `RJWSexAndFertility.cs:442` 双乘，并查女性 Fertility 年龄曲线为何未生效。未授权不改玩法代码。
+- **待实机验证**：Gonadz 轮次 B、复通（需先完成研究）、郁结、扶她、Onahole 上机、Anatomy X-Ray 双模、乳胶穿戴透视
 
-## [2026-12-30 17:30] Grok 4.7 | Domain: 外部兼容与 XML / 业务玩法 | Base: 9ff748d5 -> WIP
-- **完成内容**：按原 04 方案把 `RJW.GonadzReloaded` 改回互斥。删除软桥 `GonadzCompat`，以及雌激素流速、多子宫倍率、阉割/器官生育力、解剖节点同步、设置页开关和对应 Keyed。
-- **改动文件**：`About/About.xml`、`GonadzCompat.cs`（删除）、`PatchBootstrap.cs`、`HarmonyPatchSelfCheck.cs`、`BodyFluidSettings.cs`、`Widget_AdvancedSettings.cs`、`Comp_BodyFluidMilkable.Pool.cs`、`HediffComp_BodyFluidLactating.FlowDebug.cs`、`Comp_PawnAnatomy.cs`、`GenitalStateSync.cs`、`RJWSexPartExtensions.cs`、`Languages/{English,ChineseSimplified}/Keyed/lang.xml`、`docs/{PROGRESS,HANDOFF,QA_CHECKLIST,reference/*}.md`
-- **验证证据**：`PrePushCheck.ps1` OK（0 警告 0 错误、122/122、主包 Keyed 1806 1:1、XML 解析通过）。`Source/` 已无 `GonadzCompat` 引用。
-- **遗留 / 交给下一棒**：未提交。游戏模组列表需关掉 Gonadz Reloaded，否则会显示互斥。
-- **待实机验证**：`docs/QA_CHECKLIST.md` **3.2**
+## [2026-12-30 20:15] Grok 4.7 | Domain: 本地化与工具 | Base: e45fc7ad -> WIP
+- **完成内容**：按指定汉化包补翻译。Nice Health Tab 写入 `DD-oher-zh-main/1.7/Nice Health Tab`；Giddy-Up 2 与 NMM Combined Edition 写入 `rjw-zh`。NMM 气泡实际读取 `NMM.Opinion.<def>.<field>.<index>`，已从现有 DefInjected 中文生成 126182 条 Keyed。体液模组补齐 314 个缺中文的 Def 字段。Pedophilia Extension 未翻译。
+- **改动文件**：`DD-oher-zh-main` 的 NHT 译文与 LoadFolders；`rjw-zh` 的 Giddy-Up / NMM Keyed 与 LoadFolders；本仓 `Languages/ChineseSimplified`、`Mods/*/Languages/ChineseSimplified`、`Integrations/{KCD,S16}/Languages/ChineseSimplified`、`docs/HANDOFF.md`、`docs/QA_CHECKLIST.md`
+- **验证证据**：NHT 键与英文 1:1；Giddy-Up Keyed/Def 覆盖完整且教学标题去掉 `Giddy-up:` 前缀；NMM 源列表 5268、Keyed 126182、缺失 0；体液缺字段复扫 0；主包 Keyed EN/CN 1813 对齐；相关 XML 可解析。
+- **遗留 / 交给下一棒**：重启游戏后目视确认健康页、NMM 气泡、Giddy-Up 教学助手。若仍启用独立 Giddy-Up 汉化包，需让 `rjw-zh` 后加载，否则旧包仍会盖回 `Giddy-up:` 前缀。
+- **待实机验证**：`docs/QA_CHECKLIST.md` 英文漏翻表对应项
+
+
+
 

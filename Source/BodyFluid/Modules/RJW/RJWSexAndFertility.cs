@@ -439,11 +439,16 @@ public static class PawnCapacityWorker_Fertility_Lactating_Patch
     {
         Pawn pawn = diffSet?.pawn;
         if (pawn == null || __result <= 0f) return;
-        __result *= BodyFluid.Lactation.PawnAnatomyUtility.GetGonadFertilityScale(pawn);
+
+        // 原版怀孕开启时，RJW 已读取含 StatPart_BodyFluidGonadFertility 的 Fertility，这里不能再乘性腺倍率。
+        bool vanillaFertilityAlreadyApplied =
+            RJWPregnancySettings.UseVanillaPregnancy && pawn.RaceProps.Humanlike;
+        if (!vanillaFertilityAlreadyApplied)
+            __result *= BodyFluid.Lactation.PawnAnatomyUtility.GetGonadFertilityScale(pawn);
+
         if (__result <= 0f) return;
         if (!pawn.IsInLactatingState()) return;
-        bool stageAlreadyApplied = RJWPregnancySettings.UseVanillaPregnancy && pawn.RaceProps.Humanlike;
-        __result *= LactationPhysiologyHelper.GetRjwLactationFertilityMultiplier(pawn, stageAlreadyApplied);
+        __result *= LactationPhysiologyHelper.GetRjwLactationFertilityMultiplier(pawn, vanillaFertilityAlreadyApplied);
         __result *= BodyFluid.Fluids.FluidPhysiologyUtility.GetFertilityFactor(pawn);
     }
 }

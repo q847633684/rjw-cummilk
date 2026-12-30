@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "rimworld-modder": {
+      "command": "C:\\Users\\21061\\.dotnet\\tools\\rimworld-modder-mcp.exe",
+      "args": [
+        "--rimworld-path",
+        "C:\\Program Files (x86)\\Steam\\steamapps\\common\\RimWorld",
+        "--mod-dirs",
+        "C:\\Program Files (x86)\\Steam\\steamapps\\common\\RimWorld\\Mods,C:\\Program Files (x86)\\Steam\\steamapps\\workshop\\content\\294100",
+        "--mods-config-path",
+        "C:\\Users\\21061\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Config\\ModsConfig.xml",
+        "--rimworld-version",
+        "1.7",
+        "--allowedDlcs",
+        "Core,Royalty,Ideology,Biotech,Anomaly",
+        "--output-mode",
+        "compact"
+      ]
+    },
+    "rimsage": {
+      "url": "https://mcp.rimsage.com/mcp"
+    },
+    "gabs": {
+      "command": "C:\\Users\\21061\\.tools\\gabs\\gabs.exe",
+      "args": ["server"]
+    }
+  }
+}
