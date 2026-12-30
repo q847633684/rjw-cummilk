@@ -24,6 +24,11 @@ public static class NursingSpotHelper
 
     private static readonly List<Pawn> NursingPrivacyExcludeScratch = new();
 
+    public static void ClearTransientCaches()
+    {
+        NursingPrivacyExcludeScratch.Clear();
+    }
+
     /// <summary>暴露癖等：不主动找私密点。见 记忆库/要点.md。</summary>
     public static bool IgnoresNursingPrivacy(this Pawn pawn)
     {

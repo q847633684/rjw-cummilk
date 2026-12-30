@@ -144,6 +144,7 @@ public class Comp_HediffApparel : ThingComp
     {
         base.Notify_Equipped(pawn);
         lastWearer = pawn;
+        lastSeverity = -1f;
         AddHediffs(pawn);
     }
 
@@ -151,6 +152,7 @@ public class Comp_HediffApparel : ThingComp
     {
         RemoveHediffs(pawn ?? lastWearer);
         lastWearer = null;
+        lastSeverity = -1f;
         base.Notify_Unequipped(pawn);
     }
 

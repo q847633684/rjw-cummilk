@@ -5,38 +5,38 @@
        in the Defs, as they were; this file exists only because a message raised from C# has no def
        to live in. -->
 
-  <KCD_AlreadyWearsUniqueJewelry>{PAWN} already wears a {JEWELRY}, and only one can be fitted. The surgery was abandoned and the jewelry set aside.</KCD_AlreadyWearsUniqueJewelry>
+  <BodyFluid.KCD.AlreadyWearsUniqueJewelry>{PAWN} already wears a {JEWELRY}, and only one can be fitted. The surgery was abandoned and the jewelry set aside.</BodyFluid.KCD.AlreadyWearsUniqueJewelry>
 
   <!-- The install gizmo on a piece of jewelry. -->
-  <KCD_InstallAsPiercing>Install into piercing</KCD_InstallAsPiercing>
-  <KCD_InstallAsPiercingDesc>Fit a {JEWELRY} into an existing healed piercing channel.\n\nDoes not create a new hole. Only jewelry of this type, at this quality or better.</KCD_InstallAsPiercingDesc>
-  <KCD_JewelryNotPierceMaterial>{JEWELRY} cannot be used while piercing a new hole. Pierce first (medicine only), let the channel heal, then install jewelry.</KCD_JewelryNotPierceMaterial>
-  <KCD_JewelryInstallRefused>{PAWN} has no suitable healed piercing for this jewelry (or jewelry is already fitted).</KCD_JewelryInstallRefused>
-  <KCD_NoEligiblePawns>Nobody here can take this</KCD_NoEligiblePawns>
-  <KCD_AlreadyWearsThisJewelry>already wearing one</KCD_AlreadyWearsThisJewelry>
-  <KCD_NoSiteAcceptsJewelry>no free site takes this</KCD_NoSiteAcceptsJewelry>
-  <KCD_InstallChainOnPiercing>Attach chain to piercing</KCD_InstallChainOnPiercing>
-  <KCD_InstallChainOnPiercingDesc>Thread a {JEWELRY} through existing healed piercings. Pick a route: both nipples, one nipple, or nipples plus clitoral hood.\n\nDoes not pierce new holes.</KCD_InstallChainOnPiercingDesc>
-  <KCD_ChainRoute_NipplesBoth>Chain through both nipples</KCD_ChainRoute_NipplesBoth>
-  <KCD_ChainRoute_NippleLeft>Chain through left nipple</KCD_ChainRoute_NippleLeft>
-  <KCD_ChainRoute_NippleRight>Chain through right nipple</KCD_ChainRoute_NippleRight>
-  <KCD_ChainRoute_NipplesVch>Chain through nipples and clitoral hood</KCD_ChainRoute_NipplesVch>
-  <KCD_ChainNotPierceMaterial>{JEWELRY} cannot be fitted during piercing surgery. Pierce first, then attach the chain once the hole has healed.</KCD_ChainNotPierceMaterial>
-  <KCD_ChainInstallRefused>{PAWN} has no suitable healed piercing ready for a chain (or the site already has jewelry).</KCD_ChainInstallRefused>
+  <BodyFluid.KCD.InstallAsPiercing>Install into piercing</BodyFluid.KCD.InstallAsPiercing>
+  <BodyFluid.KCD.InstallAsPiercingDesc>Fit a {JEWELRY} into an existing healed piercing channel.\n\nDoes not create a new hole. Only jewelry of this type, at this quality or better.</BodyFluid.KCD.InstallAsPiercingDesc>
+  <BodyFluid.KCD.JewelryNotPierceMaterial>{JEWELRY} cannot be used while piercing a new hole. Pierce first (medicine only), let the channel heal, then install jewelry.</BodyFluid.KCD.JewelryNotPierceMaterial>
+  <BodyFluid.KCD.JewelryInstallRefused>{PAWN} has no suitable healed piercing for this jewelry (or jewelry is already fitted).</BodyFluid.KCD.JewelryInstallRefused>
+  <BodyFluid.KCD.NoEligiblePawns>Nobody here can take this</BodyFluid.KCD.NoEligiblePawns>
+  <BodyFluid.KCD.AlreadyWearsThisJewelry>already wearing one</BodyFluid.KCD.AlreadyWearsThisJewelry>
+  <BodyFluid.KCD.NoSiteAcceptsJewelry>no free site takes this</BodyFluid.KCD.NoSiteAcceptsJewelry>
+  <BodyFluid.KCD.InstallChainOnPiercing>Attach chain to piercing</BodyFluid.KCD.InstallChainOnPiercing>
+  <BodyFluid.KCD.InstallChainOnPiercingDesc>Thread a {JEWELRY} through existing healed piercings. Pick a route: both nipples, one nipple, or nipples plus clitoral hood.\n\nDoes not pierce new holes.</BodyFluid.KCD.InstallChainOnPiercingDesc>
+  <BodyFluid.KCD.ChainRoute_NipplesBoth>Chain through both nipples</BodyFluid.KCD.ChainRoute_NipplesBoth>
+  <BodyFluid.KCD.ChainRoute_NippleLeft>Chain through left nipple</BodyFluid.KCD.ChainRoute_NippleLeft>
+  <BodyFluid.KCD.ChainRoute_NippleRight>Chain through right nipple</BodyFluid.KCD.ChainRoute_NippleRight>
+  <BodyFluid.KCD.ChainRoute_NipplesVch>Chain through nipples and clitoral hood</BodyFluid.KCD.ChainRoute_NipplesVch>
+  <BodyFluid.KCD.ChainNotPierceMaterial>{JEWELRY} cannot be fitted during piercing surgery. Pierce first, then attach the chain once the hole has healed.</BodyFluid.KCD.ChainNotPierceMaterial>
+  <BodyFluid.KCD.ChainInstallRefused>{PAWN} has no suitable healed piercing ready for a chain (or the site already has jewelry).</BodyFluid.KCD.ChainInstallRefused>
 
   <!-- Labels this mod's contribution on a slave's suppression fall rate, alongside vanilla's
        own "relevant gear" line. -->
-  <KCD_BodyModSuppressionExplanation>Body modifications</KCD_BodyModSuppressionExplanation>
-  <KCD_BodyModSuppressionExplanation.Stat>Body modifications: -{0}</KCD_BodyModSuppressionExplanation.Stat>
-  <KCD_BodyModSuppressionCapped>Capped at {0}</KCD_BodyModSuppressionCapped>
+  <BodyFluid.KCD.BodyModSuppressionExplanation>Body modifications</BodyFluid.KCD.BodyModSuppressionExplanation>
+  <BodyFluid.KCD.BodyModSuppressionExplanation.Stat>Body modifications: -{0}</BodyFluid.KCD.BodyModSuppressionExplanation.Stat>
+  <BodyFluid.KCD.BodyModSuppressionCapped>Capped at {0}</BodyFluid.KCD.BodyModSuppressionCapped>
 
   <!-- Appended to a piercing thought's tooltip when the pawn's other piercings dampen it. -->
-  <KCD_PiercingMoodPooled>Dulled to {PERCENT} as one of {COUNT} piercings.</KCD_PiercingMoodPooled>
-  <KCD_PiercingChainWorkPenalty>Body chain (per hole)</KCD_PiercingChainWorkPenalty>
-  <KCD_PiercingChainWorkPenalty.Stat>Body chain (per hole): {0}</KCD_PiercingChainWorkPenalty.Stat>
-  <KCD_PiercingChainMovePenalty>Body chain (per hole; hood chain pulls more)</KCD_PiercingChainMovePenalty>
-  <KCD_PiercingChainMovePenalty.Stat>Body chain (per hole; hood chain pulls more): {0}</KCD_PiercingChainMovePenalty.Stat>
-  <KCD_PiercingVchChainMeleePenalty>Hood chain snags in melee</KCD_PiercingVchChainMeleePenalty>
-  <KCD_PiercingVchChainMeleePenalty.Stat>Hood chain snags in melee: {0}</KCD_PiercingVchChainMeleePenalty.Stat>
+  <BodyFluid.KCD.PiercingMoodPooled>Dulled to {PERCENT} as one of {COUNT} piercings.</BodyFluid.KCD.PiercingMoodPooled>
+  <BodyFluid.KCD.PiercingChainWorkPenalty>Body chain (per hole)</BodyFluid.KCD.PiercingChainWorkPenalty>
+  <BodyFluid.KCD.PiercingChainWorkPenalty.Stat>Body chain (per hole): {0}</BodyFluid.KCD.PiercingChainWorkPenalty.Stat>
+  <BodyFluid.KCD.PiercingChainMovePenalty>Body chain (per hole; hood chain pulls more)</BodyFluid.KCD.PiercingChainMovePenalty>
+  <BodyFluid.KCD.PiercingChainMovePenalty.Stat>Body chain (per hole; hood chain pulls more): {0}</BodyFluid.KCD.PiercingChainMovePenalty.Stat>
+  <BodyFluid.KCD.PiercingVchChainMeleePenalty>Hood chain snags in melee</BodyFluid.KCD.PiercingVchChainMeleePenalty>
+  <BodyFluid.KCD.PiercingVchChainMeleePenalty.Stat>Hood chain snags in melee: {0}</BodyFluid.KCD.PiercingVchChainMeleePenalty.Stat>
 
 </LanguageData>

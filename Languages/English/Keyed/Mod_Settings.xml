@@ -1,60 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-	<cumpilation_settings_menuname>Cumpilation - Base Settings</cumpilation_settings_menuname>
+	<BodyFluid.Cumpilation.SettingsMenuName>Cumpilation - Base Settings</BodyFluid.Cumpilation.SettingsMenuName>
 	
-    <cumpilation_settings_enable_cumflation_key>Inflation</cumpilation_settings_enable_cumflation_key>
-    <cumpilation_settings_enable_cumflation_checkbox>Inflation: </cumpilation_settings_enable_cumflation_checkbox>
-    <cumpilation_settings_cumflation_modifier_key>Global Inflation Modifier: {0}</cumpilation_settings_cumflation_modifier_key>
+	<BodyFluid.Cumpilation.EnableCumflationKey>Inflation</BodyFluid.Cumpilation.EnableCumflationKey>
+	<BodyFluid.Cumpilation.EnableCumflationCheckbox>Inflation: </BodyFluid.Cumpilation.EnableCumflationCheckbox>
+	<BodyFluid.Cumpilation.CumflationModifierKey>Global Inflation Modifier: {0}</BodyFluid.Cumpilation.CumflationModifierKey>
 
-    <cumpilation_settings_enable_stuffing_key>Stuffing</cumpilation_settings_enable_stuffing_key>
-    <cumpilation_settings_enable_stuffing_checkbox>Stuffing: </cumpilation_settings_enable_stuffing_checkbox>
-    <cumpilation_settings_stuffing_modifier_key>Global Stuffing Modifier: {0}</cumpilation_settings_stuffing_modifier_key>
+	<BodyFluid.Cumpilation.EnableStuffingKey>Stuffing</BodyFluid.Cumpilation.EnableStuffingKey>
+	<BodyFluid.Cumpilation.EnableStuffingCheckbox>Stuffing: </BodyFluid.Cumpilation.EnableStuffingCheckbox>
+	<BodyFluid.Cumpilation.StuffingModifierKey>Global Stuffing Modifier: {0}</BodyFluid.Cumpilation.StuffingModifierKey>
 
-    <cumpilation_settings_enable_bukkake_key>Bukkake</cumpilation_settings_enable_bukkake_key>
-    <cumpilation_settings_enable_bukkake_checkbox>Bukkake: </cumpilation_settings_enable_bukkake_checkbox>
-    <cumpilation_settings_bukkake_modifier_key>Global Covering Modifier: {0}</cumpilation_settings_bukkake_modifier_key>
-    <cumpilation_settings_bukkake_face_overlay_key>Facial bukkake overlays</cumpilation_settings_bukkake_face_overlay_key>
-    <cumpilation_settings_bukkake_body_overlay_key>Body bukkake overlays</cumpilation_settings_bukkake_body_overlay_key>
-    <cumpilation_settings_bukkake_overlay_opacity_key>Overlay opacity: {0}%</cumpilation_settings_bukkake_overlay_opacity_key>
+	<BodyFluid.Cumpilation.EnableBukkakeKey>Bukkake</BodyFluid.Cumpilation.EnableBukkakeKey>
+	<BodyFluid.Cumpilation.EnableBukkakeCheckbox>Bukkake: </BodyFluid.Cumpilation.EnableBukkakeCheckbox>
+	<BodyFluid.Cumpilation.BukkakeModifierKey>Global Covering Modifier: {0}</BodyFluid.Cumpilation.BukkakeModifierKey>
+	<BodyFluid.Cumpilation.BukkakeFaceOverlayKey>Facial bukkake overlays</BodyFluid.Cumpilation.BukkakeFaceOverlayKey>
+	<BodyFluid.Cumpilation.BukkakeBodyOverlayKey>Body bukkake overlays</BodyFluid.Cumpilation.BukkakeBodyOverlayKey>
+	<BodyFluid.Cumpilation.BukkakeOverlayOpacityKey>Overlay opacity: {0}%</BodyFluid.Cumpilation.BukkakeOverlayOpacityKey>
 
-    <cumpilation_settings_enable_fluid_gathering_while_cleaning_key>Fluid-gathering while cleaning</cumpilation_settings_enable_fluid_gathering_while_cleaning_key>
-    <cumpilation_settings_enable_fluid_gathering_while_cleaning_checkbox>Fluid-gathering while cleaning: </cumpilation_settings_enable_fluid_gathering_while_cleaning_checkbox>
+	<BodyFluid.Cumpilation.EnableFluidGatheringWhileCleaningKey>Fluid-gathering while cleaning</BodyFluid.Cumpilation.EnableFluidGatheringWhileCleaningKey>
+	<BodyFluid.Cumpilation.EnableFluidGatheringWhileCleaningCheckbox>Fluid-gathering while cleaning: </BodyFluid.Cumpilation.EnableFluidGatheringWhileCleaningCheckbox>
 
-    <cumpilation_settings_max_gathering_check_distance_key>Max-Gathering Check Distance: {0}</cumpilation_settings_max_gathering_check_distance_key>
-    
-    <cumpilation_settings_enable_progressing_consumption_thoughts_key>Progressing Consumption Thoughts</cumpilation_settings_enable_progressing_consumption_thoughts_key>
-    <cumpilation_settings_enable_progressing_consumption_thoughts_checkbox>Progressing Consumption Thoughts: </cumpilation_settings_enable_progressing_consumption_thoughts_checkbox>
+	<BodyFluid.Cumpilation.MaxGatheringCheckDistanceKey>Max-Gathering Check Distance: {0}</BodyFluid.Cumpilation.MaxGatheringCheckDistanceKey>
+	
+	<BodyFluid.Cumpilation.EnableProgressingConsumptionThoughtsKey>Progressing Consumption Thoughts</BodyFluid.Cumpilation.EnableProgressingConsumptionThoughtsKey>
+	<BodyFluid.Cumpilation.EnableProgressingConsumptionThoughtsCheckbox>Progressing Consumption Thoughts: </BodyFluid.Cumpilation.EnableProgressingConsumptionThoughtsCheckbox>
 
-    <cumpilation_settings_enable_oscillation_mechanics_key>Oscillation Mechanics</cumpilation_settings_enable_oscillation_mechanics_key>
-    <cumpilation_settings_enable_oscillation_mechanics_checkbox>Oscillation Mechanics: </cumpilation_settings_enable_oscillation_mechanics_checkbox>
+	<BodyFluid.Cumpilation.EnableOscillationMechanicsKey>Oscillation Mechanics</BodyFluid.Cumpilation.EnableOscillationMechanicsKey>
+	<BodyFluid.Cumpilation.EnableOscillationMechanicsCheckbox>Oscillation Mechanics: </BodyFluid.Cumpilation.EnableOscillationMechanicsCheckbox>
 
-<cumpilation_settings_enable_oscillation_mechanics_animals_key>Oscillation for Animals</cumpilation_settings_enable_oscillation_mechanics_animals_key>
-<cumpilation_settings_enable_oscillation_mechanics_animals_checkbox>Oscillation for Animals: </cumpilation_settings_enable_oscillation_mechanics_animals_checkbox>
+	<BodyFluid.Cumpilation.EnableOscillationMechanicsAnimalsKey>Oscillation for Animals</BodyFluid.Cumpilation.EnableOscillationMechanicsAnimalsKey>
+	<BodyFluid.Cumpilation.EnableOscillationMechanicsAnimalsCheckbox>Oscillation for Animals: </BodyFluid.Cumpilation.EnableOscillationMechanicsAnimalsCheckbox>
 
-    <cumpilation_settings_enable_debug_logging_key>Debug Logging</cumpilation_settings_enable_debug_logging_key>
-    <cumpilation_settings_enable_debug_logging_checkbox>Debug Logging: </cumpilation_settings_enable_debug_logging_checkbox>
+	<BodyFluid.Cumpilation.EnableDebugLoggingKey>Debug Logging</BodyFluid.Cumpilation.EnableDebugLoggingKey>
+	<BodyFluid.Cumpilation.EnableDebugLoggingCheckbox>Debug Logging: </BodyFluid.Cumpilation.EnableDebugLoggingCheckbox>
 
 	<!-- Cum leaking Settings Menu-->
-	<cumpilation_cumsettings_menuname>Cumpilation - Cum Leaking</cumpilation_cumsettings_menuname>
+	<BodyFluid.Cumpilation.CumSettingsMenuName>Cumpilation - Cum Leaking</BodyFluid.Cumpilation.CumSettingsMenuName>
 
-	<cumpilation_cumsettings_enable_filth_key>Enable generation of Filth while deflating over time.</cumpilation_cumsettings_enable_filth_key>
-
-
-	<cumpilation_cumsettings_enable_autodeflatedubs_key>Enable clean auto deflate</cumpilation_cumsettings_enable_autodeflatedubs_key>
-
-	<cumpilation_cumsettings_enable_autodeflatedirty_key>Enable auto deflate anywhere</cumpilation_cumsettings_enable_autodeflatedirty_key>
-
-	<cumpilation_cumsettings_enable_privacy_key>Enable privacy checks</cumpilation_cumsettings_enable_privacy_key>
-	
-	<cumpilation_cumsettings_min_autodeflate_key>Minimum severity for auto deflate: {0}</cumpilation_cumsettings_min_autodeflate_key>
-
-	<cumpilation_cumsettings_max_deflatedistance_key>Maximum distance for auto deflate: {0}</cumpilation_cumsettings_max_deflatedistance_key>
-
-	<cumpilation_cumsettings_leak_amount_multi_key>Leak amount multiplier: {0}</cumpilation_cumsettings_leak_amount_multi_key>
-
-	<cumpilation_cumsettings_leak_speed_multi_key>Leak speed multiplier: {0}</cumpilation_cumsettings_leak_speed_multi_key>
-
-	<cumpilation_cumsettings_deflate_amount_multi_key>Deflate cum multiplier: {0}</cumpilation_cumsettings_deflate_amount_multi_key>
-
-	<cumpilation_cumsettings_deflate_speed_multi_key>Deflate speed multiplier: {0}</cumpilation_cumsettings_deflate_speed_multi_key>
+	<BodyFluid.Cumpilation.CumSettingsEnableFilthKey>Enable generation of Filth while deflating over time.</BodyFluid.Cumpilation.CumSettingsEnableFilthKey>
+	<BodyFluid.Cumpilation.CumSettingsEnableAutoDeflateDubsKey>Enable clean auto deflate</BodyFluid.Cumpilation.CumSettingsEnableAutoDeflateDubsKey>
+	<BodyFluid.Cumpilation.CumSettingsEnableAutoDeflateDirtyKey>Enable auto deflate anywhere</BodyFluid.Cumpilation.CumSettingsEnableAutoDeflateDirtyKey>
+	<BodyFluid.Cumpilation.CumSettingsEnablePrivacyKey>Enable privacy checks</BodyFluid.Cumpilation.CumSettingsEnablePrivacyKey>
+	<BodyFluid.Cumpilation.CumSettingsMinAutoDeflateKey>Minimum severity for auto deflate: {0}</BodyFluid.Cumpilation.CumSettingsMinAutoDeflateKey>
+	<BodyFluid.Cumpilation.CumSettingsMaxDeflateDistanceKey>Maximum distance for auto deflate: {0}</BodyFluid.Cumpilation.CumSettingsMaxDeflateDistanceKey>
+	<BodyFluid.Cumpilation.CumSettingsLeakAmountMultiKey>Leak amount multiplier: {0}</BodyFluid.Cumpilation.CumSettingsLeakAmountMultiKey>
+	<BodyFluid.Cumpilation.CumSettingsLeakSpeedMultiKey>Leak speed multiplier: {0}</BodyFluid.Cumpilation.CumSettingsLeakSpeedMultiKey>
+	<BodyFluid.Cumpilation.CumSettingsDeflateAmountMultiKey>Deflate cum multiplier: {0}</BodyFluid.Cumpilation.CumSettingsDeflateAmountMultiKey>
+	<BodyFluid.Cumpilation.CumSettingsDeflateSpeedMultiKey>Deflate speed multiplier: {0}</BodyFluid.Cumpilation.CumSettingsDeflateSpeedMultiKey>
 </LanguageData>

@@ -1,10 +1,18 @@
 # 体液（Body Fluids / TianTian.BodyFluids）总进度与状态（PROGRESS）
 
-> HEAD: `e6ea9ab2` | 更新时间: 2026-12-29 23:45 (北京时间)
+> HEAD: `09d8e9af` + 本轮提交 | 更新时间: 2026-12-30 10:05 (北京时间)
 > 本文件是唯一活跃进度与状态真源。历史记录见 `docs/archive/`，多 AI 交接见 `docs/HANDOFF.md`，实机人工验收见 `docs/QA_CHECKLIST.md`，挂起贴图见 `docs/ART_BACKLOG.md`。
 
 ## 1. 近期落地（已入库）
 
+- **1.7 原生钩子迁移 + 7 大域全量深度审阅修复（2026-12-30）**：
+  - **1.7 原生架构减负**：`Comp_HediffApparel` / `Comp_LivingLatexSuit` / `Comp_NanoBodysuit` 迁移至原生 `Notify_Equipped`/`Notify_Unequipped` 与 `PostPreApplyDamage`；`StatPart_SiblingCoSleepRest`、`StatPart_ACIBloodlineMeditation`、`Comp_BodyFluidMilkable.CompGetGizmosExtra()` 与 `PawnRenderNode_BodyFluidOverlays` 替代全局 Harmony 补丁；清理 8 处自补丁并将热方法合并为统一 Hub（`Patch_CompRottable_Unified`、`Patch_RecipeMakeProductsHub` 等）。
+  - **7 大域全量审阅修复（26 High + 30 Medium + 24 Low 全部清零）**：
+    - 核心与纯计算：补全预设指纹 7 字段与 Simple 预设参数；`Data/` 纯公式全面防 `NaN`/`Infinity`/溢出；拆分 `BreastPoolSideMetrics` 并新增 7 项单元测试（**116/116** 通过）。
+    - 部位权限与业务玩法：修复分体纳米内衣（上装/下装/定制服）权限、视觉与快捷菜单；修复 `Comp_DonorSemen` 拆堆、`Comp_BodyFluidMilkable` 双侧适应截断/强挤驱动/手动泵视觉、`ChildcareHelper` 机械体统计与空引用、导尿管/纳米衣卸袋与缓存清理、`RelationSyncGuard` 订婚/完婚误判、`Cumpilation` 水槽清洗与器官倍率独立追踪、`KCD` 重复打孔/愈合阈值 `0.80f`/链条 VCH 权限校验、`PipeSystem` `OutputResource` 品质盖章，并清除 `RjwBondageHelper` 死代码与全套热路径 Gizmo/湿斑未缓存贴图。
+    - 本地化、XML 与工具：修复 `AnatomyNodeDef` / `BodyFluid.Gear.*` 中文 `DefInjected` 目录、`S16` 无效层与 `Chastity*` XPath；全仓 Keyed（含 `Cumpilation`、`KCD`、`PipeSystem`、`ACI` 冥想说明）100% 统一 `BodyFluid.*` 前缀零例外；可选 `Mods/*`/`Integrations/*` 中文 `DefInjected` 全部归位各自条件目录；升级 `Scripts/PrePushCheck.ps1` 为全 `[xml]` DOM + 查重 + 全 Integrations 覆盖，修复 `tools/_audit_tex_paths.py` 实现 0 误报。
+- **`5a2e04f2` 统一 ACI 命名空间与 Keyed、清理死代码与空壳工程、同步规则与文档**：
+  - 删除空壳 `Source/OnaholeIntegration/` 与 `BodyFluid_Onahole.dll`（解决方案收口为 3 工程）；压平 `BodyFluid.ACI` 与 `BodyFluid.ACI.*`；`/learn` 规则落盘至 `AGENTS.md` 与 6 个 Skill。
 - **`e6ea9ab2` 官方 RimWorld / C# 命名与 `Defs/` 目录全面标准化**：
   - 防撞名（Tier 1）：消除全部 10 个裸/冗余 `defName`（`Milk`、`DrugDurationMultiplier`、`Lactating_Drug`、`Lactating_Permanent`、`Heavy_Lactating_Permanent`、`Mote_MilkBit`、`Milk_Fullness`、`Milk_ProducerRestrictions`、`Milk_Dev`、`Chemical_BodyFluid_Prolactin_Chemical` → 统一 `BodyFluid_*`）与 4 个裸 `Keyed` 键（`SomeonesRoom`、`MilkFullness`、`LactatingStoppedBecauseHungry`、`Fluid_Multiplier_Zero` → 统一 `BodyFluid.*`，修复原版键劫持）。
   - 目录与元数据（Tier 2）：将 `Defs/` 根目录全部 17 个散落 XML 归入标准 `Defs/<DefType>Defs/` 子目录（根目录剩 **0** 个散落文件）；`About/About.xml` `<author>` 更新为 `TianTian (credits: Akaster, Vegapnk, Telanda)`。
@@ -70,12 +78,12 @@
 - `Patches/` 注入的 `RecipeDef`（如 `BodyFluid_BottleHumanMilkToVanillaMilk`）不算 `BodyFluidDefOf` 缺失
 - `Languages/English/DefInjected/` 现存 21 个乳胶系 XML（保持现状，不盲目删除或扩写）
 
-## 5. 仓库基线指标（2026-12-29 `e6ea9ab2` 实测）
+## 5. 仓库基线指标（2026-12-30 实测）
 
-- 本地化主包 Keyed：`5` 文件，`EN=1678 / ZH=1678`（1:1 零差异，0 裸键）；`Integrations/ACI`：`103` 键（统一 `BodyFluid.ACI.*`）
-- 源码与 Def 结构：`7` 层纵向目录（`Data` 28 文件 / `Lactation` 167 / `Gameplay` 120），`Defs/` 根目录 `0` 散落文件，0 裸 `defName`
+- 本地化 Keyed（全仓 100% `BodyFluid.*` 零例外）：主包 `5` 文件 `EN=1680 / ZH=1680`；`Integrations/ACI` `113` 键；`Integrations/KCD` `26` 键；`Integrations/PipeSystem` `4` 键（全部 1:1 零差异、0 重复键）
+- 源码与 Def 结构：`7` 层纵向目录（`Data` 29 文件 / `Lactation` / `Gameplay` / `Modules`），`Defs/` 根目录 `0` 散落文件，0 裸 `defName`，根 `DefInjected` 0 可选模组残留
 - 身体架构：`6` 通用真实 `BodyPartDef` + `22` XML `AnatomyNodeDef`
 - 外部兼容：`11` `Mods/*` + `11` `Integrations/*` + `Compat/AnatomyXRayCompat.cs`（独立模组无硬引用软桥）
 - 目标环境：RimWorld `1.7`（`net10.0`），日常编译沿用 RJW `1.6` 程序集回退
-- 最新验证：`PrePushCheck.ps1` **全部通过**（3 工程 0 警告 0 错误、`BodyFluid.Tests` **109/109** 通过、Keyed **1678** 键 1:1、XML 0 错误、DLL 反射 × XML **0** 缺失类型）
+- 最新验证：`PrePushCheck.ps1` **全部通过**（3 工程 **0 警告 0 错误**、`BodyFluid.Tests` **116/116** 通过、全范围 Keyed DOM 1:1 通过、XML 0 错误、DLL 反射 × XML **940/940 0 缺失**、`tools/_audit_tex_paths.py` **0 缺失**）
 - 产出 DLL 精确路径：`Versions/1.7/Assemblies/BodyFluid.dll`、`Versions/1.7/Integrations/PipeSystem/Assemblies/BodyFluid_PipeSystem.dll`

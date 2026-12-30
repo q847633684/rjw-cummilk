@@ -9,6 +9,9 @@ namespace BodyFluid.Lactation;
 
 public partial class Comp_BodyFluidMilkable
 {
+    static Texture2D _cachedMilkGizmoIcon;
+    static Texture2D MilkGizmoIcon => _cachedMilkGizmoIcon ??= ContentFinder<Texture2D>.Get("UI/Icons/Milk", true);
+
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
         foreach (Gizmo g in base.CompGetGizmosExtra())
@@ -23,7 +26,7 @@ public partial class Comp_BodyFluidMilkable
             {
                 defaultLabel = "BodyFluid.FluidAccessGizmo".Translate(),
                 defaultDesc = "BodyFluid.FluidAccessGizmoTip".Translate(),
-                icon = ContentFinder<Texture2D>.Get("UI/Icons/Milk", true),
+                icon = MilkGizmoIcon,
                 action = () =>
                 {
                     EnsureAllowedLists();

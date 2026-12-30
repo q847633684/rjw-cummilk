@@ -24,35 +24,15 @@ public static class RjwBondageHelper
 {
     const int LeakCooldownTicks = 2500;
 
-    /// <summary>临时开锁：起始 tick + 开锁发起者；仅同 actor 在窗内可经 CanAccess 放行。</summary>
-    static readonly Dictionary<int, (int start, int actorId)> TempUnlockStart = new();
     static readonly Dictionary<int, int> LeakLastTick = new();
-    const int TempUnlockWindowTicks = 60000;
 
     internal static void ClearTransientCaches()
     {
-        TempUnlockStart.Clear();
         LeakLastTick.Clear();
     }
 
     internal static void PruneTransientCaches(int now)
     {
-        if (TempUnlockStart.Count > 0)
-        {
-            List<int> stale = null;
-            foreach (var kv in TempUnlockStart)
-            {
-                int start = kv.Value.start;
-                if (now < start || now - start >= TempUnlockWindowTicks)
-                {
-                    stale ??= new List<int>();
-                    stale.Add(kv.Key);
-                }
-            }
-            if (stale != null)
-                for (int i = 0; i < stale.Count; i++)
-                    TempUnlockStart.Remove(stale[i]);
-        }
         EmTransientCache.PruneByLastTick(LeakLastTick, now, LeakCooldownTicks * 4);
     }
 
@@ -296,8 +276,7 @@ public static class RjwBondageHelper
     {
         if (!Active || p?.apparel?.WornApparel == null) return false;
         Apparel selfPump = GetWornLockedGenitalPump(p);
-        if (selfPump != null && !IsTemporarilyUnlockedAny(selfPump)
-            && ApparelBlocksVagina(selfPump))
+        if (selfPump != null && ApparelBlocksVagina(selfPump))
         {
             Comp_PortableGenitalPumpBase comp = selfPump.TryGetComp<Comp_PortableGenitalPumpBase>();
             if (comp != null && !comp.AutoPump) return true;
@@ -307,7 +286,6 @@ public static class RjwBondageHelper
             Apparel a = p.apparel.WornApparel[i];
             if (a == selfPump) continue;
             if (!ApparelBlocksVagina(a)) continue;
-            if (IsTemporarilyUnlockedAny(a)) continue;
             return true;
         }
         return false;
@@ -325,7 +303,7 @@ public static class RjwBondageHelper
         return false;
     }
 
-    /// <summary>除带锁吸精/吸阴泵外，是否还有挡生殖器的锁具（本泵封精只走 IsLockedGenitalPumpSealed；临时开锁中的跳过）。</summary>
+    /// <summary>除带锁吸精/吸阴泵外，是否还有挡生殖器的锁具（本泵封精只走 IsLockedGenitalPumpSealed）。</summary>
     public static bool IsOtherGenitalChastityBlocking(Pawn p)
     {
         if (!Active || p?.apparel?.WornApparel == null) return false;
@@ -335,7 +313,6 @@ public static class RjwBondageHelper
             Apparel a = p.apparel.WornApparel[i];
             if (a == selfPump) continue;
             if (!ApparelBlocksGenitals(a)) continue;
-            if (IsTemporarilyUnlockedAny(a)) continue;
             return true;
         }
         return false;
@@ -344,12 +321,11 @@ public static class RjwBondageHelper
     public static Apparel GetWornLockedGenitalPump(Pawn p)
         => Active ? Comp_PortableGenitalPumpBase.GetWornGenitalPump(p, lockedOnly: true) : null;
 
-    /// <summary>带锁吸精/吸阴泵关着 = 与贞操带同级封堵（持钥可 Job 内临时开锁，或开泵）。</summary>
+    /// <summary>带锁吸精/吸阴泵关着 = 与贞操带同级封堵（或开泵）。</summary>
     public static bool IsLockedGenitalPumpSealed(Pawn wearer)
     {
         Apparel pump = GetWornLockedGenitalPump(wearer);
         if (pump == null) return false;
-        if (IsTemporarilyUnlockedAny(pump)) return false;
         Comp_PortableGenitalPumpBase comp = pump.TryGetComp<Comp_PortableGenitalPumpBase>();
         return comp != null && !comp.AutoPump;
     }
@@ -363,8 +339,7 @@ public static class RjwBondageHelper
         if (pump != null)
         {
             Comp_PortableGenitalPumpBase comp = pump.TryGetComp<Comp_PortableGenitalPumpBase>();
-            if (comp != null && !comp.AutoPump && !IsTemporarilyUnlockedAny(pump)
-                && !HasMatchingHolokey(actor, pump))
+            if (comp != null && !comp.AutoPump && !HasMatchingHolokey(actor, pump))
                 return false;
         }
         if (wearer.apparel?.WornApparel == null) return true;
@@ -373,7 +348,6 @@ public static class RjwBondageHelper
             Apparel a = wearer.apparel.WornApparel[i];
             if (a == null || a == pump) continue;
             if (!ApparelBlocksGenitals(a)) continue;
-            if (IsTemporarilyUnlockedAny(a)) continue;
             if (!HasMatchingHolokey(actor, a)) return false;
         }
         return true;
@@ -387,8 +361,7 @@ public static class RjwBondageHelper
         if (pump != null)
         {
             Comp_PortableGenitalPumpBase comp = pump.TryGetComp<Comp_PortableGenitalPumpBase>();
-            if (comp != null && !comp.AutoPump && !IsTemporarilyUnlockedAny(pump)
-                && !IsLockHolokeyManaged(pump))
+            if (comp != null && !comp.AutoPump && !IsLockHolokeyManaged(pump))
                 return false;
         }
         if (wearer.apparel?.WornApparel == null) return true;
@@ -397,7 +370,6 @@ public static class RjwBondageHelper
             Apparel a = wearer.apparel.WornApparel[i];
             if (a == null || a == pump) continue;
             if (!ApparelBlocksGenitals(a)) continue;
-            if (IsTemporarilyUnlockedAny(a)) continue;
             if (!IsLockHolokeyManaged(a))
                 return false;
         }
@@ -430,7 +402,6 @@ public static class RjwBondageHelper
     {
         Apparel pump = GetWornLockedPortablePump(wearer);
         if (pump == null) return false;
-        if (IsTemporarilyUnlockedAny(pump)) return false;
         Comp_PortableBreastPump comp = pump.TryGetComp<Comp_PortableBreastPump>();
         return comp != null && !comp.AutoPump;
     }
@@ -468,46 +439,11 @@ public static class RjwBondageHelper
         return locks >= 2;
     }
 
-    /// <summary>actor 对单件锁具是否过密封门（临时开锁或持配对钥匙）。</summary>
+    /// <summary>actor 对单件锁具是否过密封门（持配对钥匙）。</summary>
     static bool PassesSealGate(Apparel gear, Pawn actor)
     {
         if (gear == null) return true;
-        if (IsTemporarilyUnlocked(gear, actor)) return true;
         return actor != null && HasMatchingHolokey(actor, gear);
-    }
-
-    /// <summary>是否存在仍有效的临时开锁（物理开锁窗，不看 actor）。</summary>
-    public static bool IsTemporarilyUnlockedAny(Apparel gear)
-    {
-        if (gear == null) return false;
-        int id = gear.thingIDNumber;
-        int now = Find.TickManager.TicksGame;
-        if (!TempUnlockStart.TryGetValue(id, out var entry)) return false;
-        if (now >= entry.start && now - entry.start < TempUnlockWindowTicks)
-            return true;
-        TempUnlockStart.Remove(id);
-        return false;
-    }
-
-    /// <summary>仅开锁发起者在时间窗内视为可经权限放行。</summary>
-    public static bool IsTemporarilyUnlocked(Apparel gear, Pawn actor)
-    {
-        if (gear == null || actor == null) return false;
-        int id = gear.thingIDNumber;
-        int now = Find.TickManager.TicksGame;
-        if (!TempUnlockStart.TryGetValue(id, out var entry)) return false;
-        if (now < entry.start || now - entry.start >= TempUnlockWindowTicks)
-        {
-            TempUnlockStart.Remove(id);
-            return false;
-        }
-        return entry.actorId == actor.thingIDNumber;
-    }
-
-    public static void EndTemporaryUnlock(Apparel gear)
-    {
-        if (gear == null) return;
-        TempUnlockStart.Remove(gear.thingIDNumber);
     }
 
     /// <summary>actor 能否接触 wearer 的胸部（挤奶/吸奶）。自手挤另见 AllowSelfHand。见 记忆库/逻辑.md §12.17。</summary>
@@ -566,7 +502,6 @@ public static class RjwBondageHelper
     public static void OnApparelRemoved(Pawn pawn, Apparel apparel)
     {
         if (!Active || pawn == null || apparel == null) return;
-        EndTemporaryUnlock(apparel);
         if (!ApparelBlocksGenitals(apparel)) return;
 
         Hediff cumflation = null;

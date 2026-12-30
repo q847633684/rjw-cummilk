@@ -111,4 +111,14 @@
 	<BodyFluid.ACI.FamilyDaily.Atmosphere.Bonded>Close family bond</BodyFluid.ACI.FamilyDaily.Atmosphere.Bonded>
 	<BodyFluid.ACI.FamilyDaily.Atmosphere.Friction>Recent friction</BodyFluid.ACI.FamilyDaily.Atmosphere.Friction>
 	<BodyFluid.ACI.FamilyDaily.Atmosphere.SharedCrisis>Faced crisis together</BodyFluid.ACI.FamilyDaily.Atmosphere.SharedCrisis>
+	<BodyFluid.ACI.Meditation.Joiner>; </BodyFluid.ACI.Meditation.Joiner>
+	<BodyFluid.ACI.Meditation.StrongBloodFocus>Bloodline genetics enhance psychic focus</BodyFluid.ACI.Meditation.StrongBloodFocus>
+	<BodyFluid.ACI.Meditation.InbredFocus>Genetic complications reduce meditation effectiveness</BodyFluid.ACI.Meditation.InbredFocus>
+	<BodyFluid.ACI.Meditation.FamilyProximity>Romantic bond with blood relative within {0} tiles strengthens psychic connection</BodyFluid.ACI.Meditation.FamilyProximity>
+	<BodyFluid.ACI.Meditation.FamilyProximityPrecept>Romantic bond with blood relative within {0} tiles and kin-seeking ideology strengthen psychic connection</BodyFluid.ACI.Meditation.FamilyProximityPrecept>
+	<BodyFluid.ACI.Meditation.ThemeMedieval>Noble heritage resonates with royal surroundings</BodyFluid.ACI.Meditation.ThemeMedieval>
+	<BodyFluid.ACI.Meditation.ThemeTribal>Ancestral spirits guide meditation in natural settings</BodyFluid.ACI.Meditation.ThemeTribal>
+	<BodyFluid.ACI.Meditation.ThemeDynasty>Generational legacy amplifies psychic potential</BodyFluid.ACI.Meditation.ThemeDynasty>
+	<BodyFluid.ACI.Meditation.ThemeBiotech>Genetic refinement optimizes neural pathways</BodyFluid.ACI.Meditation.ThemeBiotech>
+	<BodyFluid.ACI.Meditation.ThemeDefault>Bloodline heritage influences meditation effectiveness</BodyFluid.ACI.Meditation.ThemeDefault>
 </LanguageData>

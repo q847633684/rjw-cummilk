@@ -174,6 +174,14 @@ public class Comp_LivingLatexSuit : ThingComp
         base.Notify_Unequipped(pawn);
     }
 
+    public override void PostDestroy(DestroyMode mode, Map previousMap)
+    {
+        Pawn wearer = (parent as Apparel)?.Wearer;
+        base.PostDestroy(mode, previousMap);
+        if (wearer != null && !wearer.Destroyed)
+            SyncPawnLivingLatexHediffs(wearer);
+    }
+
     public override void PostPreApplyDamage(ref DamageInfo dinfo, out bool absorbed)
     {
         base.PostPreApplyDamage(ref dinfo, out absorbed);

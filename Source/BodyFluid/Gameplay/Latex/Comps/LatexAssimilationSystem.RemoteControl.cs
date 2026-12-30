@@ -58,9 +58,12 @@ public static partial class LatexAssimilationSystem
             {
                 defaultLabel = "BodyFluid.LatexDisplayPod.RemoteDeployLabel".Translate(occ.LabelShort),
                 defaultDesc = "BodyFluid.LatexDisplayPod.RemoteDeployDesc".Translate(occ.LabelShort),
-                icon = ContentFinder<Texture2D>.Get("UI/Commands/PodEject", false) ?? BaseContent.BadTex,
+                icon = RemoteDeployIcon,
                 action = () => capturedPod.EjectContents(),
             };
         }
     }
+
+    static Texture2D _cachedRemoteDeployIcon;
+    static Texture2D RemoteDeployIcon => _cachedRemoteDeployIcon ??= ContentFinder<Texture2D>.Get("UI/Commands/PodEject", false) ?? BaseContent.BadTex;
 }

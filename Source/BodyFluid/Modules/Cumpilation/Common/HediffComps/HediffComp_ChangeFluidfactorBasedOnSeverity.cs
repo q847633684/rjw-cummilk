@@ -29,8 +29,7 @@ public class HediffCompProperties_ChangeFluidfactorBasedOnSeverity : HediffCompP
 /// </summary>
 public class HediffComp_ChangeFluidfactorBasedOnSeverity : HediffComp
 {
-
-    protected float lastMultiplier = 1.0f;
+    private Dictionary<int, float> appliedMultipliersByPartId = new();
 
     public HediffCompProperties_ChangeFluidfactorBasedOnSeverity Props => (HediffCompProperties_ChangeFluidfactorBasedOnSeverity)this.props;
 
@@ -39,20 +38,22 @@ public class HediffComp_ChangeFluidfactorBasedOnSeverity : HediffComp
     {
         base.CompPostTickInterval(ref severityAdjustment, delta);
 
-        if (parent.pawn.IsHashIntervalTick(2000, delta)) {
-            float nextMultiplier = CalculateOutput();
-            foreach (ISexPartHediff sexPart in Props.GetSexPartHediffs(parent.pawn)) {
+        if (parent.pawn.IsHashIntervalTick(2000, delta))
+        {
+            appliedMultipliersByPartId ??= new Dictionary<int, float>();
+            float nextMultiplier = Math.Max(0.01f, CalculateOutput());
+            foreach (ISexPartHediff sexPart in Props.GetSexPartHediffs(parent.pawn))
+            {
                 var partComp = sexPart?.GetPartComp();
-                if (partComp == null) continue;
-                // Adjust back to before this Comp
-                if ( (lastMultiplier != float.MinValue) && lastMultiplier > 0) 
+                if (partComp == null || sexPart is not Hediff partHediff) continue;
+                int partId = partHediff.loadID;
+                if (appliedMultipliersByPartId.TryGetValue(partId, out float prevMult) && prevMult > 0f)
                 {
-                    partComp.partFluidMultiplier /= lastMultiplier;
+                    partComp.partFluidMultiplier /= prevMult;
                 }
-                // Re-Adjust based on the new change by this Hediff
                 partComp.partFluidMultiplier *= nextMultiplier;
+                appliedMultipliersByPartId[partId] = nextMultiplier;
             }
-            lastMultiplier = nextMultiplier;
         }
     }
 
@@ -61,13 +62,18 @@ public class HediffComp_ChangeFluidfactorBasedOnSeverity : HediffComp
         base.CompPostPostRemoved();
 
         // DevNote: As the Orgasm removes (or is planned to remove) this Hediff, it's important to also reset the value back to what it was before. 
-        if (Pawn != null && !Pawn.Dead && lastMultiplier != float.MinValue && lastMultiplier > 0.0) { 
-            foreach(ISexPartHediff sexPart in Props.GetSexPartHediffs(Pawn))
+        if (Pawn != null && !Pawn.Dead && appliedMultipliersByPartId != null && appliedMultipliersByPartId.Count > 0)
+        {
+            foreach (ISexPartHediff sexPart in Props.GetSexPartHediffs(Pawn))
             {
                 var partComp = sexPart?.GetPartComp();
-                if (partComp == null) continue;
-                partComp.partFluidMultiplier /= lastMultiplier;
+                if (partComp == null || sexPart is not Hediff partHediff) continue;
+                if (appliedMultipliersByPartId.TryGetValue(partHediff.loadID, out float prevMult) && prevMult > 0f)
+                {
+                    partComp.partFluidMultiplier /= prevMult;
+                }
             }
+            appliedMultipliersByPartId.Clear();
         }
     }
 
@@ -77,14 +83,15 @@ public class HediffComp_ChangeFluidfactorBasedOnSeverity : HediffComp
 
         // Calculate the value at the given percentage between min and max
         float result = Props.min + (sev) * (Props.max - Props.min);
-        return result;
+        return float.IsFinite(result) ? result : 1f;
     }
 
     public override void CompExposeData()
     {
         base.CompExposeData();
 
-        Scribe_Values.Look(ref lastMultiplier, "lastMultiplier", 1.0f);
+        Scribe_Collections.Look(ref appliedMultipliersByPartId, "BodyFluid.AppliedMultipliersByPartId", LookMode.Value, LookMode.Value);
+        appliedMultipliersByPartId ??= new Dictionary<int, float>();
     }
 
 }

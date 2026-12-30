@@ -33,7 +33,7 @@ namespace BodyFluid.KCD;
                 return null;
             }
 
-            return "KCD_BodyModSuppressionExplanation.Stat".Translate(offset.ToStringPercent());
+            return "BodyFluid.KCD.BodyModSuppressionExplanation.Stat".Translate(offset.ToStringPercent());
         }
 
         /// <summary>

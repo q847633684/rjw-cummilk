@@ -150,24 +150,6 @@
   <Cumpilation_ActiveCowpersGland.stages.1.label>改变</Cumpilation_ActiveCowpersGland.stages.1.label>
   <Cumpilation_ActiveCowpersGland.stages.2.label>新鲜</Cumpilation_ActiveCowpersGland.stages.2.label>
 
-  <!-- Cumpilation_Hediff_SlugCoverageController Slugcovered -->
-  <Cumpilation_Hediff_SlugCoverageController.label>粘液覆盖</Cumpilation_Hediff_SlugCoverageController.label>
-  <Cumpilation_Hediff_SlugCoverageController.description>身上沾满粘液。</Cumpilation_Hediff_SlugCoverageController.description>
-
-  <!-- Cumpilation_Hediff_Slugsplash Slug -->
-  <Cumpilation_Hediff_Slugsplash.label>粘液</Cumpilation_Hediff_Slugsplash.label>
-  <Cumpilation_Hediff_Slugsplash.labelNoun>粘液</Cumpilation_Hediff_Slugsplash.labelNoun>
-  <Cumpilation_Hediff_Slugsplash.description>粘液</Cumpilation_Hediff_Slugsplash.description>
-
-  <!-- Cumpilation_SlugStuffed slug-stuffed -->
-  <Cumpilation_SlugStuffed.label>粘液饱腹</Cumpilation_SlugStuffed.label>
-  <Cumpilation_SlugStuffed.labelNoun>粘液饱腹</Cumpilation_SlugStuffed.labelNoun>
-  <Cumpilation_SlugStuffed.description>你离正在喷射粘液的人太近了。</Cumpilation_SlugStuffed.description>
-  <Cumpilation_SlugStuffed.stages.0.label>轻微鼓胀</Cumpilation_SlugStuffed.stages.0.label>
-  <Cumpilation_SlugStuffed.stages.1.label>鼓胀</Cumpilation_SlugStuffed.stages.1.label>
-  <Cumpilation_SlugStuffed.stages.2.label>满</Cumpilation_SlugStuffed.stages.2.label>
-  <Cumpilation_SlugStuffed.stages.3.label>过度饱腹</Cumpilation_SlugStuffed.stages.3.label>
-
   <BodyFluid_BodyFluidFacade.label>体表体液</BodyFluid_BodyFluidFacade.label>
   <BodyFluid_BodyFluidFacade.description>乳汁、精液或潮吹液沾在身上。</BodyFluid_BodyFluidFacade.description>
   <BodyFluid_BodyFluidFacade.stages.0.label>潮湿</BodyFluid_BodyFluidFacade.stages.0.label>

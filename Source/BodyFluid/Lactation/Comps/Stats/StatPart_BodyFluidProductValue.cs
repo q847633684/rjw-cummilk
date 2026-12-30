@@ -36,14 +36,16 @@ public class StatPart_BodyFluidProductValue : StatPart
         if (req.Thing?.TryGetComp<Comp_ShowProducer>() is not Comp_ShowProducer show) return null;
         var parts = new List<string>(3);
         if (BodyFluidSettings.enableMilkQuality && show.milkQuality >= 0f)
+        {
             parts.Add("BodyFluid.MarketValueQualityPart".Translate(
                 ForemilkHindmilkMath.NutritionAndValueFactor(show.milkQuality).ToStringPercent()));
+            // P3：名人溢价与 TransformValue 对齐展示，仅在启用品质且已盖章时生效。
+            float celebMult = EcoSocialHelper.GetCelebrityMarketMult(req.Thing);
+            if (Mathf.Abs(celebMult - 1f) > 0.001f)
+                parts.Add("BodyFluid.MarketValueCelebrityPart".Translate(celebMult.ToStringPercent()));
+        }
         if (show.flavorOrigin == MilkFlavorOrigin.Alien)
             parts.Add("BodyFluid.MarketValueAlienPart".Translate());
-        // P3：名人溢价与 TransformValue 对齐展示，信息卡明细与实际市价一致。
-        float celebMult = EcoSocialHelper.GetCelebrityMarketMult(req.Thing);
-        if (Mathf.Abs(celebMult - 1f) > 0.001f)
-            parts.Add("BodyFluid.MarketValueCelebrityPart".Translate(celebMult.ToStringPercent()));
         if (parts.Count == 0) return null;
         return string.Join(", ", parts);
     }

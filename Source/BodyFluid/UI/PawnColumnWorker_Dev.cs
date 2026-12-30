@@ -13,6 +13,7 @@ public class PawnColumnWorker_Dev : PawnColumnWorker
 {
     public override void DoCell(Rect rect, Pawn pawn, PawnTable table)
     {
+        if (pawn?.health?.hediffSet == null) return;
         if (Widgets.ButtonText(rect.LeftHalf(), "+"))
         {
             // BUG-13：Dev 面板经领域方法调整，不再直接改写 Severity。

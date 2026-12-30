@@ -214,7 +214,7 @@ public class Building_LatexRecreationPod : Building_LatexOccupantPod
             {
                 defaultLabel = "BodyFluid.LatexRecPod.EjectLabel".Translate(),
                 defaultDesc = "BodyFluid.LatexRecPod.EjectDesc".Translate(),
-                icon = ContentFinder<Texture2D>.Get("UI/Commands/PodEject", false) ?? BaseContent.BadTex,
+                icon = IconPodEject,
                 action = EjectContents,
             };
         }
@@ -223,7 +223,7 @@ public class Building_LatexRecreationPod : Building_LatexOccupantPod
         {
             defaultLabel = "BodyFluid.LatexRecPod.SyncLabel".Translate(),
             defaultDesc = "BodyFluid.LatexRecPod.SyncDesc".Translate(),
-            icon = ContentFinder<Texture2D>.Get("Things/Item/Resource/BodyFluid_LivingLatex/BodyFluid_LivingLatex_a", false) ?? BaseContent.BadTex,
+            icon = IconSyncProducer,
             action = OpenSyncProducerMenu,
         };
 
@@ -231,11 +231,18 @@ public class Building_LatexRecreationPod : Building_LatexOccupantPod
         {
             defaultLabel = "BodyFluid.LatexRecPod.HarvestLabel".Translate(),
             defaultDesc = "BodyFluid.LatexRecPod.HarvestDesc".Translate(),
-            icon = ContentFinder<Texture2D>.Get("Things/Item/Ingestible/HumanMilk/HumanMilk_a", false) ?? BaseContent.BadTex,
+            icon = IconHarvestFluids,
             isActive = () => allowHarvestFluids,
             toggleAction = () => allowHarvestFluids = !allowHarvestFluids,
         };
     }
+
+    static Texture2D _iconPodEject;
+    static Texture2D _iconSyncProducer;
+    static Texture2D _iconHarvestFluids;
+    static Texture2D IconPodEject => _iconPodEject ??= ContentFinder<Texture2D>.Get("UI/Commands/PodEject", false) ?? BaseContent.BadTex;
+    static Texture2D IconSyncProducer => _iconSyncProducer ??= ContentFinder<Texture2D>.Get("Things/Item/Resource/BodyFluid_LivingLatex/BodyFluid_LivingLatex_a", false) ?? BaseContent.BadTex;
+    static Texture2D IconHarvestFluids => _iconHarvestFluids ??= ContentFinder<Texture2D>.Get("Things/Item/Ingestible/HumanMilk/HumanMilk_a", false) ?? BaseContent.BadTex;
 
     void OpenSyncProducerMenu()
     {

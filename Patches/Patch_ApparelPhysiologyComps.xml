@@ -102,11 +102,11 @@
 
 	<!-- 贞操具访问掩码 -->
 	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/ThingDef[defName="ChastityBelt"]</xpath>
+		<xpath>Defs/*[defName="ChastityBelt"]</xpath>
 		<match Class="PatchOperationConditional">
-			<xpath>Defs/ThingDef[defName="ChastityBelt"]/modExtensions</xpath>
+			<xpath>Defs/*[defName="ChastityBelt"]/modExtensions</xpath>
 			<match Class="PatchOperationAdd">
-				<xpath>Defs/ThingDef[defName="ChastityBelt"]/modExtensions</xpath>
+				<xpath>Defs/*[defName="ChastityBelt"]/modExtensions</xpath>
 				<value>
 					<li Class="BodyFluid.Gear.DefModExtension_ChastityFluidAccess">
 						<blocksPenis>true</blocksPenis>
@@ -117,7 +117,7 @@
 				</value>
 			</match>
 			<nomatch Class="PatchOperationAdd">
-				<xpath>Defs/ThingDef[defName="ChastityBelt"]</xpath>
+				<xpath>Defs/*[defName="ChastityBelt"]</xpath>
 				<value>
 					<modExtensions>
 						<li Class="BodyFluid.Gear.DefModExtension_ChastityFluidAccess">
@@ -132,11 +132,11 @@
 		</match>
 	</Operation>
 	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/ThingDef[defName="ChastityBeltO"]</xpath>
+		<xpath>Defs/*[defName="ChastityBeltO"]</xpath>
 		<match Class="PatchOperationConditional">
-			<xpath>Defs/ThingDef[defName="ChastityBeltO"]/modExtensions</xpath>
+			<xpath>Defs/*[defName="ChastityBeltO"]/modExtensions</xpath>
 			<match Class="PatchOperationAdd">
-				<xpath>Defs/ThingDef[defName="ChastityBeltO"]/modExtensions</xpath>
+				<xpath>Defs/*[defName="ChastityBeltO"]/modExtensions</xpath>
 				<value>
 					<li Class="BodyFluid.Gear.DefModExtension_ChastityFluidAccess">
 						<blocksPenis>true</blocksPenis>
@@ -147,7 +147,7 @@
 				</value>
 			</match>
 			<nomatch Class="PatchOperationAdd">
-				<xpath>Defs/ThingDef[defName="ChastityBeltO"]</xpath>
+				<xpath>Defs/*[defName="ChastityBeltO"]</xpath>
 				<value>
 					<modExtensions>
 						<li Class="BodyFluid.Gear.DefModExtension_ChastityFluidAccess">
@@ -162,11 +162,11 @@
 		</match>
 	</Operation>
 	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/ThingDef[defName="ChastityCage"]</xpath>
+		<xpath>Defs/*[defName="ChastityCage"]</xpath>
 		<match Class="PatchOperationConditional">
-			<xpath>Defs/ThingDef[defName="ChastityCage"]/modExtensions</xpath>
+			<xpath>Defs/*[defName="ChastityCage"]/modExtensions</xpath>
 			<match Class="PatchOperationAdd">
-				<xpath>Defs/ThingDef[defName="ChastityCage"]/modExtensions</xpath>
+				<xpath>Defs/*[defName="ChastityCage"]/modExtensions</xpath>
 				<value>
 					<li Class="BodyFluid.Gear.DefModExtension_ChastityFluidAccess">
 						<blocksPenis>true</blocksPenis>
@@ -177,7 +177,7 @@
 				</value>
 			</match>
 			<nomatch Class="PatchOperationAdd">
-				<xpath>Defs/ThingDef[defName="ChastityCage"]</xpath>
+				<xpath>Defs/*[defName="ChastityCage"]</xpath>
 				<value>
 					<modExtensions>
 						<li Class="BodyFluid.Gear.DefModExtension_ChastityFluidAccess">

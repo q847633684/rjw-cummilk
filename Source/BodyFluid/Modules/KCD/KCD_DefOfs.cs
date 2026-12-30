@@ -9,6 +9,7 @@ namespace BodyFluid.KCD;
     [DefOf]
     public static class KCD_StatDefOf
     {
+        [MayRequire("rim.job.world")]
         public static StatDef KCD_BodyModSuppression;
 
         static KCD_StatDefOf()
@@ -20,9 +21,13 @@ namespace BodyFluid.KCD;
     [DefOf]
     public static class KCD_ThoughtDefOf
     {
+        [MayRequire("rim.job.world")]
         public static ThoughtDef KCD_Thought_ForcedPiercing;
+        [MayRequire("rim.job.world")]
         public static ThoughtDef KCD_Thought_ForcedPiercingSurgeon;
+        [MayRequire("rim.job.world")]
         public static ThoughtDef KCD_Thought_ForcedPiercing_Masochist;
+        [MayRequire("rim.job.world")]
         public static ThoughtDef KCD_Thought_ForcedPiercingSurgeon_Masochist;
 
         static KCD_ThoughtDefOf()

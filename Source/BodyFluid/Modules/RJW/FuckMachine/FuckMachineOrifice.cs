@@ -99,7 +99,7 @@ public static class FuckMachineAccess
     }
 
     /// <param name="checkBondageSeal">
-    /// true：贞操带等 bondage 封阴拦截（跳过临时开锁、开着的带锁吸精泵）。
+    /// true：贞操带等 bondage 封阴拦截（开着的带锁吸阴泵已不封阴）。
     /// false：仅物理阴道塞。
     /// </param>
     public static bool VaginaBlocked(Pawn pawn, bool checkBondageSeal = true)
@@ -113,15 +113,14 @@ public static class FuckMachineAccess
             return true;
         foreach (Apparel a in pawn.apparel.WornApparel)
         {
-            if (!RjwBondageHelper.ApparelBlocksVagina(a)) continue;
-            if (BondageSealIgnoredForAccess(a)) continue;
-            return true;
+            if (a != null && RjwBondageHelper.ApparelBlocksVagina(a))
+                return true;
         }
         return false;
     }
 
     /// <param name="checkBondageSeal">
-    /// true：bondage 封肛拦截（跳过临时开锁等）。false：仅 Plugged hediff / RJW anus_blocked 物理侧。
+    /// true：bondage 封肛拦截。false：仅 Plugged hediff / RJW anus_blocked 物理侧。
     /// </param>
     public static bool AnusBlocked(Pawn pawn, bool checkBondageSeal = true)
     {
@@ -137,20 +136,12 @@ public static class FuckMachineAccess
                 return true;
             foreach (Apparel a in pawn.apparel.WornApparel)
             {
-                if (a?.def is not bondage_gear_def bg || !bg.blocks_anus) continue;
-                if (BondageSealIgnoredForAccess(a)) continue;
-                return true;
+                if (a?.def is bondage_gear_def bg && bg.blocks_anus)
+                    return true;
             }
             if (Genital_Helper.anus_blocked(pawn)) return true;
         }
         return false;
-    }
-
-    /// <summary>仅临时开锁豁免；移除旧的带锁便携泵运行中豁免（12.10）。</summary>
-    static bool BondageSealIgnoredForAccess(Apparel a)
-    {
-        if (a == null) return true;
-        return RjwBondageHelper.IsTemporarilyUnlockedAny(a);
     }
 
     public static bool HasAnyUsableOrifice(Pawn pawn)

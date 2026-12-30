@@ -11,7 +11,7 @@ public class KinshipSeekingPrecept : AttractionPreference
     [StandardPreference]
     public static void ApplyTo(ref AttractionRequest request)
     {
-        if (!ModsConfig.IdeologyActive)
+        if (!ModsConfig.BiotechActive || !ModsConfig.IdeologyActive)
             return;
 
         // Validate Pawn A (Initiator)

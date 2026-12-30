@@ -38,13 +38,15 @@ namespace BodyFluid.KCD;
         /// </summary>
         public override IEnumerable<BodyPartRecord> GetPartsToApplyOn(Pawn pawn, RecipeDef recipe)
         {
+            HediffSet healthSet = pawn?.health?.hediffSet;
+            if (healthSet == null || recipe == null) yield break;
+
             var nipExt = recipe.GetModExtension<PiercingNippleSideExtension>();
             if (nipExt != null && recipe.addsHediff != null && recipe.addsHediff.defName == "KCD_Piercing_Nipple")
             {
-                HediffSet health = pawn.health.hediffSet;
                 foreach (BodyPartRecord record in MedicalRecipesUtility.GetFixedPartsToApplyOn(recipe, pawn, r =>
-                             health.GetNotMissingParts().Contains(r)
-                             && !health.hediffs.Any(hediff => hediff.Part == r
+                             healthSet.GetNotMissingParts().Contains(r)
+                             && !healthSet.hediffs.Any(hediff => hediff.Part == r
                                  && (hediff.def.defName == "KCD_Piercing_Nipple_Botched" || !recipe.CompatibleWithHediff(hediff.def)))))
                 {
                     if (CanPierceNippleSide(pawn, nipExt.side)) yield return record;
@@ -52,7 +54,6 @@ namespace BodyFluid.KCD;
                 yield break;
             }
 
-            HediffSet healthSet = pawn.health.hediffSet;
             foreach (BodyPartRecord record in MedicalRecipesUtility.GetFixedPartsToApplyOn(recipe, pawn, r =>
                          healthSet.GetNotMissingParts().Contains(r)
                          && !healthSet.hediffs.Any(hediff => hediff.Part == r
@@ -120,7 +121,9 @@ namespace BodyFluid.KCD;
             {
                 JewelryUtility.Spawn(pawn, jewelryDef, stuff, quality, count);
                 Messages.Message(
-                    "KCD_JewelryNotPierceMaterial".Translate(jewelryDef.label.Named("JEWELRY")),
+                    (PiercingJewelryHelper.IsChainJewelry(jewelryDef)
+                        ? "BodyFluid.KCD.ChainNotPierceMaterial"
+                        : "BodyFluid.KCD.JewelryNotPierceMaterial").Translate(jewelryDef.label.Named("JEWELRY")),
                     pawn,
                     MessageTypeDefOf.RejectInput,
                     historical: false);

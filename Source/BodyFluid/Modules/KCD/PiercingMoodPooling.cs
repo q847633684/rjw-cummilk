@@ -47,7 +47,7 @@ namespace BodyFluid.KCD;
                 return description;
             }
 
-            return description + "\n" + "KCD_PiercingMoodPooled".Translate(
+            return description + "\n" + "BodyFluid.KCD.PiercingMoodPooled".Translate(
                 multiplier.ToStringPercent().Named("PERCENT"),
                 CleanPiercingCount(pawn).Named("COUNT"));
         }

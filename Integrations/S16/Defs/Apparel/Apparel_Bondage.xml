@@ -71,7 +71,7 @@
     <defName>S16_NippleWristCuffs</defName>
     <label>nipple wrist cuffs</label>
     <description>Metallic wrist cuffs linked by chains to nipple clamps. Can be fitted with a hololock.</description>
-	<thingClass>rjw.restraints</thingClass>
+	<thingClass>rjw.Restraints</thingClass>
     <graphicData>
       <texPath>Things/Apparel/Bondage/S16_NippleWristCuffs/S16_NippleWristCuffs</texPath>
       <graphicClass>Graphic_Single</graphicClass>

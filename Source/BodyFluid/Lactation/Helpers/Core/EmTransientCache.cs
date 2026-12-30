@@ -117,6 +117,7 @@ public static class EmTransientCache
         Cumpilation.Bukkake.Visuals.BukkakeTierCache.Clear();
         CatheterFlowUtility.ClearTransientCaches();
         SiblingGenesCompat.ClearTransientCaches();
+        NursingSpotHelper.ClearTransientCaches();
     }
 
     /// <summary>按「记录 tick」清理：now - value &gt;= maxAge 则删；now &lt; value 视为回退亦删。</summary>

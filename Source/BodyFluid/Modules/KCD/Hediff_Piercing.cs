@@ -304,7 +304,7 @@ namespace BodyFluid.KCD;
 
             stage.painOffset = source.painOffset * painMultiplier;
 
-            if (!botched)
+            if (!botched && !def.stages.NullOrEmpty())
             {
                 float siteFreshPain = def.stages[0].painOffset;
                 float painFloor = siteFreshPain * (ext?.painFloorFraction ?? 0f) * painQuality;

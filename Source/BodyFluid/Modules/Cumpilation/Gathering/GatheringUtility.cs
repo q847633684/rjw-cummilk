@@ -237,12 +237,12 @@ public class GatheringUtility
     /// <returns></returns>
     public static bool IsSupportedFilthType(Filth filth, IEnumerable<SexFluidDef> supportedFluids)
     {
-        bool isInFluidDefsAsFilth = supportedFluids.Select(fluid => fluid.filth).Any(f => f == filth.def);
-        //TODO: Make this check a bit better if the gathering-defs fluid is also supported ...
+        if (filth?.def == null || supportedFluids == null) return false;
+        var fluidList = supportedFluids as ICollection<SexFluidDef> ?? supportedFluids.ToList();
+        bool isInFluidDefsAsFilth = fluidList.Any(fluid => fluid?.filth == filth.def);
         bool isInFluidGatheringDefsAsBackup = DefDatabase<FluidGatheringDef>.AllDefs
-            .Where(def => def.canBeRetrievedFromFilth && def.filth != null)
-            .Select(def => def.filth)
-            .Any(f => f == filth.def);
+            .Any(def => def.canBeRetrievedFromFilth && def.filth == filth.def
+                && def.fluidDef != null && fluidList.Contains(def.fluidDef));
         return isInFluidDefsAsFilth || isInFluidGatheringDefsAsBackup;
     }
 
@@ -288,15 +288,17 @@ public class GatheringUtility
         }
     }
 
-    public static bool IsFluidSink(Building building) => building.def.GetModExtension<FluidGatheringBuilding>() != null;
+    public static bool IsFluidSink(Building building) => building?.def?.GetModExtension<FluidGatheringBuilding>() != null;
 
 
-    public static bool IsFluidSinkFor(Building building, FluidGatheringDef fluidGatheringDef) => IsFluidSinkFor(building, fluidGatheringDef.fluidDef);
+    public static bool IsFluidSinkFor(Building building, FluidGatheringDef fluidGatheringDef)
+        => fluidGatheringDef != null && IsFluidSinkFor(building, fluidGatheringDef.fluidDef);
 
     public static bool IsFluidSinkFor(Building building, SexFluidDef fluid)
     {
+        if (building?.def == null || fluid == null) return false;
         var def = building.def.GetModExtension<FluidGatheringBuilding>();
-        if (def == null) return false;
+        if (def?.supportedFluids == null) return false;
         return def.supportedFluids.Contains(fluid);
     }
 

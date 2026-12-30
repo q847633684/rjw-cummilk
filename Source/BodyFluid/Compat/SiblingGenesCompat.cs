@@ -54,8 +54,12 @@ public static class SiblingGenesCompat
                 : null;
             if (boostMethod != null)
             {
-                var prefix = new HarmonyMethod(typeof(SiblingGenesCompat), nameof(Prefix_BlockPheromoneSocialBoost));
-                harmony.Patch(boostMethod, prefix: prefix);
+                ParameterInfo[] ps = boostMethod.GetParameters();
+                if (ps.Length >= 2 && ps[0].ParameterType == typeof(Pawn) && ps[1].ParameterType == typeof(Pawn))
+                {
+                    var prefix = new HarmonyMethod(typeof(SiblingGenesCompat), nameof(Prefix_BlockPheromoneSocialBoost));
+                    harmony.Patch(boostMethod, prefix: prefix);
+                }
             }
         }
         catch (Exception ex)
@@ -64,8 +68,8 @@ public static class SiblingGenesCompat
         }
     }
 
-    static bool Prefix_BlockPheromoneSocialBoost(Pawn target, Pawn source)
-        => !ShouldBlockPheromoneSocialBoost(target, source);
+    static bool Prefix_BlockPheromoneSocialBoost(Pawn __0, Pawn __1)
+        => !ShouldBlockPheromoneSocialBoost(__0, __1);
 
     public static bool ShouldBlockPheromoneSocialBoost(Pawn target, Pawn source)
     {

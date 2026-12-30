@@ -398,20 +398,22 @@ public static class MeditationCalculator
         string text = "";
         if (BloodlineUtility.HasStrongBloodGene(pawn))
         {
-            text = "Bloodline genetics enhance psychic focus";
+            text = "BodyFluid.ACI.Meditation.StrongBloodFocus".Translate();
         }
         else if (BloodlineUtility.HasInbredGene(pawn))
         {
-            text = "Genetic complications reduce meditation effectiveness";
+            text = "BodyFluid.ACI.Meditation.InbredFocus".Translate();
         }
         string text2 = "";
         if (GetFamilyProximityBonus(pawn) > 1f)
         {
             PreceptHandler preceptHandler = ACIMod.PreceptHandler;
-            text2 = ((preceptHandler == null || !preceptHandler.PawnHasPrecept(pawn, "ACI_Kin_Seeking_Favored")) ? $"Romantic bond with blood relative within {20} tiles strengthens psychic connection" : $"Romantic bond with blood relative within {20} tiles and kin-seeking ideology strengthen psychic connection");
+            text2 = (preceptHandler == null || !preceptHandler.PawnHasPrecept(pawn, "ACI_Kin_Seeking_Favored"))
+                ? "BodyFluid.ACI.Meditation.FamilyProximity".Translate(20)
+                : "BodyFluid.ACI.Meditation.FamilyProximityPrecept".Translate(20);
         }
         IEnumerable<string> values = new string[3] { themeExplanation, text, text2 }.Where((string s) => !string.IsNullOrEmpty(s));
-        return string.Join(". ", values) + ".";
+        return string.Join("BodyFluid.ACI.Meditation.Joiner".Translate(), values);
     }
 
     private static string GetThemeExplanation(LoreTheme theme, float multiplier)
@@ -422,11 +424,11 @@ public static class MeditationCalculator
         }
         return theme switch
         {
-            LoreTheme.Medieval => "Noble heritage resonates with royal surroundings", 
-            LoreTheme.Tribal => "Ancestral spirits guide meditation in natural settings", 
-            LoreTheme.Dynasty => "Generational legacy amplifies psychic potential", 
-            LoreTheme.Biotech => "Genetic refinement optimizes neural pathways", 
-            _ => "Bloodline heritage influences meditation effectiveness", 
+            LoreTheme.Medieval => "BodyFluid.ACI.Meditation.ThemeMedieval".Translate(),
+            LoreTheme.Tribal => "BodyFluid.ACI.Meditation.ThemeTribal".Translate(),
+            LoreTheme.Dynasty => "BodyFluid.ACI.Meditation.ThemeDynasty".Translate(),
+            LoreTheme.Biotech => "BodyFluid.ACI.Meditation.ThemeBiotech".Translate(),
+            _ => "BodyFluid.ACI.Meditation.ThemeDefault".Translate(),
         };
     }
 }

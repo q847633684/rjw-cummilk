@@ -259,7 +259,11 @@ public static class Patch_Recipe_DonorSyringe_CopyDonor
             totalCount += cnt;
         }
 
-        if (totalCount <= 0) return;
+        if (totalCount <= 0)
+        {
+            __result = products;
+            return;
+        }
         float finalVitality = anyZero && weightedVitality <= 0.001f ? 0f : weightedVitality / totalCount;
         int now = Find.TickManager?.TicksGame ?? -1;
 

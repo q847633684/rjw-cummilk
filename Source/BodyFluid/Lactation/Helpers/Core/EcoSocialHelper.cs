@@ -164,7 +164,7 @@ public static class EcoSocialHelper
         if (ingester == null || food == null) return;
         var show = food.TryGetComp<Comp_ShowProducer>();
         if (show == null || show.milkQuality < 0f) return;
-        Room room = food.GetRoom();
+        Room room = (food.Spawned ? food.GetRoom() : null) ?? ingester.GetRoom();
         if (room != null && room.Temperature < 5f) return;
         TryGain(ingester, BodyFluidDefOf.BodyFluid_WarmMilkDrink);
     }

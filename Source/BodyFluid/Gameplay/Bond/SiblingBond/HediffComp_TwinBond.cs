@@ -15,11 +15,7 @@ public class HediffComp_TwinBond : HediffComp
 
         float kinWeight = ResolveKinWeight(p, partner);
 
-        // 13.6 #1：痛感分担（深度共感开关开启时）
-        if (SiblingBondState.DeepEmpathyEnabled(p, partner))
-        {
-            TwinBondUtility.TickEmpathyPainShare(p, partner);
-        }
+        // 13.6 #1：痛感分担已由 GameComponent_SiblingBond -> TwinBondUtility.TickPairLowFrequency 按对低频驱动，避免 250/6000 tick 双周期重复触发。
 
         // 13.6 #3：同床睡眠恢复拉齐（疲劳较重方小幅加快休息恢复）
         if (!p.Awake() && !partner.Awake() && p.needs?.rest != null && partner.needs?.rest != null

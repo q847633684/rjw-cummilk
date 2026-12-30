@@ -1,6 +1,6 @@
 <LanguageData>
-    <BodyFluid_Pipe>管道</BodyFluid_Pipe>
-    <BodyFluid_Tap>龍頭</BodyFluid_Tap>
-    <BodyFluid_Hidden>隱藏</BodyFluid_Hidden>
-    <BodyFluid_Valve>閥門</BodyFluid_Valve>
+    <BodyFluid.Pipe>管道</BodyFluid.Pipe>
+    <BodyFluid.Tap>龍頭</BodyFluid.Tap>
+    <BodyFluid.Hidden>隱藏</BodyFluid.Hidden>
+    <BodyFluid.Valve>閥門</BodyFluid.Valve>
 </LanguageData>

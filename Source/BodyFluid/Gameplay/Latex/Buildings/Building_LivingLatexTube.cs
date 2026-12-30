@@ -66,6 +66,7 @@ public class Building_LivingLatexTube : Building_LatexOccupantPod, IProducerFlui
     static readonly Texture2D TexFluid50 = ContentFinder<Texture2D>.Get("Things/Building/LivingLatexTube/SpermTube_Fluid_50", false);
     static readonly Texture2D TexFluid75 = ContentFinder<Texture2D>.Get("Things/Building/LivingLatexTube/SpermTube_Fluid_75", false);
     static readonly Texture2D TexFluidFull = ContentFinder<Texture2D>.Get("Things/Building/LivingLatexTube/SpermTube_Fluid_Full", false);
+    static readonly Texture2D IconPodEject = ContentFinder<Texture2D>.Get("UI/Commands/PodEject", false);
 
     /// <summary>Assimilation 2.5 hook: (occupant, storedProducer, storedLineage, dtDays, consumeFluid).</summary>
     public static Action<Pawn, Pawn, LivingLatexLineage, float, Func<float, bool>> OnAssimilationTick;
@@ -741,7 +742,7 @@ public class Building_LivingLatexTube : Building_LatexOccupantPod, IProducerFlui
             {
                 defaultLabel = "BodyFluid.LivingLatexTube.WakeEject".Translate(),
                 defaultDesc = "BodyFluid.LivingLatexTube.WakeEjectDesc".Translate(Occupant.LabelShort),
-                icon = ContentFinder<Texture2D>.Get("UI/Commands/PodEject", false) ?? TexCommand.ForbidOn,
+                icon = IconPodEject ?? TexCommand.ForbidOn,
                 action = () => EjectContents(interrupted: tubeMode == TubeMode.Maintenance),
             };
         }
@@ -754,7 +755,7 @@ public class Building_LivingLatexTube : Building_LatexOccupantPod, IProducerFlui
             {
                 defaultLabel = "BodyFluid.LivingLatexTube.DrainReclaim".Translate(reclaimable),
                 defaultDesc = "BodyFluid.LivingLatexTube.DrainReclaimDesc".Translate(reclaimable),
-                icon = ContentFinder<Texture2D>.Get("UI/Commands/PodEject", false) ?? TexCommand.RemoveRoutePlannerWaypoint,
+                icon = IconPodEject ?? TexCommand.RemoveRoutePlannerWaypoint,
                 action = DrainAndReclaim,
             };
         }

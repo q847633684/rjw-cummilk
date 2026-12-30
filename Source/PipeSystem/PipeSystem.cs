@@ -18,10 +18,10 @@ internal static class ApplyPatches
 {
     private static readonly Harmony Harmony;
     public static Dictionary<ThingDef, List<PipeNetDef>> pipeNets = new();
-    private static string Pipe => "BodyFluid_Pipe".Translate();
-    private static string Tap => "BodyFluid_Tap".Translate();
-    private static string Hidden => "BodyFluid_Hidden".Translate();
-    private static string Valve => "BodyFluid_Valve".Translate();
+    private static string Pipe => "BodyFluid.Pipe".Translate();
+    private static string Tap => "BodyFluid.Tap".Translate();
+    private static string Hidden => "BodyFluid.Hidden".Translate();
+    private static string Valve => "BodyFluid.Valve".Translate();
 
 
     static ApplyPatches()

@@ -33,7 +33,7 @@
       </bodyPartGroups>
       <wornGraphicPath>Things/Apparel/Vibrators/Simple/S16Vibrator1</wornGraphicPath>
       <layers>
-        <li>S16_Vibrator</li>
+        <li>VaginalInsertableBondage</li>
       </layers>
       <tags>
         <li>S16_Vibrator</li>
@@ -85,7 +85,8 @@
       </bodyPartGroups>
       <wornGraphicPath>Things/Apparel/Vibrators/Double/S16Vibrator2</wornGraphicPath>
       <layers>
-        <li>S16_Vibrator</li>
+        <li>AnalInsertableBondage</li>
+        <li>VaginalInsertableBondage</li>
       </layers>
       <tags>
         <li>S16_Vibrator</li>
@@ -136,7 +137,7 @@
       </bodyPartGroups>
       <wornGraphicPath>Things/Apparel/Vibrators/Anal/S16Vibrator3</wornGraphicPath>
       <layers>
-        <li>S16_Vibrator2</li>
+        <li>AnalInsertableBondage</li>
       </layers>
       <tags>
         <li>S16_Vibrator</li>
@@ -183,7 +184,7 @@
     <apparel>
       <countsAsClothingForNudity>false</countsAsClothingForNudity>
       <bodyPartGroups>
-        <li>Torso</li>
+        <li>ChestBPG</li>
       </bodyPartGroups>
       <wornGraphicPath>Things/Apparel/Vibrators/Nipple/S16Vibrator4</wornGraphicPath>
       <layers>
@@ -239,7 +240,7 @@
       </bodyPartGroups>
       <wornGraphicPath>Things/Apparel/Vibrators/Vibrator/S16Vibrator</wornGraphicPath>
       <layers>
-        <li>S16_Vibrator</li>
+        <li>VaginalInsertableBondage</li>
       </layers>
       <tags>
         <li>S16_Vibrator</li>
@@ -291,7 +292,8 @@
       </bodyPartGroups>
       <wornGraphicPath>Things/Apparel/Vibrators/VibratorDouble/S16VibratorDouble</wornGraphicPath>
       <layers>
-        <li>S16_Vibrator</li>
+        <li>AnalInsertableBondage</li>
+        <li>VaginalInsertableBondage</li>
       </layers>
       <tags>
         <li>S16_Vibrator</li>

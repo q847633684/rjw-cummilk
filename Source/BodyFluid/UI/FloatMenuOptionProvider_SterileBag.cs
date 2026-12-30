@@ -86,13 +86,14 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
         // 访客/盟友严格保护：禁止未授权挂摘袋与灌液
         if (target != sel && AccessGate.IsVisitorOrAllyOperator(target)) yield break;
         bool armbound = BodyPortResolver.IsWearingArmbinder(sel);
-        Thing bagInInv = FindBagInInventory(sel);
+        List<Thing> bagsInInv = CollectBagsInInventory(sel);
+        Thing bagToHang = PickBagForHanging(bagsInInv);
         bool targetHasCath = CatheterUtility.TryGetActiveCatheter(target, out _, out _, out Thing existingBag, out _);
         var nanoT = NanoBodysuitUtility.GetWornCompForPart(target, NanoBodysuitQueryPart.Bladder);
         bool targetHasPump = Comp_PortableBreastPump.GetWornBreastPump(target) != null
             || Comp_PortableGenitalPumpBase.GetWornGenitalPump(target, lockedOnly: false) != null
             || (nanoT != null && nanoT.HasBuiltInCatheter && nanoT.IsBodyLayerActive && !CatheterUtility.IsBuiltInHiddenByOpenUrethra(target));
-        if (bagInInv != null && (targetHasCath || targetHasPump) && existingBag == null && (nanoT == null || nanoT.AttachedSterileBag == null))
+        if (bagToHang != null && (targetHasCath || targetHasPump) && existingBag == null && (nanoT == null || nanoT.AttachedSterileBag == null))
         {
             string hangLabel = "BodyFluid.SterileBagHangOnOther".Translate(target.LabelShort);
             if (armbound)
@@ -110,11 +111,11 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
                     };
                     void Do()
                     {
-                        var bagComp = bagInInv.TryGetComp<Comp_SterileBag>();
+                        var bagComp = bagToHang.TryGetComp<Comp_SterileBag>();
                         if (bagComp != null && !bagComp.IsEmpty && bagComp.SourceProducer != null && bagComp.SourceProducer != target)
                             Messages.Message("BodyFluid.SterileBagLatexProducerHint".Translate(bagComp.SourceProducer.LabelShort, target.LabelShort), target, MessageTypeDefOf.CautionInput, false);
                         bool hasKey = BodyPortResolver.HoldsAllRequiredKeys(sel, target, UnifiedBodyPort.Urethra);
-                        if (!CatheterUtility.TryAttachBag(target, bagInInv, byKeyholder: hasKey, out string fail))
+                        if (!CatheterUtility.TryAttachBag(target, bagToHang, byKeyholder: hasKey, out string fail))
                             Messages.Message(fail ?? "BodyFluid.SterileBagNeedCatheter".Translate(), MessageTypeDefOf.RejectInput, false);
                         else CatheterLinkUtility.NotifyManualBagAttach(target);
                     }
@@ -147,13 +148,26 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
                     AccessExecutor.TryExecuteConfigure(req, Do, out _);
                 });
         }
-        if (bagInInv != null)
+        bool hasWomb = BodyPortResolver.IsPortPhysicallyPresent(target, UnifiedBodyPort.Vagina);
+        bool hasAnus = BodyPortResolver.IsPortPhysicallyPresent(target, UnifiedBodyPort.Anus);
+        if ((hasWomb || hasAnus) && bagsInInv.Count > 0)
         {
-            Comp_SterileBag bagComp = bagInInv.TryGetComp<Comp_SterileBag>();
-            if (bagComp != null && !bagComp.IsEmpty)
+            int nonEmptyCount = 0;
+            for (int i = 0; i < bagsInInv.Count; i++)
             {
-                yield return InfuseOption("BodyFluid.SterileBagInfuseWomb".Translate(target.LabelShort), sel, target, bagInInv, FluidInfusionChamber.Womb);
-                yield return InfuseOption("BodyFluid.SterileBagInfuseAnus".Translate(target.LabelShort), sel, target, bagInInv, FluidInfusionChamber.Anus);
+                Comp_SterileBag c = bagsInInv[i]?.TryGetComp<Comp_SterileBag>();
+                if (c != null && !c.IsEmpty) nonEmptyCount++;
+            }
+            for (int i = 0; i < bagsInInv.Count; i++)
+            {
+                Thing bag = bagsInInv[i];
+                Comp_SterileBag bagComp = bag?.TryGetComp<Comp_SterileBag>();
+                if (bagComp == null || bagComp.IsEmpty) continue;
+                string suffix = nonEmptyCount > 1 ? $" [{bag.LabelShortCap}]" : string.Empty;
+                if (hasWomb)
+                    yield return InfuseOption("BodyFluid.SterileBagInfuseWomb".Translate(target.LabelShort) + suffix, sel, target, bag, FluidInfusionChamber.Womb);
+                if (hasAnus)
+                    yield return InfuseOption("BodyFluid.SterileBagInfuseAnus".Translate(target.LabelShort) + suffix, sel, target, bag, FluidInfusionChamber.Anus);
             }
         }
     }
@@ -185,7 +199,15 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
             NeedsHands = true
         });
         if (!decision.Allowed)
-            return (decision.FailReasonKey ?? "BodyFluid.SterileBagInfuseNeedKey").Translate();
+        {
+            string fallback = chamber == FluidInfusionChamber.Anus
+                ? "BodyFluid.AnusBlocked"
+                : "BodyFluid.FailGenitalChastityLocked";
+            string key = decision.FailReasonKey;
+            if (key.NullOrEmpty() || key == AccessPolicyCore.FailBreastLocked)
+                key = fallback;
+            return key.Translate();
+        }
         if (chamber == FluidInfusionChamber.Anus)
         {
             bool nanoBuiltInPlug = nano != null && nano.AddedPlug;
@@ -234,14 +256,27 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
     static void PlaceBagWithWearer(Pawn wearer, Thing bag)
         => CatheterUtility.MoveBagToWearerInventory(wearer, bag, dropNearIfFull: true);
 
-    static Thing FindBagInInventory(Pawn pawn)
+    static List<Thing> CollectBagsInInventory(Pawn pawn)
     {
-        if (pawn?.inventory?.innerContainer == null) return null;
+        var list = new List<Thing>();
+        if (pawn?.inventory?.innerContainer == null) return list;
         for (int i = 0; i < pawn.inventory.innerContainer.Count; i++)
         {
             Thing t = pawn.inventory.innerContainer[i];
-            if (t?.def == BodyFluidDefOf.BodyFluid_SterileBag) return t;
+            if (t?.def == BodyFluidDefOf.BodyFluid_SterileBag)
+                list.Add(t);
         }
-        return null;
+        return list;
+    }
+
+    static Thing PickBagForHanging(List<Thing> bags)
+    {
+        if (bags == null || bags.Count == 0) return null;
+        for (int i = 0; i < bags.Count; i++)
+        {
+            Comp_SterileBag c = bags[i]?.TryGetComp<Comp_SterileBag>();
+            if (c != null && c.IsEmpty) return bags[i];
+        }
+        return bags[0];
     }
 }

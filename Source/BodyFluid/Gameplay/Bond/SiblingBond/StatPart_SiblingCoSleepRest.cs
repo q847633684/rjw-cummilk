@@ -19,6 +19,6 @@ public class StatPart_SiblingCoSleepRest : StatPart
         if (req.Thing is not Pawn pawn) return null;
         float mult = SiblingBondEnvironmentHelper.CoSleepRestMultiplier(pawn);
         if (mult == 1f) return null;
-        return "BodyFluid.SiblingBond.CoSleepRestStat".Translate() + ": x" + mult.ToStringPercent();
+        return "BodyFluid.SiblingBond.CoSleepRestStat".Translate() + ": " + mult.ToStringByStyle(ToStringStyle.PercentZero, ToStringNumberSense.Factor);
     }
 }

@@ -48,6 +48,12 @@
   - 新开 1.7 测试档启动 0 红字；所有 `BodyFluid_*` 物品/Hediff/表格列（`BodyFluid_Fullness` 等）与 `BodyFluid.PossessiveItem` 名称显示正常、无裸键或缺失贴图；
   - Mod 设置页 6 大玩法页签（`主乳池 / 种族与基因 / 多体液 / 乳胶与装备 / 同胞与血统 / 外部联动`）切换与保存正常；
   - 单装 `Nice Health Tab` 且**未装** `TianTian.AnatomyXRay` 时，健康页仍正常保留体液操控/白名单按钮（验证双条件门控修复）。
+- [ ] **4.9 1.7 原生钩子 / `PawnRenderNode` 与 7 大域深度审阅修复回归**：
+  - `PawnRenderNode_BodyFluidOverlays` 正常绘制体表湿斑/溢奶/覆盖层，启动与渲染 0 红字；
+  - 分体纳米内衣（上装文胸 / 下装内裤 / 双穿 / 定制服）贴图、开口、塞子、泵、全息锁独立验钥与快捷菜单正常；
+  - 右键强制未满挤奶与手动采乳泵软管/脉冲视觉正常；奶管龙头接奶正常盖章中性质量 `0.65f`；
+  - 同胞伴侣订婚与完婚不误判分手/清空深度共鸣；KCD 乳头-VCH 链条同时校检胸部与生殖器锁；
+  - DevMode 下全套 `BodyFluid.{Cumpilation,KCD,ACI,Pipe}.*` 与可选 `Mods/*` / `Integrations/*` 翻译 0 裸键、0 `TranslationReport` 报错。
 
 ---
 
@@ -63,3 +69,4 @@
 | 4.1–4.6 贴图目视 |  |  |
 | 4.7 AnatomyXRay 独立拆分软桥回归 |  |  |
 | 4.8 品牌更名、6 页签设置页与 NHT 单装回归 |  |  |
+| 4.9 1.7 原生钩子与 7 大域修复回归 |  |  |

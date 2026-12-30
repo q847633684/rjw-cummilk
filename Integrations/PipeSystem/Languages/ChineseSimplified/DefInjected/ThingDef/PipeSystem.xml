@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_MilkPipe.label>奶管</BodyFluid_MilkPipe.label>
+	<BodyFluid_MilkPipe.description>用于输送奶的轻型钢管。</BodyFluid_MilkPipe.description>
+	<BodyFluid_UndergroundMilkPipe.label>隐蔽奶管</BodyFluid_UndergroundMilkPipe.label>
+	<BodyFluid_UndergroundMilkPipe.description>用于输送奶的隐蔽钢管。</BodyFluid_UndergroundMilkPipe.description>
+	<BodyFluid_MilkTap.label>奶龙头</BodyFluid_MilkTap.label>
+	<BodyFluid_MilkTap.description>从连接的储罐倒出奶的龙头。</BodyFluid_MilkTap.description>
+	<BodyFluid_MilkContainer.label>奶罐</BodyFluid_MilkContainer.label>
+	<BodyFluid_MilkContainer.description>储存奶的大型储罐。</BodyFluid_MilkContainer.description>
+	<BodyFluid_MilkValve.label>奶阀</BodyFluid_MilkValve.label>
+	<BodyFluid_MilkValve.description>控制奶流开关。</BodyFluid_MilkValve.description>
+</LanguageData>

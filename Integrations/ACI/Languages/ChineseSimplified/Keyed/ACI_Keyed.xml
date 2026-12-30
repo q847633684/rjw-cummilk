@@ -114,4 +114,14 @@
 	<BodyFluid.ACI.FamilyDaily.Atmosphere.Bonded>感情亲近的家人</BodyFluid.ACI.FamilyDaily.Atmosphere.Bonded>
 	<BodyFluid.ACI.FamilyDaily.Atmosphere.Friction>最近有点闹别扭</BodyFluid.ACI.FamilyDaily.Atmosphere.Friction>
 	<BodyFluid.ACI.FamilyDaily.Atmosphere.SharedCrisis>共患难的家人</BodyFluid.ACI.FamilyDaily.Atmosphere.SharedCrisis>
+	<BodyFluid.ACI.Meditation.Joiner>；</BodyFluid.ACI.Meditation.Joiner>
+	<BodyFluid.ACI.Meditation.StrongBloodFocus>纯血基因增强精神专注</BodyFluid.ACI.Meditation.StrongBloodFocus>
+	<BodyFluid.ACI.Meditation.InbredFocus>遗传并发症削弱冥想效率</BodyFluid.ACI.Meditation.InbredFocus>
+	<BodyFluid.ACI.Meditation.FamilyProximity>{0} 格内的血亲恋人强化心灵共鸣</BodyFluid.ACI.Meditation.FamilyProximity>
+	<BodyFluid.ACI.Meditation.FamilyProximityPrecept>{0} 格内的血亲恋人与崇尚血亲的文化共同强化心灵共鸣</BodyFluid.ACI.Meditation.FamilyProximityPrecept>
+	<BodyFluid.ACI.Meditation.ThemeMedieval>贵族血统与王室环境产生共鸣</BodyFluid.ACI.Meditation.ThemeMedieval>
+	<BodyFluid.ACI.Meditation.ThemeTribal>先祖之灵在自然环境中指引冥想</BodyFluid.ACI.Meditation.ThemeTribal>
+	<BodyFluid.ACI.Meditation.ThemeDynasty>世代传承放大心灵潜能</BodyFluid.ACI.Meditation.ThemeDynasty>
+	<BodyFluid.ACI.Meditation.ThemeBiotech>基因精炼优化神经通路</BodyFluid.ACI.Meditation.ThemeBiotech>
+	<BodyFluid.ACI.Meditation.ThemeDefault>血统传承影响冥想效率</BodyFluid.ACI.Meditation.ThemeDefault>
 </LanguageData>

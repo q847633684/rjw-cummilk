@@ -53,6 +53,6 @@ namespace BodyFluid.KCD;
                 return null;
             }
 
-            return "KCD_BodyModSuppressionCapped".Translate(maxOffset.ToStringPercent());
+            return "BodyFluid.KCD.BodyModSuppressionCapped".Translate(maxOffset.ToStringPercent());
         }
     }

@@ -43,11 +43,11 @@ namespace BodyFluid.KCD;
             yield return new Command_Action
             {
                 defaultLabel = chainOnly
-                    ? "KCD_InstallChainOnPiercing".Translate()
-                    : "KCD_InstallAsPiercing".Translate(),
+                    ? "BodyFluid.KCD.InstallChainOnPiercing".Translate()
+                    : "BodyFluid.KCD.InstallAsPiercing".Translate(),
                 defaultDesc = chainOnly
-                    ? "KCD_InstallChainOnPiercingDesc".Translate(parent.LabelNoCount.Named("JEWELRY"))
-                    : "KCD_InstallAsPiercingDesc".Translate(parent.LabelNoCount.Named("JEWELRY")),
+                    ? "BodyFluid.KCD.InstallChainOnPiercingDesc".Translate(parent.LabelNoCount.Named("JEWELRY"))
+                    : "BodyFluid.KCD.InstallAsPiercingDesc".Translate(parent.LabelNoCount.Named("JEWELRY")),
                 icon = parent.def.uiIcon,
                 defaultIconColor = parent.DrawColor,
                 groupKey = GroupKey(),
@@ -98,7 +98,7 @@ namespace BodyFluid.KCD;
 
             if (options.Count == 0)
             {
-                options.Add(new FloatMenuOption("KCD_NoEligiblePawns".Translate(), null));
+                options.Add(new FloatMenuOption("BodyFluid.KCD.NoEligiblePawns".Translate(), null));
             }
 
             // FloatMenu then stable-sorts by priority, so greyed-out pawns still sink below the
@@ -135,10 +135,10 @@ namespace BodyFluid.KCD;
         {
             if (JewelryUtility.WouldBreakUniqueLimit(pawn, parent.def))
             {
-                return "KCD_AlreadyWearsThisJewelry".Translate();
+                return "BodyFluid.KCD.AlreadyWearsThisJewelry".Translate();
             }
 
-            return "KCD_NoSiteAcceptsJewelry".Translate();
+            return "BodyFluid.KCD.NoSiteAcceptsJewelry".Translate();
         }
 
         /// <summary>
@@ -207,10 +207,10 @@ namespace BodyFluid.KCD;
 
         void AppendChainRouteOptions(Pawn pawn, List<FloatMenuOption> options)
         {
-            TryChainRouteOption(pawn, options, "KCD_Attach_Chain_NipplesBoth", "KCD_ChainRoute_NipplesBoth");
-            TryChainRouteOption(pawn, options, "KCD_Attach_Chain_NippleLeft", "KCD_ChainRoute_NippleLeft");
-            TryChainRouteOption(pawn, options, "KCD_Attach_Chain_NippleRight", "KCD_ChainRoute_NippleRight");
-            TryChainRouteOption(pawn, options, "KCD_Attach_Chain_Nipples_VCH", "KCD_ChainRoute_NipplesVch");
+            TryChainRouteOption(pawn, options, "KCD_Attach_Chain_NipplesBoth", "BodyFluid.KCD.ChainRoute_NipplesBoth");
+            TryChainRouteOption(pawn, options, "KCD_Attach_Chain_NippleLeft", "BodyFluid.KCD.ChainRoute_NippleLeft");
+            TryChainRouteOption(pawn, options, "KCD_Attach_Chain_NippleRight", "BodyFluid.KCD.ChainRoute_NippleRight");
+            TryChainRouteOption(pawn, options, "KCD_Attach_Chain_Nipples_VCH", "BodyFluid.KCD.ChainRoute_NipplesVch");
         }
 
         void TryChainRouteOption(Pawn pawn, List<FloatMenuOption> options, string recipeDefName, string labelKey)
@@ -231,23 +231,70 @@ namespace BodyFluid.KCD;
                 return;
             anchor ??= pawn.GetBreastOrChestPart() ?? pawn.RaceProps.body?.corePart;
             if (anchor == null) return;
-            if (TryGetJewelryBlockReason(pawn, anchor, out string blockReason))
+            UnifiedBodyPort extraPorts = recipeDefName == "KCD_Attach_Chain_Nipples_VCH"
+                ? UnifiedBodyPort.Breasts | UnifiedBodyPort.Genitals
+                : UnifiedBodyPort.None;
+            if (TryGetJewelryBlockReason(pawn, anchor, out string blockReason, extraPorts))
                 options.Add(new FloatMenuOption(labelKey.Translate() + " (" + blockReason + ")", null));
             else
                 options.Add(new FloatMenuOption(labelKey.Translate(), () => CreateBill(pawn, recipe, anchor, -1)));
         }
 
-        static bool TryGetJewelryBlockReason(Pawn target, BodyPartRecord part, out string reason)
+        static bool TryGetJewelryBlockReason(Pawn target, BodyPartRecord part, out string reason, UnifiedBodyPort extraPorts = UnifiedBodyPort.None)
         {
             reason = null;
             if (target == null || part == null) return false;
-            var port = BodyFluid.Lactation.BodyPortResolver.ResolvePortFromBodyPart(part);
-            if (port == BodyFluid.Data.UnifiedBodyPort.None) return false;
-            Pawn selActor = Find.Selector?.SingleSelectedThing as Pawn ?? target;
-            var facts = BodyFluid.Lactation.BodyPortResolver.GetPortFacts(target, port, selActor);
-            if ((facts.IsOpen && !facts.HasAnyPartOrInnerLock) || BodyFluid.Lactation.BodyPortResolver.IsAuthorizedKeyholder(selActor, target, port))
-                return false;
-            reason = (facts.FailReasonKey ?? "BodyFluid.FailBreastChastityLocked").Translate();
+            UnifiedBodyPort ports = BodyPortResolver.ResolvePortFromBodyPart(part) | extraPorts;
+            if (ports == UnifiedBodyPort.None) return false;
+
+            Pawn selActor = Find.Selector?.SingleSelectedThing as Pawn;
+            if (selActor != null)
+            {
+                AccessDecision selDec = AccessPolicy.Evaluate(new AccessRequest
+                {
+                    Actor = selActor,
+                    Target = target,
+                    TargetPorts = ports,
+                    Intent = AccessIntent.Surgery,
+                    BypassWillingness = true
+                });
+                if (selDec.Allowed) return false;
+                reason = (selDec.FailReasonKey ?? "BodyFluid.FailBreastChastityLocked").Translate();
+                return true;
+            }
+
+            // 选中饰品下单时没有选定操作者：只要部位未锁闭或地图上有任一殖民者医生持钥/可操作，即可排单（实际执行仍由 Patch_SurgeryAccessGate 校检医生本人）
+            AccessDecision selfDec = AccessPolicy.Evaluate(new AccessRequest
+            {
+                Actor = target,
+                Target = target,
+                TargetPorts = ports,
+                Intent = AccessIntent.Surgery,
+                BypassWillingness = true
+            });
+            if (selfDec.Allowed) return false;
+
+            Map map = target.MapHeld;
+            if (map?.mapPawns != null)
+            {
+                var pawns = map.mapPawns.FreeColonistsSpawned;
+                for (int i = 0; i < pawns.Count; i++)
+                {
+                    Pawn doc = pawns[i];
+                    if (doc == null || doc == target || doc.Dead) continue;
+                    AccessDecision docDec = AccessPolicy.Evaluate(new AccessRequest
+                    {
+                        Actor = doc,
+                        Target = target,
+                        TargetPorts = ports,
+                        Intent = AccessIntent.Surgery,
+                        BypassWillingness = true
+                    });
+                    if (docDec.Allowed) return false;
+                }
+            }
+
+            reason = (selfDec.FailReasonKey ?? "BodyFluid.FailBreastChastityLocked").Translate();
             return true;
         }
 

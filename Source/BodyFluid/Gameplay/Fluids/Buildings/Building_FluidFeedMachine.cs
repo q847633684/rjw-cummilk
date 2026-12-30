@@ -145,7 +145,8 @@ public class Building_FluidFeedMachine : Building, IProducerFluidTank
         if (thing == null || thing.Destroyed || thing.stackCount <= 0) return false;
         if (BodyFluidDefOf.BodyFluid_LivingLatex != null && thing.def == BodyFluidDefOf.BodyFluid_LivingLatex)
             return false;
-        if (BodyFluid.Compat.RjwGenesCompat.HasMilkPenis(currentProducer) && BodyFluid.Compat.RjwGenesCompat.IsSemenProduct(thing))
+        Pawn prod = thing.TryGetComp<Comp_ShowProducer>()?.producer;
+        if (BodyFluid.Compat.RjwGenesCompat.HasMilkPenis(prod) && BodyFluid.Compat.RjwGenesCompat.IsSemenProduct(thing))
             return false;
 
         FluidFeedEntry entry = GetEntryFor(thing.def);
@@ -154,7 +155,6 @@ public class Building_FluidFeedMachine : Building, IProducerFluidTank
         float unitNut = UnitNutrition(thing.def, entry);
         if (NutritionRemaining < unitNut * 0.5f) return false;
 
-        Pawn prod = thing.TryGetComp<Comp_ShowProducer>()?.producer;
         if (storedNutrition > 0.001f && currentFluidDef != null)
         {
             return thing.def == currentFluidDef && prod == currentProducer;
@@ -413,11 +413,14 @@ public class Building_FluidFeedMachine : Building, IProducerFluidTank
             {
                 defaultLabel = "BodyFluid.FluidFeedMachine.DrainReclaim".Translate(),
                 defaultDesc = "BodyFluid.FluidFeedMachine.DrainReclaimDesc".Translate(currentFluidDef.LabelCap),
-                icon = ContentFinder<Texture2D>.Get("UI/Commands/PodEject", false) ?? TexCommand.RemoveRoutePlannerWaypoint,
+                icon = DrainReclaimIcon,
                 action = DrainAndReclaim,
             };
         }
     }
+
+    static Texture2D _cachedDrainReclaimIcon;
+    static Texture2D DrainReclaimIcon => _cachedDrainReclaimIcon ??= ContentFinder<Texture2D>.Get("UI/Commands/PodEject", false) ?? TexCommand.RemoveRoutePlannerWaypoint;
 
     public static Building_FluidFeedMachine FindBestMachineForPawn(Pawn pawn, bool forced)
     {

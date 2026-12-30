@@ -89,14 +89,20 @@ public class FloatMenuOptionProvider_LockableApparel : FloatMenuOptionProvider
         var candidates = new List<Apparel>();
         CollectUnlockedWorn(selPawn, candidates);
 
+        var seenPawns = new HashSet<Pawn> { selPawn };
         foreach (Pawn other in map.mapPawns.FreeColonists)
         {
-            if (other != selPawn && selPawn.CanReach(other, PathEndMode.Touch, Danger.Some))
+            if (seenPawns.Add(other) && selPawn.CanReach(other, PathEndMode.Touch, Danger.Some))
                 CollectUnlockedWorn(other, candidates);
+        }
+        foreach (Pawn slave in map.mapPawns.SlavesOfColonySpawned)
+        {
+            if (seenPawns.Add(slave) && selPawn.CanReach(slave, PathEndMode.Touch, Danger.Some))
+                CollectUnlockedWorn(slave, candidates);
         }
         foreach (Pawn prisoner in map.mapPawns.PrisonersOfColony)
         {
-            if (selPawn.CanReach(prisoner, PathEndMode.Touch, Danger.Some))
+            if (seenPawns.Add(prisoner) && selPawn.CanReach(prisoner, PathEndMode.Touch, Danger.Some))
                 CollectUnlockedWorn(prisoner, candidates);
         }
 

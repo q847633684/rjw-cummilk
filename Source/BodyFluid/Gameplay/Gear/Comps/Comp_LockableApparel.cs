@@ -158,7 +158,6 @@ public class Comp_LockableApparel : ThingComp
         lockName = newName;
         lockKey = newKey;
         lockProducer = producer;
-        RjwBondageHelper.EndTemporaryUnlock(parent as Apparel);
         BodyFluid.UI.Window_ProducerRestrictions.NotifyStateChanged((parent as Apparel)?.Wearer);
 
         Comp_NanoBodysuit nano = parent.TryGetComp<Comp_NanoBodysuit>();
@@ -265,7 +264,6 @@ public class Comp_LockableApparel : ThingComp
     {
         if (!isLocked) return;
         isLocked = false;
-        RjwBondageHelper.EndTemporaryUnlock(parent as Apparel);
         BodyFluid.UI.Window_ProducerRestrictions.NotifyStateChanged((parent as Apparel)?.Wearer);
     }
 
@@ -285,7 +283,6 @@ public class Comp_LockableApparel : ThingComp
         lockName = null;
         lockKey = null;
         lockProducer = null;
-        RjwBondageHelper.EndTemporaryUnlock(parent as Apparel);
     }
 
     /// <summary>反软锁手术强拆：清除锁态、不退还 Hololock 并卸下衣物。</summary>
@@ -303,7 +300,6 @@ public class Comp_LockableApparel : ThingComp
         lockName = null;
         lockKey = null;
         lockProducer = null;
-        RjwBondageHelper.EndTemporaryUnlock(parent as Apparel);
 
         Comp_NanoBodysuit nano = parent.TryGetComp<Comp_NanoBodysuit>();
         if (nano != null)

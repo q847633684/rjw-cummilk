@@ -54,6 +54,10 @@ public class Building_LatexPool : Building, IProducerFluidTank
     static readonly Texture2D TexPoolFrameEast = ContentFinder<Texture2D>.Get("Things/Building/LatexPool/Frame_east", false);
     static readonly Texture2D TexHotTubBase = ContentFinder<Texture2D>.Get("Things/Building/LatexPool/LatexHotTub", false);
     static readonly Texture2D TexHotTubLiquid = ContentFinder<Texture2D>.Get("Things/Building/LatexPool/LatexHotTub_Liquid", false);
+    static readonly Texture2D IconModeLatex = ContentFinder<Texture2D>.Get("Things/Item/Resource/BodyFluid_LivingLatex/BodyFluid_LivingLatex_b", false) ?? BaseContent.BadTex;
+    static readonly Texture2D IconTargetProducer = ContentFinder<Texture2D>.Get("Things/Item/Resource/BodyFluid_LivingLatex/BodyFluid_LivingLatex_a", false) ?? BaseContent.BadTex;
+    static readonly Texture2D IconDrain = ContentFinder<Texture2D>.Get("UI/Commands/Cancel", false) ?? BaseContent.BadTex;
+    static readonly Texture2D IconAutoRefuel = ContentFinder<Texture2D>.Get("Things/Item/Resource/BodyFluid_LivingLatex/BodyFluid_LivingLatex_c", false) ?? BaseContent.BadTex;
 
     DefModExtension_LatexPool PoolExt => def.GetModExtension<DefModExtension_LatexPool>();
 
@@ -344,7 +348,7 @@ public class Building_LatexPool : Building, IProducerFluidTank
                 ? "BodyFluid.LatexPool.ModeActive".Translate()
                 : "BodyFluid.LatexPool.ModeOrdinary".Translate(),
             defaultDesc = "BodyFluid.LatexPool.ToggleModeDesc".Translate(),
-            icon = ContentFinder<Texture2D>.Get("Things/Item/Resource/BodyFluid_LivingLatex/BodyFluid_LivingLatex_b", false) ?? BaseContent.BadTex,
+            icon = IconModeLatex,
             Disabled = storedAmount > 0.01f,
             disabledReason = "BodyFluid.LatexPool.DrainBeforeSwitch".Translate(),
             action = () =>
@@ -362,7 +366,7 @@ public class Building_LatexPool : Building, IProducerFluidTank
             {
                 defaultLabel = "BodyFluid.LatexPool.TargetProducerLabel".Translate(),
                 defaultDesc = "BodyFluid.LatexPool.TargetProducerDesc".Translate(),
-                icon = ContentFinder<Texture2D>.Get("Things/Item/Resource/BodyFluid_LivingLatex/BodyFluid_LivingLatex_a", false) ?? BaseContent.BadTex,
+                icon = IconTargetProducer,
                 action = OpenTargetProducerMenu,
             };
         }
@@ -373,12 +377,12 @@ public class Building_LatexPool : Building, IProducerFluidTank
             {
                 defaultLabel = "BodyFluid.LatexPool.DrainLabel".Translate(),
                 defaultDesc = "BodyFluid.LatexPool.DrainDesc".Translate(),
-                icon = ContentFinder<Texture2D>.Get("UI/Commands/Cancel", false) ?? BaseContent.BadTex,
+                icon = IconDrain,
                 action = DrainAndReclaim,
             };
         }
 
-        yield return ProducerFluidTankUi.AutoRefuelToggle(this, "BodyFluid.LatexPool.AutoRefuelLabel", "BodyFluid.LatexPool.AutoRefuelDesc", ContentFinder<Texture2D>.Get("Things/Item/Resource/BodyFluid_LivingLatex/BodyFluid_LivingLatex_c", false) ?? BaseContent.BadTex);
+        yield return ProducerFluidTankUi.AutoRefuelToggle(this, "BodyFluid.LatexPool.AutoRefuelLabel", "BodyFluid.LatexPool.AutoRefuelDesc", IconAutoRefuel);
     }
 
     void OpenTargetProducerMenu()

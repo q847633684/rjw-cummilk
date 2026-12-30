@@ -32,7 +32,10 @@ public class HediffComp_SpawnOrAdjustControllerHediff : HediffComp
         if (Pawn?.health?.hediffSet == null || Props?.controller == null) return;
         Hediff matched = Pawn.health.hediffSet.GetFirstHediffOfDef(Props.controller);
         if (matched is Hediff_CoverageController parentCtrl)
+        {
+            parentCtrl.CalculateSeverity();
             global::Cumpilation.Bukkake.Visuals.BukkakeTierCache.Refresh(Pawn, parentCtrl);
+        }
         else
             global::Cumpilation.Bukkake.Visuals.BukkakeTierCache.Remove(Pawn, Props.controller);
     }

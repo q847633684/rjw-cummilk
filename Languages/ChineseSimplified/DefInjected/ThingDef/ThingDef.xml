@@ -14,36 +14,10 @@
   <Cumpilation_Galactogogues.label>催乳剂</Cumpilation_Galactogogues.label>
   <Cumpilation_Galactogogues.description>这种（非处方）补充剂可暂时提高乳腺活性，使产奶量增加约 3 天。</Cumpilation_Galactogogues.description>
 
-  <VCE_HumanMilkCheese.label>陈年人奶干酪</VCE_HumanMilkCheese.label>
-
-  <!-- 奶管系统 -->
-  <BodyFluid_MilkPipe.label>奶管</BodyFluid_MilkPipe.label>
-  <BodyFluid_MilkPipe.description>用于输送奶的轻型钢管。</BodyFluid_MilkPipe.description>
-  <BodyFluid_UndergroundMilkPipe.label>隐蔽奶管</BodyFluid_UndergroundMilkPipe.label>
-  <BodyFluid_UndergroundMilkPipe.description>用于输送奶的隐蔽钢管。</BodyFluid_UndergroundMilkPipe.description>
-  <BodyFluid_MilkTap.label>奶龙头</BodyFluid_MilkTap.label>
-  <BodyFluid_MilkTap.description>从连接的储罐倒出奶的龙头。</BodyFluid_MilkTap.description>
   <BodyFluid_AnimalMilkingStation.label>动物挤奶站</BodyFluid_AnimalMilkingStation.label>
   <BodyFluid_AnimalMilkingStation.description>把可挤奶的动物带到站旁挤奶。动物奶优先进入相连的奶管，没接管或罐满时落在站旁。</BodyFluid_AnimalMilkingStation.description>
-  <BodyFluid_MilkContainer.label>奶罐</BodyFluid_MilkContainer.label>
-  <BodyFluid_MilkContainer.description>储存奶的大型储罐。</BodyFluid_MilkContainer.description>
-  <BodyFluid_MilkValve.label>奶阀</BodyFluid_MilkValve.label>
-  <BodyFluid_MilkValve.description>控制奶流开关。</BodyFluid_MilkValve.description>
-
-  <!-- 家具：精液收集 -->
 
   <!-- 装备与材料 -->
   <Cumpilation_Apparel_Plug.label>塞子</Cumpilation_Apparel_Plug.label>
   <Cumpilation_Apparel_Plug.description>阴道塞，配合产奶表「塞住」可减少 Cumflation 自然漏精。只封阴道；肛门请用另件肛塞。多数人佩戴会感到不适。</Cumpilation_Apparel_Plug.description>
-  <Cumpilation_Samenstein.label>精石</Cumpilation_Samenstein.label>
-  <Cumpilation_Samenstein.description>轻便耐用但强度一般的材料，由加工后的精液制成，任何能射精者最终都可制作。</Cumpilation_Samenstein.description>
-  <Cumpilation_Spermatuch.label>精布</Cumpilation_Spermatuch.label>
-  <Cumpilation_Spermatuch.description>由精液微纤维纺成的织物，非常坚韧、保温性好，但极易燃烧。</Cumpilation_Spermatuch.description>
-
-  <!-- 粘液（Slug）相关 -->
-  <Cumpilation_SlugFilth.label>粘液污渍</Cumpilation_SlugFilth.label>
-  <Cumpilation_Slugmorpher.label>粘液转化剂</Cumpilation_Slugmorpher.label>
-  <Cumpilation_Slugmorpher.description>处理废料包的危险做法：蒸馏成浓缩血清后，会永久将使用者的精液变为有毒粘液。使用会产生毒素积累；若使用者体液无法被替换，会急剧恶化。</Cumpilation_Slugmorpher.description>
-  <Cumpilation_Sluggerdrop.label>粘液滴剂</Cumpilation_Sluggerdrop.label>
-  <Cumpilation_Sluggerdrop.description>处理废料包的危险做法：蒸馏成浓缩血清，可暂时将使用者精液变为有毒粘液。使用会产生轻微毒素积累；若使用者体液无法被替换可能加重。</Cumpilation_Sluggerdrop.description>
 </LanguageData>

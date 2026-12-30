@@ -89,9 +89,12 @@ public static class ChildcareHelper
         }
         Pawn_IdeoTracker ideo = baby.ideo;
         ideo?.IncreaseIdeoExposureIfBabyTick(feeder.Ideo, 1);
-        // consumed 为营养；折回池单位后按 MilkAmount 归一，使「约 1 池单位」触发完整哺乳记忆（与旧 1:1 进度一致）
+        // consumed 对食物需求为营养，对机械体能源需求为能源单位（×nutritionToEnergyFactor）；先折回营养再算池单位
         float nutriPer = MilkNutrition.PerPoolUnit(feeder);
-        float poolDrained = nutriPer > 1E-6f ? consumed / nutriPer : consumed;
+        float consumedNutrition = baby.needs?.food != null
+            ? consumed
+            : (BodyFluidSettings.nutritionToEnergyFactor > 1E-4f ? consumed / BodyFluidSettings.nutritionToEnergyFactor : consumed);
+        float poolDrained = nutriPer > 1E-6f ? consumedNutrition / nutriPer : consumedNutrition;
         milkable.breastfedAmount += poolDrained / Mathf.Max(1f, feeder.MilkAmount());
         bool ok = consumed != wanted && Mathf.Approximately(consumed, toConsume);
         if (ok && feeder != null)

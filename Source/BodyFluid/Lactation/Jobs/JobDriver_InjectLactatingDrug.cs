@@ -33,6 +33,11 @@ public class JobDriver_InjectLactatingDrug : JobDriver
     protected override IEnumerable<Toil> MakeNewToils()
     {
         Thing platform = null;
+        if (Deliveree == null)
+        {
+            this.FailOnDespawnedNullOrForbidden(DelivereeInd);
+            yield break;
+        }
         if (Deliveree.IsEntity)
         {
             this.AddFailCondition(() => !Deliveree.IsOnHoldingPlatform);

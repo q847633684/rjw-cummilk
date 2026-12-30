@@ -10,6 +10,8 @@ public class Alert_FluidMultiplier : Alert
     public static HashSet<Pawn> Culprits = new();
     public override AlertReport GetReport()
     {
+        if (Culprits.Count > 0)
+            Culprits.RemoveWhere(p => p == null || p.Destroyed || p.Dead);
         return AlertReport.CulpritsAre(Culprits.ToList());
     }
 

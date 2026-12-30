@@ -1,6 +1,6 @@
 <LanguageData>
-    <BodyFluid_Pipe>管</BodyFluid_Pipe>
-    <BodyFluid_Tap>飲み口</BodyFluid_Tap>
-    <BodyFluid_Hidden>隠れた</BodyFluid_Hidden>
-    <BodyFluid_Valve>バルブ</BodyFluid_Valve>
+    <BodyFluid.Pipe>管</BodyFluid.Pipe>
+    <BodyFluid.Tap>飲み口</BodyFluid.Tap>
+    <BodyFluid.Hidden>隠れた</BodyFluid.Hidden>
+    <BodyFluid.Valve>バルブ</BodyFluid.Valve>
 </LanguageData>

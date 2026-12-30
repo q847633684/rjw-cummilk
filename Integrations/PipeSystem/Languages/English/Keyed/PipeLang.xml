@@ -1,6 +1,6 @@
 <LanguageData>
-    <BodyFluid_Pipe>pipe</BodyFluid_Pipe>
-    <BodyFluid_Tap>tap</BodyFluid_Tap>
-    <BodyFluid_Hidden>hidden</BodyFluid_Hidden>
-    <BodyFluid_Valve>valve</BodyFluid_Valve>
+    <BodyFluid.Pipe>pipe</BodyFluid.Pipe>
+    <BodyFluid.Tap>tap</BodyFluid.Tap>
+    <BodyFluid.Hidden>hidden</BodyFluid.Hidden>
+    <BodyFluid.Valve>valve</BodyFluid.Valve>
 </LanguageData>

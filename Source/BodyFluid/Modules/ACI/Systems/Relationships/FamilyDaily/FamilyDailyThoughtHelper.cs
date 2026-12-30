@@ -31,15 +31,19 @@ public static class FamilyDailyThoughtHelper
     public static void TryGainCare(Pawn caregiver, Pawn patient)
     {
         if (!MoodOn) return;
-        caregiver?.needs?.mood?.thoughts?.memories?.TryGainMemory(CareDef(), patient);
-        patient?.needs?.mood?.thoughts?.memories?.TryGainMemory(CareDef(), caregiver);
+        ThoughtDef def = CareDef();
+        if (def == null) return;
+        caregiver?.needs?.mood?.thoughts?.memories?.TryGainMemory(def, patient);
+        patient?.needs?.mood?.thoughts?.memories?.TryGainMemory(def, caregiver);
     }
 
     public static void TryGainWorry(Pawn pawn, Pawn kin)
     {
         if (!MoodOn || pawn?.needs?.mood?.thoughts?.memories == null) return;
-        if (pawn.needs.mood.thoughts.memories.GetFirstMemoryOfDef(WorryDef()) != null) return;
-        pawn.needs.mood.thoughts.memories.TryGainMemory(WorryDef(), kin);
+        ThoughtDef def = WorryDef();
+        if (def == null) return;
+        if (pawn.needs.mood.thoughts.memories.GetFirstMemoryOfDef(def) != null) return;
+        pawn.needs.mood.thoughts.memories.TryGainMemory(def, kin);
     }
 
     public static void ClearWorry(Pawn pawn, Pawn kin)

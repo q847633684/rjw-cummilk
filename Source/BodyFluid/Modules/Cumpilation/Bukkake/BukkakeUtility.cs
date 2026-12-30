@@ -108,9 +108,14 @@ public class BukkakeUtility
             if (controllerProps == null || controllerProps.controller == null) return;
 
             Hediff controller = HediffMaker.MakeHediff(controllerProps.controller, carrier);
-            if (controller is Hediff_CoverageController cumController) {
+            if (controller is Hediff_CoverageController cumController)
+            {
                 cumController.CalculateSeverity();
-                if (cumController.Severity <= 0.1) return;
+                if (cumController.Severity <= 0.1)
+                {
+                    global::Cumpilation.Bukkake.Visuals.BukkakeTierCache.Remove(carrier, controllerProps.controller);
+                    return;
+                }
                 carrier.health.AddHediff(cumController, carrier.GetGenitalsPart());
                 ModLog.Debug($"Spawned Controller {cumController.def.defName} on {carrier} with {cumController.Severity} severity");
             }
@@ -264,8 +269,14 @@ public class BukkakeUtility
 
             case rjw.xxx.rjwSextype.Sixtynine:
             case rjw.xxx.rjwSextype.Oral:
-                targetParts.Add(receiver.RaceProps.body.AllParts.Find(x => x.def == JawDef));
+            {
+                BodyPartRecord jaw = receiver.RaceProps.body.AllParts.Find(x => x.def == JawDef);
+                if (jaw != null && (receiver.health?.hediffSet == null || !receiver.health.hediffSet.PartIsMissing(jaw)))
+                    targetParts.Add(jaw);
+                else
+                    targetParts.Add(receiver.RaceProps.body.AllParts.Find(x => x.def == BodyPartDefOf.Head));
                 break;
+            }
             case rjw.xxx.rjwSextype.Vaginal:
             case rjw.xxx.rjwSextype.Scissoring:
                 targetParts.Add(receiver.RaceProps.body.AllParts.Find(x => x.def == genitalsDef));

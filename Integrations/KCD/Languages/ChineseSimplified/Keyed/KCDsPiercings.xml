@@ -1,32 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <KCD_AlreadyWearsUniqueJewelry>{PAWN} 已佩戴 {JEWELRY}，只能装一件。手术中止，饰品留在一旁。</KCD_AlreadyWearsUniqueJewelry>
+  <BodyFluid.KCD.AlreadyWearsUniqueJewelry>{PAWN} 已佩戴 {JEWELRY}，只能装一件。手术中止，饰品留在一旁。</BodyFluid.KCD.AlreadyWearsUniqueJewelry>
 
-  <KCD_InstallAsPiercing>装入穿孔</KCD_InstallAsPiercing>
-  <KCD_InstallAsPiercingDesc>把 {JEWELRY} 装进已有、已愈的穿孔孔道。\n\n不会新开孔；只接受同类型、品质不低于此件的饰品。</KCD_InstallAsPiercingDesc>
-  <KCD_JewelryNotPierceMaterial>打孔时不能用 {JEWELRY} 当材料。请先只用药打空孔，等孔愈后再装饰品。</KCD_JewelryNotPierceMaterial>
-  <KCD_JewelryInstallRefused>{PAWN} 没有可装此饰品的已愈穿孔（或该处已有饰品）。</KCD_JewelryInstallRefused>
-  <KCD_NoEligiblePawns>此地无人能接受</KCD_NoEligiblePawns>
-  <KCD_AlreadyWearsThisJewelry>已在佩戴</KCD_AlreadyWearsThisJewelry>
-  <KCD_NoSiteAcceptsJewelry>没有空位可装此饰品</KCD_NoSiteAcceptsJewelry>
-  <KCD_InstallChainOnPiercing>挂链到穿孔</KCD_InstallChainOnPiercing>
-  <KCD_InstallChainOnPiercingDesc>把 {JEWELRY} 穿过已有的已愈穿孔，并选择走线：双乳、单侧乳头，或双乳加阴蒂包皮。\n\n不会新开孔。</KCD_InstallChainOnPiercingDesc>
-  <KCD_ChainRoute_NipplesBoth>链穿双侧乳头</KCD_ChainRoute_NipplesBoth>
-  <KCD_ChainRoute_NippleLeft>链穿左侧乳头</KCD_ChainRoute_NippleLeft>
-  <KCD_ChainRoute_NippleRight>链穿右侧乳头</KCD_ChainRoute_NippleRight>
-  <KCD_ChainRoute_NipplesVch>链穿双侧乳头与阴蒂包皮</KCD_ChainRoute_NipplesVch>
-  <KCD_ChainNotPierceMaterial>打孔手术不能直接用 {JEWELRY} 当材料。请先穿孔，孔愈合后再挂链。</KCD_ChainNotPierceMaterial>
-  <KCD_ChainInstallRefused>{PAWN} 没有可挂链的已愈穿孔（或该处已有饰品）。</KCD_ChainInstallRefused>
+  <BodyFluid.KCD.InstallAsPiercing>装入穿孔</BodyFluid.KCD.InstallAsPiercing>
+  <BodyFluid.KCD.InstallAsPiercingDesc>把 {JEWELRY} 装进已有、已愈的穿孔孔道。\n\n不会新开孔；只接受同类型、品质不低于此件的饰品。</BodyFluid.KCD.InstallAsPiercingDesc>
+  <BodyFluid.KCD.JewelryNotPierceMaterial>打孔时不能用 {JEWELRY} 当材料。请先只用药打空孔，等孔愈后再装饰品。</BodyFluid.KCD.JewelryNotPierceMaterial>
+  <BodyFluid.KCD.JewelryInstallRefused>{PAWN} 没有可装此饰品的已愈穿孔（或该处已有饰品）。</BodyFluid.KCD.JewelryInstallRefused>
+  <BodyFluid.KCD.NoEligiblePawns>此地无人能接受</BodyFluid.KCD.NoEligiblePawns>
+  <BodyFluid.KCD.AlreadyWearsThisJewelry>已在佩戴</BodyFluid.KCD.AlreadyWearsThisJewelry>
+  <BodyFluid.KCD.NoSiteAcceptsJewelry>没有空位可装此饰品</BodyFluid.KCD.NoSiteAcceptsJewelry>
+  <BodyFluid.KCD.InstallChainOnPiercing>挂链到穿孔</BodyFluid.KCD.InstallChainOnPiercing>
+  <BodyFluid.KCD.InstallChainOnPiercingDesc>把 {JEWELRY} 穿过已有的已愈穿孔，并选择走线：双乳、单侧乳头，或双乳加阴蒂包皮。\n\n不会新开孔。</BodyFluid.KCD.InstallChainOnPiercingDesc>
+  <BodyFluid.KCD.ChainRoute_NipplesBoth>链穿双侧乳头</BodyFluid.KCD.ChainRoute_NipplesBoth>
+  <BodyFluid.KCD.ChainRoute_NippleLeft>链穿左侧乳头</BodyFluid.KCD.ChainRoute_NippleLeft>
+  <BodyFluid.KCD.ChainRoute_NippleRight>链穿右侧乳头</BodyFluid.KCD.ChainRoute_NippleRight>
+  <BodyFluid.KCD.ChainRoute_NipplesVch>链穿双侧乳头与阴蒂包皮</BodyFluid.KCD.ChainRoute_NipplesVch>
+  <BodyFluid.KCD.ChainNotPierceMaterial>打孔手术不能直接用 {JEWELRY} 当材料。请先穿孔，孔愈合后再挂链。</BodyFluid.KCD.ChainNotPierceMaterial>
+  <BodyFluid.KCD.ChainInstallRefused>{PAWN} 没有可挂链的已愈穿孔（或该处已有饰品）。</BodyFluid.KCD.ChainInstallRefused>
 
-  <KCD_BodyModSuppressionExplanation>身体改造</KCD_BodyModSuppressionExplanation>
-  <KCD_BodyModSuppressionExplanation.Stat>身体改造：-{0}</KCD_BodyModSuppressionExplanation.Stat>
-  <KCD_BodyModSuppressionCapped>上限 {0}</KCD_BodyModSuppressionCapped>
+  <BodyFluid.KCD.BodyModSuppressionExplanation>身体改造</BodyFluid.KCD.BodyModSuppressionExplanation>
+  <BodyFluid.KCD.BodyModSuppressionExplanation.Stat>身体改造：-{0}</BodyFluid.KCD.BodyModSuppressionExplanation.Stat>
+  <BodyFluid.KCD.BodyModSuppressionCapped>上限 {0}</BodyFluid.KCD.BodyModSuppressionCapped>
 
-  <KCD_PiercingMoodPooled>因共有 {COUNT} 处穿孔，情绪效果削弱至 {PERCENT}。</KCD_PiercingMoodPooled>
-  <KCD_PiercingChainWorkPenalty>身体链（按穿孔）</KCD_PiercingChainWorkPenalty>
-  <KCD_PiercingChainWorkPenalty.Stat>身体链（按穿孔）：{0}</KCD_PiercingChainWorkPenalty.Stat>
-  <KCD_PiercingChainMovePenalty>身体链（按穿孔；阴蒂包皮链拉扯更明显）</KCD_PiercingChainMovePenalty>
-  <KCD_PiercingChainMovePenalty.Stat>身体链（按穿孔；阴蒂包皮链拉扯更明显）：{0}</KCD_PiercingChainMovePenalty.Stat>
-  <KCD_PiercingVchChainMeleePenalty>阴蒂包皮链近战时拉扯</KCD_PiercingVchChainMeleePenalty>
-  <KCD_PiercingVchChainMeleePenalty.Stat>阴蒂包皮链近战时拉扯：{0}</KCD_PiercingVchChainMeleePenalty.Stat>
+  <BodyFluid.KCD.PiercingMoodPooled>因共有 {COUNT} 处穿孔，情绪效果削弱至 {PERCENT}。</BodyFluid.KCD.PiercingMoodPooled>
+  <BodyFluid.KCD.PiercingChainWorkPenalty>身体链（按穿孔）</BodyFluid.KCD.PiercingChainWorkPenalty>
+  <BodyFluid.KCD.PiercingChainWorkPenalty.Stat>身体链（按穿孔）：{0}</BodyFluid.KCD.PiercingChainWorkPenalty.Stat>
+  <BodyFluid.KCD.PiercingChainMovePenalty>身体链（按穿孔；阴蒂包皮链拉扯更明显）</BodyFluid.KCD.PiercingChainMovePenalty>
+  <BodyFluid.KCD.PiercingChainMovePenalty.Stat>身体链（按穿孔；阴蒂包皮链拉扯更明显）：{0}</BodyFluid.KCD.PiercingChainMovePenalty.Stat>
+  <BodyFluid.KCD.PiercingVchChainMeleePenalty>阴蒂包皮链近战时拉扯</BodyFluid.KCD.PiercingVchChainMeleePenalty>
+  <BodyFluid.KCD.PiercingVchChainMeleePenalty.Stat>阴蒂包皮链近战时拉扯：{0}</BodyFluid.KCD.PiercingVchChainMeleePenalty.Stat>
 </LanguageData>

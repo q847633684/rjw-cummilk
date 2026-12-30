@@ -88,8 +88,12 @@ public static class GeneticPatches
                     break;
                 }
             }
-            genesListForReading.RemoveAll(BloodlineUtility.IsVanillaInbredGene);
-            genesListForReading.RemoveAll(BloodlineUtility.IsBloodlineGeneDef);
+            for (int i = genesListForReading.Count - 1; i >= 0; i--)
+            {
+                GeneDef g = genesListForReading[i];
+                if (BloodlineUtility.IsVanillaInbredGene(g) || BloodlineUtility.IsBloodlineGeneDef(g))
+                    geneSet.Debug_RemoveGene(g);
+            }
             ACIModSettings settings = ACIMod.Settings;
             if (settings == null && keptTier3 == null)
             {

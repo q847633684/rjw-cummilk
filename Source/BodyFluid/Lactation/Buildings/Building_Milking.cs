@@ -159,9 +159,7 @@ public class Building_Milking : Building_Storage
             {
                 bool isClassic = this.StyleDef == classicStyle;
                 string iconPath = isClassic ? this.def.graphicData?.texPath : classicStyle.graphicData?.texPath;
-                Texture2D icon = (!string.IsNullOrEmpty(iconPath)
-                    ? ContentFinder<Texture2D>.Get(iconPath, reportFailure: false)
-                    : null) ?? TexCommand.RearmTrap;
+                Texture2D icon = GetCachedStyleIcon(iconPath) ?? TexCommand.RearmTrap;
                 yield return new Command_Action
                 {
                     defaultLabel = (isClassic ? "BodyFluid.MilkingStyleClassic" : "BodyFluid.MilkingStyleDefault").Translate(),
@@ -176,6 +174,17 @@ public class Building_Milking : Building_Storage
                 };
             }
         }
+    }
+
+    static readonly Dictionary<string, Texture2D> CachedStyleIcons = new();
+
+    static Texture2D GetCachedStyleIcon(string path)
+    {
+        if (string.IsNullOrEmpty(path)) return null;
+        if (CachedStyleIcons.TryGetValue(path, out Texture2D tex)) return tex;
+        tex = ContentFinder<Texture2D>.Get(path, reportFailure: false);
+        CachedStyleIcons[path] = tex;
+        return tex;
     }
 
     string ClassicStyleDefName()

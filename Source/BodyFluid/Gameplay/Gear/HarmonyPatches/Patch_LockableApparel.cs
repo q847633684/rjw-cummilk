@@ -100,7 +100,7 @@ public static class Patch_CompUnlockBondageGear_DoEffect_Lockable
                 anyLockableLocked = true;
                 if (string.Equals(lockComp.LockKey, key, StringComparison.Ordinal))
                 {
-                    lockComp.UnlockAndReturnLock(p, usedPhysicalKey: __instance.parent, dropApparel: false);
+                    lockComp.UnlockAndReturnLock(actor ?? p, usedPhysicalKey: __instance.parent, dropApparel: false);
                     return false;
                 }
             }
@@ -181,7 +181,6 @@ internal static class LockableBlockHelper
             Apparel a = worn[i];
             Comp_LockableApparel lockComp = a?.TryGetComp<Comp_LockableApparel>();
             if (lockComp == null || !lockComp.IsLocked) continue;
-            if (RjwBondageHelper.IsTemporarilyUnlockedAny(a)) continue;
             if (predicate(a, lockComp.LockProps))
                 return true;
         }

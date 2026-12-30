@@ -14,6 +14,8 @@ namespace BodyFluid.Lactation;
 public static class BreastWetVisualHelper
 {
     static readonly List<BreastPoolEntry> WetVisualPoolScratch = new(8);
+    static Texture2D _cachedBedWetStainTex;
+    static bool _bedWetStainTexLoaded;
 
     const float PairZStep = 0.065f;
     const float BaseChestZ = 0.12f;
@@ -112,7 +114,12 @@ public static class BreastWetVisualHelper
         if (!parms.facing.IsValid || parms.facing == Rot4.North || parms.facing == Rot4.South) return;
         Building_Bed bed = pawn.CurrentBed();
         if (bed == null || !bed.Spawned) return;
-        Texture2D tex = ContentFinder<Texture2D>.Get("Things/Pawn/Humanlike/Apparel/WetStain/WetStain_south");
+        if (!_bedWetStainTexLoaded)
+        {
+            _cachedBedWetStainTex = ContentFinder<Texture2D>.Get("Things/Pawn/Humanlike/Apparel/WetStain/WetStain_south", reportFailure: false);
+            _bedWetStainTexLoaded = true;
+        }
+        Texture2D tex = _cachedBedWetStainTex;
         if (tex == null) return;
         Vector3 pos = bed.DrawPos;
         pos.y = altitude - 0.012f;

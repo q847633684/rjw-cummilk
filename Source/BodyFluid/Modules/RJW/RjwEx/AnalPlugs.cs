@@ -32,9 +32,10 @@ public static class PluggedHediffUtil
     /// <summary>肛塞 hediff 在肛门部位；佩戴且上锁或后庭闭口时不能使用 DBH 如厕 Job。</summary>
     public static bool BlocksToilet(Pawn pawn)
     {
-        BodyFluid.Latex.Comp_NanoBodysuit nano = BodyFluid.Latex.NanoBodysuitUtility.GetWornComp(pawn);
+        if (pawn == null) return false;
+        BodyFluid.Latex.Comp_NanoBodysuit nano = BodyFluid.Latex.NanoBodysuitUtility.GetWornCompForPart(pawn, BodyFluid.Latex.NanoBodysuitQueryPart.Anus);
         HediffDef plugged = Def;
-        if (plugged != null && pawn?.health?.hediffSet?.HasHediff(plugged) == true)
+        if (plugged != null && pawn.health?.hediffSet?.HasHediff(plugged) == true)
         {
             bool unlockedBuiltIn = nano != null
                 && nano.AddedPlug
@@ -42,7 +43,7 @@ public static class PluggedHediffUtil
             if (!unlockedBuiltIn)
                 return true;
         }
-        if (nano != null && nano.BodyForm != BodyFluid.Latex.NanoBodyForm.None && !nano.OpenAnus && nano.AnusLocked)
+        if (nano != null && nano.IsBodyLayerActive && !nano.OpenAnus && nano.AnusLocked)
             return true;
         return BodyFluid.Lactation.BodyPortResolver.IsPortBlocked(pawn, BodyFluid.Data.UnifiedBodyPort.Anus);
     }
@@ -61,7 +62,7 @@ public class anal_plug_soul : bondage_gear_soul
 
     public override void on_wear(Pawn wearer, Apparel gear)
     {
-        var def = (anal_plug_def)gear.def;
+        if (wearer?.health?.hediffSet == null || gear?.def is not anal_plug_def def) return;
         var anus = wearer.GetAnusList();
         if (!anus.NullOrEmpty())
         {
@@ -106,6 +107,7 @@ public class anal_plug_soul : bondage_gear_soul
 
     public override void on_remove(Apparel gear, Pawn formerWearer)
     {
+        if (formerWearer?.health?.hediffSet == null) return;
         HediffDef pluggedDef = PluggedHediffUtil.Def;
         if (pluggedDef == null) return;
         Hediff hed = formerWearer.health.hediffSet.GetFirstHediffOfDef(pluggedDef);

@@ -57,27 +57,27 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
             Comp_NanoBodysuit nano = worn[i]?.TryGetComp<Comp_NanoBodysuit>();
             if (nano == null || !nano.IsHololocked) continue;
 
-            TryAddNanoPartLockOption(lockOpts, actor, target, nano, isSelf, canTouch,
+            TryAddNanoPartLockOption(lockOpts, actor, target, nano, isSelf, canTouch, armbinder,
                 UnifiedBodyPort.Breasts, NanoOpeningFlags.Breasts,
                 "BodyFluid.FluidAccessFuncBreasts", nano.BreastsLocked,
                 () => nano.SetBreastsLocked(!nano.BreastsLocked));
 
-            TryAddNanoPartLockOption(lockOpts, actor, target, nano, isSelf, canTouch,
+            TryAddNanoPartLockOption(lockOpts, actor, target, nano, isSelf, canTouch, armbinder,
                 UnifiedBodyPort.Genitals, NanoOpeningFlags.Genitals,
                 "BodyFluid.FluidAccessFuncGenitals", nano.GenitalsLocked,
                 () => nano.SetGenitalsLocked(!nano.GenitalsLocked));
 
-            TryAddNanoPartLockOption(lockOpts, actor, target, nano, isSelf, canTouch,
+            TryAddNanoPartLockOption(lockOpts, actor, target, nano, isSelf, canTouch, armbinder,
                 UnifiedBodyPort.Urethra, NanoOpeningFlags.Urethra,
                 "BodyFluid.FluidAccessFuncBladder", nano.UrethraLocked,
                 () => nano.SetUrethraLocked(!nano.UrethraLocked));
 
-            TryAddNanoPartLockOption(lockOpts, actor, target, nano, isSelf, canTouch,
+            TryAddNanoPartLockOption(lockOpts, actor, target, nano, isSelf, canTouch, armbinder,
                 UnifiedBodyPort.Anus, NanoOpeningFlags.Anus,
                 "BodyFluid.FluidAccessFuncAnus", nano.AnusLocked,
                 () => nano.SetAnusLocked(!nano.AnusLocked));
 
-            TryAddNanoPartLockOption(lockOpts, actor, target, nano, isSelf, canTouch,
+            TryAddNanoPartLockOption(lockOpts, actor, target, nano, isSelf, canTouch, armbinder,
                 UnifiedBodyPort.Head, NanoOpeningFlags.Head,
                 "BodyFluid.FluidAccessLockNameHood", nano.HoodLocked,
                 () => nano.SetHoodLocked(!nano.HoodLocked));
@@ -180,6 +180,7 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
         Comp_NanoBodysuit nano,
         bool isSelf,
         bool canTouch,
+        bool armbinder,
         UnifiedBodyPort port,
         NanoOpeningFlags capFlag,
         string partLabelKey,
@@ -193,6 +194,12 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
         string baseLabel = (currentlyLocked ? "BodyFluid.NhtMenuUnlockPart" : "BodyFluid.NhtMenuLockPart")
             .Translate(partLabelKey.Translate());
 
+        if (armbinder && !canRemote)
+        {
+            lockOpts.Add(new FloatMenuOption(
+                $"{baseLabel} ({"BodyFluid.FailArmbinderHolokey".Translate()})", null));
+            return;
+        }
         if (!isSelf && !canRemote && !canTouch)
         {
             lockOpts.Add(new FloatMenuOption(

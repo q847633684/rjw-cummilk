@@ -197,11 +197,14 @@ public class Building_LatexDisplayPod : Building_LatexOccupantPod
             {
                 defaultLabel = "BodyFluid.LatexDisplayPod.EjectLabel".Translate(),
                 defaultDesc = "BodyFluid.LatexDisplayPod.EjectDesc".Translate(),
-                icon = ContentFinder<Texture2D>.Get("UI/Commands/PodEject", false) ?? BaseContent.BadTex,
+                icon = EjectIcon,
                 action = EjectContents,
             };
         }
     }
+
+    static Texture2D _cachedEjectIcon;
+    static Texture2D EjectIcon => _cachedEjectIcon ??= ContentFinder<Texture2D>.Get("UI/Commands/PodEject", false) ?? BaseContent.BadTex;
 }
 
 /// <summary>

@@ -62,13 +62,13 @@ namespace BodyFluid.KCD;
                 if (JewelryUtility.WouldBreakUniqueLimit(pawn, jewelryDef))
                 {
                     Messages.Message(
-                        "KCD_AlreadyWearsUniqueJewelry".Translate(
+                        "BodyFluid.KCD.AlreadyWearsUniqueJewelry".Translate(
                             pawn.LabelShortCap.Named("PAWN"), jewelryDef.label.Named("JEWELRY")),
                         pawn, MessageTypeDefOf.NegativeEvent, historical: false);
                 }
                 else
                 {
-                    Messages.Message("KCD_JewelryInstallRefused".Translate(pawn.LabelShortCap.Named("PAWN")),
+                    Messages.Message("BodyFluid.KCD.JewelryInstallRefused".Translate(pawn.LabelShortCap.Named("PAWN")),
                         pawn, MessageTypeDefOf.RejectInput, historical: false);
                 }
                 return;
@@ -87,7 +87,7 @@ namespace BodyFluid.KCD;
             if (!ChainInstallHelper.RouteAvailable(pawn, route, jewelryDef))
             {
                 Refund(pawn, jewelryDef, stuff, quality);
-                Messages.Message("KCD_ChainInstallRefused".Translate(pawn.LabelShortCap.Named("PAWN")),
+                Messages.Message("BodyFluid.KCD.ChainInstallRefused".Translate(pawn.LabelShortCap.Named("PAWN")),
                     pawn, MessageTypeDefOf.RejectInput, historical: false);
                 return;
             }

@@ -443,18 +443,18 @@ public static class MenstruationCompat
     [ThreadStatic]
     static bool _suppressCumOutSync;
 
-    /// <summary>清洗等强制 CumOut(portion) 后，按实际排出量消退已有 Cumflation（不创建）。</summary>
-    public static void CumOut_Force_Postfix(HediffComp __instance, float portion, float __result)
+    /// <summary>清洗等强制 CumOut(Cum, float) 后，按实际排出量消退已有 Cumflation（不创建）；使用位置参数 __1 避免外部 Mod 形参改名。</summary>
+    public static void CumOut_Force_Postfix(HediffComp __instance, float __1, float __result)
     {
         if (_suppressCumOutSync) return;
         if (!BodyFluidSettings.enableMenstruationWashCumflationDrain) return;
         Pawn pawn = __instance?.parent?.pawn;
-        if (pawn == null || portion <= 0f || __result <= 0f) return;
+        if (pawn == null || __1 <= 0f || __result <= 0f) return;
         try
         {
             var hed = Cumpilation.Cumflation.CumflationUtility.TryGetCumflationHediff(pawn);
             if (hed == null || hed.Severity <= 0f) return;
-            float drain = Mathf.Clamp(portion, 0.05f, 1f) * 0.35f;
+            float drain = Mathf.Clamp(__1, 0.05f, 1f) * 0.35f;
             hed.Severity = Mathf.Max(0f, hed.Severity - drain);
             if (hed.Severity <= 0.001f)
                 pawn.health.RemoveHediff(hed);
