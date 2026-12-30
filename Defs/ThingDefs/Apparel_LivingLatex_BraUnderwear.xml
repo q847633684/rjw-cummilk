@@ -41,9 +41,7 @@
 				<compClass>CompColorable</compClass>
 			</li>
 			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
-			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit">
-				<visualMode>ActiveOpaque</visualMode>
-			</li>
+			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit" />
 			<li Class="BodyFluid.Latex.CompProperties_NanoBodysuit">
 				<pieceScope>Upper</pieceScope>
 				<pumps>Breast</pumps>
@@ -111,9 +109,7 @@
 				<compClass>CompColorable</compClass>
 			</li>
 			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
-			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit">
-				<visualMode>ActiveTransparent</visualMode>
-			</li>
+			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit" />
 			<li Class="BodyFluid.Latex.CompProperties_NanoBodysuit">
 				<pieceScope>Upper</pieceScope>
 				<pumps>Breast</pumps>
@@ -181,9 +177,7 @@
 				<compClass>CompColorable</compClass>
 			</li>
 			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
-			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit">
-				<visualMode>ActiveOpaque</visualMode>
-			</li>
+			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit" />
 			<li Class="BodyFluid.Latex.CompProperties_NanoBodysuit">
 				<pieceScope>Lower</pieceScope>
 				<pumps>Cum, Vagina</pumps>
@@ -251,9 +245,7 @@
 				<compClass>CompColorable</compClass>
 			</li>
 			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
-			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit">
-				<visualMode>ActiveTransparent</visualMode>
-			</li>
+			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit" />
 			<li Class="BodyFluid.Latex.CompProperties_NanoBodysuit">
 				<pieceScope>Lower</pieceScope>
 				<pumps>Cum, Vagina</pumps>

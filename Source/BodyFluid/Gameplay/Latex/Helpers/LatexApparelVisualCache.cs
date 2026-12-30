@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Verse;
 using RimWorld;
+using BodyFluid.Core;
 using BodyFluid.Data;
 using BodyFluid.Lactation;
 using BodyFluid.Fluids;
@@ -113,9 +114,9 @@ public readonly struct ApparelVisualParams : IEquatable<ApparelVisualParams>
 }
 
 /// <summary>
-/// Lazy-cached C# stylizer for apparel textures driven by Comp_NanoBodysuit,
-/// Comp_LivingLatexSuit, or the generic DefModExtension_ApparelVisualStyle.
-/// Zero startup cost: textures are only transformed when actually worn/drawn.
+/// Apparel look driven by XML DefModExtension_ApparelVisualStyle.
+/// Only BodyFluid_NanoBodysuit may override that look at runtime.
+/// Pixel stylizer restores latex highlights; results are cached per source texture.
 /// </summary>
 public static class LatexApparelVisualCache
 {
@@ -206,29 +207,49 @@ public static class LatexApparelVisualCache
         }
     }
 
+    public static LatexVisualMode GetDeclaredVisualMode(ThingDef def)
+    {
+        if (def == null) return LatexVisualMode.None;
+
+        LatexVisualMode extMode = def.GetModExtension<DefModExtension_ApparelVisualStyle>()?.visualMode
+            ?? LatexVisualMode.None;
+        if (extMode != LatexVisualMode.None)
+            return extMode;
+
+        CompProperties_LivingLatexSuit suitProps = def.GetCompProperties<CompProperties_LivingLatexSuit>();
+        return suitProps?.visualMode ?? LatexVisualMode.None;
+    }
+
+    public static NanoVisualStyle DefaultNanoStyleFor(ThingDef def)
+        => IsTransparent(GetDeclaredVisualMode(def))
+            ? NanoVisualStyle.Transparent
+            : NanoVisualStyle.Obsidian;
+
+    public static bool UsesRuntimeNanoStyle(ThingDef def)
+        => def != null && def == BodyFluidDefOf.BodyFluid_NanoBodysuit;
+
     public static LatexVisualMode GetVisualMode(Apparel apparel, bool isHood = false)
     {
         if (apparel == null) return LatexVisualMode.None;
 
-        Comp_NanoBodysuit nano = apparel.TryGetComp<Comp_NanoBodysuit>();
-        if (nano != null)
+        if (UsesRuntimeNanoStyle(apparel.def))
         {
-            NanoVisualStyle style = isHood ? nano.HoodStyle : nano.BodyStyle;
-            return style switch
+            Comp_NanoBodysuit nano = apparel.TryGetComp<Comp_NanoBodysuit>();
+            if (nano != null)
             {
-                NanoVisualStyle.Base => LatexVisualMode.None,
-                NanoVisualStyle.Obsidian => LatexVisualMode.ActiveOpaque,
-                NanoVisualStyle.Transparent => LatexVisualMode.ActiveTransparent,
-                NanoVisualStyle.Invisible => LatexVisualMode.None,
-                _ => LatexVisualMode.ActiveOpaque,
-            };
+                NanoVisualStyle style = isHood ? nano.HoodStyle : nano.BodyStyle;
+                return style switch
+                {
+                    NanoVisualStyle.Base => LatexVisualMode.None,
+                    NanoVisualStyle.Obsidian => LatexVisualMode.ActiveOpaque,
+                    NanoVisualStyle.Transparent => LatexVisualMode.ActiveTransparent,
+                    NanoVisualStyle.Invisible => LatexVisualMode.None,
+                    _ => LatexVisualMode.ActiveOpaque,
+                };
+            }
         }
 
-        Comp_LivingLatexSuit suit = apparel.TryGetComp<Comp_LivingLatexSuit>();
-        if (suit?.SuitProps != null && suit.SuitProps.visualMode != LatexVisualMode.None)
-            return suit.SuitProps.visualMode;
-
-        return apparel.def?.GetModExtension<DefModExtension_ApparelVisualStyle>()?.visualMode ?? LatexVisualMode.None;
+        return GetDeclaredVisualMode(apparel.def);
     }
 
     public static ApparelVisualParams ResolveVisualParams(Apparel apparel, bool isHood = false)
@@ -341,9 +362,9 @@ public static class LatexApparelVisualCache
                 case LatexVisualMode.ActiveTransparent:
                 {
                     float hi = Mathf.Clamp01((lum - 0.38f) / 0.30f);
-                    float baseR = r * visualParams.DarkenFactor;
-                    float baseG = g * visualParams.DarkenFactor;
-                    float baseB = b * visualParams.DarkenFactor;
+                    float baseR = r * visualParams.DarkenFactor * combinedTint.r;
+                    float baseG = g * visualParams.DarkenFactor * combinedTint.g;
+                    float baseB = b * visualParams.DarkenFactor * combinedTint.b;
                     float hiR = Mathf.Clamp01(r * 1.25f) * combinedTint.r;
                     float hiG = Mathf.Clamp01(g * 1.25f) * combinedTint.g;
                     float hiB = Mathf.Clamp01(b * 1.25f) * combinedTint.b;

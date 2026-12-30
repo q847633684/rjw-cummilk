@@ -340,7 +340,10 @@ public static class NanoBodysuitUtility
 
     public static string BodyPath(Comp_NanoBodysuit comp)
     {
-        if (comp == null || comp.BodyStyle == NanoVisualStyle.Invisible) return null;
+        if (comp == null) return null;
+        if (comp.BodyStyle == NanoVisualStyle.Invisible
+            && LatexApparelVisualCache.UsesRuntimeNanoStyle(comp.Suit?.def))
+            return null;
         switch (comp.BodyForm)
         {
             case NanoBodyForm.Suit:
@@ -373,7 +376,10 @@ public static class NanoBodysuitUtility
 
     public static string HoodPath(Comp_NanoBodysuit comp)
     {
-        if (comp == null || comp.HoodStyle == NanoVisualStyle.Invisible) return null;
+        if (comp == null) return null;
+        if (comp.HoodStyle == NanoVisualStyle.Invisible
+            && LatexApparelVisualCache.UsesRuntimeNanoStyle(comp.Suit?.def))
+            return null;
         switch (comp.HoodForm)
         {
             case NanoHoodForm.Hood:

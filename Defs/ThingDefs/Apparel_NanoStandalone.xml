@@ -77,6 +77,11 @@
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="BodyFluid.Latex.DefModExtension_ApparelVisualStyle">
+				<visualMode>ActiveOpaque</visualMode>
+			</li>
+		</modExtensions>
 	</ThingDef>
 
 	<ThingDef ParentName="ApparelMakeableBase">
@@ -152,6 +157,11 @@
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="BodyFluid.Latex.DefModExtension_ApparelVisualStyle">
+				<visualMode>ActiveOpaque</visualMode>
+			</li>
+		</modExtensions>
 	</ThingDef>
 
 	<ThingDef ParentName="ApparelMakeableBase">
@@ -221,6 +231,11 @@
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="BodyFluid.Latex.DefModExtension_ApparelVisualStyle">
+				<visualMode>ActiveOpaque</visualMode>
+			</li>
+		</modExtensions>
 	</ThingDef>
 
 	<ThingDef ParentName="HatMakeableBase">
@@ -291,6 +306,11 @@
 				<blocksOralWhenLocked>true</blocksOralWhenLocked>
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="BodyFluid.Latex.DefModExtension_ApparelVisualStyle">
+				<visualMode>ActiveOpaque</visualMode>
+			</li>
+		</modExtensions>
 	</ThingDef>
 
 	<ThingDef ParentName="HatMakeableBase">
@@ -361,6 +381,11 @@
 				<blocksOralWhenLocked>true</blocksOralWhenLocked>
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="BodyFluid.Latex.DefModExtension_ApparelVisualStyle">
+				<visualMode>ActiveOpaque</visualMode>
+			</li>
+		</modExtensions>
 	</ThingDef>
 
 	<ThingDef ParentName="HatMakeableBase">
@@ -430,6 +455,11 @@
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="BodyFluid.Latex.DefModExtension_ApparelVisualStyle">
+				<visualMode>ActiveOpaque</visualMode>
+			</li>
+		</modExtensions>
 	</ThingDef>
 
 	<ThingDef ParentName="ApparelMakeableBase">
@@ -520,6 +550,11 @@
 			<li Class="BodyFluid.Lactation.CompProperties_PortableCumPump" />
 			<li Class="BodyFluid.Lactation.CompProperties_PortableVaginaPump" />
 		</comps>
+		<modExtensions>
+			<li Class="BodyFluid.Latex.DefModExtension_ApparelVisualStyle">
+				<visualMode>ActiveOpaque</visualMode>
+			</li>
+		</modExtensions>
 	</ThingDef>
 
 	<ThingDef ParentName="HatMakeableBase">
@@ -587,5 +622,10 @@
 				<blocksOralWhenLocked>true</blocksOralWhenLocked>
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="BodyFluid.Latex.DefModExtension_ApparelVisualStyle">
+				<visualMode>ActiveOpaque</visualMode>
+			</li>
+		</modExtensions>
 	</ThingDef>
 </Defs>

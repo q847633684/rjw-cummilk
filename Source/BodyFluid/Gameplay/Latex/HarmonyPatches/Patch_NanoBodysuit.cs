@@ -19,7 +19,9 @@ public static class Patch_NanoBodysuitGraphic
     {
         if (!NanoBodysuitUtility.IsNanoSuit(apparel)) return true;
         Comp_NanoBodysuit comp = apparel.TryGetComp<Comp_NanoBodysuit>();
-        if (comp != null && comp.BodyStyle == NanoVisualStyle.Invisible)
+        if (comp != null
+            && LatexApparelVisualCache.UsesRuntimeNanoStyle(apparel.def)
+            && comp.BodyStyle == NanoVisualStyle.Invisible)
         {
             rec = new ApparelGraphicRecord(null, apparel);
             __result = false;

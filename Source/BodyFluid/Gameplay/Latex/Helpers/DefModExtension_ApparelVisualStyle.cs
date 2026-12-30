@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using BodyFluid.Core;
+using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -51,6 +52,31 @@ public static class ApparelVisualStyleRegistry
             if (!def.apparel.tags.Contains("SizedApparel_ShowPrivateCrotch"))
                 def.apparel.tags.Add("SizedApparel_ShowPrivateCrotch");
         }
+
+        ApplyGroundGraphic(def, ext);
+    }
+
+    static void ApplyGroundGraphic(ThingDef def, DefModExtension_ApparelVisualStyle ext)
+    {
+        if (def?.graphicData == null || ext.visualMode == LatexVisualMode.None)
+            return;
+        if (def.graphicData.shaderType == ShaderTypeDefOf.CutoutComplex)
+            return;
+
+        Type graphicClass = ext.visualMode switch
+        {
+            LatexVisualMode.ActiveOpaque => typeof(Graphic_ActiveLatexSingle),
+            LatexVisualMode.ActiveTransparent => typeof(Graphic_TransparentLatexSingle),
+            LatexVisualMode.Sheer => typeof(Graphic_SheerApparelSingle),
+            LatexVisualMode.Glossy => typeof(Graphic_GlossyApparelSingle),
+            _ => null,
+        };
+        if (graphicClass == null)
+            return;
+
+        def.graphicData.graphicClass = graphicClass;
+        if (LatexApparelVisualCache.IsTransparent(ext.visualMode))
+            def.graphicData.shaderType = ShaderTypeDefOf.Transparent;
     }
 
     public static bool TryGetSarAlias(string defName, out string alias)

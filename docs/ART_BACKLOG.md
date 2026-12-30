@@ -19,6 +19,7 @@
 - [ ] **16.17 [P2] 催乳素堆叠图 `_b` 与 `_c` 相同** — `Textures/Things/Item/Ingestible/Prolactin/`。验收：`_a` / `_b` / `_c` 三档可区分。
 - [ ] **16.18 [P2] 性爱机 X 光道具是两个白圆** — `Integrations/RimworldAnimations/Textures/AnimationProps/Xray/BodyFluid_FMXray_north.png`（且当前工单未触发 `BodyFluid_Animation_FM_RideLoop`）。验收：可看出插入，按需接入动画。
 - [ ] **16.19 [P2] 放气允许图标不合格且已无引用** — `Textures/UI/{DeflateAllowed,DeflateForbidden,Plug}.png`。验收：重画或清理废弃文件。
+- [ ] **16.20 [P2] `RDF_Dollsuit` SAR 分部位图去重** — `Mods/SizedApparel/Textures/SizedApparel/ApparelBodyParts/RDF_Dollsuit/` 现有 1293 张 / 5.04 MB，MD5 仅 515 张唯一；约 650 张为 1096 字节占位图（多为未使用的生殖器档）。验收：实机确认人偶服胸围/体型/朝向仍贴合后，再删重复与空占位，不先动 `Base_*` 与有效 `Breasts_*`/`Nipples_*`。
 
 ## 二、已归档结论（自原 `要点.md` 迁入）
 

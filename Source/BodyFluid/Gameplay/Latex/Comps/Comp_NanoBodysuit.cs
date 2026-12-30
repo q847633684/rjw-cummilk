@@ -170,8 +170,9 @@ public class Comp_NanoBodysuit : ThingComp
         base.PostExposeData();
         Scribe_Values.Look(ref bodyForm, "BodyFluid.NanoBodyForm", NanoBodyForm.Suit);
         Scribe_Values.Look(ref hoodForm, "BodyFluid.NanoHoodForm", NanoHoodForm.None);
-        Scribe_Values.Look(ref bodyStyle, "BodyFluid.NanoBodyStyle", NanoVisualStyle.Obsidian);
-        Scribe_Values.Look(ref hoodStyle, "BodyFluid.NanoHoodStyle", NanoVisualStyle.Obsidian);
+        NanoVisualStyle defaultStyle = LatexApparelVisualCache.DefaultNanoStyleFor(parent?.def);
+        Scribe_Values.Look(ref bodyStyle, "BodyFluid.NanoBodyStyle", defaultStyle);
+        Scribe_Values.Look(ref hoodStyle, "BodyFluid.NanoHoodStyle", defaultStyle);
         Scribe_Values.Look(ref hoodLocked, "BodyFluid.NanoHoodLocked", false);
         Scribe_Values.Look(ref breastsLocked, "BodyFluid.NanoBreastsLocked", false);
         Scribe_Values.Look(ref genitalsLocked, "BodyFluid.NanoGenitalsLocked", false);
@@ -202,12 +203,25 @@ public class Comp_NanoBodysuit : ThingComp
         Scribe_Values.Look(ref aiOpenedAnus, "BodyFluid.NanoAiOpenAnus", false);
     }
 
+    public override void PostPostMake()
+    {
+        base.PostPostMake();
+        ApplyDefaultVisualStyleFromDef();
+    }
+
     public override void Notify_Equipped(Pawn pawn)
     {
         base.Notify_Equipped(pawn);
         ApplyPieceScopeDefaults();
         SyncEffects(pawn);
         Dirty(pawn);
+    }
+
+    void ApplyDefaultVisualStyleFromDef()
+    {
+        NanoVisualStyle style = LatexApparelVisualCache.DefaultNanoStyleFor(parent?.def);
+        bodyStyle = style;
+        hoodStyle = style;
     }
 
     void ApplyPieceScopeDefaults()

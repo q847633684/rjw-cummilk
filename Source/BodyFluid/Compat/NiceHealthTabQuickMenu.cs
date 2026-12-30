@@ -196,12 +196,15 @@ internal static class NiceHealthTabQuickMenu
                         Window_ProducerRestrictions.NotifyStateChanged(target);
                     }));
 
-                    NanoVisualStyle nextStyle = NextStyle(nano.BodyStyle);
-                    suitOpts.Add(new FloatMenuOption("BodyFluid.NhtMenuCycleBodyStyle".Translate(Comp_NanoBodysuit.StyleLabel(nextStyle)), () =>
+                    if (LatexApparelVisualCache.UsesRuntimeNanoStyle(nano.Suit?.def))
                     {
-                        nano.SetBodyStyle(nextStyle, true);
-                        Window_ProducerRestrictions.NotifyStateChanged(target);
-                    }));
+                        NanoVisualStyle nextStyle = NextStyle(nano.BodyStyle);
+                        suitOpts.Add(new FloatMenuOption("BodyFluid.NhtMenuCycleBodyStyle".Translate(Comp_NanoBodysuit.StyleLabel(nextStyle)), () =>
+                        {
+                            nano.SetBodyStyle(nextStyle, true);
+                            Window_ProducerRestrictions.NotifyStateChanged(target);
+                        }));
+                    }
                 }
                 AddFolder(opts, "BodyFluid.XRayFolderSuitMaster".Translate(), suitOpts);
             }
@@ -589,7 +592,8 @@ internal static class NiceHealthTabQuickMenu
             nano.SetHoodForm(nextH, false, true);
             Window_ProducerRestrictions.NotifyStateChanged(target);
         }));
-        if (nano.HoodForm != NanoHoodForm.None)
+        if (nano.HoodForm != NanoHoodForm.None
+            && LatexApparelVisualCache.UsesRuntimeNanoStyle(nano.Suit?.def))
         {
             NanoVisualStyle nextS = NextStyle(nano.HoodStyle);
             hoodOpts.Add(new FloatMenuOption("BodyFluid.NhtMenuCycleHoodStyle".Translate(Comp_NanoBodysuit.StyleLabel(nextS)), () =>
