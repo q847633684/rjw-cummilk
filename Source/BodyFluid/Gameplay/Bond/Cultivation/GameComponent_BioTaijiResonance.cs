@@ -58,10 +58,61 @@ public class GameComponent_BioTaijiResonance : GameComponent
         return rec;
     }
 
+    static readonly HashSet<int> AliveIdsScratch = new();
+    static readonly List<int> StaleIdsScratch = new();
+
     public override void GameComponentTick()
     {
-        if (Find.TickManager != null && Find.TickManager.TicksGame % 250 == 0)
+        if (Find.TickManager == null) return;
+        int ticks = Find.TickManager.TicksGame;
+        if (ticks % 250 == 0)
             BioTaijiResonanceSystem.Tick();
+        if (ticks % 15000 == 0)
+            PruneDeadRecords();
+    }
+
+    void PruneDeadRecords()
+    {
+        if (records == null || records.Count == 0) return;
+        AliveIdsScratch.Clear();
+        StaleIdsScratch.Clear();
+
+        List<Pawn> worldAlive = Find.WorldPawns?.AllPawnsAlive;
+        if (worldAlive != null)
+        {
+            for (int i = 0; i < worldAlive.Count; i++)
+            {
+                Pawn p = worldAlive[i];
+                if (p != null && !p.Dead && !p.Destroyed)
+                    AliveIdsScratch.Add(p.thingIDNumber);
+            }
+        }
+        List<Map> maps = Find.Maps;
+        if (maps != null)
+        {
+            for (int m = 0; m < maps.Count; m++)
+            {
+                var pawns = maps[m]?.mapPawns?.AllPawns;
+                if (pawns == null) continue;
+                for (int i = 0; i < pawns.Count; i++)
+                {
+                    Pawn p = pawns[i];
+                    if (p != null && !p.Dead && !p.Destroyed)
+                        AliveIdsScratch.Add(p.thingIDNumber);
+                }
+            }
+        }
+
+        foreach (var kv in records)
+        {
+            if (!AliveIdsScratch.Contains(kv.Key))
+                StaleIdsScratch.Add(kv.Key);
+        }
+        for (int i = 0; i < StaleIdsScratch.Count; i++)
+            records.Remove(StaleIdsScratch[i]);
+
+        AliveIdsScratch.Clear();
+        StaleIdsScratch.Clear();
     }
 
     public override void StartedNewGame()
@@ -89,6 +140,10 @@ public class GameComponent_BioTaijiResonance : GameComponent
                         records[keys[i]] = vals[i];
                 }
             }
+        }
+        else if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            PruneDeadRecords();
         }
     }
 }

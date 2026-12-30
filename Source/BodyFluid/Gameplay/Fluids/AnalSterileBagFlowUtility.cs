@@ -43,6 +43,8 @@ public static class AnalSterileBagFlowUtility
         var anus = FluidInfusionUtility.TryGet(pawn, FluidInfusionChamber.Anus);
         if (anus == null || anus.TotalAmount <= 0f) return;
 
+        float anusCapMl = Mathf.Max(1f, FluidInfusionUtility.GetChamberCapacityMl(pawn, FluidInfusionChamber.Anus));
+        float bagCapMl = bag != null ? bag.TotalCapacityMl : Comp_SterileBag.CapacityMl;
         float left = amount;
         while (left > 0.0001f && anus.TotalAmount > 0f)
         {
@@ -51,10 +53,13 @@ public static class AnalSterileBagFlowUtility
             left -= took;
             if (bag != null)
             {
-                float stored = bag.Add(kind, took, src);
-                if (stored < took - 0.0001f)
+                float tookMl = took * anusCapMl;
+                float bagWant = tookMl / bagCapMl;
+                float storedBag = bag.Add(kind, bagWant, src);
+                if (storedBag < bagWant - 0.0001f)
                 {
-                    anus.AddFluid(kind, took - stored, src);
+                    float unstoredMl = (bagWant - storedBag) * bagCapMl;
+                    anus.AddFluid(kind, unstoredMl / anusCapMl, src);
                     return;
                 }
             }
@@ -83,15 +88,26 @@ public static class AnalSterileBagFlowUtility
         }
         if (room <= 0.0001f) return;
 
-        float want = Mathf.Min(amount, room);
-        var batch = bag.TakeProportional(want);
+        float anusCapMl = Mathf.Max(1f, FluidInfusionUtility.GetChamberCapacityMl(pawn, FluidInfusionChamber.Anus));
+        float bagCapMl = bag.TotalCapacityMl;
+        float roomMl = room * anusCapMl;
+        float wantMl = Mathf.Min(amount * anusCapMl, roomMl);
+        float wantBag = wantMl / bagCapMl;
+        if (wantBag <= 0.0001f) return;
+
+        var batch = bag.TakeProportional(wantBag);
         for (int i = 0; i < batch.Count; i++)
         {
-            var (kind, took, src) = batch[i];
-            if (took <= 0f) continue;
-            float added = FluidInfusionUtility.AddFluid(pawn, FluidInfusionChamber.Anus, kind, took, src);
-            if (added < took - 0.0001f)
-                bag.Add(kind, took - added, src);
+            var (kind, tookBag, src) = batch[i];
+            if (tookBag <= 0f) continue;
+            float tookMl = tookBag * bagCapMl;
+            float chamberWant = tookMl / anusCapMl;
+            float addedChamber = FluidInfusionUtility.AddFluid(pawn, FluidInfusionChamber.Anus, kind, chamberWant, src);
+            if (addedChamber < chamberWant - 0.0001f)
+            {
+                float unaddedMl = (chamberWant - addedChamber) * anusCapMl;
+                bag.Add(kind, unaddedMl / bagCapMl, src);
+            }
         }
     }
 }

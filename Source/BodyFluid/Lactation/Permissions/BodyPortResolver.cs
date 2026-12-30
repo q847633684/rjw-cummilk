@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using BodyFluid.Core;
 using BodyFluid.RJW;
 using RimWorld;
+using RimWorld.Planet;
 using rjw;
 using BodyFluid.Gear;
 using Verse;
@@ -221,7 +222,7 @@ public static class BodyPortResolver
         return true;
     }
 
-    /// <summary>11.4 修复：不再跳过 actor == target；补齐空引用守卫。</summary>
+    /// <summary>同胞契约互锁判定：伴侣离图/远行/倒地/被俘/死亡或危急场景自动豁免。</summary>
     public static bool IsBlockedBySiblingMutualLock(Pawn actor, Pawn target, bool isEmergency)
     {
         if (actor == null || target == null || isEmergency) return false;
@@ -233,9 +234,21 @@ public static class BodyPortResolver
         if (!rec.twinMutualLock && SiblingBondState.GetStage(target, partner) < SiblingBondStage.Contracted)
             return false;
         if (actor == partner) return false;
+        if (IsSiblingPartnerUnavailableForMutualLock(target, partner))
+            return false;
         if (SiblingExclusivityHelper.IsEmergencyBypass(target, SiblingExclusivityHelper.BlockContext.Medical))
             return false;
         return true;
+    }
+
+    static bool IsSiblingPartnerUnavailableForMutualLock(Pawn target, Pawn partner)
+    {
+        if (partner == null || partner.Dead || partner.Destroyed) return true;
+        if (partner.Downed) return true;
+        if (partner.IsPrisoner || partner.IsPrisonerOfColony) return true;
+        if (partner.IsCaravanMember()) return true;
+        if (!partner.Spawned || target.MapHeld == null || partner.MapHeld != target.MapHeld) return true;
+        return false;
     }
 
     public static bool IsPortPhysicallyPresent(Pawn target, UnifiedBodyPort port)

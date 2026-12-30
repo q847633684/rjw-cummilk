@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 4.2 恒温熟成乳桶（纯无酒精单产主臻选窖藏，复用原版木桶贴图并偏白金着色） -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>BodyFluid_MilkAgingCask</defName>
+		<label>milk aging cask</label>
+		<description>A temperature-regulated dairy aging cask (non-alcoholic). Accepts only single-producer, excellent-quality human milk or hindmilk (quality &gt;= 95%). Ages gently over 5 to 7 days — faster for rich hindmilk — to yield prestigious single-producer reserve milk or aged reserve cheese while preserving the producer stamp. Power maintains ideal aging temperature; unpowered casks rely on room temperature (6–18 °C ideal).</description>
+		<thingClass>Building</thingClass>
+		<drawerType>MapMeshAndRealTime</drawerType>
+		<graphicData>
+			<texPath>Things/Building/Production/FermentingBarrel</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<color>(235,232,222)</color>
+			<damageData>
+				<rect>(0.05,0.1,0.9,0.9)</rect>
+			</damageData>
+			<shadowData>
+				<volume>(0.75, 0.35, 0.33)</volume>
+			</shadowData>
+		</graphicData>
+		<minifiedDef>MinifiedThing</minifiedDef>
+		<altitudeLayer>Building</altitudeLayer>
+		<passability>PassThroughOnly</passability>
+		<fillPercent>0.45</fillPercent>
+		<pathCost>42</pathCost>
+		<tickerType>Rare</tickerType>
+		<rotatable>true</rotatable>
+		<size>(1,1)</size>
+		<thingCategories>
+			<li>BuildingsProduction</li>
+		</thingCategories>
+		<statBases>
+			<WorkToBuild>900</WorkToBuild>
+			<Mass>12</Mass>
+			<MaxHitPoints>110</MaxHitPoints>
+			<Flammability>0.5</Flammability>
+		</statBases>
+		<costList>
+			<WoodLog>25</WoodLog>
+			<Steel>20</Steel>
+			<ComponentIndustrial>1</ComponentIndustrial>
+		</costList>
+		<designationCategory>Production</designationCategory>
+		<researchPrerequisites>
+			<li>BodyFluid_Research_BasicMilking</li>
+		</researchPrerequisites>
+		<comps>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>35</basePowerConsumption>
+			</li>
+			<li Class="CompProperties_Flickable" />
+			<li Class="CompProperties_Breakdownable" />
+			<li Class="BodyFluid.Lactation.CompProperties_MilkAgingCask">
+				<maxCapacity>10</maxCapacity>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<!-- 4.2 单产主臻选熟成乳（纯无酒精、高溢价、满足贵族饮食、保留产主印章） -->
+	<ThingDef ParentName="OrganicProductBase">
+		<defName>BodyFluid_AgedReserveMilk</defName>
+		<label>single-producer reserve milk</label>
+		<description>Non-alcoholic cultured reserve milk aged in a temperature-controlled cask from a single producer's finest harvest. Velvety, aromatic, and highly prized by nobility and loved ones alike.</description>
+		<graphicData>
+			<texPath>Things/Item/Ingestible/HumanMilk</texPath>
+			<graphicClass>Graphic_StackCount</graphicClass>
+			<color>(255,244,210)</color>
+		</graphicData>
+		<stackLimit>25</stackLimit>
+		<socialPropernessMatters>true</socialPropernessMatters>
+		<statBases>
+			<MarketValue>52</MarketValue>
+			<Mass>0.75</Mass>
+			<MaxHitPoints>60</MaxHitPoints>
+			<Flammability>0.2</Flammability>
+			<Nutrition>0.95</Nutrition>
+			<FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman>
+		</statBases>
+		<ingestible>
+			<preferability>MealLavish</preferability>
+			<foodType>Meal, AnimalProduct, Fluid</foodType>
+			<babiesCanIngest>false</babiesCanIngest>
+		</ingestible>
+		<thingCategories>
+			<li>FoodMeals</li>
+		</thingCategories>
+		<tradeTags>
+			<li>BodyFluid_DairyProduct</li>
+			<li>ExoticMisc</li>
+		</tradeTags>
+		<comps>
+			<li Class="CompProperties_Rottable">
+				<daysToRotStart>45</daysToRotStart>
+				<rotDestroys>true</rotDestroys>
+			</li>
+			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
+		</comps>
+	</ThingDef>
+
+	<!-- 4.2 单产主臻选熟成乳酪（纯无酒精，无 VCE 亦可用） -->
+	<ThingDef ParentName="MealBase">
+		<defName>BodyFluid_AgedReserveCheese</defName>
+		<label>single-producer reserve cheese</label>
+		<description>Non-alcoholic artisan reserve cheese matured from a single producer's highest-grade milk. Dense, fragrant, long-keeping, and prized at noble banquets.</description>
+		<graphicData>
+			<texPath>Things/Item/Ingestible/HumanMilkCheese</texPath>
+			<graphicClass>Graphic_StackCount</graphicClass>
+			<color>(255,235,175)</color>
+		</graphicData>
+		<stackLimit>25</stackLimit>
+		<socialPropernessMatters>true</socialPropernessMatters>
+		<statBases>
+			<MarketValue>60</MarketValue>
+			<Mass>0.65</Mass>
+			<Nutrition>0.95</Nutrition>
+			<FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman>
+		</statBases>
+		<ingestible>
+			<preferability>MealLavish</preferability>
+			<foodType>Meal, AnimalProduct</foodType>
+			<babiesCanIngest>false</babiesCanIngest>
+		</ingestible>
+		<thingCategories>
+			<li>FoodMeals</li>
+		</thingCategories>
+		<tradeTags>
+			<li>BodyFluid_DairyProduct</li>
+			<li>ExoticMisc</li>
+		</tradeTags>
+		<comps>
+			<li Class="CompProperties_Rottable">
+				<daysToRotStart>90</daysToRotStart>
+				<rotDestroys>true</rotDestroys>
+			</li>
+			<li Class="CompProperties_Ingredients" />
+			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
+		</comps>
+	</ThingDef>
+
+	<!-- 4.2 低质/前奶消化出口：远行蛋白膏（不易腐） -->
+	<ThingDef ParentName="MealBase">
+		<defName>BodyFluid_ForemilkProteinPaste</defName>
+		<label>milk protein ration paste</label>
+		<description>A shelf-stable travel protein paste evaporated and pressed from foremilk or ordinary human milk. Bland but reliable on long caravans, lasting seasons without refrigeration.</description>
+		<graphicData>
+			<texPath>Things/Item/Meal/Pemmican</texPath>
+			<graphicClass>Graphic_StackCount</graphicClass>
+			<color>(245,238,218)</color>
+		</graphicData>
+		<stackLimit>75</stackLimit>
+		<socialPropernessMatters>true</socialPropernessMatters>
+		<statBases>
+			<MarketValue>14</MarketValue>
+			<Mass>0.35</Mass>
+			<Nutrition>0.80</Nutrition>
+			<FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman>
+		</statBases>
+		<ingestible>
+			<preferability>MealSimple</preferability>
+			<foodType>Meal, AnimalProduct</foodType>
+		</ingestible>
+		<thingCategories>
+			<li>FoodMeals</li>
+		</thingCategories>
+		<tradeTags>
+			<li>BodyFluid_DairyProduct</li>
+		</tradeTags>
+		<comps>
+			<li Class="CompProperties_Rottable">
+				<daysToRotStart>70</daysToRotStart>
+				<rotDestroys>true</rotDestroys>
+			</li>
+			<li Class="CompProperties_Ingredients" />
+			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
+		</comps>
+	</ThingDef>
+
+	<!-- 4.2 恒温熟成乳桶 JobDef & WorkGiverDef（与主体 Def 同域隔离） -->
+	<JobDef>
+		<defName>BodyFluid_FillMilkAgingCask</defName>
+		<driverClass>BodyFluid.Lactation.JobDriver_FillMilkAgingCask</driverClass>
+		<reportString>filling TargetA with TargetB.</reportString>
+		<allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+		<casualInterruptible>true</casualInterruptible>
+	</JobDef>
+
+	<JobDef>
+		<defName>BodyFluid_TakeAgedMilkFromCask</defName>
+		<driverClass>BodyFluid.Lactation.JobDriver_TakeAgedMilkFromCask</driverClass>
+		<reportString>taking aged reserve dairy from TargetA.</reportString>
+		<allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+		<casualInterruptible>true</casualInterruptible>
+	</JobDef>
+
+	<WorkGiverDef>
+		<defName>BodyFluid_FillMilkAgingCask</defName>
+		<label>fill milk aging casks</label>
+		<giverClass>BodyFluid.Lactation.WorkGiver_FillMilkAgingCask</giverClass>
+		<workType>Hauling</workType>
+		<verb>fill</verb>
+		<gerund>filling</gerund>
+		<priorityInType>21</priorityInType>
+		<requiredCapacities>
+			<li>Manipulation</li>
+		</requiredCapacities>
+	</WorkGiverDef>
+
+	<WorkGiverDef>
+		<defName>BodyFluid_TakeAgedMilkFromCask</defName>
+		<label>take aged reserve dairy from casks</label>
+		<giverClass>BodyFluid.Lactation.WorkGiver_TakeAgedMilkFromCask</giverClass>
+		<workType>Hauling</workType>
+		<verb>take reserve dairy</verb>
+		<gerund>taking reserve dairy from</gerund>
+		<priorityInType>22</priorityInType>
+		<requiredCapacities>
+			<li>Manipulation</li>
+		</requiredCapacities>
+	</WorkGiverDef>
+</Defs>

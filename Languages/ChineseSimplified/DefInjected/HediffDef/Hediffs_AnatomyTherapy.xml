@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_GlandCongestion.label>腺体轻度郁结</BodyFluid_GlandCongestion.label>
+	<BodyFluid_GlandCongestion.description>因长期佩戴贞操锁具或强榨模式引发的生殖腺体轻度胀闷与压痛。伴侣温和亲密互动、在乳胶温泉浸泡或接受医生理疗后即可疏通并转为舒缓增益。</BodyFluid_GlandCongestion.description>
+	<BodyFluid_GlandCongestion.stages.0.label>轻度</BodyFluid_GlandCongestion.stages.0.label>
+	<BodyFluid_GlandCongestion.stages.1.label>中度</BodyFluid_GlandCongestion.stages.1.label>
+
+	<BodyFluid_GlandSoothingRelief.label>腺体通畅舒缓</BodyFluid_GlandSoothingRelief.label>
+	<BodyFluid_GlandSoothingRelief.description>生殖腺体郁结彻底疏通后留下的温润舒畅感，令身心轻盈且更具韧性。</BodyFluid_GlandSoothingRelief.description>
+
+	<BodyFluid_HighVitalitySemenPrep.label>高活力采精预处理</BodyFluid_HighVitalitySemenPrep.label>
+	<BodyFluid_HighVitalitySemenPrep.description>临床生殖调理状态，显著提升采精与液氮冻存样本的精子活力与冷链品质。</BodyFluid_HighVitalitySemenPrep.description>
+
+	<BodyFluid_ChamberAdaptationBuff.label>腔室适应理疗</BodyFluid_ChamberAdaptationBuff.label>
+	<BodyFluid_ChamberAdaptationBuff.description>温和的医疗黏膜舒缓与调理状态，大幅降低腔室灌注后的刺激、胀满不适与感染风险。</BodyFluid_ChamberAdaptationBuff.description>
+</LanguageData>

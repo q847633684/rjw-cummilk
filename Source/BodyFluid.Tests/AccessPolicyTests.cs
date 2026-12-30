@@ -166,12 +166,18 @@ public class AccessPolicyTests
             targetVisitor: true));
         Assert.False(visitorBlocked.Allowed);
 
-        var mutualBlockedSelf = AccessPolicyCore.EvaluatePure(BaseInput(
+        var mutualBlockedSelfNoPhysKey = AccessPolicyCore.EvaluatePure(BaseInput(
+            AccessIntent.Configure,
+            new[] { LockedPort(UnifiedBodyPort.Urethra, isOpen: false, holdsAll: true, holdsPhys: false, mutualBlocked: true) },
+            isSelf: true));
+        Assert.False(mutualBlockedSelfNoPhysKey.Allowed);
+        Assert.Equal(AccessPolicyCore.FailMutualLock, mutualBlockedSelfNoPhysKey.FailReasonKey);
+
+        var mutualSelfRescueWithPhysKey = AccessPolicyCore.EvaluatePure(BaseInput(
             AccessIntent.Configure,
             new[] { LockedPort(UnifiedBodyPort.Urethra, isOpen: false, holdsAll: true, holdsPhys: true, mutualBlocked: true) },
             isSelf: true));
-        Assert.False(mutualBlockedSelf.Allowed);
-        Assert.Equal(AccessPolicyCore.FailMutualLock, mutualBlockedSelf.FailReasonKey);
+        Assert.True(mutualSelfRescueWithPhysKey.Allowed);
 
         var surgeryOk = AccessPolicyCore.EvaluatePure(BaseInput(
             AccessIntent.Surgery,
@@ -179,6 +185,47 @@ public class AccessPolicyTests
         Assert.True(surgeryOk.Allowed);
         Assert.True(surgeryOk.KeepOpenAfter);
         Assert.True(surgeryOk.NeedsTempOpen);
+    }
+
+    [Fact]
+    public void Evaluate_SiblingMutualLock_AllowsSelfPhysicalKeyAndKeyedSurgery_BlocksOthers()
+    {
+        var selfRemoveWithPhysKey = AccessPolicyCore.EvaluatePure(BaseInput(
+            AccessIntent.WearOrRemove,
+            new[] { LockedPort(UnifiedBodyPort.Urethra, isOpen: false, holdsAll: true, holdsPhys: true, mutualBlocked: true) },
+            isSelf: true));
+        Assert.True(selfRemoveWithPhysKey.Allowed);
+
+        var selfRemoveNoKey = AccessPolicyCore.EvaluatePure(BaseInput(
+            AccessIntent.WearOrRemove,
+            new[] { LockedPort(UnifiedBodyPort.Urethra, isOpen: false, holdsAll: false, holdsPhys: false, mutualBlocked: true) },
+            isSelf: true));
+        Assert.False(selfRemoveNoKey.Allowed);
+        Assert.Equal(AccessPolicyCore.FailMutualLock, selfRemoveNoKey.FailReasonKey);
+
+        var outsiderConfigureBlocked = AccessPolicyCore.EvaluatePure(BaseInput(
+            AccessIntent.Configure,
+            new[] { LockedPort(UnifiedBodyPort.Urethra, isOpen: false, holdsAll: true, holdsPhys: true, mutualBlocked: true) },
+            isSelf: false));
+        Assert.False(outsiderConfigureBlocked.Allowed);
+        Assert.Equal(AccessPolicyCore.FailMutualLock, outsiderConfigureBlocked.FailReasonKey);
+
+        var keyedDoctorSurgery = AccessPolicyCore.EvaluatePure(BaseInput(
+            AccessIntent.Surgery,
+            new[] { LockedPort(UnifiedBodyPort.Vagina, isOpen: false, holdsAll: true, holdsPhys: true, mutualBlocked: true) },
+            isSelf: false,
+            medicalBlocked: true));
+        Assert.True(keyedDoctorSurgery.Allowed);
+        Assert.True(keyedDoctorSurgery.KeepOpenAfter);
+        Assert.True(keyedDoctorSurgery.NeedsTempOpen);
+
+        var unkeyedDoctorSurgeryBlocked = AccessPolicyCore.EvaluatePure(BaseInput(
+            AccessIntent.Surgery,
+            new[] { LockedPort(UnifiedBodyPort.Vagina, isOpen: false, holdsAll: false, holdsPhys: false, mutualBlocked: true) },
+            isSelf: false,
+            medicalBlocked: true));
+        Assert.False(unkeyedDoctorSurgeryBlocked.Allowed);
+        Assert.Equal(AccessPolicyCore.FailMedicalExclusivity, unkeyedDoctorSurgeryBlocked.FailReasonKey);
     }
 
     static PortLockFacts InactivePort(UnifiedBodyPort port, bool hasMasterLock = false, bool holdsPhys = false)

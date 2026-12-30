@@ -113,55 +113,109 @@ public class GameComponent_AnalSterileBag : GameComponent
         return null;
     }
 
+    static readonly HashSet<int> AliveIdsScratch = new();
+    static readonly List<int> StaleIdsScratch = new();
+    static readonly List<Pawn> ActivePawnsScratch = new();
+
     public override void GameComponentTick()
     {
         base.GameComponentTick();
-        if (Find.TickManager.TicksGame % 2500 != 0) return;
-        PruneDeadPawnPorts();
+        if (Find.TickManager == null || ports == null || ports.Count == 0) return;
+        int ticks = Find.TickManager.TicksGame;
+        if (ticks % 2500 == 0)
+            PruneDeadPawnPorts();
+        if (ticks % 250 == 0)
+            TickActivePorts();
     }
 
-    static Pawn FindPawnByThingId(int thingId)
+    void TickActivePorts()
     {
+        if (ports == null || ports.Count == 0) return;
+        bool anyActive = false;
+        foreach (var kv in ports)
+        {
+            PortState st = kv.Value;
+            if (st != null && st.Bag != null && !st.Bag.Destroyed && st.Hang != BagHangPosition.None)
+            {
+                anyActive = true;
+                break;
+            }
+        }
+        if (!anyActive) return;
+
+        ActivePawnsScratch.Clear();
+        List<Map> maps = Find.Maps;
+        if (maps != null)
+        {
+            for (int m = 0; m < maps.Count; m++)
+            {
+                var pawns = maps[m]?.mapPawns?.AllPawnsSpawned;
+                if (pawns == null) continue;
+                for (int i = 0; i < pawns.Count; i++)
+                {
+                    Pawn p = pawns[i];
+                    if (p == null || p.Dead || p.Destroyed) continue;
+                    if (!ports.TryGetValue(p.thingIDNumber, out PortState st) || st == null) continue;
+                    if (st.Bag == null || st.Bag.Destroyed || st.Hang == BagHangPosition.None) continue;
+                    ActivePawnsScratch.Add(p);
+                }
+            }
+        }
+
+        for (int i = 0; i < ActivePawnsScratch.Count; i++)
+        {
+            Pawn p = ActivePawnsScratch[i];
+            if (p == null || p.Dead || p.Destroyed || !p.Spawned) continue;
+            // 已有导尿管或纳米内置导管时由 CatheterFlowUtility 管辖，避免重复驱动
+            if (CatheterUtility.GetWornCatheterComp(p) != null) continue;
+            if (NanoBodysuitUtility.GetWornCompForPart(p, NanoBodysuitQueryPart.Bladder)?.HasBuiltInCatheter == true) continue;
+            AnalSterileBagFlowUtility.Tick(p, 250);
+        }
+        ActivePawnsScratch.Clear();
+    }
+
+    void PruneDeadPawnPorts()
+    {
+        if (ports == null || ports.Count == 0) return;
+        AliveIdsScratch.Clear();
+        StaleIdsScratch.Clear();
+
         List<Pawn> alive = Find.WorldPawns?.AllPawnsAlive;
         if (alive != null)
         {
             for (int i = 0; i < alive.Count; i++)
             {
                 Pawn p = alive[i];
-                if (p?.thingIDNumber == thingId) return p;
+                if (p != null && !p.Dead && !p.Destroyed)
+                    AliveIdsScratch.Add(p.thingIDNumber);
             }
         }
         List<Map> maps = Find.Maps;
-        if (maps == null) return null;
-        foreach (Map map in maps)
+        if (maps != null)
         {
-            var pawns = map?.mapPawns?.AllPawns;
-            if (pawns == null) continue;
-            for (int i = 0; i < pawns.Count; i++)
+            for (int m = 0; m < maps.Count; m++)
             {
-                Pawn p = pawns[i];
-                if (p?.thingIDNumber == thingId) return p;
+                var pawns = maps[m]?.mapPawns?.AllPawns;
+                if (pawns == null) continue;
+                for (int i = 0; i < pawns.Count; i++)
+                {
+                    Pawn p = pawns[i];
+                    if (p != null && !p.Dead && !p.Destroyed)
+                        AliveIdsScratch.Add(p.thingIDNumber);
+                }
             }
         }
-        return null;
-    }
 
-    void PruneDeadPawnPorts()
-    {
-        if (ports == null || ports.Count == 0) return;
-        List<int> stale = null;
         foreach (var kv in ports)
         {
-            Pawn p = FindPawnByThingId(kv.Key);
-            if (p == null || p.Dead || p.Destroyed)
-            {
-                stale ??= new List<int>();
-                stale.Add(kv.Key);
-            }
+            if (!AliveIdsScratch.Contains(kv.Key))
+                StaleIdsScratch.Add(kv.Key);
         }
-        if (stale == null) return;
-        for (int i = 0; i < stale.Count; i++)
-            ports.Remove(stale[i]);
+        for (int i = 0; i < StaleIdsScratch.Count; i++)
+            ports.Remove(StaleIdsScratch[i]);
+
+        AliveIdsScratch.Clear();
+        StaleIdsScratch.Clear();
     }
 
     public override void ExposeData()

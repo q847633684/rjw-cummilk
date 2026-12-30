@@ -6,16 +6,17 @@
 		<li>/</li>
 		<li>Versions/1.7</li>
 		<!-- Mods/：外部兼容（DLC / 第三方纯 XML） -->
-		<li>Mods/Biotech</li>
+		<li IfModActive="Ludeon.RimWorld.Biotech">Mods/Biotech</li>
 		<li IfModActive="Ludeon.RimWorld.Ideology">Mods/Ideology</li>
 		<li IfModActive="Ludeon.RimWorld.Royalty">Mods/Royalty</li>
 		<li IfModActive="Ludeon.RimWorld.Anomaly">Mods/Anomaly</li>
 		<li IfModActive="Dubwise.DubsBadHygiene,Dubwise.DubsBadHygiene.Lite">Mods/DBH</li>
+		<li IfModActive="dord.nuditymattersmore">Mods/NMM</li>
 		<!-- 未启用 Semen Processor（winderig.processor）时加载本模精液加工 Def；该 packageId 不必写入 About。 -->
 		<li IfModNotActive="winderig.processor">Mods/Not-Semen-Processor</li>
 		<li IfModActive="vanillaexpanded.achievements">Mods/Achievements</li>
 		<li IfModActive="vanillaexpanded.outposts">Mods/Outposts</li>
-		<li IfModActive="vanillaracesexpanded.phytokin,vanillaracesexpanded.fungoid,vanillaracesexpanded.pigskin,pupa.insectgirls">Mods/VRE</li>
+		<li IfModActive="vanillaracesexpanded.phytokin,vanillaracesexpanded.fungoid,pupa.insectgirls">Mods/VRE</li>
 		<li IfModActive="vanillaexpanded.vcooke">Mods/VCE</li>
 		<!-- Integrations/：本模自带大型可插拔模块 -->
 		<!-- 内置标准 Latex 原料与橡胶树/橡胶盆栽；仅在未启用 Nekonomicon.Latex 与 rjw.shiny.expansion 时加载 -->

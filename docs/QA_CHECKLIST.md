@@ -54,6 +54,32 @@
   - 右键强制未满挤奶与手动采乳泵软管/脉冲视觉正常；奶管龙头接奶正常盖章中性质量 `0.65f`；
   - 同胞伴侣订婚与完婚不误判分手/清空深度共鸣；KCD 乳头-VCH 链条同时校检胸部与生殖器锁；
   - DevMode 下全套 `BodyFluid.{Cumpilation,KCD,ACI,Pipe}.*` 与可选 `Mods/*` / `Integrations/*` 翻译 0 裸键、0 `TranslationReport` 报错。
+- [ ] **4.10 Wave 1 核心机制 / UI / 外部生态修复回归**：
+  - **便携泵未外接变污渍**：开启 `AutoPump` 但未接无菌袋/通电床边站时，检视栏显示 `BodyFluid.PumpUnattachedWarn`，抽出乳汁直接变地面污渍、不落瓶；
+  - **权限与同胞互锁自救**：持实体钥本人可自行脱除/配置互锁装备，持钥医生可进行手术；伴侣死亡/倒地/被俘/离图时自动豁免互锁并触发应急解锁（同步停用独立泵强榨）；
+  - **喂食机 & 假阳具工位开嘴/开孔**：自动体液喂食机遵循嘴部权限（未锁头套自动开嘴、上锁需持钥操作者临时开嘴并复原）；假阳具工位自动收起未锁纳米内置肛塞，仍拦独立外部物理塞；
+  - **无菌袋 & 乳胶舱守恒**：独立肛塞无菌袋高低挂正常流动；跨腔室/无菌袋（含 `25%/50%/100%` 手动灌注子菜单）按绝对 mL 守恒不刷量；乳胶舱停层契约达上限自动弹出，人奶疗伤/去疤扣减槽液；商队人奶/冻存奶/冻精罐样本不被 `CleanupProducerlessItems` 误清；
+  - **6 页签设置页 & 白名单窗**：专家数学参数默认折叠、外部联动显示 `[已安装]/[未安装]`、`RestoreDefaults` 弹窗生效；白名单窗 `OpenFocused` 聚焦单部位且可一键切回「显示全部」，支持「仅家人伴侣 / 全殖民者 / 从他人复制」；
+  - **外部软桥**：装 `RJW Genes` 移除产液基因不 `StackOverflow`；装 `Onahole Extension` 时 `DropCumFilth` 注入零红字且动物奶按营养换算；装 `Menstruation Fluids` 时重启不把玩家真实 Cumpilation 设置污染写死为 `false`；装 `NMM` / `Vanilla Ranching Expanded` 0 红字。
+
+---
+
+## 五、Wave 2 新玩法扩展（4.2～4.8）实机验收
+
+- [ ] **5.1（4.2）单产主无酒精臻选窖藏 & 前奶出口**：
+  - `BodyFluid_MilkAgingCask` 仅接收同一产主且品质 `>= 95%` 的单产主母乳，拒绝混装/低质/异产主；切换臻选熟成乳/乳酪模式，5–7 日后产出 `BodyFluid_AgedReserveMilk`/`Cheese`（纯无酒精、保留产主印章、满足高阶贵族饮食，食用伴侣/家人臻选获高额心情与好感）；配方台可将低质前奶制为不易腐 `BodyFluid_ForemilkProteinPaste`。
+- [ ] **5.2（4.3）Anomaly 虚空异奶炼成与诡秘乳压排空**（开启与关闭 Anomaly DLC 双测）：
+  - 缺失 Anomaly 时启动 0 红字；开启后 `BodyFluid_AlienMilk` 可制 `BodyFluid_VoidCurdSerum`（无成瘾短期暗黑研究+灵能敏感 Buff）与 `BodyFluid_ContainmentSedativeEmulsion`（右键对收容平台实体施用，降低活跃度并使逃逸面板显示镇静乳剂 `×250%` 越狱 MTB）；主动挤奶或乳腺护理排空 `BodyFluid_WeirdMilkPressure` 时析出 3–6 活铁并推进暗黑研究。
+- [ ] **5.3（4.4）Biotech 血族绯红血乳与三异种风味奶**（开启与关闭 Biotech 双测）：
+  - `Sanguophage` 默认携带 `BodyFluid_Gene_Hemolactation`，产奶联动轻耗血原产出 `BodyFluid_CrimsonBloodMilk`，血族饮用或被亲喂时温和补血原且无咬伤/负面社交；`Highmate`/`Impid`/`Dirtmole` 对应产出三款特色奶并触发短时风味 Buff（无新成瘾）。
+- [ ] **5.4（4.5）生物太极灵液共鸣与体液调和仪**：
+  - 健康页 `BodyFluid_BioTaiji_Tier` 悬停完整展示阴阳值/区间/经验/五区完满/闭关进度/套房状态；穿戴活铁/灵能材质已愈合 KCD 穿孔拓宽均衡容差；开启 Royalty 时灵能者在均衡态对连/同床双修稳步回复 Psyfocus 并加快散热，失衡态强修触发轻微神经热反噬；开启 Ideology 时可举行 `BodyFluid_HarmonizationRite` 仪式校准阴阳并大幅推进闭关跃迁。
+- [ ] **5.5（4.6）22 节点腺体郁结与三项可逆生殖医学手术**：
+  - 成年角色长期锁贞操或强榨累积轻度 `BodyFluid_GlandCongestion`，经伴侣温和互动/乳胶温泉浸泡/理疗转为 `BodyFluid_GlandSoothingRelief`；医疗手术单出现 `BodyFluid_Recipe_VasectomyReversal`（可逆转原版与本模组结扎）、`BodyFluid_Recipe_HighVitalitySemenPrep`（提升冻精活力并在液氮冻精罐显示高活力样本计数）与 `BodyFluid_Recipe_ChamberAdaptationTherapy`（清除郁结/刺激并附 24h 适应增益），且对未成年人严格不可见。
+- [ ] **5.6（4.7）KCD 穿孔材质共鸣与伴侣烙印**：
+  - 黄金/玉石已愈合穿孔微增社交影响与美观度；玻璃钢/铀穿孔强化奴隶压制稳定度；伴侣亲手锻造或安装的穿孔在悬停显示伴侣烙印并触发 `BodyFluid_KcdPartnerImprintThought`（`+3`）；确认所有穿孔**绝不影响**产奶/产液产量。
+- [ ] **5.7（4.8）PipeSystem 动物奶末端自动化**：
+  - `BodyFluid_MilkPipeTrough` 接通 `BodyFluid_MilkNet` 并通电后自动维持槽内原版动物奶 `Milk` 堆叠且保鲜供幼畜/动物直接饮用；`Building_FluidFeedMachine` 贴近活跃动物奶管道时出现「自动从奶管补充动物奶」开关，开启后仅自动补充原版动物奶，严格拒绝人奶与精液入管/入槽。
 
 ---
 
@@ -70,3 +96,11 @@
 | 4.7 AnatomyXRay 独立拆分软桥回归 |  |  |
 | 4.8 品牌更名、6 页签设置页与 NHT 单装回归 |  |  |
 | 4.9 1.7 原生钩子与 7 大域修复回归 |  |  |
+| 4.10 Wave 1 机制/UI/外部生态修复回归 |  |  |
+| 5.1 (4.2) 单产主无酒精臻选窖藏 & 前奶出口 |  |  |
+| 5.2 (4.3) Anomaly 虚空异奶与诡秘乳压 |  |  |
+| 5.3 (4.4) Biotech 绯红血乳与三异种奶 |  |  |
+| 5.4 (4.5) 生物太极灵液共鸣与调和仪 |  |  |
+| 5.5 (4.6) 22 节点腺体理疗与可逆生殖手术 |  |  |
+| 5.6 (4.7) KCD 材质共鸣与伴侣烙印 |  |  |
+| 5.7 (4.8) PipeSystem 动物奶槽与喂食机软桥 |  |  |

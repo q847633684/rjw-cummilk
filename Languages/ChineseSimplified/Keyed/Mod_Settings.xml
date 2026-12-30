@@ -46,4 +46,31 @@
 	<BodyFluid.Cumpilation.CumSettingsLeakSpeedMultiKey>泄漏速度倍数：{0}</BodyFluid.Cumpilation.CumSettingsLeakSpeedMultiKey>
 	<BodyFluid.Cumpilation.CumSettingsDeflateAmountMultiKey>泄精量倍数：{0}</BodyFluid.Cumpilation.CumSettingsDeflateAmountMultiKey>
 	<BodyFluid.Cumpilation.CumSettingsDeflateSpeedMultiKey>泄精速度倍数：{0}</BodyFluid.Cumpilation.CumSettingsDeflateSpeedMultiKey>
+
+	<BodyFluid.Cumpilation.FluidsOverrideBanner>提示：检测到 RJW Menstruation Fluids 已激活，运行期会自动接管并关闭膨胀、填充、产污与隐私检查。下方勾选仍保留您的真实偏好，不会被覆盖落盘；若后续卸载 Fluids 将自动恢复生效。</BodyFluid.Cumpilation.FluidsOverrideBanner>
+	<BodyFluid.Cumpilation.FluidsOverriddenTag>[由 Fluids 接管]</BodyFluid.Cumpilation.FluidsOverriddenTag>
+	<BodyFluid.Cumpilation.FluidsOverriddenTip>当前由 RJW Menstruation Fluids 在运行期覆写为关闭；您的持久化偏好会被保留，不会丢失。</BodyFluid.Cumpilation.FluidsOverriddenTip>
+	<BodyFluid.Cumpilation.EnableCumflationDesc>启用性爱或灌注后的体内精液膨胀（Cumflation）机制。</BodyFluid.Cumpilation.EnableCumflationDesc>
+	<BodyFluid.Cumpilation.CumflationModifierDesc>体内膨胀累积量的全局倍率（默认 1.0 倍）。</BodyFluid.Cumpilation.CumflationModifierDesc>
+	<BodyFluid.Cumpilation.EnableStuffingDesc>启用大量饮用/灌入液体后的胃部填充（Stuffing）机制。</BodyFluid.Cumpilation.EnableStuffingDesc>
+	<BodyFluid.Cumpilation.StuffingModifierDesc>全局填充累积量的倍率（默认 1.0 倍）。</BodyFluid.Cumpilation.StuffingModifierDesc>
+	<BodyFluid.Cumpilation.EnableBukkakeDesc>启用性爱后体表与面部的体液覆盖（Bukkake）机制。</BodyFluid.Cumpilation.EnableBukkakeDesc>
+	<BodyFluid.Cumpilation.BukkakeModifierDesc>体表覆盖累积量的全局倍率（默认 1.0 倍）。</BodyFluid.Cumpilation.BukkakeModifierDesc>
+	<BodyFluid.Cumpilation.BukkakeFaceOverlayDesc>在角色头像与人物模型上渲染面部覆精叠层贴图。</BodyFluid.Cumpilation.BukkakeFaceOverlayDesc>
+	<BodyFluid.Cumpilation.BukkakeBodyOverlayDesc>在角色人物模型上渲染身体覆精叠层贴图。</BodyFluid.Cumpilation.BukkakeBodyOverlayDesc>
+	<BodyFluid.Cumpilation.BukkakeOverlayOpacityDesc>面部与身体覆精叠层的不透明度（10%–100%）。</BodyFluid.Cumpilation.BukkakeOverlayOpacityDesc>
+	<BodyFluid.Cumpilation.EnableFluidGatheringWhileCleaningDesc>允许清洁体液污渍时顺带收集为瓶装流体（若满足收集条件）。</BodyFluid.Cumpilation.EnableFluidGatheringWhileCleaningDesc>
+	<BodyFluid.Cumpilation.MaxGatheringCheckDistanceDesc>清洁收集时检索附近可回收体液污渍的最大地图格距离（单位：格，默认 15.0 格）。</BodyFluid.Cumpilation.MaxGatheringCheckDistanceDesc>
+	<BodyFluid.Cumpilation.EnableProgressingConsumptionThoughtsDesc>随食用精液等体液次数递增，逐步演化对应的习惯化心情想法。</BodyFluid.Cumpilation.EnableProgressingConsumptionThoughtsDesc>
+	<BodyFluid.Cumpilation.EnableOscillationMechanicsDesc>启用人形角色体液产量的周期性振荡起伏机制。</BodyFluid.Cumpilation.EnableOscillationMechanicsDesc>
+	<BodyFluid.Cumpilation.EnableOscillationMechanicsAnimalsDesc>同时对动物启用体液产量周期性振荡机制。</BodyFluid.Cumpilation.EnableOscillationMechanicsAnimalsDesc>
+	<BodyFluid.Cumpilation.EnableDebugLoggingDesc>向日志输出详细的 Cumpilation 调试信息（仅排错时开启）。</BodyFluid.Cumpilation.EnableDebugLoggingDesc>
+	<BodyFluid.Cumpilation.CumSettingsEnableFilthDesc>在无容器承接的自然渗出或主动泄精时，于地面生成对应体液污物。</BodyFluid.Cumpilation.CumSettingsEnableFilthDesc>
+	<BodyFluid.Cumpilation.CumSettingsEnablePrivacyDesc>角色自主前往泄精前先检查周围隐私，避免当众泄精。</BodyFluid.Cumpilation.CumSettingsEnablePrivacyDesc>
+	<BodyFluid.Cumpilation.CumSettingsMinAutoDeflateDesc>触发角色自动找桶/净所泄精的最低膨胀严重度（0.00–3.00，1.00 为基准满度）。</BodyFluid.Cumpilation.CumSettingsMinAutoDeflateDesc>
+	<BodyFluid.Cumpilation.CumSettingsMaxDeflateDistanceDesc>寻找自动泄精目标（桶或卫生设施）的最大行走距离（单位：格，默认 100 格）。</BodyFluid.Cumpilation.CumSettingsMaxDeflateDistanceDesc>
+	<BodyFluid.Cumpilation.CumSettingsLeakAmountMultiDesc>每次自然渗出流失的体液量倍率（默认 5.0 倍）。</BodyFluid.Cumpilation.CumSettingsLeakAmountMultiDesc>
+	<BodyFluid.Cumpilation.CumSettingsLeakSpeedMultiDesc>自然渗出频率与速度的倍率（默认 1.0 倍）。</BodyFluid.Cumpilation.CumSettingsLeakSpeedMultiDesc>
+	<BodyFluid.Cumpilation.CumSettingsDeflateAmountMultiDesc>主动泄精时单次排出的体液量倍率（默认 5.0 倍）。</BodyFluid.Cumpilation.CumSettingsDeflateAmountMultiDesc>
+	<BodyFluid.Cumpilation.CumSettingsDeflateSpeedMultiDesc>主动泄精进度的速度倍率（默认 1.0 倍）。</BodyFluid.Cumpilation.CumSettingsDeflateSpeedMultiDesc>
 </LanguageData>

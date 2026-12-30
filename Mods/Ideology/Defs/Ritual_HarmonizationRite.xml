@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 4.5 意识形态：体液调和仪（校准生物太极阴阳平衡与推进闭关跃迁） -->
+	<RitualOutcomeEffectDef>
+		<defName>BodyFluid_HarmonizationRiteOutcome</defName>
+		<description>Depending on ritual quality, participants harmonize their Bio-Taiji yin-yang balance toward equilibrium and accelerate bed transition retreat progress. Mood between {MINMOOD} and {MAXMOOD} for {MOODDAYS} days.</description>
+		<workerClass>BodyFluid.Bond.RitualOutcomeEffectWorker_BodyFluid_HarmonizationRite</workerClass>
+		<allowAttachableOutcome>true</allowAttachableOutcome>
+		<outcomeChances>
+			<li>
+				<label>Discordant</label>
+				<chance>0.10</chance>
+				<memory>BodyFluid_HarmonizationRite_Bad</memory>
+				<description>The {0} fell out of rhythm, leaving participants uneasy and uncentered.</description>
+				<positivityIndex>-1</positivityIndex>
+			</li>
+			<li>
+				<label>Balanced</label>
+				<chance>0.55</chance>
+				<memory>BodyFluid_HarmonizationRite_Good</memory>
+				<description>The {0} was serene and steady. Yin-yang imbalance gently settled back toward equilibrium.</description>
+				<positivityIndex>1</positivityIndex>
+			</li>
+			<li>
+				<label>Resonant</label>
+				<chance>0.35</chance>
+				<memory>BodyFluid_HarmonizationRite_Great</memory>
+				<description>The {0} achieved deep resonance. Participants felt profound harmony and surged forward in their transition retreat.</description>
+				<positivityIndex>2</positivityIndex>
+			</li>
+		</outcomeChances>
+		<comps>
+			<li Class="RitualOutcomeComp_ParticipantCount">
+				<label>participant count</label>
+				<curve>
+					<points>
+						<li>(2, 0.0)</li>
+						<li>(4, 0.2)</li>
+						<li>(8, 0.4)</li>
+					</points>
+				</curve>
+			</li>
+		</comps>
+	</RitualOutcomeEffectDef>
+
+	<ThoughtDef>
+		<defName>BodyFluid_HarmonizationRite_Bad</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<durationDays>1</durationDays>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>discordant harmonization rite</label>
+				<description>The fluid harmonization rite felt off-balance and tense.</description>
+				<baseMoodEffect>-3</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>BodyFluid_HarmonizationRite_Good</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<durationDays>1.5</durationDays>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>balanced harmonization rite</label>
+				<description>The fluid harmonization rite centered my mind and body.</description>
+				<baseMoodEffect>4</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>BodyFluid_HarmonizationRite_Great</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<durationDays>2</durationDays>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>resonant harmonization rite</label>
+				<description>Deep yin-yang resonance flowed through everyone at the harmonization rite.</description>
+				<baseMoodEffect>7</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<RitualPatternDef ParentName="CelebrationPartyChat">
+		<defName>BodyFluid_HarmonizationRite</defName>
+		<nameMaker>NamerRitualFestival</nameMaker>
+		<shortDescOverride>fluid harmonization rite</shortDescOverride>
+		<descOverride>A calm gathering to realign yin-yang bio-fluid equilibrium and accelerate bed transition retreat progress for bonded participants.</descOverride>
+		<iconPathOverride>UI/Icons/Rituals/RitualFestival</iconPathOverride>
+		<canStartAnytime>true</canStartAnytime>
+		<ritualObligationTargetFilter>GatheringSpotOrAltar</ritualObligationTargetFilter>
+		<ritualBehavior>DateRitual</ritualBehavior>
+		<ritualOutcomeEffect>BodyFluid_HarmonizationRiteOutcome</ritualOutcomeEffect>
+		<tags>
+			<li>BodyFluid_HarmonizationRite</li>
+		</tags>
+		<patternGroupTag>BodyFluid_HarmonizationRite</patternGroupTag>
+	</RitualPatternDef>
+
+	<PreceptDef>
+		<defName>BodyFluid_BioTaiji_HarmonizationRite</defName>
+		<label>fluid harmonization rite</label>
+		<description>Believers gather to calibrate bio-taiji yin-yang balance and guide bonded pairs through transition retreats.</description>
+		<issue>BodyFluid_MilkingRituals</issue>
+		<preceptClass>Precept</preceptClass>
+		<displayOrderInIssue>10</displayOrderInIssue>
+		<impact>Low</impact>
+		<ritualPatternBase>BodyFluid_HarmonizationRite</ritualPatternBase>
+	</PreceptDef>
+</Defs>

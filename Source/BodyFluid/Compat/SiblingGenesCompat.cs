@@ -43,33 +43,52 @@ public static class SiblingGenesCompat
         _pheromonePatched = true;
         if (!RjwGenesCompat.IsActive) return;
 
-        // #60 催情信息素软挂接：仅在目标 Mod 存在对应方法时挂载，签名漂移时安全跳过。
+        // #60 催情信息素软挂接：挂接真实 RJW_Genes.Gene_Aphrodisiac_Pheromones 与 ThoughtWorker_Aphrodisiac_Pheromones_Social，签名漂移时安全跳过。
         try
         {
-            Type pheromoneType = AccessTools.TypeByName("RJW_Genes.Gene_AphrodisiacPheromones")
-                ?? AccessTools.TypeByName("RJW_Genes.PheromoneUtility");
-            MethodInfo boostMethod = pheromoneType != null
-                ? AccessTools.Method(pheromoneType, "ApplyPheromoneSocialBoost")
-                    ?? AccessTools.Method(pheromoneType, "TryApplyPheromone")
+            Type pheromoneGeneType = AccessTools.TypeByName("RJW_Genes.Gene_Aphrodisiac_Pheromones");
+            MethodInfo induceMethod = pheromoneGeneType != null
+                ? AccessTools.Method(pheromoneGeneType, "InduceAphrodisiac", new[] { typeof(Pawn) })
                 : null;
-            if (boostMethod != null)
+            if (induceMethod != null)
             {
-                ParameterInfo[] ps = boostMethod.GetParameters();
-                if (ps.Length >= 2 && ps[0].ParameterType == typeof(Pawn) && ps[1].ParameterType == typeof(Pawn))
-                {
-                    var prefix = new HarmonyMethod(typeof(SiblingGenesCompat), nameof(Prefix_BlockPheromoneSocialBoost));
-                    harmony.Patch(boostMethod, prefix: prefix);
-                }
+                var prefix = new HarmonyMethod(typeof(SiblingGenesCompat), nameof(Prefix_BlockInduceAphrodisiac));
+                harmony.Patch(induceMethod, prefix: prefix);
             }
         }
         catch (Exception ex)
         {
-            Log.Warning($"[BodyFluid/SiblingGenesCompat] Optional pheromone hook skipped: {ex.Message}");
+            Log.Warning($"[BodyFluid/SiblingGenesCompat] Optional pheromone gene hook skipped: {ex.Message}");
+        }
+
+        try
+        {
+            Type pheromoneThoughtType = AccessTools.TypeByName("RJW_Genes.ThoughtWorker_Aphrodisiac_Pheromones_Social");
+            MethodInfo socialStateMethod = pheromoneThoughtType != null
+                ? AccessTools.DeclaredMethod(pheromoneThoughtType, "CurrentSocialStateInternal", new[] { typeof(Pawn), typeof(Pawn) })
+                : null;
+            if (socialStateMethod != null)
+            {
+                var prefix = new HarmonyMethod(typeof(SiblingGenesCompat), nameof(Prefix_BlockPheromoneSocialThought));
+                harmony.Patch(socialStateMethod, prefix: prefix);
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.Warning($"[BodyFluid/SiblingGenesCompat] Optional pheromone social thought hook skipped: {ex.Message}");
         }
     }
 
-    static bool Prefix_BlockPheromoneSocialBoost(Pawn __0, Pawn __1)
-        => !ShouldBlockPheromoneSocialBoost(__0, __1);
+    static bool Prefix_BlockInduceAphrodisiac(Gene __instance, Pawn __0)
+        => !ShouldBlockPheromoneSocialBoost(__0, __instance?.pawn);
+
+    static bool Prefix_BlockPheromoneSocialThought(Pawn __0, Pawn __1, ref ThoughtState __result)
+    {
+        if (!ShouldBlockPheromoneSocialBoost(__1, __0) && !ShouldBlockPheromoneSocialBoost(__0, __1))
+            return true;
+        __result = ThoughtState.Inactive;
+        return false;
+    }
 
     public static bool ShouldBlockPheromoneSocialBoost(Pawn target, Pawn source)
     {

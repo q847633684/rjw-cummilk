@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using BodyFluid.Core;
 using RimWorld;
+using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 using BodyFluid.Data;
@@ -308,7 +309,9 @@ public partial class HediffComp_BodyFluidLactating
         float step = 200f / 60000f;
         bool maintained = LactationHormoneMath.InsideMaintenanceWindow(now, lastEffectiveEmptyTick, MaintenanceWindowDays());
         bool hungry = PawnUtility.BodyResourceGrowthSpeed(Pawn) <= 0f;
-        if (!maintained && !hungry)
+        bool pausedByTransitOrPod = Pawn != null
+            && (Pawn.IsCaravanMember() || Pawn.ParentHolder is Building_LatexOccupantPod);
+        if (!maintained && !hungry && !pausedByTransitOrPod)
         {
             float undrainedDays = Comp_BodyFluidMilkable?.undrainedDayAccum ?? 0f;
             float stasisAccel = Mathf.Clamp((undrainedDays - 0.5f) * 0.5f, 0f, 1.5f);

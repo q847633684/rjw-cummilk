@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_Recipe_VasectomyReversal.label>显微输精管复通术</BodyFluid_Recipe_VasectomyReversal.label>
+	<BodyFluid_Recipe_VasectomyReversal.description>通过显微外科手术无损逆转原版或解剖树输精管结扎，恢复自然生育与精子活力。</BodyFluid_Recipe_VasectomyReversal.description>
+	<BodyFluid_Recipe_VasectomyReversal.jobString>正在施行显微输精管复通术。</BodyFluid_Recipe_VasectomyReversal.jobString>
+
+	<BodyFluid_Recipe_HighVitalitySemenPrep.label>高活力采精预处理</BodyFluid_Recipe_HighVitalitySemenPrep.label>
+	<BodyFluid_Recipe_HighVitalitySemenPrep.description>施行临床生殖腺体调理，疏通郁结并在 24 小时内显著提升采精与液氮冻存样本的精子活力。</BodyFluid_Recipe_HighVitalitySemenPrep.description>
+	<BodyFluid_Recipe_HighVitalitySemenPrep.jobString>正在进行高活力采精预处理。</BodyFluid_Recipe_HighVitalitySemenPrep.jobString>
+
+	<BodyFluid_Recipe_ChamberAdaptationTherapy.label>腔室适应与腺体舒缓理疗</BodyFluid_Recipe_ChamberAdaptationTherapy.label>
+	<BodyFluid_Recipe_ChamberAdaptationTherapy.description>施行温和的腺体与黏膜理疗，清除腺体郁结与腔室刺激并在 24 小时内赋予舒缓适应增益。</BodyFluid_Recipe_ChamberAdaptationTherapy.description>
+	<BodyFluid_Recipe_ChamberAdaptationTherapy.jobString>正在进行腔室适应理疗。</BodyFluid_Recipe_ChamberAdaptationTherapy.jobString>
+</LanguageData>

@@ -29,4 +29,10 @@
   <BodyFluid.KCD.PiercingChainMovePenalty.Stat>身体链（按穿孔；阴蒂包皮链拉扯更明显）：{0}</BodyFluid.KCD.PiercingChainMovePenalty.Stat>
   <BodyFluid.KCD.PiercingVchChainMeleePenalty>阴蒂包皮链近战时拉扯</BodyFluid.KCD.PiercingVchChainMeleePenalty>
   <BodyFluid.KCD.PiercingVchChainMeleePenalty.Stat>阴蒂包皮链近战时拉扯：{0}</BodyFluid.KCD.PiercingVchChainMeleePenalty.Stat>
+
+  <BodyFluid.KCD.HeavyMetalSuppressionExplanation.Stat>重金属穿孔（玻璃钢/铀）：-{0}</BodyFluid.KCD.HeavyMetalSuppressionExplanation.Stat>
+  <BodyFluid.KCD.GoldJadeSocialImpact.Stat>黄金/玉石穿孔：{0}</BodyFluid.KCD.GoldJadeSocialImpact.Stat>
+  <BodyFluid.KCD.GoldJadeBeauty.Stat>黄金/玉石穿孔：{0}</BodyFluid.KCD.GoldJadeBeauty.Stat>
+  <BodyFluid.KCD.CraftedByInspect>亲手锻造：{0}</BodyFluid.KCD.CraftedByInspect>
+  <BodyFluid.KCD.PartnerImprintTip>伴侣烙印：由 {0} 亲手锻造或安装</BodyFluid.KCD.PartnerImprintTip>
 </LanguageData>

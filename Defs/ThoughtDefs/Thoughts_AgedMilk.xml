@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 4.2 饮用单产主臻选熟成乳品（纯无酒精） -->
+	<ThoughtDef>
+		<defName>BodyFluid_AgedReserveSipped</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<durationDays>1.0</durationDays>
+		<stackLimit>2</stackLimit>
+		<stages>
+			<li>
+				<label>tasted aged reserve dairy</label>
+				<description>Rich, silky, and carefully aged — an unforgettable delicacy.</description>
+				<baseMoodEffect>7</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- 4.2 饮用伴侣或家人的专属臻选熟成乳品（高额心情与社交增益） -->
+	<ThoughtDef>
+		<defName>BodyFluid_AgedReserveBondSipped</defName>
+		<thoughtClass>Thought_MemorySocial</thoughtClass>
+		<durationDays>2.0</durationDays>
+		<stackLimit>2</stackLimit>
+		<stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+		<stages>
+			<li>
+				<label>cherished family reserve dairy</label>
+				<description>Tasting aged reserve dairy from someone dear to me felt deeply comforting and intimate.</description>
+				<baseMoodEffect>9</baseMoodEffect>
+				<baseOpinionOffset>10</baseOpinionOffset>
+			</li>
+			<li>
+				<label>beloved's aged reserve dairy</label>
+				<description>Savoring my partner's finest single-producer reserve dairy filled me with warmth and devotion.</description>
+				<baseMoodEffect>12</baseMoodEffect>
+				<baseOpinionOffset>15</baseOpinionOffset>
+			</li>
+		</stages>
+	</ThoughtDef>
+</Defs>

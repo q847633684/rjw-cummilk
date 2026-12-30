@@ -40,8 +40,11 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
         if (!BodyPortResolver.HasAnyLockedGear(target)) yield break;
 
         bool isSelf = actor == target;
+        // 访客/盟友保护：禁止对访客擅自解锁
+        if (!isSelf && AccessGate.IsVisitorOrAllyOperator(target)) yield break;
         bool canTouch = isSelf || actor.CanReach(target, PathEndMode.Touch, Danger.Some);
         bool armbinder = BodyPortResolver.IsWearingArmbinder(actor);
+        bool mutualBlocked = BodyPortResolver.IsBlockedBySiblingMutualLock(actor, target, isEmergency: false);
 
         var lockOpts = new List<FloatMenuOption>(10);
         var worn = target.apparel.WornApparel;
@@ -92,6 +95,11 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
                     lockOpts.Add(new FloatMenuOption(
                         $"{masterLabel} ({"BodyFluid.FailArmbinderHolokey".Translate()})", null));
                 }
+                else if (mutualBlocked && !isSelf)
+                {
+                    lockOpts.Add(new FloatMenuOption(
+                        $"{masterLabel} ({"BodyFluid.SiblingBond.RejectUnlockOnlyYou".Translate()})", null));
+                }
                 else if (!canTouch)
                 {
                     lockOpts.Add(new FloatMenuOption(
@@ -116,6 +124,30 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
                         else
                             Messages.Message("BodyFluid.NanoUnreachable".Translate(), target, MessageTypeDefOf.RejectInput, false);
                     }));
+                    string removeLabel = "BodyFluid.Lock.UnlockAndRemoveOption".Translate(nano.Suit.LabelCap);
+                    lockOpts.Add(new FloatMenuOption(removeLabel + modeTag, () =>
+                    {
+                        Action doRemove = () =>
+                        {
+                            if (capturedNano.Suit.TryGetComp<Comp_LockableApparel>()?.UnlockAndReturnLock(
+                                    actor, usedPhysicalKey: null, dropApparel: true, allowNeuralKey: false) == true)
+                                Window_ProducerRestrictions.NotifyStateChanged(target);
+                        };
+                        if (isSelf)
+                            doRemove();
+                        else if (JobDriver_KeyholderAdjustGear.QueueAction(actor, target, doRemove))
+                            Messages.Message("BodyFluid.FluidAccessQueuedKeyholder".Translate(actor.LabelShort), target, MessageTypeDefOf.NeutralEvent, false);
+                        else
+                            Messages.Message("BodyFluid.NanoUnreachable".Translate(), target, MessageTypeDefOf.RejectInput, false);
+                    }));
+                }
+            }
+            else if (nano.Suit != null)
+            {
+                Comp_LockableApparel suitLc = nano.Suit.TryGetComp<Comp_LockableApparel>();
+                if (suitLc != null && NeuralKeyringUtility.HasKey(actor, suitLc.LockKey))
+                {
+                    lockOpts.Add(new FloatMenuOption("BodyFluid.Lock.BrainKeyNoDirectUnlock".Translate(nano.Suit.LabelCap), null));
                 }
             }
         }
@@ -128,37 +160,63 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
             if (lc == null || !lc.IsLocked) continue;
 
             bool hasPhysical = RjwBondageHelper.HasMatchingPhysicalHolokey(actor, ap);
-            bool hasAnyKey = isSelf ? hasPhysical : RjwBondageHelper.HasMatchingHolokey(actor, ap);
-            if (!hasAnyKey) continue;
+            bool hasNeural = NeuralKeyringUtility.HasKey(actor, lc.LockKey);
+            if (!hasPhysical && !hasNeural) continue;
 
-            bool canRemoteNeural = !isSelf && !hasPhysical && hasAnyKey;
+            if (!hasPhysical && hasNeural)
+            {
+                lockOpts.Add(new FloatMenuOption("BodyFluid.Lock.BrainKeyNoDirectUnlock".Translate(ap.LabelCap), null));
+                continue;
+            }
+
             string gearLabel = "BodyFluid.MapLockUnlockGear".Translate(ap.LabelCap);
-            if (armbinder && !canRemoteNeural)
+            if (armbinder)
             {
                 lockOpts.Add(new FloatMenuOption(
                     $"{gearLabel} ({"BodyFluid.FailArmbinderHolokey".Translate()})", null));
                 continue;
             }
-            if (!isSelf && !canRemoteNeural && !canTouch)
+            if (mutualBlocked && !isSelf)
+            {
+                lockOpts.Add(new FloatMenuOption(
+                    $"{gearLabel} ({"BodyFluid.SiblingBond.RejectUnlockOnlyYou".Translate()})", null));
+                continue;
+            }
+            if (!isSelf && !canTouch)
             {
                 lockOpts.Add(new FloatMenuOption(
                     "BodyFluid.NanoOpenFluidAccessUnreachable".Translate(gearLabel, "BodyFluid.NanoUnreachable".Translate()), null));
                 continue;
             }
 
-            string modeTag = isSelf ? "" : (canRemoteNeural
-                ? $" ({"BodyFluid.MapLockModeRemote".Translate()})"
-                : $" ({"BodyFluid.MapLockModeWalk".Translate()})");
+            string modeTag = isSelf ? "" : $" ({"BodyFluid.MapLockModeWalk".Translate()})";
+            Comp_LockableApparel capLc = lc;
             lockOpts.Add(new FloatMenuOption(gearLabel + modeTag, () =>
             {
                 Action doUnlock = () =>
                 {
-                    if (lc.UnlockAndReturnLock(actor, usedPhysicalKey: null, dropApparel: false, allowNeuralKey: !isSelf))
+                    if (capLc.UnlockAndReturnLock(actor, usedPhysicalKey: null, dropApparel: false, allowNeuralKey: false))
                         Window_ProducerRestrictions.NotifyStateChanged(target);
                 };
-                if (isSelf || canRemoteNeural)
+                if (isSelf)
                     doUnlock();
                 else if (JobDriver_KeyholderAdjustGear.QueueAction(actor, target, doUnlock))
+                    Messages.Message("BodyFluid.FluidAccessQueuedKeyholder".Translate(actor.LabelShort), target, MessageTypeDefOf.NeutralEvent, false);
+                else
+                    Messages.Message("BodyFluid.NanoUnreachable".Translate(), target, MessageTypeDefOf.RejectInput, false);
+            }));
+
+            string removeGearLabel = "BodyFluid.Lock.UnlockAndRemoveOption".Translate(ap.LabelCap);
+            lockOpts.Add(new FloatMenuOption(removeGearLabel + modeTag, () =>
+            {
+                Action doRemove = () =>
+                {
+                    if (capLc.UnlockAndReturnLock(actor, usedPhysicalKey: null, dropApparel: true, allowNeuralKey: false))
+                        Window_ProducerRestrictions.NotifyStateChanged(target);
+                };
+                if (isSelf)
+                    doRemove();
+                else if (JobDriver_KeyholderAdjustGear.QueueAction(actor, target, doRemove))
                     Messages.Message("BodyFluid.FluidAccessQueuedKeyholder".Translate(actor.LabelShort), target, MessageTypeDefOf.NeutralEvent, false);
                 else
                     Messages.Message("BodyFluid.NanoUnreachable".Translate(), target, MessageTypeDefOf.RejectInput, false);

@@ -188,7 +188,7 @@ public class WorkGiver_RefuelFluidFeedMachine : WorkGiver_Scanner
 }
 
 /// <summary>
-/// Auto-routes hungry colonists wearing a locked oral-blocking hood to a loaded feeding machine hose port.
+/// Auto-routes hungry colonists to a loaded feeding machine when their oral access permits feeding.
 /// </summary>
 public class WorkGiver_UseFluidFeedMachine : WorkGiver_Scanner
 {
@@ -202,7 +202,7 @@ public class WorkGiver_UseFluidFeedMachine : WorkGiver_Scanner
         if (BodyFluidDefOf.BodyFluid_FluidFeedMachine == null) return true;
         if (pawn?.needs?.food == null || pawn.Drafted) return true;
         if (pawn.needs.food.CurCategory < HungerCategory.Hungry) return true;
-        if (!Building_FluidFeedMachine.IsMouthBlockedByApparel(pawn)) return true;
+        if (!AccessPolicy.CanUsePort(pawn, pawn, UnifiedBodyPort.Head, out _)) return true;
         var lister = pawn.Map?.listerThings;
         return lister == null || lister.ThingsOfDef(BodyFluidDefOf.BodyFluid_FluidFeedMachine).Count == 0;
     }
@@ -212,9 +212,8 @@ public class WorkGiver_UseFluidFeedMachine : WorkGiver_Scanner
         if (t is not Building_FluidFeedMachine machine || !machine.Spawned || machine.Destroyed) return false;
         if (pawn?.needs?.food == null || pawn.Drafted) return false;
         if (pawn.needs.food.CurCategory < HungerCategory.Hungry) return false;
-        if (!Building_FluidFeedMachine.IsMouthBlockedByApparel(pawn)) return false;
         if (machine.IsForbidden(pawn)) return false;
-        if (!machine.HasUsableFluidFor(pawn, forced: false)) return false;
+        if (!machine.HasUsableFluidFor(pawn, forced: false, operatorPawn: pawn)) return false;
         if (!pawn.CanReserve(machine, 1, -1, null, forced)) return false;
         return pawn.CanReach(machine.InteractionCell, PathEndMode.OnCell, Danger.Some);
     }

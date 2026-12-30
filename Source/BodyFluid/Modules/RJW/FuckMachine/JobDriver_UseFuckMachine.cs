@@ -95,6 +95,9 @@ public class JobDriver_UseFuckMachine : JobDriver
 
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.OnCell);
 
+        foreach (Toil prep in BodyFluid.Lactation.AccessExecutor.PreparePortToils(pawn, pawn, FuckMachineTankInject.ResolveTankAccessPort(orifice), this))
+            yield return prep;
+
         Toil riding = ToilMaker.MakeToil("BodyFluid_UseFuckMachine");
         riding.initAction = () =>
         {

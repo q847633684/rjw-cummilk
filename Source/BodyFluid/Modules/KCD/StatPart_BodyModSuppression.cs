@@ -18,22 +18,37 @@ namespace BodyFluid.KCD;
     {
         public override void TransformValue(StatRequest req, ref float val)
         {
-            float offset = OffsetFor(req);
-            if (offset > 0f)
+            float baseOffset = BaseOffsetFor(req);
+            float heavyMetal = HeavyMetalOffsetFor(req);
+            float total = baseOffset + heavyMetal;
+            if (total > 0f)
             {
-                val -= offset;
+                val -= total;
             }
         }
 
         public override string ExplanationPart(StatRequest req)
         {
-            float offset = OffsetFor(req);
-            if (offset <= 0f)
+            float baseOffset = BaseOffsetFor(req);
+            float heavyMetal = HeavyMetalOffsetFor(req);
+            if (baseOffset <= 0f && heavyMetal <= 0f)
             {
                 return null;
             }
 
-            return "BodyFluid.KCD.BodyModSuppressionExplanation.Stat".Translate(offset.ToStringPercent());
+            if (baseOffset > 0f && heavyMetal > 0f)
+            {
+                return "BodyFluid.KCD.BodyModSuppressionExplanation.Stat".Translate(baseOffset.ToStringPercent())
+                    + "\n"
+                    + "BodyFluid.KCD.HeavyMetalSuppressionExplanation.Stat".Translate(heavyMetal.ToStringPercent());
+            }
+
+            if (heavyMetal > 0f)
+            {
+                return "BodyFluid.KCD.HeavyMetalSuppressionExplanation.Stat".Translate(heavyMetal.ToStringPercent());
+            }
+
+            return "BodyFluid.KCD.BodyModSuppressionExplanation.Stat".Translate(baseOffset.ToStringPercent());
         }
 
         /// <summary>
@@ -44,7 +59,7 @@ namespace BodyFluid.KCD;
         /// Already capped: the ceiling is a StatPart on KCD_BodyModSuppression itself, so every
         /// source of body modification shares one budget. See StatPart_BodyModSuppressionCap.
         /// </summary>
-        private static float OffsetFor(StatRequest req)
+        private static float BaseOffsetFor(StatRequest req)
         {
             if (!req.HasThing || !(req.Thing is Pawn pawn))
             {
@@ -52,5 +67,15 @@ namespace BodyFluid.KCD;
             }
 
             return pawn.GetStatValue(KCD_StatDefOf.KCD_BodyModSuppression);
+        }
+
+        private static float HeavyMetalOffsetFor(StatRequest req)
+        {
+            if (!req.HasThing || !(req.Thing is Pawn pawn))
+            {
+                return 0f;
+            }
+
+            return PiercingEffectRules.HeavyMetalSuppressionBonus(pawn);
         }
     }

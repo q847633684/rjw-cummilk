@@ -86,55 +86,102 @@ public class FloatMenuOptionProvider_LockableApparel : FloatMenuOptionProvider
         Map map = selPawn.Map;
         if (map?.mapPawns == null) yield break;
 
-        var candidates = new List<Apparel>();
-        CollectUnlockedWorn(selPawn, candidates);
-
-        var seenPawns = new HashSet<Pawn> { selPawn };
-        foreach (Pawn other in map.mapPawns.FreeColonists)
+        var seenPawns = new HashSet<Pawn>();
+        var targetPawns = new List<Pawn>();
+        void TryAddPawn(Pawn p)
         {
-            if (seenPawns.Add(other) && selPawn.CanReach(other, PathEndMode.Touch, Danger.Some))
-                CollectUnlockedWorn(other, candidates);
-        }
-        foreach (Pawn slave in map.mapPawns.SlavesOfColonySpawned)
-        {
-            if (seenPawns.Add(slave) && selPawn.CanReach(slave, PathEndMode.Touch, Danger.Some))
-                CollectUnlockedWorn(slave, candidates);
-        }
-        foreach (Pawn prisoner in map.mapPawns.PrisonersOfColony)
-        {
-            if (seenPawns.Add(prisoner) && selPawn.CanReach(prisoner, PathEndMode.Touch, Danger.Some))
-                CollectUnlockedWorn(prisoner, candidates);
+            if (p == null || p.Dead || !seenPawns.Add(p)) return;
+            if (p != selPawn && !selPawn.CanReach(p, PathEndMode.Touch, Danger.Some)) return;
+            targetPawns.Add(p);
         }
 
-        for (int i = 0; i < candidates.Count; i++)
+        TryAddPawn(selPawn);
+        foreach (Pawn other in map.mapPawns.FreeColonists) TryAddPawn(other);
+        foreach (Pawn slave in map.mapPawns.SlavesOfColonySpawned) TryAddPawn(slave);
+        foreach (Pawn prisoner in map.mapPawns.PrisonersOfColony) TryAddPawn(prisoner);
+
+        var pawnSubOpts = new List<FloatMenuOption>();
+        var wornBuf = new List<Apparel>(6);
+        for (int i = 0; i < targetPawns.Count; i++)
         {
-            Apparel ap = candidates[i];
-            Comp_LockableApparel lockComp = ap.TryGetComp<Comp_LockableApparel>();
-            if (lockComp == null || lockComp.IsLocked) continue;
-            string who = ap.Wearer == selPawn ? "self".Translate().ToString() : ap.Wearer.LabelShort;
-            yield return new FloatMenuOption("BodyFluid.Lock.InstallLockTargetOption".Translate(ap.LabelCap, who), () =>
+            Pawn tp = targetPawns[i];
+            wornBuf.Clear();
+            CollectUnlockedWorn(tp, wornBuf);
+            if (wornBuf.Count == 0) continue;
+
+            string who = tp == selPawn ? "self".Translate().ToString() : tp.LabelShort;
+            if (wornBuf.Count == 1)
             {
-                if (hololock.Destroyed || lockComp.IsLocked) return;
-                if (!selPawn.CanReach(hololock, PathEndMode.ClosestTouch, Danger.Some)) return;
-                Comp_LockableApparel.TryOrderInstallLockJob(selPawn, ap, hololock);
-            });
+                Apparel singleAp = wornBuf[0];
+                Comp_LockableApparel singleComp = singleAp.TryGetComp<Comp_LockableApparel>();
+                pawnSubOpts.Add(new FloatMenuOption(
+                    "BodyFluid.Lock.InstallLockTargetOption".Translate(singleAp.LabelCap, who),
+                    () =>
+                    {
+                        if (hololock.Destroyed || singleComp == null || singleComp.IsLocked) return;
+                        if (!selPawn.CanReach(hololock, PathEndMode.ClosestTouch, Danger.Some)) return;
+                        Comp_LockableApparel.TryOrderInstallLockJob(selPawn, singleAp, hololock);
+                    }));
+            }
+            else
+            {
+                var perPawnOpts = new List<FloatMenuOption>(wornBuf.Count);
+                for (int j = 0; j < wornBuf.Count; j++)
+                {
+                    Apparel ap = wornBuf[j];
+                    Comp_LockableApparel lockComp = ap.TryGetComp<Comp_LockableApparel>();
+                    if (lockComp == null || lockComp.IsLocked) continue;
+                    perPawnOpts.Add(new FloatMenuOption(
+                        "BodyFluid.Lock.InstallLockOption".Translate(ap.LabelCap),
+                        () =>
+                        {
+                            if (hololock.Destroyed || lockComp.IsLocked) return;
+                            if (!selPawn.CanReach(hololock, PathEndMode.ClosestTouch, Danger.Some)) return;
+                            Comp_LockableApparel.TryOrderInstallLockJob(selPawn, ap, hololock);
+                        }));
+                }
+                if (perPawnOpts.Count > 0)
+                {
+                    pawnSubOpts.Add(new FloatMenuOption(
+                        "BodyFluid.Lock.InstallLockPawnSubmenu".Translate(who, perPawnOpts.Count),
+                        () => Find.WindowStack?.Add(new FloatMenu(perPawnOpts))));
+                }
+            }
+        }
+
+        if (pawnSubOpts.Count == 1)
+            yield return pawnSubOpts[0];
+        else if (pawnSubOpts.Count > 1)
+        {
+            yield return new FloatMenuOption(
+                "BodyFluid.Lock.InstallLockOnPawnGroup".Translate(pawnSubOpts.Count),
+                () => Find.WindowStack?.Add(new FloatMenu(pawnSubOpts)));
         }
 
         var groundList = map.listerThings.ThingsInGroup(ThingRequestGroup.Apparel);
-        int shown = 0;
-        for (int i = 0; i < groundList.Count && shown < 8; i++)
+        var groundOpts = new List<FloatMenuOption>();
+        for (int i = 0; i < groundList.Count && groundOpts.Count < 8; i++)
         {
             if (groundList[i] is not Apparel ap || !ap.Spawned || ap.Wearer != null) continue;
             Comp_LockableApparel lockComp = ap.TryGetComp<Comp_LockableApparel>();
             if (lockComp == null || lockComp.IsLocked) continue;
             if (!selPawn.CanReach(ap, PathEndMode.ClosestTouch, Danger.Some)) continue;
             if (ap.Position.DistanceTo(hololock.Position) > 25f) continue;
-            shown++;
-            yield return new FloatMenuOption("BodyFluid.Lock.InstallLockOption".Translate(ap.LabelCap), () =>
+            Apparel capAp = ap;
+            Comp_LockableApparel capComp = lockComp;
+            groundOpts.Add(new FloatMenuOption("BodyFluid.Lock.InstallLockOption".Translate(capAp.LabelCap), () =>
             {
-                if (hololock.Destroyed || lockComp.IsLocked) return;
-                Comp_LockableApparel.TryOrderInstallLockJob(selPawn, ap, hololock);
-            });
+                if (hololock.Destroyed || capComp.IsLocked) return;
+                Comp_LockableApparel.TryOrderInstallLockJob(selPawn, capAp, hololock);
+            }));
+        }
+        if (groundOpts.Count == 1)
+            yield return groundOpts[0];
+        else if (groundOpts.Count > 1)
+        {
+            yield return new FloatMenuOption(
+                "BodyFluid.Lock.InstallLockOnGroundGroup".Translate(groundOpts.Count),
+                () => Find.WindowStack?.Add(new FloatMenu(groundOpts)));
         }
     }
 
@@ -147,8 +194,9 @@ public class FloatMenuOptionProvider_LockableApparel : FloatMenuOptionProvider
         // 访客/盟友保护：禁止对访客擅自加锁/解锁
         if (selPawn != targetPawn && AccessGate.IsVisitorOrAllyOperator(targetPawn)) yield break;
         bool armbound = BodyPortResolver.IsWearingArmbinder(selPawn);
-        bool mutualBlocked = BodyPortResolver.IsBlockedBySiblingMutualLock(selPawn, targetPawn, isEmergency: false);
 
+        // 人物已穿锁具的普通解锁/部位锁管理已统一收口到 FloatMenuOptionProvider_NanoControl 的「🔑 锁具管理 ▸」；
+        // 此处仅保留「双人神经解绑手术」与「携带 Hololock 加锁」，消除双入口重复。
         Thing carriedLock = Comp_LockableApparel.FindThingOfDefOnPawn(selPawn, RjwBondageHelper.HololockDef);
         var worn = targetPawn.apparel.WornApparel;
         for (int i = 0; i < worn.Count; i++)
@@ -159,48 +207,6 @@ public class FloatMenuOptionProvider_LockableApparel : FloatMenuOptionProvider
 
             if (lockComp.IsLocked)
             {
-                bool hasPhysical = RjwBondageHelper.HasMatchingPhysicalHolokey(selPawn, ap);
-                if (hasPhysical)
-                {
-                    if (armbound)
-                    {
-                        yield return new FloatMenuOption("BodyFluid.Lock.UnlockOption".Translate(ap.LabelCap) + " (" + "BodyFluid.FailArmbinderHands".Translate() + ")", null);
-                    }
-                    else if (mutualBlocked)
-                    {
-                        yield return new FloatMenuOption("BodyFluid.Lock.UnlockOption".Translate(ap.LabelCap) + " (" + "BodyFluid.SiblingBond.RejectUnlockOnlyYou".Translate() + ")", null);
-                    }
-                    else
-                    {
-                        Apparel capAp = ap;
-                        Comp_LockableApparel capComp = lockComp;
-                        yield return new FloatMenuOption("BodyFluid.Lock.UnlockOption".Translate(capAp.LabelCap), () =>
-                        {
-                            void DoUnlock()
-                            {
-                                if (!capComp.IsLocked) return;
-                                capComp.UnlockAndReturnLock(selPawn, usedPhysicalKey: null, dropApparel: false, allowNeuralKey: false);
-                            }
-                            if (selPawn == targetPawn) DoUnlock();
-                            else JobDriver_KeyholderAdjustGear.QueueAction(selPawn, targetPawn, DoUnlock);
-                        });
-                        yield return new FloatMenuOption("BodyFluid.Lock.UnlockAndRemoveOption".Translate(capAp.LabelCap), () =>
-                        {
-                            void DoRemove()
-                            {
-                                if (!capComp.IsLocked) return;
-                                capComp.UnlockAndReturnLock(selPawn, usedPhysicalKey: null, dropApparel: true, allowNeuralKey: false);
-                            }
-                            if (selPawn == targetPawn) DoRemove();
-                            else JobDriver_KeyholderAdjustGear.QueueAction(selPawn, targetPawn, DoRemove);
-                        });
-                    }
-                }
-                else if (NeuralKeyringUtility.HasKey(selPawn, lockComp.LockKey))
-                {
-                    yield return new FloatMenuOption("BodyFluid.Lock.BrainKeyNoDirectUnlock".Translate(ap.LabelCap), null);
-                }
-
                 Pawn keyHolder = NeuralKeyringUtility.FindLiveKeyHolderOnMap(targetPawn.MapHeld, lockComp.LockKey);
                 if (keyHolder != null
                     && BodyFluidDefOf.BodyFluid_CoopNeuralUnbind != null

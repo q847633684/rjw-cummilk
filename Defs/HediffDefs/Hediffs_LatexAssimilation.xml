@@ -776,7 +776,7 @@
 					</li>
 				</capMods>
 				<statOffsets>
-					<ToxicEnvironmentResistance>0.20</ToxicEnvironmentResistance>
+					<ToxicEnvironmentResistance>0.15</ToxicEnvironmentResistance>
 					<ComfyTemperatureMin>2</ComfyTemperatureMin>
 				</statOffsets>
 			</li>
@@ -794,7 +794,7 @@
 					</li>
 				</capMods>
 				<statOffsets>
-					<ToxicEnvironmentResistance>0.40</ToxicEnvironmentResistance>
+					<ToxicEnvironmentResistance>0.25</ToxicEnvironmentResistance>
 					<ComfyTemperatureMin>3</ComfyTemperatureMin>
 				</statOffsets>
 			</li>
@@ -813,7 +813,7 @@
 					</li>
 				</capMods>
 				<statOffsets>
-					<ToxicEnvironmentResistance>0.40</ToxicEnvironmentResistance>
+					<ToxicEnvironmentResistance>0.25</ToxicEnvironmentResistance>
 					<ComfyTemperatureMin>3</ComfyTemperatureMin>
 				</statOffsets>
 			</li>
@@ -873,7 +873,7 @@
 				</capMods>
 				<statOffsets>
 					<ImmunityGainSpeed>0.06</ImmunityGainSpeed>
-					<ToxicResistance>0.15</ToxicResistance>
+					<ToxicResistance>0.08</ToxicResistance>
 				</statOffsets>
 			</li>
 			<li>
@@ -889,7 +889,7 @@
 				</capMods>
 				<statOffsets>
 					<ImmunityGainSpeed>0.12</ImmunityGainSpeed>
-					<ToxicResistance>0.30</ToxicResistance>
+					<ToxicResistance>0.15</ToxicResistance>
 				</statOffsets>
 			</li>
 			<li>
@@ -906,7 +906,7 @@
 				</capMods>
 				<statOffsets>
 					<ImmunityGainSpeed>0.12</ImmunityGainSpeed>
-					<ToxicResistance>0.30</ToxicResistance>
+					<ToxicResistance>0.15</ToxicResistance>
 				</statOffsets>
 			</li>
 		</stages>
@@ -966,7 +966,7 @@
 					</li>
 				</capMods>
 				<statOffsets>
-					<ToxicResistance>0.18</ToxicResistance>
+					<ToxicResistance>0.10</ToxicResistance>
 				</statOffsets>
 			</li>
 			<li>
@@ -981,7 +981,7 @@
 					</li>
 				</capMods>
 				<statOffsets>
-					<ToxicResistance>0.35</ToxicResistance>
+					<ToxicResistance>0.20</ToxicResistance>
 				</statOffsets>
 			</li>
 			<li>
@@ -997,7 +997,7 @@
 					</li>
 				</capMods>
 				<statOffsets>
-					<ToxicResistance>0.35</ToxicResistance>
+					<ToxicResistance>0.20</ToxicResistance>
 				</statOffsets>
 			</li>
 		</stages>

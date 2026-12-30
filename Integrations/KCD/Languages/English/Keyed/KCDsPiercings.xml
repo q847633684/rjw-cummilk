@@ -39,4 +39,11 @@
   <BodyFluid.KCD.PiercingVchChainMeleePenalty>Hood chain snags in melee</BodyFluid.KCD.PiercingVchChainMeleePenalty>
   <BodyFluid.KCD.PiercingVchChainMeleePenalty.Stat>Hood chain snags in melee: {0}</BodyFluid.KCD.PiercingVchChainMeleePenalty.Stat>
 
+  <!-- Material resonance and partner imprint -->
+  <BodyFluid.KCD.HeavyMetalSuppressionExplanation.Stat>Heavy metal piercings (plasteel/uranium): -{0}</BodyFluid.KCD.HeavyMetalSuppressionExplanation.Stat>
+  <BodyFluid.KCD.GoldJadeSocialImpact.Stat>Gold/jade piercings: {0}</BodyFluid.KCD.GoldJadeSocialImpact.Stat>
+  <BodyFluid.KCD.GoldJadeBeauty.Stat>Gold/jade piercings: {0}</BodyFluid.KCD.GoldJadeBeauty.Stat>
+  <BodyFluid.KCD.CraftedByInspect>Forged by: {0}</BodyFluid.KCD.CraftedByInspect>
+  <BodyFluid.KCD.PartnerImprintTip>Partner's imprint: forged or fitted by {0}</BodyFluid.KCD.PartnerImprintTip>
+
 </LanguageData>

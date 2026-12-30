@@ -88,25 +88,31 @@ public static class CatheterFlowUtility
                 drainChambers.Add((FluidInfusionChamber.Anus, anus));
         }
 
-        float left = amount;
+        float leftMl = amount * Comp_SterileBag.CapacityMl;
+        float bagCapMl = bag != null ? bag.TotalCapacityMl : Comp_SterileBag.CapacityMl;
         float urethraFlowCoeff = ResolveUrethraFlowCoeff(pawn);
-        for (int c = 0; c < drainChambers.Count && left > 0.0001f; c++)
+        for (int c = 0; c < drainChambers.Count && leftMl > 0.01f; c++)
         {
             var (ch, chComp) = drainChambers[c];
-            while (left > 0.0001f && chComp.TotalAmount > 0f)
+            float chCapMl = Mathf.Max(1f, FluidInfusionUtility.GetChamberCapacityMl(pawn, ch));
+            while (leftMl > 0.01f && chComp.TotalAmount > 0f)
             {
                 float chSpeed = RJWSexPartExtensions.GetChamberFlowSpeedMult(pawn, ch);
                 if (ch == FluidInfusionChamber.Bladder)
                     chSpeed *= urethraFlowCoeff;
-                float took = chComp.TakeFluid(InfusedFluidKind.None, left * chSpeed, out var kind, out var src);
-                if (took <= 0f) break;
-                left -= took / chSpeed;
+                float wantChamber = (leftMl * chSpeed) / chCapMl;
+                float tookChamber = chComp.TakeFluid(InfusedFluidKind.None, wantChamber, out var kind, out var src);
+                if (tookChamber <= 0f) break;
+                float tookMl = tookChamber * chCapMl;
+                leftMl -= tookMl / Mathf.Max(0.01f, chSpeed);
                 if (bag != null)
                 {
-                    float stored = bag.Add(kind, took, src); // 保留液体原本的产主
-                    if (stored < took - 0.0001f)
+                    float bagWant = tookMl / bagCapMl;
+                    float storedBag = bag.Add(kind, bagWant, src); // 保留液体原本的产主，按 mL 守恒换算
+                    if (storedBag < bagWant - 0.0001f)
                     {
-                        chComp.AddFluid(kind, took - stored, src); // 失败回滚原腔室，避免旧档残留 Cum 被重路由
+                        float unstoredMl = (bagWant - storedBag) * bagCapMl;
+                        chComp.AddFluid(kind, unstoredMl / chCapMl, src); // 失败回滚原腔室，避免旧档残留 Cum 被重路由
                         return;
                     }
                 }
@@ -122,22 +128,24 @@ public static class CatheterFlowUtility
             }
         }
 
+        float left = leftMl / Comp_SterileBag.CapacityMl;
         if (left <= 0.0001f) return;
 
         // 原生尿：仅 DBH 且膀胱未空时才产尿；速度随原版肾脏过滤（BloodFiltration）缩放。
         if (!DubsBadHygieneCompat.HasDrainableUrine(pawn)) return;
         float filtScale = RjwOrificeMath.ComputeBloodFiltrationScale(
             pawn.health?.capacities?.GetLevel(PawnCapacityDefOf.BloodFiltration) ?? 1f);
-        float urine = left * filtScale * urethraFlowCoeff;
+        float urineMl = leftMl * filtScale * urethraFlowCoeff;
+        float urineBag = urineMl / bagCapMl;
         if (bag != null)
         {
-            float stored = bag.Add(InfusedFluidKind.Urine, urine, pawn);
+            float stored = bag.Add(InfusedFluidKind.Urine, urineBag, pawn);
             if (stored > 0f)
-                DubsBadHygieneCompat.TryRelieveBladder(pawn, stored);
+                DubsBadHygieneCompat.TryRelieveBladder(pawn, (stored * bagCapMl) / Comp_SterileBag.CapacityMl);
         }
         else
         {
-            DubsBadHygieneCompat.TryRelieveBladder(pawn, urine * 0.5f);
+            DubsBadHygieneCompat.TryRelieveBladder(pawn, (urineMl / Comp_SterileBag.CapacityMl) * 0.5f);
             try
             {
                 if (pawn.Map != null)
@@ -206,30 +214,41 @@ public static class CatheterFlowUtility
 
         if (targetChambers.Count == 0) return;
 
-        float perChamber = amount / targetChambers.Count;
+        float perChamberMl = (amount * Comp_SterileBag.CapacityMl) / targetChambers.Count;
+        float bagCapMl = bag.TotalCapacityMl;
         float urethraFlowCoeff = ResolveUrethraFlowCoeff(pawn);
         for (int t = 0; t < targetChambers.Count; t++)
         {
             if (bag.IsEmpty) break;
             var kindChamber = targetChambers[t];
-            float room = targetRooms[t];
+            float chCapMl = Mathf.Max(1f, FluidInfusionUtility.GetChamberCapacityMl(pawn, kindChamber));
+            float roomMl = targetRooms[t] * chCapMl;
             float chSpeed = RJWSexPartExtensions.GetChamberFlowSpeedMult(pawn, kindChamber);
             if (kindChamber == FluidInfusionChamber.Bladder)
                 chSpeed *= urethraFlowCoeff;
-            float want = Mathf.Min(perChamber * chSpeed, room);
-            if (want <= 0.0001f) continue;
+            float wantMl = Mathf.Min(perChamberMl * chSpeed, roomMl);
+            float wantBag = wantMl / bagCapMl;
+            if (wantBag <= 0.0001f) continue;
 
-            var batch = bag.TakeProportional(want);
+            var batch = bag.TakeProportional(wantBag);
             for (int i = 0; i < batch.Count; i++)
             {
-                var (kind, took, src) = batch[i];
-                if (took <= 0f) continue;
-                // 统一经 FluidInfusionUtility.AddFluid 分流（精液→Cumflation/Stuffing，其他→对应腔室）
-                float added = FluidInfusionUtility.AddFluid(pawn, kindChamber, kind, took, src);
-                if (added < took - 0.0001f)
-                    bag.Add(kind, took - added, src); // 精确退回未存入部分
-                if (kindChamber == FluidInfusionChamber.Bladder && kind == InfusedFluidKind.Urine && added > 0f)
-                    DubsBadHygieneCompat.TryAddBladderPressure(pawn, added);
+                var (kind, tookBag, src) = batch[i];
+                if (tookBag <= 0f) continue;
+                float tookMl = tookBag * bagCapMl;
+                float chamberWant = tookMl / chCapMl;
+                // 统一经 FluidInfusionUtility.AddFluid 分流（精液→Cumflation/Stuffing，其他→对应腔室），按绝对 mL 守恒
+                float addedChamber = FluidInfusionUtility.AddFluid(pawn, kindChamber, kind, chamberWant, src);
+                if (addedChamber < chamberWant - 0.0001f)
+                {
+                    float unaddedMl = (chamberWant - addedChamber) * chCapMl;
+                    bag.Add(kind, unaddedMl / bagCapMl, src); // 精确退回未存入部分
+                }
+                if (kindChamber == FluidInfusionChamber.Bladder && kind == InfusedFluidKind.Urine && addedChamber > 0f)
+                {
+                    float addedMl = addedChamber * chCapMl;
+                    DubsBadHygieneCompat.TryAddBladderPressure(pawn, addedMl / Comp_SterileBag.CapacityMl);
+                }
             }
         }
     }

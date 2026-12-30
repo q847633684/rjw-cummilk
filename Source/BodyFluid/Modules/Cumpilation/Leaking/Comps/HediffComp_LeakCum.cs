@@ -105,8 +105,13 @@ public class HediffComp_LeakCum : HediffComp
         }
         amountLeaked += CumflationUtility.FluidAmountRequiredToCumflatePawn(parent.pawn, fluid) * severityDelta * Props.leakMult * Settings.LeakMult;
         amountLeaked = ApparelFluidHelper.AbsorbGenitalLeakAmount(parent.pawn, amountLeaked);
-        if (amountLeaked <= 0f) return;
-        if (!GatheringUtility.TryGetFilthStep(fluid, out float fluidPerFilth)) return;
+        if (amountLeaked <= 0f || fluid?.filth == null) return;
+        // 保留 GatheringUtility.LookupFluidGatheringDef(fluid) 局部赋值 IL 锚点，
+        // 供 RJW Onahole Extension 的 DropCumFilth_Transpiler 注入床体集液（禁止内联到外部 helper）。
+        FluidGatheringDef fgDef = GatheringUtility.LookupFluidGatheringDef(fluid);
+        float fluidPerFilth = (fgDef != null && fgDef.fluidRequiredForOneUnit > 0f && fgDef.filthNecessaryForOneUnit > 0f)
+            ? (fgDef.fluidRequiredForOneUnit / fgDef.filthNecessaryForOneUnit)
+            : 2.5f;
         while (amountLeaked >= fluidPerFilth)
         {
             FilthMaker.TryMakeFilth(parent.pawn.PositionHeld, parent.pawn.MapHeld, fluid.filth);

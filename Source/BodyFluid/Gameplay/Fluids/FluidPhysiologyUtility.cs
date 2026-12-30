@@ -49,6 +49,14 @@ public static class FluidPhysiologyUtility
         float riskMult = InfectionRiskMultiplier(partProgress) * BodyFluid.RJW.RJWSexPartExtensions.GetChamberInfectionRiskMult(pawn, comp.Chamber);
         float painMoodMult = PainMoodMultiplier(partProgress);
 
+        // 4.6 腔室适应理疗增益：降低感染风险与胀满不适
+        HediffDef adaptDef = DefDatabase<HediffDef>.GetNamedSilentFail(Recipe_ChamberAdaptationTherapy.HediffDefName);
+        if (adaptDef != null && pawn.health.hediffSet.HasHediff(adaptDef))
+        {
+            riskMult *= 0.35f;
+            painMoodMult *= 0.35f;
+        }
+
         TryInfectionRolls(pawn, comp, dayFrac, riskMult);
         TickTraitMoods(pawn, comp, severity, partProgress, fully: false, painMoodMult);
         TryCleanlinessPenalty(pawn, comp, dayFrac, riskMult);

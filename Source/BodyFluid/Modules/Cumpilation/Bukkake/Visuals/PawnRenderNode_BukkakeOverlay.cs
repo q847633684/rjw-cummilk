@@ -28,7 +28,10 @@ public class PawnRenderNode_BukkakeOverlay : PawnRenderNode
     static GeneDef dragonHeadGeneDef;
 
     Graphic[] tierGraphics;
-    string cachedVariantKey;
+    (HediffDef def, string folder, int opacityPct) cachedVariantKey;
+    readonly float[] cachedLayerByFacing = { float.NaN, float.NaN, float.NaN, float.NaN };
+    int cachedLayerTreeHash = -1;
+    int cachedLayerTick = -1;
 
     public new PawnRenderNodeProperties_BukkakeOverlay Props => (PawnRenderNodeProperties_BukkakeOverlay)props;
 
@@ -120,11 +123,11 @@ public class PawnRenderNode_BukkakeOverlay : PawnRenderNode
     void EnsureTiers(Pawn pawn)
     {
         int opPct = Mathf.RoundToInt(Mathf.Clamp(global::Cumpilation.Settings.BukkakeOverlayOpacity, 0.1f, 1f) * 100f);
-        string key = (hediff?.def?.defName ?? "Cum") + "|" + ResolveFolderKey(pawn) + "|" + opPct;
-        if (tierGraphics != null && cachedVariantKey == key) return;
+        string folder = ResolveFolderKey(pawn);
+        var key = (hediff?.def, folder, opPct);
+        if (tierGraphics != null && cachedVariantKey.Equals(key)) return;
 
         cachedVariantKey = key;
-        string folder = ResolveFolderKey(pawn);
         Color tint = ColorFor(pawn);
         Shader shader = ShaderDatabase.Transparent;
         tierGraphics = new Graphic[3];
@@ -133,6 +136,38 @@ public class PawnRenderNode_BukkakeOverlay : PawnRenderNode
             tierGraphics[t - 1] = GraphicDatabase.Get<Graphic_Multi>(
                 "PW/Bukkake/" + folder + "/Splash_T" + t, shader, Vector2.one, tint);
         }
+    }
+
+    internal bool TryGetCachedLayer(Rot4 facing, int treeHash, int nowTick, out float layer)
+    {
+        int idx = facing.AsInt;
+        if ((uint)idx < 4u && cachedLayerTreeHash == treeHash && cachedLayerTick >= 0 && nowTick - cachedLayerTick < 60)
+        {
+            float cached = cachedLayerByFacing[idx];
+            if (!float.IsNaN(cached))
+            {
+                layer = cached;
+                return true;
+            }
+        }
+        layer = 0f;
+        return false;
+    }
+
+    internal void StoreCachedLayer(Rot4 facing, int treeHash, int nowTick, float layer)
+    {
+        if (cachedLayerTreeHash != treeHash || cachedLayerTick < 0 || nowTick - cachedLayerTick >= 60)
+        {
+            cachedLayerByFacing[0] = float.NaN;
+            cachedLayerByFacing[1] = float.NaN;
+            cachedLayerByFacing[2] = float.NaN;
+            cachedLayerByFacing[3] = float.NaN;
+            cachedLayerTreeHash = treeHash;
+            cachedLayerTick = nowTick;
+        }
+        int idx = facing.AsInt;
+        if ((uint)idx < 4u)
+            cachedLayerByFacing[idx] = layer;
     }
 
     public override Graphic GraphicFor(Pawn pawn)
@@ -158,6 +193,11 @@ public class PawnRenderNodeWorker_BukkakeOverlay : PawnRenderNodeWorker
             return baseLayer;
 
         PawnRenderNode bodyNode = node.parent;
+        int nowTick = Find.TickManager?.TicksGame ?? 0;
+        int treeHash = ComputeLayerCacheHash(bodyNode, node.tree?.rootNode, parms.pawn);
+        if (overlay.TryGetCachedLayer(parms.facing, treeHash, nowTick, out float cachedLayer))
+            return cachedLayer;
+
         float maxBreastLayer = float.NegativeInfinity;
         PawnRenderNode apparelRoot = null;
 
@@ -218,7 +258,20 @@ public class PawnRenderNodeWorker_BukkakeOverlay : PawnRenderNodeWorker
             }
         }
 
+        overlay.StoreCachedLayer(parms.facing, treeHash, nowTick, target);
         return target;
+    }
+
+    static int ComputeLayerCacheHash(PawnRenderNode bodyNode, PawnRenderNode rootNode, Pawn pawn)
+    {
+        unchecked
+        {
+            int h = 17;
+            h = h * 31 + (bodyNode?.children?.Length ?? 0);
+            h = h * 31 + (rootNode?.children?.Length ?? 0);
+            h = h * 31 + (pawn?.apparel?.WornApparelCount ?? 0);
+            return h;
+        }
     }
 
     static PawnRenderNode FindChildByTag(PawnRenderNode root, PawnRenderNodeTagDef tag)

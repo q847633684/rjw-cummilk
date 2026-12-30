@@ -501,7 +501,10 @@ public static class LactationSocialHelper
         // 停药大池期 + 偏满：引导护理疏通
         bool withdrawalEngorged = milk.InPostDrugWithdrawalWindow
             && milk.Fullness >= milk.maxFullness * 0.55f;
-        return inflamed || mildMastitis || withdrawalEngorged;
+        bool weirdPressure = ModsConfig.AnomalyActive
+            && BodyFluidDefOf.BodyFluid_WeirdMilkPressure != null
+            && subject.health?.hediffSet?.HasHediff(BodyFluidDefOf.BodyFluid_WeirdMilkPressure) == true;
+        return inflamed || mildMastitis || withdrawalEngorged || weirdPressure;
     }
 
     public static bool CanSelfBreastCare(Pawn pawn)
@@ -565,6 +568,8 @@ public static class LactationSocialHelper
             milk?.PruneMastitisInflamedSides();
         }
         ApplySoftLetdownOnKeys(subject, careKeys, hitInflamed ? 0.35f : 0.25f);
+        if (ModsConfig.AnomalyActive)
+            AnomalyLactationHelper.TryDrainWeirdMilkPressure(subject, caregiver);
         TryGain(subject, BodyFluidDefOf.BodyFluid_BreastCareRelief);
         if (hitInflamed || hitFull)
             Messages.Message("BodyFluid.BreastCareSideRelief".Translate(subject.LabelShort), subject, MessageTypeDefOf.PositiveEvent, historical: false);

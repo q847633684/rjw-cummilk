@@ -34,8 +34,8 @@ public class DefModExtension_FluidFeedMachine : DefModExtension
 /// <summary>
 /// Universal automated fluid feeding station accepting XML-configured nutritional fluids
 /// (animal milk, human milk, cum, girl cum — never BodyFluid_LivingLatex).
-/// Preserves producer stamps in a nutrition pool and feeds directly through a hose port,
-/// bypassing locked/gagged hoods without unlocking or removing them.
+/// Preserves producer stamps in a nutrition pool and follows unified Head port access rules
+/// (AccessPolicy / AccessExecutor: unlocked hoods auto-open, locked headgear requires a keyholder).
 /// </summary>
 [StaticConstructorOnStartup]
 public class Building_FluidFeedMachine : Building, IProducerFluidTank
@@ -80,6 +80,11 @@ public class Building_FluidFeedMachine : Building, IProducerFluidTank
     public bool AllowAutoRefuel { get => allowAutoRefuel; set => allowAutoRefuel = value; }
     public bool allowVoluntaryUse = true;
     public bool allowPrisonerFeed = true;
+    /// <summary>4.8 动物奶管网自动补液开关（仅当外部 PipeSystem 存在且贴管时展示，绝不接收人奶/精液）。</summary>
+    public bool autoPipeRefillAnimalMilk;
+
+    /// <summary>4.8 跨模块外部奶管可用性检查委托（由 BodyFluid.PipeSystem 注入）。</summary>
+    public static Func<Building_FluidFeedMachine, bool> ExternalPipeAvailableCheck;
 
     [Unsaved] int lastFeedVisualTick = -9999;
 
@@ -105,6 +110,57 @@ public class Building_FluidFeedMachine : Building, IProducerFluidTank
         ProducerFluidTankUi.ExposeAutoRefuel(ref allowAutoRefuel);
         Scribe_Values.Look(ref allowVoluntaryUse, "allowVoluntaryUse", true);
         Scribe_Values.Look(ref allowPrisonerFeed, "allowPrisonerFeed", true);
+        Scribe_Values.Look(ref autoPipeRefillAnimalMilk, "autoPipeRefillAnimalMilk", false);
+    }
+
+    static bool IsAllowedExternalAnimalMilkDef(ThingDef milkDef)
+    {
+        if (milkDef == null) return false;
+        if (BodyFluidDefOf.BodyFluid_HumanMilk != null && milkDef == BodyFluidDefOf.BodyFluid_HumanMilk) return false;
+        if (BodyFluidDefOf.BodyFluid_LivingLatex != null && milkDef == BodyFluidDefOf.BodyFluid_LivingLatex) return false;
+        if (BodyFluidDefOf.BodyFluid_AlienMilk != null && milkDef == BodyFluidDefOf.BodyFluid_AlienMilk) return false;
+        string dn = milkDef.defName ?? "";
+        if (dn.IndexOf("HumanMilk", StringComparison.OrdinalIgnoreCase) >= 0
+            || dn.IndexOf("Cum", StringComparison.OrdinalIgnoreCase) >= 0
+            || dn.IndexOf("Semen", StringComparison.OrdinalIgnoreCase) >= 0
+            || dn.IndexOf("Latex", StringComparison.OrdinalIgnoreCase) >= 0)
+            return false;
+        return dn == "Milk";
+    }
+
+    /// <summary>4.8 外部管道补液校验：严格拒绝任何人奶与精液，仅允许动物奶（原版 Milk）在兼容当前储液池时补入。</summary>
+    public bool CanAcceptExternalAnimalMilk(ThingDef milkDef)
+    {
+        if (!Spawned || Destroyed || !IsPowered) return false;
+        if (!IsAllowedExternalAnimalMilkDef(milkDef)) return false;
+        FluidFeedEntry entry = GetEntryFor(milkDef);
+        if (entry == null || !entry.isMilk || entry.isCum || entry.isGirlCum) return false;
+        float unitNut = UnitNutrition(milkDef, entry);
+        if (NutritionRemaining < unitNut * 0.5f) return false;
+        if (storedNutrition > 0.001f && currentFluidDef != null)
+            return currentFluidDef == milkDef && currentProducer == null;
+        return true;
+    }
+
+    /// <summary>4.8 外部管道向喂食机补入动物奶（amount 为动物奶份数），返回实际消耗份数。</summary>
+    public float TryAcceptExternalAnimalMilk(ThingDef milkDef, float amount)
+    {
+        if (amount <= 0f || !CanAcceptExternalAnimalMilk(milkDef)) return 0f;
+        FluidFeedEntry entry = GetEntryFor(milkDef);
+        float unitNut = UnitNutrition(milkDef, entry);
+        if (unitNut <= 0.0001f) return 0f;
+        float maxUnits = NutritionRemaining / unitNut;
+        float take = Mathf.Min(amount, maxUnits);
+        if (take <= 0.0001f) return 0f;
+
+        if (storedNutrition <= 0.001f)
+        {
+            currentFluidDef = milkDef;
+            currentProducer = null;
+            currentProducerKind = null;
+        }
+        storedNutrition = Mathf.Min(maxNutrition, storedNutrition + take * unitNut);
+        return take;
     }
 
     public FluidFeedEntry GetEntryFor(ThingDef thingDef)
@@ -192,12 +248,14 @@ public class Building_FluidFeedMachine : Building, IProducerFluidTank
         return take;
     }
 
-    public bool HasUsableFluidFor(Pawn eater, bool forced)
+    public bool HasUsableFluidFor(Pawn eater, bool forced, Pawn operatorPawn = null)
     {
         if (eater?.needs?.food == null || !IsPowered) return false;
         if (storedNutrition <= 0.001f || currentFluidDef == null) return false;
-        // 12.10 移除软管穿透豁免：必须确认嘴部未封口/未锁嘴才能接入喂食机
-        if (BodyFluid.Lactation.BodyPortResolver.IsMouthBlocked(eater, out _)) return false;
+        // 统一走三模块权限校验嘴部（未锁纳米衣自动开嘴；持钥强喂允许临时开嘴；锁死无钥拦截）
+        Pawn actor = operatorPawn ?? eater;
+        if (!BodyFluid.Lactation.AccessPolicy.CanUsePort(actor, eater, BodyFluid.Data.UnifiedBodyPort.Head, out _, bypassWillingness: forced))
+            return false;
         if (!forced)
         {
             if (!allowVoluntaryUse) return false;
@@ -212,9 +270,9 @@ public class Building_FluidFeedMachine : Building, IProducerFluidTank
         return true;
     }
 
-    public float FeedPulse(Pawn eater, bool forced, float nutritionWant, ref bool recordedIncrement)
+    public float FeedPulse(Pawn eater, bool forced, float nutritionWant, ref bool recordedIncrement, Pawn operatorPawn = null)
     {
-        if (!HasUsableFluidFor(eater, forced)) return 0f;
+        if (!HasUsableFluidFor(eater, forced, operatorPawn)) return 0f;
         Need_Food food = eater.needs.food;
         float gap = food.MaxLevel - food.CurLevel;
         if (gap <= 0.0001f) return 0f;
@@ -407,6 +465,18 @@ public class Building_FluidFeedMachine : Building, IProducerFluidTank
             toggleAction = () => allowPrisonerFeed = !allowPrisonerFeed,
         };
 
+        if (ExternalPipeAvailableCheck != null && ExternalPipeAvailableCheck(this))
+        {
+            yield return new Command_Toggle
+            {
+                defaultLabel = "BodyFluid.FluidFeedMachine.AutoPipeAnimalMilk".Translate(),
+                defaultDesc = "BodyFluid.FluidFeedMachine.AutoPipeAnimalMilkDesc".Translate(),
+                icon = TexCommand.ForbidOff,
+                isActive = () => autoPipeRefillAnimalMilk,
+                toggleAction = () => autoPipeRefillAnimalMilk = !autoPipeRefillAnimalMilk,
+            };
+        }
+
         if (storedNutrition > 0.001f && currentFluidDef != null)
         {
             yield return new Command_Action
@@ -422,7 +492,7 @@ public class Building_FluidFeedMachine : Building, IProducerFluidTank
     static Texture2D _cachedDrainReclaimIcon;
     static Texture2D DrainReclaimIcon => _cachedDrainReclaimIcon ??= ContentFinder<Texture2D>.Get("UI/Commands/PodEject", false) ?? TexCommand.RemoveRoutePlannerWaypoint;
 
-    public static Building_FluidFeedMachine FindBestMachineForPawn(Pawn pawn, bool forced)
+    public static Building_FluidFeedMachine FindBestMachineForPawn(Pawn pawn, bool forced, Pawn operatorPawn = null)
     {
         Map map = pawn?.MapHeld;
         if (map?.listerBuildings == null || BodyFluidDefOf.BodyFluid_FluidFeedMachine == null) return null;
@@ -431,7 +501,7 @@ public class Building_FluidFeedMachine : Building, IProducerFluidTank
         foreach (Building b in map.listerBuildings.AllBuildingsColonistOfDef(BodyFluidDefOf.BodyFluid_FluidFeedMachine))
         {
             if (b is not Building_FluidFeedMachine machine || machine.Destroyed || !machine.Spawned) continue;
-            if (!machine.HasUsableFluidFor(pawn, forced)) continue;
+            if (!machine.HasUsableFluidFor(pawn, forced, operatorPawn)) continue;
             if (map.reservationManager.IsReserved(machine)) continue;
             if (!pawn.CanReach(machine.InteractionCell, Verse.AI.PathEndMode.OnCell, Danger.Some)) continue;
             float d = machine.Position.DistanceToSquared(pawn.PositionHeld);

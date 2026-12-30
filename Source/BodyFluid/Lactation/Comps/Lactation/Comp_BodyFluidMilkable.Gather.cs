@@ -771,7 +771,12 @@ public partial class Comp_BodyFluidMilkable : CompMilkable
         }
         // 工单挤奶：刷心情计时 + 残量窗（按实际扣到的侧写入）
         if (drained > 0f)
+        {
             MarkGatheredNow(fromWorkGather: true, drainedKeys: GatheredDrainedKeysScratch);
+            // 4.3 Anomaly：主动挤奶排空「诡秘乳压」，析出少量活铁并推进暗黑研究
+            if (ModsConfig.AnomalyActive && pawn != null)
+                AnomalyLactationHelper.TryDrainWeirdMilkPressure(pawn, doer);
+        }
         // 规格：挤奶时仅缓解本次实际扣到的侧对应的乳腺炎（修复“隔山打牛”）
         if (parent is Pawn pawnForMastitis && BodyFluidDefOf.BodyFluid_Mastitis != null
             && pawnForMastitis.health?.hediffSet != null

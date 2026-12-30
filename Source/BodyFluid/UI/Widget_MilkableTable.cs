@@ -37,6 +37,36 @@ public class Widget_MilkableTable
     string cachedFilterKey;
     readonly Dictionary<string, string> milkAmountBuffers = new();
 
+    static LoadedLanguage cachedLabelLang;
+    static string[] cachedFilterLabels;
+    static string cachedNameHint;
+    static string cachedFilterEmpty;
+    static string cachedColCreature;
+    static string cachedColCanMilk;
+    static string cachedColProduct;
+    static string cachedColYield;
+
+    static void EnsureLabelCache()
+    {
+        LoadedLanguage lang = LanguageDatabase.activeLanguage;
+        if (cachedLabelLang == lang && cachedFilterLabels != null) return;
+        cachedLabelLang = lang;
+        cachedFilterLabels = new[]
+        {
+            "BodyFluid.FilterAll".Translate().ToString(),
+            "BodyFluid.FilterHumanlike".Translate().ToString(),
+            "BodyFluid.FilterAnimal".Translate().ToString(),
+            "BodyFluid.FilterMechanoid".Translate().ToString(),
+            "BodyFluid.FilterMilkableOnly".Translate().ToString()
+        };
+        cachedNameHint = "BodyFluid.FilterNameHint".Translate();
+        cachedFilterEmpty = "BodyFluid.FilterEmpty".Translate();
+        cachedColCreature = "BodyFluid.ColCreature".Translate();
+        cachedColCanMilk = "BodyFluid.ColCanMilk".Translate();
+        cachedColProduct = "BodyFluid.ColProduct".Translate();
+        cachedColYield = "BodyFluid.ColYield".Translate();
+    }
+
     public Widget_MilkableTable(Dictionary<string, RaceMilkType> namesToProducts)
     {
         this.namesToProducts = namesToProducts;
@@ -53,12 +83,16 @@ public class Widget_MilkableTable
 
     public void Draw(Rect inRect)
     {
+        EnsureLabelCache();
         float y = inRect.y;
-        // 批量操作
+        // 批量操作（仅作用于当前筛选结果 + 二次确认）
         WidgetRow widgetRow = new(inRect.x, y, UIDirection.RightThenDown, inRect.width);
-        if (widgetRow.ButtonText(Lang.Join(Lang.Allow, Lang.All), null, true, true, true, null)) { AllowMilkAll(); InvalidateFilterCache(); }
-        if (widgetRow.ButtonText(Lang.ResetAll, null, true, true, true, null)) { RestoreVanilla(); InvalidateFilterCache(); }
-        if (widgetRow.ButtonText(Lang.Join(Lang.Forbid, Lang.All), null, true, true, true, null)) { ForbidMilkAll(); InvalidateFilterCache(); }
+        if (widgetRow.ButtonText(Lang.Join(Lang.Allow, Lang.All), "BodyFluid.MilkTableBatchScopeTip".Translate(), true, true, true, null))
+            ConfirmBatchAction("BodyFluid.MilkTableConfirmAllowFiltered", AllowMilkFiltered);
+        if (widgetRow.ButtonText(Lang.ResetAll, "BodyFluid.MilkTableBatchScopeTip".Translate(), true, true, true, null))
+            ConfirmBatchAction("BodyFluid.MilkTableConfirmResetFiltered", RestoreVanillaFiltered);
+        if (widgetRow.ButtonText(Lang.Join(Lang.Forbid, Lang.All), "BodyFluid.MilkTableBatchScopeTip".Translate(), true, true, true, null))
+            ConfirmBatchAction("BodyFluid.MilkTableConfirmForbidFiltered", ForbidMilkFiltered);
         y += UNIT_SIZE + 2f;
 
         // 类型芯片 + 名字搜索
@@ -71,14 +105,7 @@ public class Widget_MilkableTable
 
     float DrawFilterBar(Rect rect)
     {
-        string[] labels =
-        {
-            "BodyFluid.FilterAll".Translate(),
-            "BodyFluid.FilterHumanlike".Translate(),
-            "BodyFluid.FilterAnimal".Translate(),
-            "BodyFluid.FilterMechanoid".Translate(),
-            "BodyFluid.FilterMilkableOnly".Translate()
-        };
+        string[] labels = cachedFilterLabels;
         float chipH = SettingsUi.ChipsHeight(labels, rect.width * 0.62f);
         Rect chipRect = new(rect.x, rect.y, rect.width * 0.62f, Mathf.Max(chipH, UNIT_SIZE));
         int sel = (int)raceFilter;
@@ -92,7 +119,7 @@ public class Widget_MilkableTable
         {
             GUI.color = Color.gray;
             Text.Anchor = TextAnchor.MiddleLeft;
-            Widgets.Label(searchRect.ContractedBy(4f, 0f), "BodyFluid.FilterNameHint".Translate());
+            Widgets.Label(searchRect.ContractedBy(4f, 0f), cachedNameHint);
             Text.Anchor = TextAnchor.UpperLeft;
             GUI.color = Color.white;
         }
@@ -132,7 +159,7 @@ public class Widget_MilkableTable
             {
                 Text.Anchor = TextAnchor.MiddleCenter;
                 GUI.color = Color.gray;
-                Widgets.Label(new Rect(0f, 0f, viewW, UNIT_SIZE * 2f), "BodyFluid.FilterEmpty".Translate());
+                Widgets.Label(new Rect(0f, 0f, viewW, UNIT_SIZE * 2f), cachedFilterEmpty);
                 GUI.color = Color.white;
                 Text.Anchor = TextAnchor.UpperLeft;
             }
@@ -216,12 +243,12 @@ public class Widget_MilkableTable
     {
         Text.Font = GameFont.Tiny;
         GUI.color = Color.gray;
-        Widgets.Label(Cell(row, 0f, WIcon + WName), "BodyFluid.ColCreature".Translate());
+        Widgets.Label(Cell(row, 0f, WIcon + WName), cachedColCreature);
         Text.Anchor = TextAnchor.MiddleCenter;
-        Widgets.Label(Cell(row, WIcon + WName, WCheck), "BodyFluid.ColCanMilk".Translate());
+        Widgets.Label(Cell(row, WIcon + WName, WCheck), cachedColCanMilk);
         Text.Anchor = TextAnchor.MiddleLeft;
-        Widgets.Label(Cell(row, WIcon + WName + WCheck, WProduct), "BodyFluid.ColProduct".Translate());
-        Widgets.Label(Cell(row, WIcon + WName + WCheck + WProduct, WAmount), "BodyFluid.ColYield".Translate());
+        Widgets.Label(Cell(row, WIcon + WName + WCheck, WProduct), cachedColProduct);
+        Widgets.Label(Cell(row, WIcon + WName + WCheck + WProduct, WAmount), cachedColYield);
         Text.Font = GameFont.Small;
         GUI.color = Color.white;
         Text.Anchor = TextAnchor.UpperLeft;
@@ -286,51 +313,70 @@ public class Widget_MilkableTable
         Widgets.DefIcon(new Rect(buttonRect.x + 2f, buttonRect.y + 2f, buttonRect.height - 4f, buttonRect.height - 4f), milkProductDef);
     }
 
-    void RestoreVanilla()
+    List<ThingDef> GetCurrentFilteredTargets()
     {
-        foreach (string defName in namesToProducts.Keys.ToList())
-        {
-            if (DefDatabase<ThingDef>.GetNamedSilentFail(defName) is ThingDef def)
-                namesToProducts[defName] = BodyFluidSettings.GetDefaultMilkProduct(def);
-            else
-                namesToProducts.Remove(defName);
-        }
+        IEnumerable<ThingDef> pawnDefs = BodyFluidSettings.pawnDefs;
+        if (pawnDefs == null) return new List<ThingDef>();
+        string key = raceFilter + "|" + (nameFilter ?? "");
+        if (cachedFilteredRows != null && cachedFilterKey == key)
+            return new List<ThingDef>(cachedFilteredRows);
+        return FilterDefs(pawnDefs).ToList();
     }
 
-    void EnsureAllPawnDefsInitialized()
+    void ConfirmBatchAction(string confirmKey, Action<List<ThingDef>> action)
     {
-        if (BodyFluidSettings.pawnDefs == null) return;
-        foreach (ThingDef pawnDef in BodyFluidSettings.pawnDefs)
-        {
-            if (pawnDef?.defName == null) continue;
-            if (!namesToProducts.ContainsKey(pawnDef.defName))
-                namesToProducts[pawnDef.defName] = BodyFluidSettings.GetDefaultMilkProduct(pawnDef);
-        }
-    }
-
-    void AllowMilkAll()
-    {
-        EnsureAllPawnDefsInitialized();
-        foreach (string defName in namesToProducts.Keys.ToList())
-        {
-            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
-            if (def == null)
+        List<ThingDef> targets = GetCurrentFilteredTargets();
+        if (targets.Count == 0) return;
+        string filterLabel = cachedFilterLabels != null && (int)raceFilter < cachedFilterLabels.Length
+            ? cachedFilterLabels[(int)raceFilter]
+            : raceFilter.ToString();
+        Find.WindowStack?.Add(Dialog_MessageBox.CreateConfirmation(
+            confirmKey.Translate(filterLabel, targets.Count),
+            () =>
             {
-                namesToProducts.Remove(defName);
-                continue;
-            }
-            if (!namesToProducts[defName].isMilkable)
+                action(targets);
+                InvalidateFilterCache();
+            },
+            destructive: false));
+    }
+
+    void RestoreVanillaFiltered(List<ThingDef> targets)
+    {
+        for (int i = 0; i < targets.Count; i++)
+        {
+            ThingDef def = targets[i];
+            if (def?.defName == null) continue;
+            namesToProducts[def.defName] = BodyFluidSettings.GetDefaultMilkProduct(def);
+        }
+    }
+
+    void AllowMilkFiltered(List<ThingDef> targets)
+    {
+        for (int i = 0; i < targets.Count; i++)
+        {
+            ThingDef def = targets[i];
+            if (def?.defName == null) continue;
+            if (!namesToProducts.TryGetValue(def.defName, out RaceMilkType cur) || !cur.isMilkable)
             {
-                namesToProducts[defName] = BodyFluidSettings.GetDefaultMilkProduct(def);
-                namesToProducts[defName].isMilkable = true;
+                RaceMilkType updated = BodyFluidSettings.GetDefaultMilkProduct(def);
+                updated.isMilkable = true;
+                namesToProducts[def.defName] = updated;
             }
         }
     }
 
-    void ForbidMilkAll()
+    void ForbidMilkFiltered(List<ThingDef> targets)
     {
-        EnsureAllPawnDefsInitialized();
-        foreach (string defName in namesToProducts.Keys.ToList())
-            namesToProducts[defName].isMilkable = false;
+        for (int i = 0; i < targets.Count; i++)
+        {
+            ThingDef def = targets[i];
+            if (def?.defName == null) continue;
+            if (!namesToProducts.TryGetValue(def.defName, out RaceMilkType cur))
+            {
+                cur = BodyFluidSettings.GetDefaultMilkProduct(def);
+                namesToProducts[def.defName] = cur;
+            }
+            cur.isMilkable = false;
+        }
     }
 }

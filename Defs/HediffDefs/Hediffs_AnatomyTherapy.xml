@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 4.6 腺体轻度郁结：长期锁贞操/强榨缓慢累积；伴侣温和互动/乳胶温泉浸泡/医生理疗可清除并转为舒缓增益 -->
+	<HediffDef>
+		<defName>BodyFluid_GlandCongestion</defName>
+		<label>gland congestion</label>
+		<description>Mild pressure and tenderness in reproductive glands caused by prolonged chastity restraint or forced pumping. Gentle partner intimacy, soaking in a latex pool, or medical therapy clears congestion and grants soothing relief.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>true</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<initialSeverity>0.15</initialSeverity>
+		<minSeverity>0.15</minSeverity>
+		<maxSeverity>1.0</maxSeverity>
+		<defaultLabelColor>(0.92, 0.72, 0.56)</defaultLabelColor>
+		<stages>
+			<li>
+				<label>mild</label>
+				<minSeverity>0.15</minSeverity>
+				<painOffset>0.02</painOffset>
+				<statOffsets>
+					<WorkSpeedGlobal>-0.03</WorkSpeedGlobal>
+				</statOffsets>
+			</li>
+			<li>
+				<label>moderate</label>
+				<minSeverity>0.60</minSeverity>
+				<painOffset>0.05</painOffset>
+				<restFallFactorOffset>0.08</restFallFactorOffset>
+				<statOffsets>
+					<WorkSpeedGlobal>-0.06</WorkSpeedGlobal>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- 4.6 腺体舒缓增益：清除郁结后的温润舒缓状态（18 小时） -->
+	<HediffDef>
+		<defName>BodyFluid_GlandSoothingRelief</defName>
+		<label>gland soothing relief</label>
+		<description>Relieved reproductive gland pressure leaves the body warm, relaxed, and resilient.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<defaultLabelColor>(0.76, 0.94, 0.84)</defaultLabelColor>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>45000</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<painOffset>-0.03</painOffset>
+				<restFallFactorOffset>-0.08</restFallFactorOffset>
+				<statOffsets>
+					<WorkSpeedGlobal>0.05</WorkSpeedGlobal>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- 4.6 高活力采精预处理增益（24 小时）：显著抬升采精/冻精样本活力 -->
+	<HediffDef>
+		<defName>BodyFluid_HighVitalitySemenPrep</defName>
+		<label>high-vitality semen prep</label>
+		<description>Clinical reproductive conditioning optimizing semen motility and cold-chain vitality for collection and cryogenic banking.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<defaultLabelColor>(0.82, 0.90, 1.00)</defaultLabelColor>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>60000</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statOffsets>
+					<Fertility>0.20</Fertility>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- 4.6 腔室适应理疗增益（24 小时）：大幅降低腔室灌注感染风险与胀满不适 -->
+	<HediffDef>
+		<defName>BodyFluid_ChamberAdaptationBuff</defName>
+		<label>chamber adaptation therapy</label>
+		<description>Medical soothing and mucosal conditioning that markedly reduces internal chamber irritation, fullness discomfort, and infection risk.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<defaultLabelColor>(0.84, 0.96, 0.90)</defaultLabelColor>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>60000</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<painOffset>-0.03</painOffset>
+				<statOffsets>
+					<ImmunityGainSpeed>0.10</ImmunityGainSpeed>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+</Defs>

@@ -82,11 +82,42 @@ public static class FluidProducerUtility
     const int FreshGraceTicks = 250;
 
     static HashSet<ThingDef> deletableFluidItemDefs;
+    static HashSet<ThingDef> cryoExemptDefs;
+    static ThingDef bedsideStationDef;
+    static bool bedsideStationDefResolved;
+
+    static HashSet<ThingDef> CryoExemptDefs()
+    {
+        if (cryoExemptDefs != null) return cryoExemptDefs;
+        var set = new HashSet<ThingDef>();
+        void AddNamed(string n)
+        {
+            ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(n);
+            if (d != null) set.Add(d);
+        }
+        AddNamed("BodyFluid_FrozenBreastMilk");
+        AddNamed("BodyFluid_FrozenSemenStraw");
+        cryoExemptDefs = set;
+        return set;
+    }
+
+    static ThingDef BedsideStationDef
+    {
+        get
+        {
+            if (!bedsideStationDefResolved)
+            {
+                bedsideStationDefResolved = true;
+                bedsideStationDef = DefDatabase<ThingDef>.GetNamedSilentFail(PortablePumpBedDrainHelper.BedsideStationDefName);
+            }
+            return bedsideStationDef;
+        }
+    }
 
     /// <summary>
-    /// 产主缺失/无效时允许销毁的体液物品。只列体液本身及其直接封装；
-    /// 服装（活体乳胶衣、纳米衣、赛博衣、头盔、RDF_PetSuit）、全息钥匙、料理（酸奶/奶酪/混合料理可合法无单一产主）、
-    /// 原版 Milk 及动物奶制品（动物挤奶时刻意不盖产主）一律不在此列。
+    /// 产主缺失/无效时允许销毁的体液物品。只列非商业/非冷冻体液及其直接注射封装；
+    /// 豁免交易品/商业人奶（BodyFluid_HumanMilk 无产主即商队/事件商业来源）、冻存母乳（BodyFluid_FrozenBreastMilk）、
+    /// 冻精管（BodyFluid_FrozenSemenStraw）、服装、全息钥匙、料理与动物奶制品。
     /// </summary>
     static HashSet<ThingDef> DeletableFluidItemDefs()
     {
@@ -94,12 +125,9 @@ public static class FluidProducerUtility
         var set = new HashSet<ThingDef>();
         void Add(ThingDef d) { if (d != null && !d.IsApparel) set.Add(d); }
         void AddNamed(string n) => Add(DefDatabase<ThingDef>.GetNamedSilentFail(n));
-        Add(BodyFluidDefOf.BodyFluid_HumanMilk);
         Add(BodyFluidDefOf.BodyFluid_LivingLatex);
         AddNamed("Cumpilation_Cum");
         AddNamed("BodyFluid_GirlCum");
-        AddNamed("BodyFluid_FrozenBreastMilk");
-        AddNamed("BodyFluid_FrozenSemenStraw");
         AddNamed("BodyFluid_DonorInseminationSyringe");
         AddNamed("BodyFluid_SemenInjectionSyringe");
         deletableFluidItemDefs = set;
@@ -112,11 +140,19 @@ public static class FluidProducerUtility
     /// <summary>该物品是否为应销毁的无产主体液物品。</summary>
     public static bool ShouldDestroyProducerlessItem(Thing thing, int now)
     {
-        if (thing == null || thing.Destroyed || !IsDeletableFluidItemDef(thing.def)) return false;
+        if (thing == null || thing.Destroyed) return false;
+        // 豁免冷冻样本与交易商业人奶
+        if (CryoExemptDefs().Contains(thing.def)) return false;
+        if (BodyFluidDefOf.BodyFluid_HumanMilk != null && thing.def == BodyFluidDefOf.BodyFluid_HumanMilk) return false;
+        if (!IsDeletableFluidItemDef(thing.def)) return false;
+        // 位于活跃液氮冻精罐内的样本一律豁免（含供体已故/离图冷冻保存场景）
+        if (Building_CryoSemenBank.IsInActiveCryoBank(thing)) return false;
         var show = thing.TryGetComp<Comp_ShowProducer>();
         if (show == null) return false;
         if (IsValidProducer(show.producer)) return false;
         if (show.mixedProducer) return false;
+        // 供体已故但保留种类印记的样本豁免（商业/遗留样本不凭空蒸发）
+        if (show.producer == null && show.producerKind != null) return false;
         // 刚生成、可能尚未盖章：跳过，之后的扫描再判断
         if (show.craftedAtTick >= 0 && now - show.craftedAtTick < FreshGraceTicks && now >= show.craftedAtTick)
             return false;
@@ -125,8 +161,9 @@ public static class FluidProducerUtility
 
     static readonly List<Thing> destroyScratch = new();
     static readonly List<IThingHolder> holderScratch = new();
+    static readonly List<IThingHolder> childHoldersScratch = new();
 
-    /// <summary>扫描所有地图上的物品（含容器、库存、携带、站内储存）以及商队，销毁无产主的体液物品。不要在读档/解析期间调用。</summary>
+    /// <summary>低频兜底清理失联无产主体液物品：仅扫描体液 Def、Pawn 库存、已登记储液建筑/床边站与商队，严禁扫全图 BuildingArtificial。</summary>
     public static void CleanupProducerlessItems()
     {
         if (Scribe.mode != LoadSaveMode.Inactive) return;
@@ -137,6 +174,7 @@ public static class FluidProducerUtility
         List<Map> maps = Find.Maps;
         if (maps != null)
         {
+            ThingDef stationDef = BedsideStationDef;
             for (int m = 0; m < maps.Count; m++)
             {
                 Map map = maps[m];
@@ -157,22 +195,18 @@ public static class FluidProducerUtility
                     for (int i = 0; i < holders.Count; i++)
                         if (holders[i] != null) CollectHeld(holders[i], now);
                 }
-                List<Thing> buildings = map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial);
-                if (buildings != null)
+                // 仅扫床边集液站等已知储液建筑，严禁扫全图 BuildingArtificial
+                if (stationDef != null)
                 {
-                    for (int i = 0; i < buildings.Count; i++)
+                    List<Thing> stations = map.listerThings.ThingsOfDef(stationDef);
+                    if (stations != null)
                     {
-                        Thing b = buildings[i];
-                        if (b is IThingHolder holder) CollectHeld(holder, now);
-                        var station = b?.TryGetComp<Comp_BedsideStationStorage>();
-                        if (station != null) CollectHeld(station, now);
+                        for (int i = 0; i < stations.Count; i++)
+                        {
+                            var station = stations[i]?.TryGetComp<Comp_BedsideStationStorage>();
+                            if (station != null) CollectHeld(station, now);
+                        }
                     }
-                }
-                List<Thing> corpses = map.listerThings.ThingsInGroup(ThingRequestGroup.Corpse);
-                if (corpses != null)
-                {
-                    for (int i = 0; i < corpses.Count; i++)
-                        if (corpses[i] is IThingHolder corpseHolder) CollectHeld(corpseHolder, now);
                 }
             }
         }
@@ -211,17 +245,19 @@ public static class FluidProducerUtility
                 Thing t = held[i];
                 if (t == null) continue;
                 if (ShouldDestroyProducerlessItem(t, now)) destroyScratch.Add(t);
-                if (t is IThingHolder child) holderScratch.Add(child);
+                if (t is IThingHolder child && !holderScratch.Contains(child)) holderScratch.Add(child);
             }
-            // 小人身上的健康/携带等子持有者（库存）
+            // 小人身上的健康/携带等子持有者（复用静态 scratch，零堆分配）
             if (holderScratch[h] is Pawn pawn)
             {
                 try
                 {
-                    var kids = new List<IThingHolder>();
-                    pawn.GetChildHolders(kids);
-                    for (int k = 0; k < kids.Count; k++)
-                        if (kids[k] != null && !holderScratch.Contains(kids[k])) holderScratch.Add(kids[k]);
+                    childHoldersScratch.Clear();
+                    pawn.GetChildHolders(childHoldersScratch);
+                    for (int k = 0; k < childHoldersScratch.Count; k++)
+                        if (childHoldersScratch[k] != null && !holderScratch.Contains(childHoldersScratch[k]))
+                            holderScratch.Add(childHoldersScratch[k]);
+                    childHoldersScratch.Clear();
                 }
                 catch { }
             }
@@ -232,6 +268,7 @@ public static class FluidProducerUtility
     /// <summary>读档完成后：清理腔室与床边站零头（无菌袋在自身 PostLoadInit 清理）。</summary>
     public static void CleanupAfterLoad()
     {
+        ThingDef stationDef = BedsideStationDef;
         List<Map> maps = Find.Maps;
         if (maps != null)
         for (int m = 0; m < maps.Count; m++)
@@ -240,13 +277,16 @@ public static class FluidProducerUtility
             if (map == null) continue;
             foreach (Pawn p in map.mapPawns.AllPawns)
                 PurgeProducerlessChambers(p);
-            List<Thing> buildings = map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial);
-            if (buildings != null)
+            if (stationDef != null && map.listerThings != null)
             {
-                for (int i = 0; i < buildings.Count; i++)
+                List<Thing> stations = map.listerThings.ThingsOfDef(stationDef);
+                if (stations != null)
                 {
-                    var st = buildings[i]?.TryGetComp<Comp_BedsideStationStorage>();
-                    if (st != null) PurgeProducerlessRemainders(st);
+                    for (int i = 0; i < stations.Count; i++)
+                    {
+                        var st = stations[i]?.TryGetComp<Comp_BedsideStationStorage>();
+                        if (st != null) PurgeProducerlessRemainders(st);
+                    }
                 }
             }
         }

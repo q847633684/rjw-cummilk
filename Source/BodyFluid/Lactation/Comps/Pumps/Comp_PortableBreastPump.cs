@@ -344,8 +344,8 @@ public class Comp_PortableBreastPump : ThingComp
         return true;
     }
 
-    /// <summary>把本侧本次抽出量立即送出：集液袋/对连直送；否则满 1 瓶出瓶（床边站或落地）；
-    /// 不足 1 瓶的零头与未送出的部分送通电床边站或落地。泵上不保留任何缓冲。</summary>
+    /// <summary>把本侧本次抽出量立即送出：集液袋/对连直送；接入通电床边站时整瓶入站、余量入站；
+    /// 未外接任何容器时不自动装瓶落地，直接漏成地面污渍。泵上不保留任何缓冲。</summary>
     void EmitSide(Pawn wearer, string sideKey, float buf)
     {
         if (buf <= 1e-4f) return;
@@ -359,13 +359,13 @@ public class Comp_PortableBreastPump : ThingComp
             }
             return;
         }
+        if (PortablePumpBedDrainHelper.HasActiveBedsideStation(wearer))
         {
             while (buf >= 1f - 1e-4f)
             {
                 buf -= 1f;
                 if (buf < 0f) buf = 0f;
-                TryEmitOneUnit(wearer, sideKey);
-                // 未送出的整瓶改送床边站或落地，不留在泵里
+                TryEmitOneUnitToBedside(wearer, sideKey);
             }
         }
         if (buf > 1e-4f)
@@ -485,49 +485,26 @@ public class Comp_PortableBreastPump : ThingComp
         }
     }
 
-    /// <summary>返回未送出的瓶数比例（0～1）；&gt;0 表示被暂停，调用方折回缓冲。</summary>
-    float TryEmitOneUnit(Pawn wearer, string sideKey)
+    /// <summary>仅接入通电床边集液站时产出盖章整瓶入站；未接容器时绝不落地出瓶，改为地面污渍。</summary>
+    void TryEmitOneUnitToBedside(Pawn wearer, string sideKey)
     {
         ThingDef milkDef = wearer.MilkDef();
-        if (milkDef == null) return 0f;
+        if (milkDef == null) return;
 
         float unitNutrition = milkDef.GetStatValueAbstract(StatDefOf.Nutrition);
         Thing thing = ThingMaker.MakeThing(milkDef);
         thing.stackCount = 1;
         StampProducer(wearer, thing, sideKey);
 
-        bool routed = false;
-        if (PumpExternalConnectionUtility.TryRouteFluid(wearer, InfusedFluidKind.Milk, 0.2f, wearer, thing, out float unrouted))
+        if (PortablePumpBedDrainHelper.TryRouteFromBed(wearer, thing))
         {
-            if (unrouted > 0.0001f)
-            {
-                // 未送出（对连暂停/部分入袋）：泵不存液，改送床边站或落地
-                if (!thing.Destroyed) thing.Destroy();
-                FlushRemainderOut(wearer, sideKey, Mathf.Clamp01(unrouted / 0.2f));
-                routed = unrouted < 0.2f - 1e-4f;
-            }
-            else
-                routed = true;
+            if (unitNutrition > 0f)
+                GameComponent_LatexResonancePool.Current?.DepositFluidNutrition(wearer, unitNutrition * 0.25f);
+            return;
         }
-        else if (PortablePumpBedDrainHelper.TryRouteFromBed(wearer, thing))
-        {
-            routed = true;
-        }
-        else
-        {
-            // 未接入：不进背包囤积
-            if (wearer.Map != null)
-            {
-                GenPlace.TryPlaceThing(thing, wearer.Position, wearer.Map, ThingPlaceMode.Near);
-                routed = true;
-            }
-            else
-                thing.Destroy();
-        }
-        // 13.4：确认实际送出/路由后才计入共振池（不重复支取饱食度）
-        if (routed && unitNutrition > 0f)
-            GameComponent_LatexResonancePool.Current?.DepositFluidNutrition(wearer, unitNutrition * 0.25f);
-        return 0f;
+
+        if (!thing.Destroyed) thing.Destroy();
+        FlushRemainderOut(wearer, sideKey, 1f);
     }
 
     void StampProducer(Pawn pawn, Thing thing, string sideKey)
@@ -582,6 +559,14 @@ public class Comp_PortableBreastPump : ThingComp
                 s += "\n" + "BodyFluid.PortablePumpEmptySuck".Translate();
             else if (TryBedsideSleepSkimWant(ap.Wearer, ap.Wearer.Comp_BodyFluidMilkable(), 0f, out _))
                 s += "\n" + "BodyFluid.PortablePumpBedsideSkim".Translate();
+
+            bool highHangInfuse = CatheterUtility.IsFlowPathActive(ap.Wearer, out var hangPos)
+                && hangPos == BagHangPosition.HighInfuse;
+            if (autoPump && !highHangInfuse
+                && PumpExternalConnectionUtility.Resolve(ap.Wearer, out _, out _) == PumpExternalConnection.None)
+            {
+                s += "\n" + "BodyFluid.PumpUnattachedWarn".Translate();
+            }
         }
         return s;
     }

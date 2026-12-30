@@ -27,12 +27,27 @@ public partial class Window_ProducerRestrictions : Window
     const float CheckColW = 48f;
     const float RelColW = 72f;
     const float SelfBarH = 28f;
+    const float QuickBarH = 24f;
+    const float ColHeadH = 36f;
     const float ScrollGutter = 16f;
     const int SnapshotIntervalTicks = 30;
     const int KindCheckedOnly = 4;
 
+    readonly struct RowEntry
+    {
+        public readonly Pawn Pawn;
+        public readonly string DisplayName;
+        public readonly string Relation;
+
+        public RowEntry(Pawn pawn, string displayName, string relation)
+        {
+            Pawn = pawn;
+            DisplayName = displayName;
+            Relation = relation;
+        }
+    }
+
     Pawn producer;
-    Pawn actor;
     Comp_BodyFluidMilkable comp;
     readonly QuickSearchWidget searchWidget = new();
     readonly List<string> filterChipLabels = new();
@@ -40,7 +55,7 @@ public partial class Window_ProducerRestrictions : Window
 
     Vector2 scrollPos;
     int filterChipIndex;
-    List<Pawn> cachedRows;
+    List<RowEntry> cachedRows;
     string cachedRowsKey;
     HashSet<Pawn> cachedCandidateSet;
     bool chipLabelsDirty = true;
@@ -52,12 +67,12 @@ public partial class Window_ProducerRestrictions : Window
 
     public override Vector2 InitialSize => new(
         Mathf.Min(580f, Verse.UI.screenWidth - 40f),
-        Mathf.Min(520f, Verse.UI.screenHeight - 40f));
+        Mathf.Min(540f, Verse.UI.screenHeight - 40f));
 
     public Window_ProducerRestrictions(Pawn pawn, Pawn actor = null)
     {
+        _ = actor;
         producer = pawn;
-        this.actor = actor ?? (Find.Selector?.SingleSelectedThing as Pawn) ?? pawn;
         comp = pawn?.Comp_BodyFluidMilkable();
         closeOnClickedOutside = true;
         draggable = true;
@@ -74,6 +89,7 @@ public partial class Window_ProducerRestrictions : Window
     /// <summary>打开或复用指定角色的白名单窗口（保留公开签名兼容全部调用方）。</summary>
     public static void OpenFocused(Pawn target, FluidAccessPartFocus targetFocus, Pawn operatorPawn = null)
     {
+        _ = operatorPawn;
         if (target == null || target.Destroyed || Find.WindowStack == null) return;
         IList<Window> windows = Find.WindowStack.Windows;
         if (windows != null)
@@ -82,8 +98,8 @@ public partial class Window_ProducerRestrictions : Window
             {
                 if (windows[i] is Window_ProducerRestrictions w && w.producer == target)
                 {
-                    w.focus = FluidAccessPartFocus.All;
-                    if (operatorPawn != null) w.actor = operatorPawn;
+                    w.focus = targetFocus;
+                    w.RebuildFilterChips();
                     w.snapDirty = true;
                     w.InvalidateRows();
                     return;
@@ -92,9 +108,10 @@ public partial class Window_ProducerRestrictions : Window
         }
         var created = new Window_ProducerRestrictions(target, operatorPawn)
         {
-            focus = FluidAccessPartFocus.All,
+            focus = targetFocus,
             snapDirty = true
         };
+        created.RebuildFilterChips();
         Find.WindowStack.Add(created);
     }
 
@@ -143,7 +160,7 @@ public partial class Window_ProducerRestrictions : Window
         return kind.ToString() + "|" + q + "|" + ((int)focus).ToString();
     }
 
-    List<Pawn> GetRowsCached()
+    List<RowEntry> GetRowsCached()
     {
         string key = RowsCacheKey();
         if (cachedRows == null || cachedRowsKey != key)
@@ -181,15 +198,21 @@ public partial class Window_ProducerRestrictions : Window
         GameFont oldFont = Text.Font;
         Text.Font = GameFont.Tiny;
 
-        string opBtnLab = "BodyFluid.UiSwitchOperator".Translate();
-        float sw = Mathf.Max(78f, Text.CalcSize(opBtnLab).x + 14f);
-        rx -= sw;
-        if (UiFlowLayout.DrawButton(new Rect(rx, r.y + 13f, sw, 24f), opBtnLab, UiBtnTone.Purple,
-                tooltip: "BodyFluid.UiSwitchOperatorTip".Translate()))
+        if (focus != FluidAccessPartFocus.All)
         {
-            OpenOperatorSwitcherMenu();
+            string allBtnLab = "BodyFluid.RestrictShowAllParts".Translate();
+            float aw = Mathf.Max(66f, Text.CalcSize(allBtnLab).x + 14f);
+            rx -= aw;
+            if (UiFlowLayout.DrawButton(new Rect(rx, r.y + 13f, aw, 24f), allBtnLab, UiBtnTone.Active,
+                    tooltip: "BodyFluid.RestrictShowAllPartsTip".Translate()))
+            {
+                focus = FluidAccessPartFocus.All;
+                RebuildFilterChips();
+                InvalidateRows();
+                SoundDefOf.Click.PlayOneShotOnCamera();
+            }
+            rx -= 6f;
         }
-        rx -= 6f;
 
         if (s.MutualPartner != null && !s.MutualPartner.Dead)
         {
@@ -223,7 +246,6 @@ public partial class Window_ProducerRestrictions : Window
     void SwitchToMutualPartner(Pawn partner)
     {
         if (partner == null || partner.Dead || partner.Destroyed) return;
-        actor = producer;
         producer = partner;
         comp = producer.Comp_BodyFluidMilkable();
         comp?.EnsureAllowedLists();
@@ -232,44 +254,6 @@ public partial class Window_ProducerRestrictions : Window
         snapDirty = true;
         InvalidateRows();
         SoundDefOf.Click.PlayOneShotOnCamera();
-    }
-
-    void OpenOperatorSwitcherMenu()
-    {
-        var list = new List<FloatMenuOption>();
-        Map map = producer?.MapHeld ?? Find.CurrentMap;
-        var candidates = new List<Pawn>();
-        if (producer != null) candidates.Add(producer);
-        if (map?.mapPawns?.FreeColonists != null)
-        {
-            foreach (Pawn p in map.mapPawns.FreeColonists)
-            {
-                if (p != null && !p.Dead && p != producer && !candidates.Contains(p))
-                    candidates.Add(p);
-            }
-        }
-        candidates.Sort((a, b) =>
-        {
-            bool ka = BodyPortResolver.IsAuthorizedKeyholder(a, producer, UnifiedBodyPort.All);
-            bool kb = BodyPortResolver.IsAuthorizedKeyholder(b, producer, UnifiedBodyPort.All);
-            if (ka != kb) return ka ? -1 : 1;
-            return string.Compare(a.LabelShort, b.LabelShort, StringComparison.Ordinal);
-        });
-        for (int i = 0; i < candidates.Count; i++)
-        {
-            Pawn cand = candidates[i];
-            bool hasKey = BodyPortResolver.IsAuthorizedKeyholder(cand, producer, UnifiedBodyPort.All);
-            string lab = (hasKey ? "🔑 " : "") + cand.LabelShort + (cand == producer ? " (" + "BodyFluid.UiSelfTag".Translate() + ")" : "");
-            if (cand == actor) lab = "✓ " + lab;
-            list.Add(new FloatMenuOption(lab, () =>
-            {
-                actor = cand;
-                snapDirty = true;
-                SoundDefOf.Click.PlayOneShotOnCamera();
-            }));
-        }
-        if (list.Count > 0)
-            Find.WindowStack.Add(new FloatMenu(list));
     }
 
     void DrawWhitelistWorkspace(Rect inRect, FluidAccessSnapshot s)
@@ -293,6 +277,15 @@ public partial class Window_ProducerRestrictions : Window
         y = DrawSelfOpsRow(inner, y, showMilk);
         SyncFilterChipLabels(showMilk);
 
+        // 产主级锁态判定提至循环外（单帧仅求值一次）
+        bool sealPresent = BodyPortResolver.HasBreastAccessGate(producer);
+        bool breastLock = AccessGate.HasPartWhitelistLock(producer, UnifiedBodyPort.Breasts);
+        bool genitalLock = AccessGate.HasPartWhitelistLock(producer, UnifiedBodyPort.Genitals);
+        Breastfeed bfHead = PolicyFor(producer, out bool overseerBfHead);
+
+        if (comp != null)
+            y = DrawQuickActionsRow(inner, y, s, showMilk, hasCum, milkCols, bothOverview, milkConsume, cumConsume, mode, bfHead, overseerBfHead, breastLock, genitalLock);
+
         float searchW = Mathf.Min(190f, inner.width * 0.42f);
         Rect searchRect = new(inner.xMax - searchW, y, searchW, QuickSearchWidget.WidgetHeight);
         float chipW = inner.width - searchW - 8f;
@@ -311,32 +304,38 @@ public partial class Window_ProducerRestrictions : Window
         if (bothOverview) checkCols = 4;
         if (checkCols <= 0) checkCols = 1;
 
+        List<RowEntry> rows = GetRowsCached();
+
         float checksW = checkCols * CheckColW;
         float rightFixed = RelColW + checksW;
         float contentW = inner.width - ScrollGutter;
-        Rect head = new(inner.x, y, contentW, 22f);
+        Rect head = new(inner.x, y, contentW, ColHeadH);
         float nameW = head.width - rightFixed - IconH - 8f;
-        Widgets.Label(new Rect(head.x + IconH + 4f, head.y, nameW, 22f), "Name".Translate());
-        Rect relHead = new(head.xMax - rightFixed, head.y, RelColW, 22f);
+        Text.Anchor = TextAnchor.MiddleLeft;
+        Widgets.Label(new Rect(head.x + IconH + 4f, head.y, nameW, ColHeadH), "Name".Translate());
+        Rect relHead = new(head.xMax - rightFixed, head.y, RelColW, ColHeadH);
         Widgets.Label(relHead, "BodyFluid.RestrictColRelation".Translate());
         TooltipHandler.TipRegion(relHead, "BodyFluid.RestrictColRelationTip".Translate());
         float cx = head.xMax - checksW;
         Text.Anchor = TextAnchor.MiddleCenter;
-        Breastfeed bfHead = PolicyFor(producer, out bool overseerBfHead);
         if (milkCols || bothOverview)
         {
-            bool ReachAllows(Pawn p) => AccessPolicy.CanUsePort(p, producer, UnifiedBodyPort.Breasts, out _);
+            bool ReachAllows(Pawn p) => AccessGate.CanReachBreasts(p, producer, out _);
             DrawHeaderCheck(ref cx, head.y, "BodyFluid.RestrictColSuckle".Translate(), "BodyFluid.WhoCanSuckleFromMe".Translate(),
-                comp.allowedSucklers, p => ReachAllows(p) && (IsSucklerCandidate(p, bfHead, overseerBfHead) || (comp.allowedSucklers?.Contains(p) ?? false)));
+                rows, comp.allowedSucklers, breastLock,
+                p => ReachAllows(p) && (IsSucklerCandidate(p, bfHead, overseerBfHead) || (comp.allowedSucklers?.Contains(p) ?? false)));
             DrawHeaderCheck(ref cx, head.y, "BodyFluid.RestrictColHand".Translate(), "BodyFluid.RestrictColHandTip".Translate(),
-                comp.allowedHandMilkers, p => ReachAllows(p) && (IsMilkerCandidate(p) || (comp.allowedHandMilkers?.Contains(p) ?? false) || (comp.allowedMachineMilkers?.Contains(p) ?? false)));
+                rows, comp.allowedHandMilkers, breastLock,
+                p => ReachAllows(p) && (IsMilkerCandidate(p) || (comp.allowedHandMilkers?.Contains(p) ?? false) || (comp.allowedMachineMilkers?.Contains(p) ?? false)));
             DrawHeaderCheck(ref cx, head.y, "BodyFluid.RestrictColMachine".Translate(), "BodyFluid.RestrictColMachineTip".Translate(),
-                comp.allowedMachineMilkers, p => ReachAllows(p) && (IsMilkerCandidate(p) || (comp.allowedHandMilkers?.Contains(p) ?? false) || (comp.allowedMachineMilkers?.Contains(p) ?? false)));
+                rows, comp.allowedMachineMilkers, breastLock,
+                p => ReachAllows(p) && (IsMilkerCandidate(p) || (comp.allowedHandMilkers?.Contains(p) ?? false) || (comp.allowedMachineMilkers?.Contains(p) ?? false)));
         }
         if ((focus == FluidAccessPartFocus.GenitalsSemen || focus == FluidAccessPartFocus.Genitals) && s.HasCumProducer)
         {
             DrawHeaderCheck(ref cx, head.y, "BodyFluid.RestrictColConsumeCum".Translate(), "BodyFluid.WhoCanUseMyCumProducts".Translate(),
-                comp.allowedCumConsumers, p => IsConsumerCandidate(p) || (comp.allowedCumConsumers?.Contains(p) ?? false));
+                rows, comp.allowedCumConsumers, genitalLock,
+                p => IsConsumerCandidate(p) || (comp.allowedCumConsumers?.Contains(p) ?? false));
         }
         else if (milkConsume || bothOverview || (focus == FluidAccessPartFocus.All && !showMilk && hasCum))
         {
@@ -353,84 +352,86 @@ public partial class Window_ProducerRestrictions : Window
                 _ => "BodyFluid.WhoCanUseMyMilkProducts".Translate(),
             };
             List<Pawn> consumeList = mode == ConsumeLabelMode.Cum ? comp.allowedCumConsumers : comp.allowedConsumers;
-            DrawHeaderCheck(ref cx, head.y, consumeLabel, consumeTip, consumeList, p => IsConsumerCandidate(p) || (consumeList?.Contains(p) ?? false));
+            bool consumeLocked = mode == ConsumeLabelMode.Cum ? genitalLock : breastLock;
+            DrawHeaderCheck(ref cx, head.y, consumeLabel, consumeTip, rows, consumeList, consumeLocked,
+                p => IsConsumerCandidate(p) || (consumeList?.Contains(p) ?? false));
         }
         Text.Anchor = TextAnchor.UpperLeft;
-        y += 40f;
+        y += ColHeadH + 2f;
 
-        List<Pawn> rows = GetRowsCached();
         float viewH = inner.yMax - y;
         float viewW = inner.width - ScrollGutter;
         Rect outRect = new(inner.x, y, inner.width, viewH);
         Rect viewRect = new(0f, 0f, viewW, Mathf.Max(viewH, rows.Count * RowH + 4f));
         Widgets.BeginScrollView(outRect, ref scrollPos, viewRect);
-        float ry = 0f;
         if (rows.Count == 0)
         {
             GUI.color = Color.gray;
-            Widgets.Label(new Rect(0f, ry, viewW, RowH), "BodyFluid.RestrictEmpty".Translate());
+            Widgets.Label(new Rect(0f, 0f, viewW, RowH), "BodyFluid.RestrictEmpty".Translate());
             GUI.color = Color.white;
         }
-        for (int i = 0; i < rows.Count; i++)
+        else
         {
-            Pawn p = rows[i];
-            Rect row = new(0f, ry, viewW, RowH);
-            if (i % 2 == 0) Widgets.DrawHighlight(row);
-            if (Mouse.IsOver(row)) Widgets.DrawHighlight(row);
-
-            Widgets.ThingIcon(new Rect(row.x, row.y + 1f, IconH, IconH), p);
-            string role = RoleTag(p, producer);
-            string name = role.NullOrEmpty() ? p.LabelCap : (p.LabelCap + " (" + role + ")");
-            Widgets.Label(new Rect(row.x + IconH + 4f, row.y, nameW, RowH), name);
-            Widgets.Label(new Rect(row.xMax - rightFixed, row.y, RelColW, RowH), RelationLabel(producer, p));
-
-            float boxX = row.xMax - checksW + (CheckColW - 24f) / 2f;
-            bool sealPresent = BodyPortResolver.HasBreastAccessGate(producer);
-            bool breastLock = AccessGate.HasPartWhitelistLock(producer, UnifiedBodyPort.Breasts);
-            bool genitalLock = AccessGate.HasPartWhitelistLock(producer, UnifiedBodyPort.Genitals);
-            bool isProducerRow = p == producer;
-            bool breastKey = AccessGate.IsKeyholderForPart(p, producer, UnifiedBodyPort.Breasts);
-            bool genitalKey = AccessGate.IsKeyholderForPart(p, producer, UnifiedBodyPort.Genitals);
-            bool forceLockOn = breastLock && (breastKey || isProducerRow);
-            bool forceClosed = breastLock && !forceLockOn;
-            bool cumForceOn = genitalLock && (genitalKey || isProducerRow);
-            bool cumForceClosed = genitalLock && !cumForceOn;
-            if (milkCols || bothOverview)
+            // 视口裁剪：仅绘制可见行
+            int firstRow = Mathf.Max(0, Mathf.FloorToInt(scrollPos.y / RowH) - 1);
+            int lastRow = Mathf.Min(rows.Count - 1, Mathf.CeilToInt((scrollPos.y + viewH) / RowH) + 1);
+            for (int i = firstRow; i <= lastRow; i++)
             {
-                bool canReach = AccessGate.CanReachBreasts(p, producer, out _);
-                bool noKey = sealPresent && !breastKey && !canReach && !forceLockOn && !forceClosed;
-                string noKeyTip = noKey ? "BodyFluid.RestrictOtherNoKeyTip".Translate() : null;
-                bool lockOverride = noKey || forceLockOn || forceClosed;
+                RowEntry entry = rows[i];
+                Pawn p = entry.Pawn;
+                float ry = i * RowH;
+                Rect row = new(0f, ry, viewW, RowH);
+                if (i % 2 == 0) Widgets.DrawHighlight(row);
+                if (Mouse.IsOver(row)) Widgets.DrawHighlight(row);
 
-                DrawCheckColumn(new Rect(boxX, row.y + 3f, 24f, 24f), comp.allowedSucklers, p,
-                    canReach && (IsSucklerCandidate(p, bfHead, overseerBfHead) || (comp.allowedSucklers?.Contains(p) ?? false)),
-                    noKeyTip, lockOverride: lockOverride, forceOn: forceLockOn, forceClosed: forceClosed);
-                boxX += CheckColW;
-                DrawCheckColumn(new Rect(boxX, row.y + 3f, 24f, 24f), comp.allowedHandMilkers, p,
-                    canReach && (IsMilkerCandidate(p) || (comp.allowedHandMilkers?.Contains(p) ?? false) || (comp.allowedMachineMilkers?.Contains(p) ?? false)),
-                    noKeyTip, lockOverride: lockOverride, forceOn: forceLockOn, forceClosed: forceClosed);
-                boxX += CheckColW;
-                DrawCheckColumn(new Rect(boxX, row.y + 3f, 24f, 24f), comp.allowedMachineMilkers, p,
-                    canReach && (IsMilkerCandidate(p) || (comp.allowedHandMilkers?.Contains(p) ?? false) || (comp.allowedMachineMilkers?.Contains(p) ?? false)),
-                    noKeyTip, lockOverride: lockOverride, forceOn: forceLockOn, forceClosed: forceClosed);
-                boxX += CheckColW;
+                Widgets.ThingIcon(new Rect(row.x, row.y + 1f, IconH, IconH), p);
+                Widgets.Label(new Rect(row.x + IconH + 4f, row.y, nameW, RowH), entry.DisplayName);
+                Widgets.Label(new Rect(row.xMax - rightFixed, row.y, RelColW, RowH), entry.Relation);
+
+                float boxX = row.xMax - checksW + (CheckColW - 24f) / 2f;
+                bool isProducerRow = p == producer;
+                bool breastKey = AccessGate.IsKeyholderForPart(p, producer, UnifiedBodyPort.Breasts);
+                bool genitalKey = AccessGate.IsKeyholderForPart(p, producer, UnifiedBodyPort.Genitals);
+                bool forceLockOn = breastLock && (breastKey || isProducerRow);
+                bool forceClosed = breastLock && !forceLockOn;
+                bool cumForceOn = genitalLock && (genitalKey || isProducerRow);
+                bool cumForceClosed = genitalLock && !cumForceOn;
+                if (milkCols || bothOverview)
+                {
+                    bool canReach = AccessGate.CanReachBreasts(p, producer, out _);
+                    bool noKey = sealPresent && !breastKey && !canReach && !forceLockOn && !forceClosed;
+                    string noKeyTip = noKey ? "BodyFluid.RestrictOtherNoKeyTip".Translate() : null;
+                    bool lockOverride = noKey || forceLockOn || forceClosed;
+
+                    DrawCheckColumn(new Rect(boxX, row.y + 3f, 24f, 24f), comp.allowedSucklers, p,
+                        canReach && (IsSucklerCandidate(p, bfHead, overseerBfHead) || (comp.allowedSucklers?.Contains(p) ?? false)),
+                        noKeyTip, lockOverride: lockOverride, forceOn: forceLockOn, forceClosed: forceClosed);
+                    boxX += CheckColW;
+                    DrawCheckColumn(new Rect(boxX, row.y + 3f, 24f, 24f), comp.allowedHandMilkers, p,
+                        canReach && (IsMilkerCandidate(p) || (comp.allowedHandMilkers?.Contains(p) ?? false) || (comp.allowedMachineMilkers?.Contains(p) ?? false)),
+                        noKeyTip, lockOverride: lockOverride, forceOn: forceLockOn, forceClosed: forceClosed);
+                    boxX += CheckColW;
+                    DrawCheckColumn(new Rect(boxX, row.y + 3f, 24f, 24f), comp.allowedMachineMilkers, p,
+                        canReach && (IsMilkerCandidate(p) || (comp.allowedHandMilkers?.Contains(p) ?? false) || (comp.allowedMachineMilkers?.Contains(p) ?? false)),
+                        noKeyTip, lockOverride: lockOverride, forceOn: forceLockOn, forceClosed: forceClosed);
+                    boxX += CheckColW;
+                }
+                if ((focus == FluidAccessPartFocus.GenitalsSemen || focus == FluidAccessPartFocus.Genitals) && s.HasCumProducer)
+                {
+                    DrawCheckColumn(new Rect(boxX, row.y + 3f, 24f, 24f), comp.allowedCumConsumers, p,
+                        IsConsumerCandidate(p) || (comp.allowedCumConsumers?.Contains(p) ?? false),
+                        lockOverride: cumForceOn || cumForceClosed, forceOn: cumForceOn, forceClosed: cumForceClosed);
+                }
+                else if (milkConsume || bothOverview || (focus == FluidAccessPartFocus.All && !showMilk && hasCum))
+                {
+                    List<Pawn> list = mode == ConsumeLabelMode.Cum ? comp.allowedCumConsumers : comp.allowedConsumers;
+                    bool lockOn = mode == ConsumeLabelMode.Cum ? cumForceOn : forceLockOn;
+                    bool lockClosed = mode == ConsumeLabelMode.Cum ? cumForceClosed : forceClosed;
+                    DrawCheckColumn(new Rect(boxX, row.y + 3f, 24f, 24f), list, p,
+                        IsConsumerCandidate(p) || (list?.Contains(p) ?? false),
+                        lockOverride: lockOn || lockClosed, forceOn: lockOn, forceClosed: lockClosed);
+                }
             }
-            if ((focus == FluidAccessPartFocus.GenitalsSemen || focus == FluidAccessPartFocus.Genitals) && s.HasCumProducer)
-            {
-                DrawCheckColumn(new Rect(boxX, row.y + 3f, 24f, 24f), comp.allowedCumConsumers, p,
-                    IsConsumerCandidate(p) || (comp.allowedCumConsumers?.Contains(p) ?? false),
-                    lockOverride: cumForceOn || cumForceClosed, forceOn: cumForceOn, forceClosed: cumForceClosed);
-            }
-            else if (milkConsume || bothOverview || (focus == FluidAccessPartFocus.All && !showMilk && hasCum))
-            {
-                List<Pawn> list = mode == ConsumeLabelMode.Cum ? comp.allowedCumConsumers : comp.allowedConsumers;
-                bool lockOn = mode == ConsumeLabelMode.Cum ? cumForceOn : forceLockOn;
-                bool lockClosed = mode == ConsumeLabelMode.Cum ? cumForceClosed : forceClosed;
-                DrawCheckColumn(new Rect(boxX, row.y + 3f, 24f, 24f), list, p,
-                    IsConsumerCandidate(p) || (list?.Contains(p) ?? false),
-                    lockOverride: lockOn || lockClosed, forceOn: lockOn, forceClosed: lockClosed);
-            }
-            ry += RowH;
         }
         Widgets.EndScrollView();
     }

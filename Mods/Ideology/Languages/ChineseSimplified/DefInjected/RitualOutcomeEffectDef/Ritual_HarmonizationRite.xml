@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_HarmonizationRiteOutcome.description>根据仪式品质，为参与者将生物太极阴阳值校准向调和区间，并加速乳胶床闭关跃迁进度。持续 {MOODDAYS} 天，心情影响介于 {MINMOOD} 至 {MAXMOOD} 之间。</BodyFluid_HarmonizationRiteOutcome.description>
+	<BodyFluid_HarmonizationRiteOutcome.outcomeChances.0.label>失律</BodyFluid_HarmonizationRiteOutcome.outcomeChances.0.label>
+	<BodyFluid_HarmonizationRiteOutcome.outcomeChances.0.description>{0} 节奏紊乱，令参与者心神不定、难以归于调和。</BodyFluid_HarmonizationRiteOutcome.outcomeChances.0.description>
+	<BodyFluid_HarmonizationRiteOutcome.outcomeChances.1.label>调和</BodyFluid_HarmonizationRiteOutcome.outcomeChances.1.label>
+	<BodyFluid_HarmonizationRiteOutcome.outcomeChances.1.description>{0} 沉静稳健，参与者体内的阴阳偏颇温和回落至平衡。</BodyFluid_HarmonizationRiteOutcome.outcomeChances.1.description>
+	<BodyFluid_HarmonizationRiteOutcome.outcomeChances.2.label>共鸣</BodyFluid_HarmonizationRiteOutcome.outcomeChances.2.label>
+	<BodyFluid_HarmonizationRiteOutcome.outcomeChances.2.description>{0} 达成了深度共鸣！参与者身心通明、阴阳大谐，闭关跃迁进度大幅跃升。</BodyFluid_HarmonizationRiteOutcome.outcomeChances.2.description>
+	<BodyFluid_HarmonizationRiteOutcome.comps.0.label>参与人数</BodyFluid_HarmonizationRiteOutcome.comps.0.label>
+</LanguageData>

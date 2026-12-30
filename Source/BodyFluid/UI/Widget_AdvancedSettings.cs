@@ -36,6 +36,7 @@ public class Widget_AdvancedSettings
     private float _heightBond;
     private float _heightMods;
     string overflowFilthBuffer;
+    bool expertMathExpanded;
 
     public void DrawGeneralPage(Rect inRect)
     {
@@ -96,11 +97,15 @@ public class Widget_AdvancedSettings
         DrawDualColumnScroll(inRect, ref _scrollLatex, ref _heightLatex, list =>
         {
             SettingsUi.SectionHeader(list, "BodyFluid.SectionLatexAndGear", "BodyFluid.SectionLatexAndGearDesc");
-            bool wetClothes = BodyFluidSettings.apparelOverflowMode == BodyFluidSettings.ApparelOverflowMode.WetClothes;
-            SettingsUi.Checkbox(list, "BodyFluid.ApparelOverflowWetClothes", ref wetClothes, "BodyFluid.ApparelOverflowWetClothesDesc");
-            BodyFluidSettings.apparelOverflowMode = wetClothes
-                ? BodyFluidSettings.ApparelOverflowMode.WetClothes
-                : BodyFluidSettings.ApparelOverflowMode.ArmorClog;
+            GUI.color = Color.gray;
+            list.Label("BodyFluid.ApparelOverflowModeHeader".Translate());
+            GUI.color = Color.white;
+            list.Gap(2f);
+            DrawApparelOverflowModeRadio(list, BodyFluidSettings.ApparelOverflowMode.WetClothes,
+                "BodyFluid.ApparelOverflowWetClothes", "BodyFluid.ApparelOverflowWetClothesDesc");
+            DrawApparelOverflowModeRadio(list, BodyFluidSettings.ApparelOverflowMode.ArmorClog,
+                "BodyFluid.ApparelOverflowArmorClog", "BodyFluid.ApparelOverflowArmorClogDesc");
+            list.Gap(2f);
             SettingsUi.Checkbox(list, "BodyFluid.EnableSlaveMilkingSuppression", ref BodyFluidSettings.enableSlaveMilkingSuppression, "BodyFluid.EnableSlaveMilkingSuppressionDesc");
             list.NewColumn();
             if (BuiltInPipeSystemToggle.IsPipeSystemLoaded)
@@ -217,7 +222,27 @@ public class Widget_AdvancedSettings
             list.Label("BodyFluid.PresetCustomHint".Translate());
             GUI.color = Color.white;
         }
+        Rect resetRect = list.GetRect(SettingsUi.Row);
+        if (Widgets.ButtonText(resetRect, "BodyFluid.PresetRestoreDefaults".Translate()))
+        {
+            Find.WindowStack?.Add(Dialog_MessageBox.CreateConfirmation(
+                "BodyFluid.PresetRestoreDefaultsConfirm".Translate(),
+                BodyFluidSettings.RestoreDefaults,
+                destructive: false));
+        }
+        TooltipHandler.TipRegion(resetRect, "BodyFluid.PresetRestoreDefaultsDesc".Translate());
         list.Gap(4f);
+    }
+
+    static void DrawApparelOverflowModeRadio(Listing_Standard list, BodyFluidSettings.ApparelOverflowMode option, string labelKey, string tipKey)
+    {
+        Rect r = list.GetRect(SettingsUi.Row);
+        bool on = BodyFluidSettings.apparelOverflowMode == option;
+        bool clicked = Widgets.RadioButtonLabeled(r, labelKey.Translate(), on);
+        TooltipHandler.TipRegion(r, tipKey.Translate());
+        if (clicked && !on)
+            BodyFluidSettings.apparelOverflowMode = option;
+        list.Gap(1f);
     }
 
     static void DrawPlaystyleRadio(Listing_Standard list, BodyFluidSettings.PlaystylePreset option,
@@ -345,19 +370,23 @@ public class Widget_AdvancedSettings
         float mastitisBaseMtbDays = BodyFluidSettings.mastitisBaseMtbDays;
         // 上限需盖住轻松预设 ≥45；旧 10 会在打开本页时把预设写回钳死。
         SettingsUi.Slider(list, "BodyFluid.MastitisBaseMtbDays", ref mastitisBaseMtbDays, new FloatRange(0.2f, 60f), 0.1f,
-            labelFmt: v => "BodyFluid.MastitisBaseMtbDays".Translate(v.ToString("F1")));
+            "BodyFluid.MastitisBaseMtbDaysDesc", v => "BodyFluid.MastitisBaseMtbDays".Translate(v.ToString("F1")),
+            enabled: BodyFluidSettings.allowMastitis);
         BodyFluidSettings.mastitisBaseMtbDays = mastitisBaseMtbDays;
         float overFullnessRiskMultiplier = BodyFluidSettings.overFullnessRiskMultiplier;
         SettingsUi.Slider(list, "BodyFluid.OverFullnessRiskMultiplier", ref overFullnessRiskMultiplier, new FloatRange(0.5f, 5f), 0.1f,
-            labelFmt: v => "BodyFluid.OverFullnessRiskMultiplier".Translate(v.ToString("F1")));
+            "BodyFluid.OverFullnessRiskMultiplierDesc", v => "BodyFluid.OverFullnessRiskMultiplier".Translate(v.ToString("F1")),
+            enabled: BodyFluidSettings.allowMastitis);
         BodyFluidSettings.overFullnessRiskMultiplier = overFullnessRiskMultiplier;
         float hygieneRiskMultiplier = BodyFluidSettings.hygieneRiskMultiplier;
         SettingsUi.Slider(list, "BodyFluid.HygieneRiskMultiplier", ref hygieneRiskMultiplier, new FloatRange(0.5f, 3f), 0.1f,
-            labelFmt: v => "BodyFluid.HygieneRiskMultiplier".Translate(v.ToString("F1")));
+            "BodyFluid.HygieneRiskMultiplierDesc", v => "BodyFluid.HygieneRiskMultiplier".Translate(v.ToString("F1")),
+            enabled: BodyFluidSettings.allowMastitis);
         BodyFluidSettings.hygieneRiskMultiplier = hygieneRiskMultiplier;
         float mastitisMtbDaysMultiplierHumanlike = BodyFluidSettings.mastitisMtbDaysMultiplierHumanlike;
         SettingsUi.Slider(list, "BodyFluid.MastitisMtbDaysMultiplierHumanlike", ref mastitisMtbDaysMultiplierHumanlike, new FloatRange(0.1f, 3f), 0.05f,
-            "BodyFluid.MastitisMtbDaysMultiplierHumanlikeDesc", v => "BodyFluid.MastitisMtbDaysMultiplierHumanlike".Translate(v.ToString("F2")));
+            "BodyFluid.MastitisMtbDaysMultiplierHumanlikeDesc", v => "BodyFluid.MastitisMtbDaysMultiplierHumanlike".Translate(v.ToString("F2")),
+            enabled: BodyFluidSettings.allowMastitis);
         BodyFluidSettings.mastitisMtbDaysMultiplierHumanlike = mastitisMtbDaysMultiplierHumanlike;
         float mastitisMtbDaysMultiplierAnimal = BodyFluidSettings.mastitisMtbDaysMultiplierAnimal;
         SettingsUi.Slider(list, "BodyFluid.MastitisMtbDaysMultiplierAnimal", ref mastitisMtbDaysMultiplierAnimal, new FloatRange(0.1f, 3f), 0.05f,
@@ -366,12 +395,30 @@ public class Widget_AdvancedSettings
         BodyFluidSettings.mastitisMtbDaysMultiplierAnimal = mastitisMtbDaysMultiplierAnimal;
     }
 
-    private static void DrawModulesBlock(Listing_Standard list)
+    private void DrawModulesBlock(Listing_Standard list)
     {
         SettingsUi.SectionHeader(list, "BodyFluid.SectionModules", "BodyFluid.SectionModulesDesc");
         SettingsUi.Checkbox(list, "BodyFluid.EnablePressureFactor", ref BodyFluidSettings.enablePressureFactor, "BodyFluid.EnablePressureFactorDesc");
+        SettingsUi.Checkbox(list, "BodyFluid.EnableLetdownReflex", ref BodyFluidSettings.enableLetdownReflex, "BodyFluid.EnableLetdownReflexDesc");
+        SettingsUi.Checkbox(list, "BodyFluid.EnableInflammationModel", ref BodyFluidSettings.enableInflammationModel, "BodyFluid.EnableInflammationModelDesc");
+        SettingsUi.Checkbox(list, "BodyFluid.EnableTissueAdaptation", ref BodyFluidSettings.enableTissueAdaptation, "BodyFluid.EnableTissueAdaptationDesc");
+        SettingsUi.Checkbox(list, "BodyFluid.EnableMilkQuality", ref BodyFluidSettings.enableMilkQuality, "BodyFluid.EnableMilkQualityDesc");
+        SettingsUi.Checkbox(list, "BodyFluid.EnableToleranceDynamic", ref BodyFluidSettings.enableToleranceDynamic, "BodyFluid.EnableToleranceDynamicDesc");
+
+        list.Gap(4f);
+        Rect foldRect = list.GetRect(SettingsUi.Row);
+        string foldLabel = (expertMathExpanded ? "BodyFluid.ExpertMathFoldOpen" : "BodyFluid.ExpertMathFoldClosed").Translate();
+        if (Widgets.ButtonText(foldRect, foldLabel))
+            expertMathExpanded = !expertMathExpanded;
+        TooltipHandler.TipRegion(foldRect, "BodyFluid.ExpertMathFoldTip".Translate());
+        list.Gap(2f);
+
+        if (!expertMathExpanded) return;
+
+        bool anyEnabled = false;
         if (BodyFluidSettings.enablePressureFactor)
         {
+            anyEnabled = true;
             float pc = BodyFluidSettings.pressureFactorPc;
             SettingsUi.Slider(list, "BodyFluid.PressureFactorPc", ref pc, new FloatRange(0.3f, 1f), 0.01f,
                 "BodyFluid.PressureFactorPcDesc", v => "BodyFluid.PressureFactorPc".Translate(v.ToString("F2")));
@@ -385,9 +432,9 @@ public class Widget_AdvancedSettings
                 "BodyFluid.PressureFactorMinDesc", v => "BodyFluid.PressureFactorMin".Translate(v.ToString("F2")));
             BodyFluidSettings.pressureFactorMin = pmin;
         }
-        SettingsUi.Checkbox(list, "BodyFluid.EnableLetdownReflex", ref BodyFluidSettings.enableLetdownReflex, "BodyFluid.EnableLetdownReflexDesc");
         if (BodyFluidSettings.enableLetdownReflex)
         {
+            anyEnabled = true;
             float decay = BodyFluidSettings.letdownReflexDecayLambda;
             SettingsUi.Slider(list, "BodyFluid.LetdownReflexDecayLambda", ref decay, new FloatRange(0.005f, 0.1f), 0.005f,
                 "BodyFluid.LetdownReflexDecayLambdaDesc", v => "BodyFluid.LetdownReflexDecayLambda".Translate(v.ToString("F3")));
@@ -405,9 +452,9 @@ public class Widget_AdvancedSettings
                 "BodyFluid.LetdownReflexBoostMultiplierDesc", v => "BodyFluid.LetdownReflexBoostMultiplier".Translate(v.ToString("F1")));
             BodyFluidSettings.letdownReflexBoostMultiplier = boost;
         }
-        SettingsUi.Checkbox(list, "BodyFluid.EnableInflammationModel", ref BodyFluidSettings.enableInflammationModel, "BodyFluid.EnableInflammationModelDesc");
         if (BodyFluidSettings.enableInflammationModel)
         {
+            anyEnabled = true;
             float a = BodyFluidSettings.inflammationAlpha;
             SettingsUi.Slider(list, "BodyFluid.InflammationAlpha", ref a, new FloatRange(0f, 0.5f), 0.01f,
                 "BodyFluid.InflammationAlphaDesc", v => "BodyFluid.InflammationAlpha".Translate(v.ToString("F2")));
@@ -433,9 +480,9 @@ public class Widget_AdvancedSettings
                 "BodyFluid.LactationDecayInflammationEtaDesc", v => "BodyFluid.LactationDecayInflammationEta".Translate(v.ToString("F2")));
             BodyFluidSettings.lactationDecayInflammationEta = eta;
         }
-        SettingsUi.Checkbox(list, "BodyFluid.EnableTissueAdaptation", ref BodyFluidSettings.enableTissueAdaptation, "BodyFluid.EnableTissueAdaptationDesc");
         if (BodyFluidSettings.enableTissueAdaptation)
         {
+            anyEnabled = true;
             float th = BodyFluidSettings.adaptationTheta;
             SettingsUi.Slider(list, "BodyFluid.AdaptationTheta", ref th, new FloatRange(0.0005f, 0.01f), 0.0005f,
                 "BodyFluid.AdaptationThetaDesc", v => "BodyFluid.AdaptationTheta".Translate(v.ToString("F4")));
@@ -449,9 +496,9 @@ public class Widget_AdvancedSettings
                 "BodyFluid.AdaptationCapMaxRatioDesc", v => "BodyFluid.AdaptationCapMaxRatio".Translate(v.ToStringPercent()));
             BodyFluidSettings.adaptationCapMaxRatio = capR;
         }
-        SettingsUi.Checkbox(list, "BodyFluid.EnableMilkQuality", ref BodyFluidSettings.enableMilkQuality, "BodyFluid.EnableMilkQualityDesc");
         if (BodyFluidSettings.enableMilkQuality)
         {
+            anyEnabled = true;
             float w = BodyFluidSettings.milkQualityInflammationWeight;
             SettingsUi.Slider(list, "BodyFluid.MilkQualityInflammationWeight", ref w, new FloatRange(0f, 2f), 0.05f,
                 "BodyFluid.MilkQualityInflammationWeightDesc", v => "BodyFluid.MilkQualityInflammationWeight".Translate(v.ToString("F2")));
@@ -461,9 +508,9 @@ public class Widget_AdvancedSettings
                 "BodyFluid.MilkQualityProtectionFactorDesc", v => "BodyFluid.MilkQualityProtectionFactor".Translate(v.ToString("F2")));
             BodyFluidSettings.milkQualityProtectionFactor = prot;
         }
-        SettingsUi.Checkbox(list, "BodyFluid.EnableToleranceDynamic", ref BodyFluidSettings.enableToleranceDynamic, "BodyFluid.EnableToleranceDynamicDesc");
         if (BodyFluidSettings.enableToleranceDynamic)
         {
+            anyEnabled = true;
             float mu = BodyFluidSettings.toleranceDynamicMu;
             SettingsUi.Slider(list, "BodyFluid.ToleranceDynamicMu", ref mu, new FloatRange(0.005f, 0.1f), 0.005f,
                 "BodyFluid.ToleranceDynamicMuDesc", v => "BodyFluid.ToleranceDynamicMu".Translate(v.ToString("F3")));
@@ -472,6 +519,12 @@ public class Widget_AdvancedSettings
             SettingsUi.Slider(list, "BodyFluid.ToleranceDynamicNu", ref nu, new FloatRange(0.005f, 0.1f), 0.005f,
                 "BodyFluid.ToleranceDynamicNuDesc", v => "BodyFluid.ToleranceDynamicNu".Translate(v.ToString("F3")));
             BodyFluidSettings.toleranceDynamicNu = nu;
+        }
+        if (!anyEnabled)
+        {
+            GUI.color = Color.gray;
+            list.Label("BodyFluid.ExpertMathNoneEnabled".Translate());
+            GUI.color = Color.white;
         }
     }
 
@@ -508,7 +561,7 @@ public class Widget_AdvancedSettings
         BodyFluidSettings.allowToleranceAffectMilk = allowToleranceAffectMilk;
         float toleranceFlowImpactExponent = BodyFluidSettings.toleranceFlowImpactExponent;
         SettingsUi.Slider(list, "BodyFluid.ToleranceFlowImpactExponent", ref toleranceFlowImpactExponent, new FloatRange(0.1f, 3f), 0.1f,
-            labelFmt: v => "BodyFluid.ToleranceFlowImpactExponent".Translate(v.ToString("F1")),
+            "BodyFluid.ToleranceFlowImpactExponentDesc", v => "BodyFluid.ToleranceFlowImpactExponent".Translate(v.ToString("F1")),
             enabled: BodyFluidSettings.allowToleranceAffectMilk);
         BodyFluidSettings.toleranceFlowImpactExponent = toleranceFlowImpactExponent;
 
@@ -574,16 +627,16 @@ public class Widget_AdvancedSettings
         BodyFluidSettings.defaultFlowMultiplierForHumanlike = defaultFlowMultiplierForHumanlike;
         float baseline = BodyFluidSettings.baselineMilkDurationDays;
         SettingsUi.Slider(list, "BodyFluid.BaselineMilkDurationDays", ref baseline, new FloatRange(1f, 15f), 0.5f,
-            "BodyFluid.BaselineMilkDurationDaysDesc", v => "BodyFluid.BaselineMilkDurationDays".Translate(v.ToString("F0")));
+            "BodyFluid.BaselineMilkDurationDaysDesc", v => "BodyFluid.BaselineMilkDurationDays".Translate(v.ToString("F1")));
         BodyFluidSettings.baselineMilkDurationDays = baseline;
         float birth = BodyFluidSettings.birthInducedMilkDurationDays;
         SettingsUi.Slider(list, "BodyFluid.BirthInducedMilkDurationDays", ref birth, new FloatRange(1f, 30f), 0.5f,
-            "BodyFluid.BirthInducedMilkDurationDaysDesc", v => "BodyFluid.BirthInducedMilkDurationDays".Translate(v.ToString("F0")));
+            "BodyFluid.BirthInducedMilkDurationDaysDesc", v => "BodyFluid.BirthInducedMilkDurationDays".Translate(v.ToString("F1")));
         BodyFluidSettings.birthInducedMilkDurationDays = birth;
         GUI.color = Color.gray;
         list.Label("BodyFluid.BaselineMilkDurationReference".Translate(
-            BodyFluidSettings.baselineMilkDurationDays.ToString("F0"),
-            BodyFluidSettings.birthInducedMilkDurationDays.ToString("F0")));
+            BodyFluidSettings.baselineMilkDurationDays.ToString("F1"),
+            BodyFluidSettings.birthInducedMilkDurationDays.ToString("F1")));
         GUI.color = Color.white;
         list.Gap(2f);
         SettingsUi.Slider(list, "BodyFluid.LactatingEfficiencyMultiplier", ref BodyFluidSettings.lactatingEfficiencyMultiplierPerStack, new FloatRange(0.01f, 5f), 0.01f,
@@ -591,7 +644,7 @@ public class Widget_AdvancedSettings
         SettingsUi.Checkbox(list, "BodyFluid.LactatingGain", ref BodyFluidSettings.lactatingGainEnabled, "BodyFluid.LactatingGainDesc");
         float pct = BodyFluidSettings.lactatingGainCapModPercent;
         SettingsUi.Slider(list, "BodyFluid.LactatingGainPercent", ref pct, new FloatRange(0f, 0.20f), 0.01f,
-            labelFmt: v => "BodyFluid.LactatingGainPercent".Translate(v.ToStringPercent()),
+            "BodyFluid.LactatingGainPercentDesc", v => "BodyFluid.LactatingGainPercent".Translate(v.ToStringPercent()),
             enabled: BodyFluidSettings.lactatingGainEnabled);
         BodyFluidSettings.lactatingGainCapModPercent = pct;
         GUI.color = Color.gray;
@@ -602,16 +655,39 @@ public class Widget_AdvancedSettings
     private void DrawOptionalBridgesBlock(Listing_Standard list)
     {
         SettingsUi.SectionHeader(list, "BodyFluid.SectionDesc_OptionalBridges", "BodyFluid.SectionDesc_OptionalBridgesDesc");
-        SettingsUi.Checkbox(list, "BodyFluid.EnableMilkingPrivacyBridge", ref BodyFluidSettings.enableMilkingPrivacyBridge, "BodyFluid.EnableMilkingPrivacyBridgeDesc");
-        SettingsUi.Checkbox(list, "BodyFluid.EnableMenstruationFlowBridge", ref BodyFluidSettings.enableMenstruationFlowBridge, "BodyFluid.EnableMenstruationFlowBridgeDesc");
-        SettingsUi.Checkbox(list, "BodyFluid.EnableMenstruationMilkBridge", ref BodyFluidSettings.enableMenstruationMilkBridge, "BodyFluid.EnableMenstruationMilkBridgeDesc");
-        SettingsUi.Checkbox(list, "BodyFluid.EnableMenstruationFluidsBridge", ref BodyFluidSettings.enableMenstruationFluidsBridge, "BodyFluid.EnableMenstruationFluidsBridgeDesc");
-        SettingsUi.Checkbox(list, "BodyFluid.EnableMenstruationWashCumflationDrain", ref BodyFluidSettings.enableMenstruationWashCumflationDrain, "BodyFluid.EnableMenstruationWashCumflationDrainDesc");
-        SettingsUi.Checkbox(list, "BodyFluid.EnableDeflateDrainMenstrualCums", ref BodyFluidSettings.enableDeflateDrainMenstrualCums, "BodyFluid.EnableDeflateDrainMenstrualCumsDesc");
-        SettingsUi.Checkbox(list, "BodyFluid.EnableGonadzEstrogenFlowBridge", ref BodyFluidSettings.enableGonadzEstrogenFlowBridge, "BodyFluid.EnableGonadzEstrogenFlowBridgeDesc");
-        SettingsUi.Checkbox(list, "BodyFluid.EnableSexperienceMilkingXp", ref BodyFluidSettings.enableSexperienceMilkingXp, "BodyFluid.EnableSexperienceMilkingXpDesc");
-        SettingsUi.Checkbox(list, "BodyFluid.EnableQuirksLactationBridge", ref BodyFluidSettings.enableQuirksLactationBridge, "BodyFluid.EnableQuirksLactationBridgeDesc");
-        SettingsUi.Checkbox(list, "BodyFluid.EnableHotSpringHygieneBonus", ref BodyFluidSettings.enableHotSpringHygieneBonus, "BodyFluid.EnableHotSpringHygieneBonusDesc");
+        bool privacyInstalled = ModsConfig.IsActive("abscon.privacy.please") || ModsConfig.IsActive("Abscon.Privacy.Please");
+        bool menstruationInstalled = ModsConfig.IsActive("rjw.menstruation");
+        bool fluidsInstalled = ModsConfig.IsActive("eltoro.rjw.menstruation.fluids");
+        bool gonadzInstalled = ModsConfig.IsActive("RJW.GonadzReloaded");
+        bool sexperienceInstalled = ModsConfig.IsActive("rjw.sexperience");
+        bool quirksInstalled = ModsConfig.IsActive("rjw.quirks");
+        bool dbhInstalled = DubsBadHygieneCompat.IsDubsBadHygieneActive();
+
+        DrawBridgeCheckbox(list, "BodyFluid.EnableMilkingPrivacyBridge", ref BodyFluidSettings.enableMilkingPrivacyBridge, "BodyFluid.EnableMilkingPrivacyBridgeDesc", privacyInstalled);
+        DrawBridgeCheckbox(list, "BodyFluid.EnableMenstruationFlowBridge", ref BodyFluidSettings.enableMenstruationFlowBridge, "BodyFluid.EnableMenstruationFlowBridgeDesc", menstruationInstalled);
+        DrawBridgeCheckbox(list, "BodyFluid.EnableMenstruationMilkBridge", ref BodyFluidSettings.enableMenstruationMilkBridge, "BodyFluid.EnableMenstruationMilkBridgeDesc", menstruationInstalled);
+        DrawBridgeCheckbox(list, "BodyFluid.EnableMenstruationFluidsBridge", ref BodyFluidSettings.enableMenstruationFluidsBridge, "BodyFluid.EnableMenstruationFluidsBridgeDesc", fluidsInstalled);
+        DrawBridgeCheckbox(list, "BodyFluid.EnableMenstruationWashCumflationDrain", ref BodyFluidSettings.enableMenstruationWashCumflationDrain, "BodyFluid.EnableMenstruationWashCumflationDrainDesc", menstruationInstalled);
+        DrawBridgeCheckbox(list, "BodyFluid.EnableDeflateDrainMenstrualCums", ref BodyFluidSettings.enableDeflateDrainMenstrualCums, "BodyFluid.EnableDeflateDrainMenstrualCumsDesc", menstruationInstalled);
+        DrawBridgeCheckbox(list, "BodyFluid.EnableGonadzEstrogenFlowBridge", ref BodyFluidSettings.enableGonadzEstrogenFlowBridge, "BodyFluid.EnableGonadzEstrogenFlowBridgeDesc", gonadzInstalled);
+        DrawBridgeCheckbox(list, "BodyFluid.EnableSexperienceMilkingXp", ref BodyFluidSettings.enableSexperienceMilkingXp, "BodyFluid.EnableSexperienceMilkingXpDesc", sexperienceInstalled);
+        DrawBridgeCheckbox(list, "BodyFluid.EnableQuirksLactationBridge", ref BodyFluidSettings.enableQuirksLactationBridge, "BodyFluid.EnableQuirksLactationBridgeDesc", quirksInstalled);
+        DrawBridgeCheckbox(list, "BodyFluid.EnableHotSpringHygieneBonus", ref BodyFluidSettings.enableHotSpringHygieneBonus, "BodyFluid.EnableHotSpringHygieneBonusDesc", dbhInstalled);
+    }
+
+    static void DrawBridgeCheckbox(Listing_Standard list, string labelKey, ref bool value, string tipKey, bool modInstalled)
+    {
+        Rect r = list.GetRect(SettingsUi.Row);
+        string tag = (modInstalled ? "BodyFluid.ModStatusInstalled" : "BodyFluid.ModStatusNotInstalled").Translate();
+        string fullLabel = labelKey.Translate() + " " + tag;
+        Color prevColor = GUI.color;
+        if (!modInstalled)
+            GUI.color = new Color(0.70f, 0.70f, 0.70f);
+        Widgets.CheckboxLabeled(r, fullLabel, ref value, false);
+        GUI.color = prevColor;
+        if (!string.IsNullOrEmpty(tipKey))
+            TooltipHandler.TipRegion(r, tipKey.Translate());
+        list.Gap(1f);
     }
 
     private static void DrawLactationSocialBlock(Listing_Standard list)

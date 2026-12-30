@@ -36,6 +36,7 @@ namespace BodyFluid.KCD;
         private int chainRouteStartIndex;
         private int stimHolesAtSite = 1;
         private NipplePierceSide nippleSides = NipplePierceSide.None;
+        private Pawn imprintPartner;
 
         private HediffStage scaledStage;
         private int scaledStageIndex = -1;
@@ -53,6 +54,9 @@ namespace BodyFluid.KCD;
         public bool HasJewelry => hasJewelry;
         public int ChainRouteStartIndex => chainRouteStartIndex;
         public int StimHolesAtSite => stimHolesAtSite;
+        public Pawn ImprintPartner => imprintPartner;
+        public bool HasActivePartnerImprint
+            => hasJewelry && imprintPartner != null && !imprintPartner.Destroyed && PiercingEffectRules.IsPartnerOrSpouse(pawn, imprintPartner);
 
         /// <summary>
         /// Public fields of HediffStage, cached once. See ScaleStage for why this is reflection.
@@ -76,9 +80,10 @@ namespace BodyFluid.KCD;
             Scribe_Values.Look(ref chainRouteStartIndex, "chainRouteStartIndex");
             Scribe_Values.Look(ref stimHolesAtSite, "stimHolesAtSite", 1);
             Scribe_Values.Look(ref nippleSides, "nippleSides", NipplePierceSide.None);
+            Scribe_References.Look(ref imprintPartner, "BodyFluid.KCD.ImprintPartner");
         }
 
-        public void SetJewelry(ThingDef def, ThingDef stuff, QualityCategory quality, int count)
+        public void SetJewelry(ThingDef def, ThingDef stuff, QualityCategory quality, int count, Pawn crafter = null, Pawn installer = null)
         {
             jewelryDef = def;
             jewelryStuff = stuff;
@@ -90,9 +95,20 @@ namespace BodyFluid.KCD;
             chainRouteStartIndex = 0;
             stimHolesAtSite = Mathf.Max(1, count);
             jewelryInstalledTick = Find.TickManager?.TicksGame ?? 0;
+            imprintPartner = ResolvePartnerImprint(pawn, crafter, installer);
             if (def?.GetModExtension<JewelryExtension>() is { stretchesPiercingChannel: true })
                 holeStretched = true;
             InvalidateStage();
+        }
+
+        static Pawn ResolvePartnerImprint(Pawn wearer, Pawn crafter, Pawn installer)
+        {
+            if (wearer == null) return null;
+            if (crafter != null && PiercingEffectRules.IsPartnerOrSpouse(wearer, crafter))
+                return crafter;
+            if (installer != null && PiercingEffectRules.IsPartnerOrSpouse(wearer, installer))
+                return installer;
+            return null;
         }
 
         public void MergeNippleSide(NipplePierceSide added)
@@ -123,6 +139,7 @@ namespace BodyFluid.KCD;
             jewelryQuality = primary.jewelryQuality;
             jewelryCount = 0;
             hasJewelry = true;
+            imprintPartner = primary.imprintPartner;
             InvalidateStage();
         }
 
@@ -136,6 +153,7 @@ namespace BodyFluid.KCD;
             jewelryStuff = null;
             jewelryCount = 1;
             hasJewelry = false;
+            imprintPartner = null;
             InvalidateStage();
         }
 
@@ -154,6 +172,7 @@ namespace BodyFluid.KCD;
             jewelryCount = 1;
             hasJewelry = false;
             jewelryInstalledTick = -1;
+            imprintPartner = null;
             InvalidateStage();
 
             if (holePermanent && Severity < 0.8f)
@@ -242,6 +261,17 @@ namespace BodyFluid.KCD;
             if (scaledStage != null && scaledVchPullActive == pull) return;
             InvalidateStage();
             pawn.health.hediffSet.DirtyPainCache();
+        }
+
+        public override string TipStringExtra
+        {
+            get
+            {
+                string baseTip = base.TipStringExtra;
+                if (!HasActivePartnerImprint) return baseTip;
+                string line = "BodyFluid.KCD.PartnerImprintTip".Translate(imprintPartner.LabelShort);
+                return baseTip.NullOrEmpty() ? line : baseTip + "\n" + line;
+            }
         }
 
         public override HediffStage CurStage

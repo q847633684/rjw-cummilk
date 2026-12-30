@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_HarmonizationRite_Bad.stages.0.label>失律的体液调和仪</BodyFluid_HarmonizationRite_Bad.stages.0.label>
+	<BodyFluid_HarmonizationRite_Bad.stages.0.description>这场体液调和仪节奏失衡，让人莫名紧张不适。</BodyFluid_HarmonizationRite_Bad.stages.0.description>
+
+	<BodyFluid_HarmonizationRite_Good.stages.0.label>平和的体液调和仪</BodyFluid_HarmonizationRite_Good.stages.0.label>
+	<BodyFluid_HarmonizationRite_Good.stages.0.description>体液调和仪平复了体内的阴阳躁动，令身心沉静舒泰。</BodyFluid_HarmonizationRite_Good.stages.0.description>
+
+	<BodyFluid_HarmonizationRite_Great.stages.0.label>共鸣的体液调和仪</BodyFluid_HarmonizationRite_Great.stages.0.label>
+	<BodyFluid_HarmonizationRite_Great.stages.0.description>深沉的阴阳共鸣在仪式中流转，令人如浴春风、境界精进。</BodyFluid_HarmonizationRite_Great.stages.0.description>
+</LanguageData>

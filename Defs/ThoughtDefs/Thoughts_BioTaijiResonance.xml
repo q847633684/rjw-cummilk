@@ -3,12 +3,12 @@
 	<ThoughtDef>
 		<defName>BodyFluid_SiblingPartnerFluidComfort</defName>
 		<durationDays>0.5</durationDays>
-		<stackLimit>2</stackLimit>
+		<stackLimit>1</stackLimit>
 		<stages>
 			<li>
 				<label>origin partner fluid</label>
 				<description>Familiar, deeply soothing warmth from my bonded sibling partner's fluid.</description>
-				<baseMoodEffect>4</baseMoodEffect>
+				<baseMoodEffect>3</baseMoodEffect>
 			</li>
 		</stages>
 	</ThoughtDef>
@@ -16,7 +16,7 @@
 	<ThoughtDef>
 		<defName>BodyFluid_SiblingOutsiderFluidAversion</defName>
 		<durationDays>0.5</durationDays>
-		<stackLimit>2</stackLimit>
+		<stackLimit>1</stackLimit>
 		<stages>
 			<li>
 				<label>outsider fluid aversion</label>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- 4.4 将绯红血乳基因默认挂载到 Biotech 原版 Sanguophage 异种 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/XenotypeDef[defName="Sanguophage"]/genes</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/XenotypeDef[defName="Sanguophage"]/genes[not(li="BodyFluid_Gene_Hemolactation")]</xpath>
+			<value>
+				<li>BodyFluid_Gene_Hemolactation</li>
+			</value>
+		</match>
+	</Operation>
+</Patch>

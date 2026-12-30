@@ -29,12 +29,12 @@ internal class Patch_AllowedStuffsFor_noCumRuins
     static IEnumerable<ThingDef> Postfix(IEnumerable<ThingDef> values)
     {
         ThingDef ban = Samenstein;
-        if (ban == null)
-        {
-            foreach (var value in values)
-                yield return value;
-            yield break;
-        }
+        if (ban == null) return values;
+        return FilterOut(values, ban);
+    }
+
+    static IEnumerable<ThingDef> FilterOut(IEnumerable<ThingDef> values, ThingDef ban)
+    {
         foreach (var value in values)
         {
             if (value != ban)

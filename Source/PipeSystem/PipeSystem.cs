@@ -35,10 +35,11 @@ internal static class ApplyPatches
         EventHelper.OnPostLoadGame += AdjustContainerSize;
         EventHelper.OnPostNewGame += AdjustContainerSize;
         // 只挂本文件内的管道补丁，禁止 PatchAll 整个 BodyFluid 程序集（避免与主入口重复挂载）
-        new PatchClassProcessor(Harmony, typeof(ThingWithComps_DrawAt_Patch)).Patch();
         new PatchClassProcessor(Harmony, typeof(Alert_NoStorage_Patch)).Patch();
         // 委托桥：入管逻辑直接挂到主程序集 Building_Milking.PlaceMilkThing（替换原 Harmony 补丁）。
         Building_Milking.TryPlaceMilkToPipeNet = RouteMilkingMilkToPipeNet;
+        // 4.8 动物奶管网 ↔ 喂食机自动补动物奶（绝不走人奶/精液）
+        Building_FluidFeedMachine.ExternalPipeAvailableCheck = MapComponent_FeedMachineMilkPipeBridge.IsMilkPipeAvailableForFeedMachine;
         PipeConvertMilkQualityStamp.TryApply(Harmony);
     }
 
@@ -158,6 +159,21 @@ internal static class ApplyPatches
     public static class PipeConvertMilkQualityStamp
     {
         [System.ThreadStatic] static bool stampNextMilk;
+        static ThingDef _milkDefCached;
+        static bool _milkDefResolved;
+
+        static ThingDef MilkDef
+        {
+            get
+            {
+                if (!_milkDefResolved)
+                {
+                    _milkDefResolved = true;
+                    _milkDefCached = DefDatabase<ThingDef>.GetNamedSilentFail("Milk");
+                }
+                return _milkDefCached;
+            }
+        }
 
         public static void TryApply(Harmony harmony)
         {
@@ -199,41 +215,37 @@ internal static class ApplyPatches
         {
             if (!stampNextMilk || __result == null) return;
             // BodyFluidSettings 为 internal；未开质量时 Inspect/市价本就不读 milkQuality
-            if (__result.def != DefDatabase<ThingDef>.GetNamedSilentFail("Milk"))
+            ThingDef milkDef = MilkDef;
+            if (milkDef == null || __result.def != milkDef)
                 return;
             var show = __result.TryGetComp<Comp_ShowProducer>();
             if (show == null || show.milkQuality >= 0f) return;
             show.milkQuality = 0.65f;
         }
     }
+}
 
-    /// <summary>为本模带 attachments 的建筑画附加图；用 Def 集合 O(1) 判重，避免每帧字符串比较。</summary>
-    [HarmonyPatch(typeof(ThingWithComps), "DrawAt")]
-    public static class ThingWithComps_DrawAt_Patch
+/// <summary>轻量 ThingComp：仅挂在带 graphicData.attachments 的管道建筑（如 BodyFluid_MilkTap）上绘制附加贴图，替代全局 ThingWithComps.DrawAt 补丁。</summary>
+public class CompProperties_DrawAttachments : CompProperties
+{
+    public CompProperties_DrawAttachments()
     {
-        static HashSet<ThingDef> _attachDefs;
-        static HashSet<ThingDef> AttachDefs
-        {
-            get
-            {
-                if (_attachDefs != null) return _attachDefs;
-                _attachDefs = new HashSet<ThingDef>();
-                var pack = BodyFluidMod.bodyFluidMod;
-                if (pack == null) return _attachDefs;
-                foreach (ThingDef d in DefDatabase<ThingDef>.AllDefs)
-                {
-                    if (ReferenceEquals(d.modContentPack, pack) && d.graphicData?.attachments != null)
-                        _attachDefs.Add(d);
-                }
-                return _attachDefs;
-            }
-        }
+        compClass = typeof(Comp_DrawAttachments);
+    }
+}
 
-        public static void Postfix(ThingWithComps __instance, Vector3 drawLoc, bool flip)
+public class Comp_DrawAttachments : ThingComp
+{
+    public override void PostDraw()
+    {
+        var attachments = parent?.def?.graphicData?.attachments;
+        if (attachments == null || attachments.Count == 0) return;
+        Vector3 drawPos = parent.DrawPos;
+        Rot4 rot = parent.Rotation;
+        for (int i = 0; i < attachments.Count; i++)
         {
-            if (!AttachDefs.Contains(__instance.def)) return;
-            foreach (GraphicData attachment in __instance.def.graphicData.attachments)
-                attachment.Graphic.Draw(drawLoc, flip ? __instance.Rotation.Opposite : __instance.Rotation, __instance);
+            GraphicData attachment = attachments[i];
+            attachment?.Graphic?.Draw(drawPos, rot, parent);
         }
     }
 }

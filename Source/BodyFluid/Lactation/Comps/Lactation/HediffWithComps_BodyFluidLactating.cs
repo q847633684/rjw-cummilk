@@ -57,7 +57,7 @@ public partial class HediffWithComps_BodyFluidLactating : HediffWithComps
         }
         base.PostTick();
         // 放在 base 之后：本 tick 内 CompPostTick 可能改 Severity，收尾再钳制
-        if (pawn != null && !pawn.IsMilkable() && pawn.RaceProps.Humanlike && this.Severity > 1f)
+        if (this.Severity > 1f && pawn != null && pawn.RaceProps.Humanlike && !pawn.IsMilkable())
             this.Severity = 0.9999f;
     }
     public override bool TryMergeWith(Hediff other)

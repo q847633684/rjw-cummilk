@@ -22,4 +22,41 @@
     </value>
   </Operation>
 
+  <!-- 4.7 黄金/玉石材质穿孔饰品社交影响与美观度微增（绝不改产奶/产液产量） -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/StatDef[defName="SocialImpact"]/parts</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/StatDef[defName="SocialImpact"]/parts</xpath>
+      <value>
+        <li Class="BodyFluid.KCD.StatPart_PiercingMaterialSocialImpact" />
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/StatDef[defName="SocialImpact"]</xpath>
+      <value>
+        <parts>
+          <li Class="BodyFluid.KCD.StatPart_PiercingMaterialSocialImpact" />
+        </parts>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/StatDef[defName="PawnBeauty"]/parts</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/StatDef[defName="PawnBeauty"]/parts</xpath>
+      <value>
+        <li Class="BodyFluid.KCD.StatPart_PiercingMaterialBeauty" />
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/StatDef[defName="PawnBeauty"]</xpath>
+      <value>
+        <parts>
+          <li Class="BodyFluid.KCD.StatPart_PiercingMaterialBeauty" />
+        </parts>
+      </value>
+    </nomatch>
+  </Operation>
+
 </Patch>

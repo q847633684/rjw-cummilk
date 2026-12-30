@@ -1,3 +1,4 @@
+using System.Linq;
 using BodyFluid.Core;
 using static BodyFluid.Data.ForemilkHindmilkMath;
 using RimWorld;
@@ -135,6 +136,7 @@ public static class MilkQualityHelper
             && ingester.IsBabyForNursing())
             LactationPhysiologyHelper.TryGiveColostrumImmunity(ingester, false);
         ApplyFlavorIngestEffects(ingester, show);
+        ApplyAgedReserveAndXenotypeEffects(ingester, food, show);
         EcoSocialHelper.NotifyWarmMilkDrink(ingester, food);
         // Royalty：贵族饮用优质奶额外满意
         if (BodyFluidSettings.enableMilkQuality && show != null && IsGood(show.milkQuality)
@@ -144,6 +146,56 @@ public static class MilkQualityHelper
             if (royal != null)
                 ingester.needs?.mood?.thoughts?.memories?.TryGainMemory(royal);
         }
+    }
+
+    /// <summary>4.2 单产主臻选熟成乳品 + 4.4 高脉安神蜜乳等特色风味饮用增益（纯无酒精）。</summary>
+    public static void ApplyAgedReserveAndXenotypeEffects(Pawn ingester, Thing food, Comp_ShowProducer show)
+    {
+        if (ingester == null || food?.def == null) return;
+        string defName = food.def.defName;
+
+        // 4.4 高脉安神蜜乳心情舒缓（Hediff 已由 outcomeDoers 挂载）
+        if (defName == "BodyFluid_HighmateNectarMilk")
+        {
+            ThoughtDef nectarThought = DefDatabase<ThoughtDef>.GetNamedSilentFail("BodyFluid_HighmateNectarThought");
+            if (nectarThought != null)
+                ingester.needs?.mood?.thoughts?.memories?.TryGainMemory(nectarThought);
+        }
+
+        // 4.2 单产主臻选熟成乳 / 熟成乳酪（纯无酒精）
+        if (defName != "BodyFluid_AgedReserveMilk" && defName != "BodyFluid_AgedReserveCheese")
+            return;
+
+        Pawn producer = show?.producer;
+        if (producer != null && producer != ingester && ingester.needs?.mood?.thoughts?.memories != null)
+        {
+            bool isPartner = LovePartnerRelationUtility.LovePartnerRelationExists(ingester, producer);
+            bool isKin = !isPartner && ingester.relations != null
+                && (ingester.relations.FamilyByBlood.Contains(producer)
+                    || ingester.relations.DirectRelationExists(PawnRelationDefOf.Parent, producer)
+                    || ingester.relations.DirectRelationExists(PawnRelationDefOf.Child, producer)
+                    || ingester.relations.DirectRelationExists(PawnRelationDefOf.Sibling, producer));
+
+            if (isPartner || isKin)
+            {
+                ThoughtDef bondDef = DefDatabase<ThoughtDef>.GetNamedSilentFail("BodyFluid_AgedReserveBondSipped");
+                if (bondDef != null)
+                {
+                    var mem = (Thought_MemorySocial)ThoughtMaker.MakeThought(bondDef);
+                    if (mem != null)
+                    {
+                        if (isPartner && bondDef.stages != null && bondDef.stages.Count > 1)
+                            mem.SetForcedStage(1);
+                        ingester.needs.mood.thoughts.memories.TryGainMemory(mem, producer);
+                    }
+                }
+                return;
+            }
+        }
+
+        ThoughtDef reserveDef = DefDatabase<ThoughtDef>.GetNamedSilentFail("BodyFluid_AgedReserveSipped");
+        if (reserveDef != null)
+            ingester.needs?.mood?.thoughts?.memories?.TryGainMemory(reserveDef);
     }
 
     /// <summary>异种风味饮用效果。见 记忆库/逻辑.md §12.16。</summary>

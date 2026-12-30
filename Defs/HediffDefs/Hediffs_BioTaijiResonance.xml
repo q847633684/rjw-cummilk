@@ -101,6 +101,9 @@
 		<initialSeverity>0.1</initialSeverity>
 		<maxSeverity>1.0</maxSeverity>
 		<defaultLabelColor>(0.84, 0.72, 0.98)</defaultLabelColor>
+		<comps>
+			<li Class="BodyFluid.Bond.HediffCompProperties_BioTaijiTip" />
+		</comps>
 		<stages>
 			<li>
 				<minSeverity>0.01</minSeverity>

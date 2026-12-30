@@ -58,19 +58,23 @@ public class GameComponent_FamilyDaily : GameComponent
         int now = Find.TickManager.TicksGame;
         if (now - lastLowFreqTick < LowFreqInterval) return;
         lastLowFreqTick = now;
-        TickSeparationAndReunion();
+        if (records.Count == 0) return;
+
+        // O(W + N)：本轮低频维护仅构建一次全图+世界存活 Pawn 索引，避免对每条记录线性扫描所有 Pawn。
+        Dictionary<int, Pawn> pawnsById = BuildPawnIndex();
+        TickSeparationAndReunion(pawnsById);
         DecayFriction();
-        PruneDeadRecords();
+        PruneDeadRecords(pawnsById);
     }
 
-    void TickSeparationAndReunion()
+    void TickSeparationAndReunion(Dictionary<int, Pawn> pawnsById)
     {
         int day = GenDate.DaysPassed;
         for (int i = 0; i < records.Count; i++)
         {
             FamilyDailyRecord rec = records[i];
-            Pawn a = FindPawn(rec.firstPawnId);
-            Pawn b = FindPawn(rec.secondPawnId);
+            pawnsById.TryGetValue(rec.firstPawnId, out Pawn a);
+            pawnsById.TryGetValue(rec.secondPawnId, out Pawn b);
             if (!FamilyDailyUtility.Qualifies(a, b)) continue;
             if (a.Map == b.Map)
             {
@@ -87,25 +91,23 @@ public class GameComponent_FamilyDaily : GameComponent
         }
     }
 
-    static void DecayFriction()
+    void DecayFriction()
     {
-        var gc = Instance;
-        if (gc == null) return;
-        for (int i = 0; i < gc.records.Count; i++)
+        for (int i = 0; i < records.Count; i++)
         {
-            FamilyDailyRecord rec = gc.records[i];
+            FamilyDailyRecord rec = records[i];
             if (rec.friction > 0f) rec.friction = UnityEngine.Mathf.Max(0f, rec.friction - 0.35f);
             if (rec.warmth < 100f && rec.friction < 15f) rec.warmth += 0.12f;
         }
     }
 
-    void PruneDeadRecords()
+    void PruneDeadRecords(Dictionary<int, Pawn> pawnsById)
     {
         for (int i = records.Count - 1; i >= 0; i--)
         {
             FamilyDailyRecord rec = records[i];
-            Pawn a = FindPawn(rec.firstPawnId);
-            Pawn b = FindPawn(rec.secondPawnId);
+            pawnsById.TryGetValue(rec.firstPawnId, out Pawn a);
+            pawnsById.TryGetValue(rec.secondPawnId, out Pawn b);
             bool aDead = a == null || a.Dead;
             bool bDead = b == null || b.Dead;
             if (aDead && bDead && rec.memories.Count == 0 && rec.warmth < 25f)
@@ -116,9 +118,9 @@ public class GameComponent_FamilyDaily : GameComponent
         }
     }
 
-    static Pawn FindPawn(int id)
+    static Dictionary<int, Pawn> BuildPawnIndex()
     {
-        if (id <= 0) return null;
+        var map = new Dictionary<int, Pawn>(64);
         List<Map> maps = Find.Maps;
         if (maps != null)
         {
@@ -129,18 +131,22 @@ public class GameComponent_FamilyDaily : GameComponent
                 for (int i = 0; i < pawns.Count; i++)
                 {
                     Pawn p = pawns[i];
-                    if (p != null && p.thingIDNumber == id) return p;
+                    if (p != null && p.thingIDNumber > 0)
+                        map[p.thingIDNumber] = p;
                 }
             }
         }
         List<Pawn> world = Find.WorldPawns?.AllPawnsAlive;
-        if (world == null) return null;
-        for (int i = 0; i < world.Count; i++)
+        if (world != null)
         {
-            Pawn p = world[i];
-            if (p != null && p.thingIDNumber == id) return p;
+            for (int i = 0; i < world.Count; i++)
+            {
+                Pawn p = world[i];
+                if (p != null && p.thingIDNumber > 0 && !map.ContainsKey(p.thingIDNumber))
+                    map[p.thingIDNumber] = p;
+            }
         }
-        return null;
+        return map;
     }
 
     public override void ExposeData()

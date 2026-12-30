@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_GlandCongestionThought.stages.0.label>轻度腺体郁结</BodyFluid_GlandCongestionThought.stages.0.label>
+	<BodyFluid_GlandCongestionThought.stages.0.description>长时间约束带来隐隐的胀闷与沉重感。</BodyFluid_GlandCongestionThought.stages.0.description>
+	<BodyFluid_GlandCongestionThought.stages.1.label>腺体郁结不适</BodyFluid_GlandCongestionThought.stages.1.label>
+	<BodyFluid_GlandCongestionThought.stages.1.description>持续积压的胀痛已经相当难受，我需要温和释放、泡温泉或接受理疗。</BodyFluid_GlandCongestionThought.stages.1.description>
+
+	<BodyFluid_GlandSoothingThought.stages.0.label>腺体郁结舒缓</BodyFluid_GlandSoothingThought.stages.0.label>
+	<BodyFluid_GlandSoothingThought.stages.0.description>积压已久的紧绷感悄然消散，只剩下温润宁静的轻松。</BodyFluid_GlandSoothingThought.stages.0.description>
+</LanguageData>

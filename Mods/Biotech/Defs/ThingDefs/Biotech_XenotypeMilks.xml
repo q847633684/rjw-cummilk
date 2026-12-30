@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 4.4 血族「绯红血乳」基因（Biotech，可提取，随 Sanguophage 异种挂载） -->
+	<GeneDef>
+		<defName>BodyFluid_Gene_Hemolactation</defName>
+		<label>hemolactation</label>
+		<labelShortAdj>hemolactating</labelShortAdj>
+		<description>Carriers infuse their mammary glands with hemogen while lactating, drawing a small amount of hemogen alongside nutrition to produce crimson blood-milk. Direct nursing or drinking crimson blood-milk gently replenishes a hemogenic recipient's hemogen without bite wounds or social stigma.</description>
+		<displayCategory>Hemogen</displayCategory>
+		<iconPath>UI/Icons/Genes/Gene_Hemogenic</iconPath>
+		<displayOrderInCategory>85</displayOrderInCategory>
+		<prerequisite>Hemogenic</prerequisite>
+		<biostatCpx>1</biostatCpx>
+		<biostatMet>0</biostatMet>
+	</GeneDef>
+
+	<!-- 4.4 绯红血乳（产奶联动消耗血原；饮用/亲喂温和为血族补血原，无咬伤惩罚） -->
+	<ThingDef ParentName="OrganicProductBase">
+		<defName>BodyFluid_CrimsonBloodMilk</defName>
+		<label>crimson blood-milk</label>
+		<description>Velvety ruby-tinted milk enriched with living hemogen from a hemolactating carrier. Nourishes normally and gently restores hemogen to hemogenic drinkers with none of the trauma or social stigma of bloodfeeding.</description>
+		<graphicData>
+			<graphicClass>Graphic_StackCount</graphicClass>
+			<texPath>Things/Item/Ingestible/HumanMilk</texPath>
+			<color>(215,75,90)</color>
+		</graphicData>
+		<stackLimit>25</stackLimit>
+		<socialPropernessMatters>true</socialPropernessMatters>
+		<statBases>
+			<MarketValue>30</MarketValue>
+			<Mass>0.765</Mass>
+			<MaxHitPoints>60</MaxHitPoints>
+			<Flammability>0.2</Flammability>
+			<Nutrition>0.85</Nutrition>
+			<FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman>
+		</statBases>
+		<ingestible>
+			<preferability>MealFine</preferability>
+			<foodType>AnimalProduct, Fluid</foodType>
+			<babiesCanIngest>false</babiesCanIngest>
+			<outcomeDoers>
+				<li Class="IngestionOutcomeDoer_OffsetHemogen">
+					<offset>0.25</offset>
+				</li>
+			</outcomeDoers>
+		</ingestible>
+		<thingCategories>
+			<li>FoodMeals</li>
+		</thingCategories>
+		<tradeTags>
+			<li>BodyFluid_DairyProduct</li>
+			<li>ExoticMisc</li>
+		</tradeTags>
+		<comps>
+			<li Class="CompProperties_Rottable">
+				<daysToRotStart>16</daysToRotStart>
+				<rotDestroys>true</rotDestroys>
+			</li>
+			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
+		</comps>
+	</ThingDef>
+
+	<!-- 4.4 高脉安神蜜乳（Highmate：心情+社交舒缓，无新成瘾） -->
+	<HediffDef>
+		<defName>BodyFluid_HighmateNectarCalm</defName>
+		<label>highmate nectar calm</label>
+		<description>Soothing nectar-milk from a highmate softens tension and lends effortless grace in conversation.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.92, 0.72, 0.88)</defaultLabelColor>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>30000</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+			<li Class="HediffCompProperties_DisappearsOnDeath" />
+		</comps>
+		<stages>
+			<li>
+				<statOffsets>
+					<SocialImpact>0.12</SocialImpact>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<ThoughtDef>
+		<defName>BodyFluid_HighmateNectarThought</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<durationDays>0.5</durationDays>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>soothed by highmate nectar-milk</label>
+				<description>Sweet, floral milk melted away my nerves and left me warm and sociable.</description>
+				<baseMoodEffect>4</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThingDef ParentName="OrganicProductBase">
+		<defName>BodyFluid_HighmateNectarMilk</defName>
+		<label>highmate nectar-milk</label>
+		<description>Fragrant, honey-sweet milk from a highmate. Gently uplifts mood and eases social interactions for half a day.</description>
+		<graphicData>
+			<graphicClass>Graphic_StackCount</graphicClass>
+			<texPath>Things/Item/Ingestible/HumanMilk</texPath>
+			<color>(255,222,240)</color>
+		</graphicData>
+		<stackLimit>25</stackLimit>
+		<socialPropernessMatters>true</socialPropernessMatters>
+		<statBases>
+			<MarketValue>28</MarketValue>
+			<Mass>0.765</Mass>
+			<MaxHitPoints>60</MaxHitPoints>
+			<Flammability>0.2</Flammability>
+			<Nutrition>0.85</Nutrition>
+			<FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman>
+		</statBases>
+		<ingestible>
+			<preferability>MealFine</preferability>
+			<foodType>AnimalProduct, Fluid</foodType>
+			<babiesCanIngest>false</babiesCanIngest>
+			<outcomeDoers>
+				<li Class="IngestionOutcomeDoer_GiveHediff">
+					<hediffDef>BodyFluid_HighmateNectarCalm</hediffDef>
+					<severity>1.0</severity>
+				</li>
+			</outcomeDoers>
+		</ingestible>
+		<thingCategories>
+			<li>FoodMeals</li>
+		</thingCategories>
+		<tradeTags>
+			<li>BodyFluid_DairyProduct</li>
+			<li>ExoticMisc</li>
+		</tradeTags>
+		<comps>
+			<li Class="CompProperties_Rottable">
+				<daysToRotStart>14</daysToRotStart>
+				<rotDestroys>true</rotDestroys>
+			</li>
+			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
+		</comps>
+	</ThingDef>
+
+	<!-- 4.4 炎魔抗寒辛乳（Impid：耐寒+移速微增，无新成瘾） -->
+	<HediffDef>
+		<defName>BodyFluid_ImpidSpiceWarmth</defName>
+		<label>impid ember warmth</label>
+		<description>Spiced impid milk kindles a steady internal warmth, warding off the chill and quickening one's stride.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.96, 0.58, 0.32)</defaultLabelColor>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>30000</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+			<li Class="HediffCompProperties_DisappearsOnDeath" />
+		</comps>
+		<stages>
+			<li>
+				<statOffsets>
+					<ComfyTemperatureMin>-10</ComfyTemperatureMin>
+					<MoveSpeed>0.15</MoveSpeed>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<ThingDef ParentName="OrganicProductBase">
+		<defName>BodyFluid_ImpidSpiceMilk</defName>
+		<label>impid spice-milk</label>
+		<description>Warm, mildly spiced milk from an impid. Improves cold tolerance and grants a light boost to movement speed for half a day.</description>
+		<graphicData>
+			<graphicClass>Graphic_StackCount</graphicClass>
+			<texPath>Things/Item/Ingestible/HumanMilk</texPath>
+			<color>(255,195,150)</color>
+		</graphicData>
+		<stackLimit>25</stackLimit>
+		<socialPropernessMatters>true</socialPropernessMatters>
+		<statBases>
+			<MarketValue>25</MarketValue>
+			<Mass>0.765</Mass>
+			<MaxHitPoints>60</MaxHitPoints>
+			<Flammability>0.2</Flammability>
+			<Nutrition>0.85</Nutrition>
+			<FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman>
+		</statBases>
+		<ingestible>
+			<preferability>MealSimple</preferability>
+			<foodType>AnimalProduct, Fluid</foodType>
+			<babiesCanIngest>false</babiesCanIngest>
+			<outcomeDoers>
+				<li Class="IngestionOutcomeDoer_GiveHediff">
+					<hediffDef>BodyFluid_ImpidSpiceWarmth</hediffDef>
+					<severity>1.0</severity>
+				</li>
+			</outcomeDoers>
+		</ingestible>
+		<thingCategories>
+			<li>FoodMeals</li>
+		</thingCategories>
+		<tradeTags>
+			<li>BodyFluid_DairyProduct</li>
+			<li>ExoticMisc</li>
+		</tradeTags>
+		<comps>
+			<li Class="CompProperties_Rottable">
+				<daysToRotStart>14</daysToRotStart>
+				<rotDestroys>true</rotDestroys>
+			</li>
+			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
+		</comps>
+	</ThingDef>
+
+	<!-- 4.4 土行矿质耐力乳（Dirtmole：采掘+劳作速度微增，无新成瘾） -->
+	<HediffDef>
+		<defName>BodyFluid_DirtmoleMineralVigor</defName>
+		<label>mineral endurance</label>
+		<description>Dense mineral-rich dirtmole milk steadies muscles and boosts stamina for mining and heavy labor.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.78, 0.72, 0.60)</defaultLabelColor>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>30000</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+			<li Class="HediffCompProperties_DisappearsOnDeath" />
+		</comps>
+		<stages>
+			<li>
+				<statFactors>
+					<MiningSpeed>1.12</MiningSpeed>
+					<WorkSpeedGlobal>1.06</WorkSpeedGlobal>
+					<RestFallRateFactor>0.90</RestFallRateFactor>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<ThingDef ParentName="OrganicProductBase">
+		<defName>BodyFluid_DirtmoleMineralMilk</defName>
+		<label>dirtmole mineral-milk</label>
+		<description>Thick, chalky mineral-rich milk from a dirtmole. Enhances mining speed, work stamina, and slows fatigue for half a day.</description>
+		<graphicData>
+			<graphicClass>Graphic_StackCount</graphicClass>
+			<texPath>Things/Item/Ingestible/HumanMilk</texPath>
+			<color>(215,205,190)</color>
+		</graphicData>
+		<stackLimit>25</stackLimit>
+		<socialPropernessMatters>true</socialPropernessMatters>
+		<statBases>
+			<MarketValue>25</MarketValue>
+			<Mass>0.765</Mass>
+			<MaxHitPoints>60</MaxHitPoints>
+			<Flammability>0.2</Flammability>
+			<Nutrition>0.85</Nutrition>
+			<FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman>
+		</statBases>
+		<ingestible>
+			<preferability>MealSimple</preferability>
+			<foodType>AnimalProduct, Fluid</foodType>
+			<babiesCanIngest>false</babiesCanIngest>
+			<outcomeDoers>
+				<li Class="IngestionOutcomeDoer_GiveHediff">
+					<hediffDef>BodyFluid_DirtmoleMineralVigor</hediffDef>
+					<severity>1.0</severity>
+				</li>
+			</outcomeDoers>
+		</ingestible>
+		<thingCategories>
+			<li>FoodMeals</li>
+		</thingCategories>
+		<tradeTags>
+			<li>BodyFluid_DairyProduct</li>
+			<li>ExoticMisc</li>
+		</tradeTags>
+		<comps>
+			<li Class="CompProperties_Rottable">
+				<daysToRotStart>16</daysToRotStart>
+				<rotDestroys>true</rotDestroys>
+			</li>
+			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
+		</comps>
+	</ThingDef>
+</Defs>

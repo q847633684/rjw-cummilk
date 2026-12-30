@@ -76,7 +76,11 @@ public static class CumpilationIntegration
         {
             donor.donor = CumProducerForNextSpawn;
             donor.donorKind = CumProducerForNextSpawn.kindDef;
-            donor.vitality = BodyFluid.Lactation.GenitalStateSync.ComputeSpermVitality(CumProducerForNextSpawn);
+            float vitality = BodyFluid.Lactation.GenitalStateSync.ComputeSpermVitality(CumProducerForNextSpawn);
+            HediffDef prepDef = DefDatabase<HediffDef>.GetNamedSilentFail(Recipe_HighVitalitySemenPrep.HediffDefName);
+            if (vitality > 0.001f && prepDef != null && CumProducerForNextSpawn.health?.hediffSet?.HasHediff(prepDef) == true)
+                vitality = UnityEngine.Mathf.Clamp01(UnityEngine.Mathf.Max(vitality + 0.18f, 0.95f));
+            donor.vitality = vitality;
             donor.filledAtTick = Find.TickManager?.TicksGame ?? -1;
         }
     }

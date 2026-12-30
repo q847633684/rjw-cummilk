@@ -13,16 +13,15 @@
        operation instead, and StatPart_BodyModSuppression is then never instantiated at all.
 
        Note <mods> matches the mod's display NAME, not its packageId. -->
-  <Operation Class="PatchOperationFindMod">
-    <mods>
-      <li>Ideology</li>
-    </mods>
-    <match Class="PatchOperationAdd">
-      <xpath>Defs/StatDef[defName="SlaveSuppressionFallRate"]/parts</xpath>
-      <value>
-        <li Class="BodyFluid.KCD.StatPart_BodyModSuppression" />
-      </value>
-    </match>
+  <Operation Class="PatchOperationSequence">
+    <operations>
+      <li Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Ideology">
+        <xpath>Defs/StatDef[defName="SlaveSuppressionFallRate"]/parts</xpath>
+        <value>
+          <li Class="BodyFluid.KCD.StatPart_BodyModSuppression" />
+        </value>
+      </li>
+    </operations>
   </Operation>
 
 </Patch>

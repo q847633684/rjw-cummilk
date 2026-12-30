@@ -372,4 +372,59 @@
 		</products>
 		<researchPrerequisite>BodyFluid_Research_BasicMilking</researchPrerequisite>
 	</RecipeDef>
+
+	<!-- 4.2 低质/前奶消化出口：浓缩远行蛋白膏（长保质、耐远行） -->
+	<RecipeDef>
+		<defName>BodyFluid_MakeForemilkProteinPaste</defName>
+		<label>make milk protein ration paste</label>
+		<description>Evaporate and press foremilk or ordinary human milk into shelf-stable protein ration paste ideal for long caravans.</description>
+		<jobString>Making milk protein paste.</jobString>
+		<workSpeedStat>CookSpeed</workSpeedStat>
+		<workSkill>Cooking</workSkill>
+		<effectWorking>Cook</effectWorking>
+		<soundWorking>Recipe_CookMeal</soundWorking>
+		<workAmount>450</workAmount>
+		<allowMixingIngredients>true</allowMixingIngredients>
+		<recipeUsers>
+			<li>FueledStove</li>
+			<li>ElectricStove</li>
+			<li>Campfire</li>
+		</recipeUsers>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>BodyFluid_HumanMilk</li>
+						<li MayRequire="vanillaracesexpanded.fungoid">BodyFluid_FungoidSporeMilk</li>
+						<li MayRequire="vanillaracesexpanded.phytokin">BodyFluid_PhytokinSapMilk</li>
+						<li MayRequire="Ludeon.RimWorld.Anomaly">BodyFluid_AlienMilk</li>
+						<li MayRequire="Ludeon.RimWorld.Biotech">BodyFluid_CrimsonBloodMilk</li>
+						<li MayRequire="Ludeon.RimWorld.Biotech">BodyFluid_HighmateNectarMilk</li>
+						<li MayRequire="Ludeon.RimWorld.Biotech">BodyFluid_ImpidSpiceMilk</li>
+						<li MayRequire="Ludeon.RimWorld.Biotech">BodyFluid_DirtmoleMineralMilk</li>
+					</thingDefs>
+				</filter>
+				<count>2</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>BodyFluid_HumanMilk</li>
+				<li MayRequire="vanillaracesexpanded.fungoid">BodyFluid_FungoidSporeMilk</li>
+				<li MayRequire="vanillaracesexpanded.phytokin">BodyFluid_PhytokinSapMilk</li>
+				<li MayRequire="Ludeon.RimWorld.Anomaly">BodyFluid_AlienMilk</li>
+				<li MayRequire="Ludeon.RimWorld.Biotech">BodyFluid_CrimsonBloodMilk</li>
+				<li MayRequire="Ludeon.RimWorld.Biotech">BodyFluid_HighmateNectarMilk</li>
+				<li MayRequire="Ludeon.RimWorld.Biotech">BodyFluid_ImpidSpiceMilk</li>
+				<li MayRequire="Ludeon.RimWorld.Biotech">BodyFluid_DirtmoleMineralMilk</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<BodyFluid_ForemilkProteinPaste>2</BodyFluid_ForemilkProteinPaste>
+		</products>
+		<skillRequirements>
+			<Cooking>2</Cooking>
+		</skillRequirements>
+		<researchPrerequisite>BodyFluid_Research_BasicMilking</researchPrerequisite>
+	</RecipeDef>
 </Defs>

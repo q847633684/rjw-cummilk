@@ -29,9 +29,17 @@ public static class SiblingBondState
 
     public static SiblingBondStatus GetStatus(Pawn a, Pawn b)
     {
-        if (!PassesRelationGate(a, b)) return SiblingBondStatus.Suspended;
         if (!PassesGlobalSwitch) return SiblingBondStatus.Suspended;
-        if (a.Dead ^ b.Dead) return SiblingBondStatus.Memorial;
+        if (a == null || b == null || a == b || a.Destroyed || b.Destroyed)
+            return SiblingBondStatus.Suspended;
+        if (a.RaceProps?.Humanlike != true || b.RaceProps?.Humanlike != true)
+            return SiblingBondStatus.Suspended;
+        if (!SiblingBondUtility.IsSiblingRelation(a, b))
+            return SiblingBondStatus.Suspended;
+        if (a.Dead && b.Dead)
+            return SiblingBondStatus.Suspended;
+        if (a.Dead ^ b.Dead)
+            return SiblingBondStatus.Memorial;
         if (!LovePartnerRelationUtility.LovePartnerRelationExists(a, b))
             return SiblingBondStatus.Separated;
         return GameComponent_SiblingBond.Instance?.GetStatus(a, b) ?? SiblingBondStatus.Normal;

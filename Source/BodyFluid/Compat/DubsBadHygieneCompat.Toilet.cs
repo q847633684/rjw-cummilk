@@ -16,8 +16,8 @@ public static partial class DubsBadHygieneCompat
         if (!IsDubsBadHygieneModPresent()) return;
         try
         {
-            PatchToiletGiver(harmony, "JobGiver_UseToilet");
-            PatchToiletGiver(harmony, "JobGiver_UseToiletUrgent");
+            PatchToiletGiver(harmony, "DubsBadHygiene.JobGiver_UseToilet");
+            PatchToiletGiver(harmony, "DubsBadHygiene.JobGiver_UseToiletUrgent");
         }
         catch (Exception ex)
         {

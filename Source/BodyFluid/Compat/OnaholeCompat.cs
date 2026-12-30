@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq.Expressions;
 using System.Reflection;
 using HarmonyLib;
+using BodyFluid.Core;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -34,7 +35,12 @@ public static class OnaholeCompat
     static Func<object, List<float>> _milkingMilkPerTickGetter;
     static ThingDef _cumpilationPlugDef;
     static readonly Dictionary<int, PumpPauseState> PauseByPawnId = new();
-    static readonly List<string> OnaholeModPackageIds = new() { "rjw.onahole", "rim.job.world.onahole" };
+    static readonly List<string> OnaholeModPackageIds = new()
+    {
+        "rjw.onahole",
+        "rim.job.world.onahole",
+        "rim.job.world.onahole.ext"
+    };
     static bool? _installed;
 
     public static bool Installed
@@ -249,7 +255,36 @@ public static class OnaholeCompat
 
         object bed = _milkingBedGetter?.Invoke(__instance);
         if (bed != null && _bedPumpMilkDel != null)
-            _bedPumpMilkDel(bed, drained, pawn.MilkDef());
+        {
+            ThingDef milkDef = pawn.MilkDef();
+            float pumpUnits = ConvertDrainedPoolToBedItems(drained, milkDef);
+            _bedPumpMilkDel(bed, pumpUnits, milkDef);
+        }
         return false;
+    }
+
+    /// <summary>
+    /// 将乳池当量换算为 Onahole 床储奶件数：人奶基准 1 池单位 = 1 瓶（0.85 营养），
+    /// 动物奶（如原版 Milk，0.05 营养/份）按营养等价换算为 17 份/池单位，排除精液等极低营养体液。
+    /// </summary>
+    static float ConvertDrainedPoolToBedItems(float drainedPool, ThingDef milkDef)
+    {
+        if (drainedPool <= 0f || milkDef == null) return drainedPool;
+        ThingDef humanMilk = BodyFluidDefOf.BodyFluid_HumanMilk;
+        if (milkDef == humanMilk) return drainedPool;
+        if (milkDef.defName == "Cumpilation_Cum" || milkDef.defName == "BodyFluid_FrozenSemenStraw")
+            return drainedPool;
+
+        float humanNut = humanMilk?.ingestible?.CachedNutrition ?? 0.85f;
+        if (humanNut <= 0.01f) humanNut = 0.85f;
+
+        if (milkDef.defName == "Milk")
+            return drainedPool * (humanNut / FluidRecipeMath.VanillaMilkNutrition);
+
+        float itemNut = milkDef.ingestible?.CachedNutrition ?? 0f;
+        if (itemNut >= 0.04f && itemNut < humanNut - 0.01f)
+            return drainedPool * Mathf.Clamp(humanNut / itemNut, 1f, 30f);
+
+        return drainedPool;
     }
 }

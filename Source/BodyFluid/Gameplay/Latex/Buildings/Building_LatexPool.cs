@@ -259,6 +259,9 @@ public class Building_LatexPool : Building, IProducerFluidTank
         if (pawn.needs?.joy != null)
             pawn.needs.joy.CurLevel = Mathf.Min(1f, pawn.needs.joy.CurLevel + 0.008f);
 
+        // 4.6 乳胶温泉浸泡清除腺体郁结并转为舒缓增益
+        pawn.GetAnatomyComp()?.RelieveGlandCongestion(grantReliefEvenIfMild: false);
+
         if (fluidMode == PoolFluidMode.OrdinaryLatex)
         {
             LatexCommonUtil.ApplyTimedHediff(pawn, BodyFluidDefOf.BodyFluid_LatexGlossCoating, GlossFilmTicks);

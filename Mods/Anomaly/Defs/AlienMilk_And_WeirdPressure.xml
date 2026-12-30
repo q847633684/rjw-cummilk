@@ -81,4 +81,168 @@
 			</li>
 		</stages>
 	</HediffDef>
+
+	<!-- 4.3 虚空凝乳精华（暗黑研究效率 + 灵能敏感度短时增益，无成瘾） -->
+	<HediffDef>
+		<defName>BodyFluid_VoidCurdBuff</defName>
+		<label>void-curd lucidity</label>
+		<description>Refined alien milk curds sharpen perception of dark psychic resonance, temporarily accelerating dark research and heightening psychic sensitivity without risk of addiction.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.55, 0.85, 0.72)</defaultLabelColor>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>120000</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+			<li Class="HediffCompProperties_DisappearsOnDeath" />
+		</comps>
+		<stages>
+			<li>
+				<statFactors>
+					<StudyEfficiency>1.25</StudyEfficiency>
+					<PsychicSensitivity>1.20</PsychicSensitivity>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<ThingDef ParentName="MakeableDrugBase">
+		<defName>BodyFluid_VoidCurdSerum</defName>
+		<label>void-curd serum</label>
+		<description>A refined non-addictive tonic distilled from alien milk and bioferrite. Grants 2 days of heightened dark study efficiency and psychic sensitivity.</description>
+		<graphicData>
+			<texPath>Things/Item/Ingestible/AlienMilk</texPath>
+			<graphicClass>Graphic_StackCount</graphicClass>
+			<color>(165,245,215)</color>
+		</graphicData>
+		<rotatable>false</rotatable>
+		<statBases>
+			<WorkToMake>600</WorkToMake>
+			<MarketValue>65</MarketValue>
+			<Mass>0.1</Mass>
+		</statBases>
+		<techLevel>Industrial</techLevel>
+		<ingestible>
+			<drugCategory>Medical</drugCategory>
+			<foodType>Processed, Fluid</foodType>
+			<baseIngestTicks>240</baseIngestTicks>
+			<nurseable>true</nurseable>
+			<ingestHoldUsesTable>false</ingestHoldUsesTable>
+			<ingestCommandString>Drink {0}</ingestCommandString>
+			<ingestReportString>Drinking {0}.</ingestReportString>
+			<useEatingSpeedStat>false</useEatingSpeedStat>
+			<outcomeDoers>
+				<li Class="IngestionOutcomeDoer_GiveHediff">
+					<hediffDef>BodyFluid_VoidCurdBuff</hediffDef>
+					<severity>1.0</severity>
+				</li>
+			</outcomeDoers>
+		</ingestible>
+		<recipeMaker>
+			<researchPrerequisite>BodyFluid_Research_BasicFluidDrugs</researchPrerequisite>
+			<workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+			<workSkill>Intellectual</workSkill>
+			<skillRequirements>
+				<Intellectual>5</Intellectual>
+			</skillRequirements>
+			<recipeUsers>
+				<li>DrugLab</li>
+			</recipeUsers>
+			<soundWorking>Recipe_Drug</soundWorking>
+		</recipeMaker>
+		<costList>
+			<BodyFluid_AlienMilk>1</BodyFluid_AlienMilk>
+			<Bioferrite>4</Bioferrite>
+		</costList>
+		<comps>
+			<li Class="CompProperties_Drug">
+				<addictiveness>0</addictiveness>
+				<listOrder>1020</listOrder>
+				<overdoseSeverityOffset>
+					<min>0</min>
+					<max>0</max>
+				</overdoseSeverityOffset>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<!-- 4.3 收容镇静乳剂：作用于收容实体，压低活跃度并延长越狱冷却 -->
+	<HediffDef>
+		<defName>BodyFluid_ContainmentSedated</defName>
+		<label>sedative milk emulsion</label>
+		<description>A heavy bioferrite-stabilized alien milk emulsion calms this entity, suppressing agitation and greatly delaying escape attempts for 3 days.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.45, 0.72, 0.85)</defaultLabelColor>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>180000</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+			<li Class="HediffCompProperties_DisappearsOnDeath" />
+		</comps>
+		<stages>
+			<li>
+				<capMods>
+					<li>
+						<capacity>Moving</capacity>
+						<offset>-0.15</offset>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<ThingDef ParentName="ResourceBase">
+		<defName>BodyFluid_ContainmentSedativeEmulsion</defName>
+		<label>containment sedative emulsion</label>
+		<description>A soothing bioferrite-laced emulsion distilled from alien milk. Right-click with a colonist to administer it to an entity held on a containment platform, immediately lowering activity and lengthening escape intervals for 3 days.</description>
+		<graphicData>
+			<texPath>Things/Item/Ingestible/BodyFluid_OxytocinSpray</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<color>(145,205,245)</color>
+		</graphicData>
+		<stackLimit>15</stackLimit>
+		<statBases>
+			<WorkToMake>700</WorkToMake>
+			<MarketValue>70</MarketValue>
+			<Mass>0.25</Mass>
+			<Flammability>0.2</Flammability>
+		</statBases>
+		<thingCategories>
+			<li>Manufactured</li>
+		</thingCategories>
+		<recipeMaker>
+			<researchPrerequisite>BodyFluid_Research_BasicFluidDrugs</researchPrerequisite>
+			<workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+			<workSkill>Intellectual</workSkill>
+			<skillRequirements>
+				<Intellectual>5</Intellectual>
+			</skillRequirements>
+			<recipeUsers>
+				<li>DrugLab</li>
+			</recipeUsers>
+			<soundWorking>Recipe_Drug</soundWorking>
+		</recipeMaker>
+		<costList>
+			<BodyFluid_AlienMilk>1</BodyFluid_AlienMilk>
+			<Bioferrite>6</Bioferrite>
+			<MedicineHerbal>2</MedicineHerbal>
+		</costList>
+		<comps>
+			<li Class="BodyFluid.Lactation.CompProperties_ContainmentSedative">
+				<activityDrop>0.35</activityDrop>
+				<sedativeSeverity>1.0</sedativeSeverity>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<JobDef>
+		<defName>BodyFluid_AdministerContainmentSedative</defName>
+		<driverClass>BodyFluid.Lactation.JobDriver_AdministerContainmentSedative</driverClass>
+		<reportString>administering sedative emulsion to TargetA.</reportString>
+		<allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+		<casualInterruptible>false</casualInterruptible>
+	</JobDef>
 </Defs>

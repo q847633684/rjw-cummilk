@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
-	<!-- 仅限人形 BodyDef（Human 或含 Torso+Waist+Pelvis 的外星/HAR 人形，晚于 RJW 加载），挂载 2 个男女通用真实腔室：
+	<!-- 仅限人形 BodyDef（Human 或含 Torso+Waist+Pelvis 的外星/HAR 人形，含 Pelvis 位于 corePart 直属或 Waist 子树下的 HAR 结构，晚于 RJW 加载），挂载 2 个男女通用真实腔室：
 	     Pelvis -> BodyFluid_Bladder（唯一膀胱，绝不挂在阴茎/小阴唇下，绝不连坐删除）
 	     Anus -> BodyFluid_Rectum（唯一直肠） -->
+
+	<!-- 1A) 标准人形：corePart/parts/li[def="Pelvis"] -->
 	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/BodyDef[defName="Human" or corePart[def="Torso" and parts/li[def="Waist"] and parts/li[def="Pelvis"]]]/corePart/parts/li[def="Pelvis" and parts]/parts</xpath>
+		<xpath>Defs/BodyDef[defName="Human" or corePart[def="Torso" and parts/li[def="Waist"] and (parts/li[def="Pelvis"] or parts/li[def="Waist"]/parts/li[def="Pelvis"])]]/corePart/parts/li[def="Pelvis" and parts and not(parts/li[def="BodyFluid_Bladder"])]/parts</xpath>
 		<match Class="PatchOperationAdd">
-			<xpath>Defs/BodyDef[defName="Human" or corePart[def="Torso" and parts/li[def="Waist"] and parts/li[def="Pelvis"]]]/corePart/parts/li[def="Pelvis" and parts]/parts</xpath>
+			<xpath>Defs/BodyDef[defName="Human" or corePart[def="Torso" and parts/li[def="Waist"] and (parts/li[def="Pelvis"] or parts/li[def="Waist"]/parts/li[def="Pelvis"])]]/corePart/parts/li[def="Pelvis" and parts and not(parts/li[def="BodyFluid_Bladder"])]/parts</xpath>
 			<value>
 				<li>
 					<def>BodyFluid_Bladder</def>
@@ -22,9 +24,9 @@
 	</Operation>
 
 	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/BodyDef[defName="Human" or corePart[def="Torso" and parts/li[def="Waist"] and parts/li[def="Pelvis"]]]/corePart/parts/li[def="Pelvis" and not(parts)]</xpath>
+		<xpath>Defs/BodyDef[defName="Human" or corePart[def="Torso" and parts/li[def="Waist"] and (parts/li[def="Pelvis"] or parts/li[def="Waist"]/parts/li[def="Pelvis"])]]/corePart/parts/li[def="Pelvis" and not(parts)]</xpath>
 		<match Class="PatchOperationAdd">
-			<xpath>Defs/BodyDef[defName="Human" or corePart[def="Torso" and parts/li[def="Waist"] and parts/li[def="Pelvis"]]]/corePart/parts/li[def="Pelvis" and not(parts)]</xpath>
+			<xpath>Defs/BodyDef[defName="Human" or corePart[def="Torso" and parts/li[def="Waist"] and (parts/li[def="Pelvis"] or parts/li[def="Waist"]/parts/li[def="Pelvis"])]]/corePart/parts/li[def="Pelvis" and not(parts)]</xpath>
 			<value>
 				<parts>
 					<li>
@@ -41,10 +43,50 @@
 		</match>
 	</Operation>
 
+	<!-- 1B) HAR 兼容：Pelvis 挂在 corePart/parts/li[def="Waist"]/parts 下 -->
 	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/BodyDef[defName="Human" or corePart[def="Torso" and parts/li[def="Waist"] and parts/li[def="Pelvis"]]]/corePart/parts/li[def="Anus" and parts]/parts</xpath>
+		<xpath>Defs/BodyDef[corePart[def="Torso" and not(parts/li[def="Pelvis"]) and parts/li[def="Waist"]/parts/li[def="Pelvis"]]]/corePart/parts/li[def="Waist"]/parts/li[def="Pelvis" and parts and not(parts/li[def="BodyFluid_Bladder"])]/parts</xpath>
 		<match Class="PatchOperationAdd">
-			<xpath>Defs/BodyDef[defName="Human" or corePart[def="Torso" and parts/li[def="Waist"] and parts/li[def="Pelvis"]]]/corePart/parts/li[def="Anus" and parts]/parts</xpath>
+			<xpath>Defs/BodyDef[corePart[def="Torso" and not(parts/li[def="Pelvis"]) and parts/li[def="Waist"]/parts/li[def="Pelvis"]]]/corePart/parts/li[def="Waist"]/parts/li[def="Pelvis" and parts and not(parts/li[def="BodyFluid_Bladder"])]/parts</xpath>
+			<value>
+				<li>
+					<def>BodyFluid_Bladder</def>
+					<coverage>0.25</coverage>
+					<height>Bottom</height>
+					<depth>Inside</depth>
+					<groups>
+						<li>Torso</li>
+					</groups>
+				</li>
+			</value>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/BodyDef[corePart[def="Torso" and not(parts/li[def="Pelvis"]) and parts/li[def="Waist"]/parts/li[def="Pelvis"]]]/corePart/parts/li[def="Waist"]/parts/li[def="Pelvis" and not(parts)]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/BodyDef[corePart[def="Torso" and not(parts/li[def="Pelvis"]) and parts/li[def="Waist"]/parts/li[def="Pelvis"]]]/corePart/parts/li[def="Waist"]/parts/li[def="Pelvis" and not(parts)]</xpath>
+			<value>
+				<parts>
+					<li>
+						<def>BodyFluid_Bladder</def>
+						<coverage>0.25</coverage>
+						<height>Bottom</height>
+						<depth>Inside</depth>
+						<groups>
+							<li>Torso</li>
+						</groups>
+					</li>
+				</parts>
+			</value>
+		</match>
+	</Operation>
+
+	<!-- 2A) 标准人形：corePart/parts/li[def="Anus"] -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/BodyDef[defName="Human" or corePart[def="Torso" and parts/li[def="Waist"] and (parts/li[def="Pelvis"] or parts/li[def="Waist"]/parts/li[def="Pelvis"])]]/corePart/parts/li[def="Anus" and parts and not(parts/li[def="BodyFluid_Rectum"])]/parts</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/BodyDef[defName="Human" or corePart[def="Torso" and parts/li[def="Waist"] and (parts/li[def="Pelvis"] or parts/li[def="Waist"]/parts/li[def="Pelvis"])]]/corePart/parts/li[def="Anus" and parts and not(parts/li[def="BodyFluid_Rectum"])]/parts</xpath>
 			<value>
 				<li>
 					<def>BodyFluid_Rectum</def>
@@ -60,9 +102,48 @@
 	</Operation>
 
 	<Operation Class="PatchOperationConditional">
-		<xpath>Defs/BodyDef[defName="Human" or corePart[def="Torso" and parts/li[def="Waist"] and parts/li[def="Pelvis"]]]/corePart/parts/li[def="Anus" and not(parts)]</xpath>
+		<xpath>Defs/BodyDef[defName="Human" or corePart[def="Torso" and parts/li[def="Waist"] and (parts/li[def="Pelvis"] or parts/li[def="Waist"]/parts/li[def="Pelvis"])]]/corePart/parts/li[def="Anus" and not(parts)]</xpath>
 		<match Class="PatchOperationAdd">
-			<xpath>Defs/BodyDef[defName="Human" or corePart[def="Torso" and parts/li[def="Waist"] and parts/li[def="Pelvis"]]]/corePart/parts/li[def="Anus" and not(parts)]</xpath>
+			<xpath>Defs/BodyDef[defName="Human" or corePart[def="Torso" and parts/li[def="Waist"] and (parts/li[def="Pelvis"] or parts/li[def="Waist"]/parts/li[def="Pelvis"])]]/corePart/parts/li[def="Anus" and not(parts)]</xpath>
+			<value>
+				<parts>
+					<li>
+						<def>BodyFluid_Rectum</def>
+						<coverage>0.55</coverage>
+						<height>Bottom</height>
+						<depth>Inside</depth>
+						<groups>
+							<li>Torso</li>
+						</groups>
+					</li>
+				</parts>
+			</value>
+		</match>
+	</Operation>
+
+	<!-- 2B) HAR 兼容：Anus 挂在 Waist 子树下 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/BodyDef[corePart[def="Torso" and not(parts/li[def="Anus"]) and parts/li[def="Waist"]/parts/li[def="Anus"]]]/corePart/parts/li[def="Waist"]/parts/li[def="Anus" and parts and not(parts/li[def="BodyFluid_Rectum"])]/parts</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/BodyDef[corePart[def="Torso" and not(parts/li[def="Anus"]) and parts/li[def="Waist"]/parts/li[def="Anus"]]]/corePart/parts/li[def="Waist"]/parts/li[def="Anus" and parts and not(parts/li[def="BodyFluid_Rectum"])]/parts</xpath>
+			<value>
+				<li>
+					<def>BodyFluid_Rectum</def>
+					<coverage>0.55</coverage>
+					<height>Bottom</height>
+					<depth>Inside</depth>
+					<groups>
+						<li>Torso</li>
+					</groups>
+				</li>
+			</value>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/BodyDef[corePart[def="Torso" and not(parts/li[def="Anus"]) and parts/li[def="Waist"]/parts/li[def="Anus"]]]/corePart/parts/li[def="Waist"]/parts/li[def="Anus" and not(parts)]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/BodyDef[corePart[def="Torso" and not(parts/li[def="Anus"]) and parts/li[def="Waist"]/parts/li[def="Anus"]]]/corePart/parts/li[def="Waist"]/parts/li[def="Anus" and not(parts)]</xpath>
 			<value>
 				<parts>
 					<li>

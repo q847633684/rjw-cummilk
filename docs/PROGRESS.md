@@ -1,11 +1,25 @@
 # 体液（Body Fluids / TianTian.BodyFluids）总进度与状态（PROGRESS）
 
-> HEAD: `09d8e9af` + 本轮提交 | 更新时间: 2026-12-30 10:05 (北京时间)
+> HEAD: `2d7dfce7` + 本轮 WIP（Wave 1 + Wave 2） | 更新时间: 2026-12-30 14:30 (北京时间)
 > 本文件是唯一活跃进度与状态真源。历史记录见 `docs/archive/`，多 AI 交接见 `docs/HANDOFF.md`，实机人工验收见 `docs/QA_CHECKLIST.md`，挂起贴图见 `docs/ART_BACKLOG.md`。
 
 ## 1. 近期落地（已入库）
 
-- **1.7 原生钩子迁移 + 7 大域全量深度审阅修复（2026-12-30）**：
+- **Wave 1 全域机制/性能/UI/外部生态联动修复 + Wave 2 七项新玩法扩展（4.2～4.8）（2026-12-30 WIP）**：
+  - [x] **Wave 1 Lactation 与权限核心修复**：便携泵未外接变地面污渍并附警示；`BodyPortResolver` 伴侣死/倒/离图互锁豁免；`AccessPolicyCore` 放行持实体钥自救与持钥医疗手术（同步更新 `AccessPolicyTests`）；`TryWarmRoomMastitisRelief` 节流至 250-tick 与早退；`PawnRenderNode_BodyFluidOverlays` 廉价门控；`Patch_CompRottable_Unified` O(1) 活跃冻精罐查表与静态缓存；远行/乳胶舱暂停回乳衰减；`RaceMilkDefaultsBootstrap` 补 `VRE_Gauranlenkin`/`VRE_Animakin`；床边站多堆二级菜单；清理 3 项旧 NHT 纸娃娃符号巡检。
+  - [x] **Wave 1 Gameplay（Fluids / Latex / Bond / RJW）核心修复**：独立肛塞无菌袋 250-tick 驱动与 O(W+N) 清理；互锁应急伴侣死亡/离图可达并停用独立泵强榨；乳胶舱停层契约弹出与人奶疗伤扣液；跨腔室/无菌袋/手动灌注按绝对 mL 守恒及精液共享三腔室容量；`CleanupProducerlessItems` 降频 15000-tick、豁免商业人奶/冷冻样本/活跃冻精罐/`producerKind` 并禁扫 `BuildingArtificial`；活性乳胶 1:1:1 经济守恒；生物太极数值悬停可视化、原版奶按营养折算 mL、无契约停止漂移与死 Pawn 清理；后期同化肝肾抗毒与仿生覆膜温和化；喂食机与假阳具工位对齐三模块权限；修复 `SiblingBondState` 判定顺序。
+  - [x] **Wave 1 外部生态联动与 PipeSystem/Cumpilation/ACI 优化**：`RjwGenesCompat` 非虚直调防递归与分补丁容错；`SiblingGenesCompat` 修正真实类名；`OnaholeCompat` 补 `rim.job.world.onahole.ext` 与动物奶营养等价换算、`DropCumFilth` 恢复 `LookupFluidGatheringDef` IL 锚点；`RjwStretchingCompat` 读 `originalSeverity` 并排除撕裂伤；`DubsBadHygieneCompat` 补 `HotTub`/`Sauna` 与全限定名；新建 `VanillaRanchingCompat` 与 `Mods/NMM/Patches/Patch_NmmApparel.xml`；`QuirksCompat` 补 7 项软桥；4 份补丁升级 `MayRequire`/`MayRequireAnyOf`；`PipeSystem` 以 `Comp_DrawAttachments` 替代全局 `DrawAt`；`Bukkake`/`ACI` 性能优化。
+  - [x] **Wave 1 UI/UX 升级与本地化**：白名单窗去死按钮、修 `OpenFocused`、加视口裁剪与快捷操作；`BodyFluidSettings` 零分配 `HashCode` 指纹、防 `MenstruationCompat.IsFluidsOverridingCumpilation` 污染落盘与 `RestoreDefaults()`；6 页签设置页专家参数折叠、Radio 互斥、Mod 安装标示与二次确认；右键锁具/无菌袋/NHT 快捷菜单减负；新增 102 对 Keyed 键。
+  - [x] **Wave 2 新玩法扩展（4.2～4.8；4.1 明确跳过）**：
+    - 4.2 单产主无酒精臻选窖藏（`MilkAgingMath` + 5 项单测、`BodyFluid_MilkAgingCask`、`BodyFluid_AgedReserveMilk`/`Cheese` 与 `BodyFluid_ForemilkProteinPaste`）；
+    - 4.3 Anomaly 虚空异奶炼成（`BodyFluid_VoidCurdSerum`、`BodyFluid_ContainmentSedativeEmulsion` + 越狱 MTB ×2.5）与诡秘乳压排空析出活铁/暗黑研究；
+    - 4.4 Biotech 血族 `BodyFluid_Gene_Hemolactation` 绯红血乳（联动耗血原、无咬伤补血原）与 Highmate/Impid/Dirtmole 三异种风味奶；
+    - 4.5 生物太极灵液共鸣（接 KCD 穿孔容差 + Royalty 灵能双修回 focus/散热）与 Ideology `BodyFluid_HarmonizationRite` 调和仪；
+    - 4.6 22 节点腺体郁结（`BodyFluid_GlandCongestion` → 温泉/伴侣/理疗转舒缓）与 3 项可逆生殖医学手术（严格守 `AdultSurgeryAge` + `DefModExtension_SurgeryAccess`）；
+    - 4.7 KCD 穿孔材质共鸣（活铁/灵能容差、金/玉社交美观、玻璃钢/铀奴隶压制，绝不改产量）与伴侣锻造/安装烙印心情；
+    - 4.8 PipeSystem 动物奶末端自动化（`BodyFluid_MilkPipeTrough` 恒温奶槽 + `Building_FluidFeedMachine` 仅原版动物奶 `Milk` 自动补液软桥）；
+    - Wave 2 补齐 38 对 Keyed 键与 49 个新增 Def 中文 `DefInjected`。
+- **`2d7dfce7` 1.7 原生钩子迁移 + 7 大域全量深度审阅修复（2026-12-30）**：
   - **1.7 原生架构减负**：`Comp_HediffApparel` / `Comp_LivingLatexSuit` / `Comp_NanoBodysuit` 迁移至原生 `Notify_Equipped`/`Notify_Unequipped` 与 `PostPreApplyDamage`；`StatPart_SiblingCoSleepRest`、`StatPart_ACIBloodlineMeditation`、`Comp_BodyFluidMilkable.CompGetGizmosExtra()` 与 `PawnRenderNode_BodyFluidOverlays` 替代全局 Harmony 补丁；清理 8 处自补丁并将热方法合并为统一 Hub（`Patch_CompRottable_Unified`、`Patch_RecipeMakeProductsHub` 等）。
   - **7 大域全量审阅修复（26 High + 30 Medium + 24 Low 全部清零）**：
     - 核心与纯计算：补全预设指纹 7 字段与 Simple 预设参数；`Data/` 纯公式全面防 `NaN`/`Infinity`/溢出；拆分 `BreastPoolSideMetrics` 并新增 7 项单元测试（**116/116** 通过）。
@@ -80,10 +94,10 @@
 
 ## 5. 仓库基线指标（2026-12-30 实测）
 
-- 本地化 Keyed（全仓 100% `BodyFluid.*` 零例外）：主包 `5` 文件 `EN=1680 / ZH=1680`；`Integrations/ACI` `113` 键；`Integrations/KCD` `26` 键；`Integrations/PipeSystem` `4` 键（全部 1:1 零差异、0 重复键）
-- 源码与 Def 结构：`7` 层纵向目录（`Data` 29 文件 / `Lactation` / `Gameplay` / `Modules`），`Defs/` 根目录 `0` 散落文件，0 裸 `defName`，根 `DefInjected` 0 可选模组残留
+- 本地化 Keyed（全仓 100% `BodyFluid.*` 零例外）：主包 `5` 文件 `EN=1810 / ZH=1810`；`Integrations/ACI` `113` 键；`Integrations/KCD` `31` 键；`Integrations/PipeSystem` `6` 键（合计 `1960/1960`，全部 1:1 零差异、0 重复键、0 裸键）
+- 源码与 Def 结构：`7` 层纵向目录（`Data` 30 文件 / `Lactation` / `Gameplay` / `Modules`），`Defs/` 根目录 `0` 散落文件，0 裸 `defName`，根 `DefInjected` 0 可选模组残留
 - 身体架构：`6` 通用真实 `BodyPartDef` + `22` XML `AnatomyNodeDef`
-- 外部兼容：`11` `Mods/*` + `11` `Integrations/*` + `Compat/AnatomyXRayCompat.cs`（独立模组无硬引用软桥）
+- 外部兼容：`12` `Mods/*`（含新建 `Mods/NMM`）+ `11` `Integrations/*` + `Compat/AnatomyXRayCompat.cs`（独立模组无硬引用软桥）
 - 目标环境：RimWorld `1.7`（`net10.0`），日常编译沿用 RJW `1.6` 程序集回退
-- 最新验证：`PrePushCheck.ps1` **全部通过**（3 工程 **0 警告 0 错误**、`BodyFluid.Tests` **116/116** 通过、全范围 Keyed DOM 1:1 通过、XML 0 错误、DLL 反射 × XML **940/940 0 缺失**、`tools/_audit_tex_paths.py` **0 缺失**）
+- 最新验证：`PrePushCheck.ps1` **全部通过**（3 工程 **0 警告 0 错误**、`BodyFluid.Tests` **122/122** 通过、全范围 Keyed DOM 1:1 通过、XML 0 错误、DLL 反射 × XML **966/966 0 缺失**、C# `.Translate()` **0 缺失**、`tools/_audit_tex_paths.py` **0 缺失**）
 - 产出 DLL 精确路径：`Versions/1.7/Assemblies/BodyFluid.dll`、`Versions/1.7/Integrations/PipeSystem/Assemblies/BodyFluid_PipeSystem.dll`

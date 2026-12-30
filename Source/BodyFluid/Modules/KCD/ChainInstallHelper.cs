@@ -5,22 +5,23 @@ using Verse;
 namespace BodyFluid.KCD;
     public static class ChainInstallHelper
     {
-        public static bool TryApplyRoute(Pawn pawn, ChainRouteKind route, ThingDef jewelryDef, ThingDef stuff, QualityCategory quality)
+        public static bool TryApplyRoute(Pawn pawn, ChainRouteKind route, ThingDef jewelryDef, ThingDef stuff, QualityCategory quality,
+            Pawn crafter = null, Pawn installer = null)
         {
             if (pawn?.health?.hediffSet == null || jewelryDef == null) return false;
 
             switch (route)
             {
                 case ChainRouteKind.NipplesBoth:
-                    return LinkNipples(pawn, jewelryDef, stuff, quality, NipplePierceSide.Both, null);
+                    return LinkNipples(pawn, jewelryDef, stuff, quality, NipplePierceSide.Both, null, crafter, installer);
                 case ChainRouteKind.NippleLeft:
-                    return LinkNipples(pawn, jewelryDef, stuff, quality, NipplePierceSide.Left, null);
+                    return LinkNipples(pawn, jewelryDef, stuff, quality, NipplePierceSide.Left, null, crafter, installer);
                 case ChainRouteKind.NippleRight:
-                    return LinkNipples(pawn, jewelryDef, stuff, quality, NipplePierceSide.Right, null);
+                    return LinkNipples(pawn, jewelryDef, stuff, quality, NipplePierceSide.Right, null, crafter, installer);
                 case ChainRouteKind.NipplesAndVch:
                 {
                     Hediff_Piercing vch = FindPiercingDef(pawn, "KCD_Piercing_VCH");
-                    return LinkNipples(pawn, jewelryDef, stuff, quality, NipplePierceSide.Both, vch);
+                    return LinkNipples(pawn, jewelryDef, stuff, quality, NipplePierceSide.Both, vch, crafter, installer);
                 }
                 default:
                     return false;
@@ -28,7 +29,7 @@ namespace BodyFluid.KCD;
         }
 
         static bool LinkNipples(Pawn pawn, ThingDef jewelryDef, ThingDef stuff, QualityCategory quality,
-            NipplePierceSide needSide, Hediff_Piercing extra)
+            NipplePierceSide needSide, Hediff_Piercing extra, Pawn crafter = null, Pawn installer = null)
         {
             Hediff_Piercing nipple = FindPiercingDef(pawn, "KCD_Piercing_Nipple");
             if (nipple == null || !RouteMatchesNipple(nipple, needSide)) return false;
@@ -39,7 +40,7 @@ namespace BodyFluid.KCD;
 
             int group = NextChainGroupId(pawn);
             int nippleHoles = needSide == NipplePierceSide.Both ? 2 : 1;
-            nipple.SetJewelry(jewelryDef, stuff, quality, nippleHoles);
+            nipple.SetJewelry(jewelryDef, stuff, quality, nippleHoles, crafter, installer);
             nipple.SetChainGroup(group, isPrimary: true);
             nipple.SetChainRouteHoles(0, nippleHoles);
 

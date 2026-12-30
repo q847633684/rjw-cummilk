@@ -12,7 +12,8 @@ namespace BodyFluid.Latex;
 /// <summary>
 /// Assimilation 2.0 elastic anti-fracture / anti-dismemberment mitigation.
 /// Reduces incoming non-surgical physical injury severity by 25% once per injury
-/// when the hit part (or an eligible major ancestor part) has reached &gt;= 80% assimilation.
+/// when the hit part (or an eligible major ancestor part) has reached &gt;= 80% assimilation
+/// (halved to 12.5% when coating an artificial/bionic/archotech part).
 /// </summary>
 [HarmonyPatch(
     typeof(DamageWorker_AddInjury),
@@ -21,6 +22,7 @@ namespace BodyFluid.Latex;
 public static class Patch_LatexAssimilationDamage
 {
     public const float MitigationMultiplier = 0.75f;
+    public const float CoatedMitigationMultiplier = 0.875f;
 
     public static void Prefix(Pawn pawn, Hediff_Injury injury, DamageInfo dinfo)
     {
@@ -30,7 +32,8 @@ public static class Patch_LatexAssimilationDamage
         if (LatexAssimilationSystem.GetController(pawn) == null) return;
         if (!LatexAssimilationSystem.IsPartProtectedByElasticLatex(pawn, injury.Part)) return;
 
-        injury.Severity *= MitigationMultiplier;
+        bool coatedArtificial = LatexAssimilationSystem.HasAddedPartOn(pawn, injury.Part);
+        injury.Severity *= coatedArtificial ? CoatedMitigationMultiplier : MitigationMultiplier;
     }
 
     static bool ShouldMitigateDamageDef(DamageDef def)

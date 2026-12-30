@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_FillMilkAgingCask.label>向恒温熟成乳桶装奶</BodyFluid_FillMilkAgingCask.label>
+	<BodyFluid_FillMilkAgingCask.verb>装入</BodyFluid_FillMilkAgingCask.verb>
+	<BodyFluid_FillMilkAgingCask.gerund>正在装入</BodyFluid_FillMilkAgingCask.gerund>
+
+	<BodyFluid_TakeAgedMilkFromCask.label>从恒温熟成乳桶取出臻选乳品</BodyFluid_TakeAgedMilkFromCask.label>
+	<BodyFluid_TakeAgedMilkFromCask.verb>取出臻选乳品</BodyFluid_TakeAgedMilkFromCask.verb>
+	<BodyFluid_TakeAgedMilkFromCask.gerund>正在取出臻选乳品</BodyFluid_TakeAgedMilkFromCask.gerund>
+</LanguageData>

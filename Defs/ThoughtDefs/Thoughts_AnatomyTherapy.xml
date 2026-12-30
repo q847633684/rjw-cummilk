@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ThoughtDef>
+		<defName>BodyFluid_GlandCongestionThought</defName>
+		<workerClass>ThoughtWorker_Hediff</workerClass>
+		<hediff>BodyFluid_GlandCongestion</hediff>
+		<stages>
+			<li>
+				<label>mild gland congestion</label>
+				<description>There is a nagging, pent-up heaviness from prolonged restraint.</description>
+				<baseMoodEffect>-2</baseMoodEffect>
+			</li>
+			<li>
+				<label>uncomfortable gland congestion</label>
+				<description>The prolonged pressure is genuinely uncomfortable. I need release, a warm soak, or therapy.</description>
+				<baseMoodEffect>-5</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>BodyFluid_GlandSoothingThought</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<durationDays>0.75</durationDays>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>gland tension relieved</label>
+				<description>That pent-up pressure melted away, leaving a warm, calm relief.</description>
+				<baseMoodEffect>4</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+</Defs>

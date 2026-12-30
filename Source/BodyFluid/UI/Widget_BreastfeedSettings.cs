@@ -95,34 +95,42 @@ public class Widget_BreastfeedSettings
         }
 
         SyncBuffer(ref bufferEnergy, ref lastEnergy, BodyFluidSettings.nutritionToEnergyFactor);
-        string energyLabel = "(" + Lang.Join(Lang.Breastfeed, Lang.Mechanoid) + ")"
-            + Lang.Join(Lang.Nutrition, "=>", Lang.Energy, Lang.StatFactor);
-        Widgets.TextFieldNumericLabeled(list.GetRect(SettingsUi.Row), energyLabel,
+        Rect energyRect = list.GetRect(SettingsUi.Row);
+        Widgets.TextFieldNumericLabeled(energyRect, "BodyFluid.NutritionToEnergyFactorLabel".Translate(),
             ref BodyFluidSettings.nutritionToEnergyFactor, ref bufferEnergy, 1f);
+        TooltipHandler.TipRegion(energyRect, "BodyFluid.NutritionToEnergyFactorDesc".Translate());
         lastEnergy = BodyFluidSettings.nutritionToEnergyFactor;
         list.Gap(2f);
 
         float basisOverview = BodyFluidSettings.lactationExtraNutritionBasis;
-        SettingsUi.Slider(list.GetRect(SettingsUi.Row), ref basisOverview, new FloatRange(0f, 300f), 5f,
+        Rect basisRect = list.GetRect(SettingsUi.Row);
+        SettingsUi.Slider(basisRect, ref basisOverview, new FloatRange(0f, 300f), 5f,
             "BodyFluid.LactationExtraNutritionFactor".Translate(BodyFluidSettings.lactationExtraNutritionBasis.ToString()));
+        TooltipHandler.TipRegion(basisRect, "BodyFluid.LactationExtraNutritionFactorDesc".Translate());
         BodyFluidSettings.lactationExtraNutritionBasis = Mathf.RoundToInt(basisOverview);
         list.Gap(2f);
 
-        Widgets.CheckboxLabeled(list.GetRect(SettingsUi.Row), "BodyFluid.ReabsorbNutritionEnabled".Translate(),
+        Rect reabsorbRect = list.GetRect(SettingsUi.Row);
+        Widgets.CheckboxLabeled(reabsorbRect, "BodyFluid.ReabsorbNutritionEnabled".Translate(),
             ref BodyFluidSettings.reabsorbNutritionEnabled);
+        TooltipHandler.TipRegion(reabsorbRect, "BodyFluid.ReabsorbNutritionEnabledDesc".Translate());
         list.Gap(2f);
 
         float effOverview = BodyFluidSettings.reabsorbNutritionEfficiency;
-        SettingsUi.Slider(list.GetRect(SettingsUi.Row), ref effOverview, new FloatRange(0f, 1f), 0.05f,
+        Rect effRect = list.GetRect(SettingsUi.Row);
+        SettingsUi.Slider(effRect, ref effOverview, new FloatRange(0f, 1f), 0.05f,
             "BodyFluid.ReabsorbNutritionEfficiencyLabel".Translate((BodyFluidSettings.reabsorbNutritionEfficiency * 100f).ToString("F0") + "%"),
             enabled: BodyFluidSettings.reabsorbNutritionEnabled);
+        TooltipHandler.TipRegion(effRect, "BodyFluid.ReabsorbNutritionEfficiencyDesc".Translate());
         if (effOverview != BodyFluidSettings.reabsorbNutritionEfficiency)
             BodyFluidSettings.reabsorbNutritionEfficiency = Mathf.Clamp01(effOverview);
         list.Gap(4f);
 
         SyncBuffer(ref bufferTime, ref lastTime, BodyFluidSettings.breastfeedTime);
-        Widgets.TextFieldNumericLabeled(list.GetRect(SettingsUi.Row), Lang.Join(Lang.Breastfeed, Lang.Time),
+        Rect timeRect = list.GetRect(SettingsUi.Row);
+        Widgets.TextFieldNumericLabeled(timeRect, "BodyFluid.BreastfeedTimeTicksLabel".Translate(),
             ref BodyFluidSettings.breastfeedTime, ref bufferTime, 0f);
+        TooltipHandler.TipRegion(timeRect, "BodyFluid.BreastfeedTimeTicksDesc".Translate());
         lastTime = BodyFluidSettings.breastfeedTime;
 
         list.End();
@@ -144,15 +152,23 @@ public class Widget_BreastfeedSettings
 
     private static void SetupBreastfeed(Listing_Standard list, Breastfeed breastfeed)
     {
-        Widgets.CheckboxLabeled(list.GetRect(SettingsUi.Row), Lang.Join(Lang.Allow, Lang.Breastfeed), ref breastfeed.AllowBreastfeeding);
+        Rect allowR = list.GetRect(SettingsUi.Row);
+        Widgets.CheckboxLabeled(allowR, Lang.Join(Lang.Allow, Lang.Breastfeed), ref breastfeed.AllowBreastfeeding);
+        TooltipHandler.TipRegion(allowR, "BodyFluid.BreastfeedAllowDesc".Translate());
         list.Gap(1f);
         if (!breastfeed.AllowBreastfeeding)
             return;
-        Widgets.CheckboxLabeled(list.GetRect(SettingsUi.Row), "  " + Lang.Join(Lang.Breastfeed, Lang.Colonist), ref breastfeed.BreastfeedHumanlike);
+        Rect colR = list.GetRect(SettingsUi.Row);
+        Widgets.CheckboxLabeled(colR, "  " + Lang.Join(Lang.Breastfeed, Lang.Colonist), ref breastfeed.BreastfeedHumanlike);
+        TooltipHandler.TipRegion(colR, "BodyFluid.BreastfeedTargetHumanlikeDesc".Translate());
         list.Gap(1f);
-        Widgets.CheckboxLabeled(list.GetRect(SettingsUi.Row), "  " + Lang.Join(Lang.Breastfeed, Lang.Animal), ref breastfeed.BreastfeedAnimal);
+        Rect aniR = list.GetRect(SettingsUi.Row);
+        Widgets.CheckboxLabeled(aniR, "  " + Lang.Join(Lang.Breastfeed, Lang.Animal), ref breastfeed.BreastfeedAnimal);
+        TooltipHandler.TipRegion(aniR, "BodyFluid.BreastfeedTargetAnimalDesc".Translate());
         list.Gap(1f);
-        Widgets.CheckboxLabeled(list.GetRect(SettingsUi.Row), "  " + Lang.Join(Lang.Breastfeed, Lang.Mechanoid), ref breastfeed.BreastfeedMechanoid);
+        Rect mechR = list.GetRect(SettingsUi.Row);
+        Widgets.CheckboxLabeled(mechR, "  " + Lang.Join(Lang.Breastfeed, Lang.Mechanoid), ref breastfeed.BreastfeedMechanoid);
+        TooltipHandler.TipRegion(mechR, "BodyFluid.BreastfeedTargetMechanoidDesc".Translate());
         list.Gap(1f);
     }
 
@@ -161,24 +177,32 @@ public class Widget_BreastfeedSettings
         SetupBreastfeed(list, breastfeed);
         if (!breastfeed.AllowBreastfeeding)
             return;
-        Widgets.CheckboxLabeled(list.GetRect(SettingsUi.Row), "  " + Lang.Join(Lang.Overseer, Lang.Breastfeed, Lang.Mechanoid), ref breastfeed.OverseerBreastfeed);
+        Rect ovR = list.GetRect(SettingsUi.Row);
+        Widgets.CheckboxLabeled(ovR, "  " + Lang.Join(Lang.Overseer, Lang.Breastfeed, Lang.Mechanoid), ref breastfeed.OverseerBreastfeed);
+        TooltipHandler.TipRegion(ovR, "BodyFluid.BreastfeedOverseerDesc".Translate());
     }
 
     private void SetupAnimal(Listing_Standard list, AnimalBreastfeed breastfeed)
     {
         SetupBreastfeed(list, breastfeed);
         SyncBuffer(ref bufferAnimalBabyAge, ref lastAnimalBabyAge, breastfeed.BabyAge);
-        Widgets.TextFieldNumericLabeled(list.GetRect(SettingsUi.Row), Lang.Join(Lang.Baby, Lang.Age).CapitalizeFirst(), ref breastfeed.BabyAge, ref bufferAnimalBabyAge, 0f);
+        Rect ageR = list.GetRect(SettingsUi.Row);
+        Widgets.TextFieldNumericLabeled(ageR, "BodyFluid.BreastfeedBabyAgeYearsLabel".Translate(), ref breastfeed.BabyAge, ref bufferAnimalBabyAge, 0f);
+        TooltipHandler.TipRegion(ageR, "BodyFluid.BreastfeedAnimalBabyAgeDesc".Translate());
         lastAnimalBabyAge = breastfeed.BabyAge;
         list.Gap(1f);
-        Widgets.CheckboxLabeled(list.GetRect(SettingsUi.Row), "BodyFluid.AnimalAdultFemaleAlwaysLactating".Translate(), ref BodyFluidSettings.femaleAnimalAdultAlwaysLactating);
+        Rect alwaysR = list.GetRect(SettingsUi.Row);
+        Widgets.CheckboxLabeled(alwaysR, "BodyFluid.AnimalAdultFemaleAlwaysLactating".Translate(), ref BodyFluidSettings.femaleAnimalAdultAlwaysLactating);
+        TooltipHandler.TipRegion(alwaysR, "BodyFluid.AnimalAdultFemaleAlwaysLactatingDesc".Translate());
     }
 
     private void SetupMechanoid(Listing_Standard list, MechanoidBreastfeed breastfeed)
     {
         SetupBreastfeed(list, breastfeed);
         SyncBuffer(ref bufferMechBabyAge, ref lastMechBabyAge, breastfeed.BabyAge);
-        Widgets.TextFieldNumericLabeled(list.GetRect(SettingsUi.Row), Lang.Join(Lang.Baby, Lang.Age).CapitalizeFirst(), ref breastfeed.BabyAge, ref bufferMechBabyAge, 0f);
+        Rect ageR = list.GetRect(SettingsUi.Row);
+        Widgets.TextFieldNumericLabeled(ageR, "BodyFluid.BreastfeedBabyAgeYearsLabel".Translate(), ref breastfeed.BabyAge, ref bufferMechBabyAge, 0f);
+        TooltipHandler.TipRegion(ageR, "BodyFluid.BreastfeedMechBabyAgeDesc".Translate());
         lastMechBabyAge = breastfeed.BabyAge;
     }
 }

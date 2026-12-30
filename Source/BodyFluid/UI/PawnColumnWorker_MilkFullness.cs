@@ -65,9 +65,12 @@ public class PawnColumnWorker_MilkFullness : PawnColumnWorker_Text
         Widgets.Label(cell, text);
         Text.WordWrap = true;
         Text.Anchor = TextAnchor.UpperLeft;
-        string tip = GetTip(pawn);
-        if (!tip.NullOrEmpty())
-            TooltipHandler.TipRegion(cell, tip);
+        if (Mouse.IsOver(cell))
+        {
+            string tip = GetTip(pawn);
+            if (!tip.NullOrEmpty())
+                TooltipHandler.TipRegion(cell, tip);
+        }
     }
 
     public override int GetMinWidth(PawnTable table)

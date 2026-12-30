@@ -46,12 +46,13 @@ namespace BodyFluid.KCD;
             ThingDef stuff = jewelry.Stuff;
             QualityCategory quality = QualityCategory.Normal;
             jewelry.TryGetQuality(out quality);
+            Pawn crafter = jewelry.TryGetComp<CompJewelryInstall>()?.crafter;
 
             var route = recipe.GetModExtension<ChainRouteExtension>();
             if (route != null && route.route != ChainRouteKind.SinglePiercing
                 && PiercingJewelryHelper.IsChainJewelry(jewelryDef))
             {
-                ApplyChainRoute(pawn, billDoer, jewelryDef, stuff, quality, route.route);
+                ApplyChainRoute(pawn, billDoer, jewelryDef, stuff, quality, route.route, crafter);
                 return;
             }
 
@@ -78,11 +79,11 @@ namespace BodyFluid.KCD;
                 Recipe_CosmeticSurgery.RememberForcedPiercing(pawn, billDoer);
 
             int count = PiercingJewelryHelper.JewelryCountForInstall(jewelryDef, piercing);
-            piercing.SetJewelry(jewelryDef, stuff, quality, count);
+            piercing.SetJewelry(jewelryDef, stuff, quality, count, crafter, billDoer);
         }
 
         void ApplyChainRoute(Pawn pawn, Pawn billDoer, ThingDef jewelryDef, ThingDef stuff, QualityCategory quality,
-            ChainRouteKind route)
+            ChainRouteKind route, Pawn crafter = null)
         {
             if (!ChainInstallHelper.RouteAvailable(pawn, route, jewelryDef))
             {
@@ -95,7 +96,7 @@ namespace BodyFluid.KCD;
             if (pawn.IsPrisoner || pawn.IsSlave)
                 Recipe_CosmeticSurgery.RememberForcedPiercing(pawn, billDoer);
 
-            if (!ChainInstallHelper.TryApplyRoute(pawn, route, jewelryDef, stuff, quality))
+            if (!ChainInstallHelper.TryApplyRoute(pawn, route, jewelryDef, stuff, quality, crafter, billDoer))
                 Refund(pawn, jewelryDef, stuff, quality);
         }
 

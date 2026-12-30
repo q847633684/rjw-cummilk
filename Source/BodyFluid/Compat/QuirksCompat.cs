@@ -23,12 +23,15 @@ public static class QuirksCompat
     /// <summary>Ensure 时一次性收集的恋乳/体液相关 QuirkDef；高频 HasLactationQuirk 只扫此表。</summary>
     static Def[] _lactationQuirkDefs = Array.Empty<Def>();
 
-    /// <summary>优先按 defName；含旧恋乳名 + 现行体液相关 quirk。</summary>
+    /// <summary>优先按 defName；含旧恋乳名 + 现行体液相关 quirk（对照 rjw-quirks BaseQuirks.xml）。</summary>
     static readonly string[] PreferredDefNames =
     {
         "Breasts", "Lactation", "Milk", "Breastplay",
         "Cumslut", "Buttslut", "Messy",
+        "ImpregnationFetish", "PregnancyFetish",
     };
+
+    static readonly Dictionary<string, Def> _namedQuirkDefCache = new(StringComparer.OrdinalIgnoreCase);
 
     static void Ensure()
     {
@@ -197,14 +200,18 @@ public static class QuirksCompat
         return positive ? 1.25f : 0.85f;
     }
 
-    /// <summary>按 defName 软查单个 quirk（Messy / Breeder 等）。</summary>
+    /// <summary>按 defName 软查单个 quirk（Messy / Breeder / Exhibitionist / ImpregnationFetish / PregnancyFetish / SlimeLover / RobotLover / DemonLover / Endytophile 等）。</summary>
     public static bool HasNamedQuirk(Pawn pawn, string defName)
     {
         if (!BodyFluidSettings.enableQuirksLactationBridge || pawn == null || string.IsNullOrEmpty(defName))
             return false;
         Ensure();
         if (_trackerHasQuirk == null || _quirkDefType == null) return false;
-        Def def = GenDefDatabase.GetDef(_quirkDefType, defName, errorOnFail: false);
+        if (!_namedQuirkDefCache.TryGetValue(defName, out Def def))
+        {
+            def = GenDefDatabase.GetDef(_quirkDefType, defName, errorOnFail: false);
+            _namedQuirkDefCache[defName] = def;
+        }
         if (def == null) return false;
         try
         {
@@ -226,4 +233,25 @@ public static class QuirksCompat
             return false;
         }
     }
+
+    /// <summary>暴露癖（Exhibitionist）：透明衣/裸露/公共挤奶偏好。</summary>
+    public static bool IsExhibitionist(Pawn pawn) => HasNamedQuirk(pawn, "Exhibitionist");
+
+    /// <summary>衣着癖（Endytophile）：穿衣/紧身乳胶衣互动偏好。</summary>
+    public static bool IsEndytophile(Pawn pawn) => HasNamedQuirk(pawn, "Endytophile");
+
+    /// <summary>授精癖（ImpregnationFetish）：精液灌注/授精相关偏好。</summary>
+    public static bool HasImpregnationFetish(Pawn pawn) => HasNamedQuirk(pawn, "ImpregnationFetish");
+
+    /// <summary>孕期癖（PregnancyFetish）：孕期/胀腹/哺乳相关偏好。</summary>
+    public static bool HasPregnancyFetish(Pawn pawn) => HasNamedQuirk(pawn, "PregnancyFetish");
+
+    /// <summary>史莱姆爱好者（SlimeLover）：粘液/史莱姆系体液与乳胶互动偏好。</summary>
+    public static bool IsSlimeLover(Pawn pawn) => HasNamedQuirk(pawn, "SlimeLover");
+
+    /// <summary>机械爱好者（RobotLover）：机械挤奶机/便携泵/赛博乳胶装偏好。</summary>
+    public static bool IsRobotLover(Pawn pawn) => HasNamedQuirk(pawn, "RobotLover");
+
+    /// <summary>恶魔爱好者（DemonLover）：恶魔系种族/体液互动偏好。</summary>
+    public static bool IsDemonLover(Pawn pawn) => HasNamedQuirk(pawn, "DemonLover");
 }

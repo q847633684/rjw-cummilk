@@ -1563,5 +1563,120 @@
   <BodyFluid.NhtSkinModeDeep>Deep</BodyFluid.NhtSkinModeDeep>
   <BodyFluid.NhtSkinModeImpid>Impid Red</BodyFluid.NhtSkinModeImpid>
   <BodyFluid.NhtSkinModeGenie>Genie Blue</BodyFluid.NhtSkinModeGenie>
+
+  <!-- Wave 1: Portable pump warning, bedside station submenus, Bio-Taiji tip, whitelist UX, float menus & settings tooltips -->
+  <BodyFluid.PumpUnattachedWarn>Warning: Not connected to a sterile bag or powered bedside station — drawn milk will spill on the ground as filth.</BodyFluid.PumpUnattachedWarn>
+  <BodyFluid.BedsideStationTakeSubmenu>Take from bedside station ({0}) ▸</BodyFluid.BedsideStationTakeSubmenu>
+  <BodyFluid.BedsideStationEatSubmenu>Consume from bedside station ({0}) ▸</BodyFluid.BedsideStationEatSubmenu>
+
+  <BodyFluid.BioTaiji.TipYinYang>Yin-Yang Balance: {0} ({1})</BodyFluid.BioTaiji.TipYinYang>
+  <BodyFluid.BioTaiji.TipXp>Tier Progress: {0} / {1} XP</BodyFluid.BioTaiji.TipXp>
+  <BodyFluid.BioTaiji.TipXpMax>Tier Progress: Max Tier Reached</BodyFluid.BioTaiji.TipXpMax>
+  <BodyFluid.BioTaiji.TipOrifices>Mastered Orifices: {0} / {1}</BodyFluid.BioTaiji.TipOrifices>
+  <BodyFluid.BioTaiji.TipRetreat>Bed Transition Retreat: {0}</BodyFluid.BioTaiji.TipRetreat>
+  <BodyFluid.BioTaiji.TipSuiteMet>Nursing Suite Bonus: Active (+20%)</BodyFluid.BioTaiji.TipSuiteMet>
+  <BodyFluid.BioTaiji.TipSuiteUnmet>Nursing Suite Bonus: Inactive (needs clean impressive room with latex bed + feeder/station)</BodyFluid.BioTaiji.TipSuiteUnmet>
+  <BodyFluid.BioTaiji.TipZoneYinStasis>Yin Stasis</BodyFluid.BioTaiji.TipZoneYinStasis>
+  <BodyFluid.BioTaiji.TipZoneMildYin>Mild Yin</BodyFluid.BioTaiji.TipZoneMildYin>
+  <BodyFluid.BioTaiji.TipZoneEquilibrium>Equilibrium</BodyFluid.BioTaiji.TipZoneEquilibrium>
+  <BodyFluid.BioTaiji.TipZoneMildYang>Mild Yang</BodyFluid.BioTaiji.TipZoneMildYang>
+  <BodyFluid.BioTaiji.TipZoneYangOverload>Yang Overload</BodyFluid.BioTaiji.TipZoneYangOverload>
+
+  <BodyFluid.RestrictShowAllParts>Show All</BodyFluid.RestrictShowAllParts>
+  <BodyFluid.RestrictShowAllPartsTip>Currently focused on a single body part. Click to show all fluid whitelist columns.</BodyFluid.RestrictShowAllPartsTip>
+  <BodyFluid.RestrictHeaderToggleAllTip>Click checkbox to select or clear all eligible pawns in the currently filtered rows.</BodyFluid.RestrictHeaderToggleAllTip>
+  <BodyFluid.RestrictQuickFamilyPartners>Family &amp; Partners</BodyFluid.RestrictQuickFamilyPartners>
+  <BodyFluid.RestrictQuickFamilyPartnersTip>Replace currently visible unlocked whitelist columns with blood relatives, spouses, and lovers only.</BodyFluid.RestrictQuickFamilyPartnersTip>
+  <BodyFluid.RestrictQuickAllColonists>All Colonists</BodyFluid.RestrictQuickAllColonists>
+  <BodyFluid.RestrictQuickAllColonistsTip>Replace currently visible unlocked whitelist columns with all free colonists (excluding slaves and prisoners).</BodyFluid.RestrictQuickAllColonistsTip>
+  <BodyFluid.RestrictQuickCopyFrom>Copy From ▸</BodyFluid.RestrictQuickCopyFrom>
+  <BodyFluid.RestrictQuickCopyFromTip>Copy unlocked whitelist entries from another producer in the colony.</BodyFluid.RestrictQuickCopyFromTip>
+  <BodyFluid.RestrictQuickCopyEmpty>No other producers available to copy from</BodyFluid.RestrictQuickCopyEmpty>
+  <BodyFluid.RestrictQuickCopiedMsg>Copied fluid whitelist from {0} to {1}.</BodyFluid.RestrictQuickCopiedMsg>
+
+  <BodyFluid.Lock.InstallLockOnPawnGroup>Install hololock on person ({0}) ▸</BodyFluid.Lock.InstallLockOnPawnGroup>
+  <BodyFluid.Lock.InstallLockPawnSubmenu>{0} ({1} items) ▸</BodyFluid.Lock.InstallLockPawnSubmenu>
+  <BodyFluid.Lock.InstallLockOnGroundGroup>Install hololock on ground apparel ({0}) ▸</BodyFluid.Lock.InstallLockOnGroundGroup>
+  <BodyFluid.SterileBagHangOnOtherSubmenu>Attach sterile bag to others ({0}) ▸</BodyFluid.SterileBagHangOnOtherSubmenu>
+  <BodyFluid.SterileBagInfuseWombSubmenu>Infuse into {0}'s womb ({1} bags) ▸</BodyFluid.SterileBagInfuseWombSubmenu>
+  <BodyFluid.SterileBagInfuseAnusSubmenu>Infuse into {0}'s rectum ({1} bags) ▸</BodyFluid.SterileBagInfuseAnusSubmenu>
+  <BodyFluid.SterileBagInfuseFraction25>Infuse 25% of bag</BodyFluid.SterileBagInfuseFraction25>
+  <BodyFluid.SterileBagInfuseFraction50>Infuse 50% of bag</BodyFluid.SterileBagInfuseFraction50>
+  <BodyFluid.SterileBagInfuseFraction100>Infuse 100% (empty bag)</BodyFluid.SterileBagInfuseFraction100>
+
+  <BodyFluid.ApparelOverflowModeHeader>Apparel overflow response (mutually exclusive):</BodyFluid.ApparelOverflowModeHeader>
+  <BodyFluid.ApparelOverflowArmorClog>Heavy armor pressure clog</BodyFluid.ApparelOverflowArmorClog>
+  <BodyFluid.ApparelOverflowArmorClogDesc>Overflowing while wearing restrictive armor increases breast clog/mastitis pressure instead of giving wet-clothes moodlets.</BodyFluid.ApparelOverflowArmorClogDesc>
+  <BodyFluid.PresetRestoreDefaults>Restore Defaults</BodyFluid.PresetRestoreDefaults>
+  <BodyFluid.PresetRestoreDefaultsDesc>Reset core playstyle, lactation, menu visibility, and fluid switches back to default Simple preset values.</BodyFluid.PresetRestoreDefaultsDesc>
+  <BodyFluid.PresetRestoreDefaultsConfirm>Restore all core Body Fluids settings to their default values? (Race table, genes, and mod bridge toggles are kept.)</BodyFluid.PresetRestoreDefaultsConfirm>
+  <BodyFluid.PresetDefaultsRestored>Core Body Fluids settings restored to defaults.</BodyFluid.PresetDefaultsRestored>
+  <BodyFluid.ExpertMathFoldClosed>Advanced math parameters (Expert) ▸</BodyFluid.ExpertMathFoldClosed>
+  <BodyFluid.ExpertMathFoldOpen>Advanced math parameters (Expert) ▾</BodyFluid.ExpertMathFoldOpen>
+  <BodyFluid.ExpertMathFoldTip>Expand or collapse the 24 ODE mathematical coefficients (Pc, B, λ, ΔR, α, β, γ, ρ, η, θ, ω, μ, ν) for enabled physiological models.</BodyFluid.ExpertMathFoldTip>
+  <BodyFluid.ExpertMathNoneEnabled>No physiological sub-models with tunable ODE coefficients are currently enabled above.</BodyFluid.ExpertMathNoneEnabled>
+  <BodyFluid.MastitisBaseMtbDaysDesc>Baseline Mean Time Between mastitis outbreaks in in-game days when breasts stay overfull (higher = safer, default 18–30 days).</BodyFluid.MastitisBaseMtbDaysDesc>
+  <BodyFluid.OverFullnessRiskMultiplierDesc>Multiplier applied to mastitis risk when breast pools remain overfull for extended periods (higher = riskier).</BodyFluid.OverFullnessRiskMultiplierDesc>
+  <BodyFluid.HygieneRiskMultiplierDesc>Multiplier applied to mastitis risk from poor room cleanliness or low DBH hygiene (higher = riskier).</BodyFluid.HygieneRiskMultiplierDesc>
+  <BodyFluid.ToleranceFlowImpactExponentDesc>Curve exponent controlling how strongly prolactin drug tolerance reduces flow rate (1.0 = linear, &gt;1 = steeper drop at high tolerance).</BodyFluid.ToleranceFlowImpactExponentDesc>
+  <BodyFluid.LactatingGainPercentDesc>Percentage bonus to Consciousness, Manipulation, and Moving while actively lactating (0%–20%).</BodyFluid.LactatingGainPercentDesc>
+  <BodyFluid.ModStatusInstalled>[Installed]</BodyFluid.ModStatusInstalled>
+  <BodyFluid.ModStatusNotInstalled>[Not installed]</BodyFluid.ModStatusNotInstalled>
+
+  <BodyFluid.NutritionToEnergyFactorLabel>Mechanoid nursing: Nutrition to Energy factor (energy/nutrition)</BodyFluid.NutritionToEnergyFactorLabel>
+  <BodyFluid.NutritionToEnergyFactorDesc>Amount of mechanoid energy restored per 1.0 nutrition delivered during breastfeeding (default 100).</BodyFluid.NutritionToEnergyFactorDesc>
+  <BodyFluid.LactationExtraNutritionFactorDesc>Extra hunger drained while filling breast pools. 0 = disabled, 150 = 1:1 nutrition conservation, 300 = double hunger drain.</BodyFluid.LactationExtraNutritionFactorDesc>
+  <BodyFluid.ReabsorbNutritionEnabledDesc>When full breast pools naturally retract without overflowing, reabsorb part of the milk back into the pawn's food bar.</BodyFluid.ReabsorbNutritionEnabledDesc>
+  <BodyFluid.ReabsorbNutritionEfficiencyDesc>Fraction of retracted milk converted back into nutrition (0%–100%, default 50%).</BodyFluid.ReabsorbNutritionEfficiencyDesc>
+  <BodyFluid.BreastfeedTimeTicksLabel>Breastfeeding base duration (ticks, 60 ticks = 1s)</BodyFluid.BreastfeedTimeTicksLabel>
+  <BodyFluid.BreastfeedTimeTicksDesc>Base duration of a breastfeeding session in game ticks (60 ticks = 1 second; default 300 ticks = 5 seconds).</BodyFluid.BreastfeedTimeTicksDesc>
+  <BodyFluid.BreastfeedAllowDesc>Master toggle enabling this category of pawns to breastfeed eligible targets.</BodyFluid.BreastfeedAllowDesc>
+  <BodyFluid.BreastfeedTargetHumanlikeDesc>Allow pawns in this category to breastfeed humanlike targets (babies or permitted adults).</BodyFluid.BreastfeedTargetHumanlikeDesc>
+  <BodyFluid.BreastfeedTargetAnimalDesc>Allow pawns in this category to breastfeed animals.</BodyFluid.BreastfeedTargetAnimalDesc>
+  <BodyFluid.BreastfeedTargetMechanoidDesc>Allow pawns in this category to recharge/breastfeed mechanoids.</BodyFluid.BreastfeedTargetMechanoidDesc>
+  <BodyFluid.BreastfeedOverseerDesc>Allow a mechanitor to breastfeed their own controlled mechanoids even if general mechanoid breastfeeding is disabled.</BodyFluid.BreastfeedOverseerDesc>
+  <BodyFluid.BreastfeedBabyAgeYearsLabel>Baby age threshold (biological years)</BodyFluid.BreastfeedBabyAgeYearsLabel>
+  <BodyFluid.BreastfeedAnimalBabyAgeDesc>Maximum biological age (in years) for animals to be treated as babies eligible for autonomous nursing (default 0.2 years).</BodyFluid.BreastfeedAnimalBabyAgeDesc>
+  <BodyFluid.BreastfeedMechBabyAgeDesc>Maximum biological age (in years) for mechanoids to be treated as eligible for autonomous nursing recharge.</BodyFluid.BreastfeedMechBabyAgeDesc>
+  <BodyFluid.AnimalAdultFemaleAlwaysLactatingDesc>Keep adult female milkable animals continuously lactating without requiring pregnancy or prolactin drugs.</BodyFluid.AnimalAdultFemaleAlwaysLactatingDesc>
+
+  <BodyFluid.MilkTableBatchScopeTip>Applies only to the currently filtered races shown below (confirmation required).</BodyFluid.MilkTableBatchScopeTip>
+  <BodyFluid.MilkTableConfirmAllowFiltered>Enable milking for all {1} races in the current filter [{0}]?</BodyFluid.MilkTableConfirmAllowFiltered>
+  <BodyFluid.MilkTableConfirmForbidFiltered>Disable milking for all {1} races in the current filter [{0}]?</BodyFluid.MilkTableConfirmForbidFiltered>
+  <BodyFluid.MilkTableConfirmResetFiltered>Reset milking defaults for all {1} races in the current filter [{0}]?</BodyFluid.MilkTableConfirmResetFiltered>
+
+  <!-- Wave 2: Milk aging cask, Anomaly sedative & pressure drain, Bio-Taiji rite, Anatomy therapy & Pipe refill -->
+  <BodyFluid.AgingCaskEmpty>Empty (capacity: {0} excellent single-producer milk)</BodyFluid.AgingCaskEmpty>
+  <BodyFluid.AgingCaskContents>Aging: {0} / {1} ({2})</BodyFluid.AgingCaskContents>
+  <BodyFluid.AgingCaskOutputLine>Output: {0}</BodyFluid.AgingCaskOutputLine>
+  <BodyFluid.AgingCaskModeMilk>Reserve milk (non-alcoholic)</BodyFluid.AgingCaskModeMilk>
+  <BodyFluid.AgingCaskModeCheese>Reserve cheese (non-alcoholic)</BodyFluid.AgingCaskModeCheese>
+  <BodyFluid.AgingCaskReady>Ready to harvest</BodyFluid.AgingCaskReady>
+  <BodyFluid.AgingCaskPausedTemp>Aging paused — temperature out of range ({0})</BodyFluid.AgingCaskPausedTemp>
+  <BodyFluid.AgingCaskProgress>Progress: {0} (~{1} days left)</BodyFluid.AgingCaskProgress>
+  <BodyFluid.AgingCaskToggleToCheese>Switch to reserve cheese</BodyFluid.AgingCaskToggleToCheese>
+  <BodyFluid.AgingCaskToggleToMilk>Switch to reserve milk</BodyFluid.AgingCaskToggleToMilk>
+  <BodyFluid.AgingCaskToggleDesc>Toggle whether this aging cask produces single-producer reserve milk or reserve cheese (both non-alcoholic).</BodyFluid.AgingCaskToggleDesc>
+  <BodyFluid.AgingCaskInvalidMilk>Not eligible raw milk</BodyFluid.AgingCaskInvalidMilk>
+  <BodyFluid.AgingCaskReadyToHarvest>Cask is ready to harvest</BodyFluid.AgingCaskReadyToHarvest>
+  <BodyFluid.AgingCaskFull>Cask is full</BodyFluid.AgingCaskFull>
+  <BodyFluid.AgingCaskRequiresSingleProducer>Requires single-producer milk</BodyFluid.AgingCaskRequiresSingleProducer>
+  <BodyFluid.AgingCaskRequiresExcellent>Requires excellent quality (95%+)</BodyFluid.AgingCaskRequiresExcellent>
+  <BodyFluid.AgingCaskProducerMismatch>Producer does not match cask</BodyFluid.AgingCaskProducerMismatch>
+  <BodyFluid.AgingCaskNoEligibleMilk>No excellent single-producer milk available</BodyFluid.AgingCaskNoEligibleMilk>
+  <BodyFluid.UnknownProducer>unknown</BodyFluid.UnknownProducer>
+  <BodyFluid.AdministerSedativeTarget>Administer sedative emulsion to {0}</BodyFluid.AdministerSedativeTarget>
+  <BodyFluid.AdministerSedativeSubmenu>Administer {0} ({1} entities) ▸</BodyFluid.AdministerSedativeSubmenu>
+  <BodyFluid.ContainmentSedativeApplied>{0} administered containment sedative emulsion to {1}, suppressing activity and delaying escape.</BodyFluid.ContainmentSedativeApplied>
+  <BodyFluid.ContainmentSedatedFactor>Sedative milk emulsion</BodyFluid.ContainmentSedatedFactor>
+  <BodyFluid.WeirdMilkPressureDrained>Drained uncanny milk pressure from {0}, precipitating {1} bioferrite and advancing dark study by {2}.</BodyFluid.WeirdMilkPressureDrained>
+
+  <BodyFluid.BioTaiji.RitualHarmonizedMsg>Fluid harmonization rite calibrated yin-yang balance for {0} participant(s).</BodyFluid.BioTaiji.RitualHarmonizedMsg>
+  <BodyFluid.AnatomyTherapy.VasectomyReversalDone>{0}'s vasectomy has been microsurgically reversed.</BodyFluid.AnatomyTherapy.VasectomyReversalDone>
+  <BodyFluid.AnatomyTherapy.HighVitalityPrepDone>{0} completed high-vitality semen prep (24h motility &amp; cryo-banking boost).</BodyFluid.AnatomyTherapy.HighVitalityPrepDone>
+  <BodyFluid.AnatomyTherapy.ChamberTherapyDone>{0} completed chamber adaptation therapy; gland congestion and irritation relieved.</BodyFluid.AnatomyTherapy.ChamberTherapyDone>
+  <BodyFluid.CryoBank.HighVitalitySamples>High-vitality samples (≥90%): {0}</BodyFluid.CryoBank.HighVitalitySamples>
+  <BodyFluid.FluidFeedMachine.AutoPipeAnimalMilk>Auto pipe refill (animal milk)</BodyFluid.FluidFeedMachine.AutoPipeAnimalMilk>
+  <BodyFluid.FluidFeedMachine.AutoPipeAnimalMilkDesc>Automatically refill this feeding machine from an adjacent animal milk pipe network. Strictly accepts animal milk only (never human milk or semen).</BodyFluid.FluidFeedMachine.AutoPipeAnimalMilkDesc>
 </LanguageData>
 

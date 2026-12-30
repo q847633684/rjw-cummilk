@@ -22,7 +22,7 @@
         <defName>BodyFluid_SiblingFamiliarTaste</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>0.75</durationDays>
-        <stackLimit>2</stackLimit>
+        <stackLimit>1</stackLimit>
         <stages>
             <li><label>familiar taste</label><description>Their flavor soothes me in a quiet, intimate way.</description><baseMoodEffect>2</baseMoodEffect><baseOpinionOffset>3</baseOpinionOffset></li>
         </stages>
@@ -58,7 +58,7 @@
         <defName>BodyFluid_SiblingCrisisCare</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>0.5</durationDays>
-        <stackLimit>2</stackLimit>
+        <stackLimit>1</stackLimit>
         <stages>
             <li><label>crisis care</label><description>They pulled me through when it hurt most.</description><baseMoodEffect>3</baseMoodEffect><baseOpinionOffset>5</baseOpinionOffset></li>
         </stages>
@@ -123,7 +123,7 @@
         <defName>BodyFluid_SiblingForcedNecessity</defName>
         <thoughtClass>Thought_MemorySocial</thoughtClass>
         <durationDays>0.35</durationDays>
-        <stackLimit>3</stackLimit>
+        <stackLimit>2</stackLimit>
         <stages>
             <li><label>no other choice</label><description>I had to accept outside help—only for survival.</description><baseMoodEffect>-2</baseMoodEffect><baseOpinionOffset>-2</baseOpinionOffset></li>
         </stages>

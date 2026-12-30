@@ -48,11 +48,16 @@ public static class FuckMachineAccess
             return false;
         }
         FuckMachineOrifice orifice = machine.ResolveOrificeFor(pawn);
-        return CanUseOrifice(pawn, orifice, out failKey);
+        if (!CanUseOrifice(pawn, orifice, out failKey, requireAccessibleSeal: false))
+            return false;
+        if (!BodyFluid.Lactation.AccessPolicy.CanUsePort(pawn, pawn, FuckMachineTankInject.ResolveTankAccessPort(orifice), out failKey))
+            return false;
+        return true;
     }
 
     /// <param name="requireAccessibleSeal">
-    /// true：全封精 + bondage 封孔直接失败（骑乘）。false：只检解剖/物理塞具，封精交给 AccessPolicy/AccessExecutor（注入可临时开口）。
+    /// true：同步执行三模块权限裁决（AccessPolicy.CanUsePort）+ 外部物理塞具检查。
+    /// false：仅检解剖与不可自动收起的外部物理塞具，开关口/内置塞交由 AccessPolicy/AccessExecutor 处理。
     /// </param>
     public static bool CanUseOrifice(Pawn pawn, FuckMachineOrifice orifice, out string failKey, bool requireAccessibleSeal = true)
     {
@@ -99,8 +104,8 @@ public static class FuckMachineAccess
     }
 
     /// <param name="checkBondageSeal">
-    /// true：贞操带等 bondage 封阴拦截（开着的带锁吸阴泵已不封阴）。
-    /// false：仅物理阴道塞。
+    /// true：经由三模块权限层（AccessPolicy.CanUsePort）检查阴道访问权限与物理阴道塞。
+    /// false：仅检查外部物理阴道塞（纳米衣未锁内置塞可由 AccessExecutor 自动收起）。
     /// </param>
     public static bool VaginaBlocked(Pawn pawn, bool checkBondageSeal = true)
     {
@@ -109,39 +114,46 @@ public static class FuckMachineAccess
             && pawn.apparel.WornApparel.Any(a => a.def == DefOfs.Cumpilation_Apparel_Plug))
             return true;
         if (!checkBondageSeal) return false;
-        if (BodyFluid.Lactation.BodyPortResolver.IsPortBlocked(pawn, BodyFluid.Data.UnifiedBodyPort.Vagina, blockWhenMissing: true))
-            return true;
-        foreach (Apparel a in pawn.apparel.WornApparel)
+        return !BodyFluid.Lactation.AccessPolicy.CanUsePort(pawn, pawn, BodyFluid.Data.UnifiedBodyPort.Vagina, out _);
+    }
+
+    /// <summary>是否存在独立穿戴的外部物理肛塞（排除纳米衣可自动收起的内置肛塞）。</summary>
+    static bool HasExternalPhysicalAnalPlug(Pawn pawn)
+    {
+        var worn = pawn?.apparel?.WornApparel;
+        if (worn != null)
         {
-            if (a != null && RjwBondageHelper.ApparelBlocksVagina(a))
+            for (int i = 0; i < worn.Count; i++)
+            {
+                Apparel a = worn[i];
+                if (a == null) continue;
+                if (a.def is anal_plug_def)
+                    return true;
+            }
+        }
+        HediffDef plugged = PluggedHediffUtil.Def;
+        if (plugged != null && pawn?.health?.hediffSet?.HasHediff(plugged) == true)
+        {
+            // 若 Plugged Hediff 仅来自纳米衣内置肛塞（AddedPlug），交由三模块权限决定是否可收起；
+            // 若未穿带内置肛塞的纳米衣，说明来自外部物理塞具或其他来源，仍按外部塞具拦截。
+            Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornCompForPart(pawn, NanoBodysuitQueryPart.Anus);
+            if (nano == null || !nano.AddedPlug)
                 return true;
         }
         return false;
     }
 
     /// <param name="checkBondageSeal">
-    /// true：bondage 封肛拦截。false：仅 Plugged hediff / RJW anus_blocked 物理侧。
+    /// true：区分外部物理肛塞与未锁纳米衣可收起内置肛塞，并经由 AccessPolicy.CanUsePort 裁决。
+    /// false：仅检查外部物理肛塞（纳米衣内置肛塞由 AccessPolicy/AccessExecutor 处理）。
     /// </param>
     public static bool AnusBlocked(Pawn pawn, bool checkBondageSeal = true)
     {
         if (pawn == null) return false;
-        HediffDef plugged = PluggedHediffUtil.Def;
-        if (plugged != null && pawn.health?.hediffSet?.HasHediff(plugged) == true)
+        if (HasExternalPhysicalAnalPlug(pawn))
             return true;
-        if (pawn.apparel?.WornApparel == null)
-            return checkBondageSeal && Genital_Helper.anus_blocked(pawn);
-        if (checkBondageSeal)
-        {
-            if (BodyFluid.Lactation.BodyPortResolver.IsPortBlocked(pawn, BodyFluid.Data.UnifiedBodyPort.Anus, blockWhenMissing: true))
-                return true;
-            foreach (Apparel a in pawn.apparel.WornApparel)
-            {
-                if (a?.def is bondage_gear_def bg && bg.blocks_anus)
-                    return true;
-            }
-            if (Genital_Helper.anus_blocked(pawn)) return true;
-        }
-        return false;
+        if (!checkBondageSeal) return false;
+        return !BodyFluid.Lactation.AccessPolicy.CanUsePort(pawn, pawn, BodyFluid.Data.UnifiedBodyPort.Anus, out _);
     }
 
     public static bool HasAnyUsableOrifice(Pawn pawn)

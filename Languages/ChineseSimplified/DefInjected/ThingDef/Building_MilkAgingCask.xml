@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_MilkAgingCask.label>恒温熟成乳桶</BodyFluid_MilkAgingCask.label>
+	<BodyFluid_MilkAgingCask.description>专用于无酒精熟成乳品的恒温乳桶。仅接收同一产主且品质达到极优（≥95%）的人奶或后奶，经 5–7 日温和熟成（浓郁后奶更快），在完整保留产主印章的前提下产出高溢价的单产主臻选熟成乳或臻选熟成乳酪。通电可保持理想恒温；断电时依赖室温（6–18 °C 最佳）。</BodyFluid_MilkAgingCask.description>
+
+	<BodyFluid_AgedReserveMilk.label>单产主臻选熟成乳</BodyFluid_AgedReserveMilk.label>
+	<BodyFluid_AgedReserveMilk.description>取自单一产主极优母乳、于恒温乳桶中精心熟成的无酒精臻选乳饮。口感醇厚丝滑、香气绵长，深受贵族与挚爱之人珍视。</BodyFluid_AgedReserveMilk.description>
+
+	<BodyFluid_AgedReserveCheese.label>单产主臻选熟成乳酪</BodyFluid_AgedReserveCheese.label>
+	<BodyFluid_AgedReserveCheese.description>由单一产主极优母乳熟成的无酒精手作臻选乳酪。质地绵密、余韵醇香、极耐保存，是贵族宴席上的上乘佳肴。</BodyFluid_AgedReserveCheese.description>
+
+	<BodyFluid_ForemilkProteinPaste.label>远行乳蛋白膏</BodyFluid_ForemilkProteinPaste.label>
+	<BodyFluid_ForemilkProteinPaste.description>将前奶或普通人奶浓缩压制而成的耐储存蛋白干粮膏。味道清淡但营养稳定，不需冷藏即可保存数季，非常适合长途远行队携带。</BodyFluid_ForemilkProteinPaste.description>
+</LanguageData>

@@ -44,8 +44,39 @@ public class PawnRenderNodeWorker_BodyFluidOverlays : PawnRenderNodeWorker
     {
         if (parms.Portrait || !base.CanDrawNow(node, parms)) return false;
         Pawn pawn = parms.pawn;
-        return pawn is { Map: not null, Spawned: true, Dead: false }
-            && pawn.RaceProps?.Humanlike == true;
+        if (pawn is not { Map: not null, Spawned: true, Dead: false }
+            || pawn.RaceProps?.Humanlike != true)
+            return false;
+        return HasAnyOverlayToDraw(pawn);
+    }
+
+    static bool HasAnyOverlayToDraw(Pawn pawn)
+    {
+        if (BodyFluidDefOf.BodyFluid_BodyFluidFacade != null
+            && pawn.health?.hediffSet?.HasHediff(BodyFluidDefOf.BodyFluid_BodyFluidFacade) == true)
+            return true;
+
+        var milk = pawn.Comp_BodyFluidMilkable();
+        if (milk != null)
+        {
+            if (milk.ShirtWetLeft >= 0.08f || milk.ShirtWetRight >= 0.08f)
+                return true;
+            if (pawn.IsLactating() && milk.Fullness > 0.01f && RealisticOverflowWetHelper.MaxWet01(milk) >= 0.08f)
+                return true;
+        }
+
+        ThingDef pumpDef = BodyFluidDefOf.BodyFluid_PortableBreastPump;
+        var worn = pawn.apparel?.WornApparel;
+        if (pumpDef != null && worn != null)
+        {
+            for (int i = 0; i < worn.Count; i++)
+            {
+                if (worn[i]?.def == pumpDef)
+                    return true;
+            }
+        }
+
+        return false;
     }
 
     public override void AppendDrawRequests(PawnRenderNode node, PawnDrawParms parms, List<PawnGraphicDrawRequest> requests)

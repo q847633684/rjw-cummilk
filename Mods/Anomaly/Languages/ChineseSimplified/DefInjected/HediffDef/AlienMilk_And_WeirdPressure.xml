@@ -4,4 +4,10 @@
   <BodyFluid_WeirdMilkPressure.description>长期涨奶且未处理的堵塞引来了某种异样压迫感。在治疗或排空乳汁前，心情与专注力都会受损。</BodyFluid_WeirdMilkPressure.description>
   <BodyFluid_WeirdMilkPressure.stages.0.label>低语涨压</BodyFluid_WeirdMilkPressure.stages.0.label>
   <BodyFluid_WeirdMilkPressure.stages.1.label>诡异涨满</BodyFluid_WeirdMilkPressure.stages.1.label>
+
+  <BodyFluid_VoidCurdBuff.label>虚空凝乳澄明</BodyFluid_VoidCurdBuff.label>
+  <BodyFluid_VoidCurdBuff.description>精炼异象凝乳令大脑对暗黑灵能共鸣格外敏锐，短时加速暗黑研究并提升灵能敏感度，且无成瘾风险。</BodyFluid_VoidCurdBuff.description>
+
+  <BodyFluid_ContainmentSedated.label>收容镇静乳剂</BodyFluid_ContainmentSedated.label>
+  <BodyFluid_ContainmentSedated.description>以活铁稳定的异象乳剂安抚了该实体，显著压低其躁动并在 3 天内大幅延缓越狱企图。</BodyFluid_ContainmentSedated.description>
 </LanguageData>

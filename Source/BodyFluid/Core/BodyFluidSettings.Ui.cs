@@ -33,7 +33,7 @@ internal partial class BodyFluidSettings : ModSettings
     /// <summary>关闭设置窗时提交跨帧输入 buffer（种族名单等）。</summary>
     internal void CommitUiBuffers()
     {
-        string before = CaptureSettingsFingerprint();
+        int before = ComputeSettingsHash();
         raceOverridesWidget?.CommitBuffers();
         advancedSettings?.CommitBuffers();
         breastfeedSettings?.CommitBuffers();

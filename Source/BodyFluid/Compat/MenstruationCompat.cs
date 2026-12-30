@@ -25,6 +25,7 @@ namespace BodyFluid.Compat;
 public static class MenstruationCompat
 {
     static bool _resolved;
+    static bool? _isFluidsOverridingCumpilation;
     static MethodInfo _getFirstComp;
     static FieldInfo _curStageField;
     static Func<Pawn, object> _getFirstCompDelegate;
@@ -104,6 +105,34 @@ public static class MenstruationCompat
         {
             Ensure();
             return _getFirstComp != null || _getBreastComp != null;
+        }
+    }
+
+    /// <summary>
+    /// 当 eltoro.rjw.menstruation.fluids 激活并加载其 Cumpilation_Integration（CumpilationSettingsOverride）接管
+    /// Cumpilation 开关时为 true，供 BodyFluidSettings 防污染落盘与 UI 提示条显示。
+    /// </summary>
+    public static bool IsFluidsOverridingCumpilation
+    {
+        get
+        {
+            if (!_isFluidsOverridingCumpilation.HasValue)
+            {
+                bool fluidsActive = ModsConfig.IsActive("eltoro.rjw.menstruation.fluids");
+                if (!fluidsActive)
+                {
+                    _isFluidsOverridingCumpilation = false;
+                }
+                else
+                {
+                    // Fluids 1.7 通过 LoadFolders 在 IfModActive="vegapnk.cumpilation" 时加载 CumpilationSettingsOverride，
+                    // 若程序集尚未或已加载该类，或同时启用了 vegapnk.cumpilation 空壳，均视为接管 Cumpilation 开关。
+                    _isFluidsOverridingCumpilation =
+                        AccessTools.TypeByName("Cumpilation_Integration.CumpilationSettingsOverride") != null
+                        || ModsConfig.IsActive("vegapnk.cumpilation");
+                }
+            }
+            return _isFluidsOverridingCumpilation.Value;
         }
     }
 

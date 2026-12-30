@@ -334,6 +334,12 @@ public static class ChildcareHelper
                         ingestionOutcomeDoer.DoIngestionOutcome(baby, ThingMaker.MakeThing(milkDef), Mathf.CeilToInt(amountFed));
                     }
                 }
+                if (milkDef?.defName == "BodyFluid_HighmateNectarMilk")
+                {
+                    ThoughtDef nectarThought = DefDatabase<ThoughtDef>.GetNamedSilentFail("BodyFluid_HighmateNectarThought");
+                    if (nectarThought != null)
+                        baby.needs?.mood?.thoughts?.memories?.TryGainMemory(nectarThought);
+                }
             }
             if (baby.CurJobDef == JobDefOf.BabySuckle)
             {

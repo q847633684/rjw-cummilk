@@ -2,4 +2,12 @@
 <LanguageData>
 	<BodyFluid_AlienMilk.label>异象奶</BodyFluid_AlienMilk.label>
 	<BodyFluid_AlienMilk.description>从收容实体中榨取的奇异乳汁，富含营养但令人不安。</BodyFluid_AlienMilk.description>
+
+	<BodyFluid_VoidCurdSerum.label>虚空凝乳血清</BodyFluid_VoidCurdSerum.label>
+	<BodyFluid_VoidCurdSerum.description>由异象奶与活铁精炼而成的非成瘾性合剂。饮用后在 2 天内提升暗黑研究效率与灵能敏感度。</BodyFluid_VoidCurdSerum.description>
+	<BodyFluid_VoidCurdSerum.ingestible.ingestCommandString>饮用 {0}</BodyFluid_VoidCurdSerum.ingestible.ingestCommandString>
+	<BodyFluid_VoidCurdSerum.ingestible.ingestReportString>正在饮用 {0}。</BodyFluid_VoidCurdSerum.ingestible.ingestReportString>
+
+	<BodyFluid_ContainmentSedativeEmulsion.label>收容镇静乳剂</BodyFluid_ContainmentSedativeEmulsion.label>
+	<BodyFluid_ContainmentSedativeEmulsion.description>由异象奶与活铁调制的镇静乳剂。殖民者右键可对收容平台上的实体施用，立即降低其活跃度并在 3 天内大幅延长越狱间隔。</BodyFluid_ContainmentSedativeEmulsion.description>
 </LanguageData>

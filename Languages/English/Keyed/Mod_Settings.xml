@@ -47,4 +47,31 @@
 	<BodyFluid.Cumpilation.CumSettingsLeakSpeedMultiKey>Leak speed multiplier: {0}</BodyFluid.Cumpilation.CumSettingsLeakSpeedMultiKey>
 	<BodyFluid.Cumpilation.CumSettingsDeflateAmountMultiKey>Deflate cum multiplier: {0}</BodyFluid.Cumpilation.CumSettingsDeflateAmountMultiKey>
 	<BodyFluid.Cumpilation.CumSettingsDeflateSpeedMultiKey>Deflate speed multiplier: {0}</BodyFluid.Cumpilation.CumSettingsDeflateSpeedMultiKey>
+
+	<BodyFluid.Cumpilation.FluidsOverrideBanner>Note: RJW Menstruation Fluids is active and overrides Cumflation, Stuffing, Filth Generation, and Privacy to disabled at runtime. Your preferences below are preserved safely and will take effect automatically if Fluids is uninstalled.</BodyFluid.Cumpilation.FluidsOverrideBanner>
+	<BodyFluid.Cumpilation.FluidsOverriddenTag>[Overridden by Fluids]</BodyFluid.Cumpilation.FluidsOverriddenTag>
+	<BodyFluid.Cumpilation.FluidsOverriddenTip>Currently overridden to Off at runtime by RJW Menstruation Fluids; your saved preference is kept intact.</BodyFluid.Cumpilation.FluidsOverriddenTip>
+	<BodyFluid.Cumpilation.EnableCumflationDesc>Enable internal semen inflation (Cumflation) after sex or fluid infusion.</BodyFluid.Cumpilation.EnableCumflationDesc>
+	<BodyFluid.Cumpilation.CumflationModifierDesc>Global multiplier for Cumflation buildup amount (default 1.0x).</BodyFluid.Cumpilation.CumflationModifierDesc>
+	<BodyFluid.Cumpilation.EnableStuffingDesc>Enable oral/gastric fluid stuffing buildup when ingesting large volumes of fluids.</BodyFluid.Cumpilation.EnableStuffingDesc>
+	<BodyFluid.Cumpilation.StuffingModifierDesc>Global multiplier for Stuffing buildup amount (default 1.0x).</BodyFluid.Cumpilation.StuffingModifierDesc>
+	<BodyFluid.Cumpilation.EnableBukkakeDesc>Enable external fluid splatters (Bukkake) on body and face after sex.</BodyFluid.Cumpilation.EnableBukkakeDesc>
+	<BodyFluid.Cumpilation.BukkakeModifierDesc>Global multiplier for external Bukkake coverage buildup (default 1.0x).</BodyFluid.Cumpilation.BukkakeModifierDesc>
+	<BodyFluid.Cumpilation.BukkakeFaceOverlayDesc>Render facial fluid splatter overlays on portraits and pawns.</BodyFluid.Cumpilation.BukkakeFaceOverlayDesc>
+	<BodyFluid.Cumpilation.BukkakeBodyOverlayDesc>Render body fluid splatter overlays on pawns.</BodyFluid.Cumpilation.BukkakeBodyOverlayDesc>
+	<BodyFluid.Cumpilation.BukkakeOverlayOpacityDesc>Opacity of facial and body fluid splatter overlays (10%–100%).</BodyFluid.Cumpilation.BukkakeOverlayOpacityDesc>
+	<BodyFluid.Cumpilation.EnableFluidGatheringWhileCleaningDesc>Allow pawns cleaning fluid filth to collect it into bottles/containers when eligible.</BodyFluid.Cumpilation.EnableFluidGatheringWhileCleaningDesc>
+	<BodyFluid.Cumpilation.MaxGatheringCheckDistanceDesc>Maximum search radius in map cells when checking for nearby fluid filth to gather while cleaning (default 15.0 cells).</BodyFluid.Cumpilation.MaxGatheringCheckDistanceDesc>
+	<BodyFluid.Cumpilation.EnableProgressingConsumptionThoughtsDesc>Track progressive mood thoughts as pawns repeatedly consume semen and other sexual fluids.</BodyFluid.Cumpilation.EnableProgressingConsumptionThoughtsDesc>
+	<BodyFluid.Cumpilation.EnableOscillationMechanicsDesc>Enable cyclic fluid output fluctuation (oscillation) for humanlikes over time.</BodyFluid.Cumpilation.EnableOscillationMechanicsDesc>
+	<BodyFluid.Cumpilation.EnableOscillationMechanicsAnimalsDesc>Also apply cyclic fluid output oscillation to animals.</BodyFluid.Cumpilation.EnableOscillationMechanicsAnimalsDesc>
+	<BodyFluid.Cumpilation.EnableDebugLoggingDesc>Output verbose Cumpilation debug logs to the RimWorld console (only needed for troubleshooting).</BodyFluid.Cumpilation.EnableDebugLoggingDesc>
+	<BodyFluid.Cumpilation.CumSettingsEnableFilthDesc>Spawn fluid filth on the ground while pawns naturally leak or deflate outside containers.</BodyFluid.Cumpilation.CumSettingsEnableFilthDesc>
+	<BodyFluid.Cumpilation.CumSettingsEnablePrivacyDesc>Require privacy checks before pawns autonomously deflate in public areas.</BodyFluid.Cumpilation.CumSettingsEnablePrivacyDesc>
+	<BodyFluid.Cumpilation.CumSettingsMinAutoDeflateDesc>Minimum Cumflation severity (0.00–3.00; 1.00 = full baseline) before pawns automatically seek a bucket/toilet to deflate.</BodyFluid.Cumpilation.CumSettingsMinAutoDeflateDesc>
+	<BodyFluid.Cumpilation.CumSettingsMaxDeflateDistanceDesc>Maximum travel distance in map cells when searching for a clean deflate spot or bucket (default 100 cells).</BodyFluid.Cumpilation.CumSettingsMaxDeflateDistanceDesc>
+	<BodyFluid.Cumpilation.CumSettingsLeakAmountMultiDesc>Multiplier for fluid amount lost per passive leak pulse (default 5.0x).</BodyFluid.Cumpilation.CumSettingsLeakAmountMultiDesc>
+	<BodyFluid.Cumpilation.CumSettingsLeakSpeedMultiDesc>Multiplier for passive leaking frequency/speed (default 1.0x).</BodyFluid.Cumpilation.CumSettingsLeakSpeedMultiDesc>
+	<BodyFluid.Cumpilation.CumSettingsDeflateAmountMultiDesc>Multiplier for fluid amount expelled per active deflation pulse (default 5.0x).</BodyFluid.Cumpilation.CumSettingsDeflateAmountMultiDesc>
+	<BodyFluid.Cumpilation.CumSettingsDeflateSpeedMultiDesc>Multiplier for active deflation speed (default 1.0x).</BodyFluid.Cumpilation.CumSettingsDeflateSpeedMultiDesc>
 </LanguageData>

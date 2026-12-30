@@ -129,7 +129,7 @@
 			<li>
 				<label>strong producer resonance</label>
 				<description>Standing near my bonded producer fills my assimilated body with effortless calm and focus.</description>
-				<baseMoodEffect>6</baseMoodEffect>
+				<baseMoodEffect>4</baseMoodEffect>
 			</li>
 		</stages>
 	</ThoughtDef>

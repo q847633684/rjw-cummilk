@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 4.6 可逆输精管复通（同时兼容原版 Biotech Vasectomy 与本模组输精管结扎标记） -->
+	<RecipeDef>
+		<defName>BodyFluid_Recipe_VasectomyReversal</defName>
+		<label>clinical vasectomy reversal</label>
+		<description>Microsurgically reverse either vanilla or anatomical vasectomy, restoring natural sperm vitality without tissue loss.</description>
+		<workerClass>BodyFluid.Fluids.Recipe_ReproductiveVasectomyReversal</workerClass>
+		<jobString>Performing clinical vasectomy reversal.</jobString>
+		<soundWorking>Recipe_Surgery</soundWorking>
+		<workSpeedStat>MedicalOperationSpeed</workSpeedStat>
+		<workAmount>1600</workAmount>
+		<hideBodyPartNames>true</hideBodyPartNames>
+		<targetsBodyPart>false</targetsBodyPart>
+		<isViolation>false</isViolation>
+		<anesthetize>true</anesthetize>
+		<recipeUsers>
+			<li>Human</li>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">CreepJoiner</li>
+		</recipeUsers>
+		<workSkill>Medicine</workSkill>
+		<workSkillLearnFactor>1.5</workSkillLearnFactor>
+		<skillRequirements>
+			<Medicine>6</Medicine>
+		</skillRequirements>
+		<researchPrerequisite>BodyFluid_Research_ReproductiveMedicine</researchPrerequisite>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Medicine</li>
+					</categories>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<categories>
+				<li>Medicine</li>
+			</categories>
+		</fixedIngredientFilter>
+		<modExtensions>
+			<li Class="BodyFluid.Lactation.DefModExtension_SurgeryAccess">
+				<port>Penis</port>
+				<keepOpenAfter>true</keepOpenAfter>
+				<isMedical>true</isMedical>
+			</li>
+		</modExtensions>
+	</RecipeDef>
+
+	<!-- 4.6 高活力采精预处理 -->
+	<RecipeDef>
+		<defName>BodyFluid_Recipe_HighVitalitySemenPrep</defName>
+		<label>high-vitality semen prep</label>
+		<description>Perform clinical reproductive conditioning to relieve gland congestion and boost sperm vitality for high-grade semen collection and cryogenic banking for 24 hours.</description>
+		<workerClass>BodyFluid.Fluids.Recipe_HighVitalitySemenPrep</workerClass>
+		<jobString>Performing high-vitality semen prep.</jobString>
+		<soundWorking>Recipe_Surgery</soundWorking>
+		<workSpeedStat>MedicalOperationSpeed</workSpeedStat>
+		<workAmount>900</workAmount>
+		<hideBodyPartNames>true</hideBodyPartNames>
+		<targetsBodyPart>false</targetsBodyPart>
+		<isViolation>false</isViolation>
+		<anesthetize>false</anesthetize>
+		<recipeUsers>
+			<li>Human</li>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">CreepJoiner</li>
+		</recipeUsers>
+		<workSkill>Medicine</workSkill>
+		<workSkillLearnFactor>1.5</workSkillLearnFactor>
+		<skillRequirements>
+			<Medicine>4</Medicine>
+		</skillRequirements>
+		<researchPrerequisite>BodyFluid_Research_ReproductiveMedicine</researchPrerequisite>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Medicine</li>
+					</categories>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<categories>
+				<li>Medicine</li>
+			</categories>
+		</fixedIngredientFilter>
+		<modExtensions>
+			<li Class="BodyFluid.Lactation.DefModExtension_SurgeryAccess">
+				<port>Penis</port>
+				<keepOpenAfter>true</keepOpenAfter>
+				<isMedical>true</isMedical>
+			</li>
+		</modExtensions>
+	</RecipeDef>
+
+	<!-- 4.6 腔室适应与腺体舒缓理疗 -->
+	<RecipeDef>
+		<defName>BodyFluid_Recipe_ChamberAdaptationTherapy</defName>
+		<label>chamber adaptation therapy</label>
+		<description>Perform gentle medical gland and mucosal therapy to clear gland congestion, ease chamber irritation, and grant 24 hours of soothing adaptation.</description>
+		<workerClass>BodyFluid.Fluids.Recipe_ChamberAdaptationTherapy</workerClass>
+		<jobString>Performing chamber adaptation therapy.</jobString>
+		<soundWorking>Recipe_Surgery</soundWorking>
+		<workSpeedStat>MedicalOperationSpeed</workSpeedStat>
+		<workAmount>900</workAmount>
+		<hideBodyPartNames>true</hideBodyPartNames>
+		<targetsBodyPart>false</targetsBodyPart>
+		<isViolation>false</isViolation>
+		<anesthetize>false</anesthetize>
+		<recipeUsers>
+			<li>Human</li>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">CreepJoiner</li>
+		</recipeUsers>
+		<workSkill>Medicine</workSkill>
+		<workSkillLearnFactor>1.5</workSkillLearnFactor>
+		<skillRequirements>
+			<Medicine>4</Medicine>
+		</skillRequirements>
+		<researchPrerequisite>BodyFluid_Research_ReproductiveMedicine</researchPrerequisite>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Medicine</li>
+					</categories>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<categories>
+				<li>Medicine</li>
+			</categories>
+		</fixedIngredientFilter>
+		<modExtensions>
+			<li Class="BodyFluid.Lactation.DefModExtension_SurgeryAccess">
+				<port>Genitals</port>
+				<keepOpenAfter>true</keepOpenAfter>
+				<isMedical>true</isMedical>
+			</li>
+		</modExtensions>
+	</RecipeDef>
+</Defs>

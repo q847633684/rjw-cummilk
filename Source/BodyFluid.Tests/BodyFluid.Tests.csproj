@@ -26,6 +26,7 @@
     <Compile Include="..\BodyFluid\Data\BreastAsymmetryMath.cs" Link="BreastAsymmetryMath.cs" />
     <Compile Include="..\BodyFluid\Data\QualityPoolDrainMath.cs" Link="QualityPoolDrainMath.cs" />
     <Compile Include="..\BodyFluid\Data\ForemilkHindmilkMath.cs" Link="ForemilkHindmilkMath.cs" />
+    <Compile Include="..\BodyFluid\Data\MilkAgingMath.cs" Link="MilkAgingMath.cs" />
     <Compile Include="..\BodyFluid\Data\FluidRecipeMath.cs" Link="FluidRecipeMath.cs" />
     <Compile Include="..\BodyFluid\Data\AnatomyRoutingMath.cs" Link="AnatomyRoutingMath.cs" />
     <Compile Include="..\BodyFluid\Data\BreastVolumeMath.cs" Link="BreastVolumeMath.cs" />

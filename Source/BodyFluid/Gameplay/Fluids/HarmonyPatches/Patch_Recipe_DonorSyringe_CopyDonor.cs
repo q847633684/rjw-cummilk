@@ -254,6 +254,10 @@ public static class Patch_Recipe_DonorSyringe_CopyDonor
             else
                 v = 0.85f;
 
+            HediffDef prepDef = DefDatabase<HediffDef>.GetNamedSilentFail(Recipe_HighVitalitySemenPrep.HediffDefName);
+            if (v > 0.001f && donor != null && prepDef != null && donor.health?.hediffSet?.HasHediff(prepDef) == true)
+                v = Mathf.Clamp01(Mathf.Max(v + 0.15f, 0.95f));
+
             if (v <= 0.001f) anyZero = true;
             weightedVitality += v * cnt;
             totalCount += cnt;

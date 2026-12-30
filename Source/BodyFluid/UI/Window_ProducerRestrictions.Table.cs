@@ -189,7 +189,7 @@ public partial class Window_ProducerRestrictions
         return set;
     }
 
-    List<Pawn> BuildRows()
+    List<RowEntry> BuildRows()
     {
         HashSet<Pawn> set = GetCandidateSet();
         int kindFilter = filterChipKinds.Count > 0
@@ -197,28 +197,35 @@ public partial class Window_ProducerRestrictions
             : 0;
         QuickSearchFilter filter = searchWidget.filter;
 
-        return set
-            .Where(p =>
+        var filtered = new List<RowEntry>(set.Count);
+        foreach (Pawn p in set)
+        {
+            if (kindFilter == KindCheckedOnly)
             {
-                if (kindFilter == KindCheckedOnly)
-                {
-                    if (!IsCheckedAny(p)) return false;
-                }
-                else if (kindFilter != 0 && KindOf(p) != kindFilter)
-                    return false;
-                if (filter is { Active: true })
-                {
-                    string rel = RelationLabel(producer, p);
-                    string role = RoleTag(p, producer);
-                    if (!filter.Matches(p.LabelCap) && !filter.Matches(p.LabelShort) && !filter.Matches(rel)
-                        && (role.NullOrEmpty() || !filter.Matches(role)))
-                        return false;
-                }
-                return true;
-            })
-            .OrderBy(p => RelationLabel(producer, p))
-            .ThenBy(p => p.LabelShort ?? "")
-            .ToList();
+                if (!IsCheckedAny(p)) continue;
+            }
+            else if (kindFilter != 0 && KindOf(p) != kindFilter)
+                continue;
+
+            string rel = RelationLabel(producer, p);
+            string role = RoleTag(p, producer);
+            if (filter is { Active: true })
+            {
+                if (!filter.Matches(p.LabelCap) && !filter.Matches(p.LabelShort) && !filter.Matches(rel)
+                    && (role.NullOrEmpty() || !filter.Matches(role)))
+                    continue;
+            }
+            string displayName = role.NullOrEmpty() ? p.LabelCap.ToString() : (p.LabelCap + " (" + role + ")");
+            filtered.Add(new RowEntry(p, displayName, rel));
+        }
+
+        filtered.Sort((a, b) =>
+        {
+            int c = string.Compare(a.Relation, b.Relation, StringComparison.Ordinal);
+            if (c != 0) return c;
+            return string.Compare(a.Pawn.LabelShort ?? "", b.Pawn.LabelShort ?? "", StringComparison.Ordinal);
+        });
+        return filtered;
     }
 
     void SetInList(List<Pawn> list, Pawn p, bool on, bool playSound = true)
@@ -327,18 +334,255 @@ public partial class Window_ProducerRestrictions
         }
     }
 
-    void DrawHeaderCheck(ref float cx, float y, string label, string tip, List<Pawn> list, Func<Pawn, bool> canToggle)
+    void DrawHeaderCheck(
+        ref float cx,
+        float y,
+        string label,
+        string tip,
+        List<RowEntry> rows,
+        List<Pawn> list,
+        bool colLocked,
+        Func<Pawn, bool> canToggle)
     {
-        // 列头只显示列名，不再提供全选勾选框。
-        Rect head = new(cx, y + 18f, CheckColW, 20f);
+        Rect colRect = new(cx, y, CheckColW, ColHeadH);
         Text.Font = GameFont.Tiny;
         Text.Anchor = TextAnchor.UpperCenter;
-        Widgets.Label(new Rect(head.x, head.y - 18f, CheckColW, 18f), label);
+        Widgets.Label(new Rect(cx, y, CheckColW, 16f), label);
         Text.Anchor = TextAnchor.UpperLeft;
         Text.Font = GameFont.Small;
-        if (!tip.NullOrEmpty())
-            TooltipHandler.TipRegion(new Rect(cx, y, CheckColW, 38f), tip);
+
+        int eligible = 0;
+        int checkedCount = 0;
+        if (list != null && rows != null)
+        {
+            for (int i = 0; i < rows.Count; i++)
+            {
+                Pawn p = rows[i].Pawn;
+                if (p == null || !canToggle(p)) continue;
+                eligible++;
+                if (list.Contains(p)) checkedCount++;
+            }
+        }
+
+        bool disabled = colLocked || list == null || eligible == 0;
+        bool allOn = !disabled && checkedCount == eligible;
+        bool next = allOn;
+        const float boxSize = 18f;
+        float bx = cx + (CheckColW - boxSize) * 0.5f;
+        float by = y + 17f;
+        Widgets.Checkbox(new Vector2(bx, by), ref next, boxSize, disabled: disabled);
+        if (!disabled && next != allOn)
+        {
+            for (int i = 0; i < rows.Count; i++)
+            {
+                Pawn p = rows[i].Pawn;
+                if (p == null || !canToggle(p)) continue;
+                if (next)
+                {
+                    if (!list.Contains(p)) list.Add(p);
+                }
+                else
+                {
+                    list.Remove(p);
+                }
+            }
+            SoundDefOf.Click.PlayOneShotOnCamera();
+            InvalidateRows();
+        }
+
+        string fullTip = tip.NullOrEmpty()
+            ? "BodyFluid.RestrictHeaderToggleAllTip".Translate().ToString()
+            : tip + "\n" + "BodyFluid.RestrictHeaderToggleAllTip".Translate();
+        TooltipHandler.TipRegion(colRect, fullTip);
         cx += CheckColW;
+    }
+
+    float DrawQuickActionsRow(
+        Rect inRect,
+        float y,
+        FluidAccessSnapshot s,
+        bool showMilk,
+        bool hasCum,
+        bool milkCols,
+        bool bothOverview,
+        bool milkConsume,
+        bool cumConsume,
+        ConsumeLabelMode mode,
+        Breastfeed bfHead,
+        bool overseerBfHead,
+        bool breastLock,
+        bool genitalLock)
+    {
+        float gap = 5f;
+        float btnW = (inRect.width - gap * 2f) / 3f;
+        Rect r1 = new(inRect.x, y, btnW, QuickBarH);
+        Rect r2 = new(r1.xMax + gap, y, btnW, QuickBarH);
+        Rect r3 = new(r2.xMax + gap, y, btnW, QuickBarH);
+
+        if (UiFlowLayout.DrawButton(r1, "BodyFluid.RestrictQuickFamilyPartners".Translate(), UiBtnTone.Base,
+                tooltip: "BodyFluid.RestrictQuickFamilyPartnersTip".Translate()))
+        {
+            ApplyWhitelistPreset(p => IsFamilyOrPartner(producer, p),
+                s, showMilk, hasCum, milkCols, bothOverview, milkConsume, cumConsume, mode, bfHead, overseerBfHead, breastLock, genitalLock);
+        }
+
+        if (UiFlowLayout.DrawButton(r2, "BodyFluid.RestrictQuickAllColonists".Translate(), UiBtnTone.Base,
+                tooltip: "BodyFluid.RestrictQuickAllColonistsTip".Translate()))
+        {
+            ApplyWhitelistPreset(p => p.IsColonist && !p.IsSlaveOfColony && !p.IsPrisonerOfColony,
+                s, showMilk, hasCum, milkCols, bothOverview, milkConsume, cumConsume, mode, bfHead, overseerBfHead, breastLock, genitalLock);
+        }
+
+        if (UiFlowLayout.DrawButton(r3, "BodyFluid.RestrictQuickCopyFrom".Translate(), UiBtnTone.Base,
+                tooltip: "BodyFluid.RestrictQuickCopyFromTip".Translate()))
+        {
+            OpenCopyWhitelistMenu(breastLock, genitalLock);
+        }
+
+        return y + QuickBarH + 5f;
+    }
+
+    static bool IsFamilyOrPartner(Pawn producer, Pawn other)
+    {
+        if (producer == null || other == null || producer == other) return false;
+        if (LovePartnerRelationUtility.LovePartnerRelationExists(producer, other)) return true;
+        if (producer.relations != null)
+        {
+            foreach (PawnRelationDef rel in producer.GetRelations(other))
+            {
+                if (rel.familyByBloodRelation
+                    || rel == PawnRelationDefOf.Spouse
+                    || rel == PawnRelationDefOf.Fiance
+                    || rel == PawnRelationDefOf.Lover)
+                    return true;
+            }
+        }
+        return false;
+    }
+
+    void ApplyWhitelistPreset(
+        Func<Pawn, bool> predicate,
+        FluidAccessSnapshot s,
+        bool showMilk,
+        bool hasCum,
+        bool milkCols,
+        bool bothOverview,
+        bool milkConsume,
+        bool cumConsume,
+        ConsumeLabelMode mode,
+        Breastfeed bfHead,
+        bool overseerBfHead,
+        bool breastLock,
+        bool genitalLock)
+    {
+        if (comp == null) return;
+        comp.EnsureAllowedLists();
+        HashSet<Pawn> candidates = GetCandidateSet();
+
+        void Fill(List<Pawn> list, Func<Pawn, bool> eligible)
+        {
+            if (list == null) return;
+            list.Clear();
+            foreach (Pawn p in candidates)
+            {
+                if (p == null || p == producer || p.Destroyed) continue;
+                if (predicate(p) && eligible(p))
+                    list.Add(p);
+            }
+        }
+
+        if ((milkCols || bothOverview) && !breastLock)
+        {
+            Fill(comp.allowedSucklers, p => AccessGate.CanReachBreasts(p, producer, out _) && IsSucklerCandidate(p, bfHead, overseerBfHead));
+            Fill(comp.allowedHandMilkers, p => AccessGate.CanReachBreasts(p, producer, out _) && IsMilkerCandidate(p));
+            Fill(comp.allowedMachineMilkers, p => AccessGate.CanReachBreasts(p, producer, out _) && IsMilkerCandidate(p));
+        }
+        if ((focus == FluidAccessPartFocus.GenitalsSemen || focus == FluidAccessPartFocus.Genitals) && s.HasCumProducer)
+        {
+            if (!genitalLock)
+                Fill(comp.allowedCumConsumers, IsConsumerCandidate);
+        }
+        else if (milkConsume || bothOverview || (focus == FluidAccessPartFocus.All && !showMilk && hasCum))
+        {
+            if (mode == ConsumeLabelMode.Cum)
+            {
+                if (!genitalLock) Fill(comp.allowedCumConsumers, IsConsumerCandidate);
+            }
+            else if (mode == ConsumeLabelMode.Both)
+            {
+                if (!breastLock) Fill(comp.allowedConsumers, IsConsumerCandidate);
+                if (!genitalLock) Fill(comp.allowedCumConsumers, IsConsumerCandidate);
+            }
+            else
+            {
+                if (!breastLock) Fill(comp.allowedConsumers, IsConsumerCandidate);
+            }
+        }
+
+        SoundDefOf.Click.PlayOneShotOnCamera();
+        InvalidateRows();
+        PawnColumnWorker_ProducerRestrictions.InvalidateCellCache(producer);
+    }
+
+    void OpenCopyWhitelistMenu(bool breastLock, bool genitalLock)
+    {
+        var opts = new List<FloatMenuOption>();
+        var others = new List<Pawn>();
+        foreach (Pawn p in EnumerateColonyPawns())
+        {
+            if (p == null || p == producer || p.Dead || p.Destroyed) continue;
+            if (p.Comp_BodyFluidMilkable() == null) continue;
+            if (!PawnColumnWorker_ProducerRestrictions.ShouldShowFor(p)) continue;
+            if (!others.Contains(p)) others.Add(p);
+        }
+        others.Sort((a, b) => string.Compare(a.LabelShort ?? "", b.LabelShort ?? "", StringComparison.Ordinal));
+        for (int i = 0; i < others.Count; i++)
+        {
+            Pawn src = others[i];
+            opts.Add(new FloatMenuOption(src.LabelCap, () => CopyWhitelistFrom(src, breastLock, genitalLock)));
+        }
+        if (opts.Count == 0)
+            opts.Add(new FloatMenuOption("BodyFluid.RestrictQuickCopyEmpty".Translate(), null));
+        Find.WindowStack?.Add(new FloatMenu(opts));
+    }
+
+    void CopyWhitelistFrom(Pawn src, bool breastLock, bool genitalLock)
+    {
+        Comp_BodyFluidMilkable srcComp = src?.Comp_BodyFluidMilkable();
+        if (srcComp == null || comp == null) return;
+        comp.EnsureAllowedLists();
+        srcComp.EnsureAllowedLists();
+
+        void CopyList(List<Pawn> dst, List<Pawn> from)
+        {
+            if (dst == null) return;
+            dst.Clear();
+            if (from == null) return;
+            for (int i = 0; i < from.Count; i++)
+            {
+                Pawn p = from[i];
+                if (p != null && !p.Destroyed && p != producer && !dst.Contains(p))
+                    dst.Add(p);
+            }
+        }
+
+        if (!breastLock)
+        {
+            CopyList(comp.allowedSucklers, srcComp.allowedSucklers);
+            CopyList(comp.allowedHandMilkers, srcComp.allowedHandMilkers);
+            CopyList(comp.allowedMachineMilkers, srcComp.allowedMachineMilkers);
+            CopyList(comp.allowedConsumers, srcComp.allowedConsumers);
+        }
+        if (!genitalLock)
+        {
+            CopyList(comp.allowedCumConsumers, srcComp.allowedCumConsumers);
+        }
+
+        SoundDefOf.Click.PlayOneShotOnCamera();
+        InvalidateRows();
+        PawnColumnWorker_ProducerRestrictions.InvalidateCellCache(producer);
+        Messages.Message("BodyFluid.RestrictQuickCopiedMsg".Translate(src.LabelShort, producer.LabelShort),
+            producer, MessageTypeDefOf.TaskCompletion, false);
     }
 
 

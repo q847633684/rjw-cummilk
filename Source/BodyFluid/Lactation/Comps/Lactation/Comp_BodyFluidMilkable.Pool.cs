@@ -793,6 +793,17 @@ public partial class Comp_BodyFluidMilkable : CompMilkable
             float foodCost = actualProduced * perUnit * basis;
             float energyCost = foodCost * BodyFluidSettings.nutritionToEnergyFactor;
             ApplyNeedDebit(foodCost, energyCost, dayScale);
+            // 4.4 绯红血乳：产奶同步消耗少量血原（1 池单位约耗 0.15 血原，不致血原耗尽停机）
+            if (ModsConfig.BiotechActive && RaceMilkDefaultsBootstrap.HasHemolactationGene(Pawn))
+            {
+                Gene_Hemogen hemogen = Pawn.genes?.GetFirstGeneOfType<Gene_Hemogen>();
+                if (hemogen != null && hemogen.Value > 0.05f)
+                {
+                    float hemogenCost = Mathf.Min(hemogen.Value - 0.05f, actualProduced * 0.15f);
+                    if (hemogenCost > 1e-5f)
+                        GeneUtility.OffsetHemogen(Pawn, -hemogenCost, applyStatFactor: false);
+                }
+            }
         }
 
         if (!BodyFluidSettings.reabsorbNutritionEnabled || reabsorbedThisStep <= 0f || basis <= 0f || perUnit <= 0f)

@@ -33,6 +33,16 @@ namespace BodyFluid.KCD;
         public const float VchChainMovePenalty = -0.04f;
         public const float VchChainMeleePenalty = -0.08f;
 
+        // 4.7 材质共鸣（绝不改产奶/产液产量）
+        public const float BioTaijiTolerancePerResonantPiercing = 3.5f;
+        public const float MaxBioTaijiEquilibriumToleranceBonus = 10f;
+        public const float GoldJadeSocialImpactPerPiercing = 0.025f;
+        public const float MaxGoldJadeSocialImpactBonus = 0.12f;
+        public const float GoldJadePawnBeautyPerPiercing = 0.15f;
+        public const float MaxGoldJadePawnBeautyBonus = 0.60f;
+        public const float HeavyMetalSuppressionPerPiercing = 0.03f;
+        public const float MaxHeavyMetalSuppressionBonus = 0.15f;
+
         static readonly StatDef StatVulnerability = DefDatabase<StatDef>.GetNamedSilentFail("Vulnerability");
         static readonly StatDef StatSexSatisfaction = DefDatabase<StatDef>.GetNamedSilentFail("SexSatisfaction");
         static readonly StatDef StatSexFrequency = DefDatabase<StatDef>.GetNamedSilentFail("SexFrequency");
@@ -341,6 +351,107 @@ namespace BodyFluid.KCD;
 
         public static float VchChainMeleePenaltyTotal(Pawn pawn)
             => PawnWearsVchChain(pawn) ? VchChainMeleePenalty : 0f;
+
+        /// <summary>
+        /// 4.7 生物太极阴阳均衡容差加成：已愈合且材质为 Bioferrite 或灵能/超凡材质（Eltex / 高灵能灵敏材质）的穿孔，
+        /// 每件提供适度容差加成，封顶 +10f（绝不改产奶/产液产量）。
+        /// </summary>
+        public static float GetBioTaijiEquilibriumToleranceBonus(Pawn pawn)
+        {
+            if (pawn?.health?.hediffSet?.hediffs == null) return 0f;
+            float bonus = 0f;
+            List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
+            for (int i = 0; i < hediffs.Count; i++)
+            {
+                if (hediffs[i] is not Hediff_Piercing p || !p.HasJewelry || !IsHealedForJewelryEffects(p)) continue;
+                if (BodyModExtension.IsBotched(p.def) || p.IsChainLinkSlave) continue;
+                if (!IsPsychicOrBioferriteStuff(p.jewelryStuff)) continue;
+                bonus += BioTaijiTolerancePerResonantPiercing;
+                if (bonus >= MaxBioTaijiEquilibriumToleranceBonus)
+                    return MaxBioTaijiEquilibriumToleranceBonus;
+            }
+            return bonus;
+        }
+
+        public static bool IsPsychicOrBioferriteStuff(ThingDef stuff)
+        {
+            if (stuff == null) return false;
+            string dn = stuff.defName ?? "";
+            if (dn == "Bioferrite" || dn == "Eltex") return true;
+            if (dn.IndexOf("Bioferrite", StringComparison.OrdinalIgnoreCase) >= 0
+                || dn.IndexOf("Eltex", StringComparison.OrdinalIgnoreCase) >= 0
+                || dn.IndexOf("Psychic", StringComparison.OrdinalIgnoreCase) >= 0
+                || dn.IndexOf("Archotech", StringComparison.OrdinalIgnoreCase) >= 0)
+                return true;
+            var offsets = stuff.stuffProps?.statOffsets;
+            if (offsets != null)
+            {
+                for (int i = 0; i < offsets.Count; i++)
+                {
+                    if (offsets[i]?.stat == StatDefOf.PsychicSensitivity && offsets[i].value > 0f)
+                        return true;
+                }
+            }
+            return false;
+        }
+
+        /// <summary>4.7 黄金/玉石材质穿孔带来的社交影响微增（已愈合、非失误、绝不改产量）。</summary>
+        public static float GoldJadeSocialImpactBonus(Pawn pawn)
+        {
+            int count = CountHealedStuffPiercings(pawn, IsGoldOrJadeStuff);
+            if (count <= 0) return 0f;
+            return Mathf.Min(MaxGoldJadeSocialImpactBonus, count * GoldJadeSocialImpactPerPiercing);
+        }
+
+        /// <summary>4.7 黄金/玉石材质穿孔带来的个人美观度微增（已愈合、非失误、绝不改产量）。</summary>
+        public static float GoldJadePawnBeautyBonus(Pawn pawn)
+        {
+            int count = CountHealedStuffPiercings(pawn, IsGoldOrJadeStuff);
+            if (count <= 0) return 0f;
+            return Mathf.Min(MaxGoldJadePawnBeautyBonus, count * GoldJadePawnBeautyPerPiercing);
+        }
+
+        /// <summary>4.7 玻璃钢/铀材质穿孔对奴隶压制稳定度的额外加成（已愈合、非失误、绝不改产量）。</summary>
+        public static float HeavyMetalSuppressionBonus(Pawn pawn)
+        {
+            int count = CountHealedStuffPiercings(pawn, IsPlasteelOrUraniumStuff);
+            if (count <= 0) return 0f;
+            return Mathf.Min(MaxHeavyMetalSuppressionBonus, count * HeavyMetalSuppressionPerPiercing);
+        }
+
+        public static bool IsGoldOrJadeStuff(ThingDef stuff)
+        {
+            if (stuff == null) return false;
+            return stuff == ThingDefOf.Gold || stuff == ThingDefOf.Jade
+                || stuff.defName == "Gold" || stuff.defName == "Jade";
+        }
+
+        public static bool IsPlasteelOrUraniumStuff(ThingDef stuff)
+        {
+            if (stuff == null) return false;
+            return stuff == ThingDefOf.Plasteel || stuff == ThingDefOf.Uranium
+                || stuff.defName == "Plasteel" || stuff.defName == "Uranium";
+        }
+
+        static int CountHealedStuffPiercings(Pawn pawn, Func<ThingDef, bool> stuffMatch)
+        {
+            if (pawn?.health?.hediffSet?.hediffs == null || stuffMatch == null) return 0;
+            int count = 0;
+            List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
+            for (int i = 0; i < hediffs.Count; i++)
+            {
+                if (hediffs[i] is not Hediff_Piercing p || !p.HasJewelry || !IsHealedForJewelryEffects(p)) continue;
+                if (BodyModExtension.IsBotched(p.def) || p.IsChainLinkSlave) continue;
+                if (stuffMatch(p.jewelryStuff)) count++;
+            }
+            return count;
+        }
+
+        public static bool IsPartnerOrSpouse(Pawn a, Pawn b)
+        {
+            if (a == null || b == null || a == b) return false;
+            return LovePartnerRelationUtility.LovePartnerRelationExists(a, b);
+        }
 
         public static float NippleJewelryWorkPenalty(Pawn pawn)
         {

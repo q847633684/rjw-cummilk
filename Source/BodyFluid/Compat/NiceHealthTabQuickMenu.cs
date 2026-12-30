@@ -7,6 +7,7 @@ using RimWorld;
 using rjw;
 using BodyFluid.Gear;
 using Verse;
+using Verse.AI;
 using BodyFluid.Data;
 using BodyFluid.Lactation;
 using BodyFluid.Fluids;
@@ -135,11 +136,12 @@ internal static class NiceHealthTabQuickMenu
                 null));
         }
 
-        opts.Add(new FloatMenuOption("▸ " + "BodyFluid.FluidAccessFuncBreasts".Translate(), () => OpenForPort(target, UnifiedBodyPort.Breasts, fromXRay: fromXRay)));
-        opts.Add(new FloatMenuOption("▸ " + "BodyFluid.FluidAccessFuncBladder".Translate(), () => OpenForPort(target, UnifiedBodyPort.Urethra, fromXRay: fromXRay)));
-        opts.Add(new FloatMenuOption("▸ " + "BodyFluid.FluidAccessFuncGenitals".Translate(), () => OpenForPort(target, UnifiedBodyPort.Genitals, fromXRay: fromXRay)));
-        opts.Add(new FloatMenuOption("▸ " + "BodyFluid.FluidAccessFuncAnus".Translate(), () => OpenForPort(target, UnifiedBodyPort.Anus, fromXRay: fromXRay)));
-        opts.Add(new FloatMenuOption("▸ " + "BodyFluid.NhtTipMouth".Translate(), () => OpenForPort(target, UnifiedBodyPort.Head, fromXRay: fromXRay)));
+        // 仅展示当前角色存在可操控项或已锁定态的部位子菜单，隐藏空部位
+        TryAddPortOverviewEntry(opts, target, UnifiedBodyPort.Breasts, "BodyFluid.FluidAccessFuncBreasts", fromXRay);
+        TryAddPortOverviewEntry(opts, target, UnifiedBodyPort.Urethra, "BodyFluid.FluidAccessFuncBladder", fromXRay);
+        TryAddPortOverviewEntry(opts, target, UnifiedBodyPort.Genitals, "BodyFluid.FluidAccessFuncGenitals", fromXRay);
+        TryAddPortOverviewEntry(opts, target, UnifiedBodyPort.Anus, "BodyFluid.FluidAccessFuncAnus", fromXRay);
+        TryAddPortOverviewEntry(opts, target, UnifiedBodyPort.Head, "BodyFluid.NhtTipMouth", fromXRay);
 
         if (showFullMorphControls || hasActiveNano)
         {
@@ -222,7 +224,35 @@ internal static class NiceHealthTabQuickMenu
                 AnatomyXRayCompat.TryOpenWindow(target, target.IsLactating() ? "Mammary" : "Pelvic")));
         }
 
+        if (opts.Count == 0)
+            opts.Add(new FloatMenuOption("BodyFluid.XRayMenuNoControls".Translate(), null));
+
         Find.WindowStack?.Add(new FloatMenu(opts));
+    }
+
+    static void TryAddPortOverviewEntry(List<FloatMenuOption> opts, Pawn target, UnifiedBodyPort port, string labelKey, bool fromXRay)
+    {
+        if (!HasAnyControlsForPort(target, port)) return;
+        opts.Add(new FloatMenuOption("▸ " + labelKey.Translate(), () => OpenForPort(target, port, fromXRay: fromXRay)));
+    }
+
+    static bool HasAnyControlsForPort(Pawn target, UnifiedBodyPort port)
+    {
+        if (target == null || target.Destroyed) return false;
+        if (BodyPortResolver.IsPortLocked(target, port)) return true;
+        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornCompForPart(target, ToQueryPart(port));
+        var probe = new List<FloatMenuOption>(4);
+        if ((port & UnifiedBodyPort.Breasts) != 0)
+            AddBreastOptions(probe, target, nano);
+        else if (port == UnifiedBodyPort.Urethra)
+            AddUrethraOptions(probe, target, nano);
+        else if ((port & UnifiedBodyPort.Genitals) != 0)
+            AddGenitalOptions(probe, target, nano);
+        else if (port == UnifiedBodyPort.Anus)
+            AddAnusOptions(probe, target, nano);
+        else if (port == UnifiedBodyPort.Head)
+            AddHeadOptions(probe, target, nano);
+        return probe.Count > 0;
     }
 
     static void AddContractOptions(List<FloatMenuOption> opts, Pawn target)
@@ -584,45 +614,18 @@ internal static class NiceHealthTabQuickMenu
             if (!allowAttach) return;
             opts.Add(new FloatMenuOption(
                 "BodyFluid.PumpExtSterileBag".Translate() + ": " + "BodyFluid.FluidAccessBagHangShort".Translate(),
-                () =>
-                {
-                    Thing empty = FindEmptySterileBag(target);
-                    if (empty == null)
-                    {
-                        Messages.Message("BodyFluid.SterileBagNoneAvailable".Translate(), target, MessageTypeDefOf.RejectInput, false);
-                        return;
-                    }
-                    if (!CatheterUtility.TryAttachBag(target, empty, byKeyholder: true, out string fail))
-                        Messages.Message(fail ?? "BodyFluid.SterileBagNeedCatheter".Translate(), target, MessageTypeDefOf.RejectInput, false);
-                    Window_ProducerRestrictions.NotifyStateChanged(target);
-                }));
+                () => TryAttachOrQueueEmptySterileBag(target, nano, detachFirst: false)));
             return;
         }
 
         Comp_SterileBag bagComp = bag?.TryGetComp<Comp_SterileBag>();
         string capText = bagComp == null ? "-" : "BodyFluid.FluidAccessBagCapacity".Translate(bagComp.Amount.ToString("0.##"), bagComp.Capacity.ToString("0.##")).ToString();
-        Thing emptySwap = FindEmptySterileBag(target);
+        Thing emptySwap = FindEmptySterileBag(target, out _);
         if (emptySwap != null)
         {
             opts.Add(new FloatMenuOption(
                 "BodyFluid.PumpExtSterileBag".Translate() + ": " + "BodyFluid.FluidAccessBagSwapEmpty".Translate() + $" ({capText})",
-                () =>
-                {
-                    Thing fresh = FindEmptySterileBag(target);
-                    if (fresh == null)
-                    {
-                        Messages.Message("BodyFluid.SterileBagNoneAvailable".Translate(), target, MessageTypeDefOf.RejectInput, false);
-                        return;
-                    }
-                    Thing detached = CatheterUtility.TryDetachBag(target, byKeyholder: true);
-                    if (detached == null && nano?.AttachedSterileBag != null)
-                        detached = nano.DetachSterileBag();
-                    if (detached != null)
-                        CatheterUtility.MoveBagToWearerInventory(target, detached, dropNearIfFull: true);
-                    if (!CatheterUtility.TryAttachBag(target, fresh, byKeyholder: true, out string fail))
-                        Messages.Message(fail ?? "BodyFluid.SterileBagNeedCatheter".Translate(), target, MessageTypeDefOf.RejectInput, false);
-                    Window_ProducerRestrictions.NotifyStateChanged(target);
-                }));
+                () => TryAttachOrQueueEmptySterileBag(target, nano, detachFirst: true)));
         }
         opts.Add(new FloatMenuOption(
             "BodyFluid.PumpExtSterileBag".Translate() + ": " + "BodyFluid.FluidAccessBagDetachShort".Translate() + $" ({capText})",
@@ -635,6 +638,57 @@ internal static class NiceHealthTabQuickMenu
                     CatheterUtility.MoveBagToWearerInventory(target, detached, dropNearIfFull: true);
                 Window_ProducerRestrictions.NotifyStateChanged(target);
             }));
+    }
+
+    static void TryAttachOrQueueEmptySterileBag(Pawn target, Comp_NanoBodysuit nano, bool detachFirst)
+    {
+        Thing empty = FindEmptySterileBag(target, out bool fromMapStorage);
+        if (empty == null)
+        {
+            Messages.Message("BodyFluid.SterileBagNoneAvailable".Translate(), target, MessageTypeDefOf.RejectInput, false);
+            return;
+        }
+
+        void ApplyAttach(Thing bagThing)
+        {
+            if (bagThing == null || bagThing.Destroyed) return;
+            if (detachFirst)
+            {
+                Thing detached = CatheterUtility.TryDetachBag(target, byKeyholder: true);
+                if (detached == null && nano?.AttachedSterileBag != null)
+                    detached = nano.DetachSterileBag();
+                if (detached != null)
+                    CatheterUtility.MoveBagToWearerInventory(target, detached, dropNearIfFull: true);
+            }
+            bool wasSpawned = bagThing.Spawned;
+            if (wasSpawned) bagThing.DeSpawn();
+            if (!CatheterUtility.TryAttachBag(target, bagThing, byKeyholder: true, out string fail))
+            {
+                if (wasSpawned && target.Map != null)
+                    GenPlace.TryPlaceThing(bagThing, target.Position, target.Map, ThingPlaceMode.Near);
+                Messages.Message(fail ?? "BodyFluid.SterileBagNeedCatheter".Translate(), target, MessageTypeDefOf.RejectInput, false);
+            }
+            else
+            {
+                CatheterLinkUtility.NotifyManualBagAttach(target);
+            }
+            Window_ProducerRestrictions.NotifyStateChanged(target);
+        }
+
+        if (!fromMapStorage)
+        {
+            ApplyAttach(empty);
+            return;
+        }
+
+        // 随身无袋时从地图储藏区排队前往拾取并挂接
+        if (target.Downed || !target.Spawned || target.jobs == null || !target.CanReach(empty, PathEndMode.ClosestTouch, Danger.Some))
+        {
+            Messages.Message("BodyFluid.SterileBagNoneAvailable".Translate(), target, MessageTypeDefOf.RejectInput, false);
+            return;
+        }
+        if (!JobDriver_KeyholderAdjustGear.QueueThingAction(target, empty, () => ApplyAttach(empty)))
+            Messages.Message("BodyFluid.SterileBagNoneAvailable".Translate(), target, MessageTypeDefOf.RejectInput, false);
     }
 
     static void AddNanoPumpModeOptions(List<FloatMenuOption> list, NanoPumpMode current, Action<NanoPumpMode> setter)
@@ -664,8 +718,9 @@ internal static class NiceHealthTabQuickMenu
         return false;
     }
 
-    static Thing FindEmptySterileBag(Pawn pawn)
+    static Thing FindEmptySterileBag(Pawn pawn, out bool fromMapStorage)
     {
+        fromMapStorage = false;
         ThingDef bagDef = BodyFluidDefOf.BodyFluid_SterileBag;
         if (bagDef == null) return null;
         if (pawn?.inventory?.innerContainer != null)
@@ -676,7 +731,28 @@ internal static class NiceHealthTabQuickMenu
                 if (t?.def == bagDef && t.TryGetComp<Comp_SterileBag>() is { IsEmpty: true }) return t;
             }
         }
-        return null;
+        if (pawn == null || !pawn.Spawned || pawn.Downed || pawn.Map == null) return null;
+        Map map = pawn.Map;
+        List<Thing> bagsOnMap = map.listerThings?.ThingsOfDef(bagDef);
+        if (bagsOnMap == null || bagsOnMap.Count == 0) return null;
+        Thing best = null;
+        float bestDistSq = float.MaxValue;
+        for (int i = 0; i < bagsOnMap.Count; i++)
+        {
+            Thing t = bagsOnMap[i];
+            if (t == null || !t.Spawned || t.Destroyed || t.IsForbidden(pawn)) continue;
+            if (!t.IsInAnyStorage()) continue;
+            if (t.TryGetComp<Comp_SterileBag>() is not { IsEmpty: true }) continue;
+            if (!pawn.CanReserveAndReach(t, PathEndMode.ClosestTouch, Danger.Some)) continue;
+            float dSq = (t.Position - pawn.Position).LengthHorizontalSquared;
+            if (dSq < bestDistSq)
+            {
+                bestDistSq = dSq;
+                best = t;
+            }
+        }
+        if (best != null) fromMapStorage = true;
+        return best;
     }
 
     static Apparel FindAbsorbApparel(Pawn pawn, bool genital)

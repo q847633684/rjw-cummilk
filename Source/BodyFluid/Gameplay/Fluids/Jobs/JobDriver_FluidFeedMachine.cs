@@ -49,8 +49,8 @@ public class JobDriver_RefuelFluidFeedMachine : JobDriver
 }
 
 /// <summary>
-/// Voluntary hose-port feeding session. Works even when wearing a locked/gagged hood
-/// because it bypasses FoodUtility.WillEat and delivers nutrition directly via the hose port.
+/// Voluntary feeding session following unified Head port access rules via AccessExecutor.
+/// Unlocked hoods open automatically during feeding and close cleanly on finish.
 /// </summary>
 public class JobDriver_UseFluidFeedMachine : JobDriver
 {
@@ -71,9 +71,12 @@ public class JobDriver_UseFluidFeedMachine : JobDriver
     protected override IEnumerable<Toil> MakeNewToils()
     {
         this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
-        this.FailOn(() => Machine == null || !Machine.HasUsableFluidFor(pawn, forced: false));
+        this.FailOn(() => Machine == null || !Machine.HasUsableFluidFor(pawn, forced: false, operatorPawn: pawn));
 
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.InteractionCell);
+
+        foreach (Toil prep in AccessExecutor.PreparePortToils(pawn, pawn, UnifiedBodyPort.Head, this))
+            yield return prep;
 
         Toil feed = ToilMaker.MakeToil("FeedFromFluidMachine");
         feed.defaultCompleteMode = ToilCompleteMode.Never;
@@ -86,7 +89,7 @@ public class JobDriver_UseFluidFeedMachine : JobDriver
         {
             Building_FluidFeedMachine machine = Machine;
             Need_Food food = pawn.needs?.food;
-            if (machine == null || food == null || !machine.HasUsableFluidFor(pawn, forced: false))
+            if (machine == null || food == null || !machine.HasUsableFluidFor(pawn, forced: false, operatorPawn: pawn))
             {
                 EndJobWith(JobCondition.Succeeded);
                 return;
@@ -98,7 +101,7 @@ public class JobDriver_UseFluidFeedMachine : JobDriver
             }
             if (pawn.IsHashIntervalTick(PulseIntervalTicks, delta))
             {
-                float given = machine.FeedPulse(pawn, forced: false, NutritionPerPulse, ref _recordedIncrement);
+                float given = machine.FeedPulse(pawn, forced: false, NutritionPerPulse, ref _recordedIncrement, operatorPawn: pawn);
                 if (given > 0f) _fedAny = true;
                 else EndJobWith(JobCondition.Succeeded);
             }
@@ -113,8 +116,8 @@ public class JobDriver_UseFluidFeedMachine : JobDriver
 }
 
 /// <summary>
-/// Warden-supervised forced feeding cycle for prisoners, slaves, or downed pawns via hose port.
-/// Works seamlessly through sealed/gagged hoods.
+/// Warden-supervised forced feeding cycle for prisoners, slaves, or downed pawns.
+/// Uses unified Head port access via AccessExecutor (keyholder temporarily opens locked hoods and restores on finish).
 /// </summary>
 public class JobDriver_ForceFluidFeedMachine : JobDriver
 {
@@ -138,7 +141,7 @@ public class JobDriver_ForceFluidFeedMachine : JobDriver
     {
         this.FailOnDespawnedNullOrForbidden(TargetIndex.B);
         this.FailOn(() => TargetPawn == null || TargetPawn.Destroyed || TargetPawn.Dead);
-        this.FailOn(() => Machine == null || !Machine.HasUsableFluidFor(TargetPawn, forced: true));
+        this.FailOn(() => Machine == null || !Machine.HasUsableFluidFor(TargetPawn, forced: true, operatorPawn: pawn));
 
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.ClosestTouch)
             .FailOnDespawnedNullOrForbidden(TargetIndex.A);
@@ -152,6 +155,16 @@ public class JobDriver_ForceFluidFeedMachine : JobDriver
                 pawn.carryTracker.TryDropCarriedThing(Machine.InteractionCell, ThingPlaceMode.Direct, out _);
         });
 
+        foreach (Toil prep in AccessExecutor.PrepareToils(new AccessRequest
+        {
+            Actor = pawn,
+            Target = TargetPawn,
+            TargetPorts = UnifiedBodyPort.Head,
+            Intent = AccessIntent.Use,
+            BypassWillingness = true
+        }, this))
+            yield return prep;
+
         Toil feed = ToilMaker.MakeToil("ForceFeedFluidMachine");
         feed.defaultCompleteMode = ToilCompleteMode.Never;
         feed.initAction = () =>
@@ -164,7 +177,7 @@ public class JobDriver_ForceFluidFeedMachine : JobDriver
             Pawn target = TargetPawn;
             Building_FluidFeedMachine machine = Machine;
             Need_Food food = target?.needs?.food;
-            if (target == null || machine == null || food == null || !machine.HasUsableFluidFor(target, forced: true))
+            if (target == null || machine == null || food == null || !machine.HasUsableFluidFor(target, forced: true, operatorPawn: pawn))
             {
                 EndJobWith(JobCondition.Succeeded);
                 return;
@@ -176,7 +189,7 @@ public class JobDriver_ForceFluidFeedMachine : JobDriver
             }
             if (pawn.IsHashIntervalTick(PulseIntervalTicks, delta))
             {
-                float given = machine.FeedPulse(target, forced: true, NutritionPerPulse, ref _recordedIncrement);
+                float given = machine.FeedPulse(target, forced: true, NutritionPerPulse, ref _recordedIncrement, operatorPawn: pawn);
                 if (given > 0f) _fedAny = true;
                 else EndJobWith(JobCondition.Succeeded);
             }

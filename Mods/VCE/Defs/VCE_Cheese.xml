@@ -51,6 +51,7 @@
 					<li>Milk</li>
 				</exclusions>
 			</li>
+			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
 		</comps>
 	</ThingDef>
 	<PipeSystem.ProcessDef MayRequire="vanillaexpanded.vcooke">

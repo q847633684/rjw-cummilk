@@ -6,30 +6,39 @@ using Verse;
 
 namespace BodyFluid.Compat;
 
-/// <summary>DBH 温泉深度联动（DubsBadHygieneCompat 分部）。</summary>
+/// <summary>DBH 温泉 / 热水浴缸 / 桑拿深度联动（DubsBadHygieneCompat 分部）。</summary>
 public static partial class DubsBadHygieneCompat
 {
+    static bool IsThermalBathDefName(string defName)
+    {
+        if (string.IsNullOrEmpty(defName)) return false;
+        return defName.IndexOf("HotSpring", StringComparison.OrdinalIgnoreCase) >= 0
+            || defName.IndexOf("HotTub", StringComparison.OrdinalIgnoreCase) >= 0
+            || defName.IndexOf("Sauna", StringComparison.OrdinalIgnoreCase) >= 0;
+    }
+
     static bool RoomHasHotSpring(Room room)
     {
-        if (room?.ContainedAndAdjacentThings == null) return false;
+        if (room == null) return false;
+        if (room.Role?.defName == "SaunaRoom") return true;
+        if (room.ContainedAndAdjacentThings == null) return false;
         foreach (Thing t in room.ContainedAndAdjacentThings)
         {
-            string n = t?.def?.defName;
-            if (n == null) continue;
-            if (n.IndexOf("HotSpring", StringComparison.OrdinalIgnoreCase) >= 0
-                || n.IndexOf("Hotspring", StringComparison.OrdinalIgnoreCase) >= 0)
+            if (IsThermalBathDefName(t?.def?.defName))
                 return true;
         }
         return false;
     }
 
-    /// <summary>小人是否正处于温泉房内并正在泡温泉（或站在温泉格上）。先 O(1) 判 Job 与脚下格，再查房间。</summary>
+    /// <summary>小人是否正处于温泉/热水浴缸/桑拿房内并正在理疗（或站在对应建筑格上）。先 O(1) 判 Job 与脚下格，再查房间。</summary>
     public static bool IsPawnInHotSpring(Pawn pawn)
     {
         if (!BodyFluidSettings.enableDbhHotSpringDeep || pawn == null || !pawn.Spawned) return false;
         bool likelySoaking = false;
         string jobName = pawn.CurJobDef?.defName;
         if (jobName != null && (jobName.IndexOf("HotSpring", StringComparison.OrdinalIgnoreCase) >= 0
+            || jobName.IndexOf("HotTub", StringComparison.OrdinalIgnoreCase) >= 0
+            || jobName.IndexOf("Sauna", StringComparison.OrdinalIgnoreCase) >= 0
             || jobName.IndexOf("Bath", StringComparison.OrdinalIgnoreCase) >= 0
             || jobName.IndexOf("Soak", StringComparison.OrdinalIgnoreCase) >= 0))
         {
@@ -40,8 +49,7 @@ public static partial class DubsBadHygieneCompat
             List<Thing> things = pawn.Position.GetThingList(pawn.Map);
             for (int i = 0; i < things.Count; i++)
             {
-                string dn = things[i]?.def?.defName;
-                if (dn != null && dn.IndexOf("HotSpring", StringComparison.OrdinalIgnoreCase) >= 0)
+                if (IsThermalBathDefName(things[i]?.def?.defName))
                 {
                     likelySoaking = true;
                     break;

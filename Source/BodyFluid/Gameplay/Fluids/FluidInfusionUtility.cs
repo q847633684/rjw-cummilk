@@ -321,11 +321,13 @@ public static class FluidInfusionUtility
         {
             if (!Genital_Helper.has_vagina(recipient)) return 0f;
             if (!CumflationUtility.CanBeCumflated(recipient)) return 0f;
+            float room = GetChamberRoom(recipient, FluidInfusionChamber.Womb, InfusedFluidKind.Cum);
+            float add = Mathf.Min(room, amount);
+            if (add <= 0.0001f) return 0f;
             Hediff cumf = CumflationUtility.GetOrCreateCumflationHediff(recipient);
             if (cumf == null) return 0f;
             const float cap = 1.05f;
-            float room = Mathf.Max(0f, cap - cumf.Severity);
-            float add = Mathf.Min(room, amount);
+            add = Mathf.Min(add, Mathf.Max(0f, cap - cumf.Severity));
             if (add <= 0.0001f) return 0f;
             cumf.Severity = Mathf.Min(cap, cumf.Severity + add);
             SexFluidDef cumDef = DefDatabase<SexFluidDef>.GetNamedSilentFail("Cum");
@@ -348,12 +350,14 @@ public static class FluidInfusionUtility
         try
         {
             if (!StuffingUtility.CanBeStuffed(recipient)) return 0f;
+            float room = GetChamberRoom(recipient, FluidInfusionChamber.Anus, InfusedFluidKind.Cum);
+            float add = Mathf.Min(room, amount);
+            if (add <= 0.0001f) return 0f;
             SexFluidDef cumDef = DefDatabase<SexFluidDef>.GetNamedSilentFail("Cum");
             if (cumDef == null) return 0f;
             Hediff hed = StuffingUtility.GetOrCreateStuffHediff(recipient, cumDef);
             if (hed == null) return 0f;
-            float room = Mathf.Max(0f, 1f - hed.Severity);
-            float add = Mathf.Min(room, amount);
+            add = Mathf.Min(add, Mathf.Max(0f, 1f - hed.Severity));
             if (add <= 0.0001f) return 0f;
             hed.Severity = Mathf.Min(1f, hed.Severity + add);
             if (source != null)
@@ -604,7 +608,9 @@ public static class FluidInfusionUtility
         if (feed && nutrition > 0f)
         {
             pawn.needs.food.CurLevel = Mathf.Min(pawn.needs.food.MaxLevel, pawn.needs.food.CurLevel + nutrition);
-            LatexAssimilationSystem.AddAssimilationHp(pawn, nutrition, FindPart(pawn, chamber)?.def?.defName);
+            LatexAssimilationSystem.AddAssimilationHp(pawn, nutrition, FindPart(pawn, chamber)?.def?.defName, source);
+            if (kind == InfusedFluidKind.LivingLatex && CatheterLinkUtility.BothHangingPartnerLatexBags(pawn))
+                GameComponent_LatexResonancePool.Current?.DepositFluidNutrition(pawn, nutrition * 0.5f);
         }
 
         if (absorbedMl > 0f && RJWSexPartExtensions.DoesFluidQuenchThirst(source, kind))
@@ -691,15 +697,7 @@ public static class FluidInfusionUtility
         => GetPartAssimilation(pawn, part) >= 0.999f;
 
     static HediffComp_LatexAssimilation GetAssim(Pawn pawn)
-    {
-        if (pawn?.health?.hediffSet == null) return null;
-        foreach (var h in pawn.health.hediffSet.hediffs)
-        {
-            var c = h?.TryGetComp<HediffComp_LatexAssimilation>();
-            if (c != null) return c;
-        }
-        return null;
-    }
+        => LatexAssimilationSystem.GetController(pawn);
 
     public static string StageLabel(float severity)
     {

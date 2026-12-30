@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Reflection;
+using System.Reflection.Emit;
 using Cumpilation.Cumflation;
 using HarmonyLib;
 using BodyFluid.Core;
@@ -44,6 +45,23 @@ public static class RjwGenesCompat
 
     static bool _inflatableMethodResolved;
     static MethodInfo _addCounterHediffsMethod;
+
+    static bool _genitaliaUtilResolved;
+    static Type _genitaliaUtilType;
+    static MethodInfo _isBreastsMethod;
+
+    static bool _fluidUtilResolved;
+    static MethodInfo _lookupFluidMultiplierMethod;
+    static MethodInfo _multiplyFluidAmountByMethod;
+
+    static bool _changeFluidFieldsResolved;
+    static FieldInfo _changeFluidHasBeenFiredField;
+    static FieldInfo _changeFluidPawnField;
+
+    static bool _baseGenePostRemoveResolved;
+    static Action<Gene> _baseGenePostRemove;
+    [ThreadStatic]
+    static bool _inChangeFluidPostRemove;
 
     public static bool IsActive
     {
@@ -173,38 +191,44 @@ public static class RjwGenesCompat
     public static void ApplyPatches(Harmony harmony)
     {
         if (harmony == null || !IsActive) return;
+
         try
         {
             Type jobGiverType = AccessTools.TypeByName("RJW_Genes.JobGiver_GetLifeForce");
             if (jobGiverType == null)
             {
                 BodyFluidLog.DevMessage("[BodyFluid] RJW_Genes.JobGiver_GetLifeForce not found; skip GetStoredCum patch.");
-                return;
             }
-            MethodInfo getStoredCum = AccessTools.Method(jobGiverType, "GetStoredCum", new[] { typeof(Pawn) });
-            if (getStoredCum == null)
+            else
             {
-                Log.Warning("[BodyFluid] RJW_Genes.JobGiver_GetLifeForce.GetStoredCum(Pawn) missing.");
-                return;
+                MethodInfo getStoredCum = AccessTools.Method(jobGiverType, "GetStoredCum", new[] { typeof(Pawn) });
+                if (getStoredCum == null)
+                {
+                    Log.Warning("[BodyFluid] RJW_Genes.JobGiver_GetLifeForce.GetStoredCum(Pawn) missing.");
+                }
+                else
+                {
+                    var postfix = new HarmonyMethod(typeof(RjwGenesCompat), nameof(GetStoredCum_Postfix))
+                    {
+                        priority = Priority.Last
+                    };
+                    harmony.Patch(getStoredCum, postfix: postfix);
+                }
             }
-            var postfix = new HarmonyMethod(typeof(RjwGenesCompat), nameof(GetStoredCum_Postfix))
-            {
-                priority = Priority.Last
-            };
-            harmony.Patch(getStoredCum, postfix: postfix);
-            PatchRequired(harmony, "RJW_Genes.FluidUtility", "ChangeFluids", nameof(ChangeFluids_Prefix), prefix: true);
-            PatchRequired(harmony, "CumpilationPatcher.Patch_ProcessingCumbucket", "PostFix", nameof(Cumbucket_Prefix), prefix: true);
-            PatchRequired(harmony, "CumpilationPatcher.Patch_SexTicks_ChangePsyfocus", "DrinkCumflation", nameof(DrinkCumflation_Prefix), prefix: true);
-            PatchRequired(harmony, "RJW_Genes.Gene_UdderBreasts", "AddUdders", nameof(AddUdders_Postfix), prefix: false);
-            PatchRequired(harmony, "RJW_Genes.Gene_ChangeFluidAmount", "PostRemove", nameof(ChangeFluidAmount_PostRemove_Prefix), prefix: true);
-            PatchOptional(harmony, "RJW_Genes.Patch_SatisfyPersonal_LifeForceGain", "TransferFertilin", nameof(TransferFertilin_Prefix), prefix: true);
-            PatchOptional(harmony, "RJW_Genes.Patch_SatisfyPersonal_LifeForceGain", "Postfix", nameof(SatisfyPersonalLifeForceGain_Postfix_Prefix), prefix: true);
-            BodyFluidLog.DevMessage("[BodyFluid] RJW Genes bridge active.");
         }
         catch (Exception ex)
         {
-            Log.Warning($"[BodyFluid] RJW Genes bridge failed: {ex.Message}");
+            Log.Warning($"[BodyFluid] RJW Genes GetStoredCum patch failed: {ex.Message}");
         }
+
+        PatchRequired(harmony, "RJW_Genes.FluidUtility", "ChangeFluids", nameof(ChangeFluids_Prefix), prefix: true);
+        PatchRequired(harmony, "CumpilationPatcher.Patch_ProcessingCumbucket", "PostFix", nameof(Cumbucket_Prefix), prefix: true);
+        PatchRequired(harmony, "CumpilationPatcher.Patch_SexTicks_ChangePsyfocus", "DrinkCumflation", nameof(DrinkCumflation_Prefix), prefix: true);
+        PatchRequired(harmony, "RJW_Genes.Gene_UdderBreasts", "AddUdders", nameof(AddUdders_Postfix), prefix: false);
+        PatchRequired(harmony, "RJW_Genes.Gene_ChangeFluidAmount", "PostRemove", nameof(ChangeFluidAmount_PostRemove_Prefix), prefix: true);
+        PatchOptional(harmony, "RJW_Genes.Patch_SatisfyPersonal_LifeForceGain", "TransferFertilin", nameof(TransferFertilin_Prefix), prefix: true);
+        PatchOptional(harmony, "RJW_Genes.Patch_SatisfyPersonal_LifeForceGain", "Postfix", nameof(SatisfyPersonalLifeForceGain_Postfix_Prefix), prefix: true);
+        BodyFluidLog.DevMessage("[BodyFluid] RJW Genes bridge active.");
     }
 
     /// <summary>
@@ -300,26 +324,40 @@ public static class RjwGenesCompat
 
     static void PatchRequired(Harmony harmony, string typeName, string methodName, string patchName, bool prefix)
     {
-        Type type = AccessTools.TypeByName(typeName);
-        MethodInfo method = type != null ? AccessTools.Method(type, methodName) : null;
-        if (method == null)
+        try
         {
-            Log.WarningOnce($"[BodyFluid] RJW Genes bridge missing {typeName}.{methodName}.", typeName.GetHashCode() ^ methodName.GetHashCode());
-            return;
+            Type type = AccessTools.TypeByName(typeName);
+            MethodInfo method = type != null ? AccessTools.Method(type, methodName) : null;
+            if (method == null)
+            {
+                Log.WarningOnce($"[BodyFluid] RJW Genes bridge missing {typeName}.{methodName}.", typeName.GetHashCode() ^ methodName.GetHashCode());
+                return;
+            }
+            var hm = new HarmonyMethod(typeof(RjwGenesCompat), patchName);
+            if (prefix) harmony.Patch(method, prefix: hm);
+            else harmony.Patch(method, postfix: hm);
         }
-        var hm = new HarmonyMethod(typeof(RjwGenesCompat), patchName);
-        if (prefix) harmony.Patch(method, prefix: hm);
-        else harmony.Patch(method, postfix: hm);
+        catch (Exception ex)
+        {
+            Log.Warning($"[BodyFluid] RJW Genes patch {typeName}.{methodName} failed: {ex.Message}");
+        }
     }
 
     static void PatchOptional(Harmony harmony, string typeName, string methodName, string patchName, bool prefix)
     {
-        Type type = AccessTools.TypeByName(typeName);
-        MethodInfo method = type != null ? AccessTools.Method(type, methodName) : null;
-        if (method == null) return;
-        var hm = new HarmonyMethod(typeof(RjwGenesCompat), patchName);
-        if (prefix) harmony.Patch(method, prefix: hm);
-        else harmony.Patch(method, postfix: hm);
+        try
+        {
+            Type type = AccessTools.TypeByName(typeName);
+            MethodInfo method = type != null ? AccessTools.Method(type, methodName) : null;
+            if (method == null) return;
+            var hm = new HarmonyMethod(typeof(RjwGenesCompat), patchName);
+            if (prefix) harmony.Patch(method, prefix: hm);
+            else harmony.Patch(method, postfix: hm);
+        }
+        catch (Exception ex)
+        {
+            Log.Warning($"[BodyFluid] RJW Genes optional patch {typeName}.{methodName} failed: {ex.Message}");
+        }
     }
 
     static bool LifeForceDrainAllowed(Pawn source, Pawn consumer)
@@ -394,10 +432,15 @@ public static class RjwGenesCompat
 
     static bool IsBreastPart(Hediff part)
     {
-        Type genUtil = AccessTools.TypeByName("RJW_Genes.GenitaliaUtility");
-        MethodInfo isBreasts = genUtil != null ? AccessTools.Method(genUtil, "IsBreasts") : null;
-        if (isBreasts == null || part == null) return false;
-        return (bool)isBreasts.Invoke(null, new object[] { part });
+        if (part == null) return false;
+        if (!_genitaliaUtilResolved)
+        {
+            _genitaliaUtilResolved = true;
+            _genitaliaUtilType = AccessTools.TypeByName("RJW_Genes.GenitaliaUtility");
+            _isBreastsMethod = _genitaliaUtilType != null ? AccessTools.Method(_genitaliaUtilType, "IsBreasts") : null;
+        }
+        if (_isBreastsMethod == null) return false;
+        return (bool)_isBreastsMethod.Invoke(null, new object[] { part });
     }
 
     public static bool Cumbucket_Prefix(Pawn pawn, IntVec3 cell, Map map)
@@ -516,32 +559,77 @@ public static class RjwGenesCompat
         }
     }
 
+    static void InvokeBaseGenePostRemove(Gene gene)
+    {
+        if (gene == null) return;
+        if (!_baseGenePostRemoveResolved)
+        {
+            _baseGenePostRemoveResolved = true;
+            MethodInfo baseMethod = AccessTools.DeclaredMethod(typeof(Gene), nameof(Gene.PostRemove));
+            if (baseMethod != null)
+            {
+                var dm = new DynamicMethod(
+                    "BodyFluid_BaseGene_PostRemove",
+                    typeof(void),
+                    new[] { typeof(Gene) },
+                    typeof(RjwGenesCompat),
+                    skipVisibility: true);
+                ILGenerator il = dm.GetILGenerator();
+                il.Emit(OpCodes.Ldarg_0);
+                // 使用非虚 OpCodes.Call 直接调用 Verse.Gene.PostRemove，杜绝虚分派重入导致 StackOverflowException。
+                il.Emit(OpCodes.Call, baseMethod);
+                il.Emit(OpCodes.Ret);
+                _baseGenePostRemove = (Action<Gene>)dm.CreateDelegate(typeof(Action<Gene>));
+            }
+        }
+        _baseGenePostRemove?.Invoke(gene);
+    }
+
     public static bool ChangeFluidAmount_PostRemove_Prefix(object __instance)
     {
+        if (__instance == null || _inChangeFluidPostRemove) return false;
+        _inChangeFluidPostRemove = true;
         try
         {
-            AccessTools.Method(__instance.GetType().BaseType, "PostRemove")?.Invoke(__instance, null);
-            FieldInfo fired = AccessTools.Field(__instance.GetType(), "has_been_fired");
-            FieldInfo pawnField = AccessTools.Field(__instance.GetType(), "pawn")
-                ?? AccessTools.Field(__instance.GetType().BaseType, "pawn");
-            if (fired == null || !(bool)fired.GetValue(__instance)) return false;
-            Pawn pawn = pawnField?.GetValue(__instance) as Pawn;
-            Type util = AccessTools.TypeByName("RJW_Genes.FluidUtility");
-            MethodInfo lookup = util != null ? AccessTools.Method(util, "LookupFluidMultiplier") : null;
-            MethodInfo multiply = util != null ? AccessTools.Method(util, "MultiplyFluidAmountBy") : null;
-            if (lookup != null && multiply != null && pawn != null)
+            if (__instance is Gene gene)
+                InvokeBaseGenePostRemove(gene);
+
+            if (!_changeFluidFieldsResolved)
             {
-                float mult = (float)lookup.Invoke(null, new[] { __instance });
-                if (Math.Abs(mult) > 0.0001f)
-                    multiply.Invoke(null, new object[] { pawn, 1f / mult });
+                _changeFluidFieldsResolved = true;
+                Type instType = __instance.GetType();
+                _changeFluidHasBeenFiredField = AccessTools.Field(instType, "has_been_fired");
+                _changeFluidPawnField = AccessTools.Field(instType, "pawn")
+                    ?? AccessTools.Field(typeof(Gene), "pawn");
             }
-            fired.SetValue(__instance, false);
+            if (_changeFluidHasBeenFiredField == null || !(bool)_changeFluidHasBeenFiredField.GetValue(__instance))
+                return false;
+
+            Pawn pawn = (__instance as Gene)?.pawn ?? _changeFluidPawnField?.GetValue(__instance) as Pawn;
+            if (!_fluidUtilResolved)
+            {
+                _fluidUtilResolved = true;
+                Type util = AccessTools.TypeByName("RJW_Genes.FluidUtility");
+                _lookupFluidMultiplierMethod = util != null ? AccessTools.Method(util, "LookupFluidMultiplier") : null;
+                _multiplyFluidAmountByMethod = util != null ? AccessTools.Method(util, "MultiplyFluidAmountBy") : null;
+            }
+            if (_lookupFluidMultiplierMethod != null && _multiplyFluidAmountByMethod != null && pawn != null)
+            {
+                float mult = (float)_lookupFluidMultiplierMethod.Invoke(null, new[] { __instance });
+                if (Math.Abs(mult) > 0.0001f)
+                    _multiplyFluidAmountByMethod.Invoke(null, new object[] { pawn, 1f / mult });
+            }
+            _changeFluidHasBeenFiredField.SetValue(__instance, false);
             return false;
         }
         catch (Exception ex)
         {
             Log.WarningOnce("[BodyFluid] Gene_ChangeFluidAmount.PostRemove prefix failed: " + ex.Message, 0x524A4706);
             return true;
+        }
+        finally
+        {
+            _inChangeFluidPostRemove = false;
         }
     }
 }

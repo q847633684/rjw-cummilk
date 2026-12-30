@@ -1563,5 +1563,120 @@
   <BodyFluid.NhtSkinModeDeep>深褐</BodyFluid.NhtSkinModeDeep>
   <BodyFluid.NhtSkinModeImpid>炎魔红</BodyFluid.NhtSkinModeImpid>
   <BodyFluid.NhtSkinModeGenie>灵能蓝</BodyFluid.NhtSkinModeGenie>
+
+  <!-- Wave 1: 便携泵警告、床边站子菜单、生物太极悬停、白名单快捷操作、右键菜单收纳与设置页 Tooltip -->
+  <BodyFluid.PumpUnattachedWarn>警告：未外接无菌袋或通电床边集液站——抽出的乳汁将直接漏成地面污渍。</BodyFluid.PumpUnattachedWarn>
+  <BodyFluid.BedsideStationTakeSubmenu>从床边站取出 ({0}) ▸</BodyFluid.BedsideStationTakeSubmenu>
+  <BodyFluid.BedsideStationEatSubmenu>从床边站饮用 ({0}) ▸</BodyFluid.BedsideStationEatSubmenu>
+
+  <BodyFluid.BioTaiji.TipYinYang>阴阳平衡：{0}（{1}）</BodyFluid.BioTaiji.TipYinYang>
+  <BodyFluid.BioTaiji.TipXp>阶数经验：{0} / {1}</BodyFluid.BioTaiji.TipXp>
+  <BodyFluid.BioTaiji.TipXpMax>阶数经验：已达圆满</BodyFluid.BioTaiji.TipXpMax>
+  <BodyFluid.BioTaiji.TipOrifices>五区完满：{0} / {1}</BodyFluid.BioTaiji.TipOrifices>
+  <BodyFluid.BioTaiji.TipRetreat>乳胶床闭关跃迁：{0}</BodyFluid.BioTaiji.TipRetreat>
+  <BodyFluid.BioTaiji.TipSuiteMet>护理套房加成：已达标（+20%）</BodyFluid.BioTaiji.TipSuiteMet>
+  <BodyFluid.BioTaiji.TipSuiteUnmet>护理套房加成：未达标（需整洁雅致房间内的乳胶床+喂食机/床边站）</BodyFluid.BioTaiji.TipSuiteUnmet>
+  <BodyFluid.BioTaiji.TipZoneYinStasis>极阴淤滞</BodyFluid.BioTaiji.TipZoneYinStasis>
+  <BodyFluid.BioTaiji.TipZoneMildYin>偏阴</BodyFluid.BioTaiji.TipZoneMildYin>
+  <BodyFluid.BioTaiji.TipZoneEquilibrium>阴阳调和</BodyFluid.BioTaiji.TipZoneEquilibrium>
+  <BodyFluid.BioTaiji.TipZoneMildYang>偏阳</BodyFluid.BioTaiji.TipZoneMildYang>
+  <BodyFluid.BioTaiji.TipZoneYangOverload>极阳过载</BodyFluid.BioTaiji.TipZoneYangOverload>
+
+  <BodyFluid.RestrictShowAllParts>显示全部</BodyFluid.RestrictShowAllParts>
+  <BodyFluid.RestrictShowAllPartsTip>当前仅聚焦单个部位列，点击切换为显示全部白名单列。</BodyFluid.RestrictShowAllPartsTip>
+  <BodyFluid.RestrictHeaderToggleAllTip>点击勾选框可全选或清空当前筛选行中所有符合条件的角色。</BodyFluid.RestrictHeaderToggleAllTip>
+  <BodyFluid.RestrictQuickFamilyPartners>仅家人伴侣</BodyFluid.RestrictQuickFamilyPartners>
+  <BodyFluid.RestrictQuickFamilyPartnersTip>将当前可见且未锁定的白名单列替换为仅允许血亲、配偶与恋人。</BodyFluid.RestrictQuickFamilyPartnersTip>
+  <BodyFluid.RestrictQuickAllColonists>全殖民者</BodyFluid.RestrictQuickAllColonists>
+  <BodyFluid.RestrictQuickAllColonistsTip>将当前可见且未锁定的白名单列替换为全部自由殖民者（不含奴隶与囚犯）。</BodyFluid.RestrictQuickAllColonistsTip>
+  <BodyFluid.RestrictQuickCopyFrom>从他人复制 ▸</BodyFluid.RestrictQuickCopyFrom>
+  <BodyFluid.RestrictQuickCopyFromTip>从殖民地其他产主处复制未锁定部位的白名单配置。</BodyFluid.RestrictQuickCopyFromTip>
+  <BodyFluid.RestrictQuickCopyEmpty>暂无其他可复制的产主</BodyFluid.RestrictQuickCopyEmpty>
+  <BodyFluid.RestrictQuickCopiedMsg>已将 {0} 的体液白名单复制到 {1}。</BodyFluid.RestrictQuickCopiedMsg>
+
+  <BodyFluid.Lock.InstallLockOnPawnGroup>给人物穿戴衣物加装全息锁 ({0}) ▸</BodyFluid.Lock.InstallLockOnPawnGroup>
+  <BodyFluid.Lock.InstallLockPawnSubmenu>{0}（{1} 件可锁衣物）▸</BodyFluid.Lock.InstallLockPawnSubmenu>
+  <BodyFluid.Lock.InstallLockOnGroundGroup>给地面衣物加装全息锁 ({0}) ▸</BodyFluid.Lock.InstallLockOnGroundGroup>
+  <BodyFluid.SterileBagHangOnOtherSubmenu>把无菌袋挂给他人 ({0}) ▸</BodyFluid.SterileBagHangOnOtherSubmenu>
+  <BodyFluid.SterileBagInfuseWombSubmenu>灌入 {0} 的子宫（{1} 袋）▸</BodyFluid.SterileBagInfuseWombSubmenu>
+  <BodyFluid.SterileBagInfuseAnusSubmenu>灌入 {0} 的后庭（{1} 袋）▸</BodyFluid.SterileBagInfuseAnusSubmenu>
+  <BodyFluid.SterileBagInfuseFraction25>灌注 25%（1/4 袋）</BodyFluid.SterileBagInfuseFraction25>
+  <BodyFluid.SterileBagInfuseFraction50>灌注 50%（半袋）</BodyFluid.SterileBagInfuseFraction50>
+  <BodyFluid.SterileBagInfuseFraction100>灌注 100%（整袋排空）</BodyFluid.SterileBagInfuseFraction100>
+
+  <BodyFluid.ApparelOverflowModeHeader>衣物溢奶反应模式（二选一互斥）：</BodyFluid.ApparelOverflowModeHeader>
+  <BodyFluid.ApparelOverflowArmorClog>重甲压迫堵塞</BodyFluid.ApparelOverflowArmorClog>
+  <BodyFluid.ApparelOverflowArmorClogDesc>穿着紧身/重型护甲溢奶时改为增加乳腺压迫与堵塞风险，不再触发湿衣心情。</BodyFluid.ApparelOverflowArmorClogDesc>
+  <BodyFluid.PresetRestoreDefaults>恢复默认设置</BodyFluid.PresetRestoreDefaults>
+  <BodyFluid.PresetRestoreDefaultsDesc>将核心玩法预设、泌乳参数、菜单开关与体液开关恢复为初始「简单」预设默认值。</BodyFluid.PresetRestoreDefaultsDesc>
+  <BodyFluid.PresetRestoreDefaultsConfirm>确定将体液核心设置恢复为默认值吗？（种族产奶表、基因配置与外部联动开关将保留。）</BodyFluid.PresetRestoreDefaultsConfirm>
+  <BodyFluid.PresetDefaultsRestored>已将体液核心设置恢复为默认值。</BodyFluid.PresetDefaultsRestored>
+  <BodyFluid.ExpertMathFoldClosed>高级数学参数（专家）▸</BodyFluid.ExpertMathFoldClosed>
+  <BodyFluid.ExpertMathFoldOpen>高级数学参数（专家）▾</BodyFluid.ExpertMathFoldOpen>
+  <BodyFluid.ExpertMathFoldTip>展开或收起已启用生理模型的 24 项 ODE 数学系数（Pc、B、λ、ΔR、α、β、γ、ρ、η、θ、ω、μ、ν）。</BodyFluid.ExpertMathFoldTip>
+  <BodyFluid.ExpertMathNoneEnabled>上方尚未开启任何含可调 ODE 系数的生理子模型。</BodyFluid.ExpertMathNoneEnabled>
+  <BodyFluid.MastitisBaseMtbDaysDesc>乳房长期涨满时触发乳腺炎的基准平均间隔天数（单位：游戏日；越高越安全，默认 18–30 天）。</BodyFluid.MastitisBaseMtbDaysDesc>
+  <BodyFluid.OverFullnessRiskMultiplierDesc>乳池长期处于满溢状态时的乳腺炎风险放大倍率（越高越容易发炎）。</BodyFluid.OverFullnessRiskMultiplierDesc>
+  <BodyFluid.HygieneRiskMultiplierDesc>房间不洁或 DBH 卫生值偏低时的乳腺炎风险倍率（越高越容易发炎）。</BodyFluid.HygieneRiskMultiplierDesc>
+  <BodyFluid.ToleranceFlowImpactExponentDesc>控制催乳素耐受度抑制流速的曲线指数（1.0 为线性，越大则高耐受期降速越陡）。</BodyFluid.ToleranceFlowImpactExponentDesc>
+  <BodyFluid.LactatingGainPercentDesc>处于泌乳状态时获得的意识、操纵与移动能力加成百分比（0%–20%）。</BodyFluid.LactatingGainPercentDesc>
+  <BodyFluid.ModStatusInstalled>[已安装]</BodyFluid.ModStatusInstalled>
+  <BodyFluid.ModStatusNotInstalled>[未安装]</BodyFluid.ModStatusNotInstalled>
+
+  <BodyFluid.NutritionToEnergyFactorLabel>机械体哺乳：营养→能量折算系数（能量/营养）</BodyFluid.NutritionToEnergyFactorLabel>
+  <BodyFluid.NutritionToEnergyFactorDesc>向机械体哺乳时，每 1.0 点营养折算补充的机械体能量值（默认 100）。</BodyFluid.NutritionToEnergyFactorDesc>
+  <BodyFluid.LactationExtraNutritionFactorDesc>乳池充盈期间额外消耗的饱食度。0 = 关闭，150 = 与产奶营养 1:1 守恒，300 = 双倍饥饿消耗。</BodyFluid.LactationExtraNutritionFactorDesc>
+  <BodyFluid.ReabsorbNutritionEnabledDesc>满池自然回缩且未溢出时，将部分未排出的乳汁重新吸收回角色饱食度。</BodyFluid.ReabsorbNutritionEnabledDesc>
+  <BodyFluid.ReabsorbNutritionEfficiencyDesc>回缩乳汁转化为饱食度营养的回收比例（0%–100%，默认 50%）。</BodyFluid.ReabsorbNutritionEfficiencyDesc>
+  <BodyFluid.BreastfeedTimeTicksLabel>哺乳基础耗时（ticks，60 ticks = 1 秒）</BodyFluid.BreastfeedTimeTicksLabel>
+  <BodyFluid.BreastfeedTimeTicksDesc>单次哺乳互动的基础持续时间，单位为游戏 tick（60 ticks = 1 秒，默认 300 ticks = 5 秒）。</BodyFluid.BreastfeedTimeTicksDesc>
+  <BodyFluid.BreastfeedAllowDesc>总开关：是否允许该类别的泌乳者为符合条件的对象哺乳。</BodyFluid.BreastfeedAllowDesc>
+  <BodyFluid.BreastfeedTargetHumanlikeDesc>允许该类别角色为人形目标（婴儿或白名单允许的成人）哺乳。</BodyFluid.BreastfeedTargetHumanlikeDesc>
+  <BodyFluid.BreastfeedTargetAnimalDesc>允许该类别角色为动物哺乳。</BodyFluid.BreastfeedTargetAnimalDesc>
+  <BodyFluid.BreastfeedTargetMechanoidDesc>允许该类别角色为机械体哺乳补能。</BodyFluid.BreastfeedTargetMechanoidDesc>
+  <BodyFluid.BreastfeedOverseerDesc>即便关闭常规机械体哺乳，仍允许机械师为自己直属控制的机械体哺乳补能。</BodyFluid.BreastfeedOverseerDesc>
+  <BodyFluid.BreastfeedBabyAgeYearsLabel>幼体判定年龄上限（生物年龄·岁）</BodyFluid.BreastfeedBabyAgeYearsLabel>
+  <BodyFluid.BreastfeedAnimalBabyAgeDesc>动物被视作可自动哺乳幼崽的最大生物年龄（单位：岁，默认 0.2 岁）。</BodyFluid.BreastfeedAnimalBabyAgeDesc>
+  <BodyFluid.BreastfeedMechBabyAgeDesc>机械体被视作可自动哺乳补能对象的最大生物年龄上限（单位：岁）。</BodyFluid.BreastfeedMechBabyAgeDesc>
+  <BodyFluid.AnimalAdultFemaleAlwaysLactatingDesc>让成年雌性可产奶动物持续保持泌乳，无需分娩或注射催乳素。</BodyFluid.AnimalAdultFemaleAlwaysLactatingDesc>
+
+  <BodyFluid.MilkTableBatchScopeTip>仅对下方当前筛选条件命中的种族生效（操作前需二次确认）。</BodyFluid.MilkTableBatchScopeTip>
+  <BodyFluid.MilkTableConfirmAllowFiltered>确定将当前筛选【{0}】下的全部 {1} 个种族设为允许产奶吗？</BodyFluid.MilkTableConfirmAllowFiltered>
+  <BodyFluid.MilkTableConfirmForbidFiltered>确定将当前筛选【{0}】下的全部 {1} 个种族设为禁止产奶吗？</BodyFluid.MilkTableConfirmForbidFiltered>
+  <BodyFluid.MilkTableConfirmResetFiltered>确定将当前筛选【{0}】下的全部 {1} 个种族恢复为默认产奶配置吗？</BodyFluid.MilkTableConfirmResetFiltered>
+
+  <!-- Wave 2: 恒温熟成乳桶、异象镇静与诡秘乳压排空、生物太极调和仪、生殖医学理疗与奶管补液 -->
+  <BodyFluid.AgingCaskEmpty>空桶（容量：{0} 瓶同产主极优母乳）</BodyFluid.AgingCaskEmpty>
+  <BodyFluid.AgingCaskContents>熟成中：{0} / {1}（产主：{2}）</BodyFluid.AgingCaskContents>
+  <BodyFluid.AgingCaskOutputLine>目标产物：{0}</BodyFluid.AgingCaskOutputLine>
+  <BodyFluid.AgingCaskModeMilk>臻选熟成乳（无酒精）</BodyFluid.AgingCaskModeMilk>
+  <BodyFluid.AgingCaskModeCheese>臻选熟成乳酪（无酒精）</BodyFluid.AgingCaskModeCheese>
+  <BodyFluid.AgingCaskReady>熟成完毕，可取出</BodyFluid.AgingCaskReady>
+  <BodyFluid.AgingCaskPausedTemp>熟成暂停——温度不适（当前 {0}）</BodyFluid.AgingCaskPausedTemp>
+  <BodyFluid.AgingCaskProgress>进度：{0}（约余 {1} 天）</BodyFluid.AgingCaskProgress>
+  <BodyFluid.AgingCaskToggleToCheese>切换为臻选熟成乳酪</BodyFluid.AgingCaskToggleToCheese>
+  <BodyFluid.AgingCaskToggleToMilk>切换为臻选熟成乳</BodyFluid.AgingCaskToggleToMilk>
+  <BodyFluid.AgingCaskToggleDesc>切换本桶熟成产出单产主臻选熟成乳或臻选熟成乳酪（均不含酒精）。</BodyFluid.AgingCaskToggleDesc>
+  <BodyFluid.AgingCaskInvalidMilk>非可用原料母乳</BodyFluid.AgingCaskInvalidMilk>
+  <BodyFluid.AgingCaskReadyToHarvest>乳桶已熟成，请先取出</BodyFluid.AgingCaskReadyToHarvest>
+  <BodyFluid.AgingCaskFull>乳桶已满</BodyFluid.AgingCaskFull>
+  <BodyFluid.AgingCaskRequiresSingleProducer>需要单产主母乳</BodyFluid.AgingCaskRequiresSingleProducer>
+  <BodyFluid.AgingCaskRequiresExcellent>需要极优品质（≥95%）</BodyFluid.AgingCaskRequiresExcellent>
+  <BodyFluid.AgingCaskProducerMismatch>产主与桶内不一致</BodyFluid.AgingCaskProducerMismatch>
+  <BodyFluid.AgingCaskNoEligibleMilk>无可用的极优单产主母乳</BodyFluid.AgingCaskNoEligibleMilk>
+  <BodyFluid.UnknownProducer>未知</BodyFluid.UnknownProducer>
+  <BodyFluid.AdministerSedativeTarget>对 {0} 施用收容镇静乳剂</BodyFluid.AdministerSedativeTarget>
+  <BodyFluid.AdministerSedativeSubmenu>施用 {0}（{1} 个收容实体）▸</BodyFluid.AdministerSedativeSubmenu>
+  <BodyFluid.ContainmentSedativeApplied>{0} 对 {1} 施用了收容镇静乳剂，压低了活跃度并延缓其越狱。</BodyFluid.ContainmentSedativeApplied>
+  <BodyFluid.ContainmentSedatedFactor>收容镇静乳剂</BodyFluid.ContainmentSedatedFactor>
+  <BodyFluid.WeirdMilkPressureDrained>已为 {0} 排空诡秘乳压，析出 {1} 份活铁并推进 {2} 点暗黑研究进度。</BodyFluid.WeirdMilkPressureDrained>
+
+  <BodyFluid.BioTaiji.RitualHarmonizedMsg>体液调和仪已完成，已为 {0} 位参与者校准阴阳平衡。</BodyFluid.BioTaiji.RitualHarmonizedMsg>
+  <BodyFluid.AnatomyTherapy.VasectomyReversalDone>已为 {0} 完成显微输精管复通手术。</BodyFluid.AnatomyTherapy.VasectomyReversalDone>
+  <BodyFluid.AnatomyTherapy.HighVitalityPrepDone>{0} 已完成高活力采精预处理（24 小时精子活力与冻存品质提升）。</BodyFluid.AnatomyTherapy.HighVitalityPrepDone>
+  <BodyFluid.AnatomyTherapy.ChamberTherapyDone>{0} 已完成腔室适应与腺体舒缓理疗，郁结与不适已缓解。</BodyFluid.AnatomyTherapy.ChamberTherapyDone>
+  <BodyFluid.CryoBank.HighVitalitySamples>高活力冻存样本（≥90%）：{0}</BodyFluid.CryoBank.HighVitalitySamples>
+  <BodyFluid.FluidFeedMachine.AutoPipeAnimalMilk>自动从奶管补充动物奶</BodyFluid.FluidFeedMachine.AutoPipeAnimalMilk>
+  <BodyFluid.FluidFeedMachine.AutoPipeAnimalMilkDesc>开启后自动从相邻动物奶管网补充原版动物奶。严格仅限动物奶，绝不接入人奶或精液。</BodyFluid.FluidFeedMachine.AutoPipeAnimalMilkDesc>
 </LanguageData>
 

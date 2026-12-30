@@ -3,4 +3,6 @@
     <BodyFluid.Tap>龙头</BodyFluid.Tap>
     <BodyFluid.Hidden>隐藏</BodyFluid.Hidden>
     <BodyFluid.Valve>阀门</BodyFluid.Valve>
+    <BodyFluid.PipeTrough.StatusActive>管道恒温奶槽运行中（自动维持 {0} 份动物奶）</BodyFluid.PipeTrough.StatusActive>
+    <BodyFluid.PipeTrough.StatusUnpowered>管道恒温奶槽未通电（暂停自动补奶与保鲜）</BodyFluid.PipeTrough.StatusUnpowered>
 </LanguageData>

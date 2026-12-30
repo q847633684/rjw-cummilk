@@ -89,6 +89,84 @@
                 <pipeNet>BodyFluid_MilkNet</pipeNet>
                 <thing>Milk</thing>
             </li>
+            <li Class="BodyFluid.PipeSystem.CompProperties_DrawAttachments" />
+        </comps>
+        <designationCategory>BodyFluid_PipeNetworks</designationCategory>
+    </ThingDef>
+
+    <!-- 4.8 管道恒温奶槽：直连 BodyFluid_MilkNet，仅输送/维持原版动物奶供幼畜与动物直接饮用（绝不走人奶/精液） -->
+    <ThingDef ParentName="BodyFluid_MilkTapBase">
+        <defName>BodyFluid_MilkPipeTrough</defName>
+        <label>piped heated milk trough</label>
+        <description>A temperature-regulated feeding trough connected to the animal milk pipe network. Automatically draws animal milk from connected tanks to keep a fresh supply for calves and livestock to drink directly. Never accepts human milk or semen.</description>
+        <tickerType>Rare</tickerType>
+        <graphicData>
+            <texPath>Things/Building/Storage/MilkTap</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <color>(0.92, 0.96, 1.0, 1)</color>
+            <damageData>
+                <cornerTL>Damage/Corner</cornerTL>
+                <cornerTR>Damage/Corner</cornerTR>
+            </damageData>
+            <drawRotated>false</drawRotated>
+            <allowFlip>false</allowFlip>
+            <attachments>
+                <li>
+                    <texPath>things/item/resource/milk</texPath>
+                    <graphicClass>Graphic_Single</graphicClass>
+                    <drawSize>(0.36,0.36)</drawSize>
+                    <drawOffset>(0,0.01,-0.25)</drawOffset>
+                    <shaderType>EdgeDetect</shaderType>
+                    <shaderParameters>
+                        <_Color>(0.95,0.95,0.90,1)</_Color>
+                    </shaderParameters>
+                </li>
+            </attachments>
+        </graphicData>
+        <costList>
+            <Steel>35</Steel>
+            <ComponentIndustrial>1</ComponentIndustrial>
+        </costList>
+        <statBases>
+            <MaxHitPoints>140</MaxHitPoints>
+            <Mass>12</Mass>
+            <WorkToBuild>1200</WorkToBuild>
+            <Flammability>0.5</Flammability>
+        </statBases>
+        <building>
+            <isHopper>false</isHopper>
+            <fixedStorageSettings>
+                <filter>
+                    <disallowNotEverStorable>true</disallowNotEverStorable>
+                    <thingDefs>
+                        <li>Milk</li>
+                    </thingDefs>
+                </filter>
+            </fixedStorageSettings>
+            <defaultStorageSettings>
+                <priority>Preferred</priority>
+                <filter>
+                    <disallowNotEverStorable>true</disallowNotEverStorable>
+                    <thingDefs>
+                        <li>Milk</li>
+                    </thingDefs>
+                </filter>
+            </defaultStorageSettings>
+        </building>
+        <comps>
+            <li Class="PipeSystem.CompProperties_Resource">
+                <pipeNet>BodyFluid_MilkNet</pipeNet>
+            </li>
+            <li Class="CompProperties_Power">
+                <compClass>CompPowerTrader</compClass>
+                <basePowerConsumption>30</basePowerConsumption>
+            </li>
+            <li Class="BodyFluid.PipeSystem.CompProperties_MilkPipeTrough">
+                <targetStackCount>25</targetStackCount>
+                <refillIntervalTicks>250</refillIntervalTicks>
+                <pipeUnitsPerMilkItem>1</pipeUnitsPerMilkItem>
+            </li>
+            <li Class="BodyFluid.PipeSystem.CompProperties_DrawAttachments" />
         </comps>
         <designationCategory>BodyFluid_PipeNetworks</designationCategory>
     </ThingDef>

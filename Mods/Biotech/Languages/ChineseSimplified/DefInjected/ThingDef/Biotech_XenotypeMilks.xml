@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_CrimsonBloodMilk.label>绯红血乳</BodyFluid_CrimsonBloodMilk.label>
+	<BodyFluid_CrimsonBloodMilk.description>来自绯红血乳基因携带者、蕴含活性血原的丝滑红宝石色乳汁。既可正常充饥，又能温和为血族饮用者补充血原，完全没有吸血创伤或社交耻感。</BodyFluid_CrimsonBloodMilk.description>
+
+	<BodyFluid_HighmateNectarMilk.label>高脉安神蜜乳</BodyFluid_HighmateNectarMilk.label>
+	<BodyFluid_HighmateNectarMilk.description>产自高脉种的芬芳蜜甜母乳。饮用后在半日内温和抚慰情绪并提升社交亲和力。</BodyFluid_HighmateNectarMilk.description>
+
+	<BodyFluid_ImpidSpiceMilk.label>炎魔抗寒辛乳</BodyFluid_ImpidSpiceMilk.label>
+	<BodyFluid_ImpidSpiceMilk.description>产自炎魔种、带着微辛暖意的母乳。饮用后在半日内增强耐寒能力并略微提升移动速度。</BodyFluid_ImpidSpiceMilk.description>
+
+	<BodyFluid_DirtmoleMineralMilk.label>土行矿质耐力乳</BodyFluid_DirtmoleMineralMilk.label>
+	<BodyFluid_DirtmoleMineralMilk.description>产自土行种、富含矿物质的浓稠母乳。饮用后在半日内提升采掘与劳作速度并减缓疲劳。</BodyFluid_DirtmoleMineralMilk.description>
+</LanguageData>

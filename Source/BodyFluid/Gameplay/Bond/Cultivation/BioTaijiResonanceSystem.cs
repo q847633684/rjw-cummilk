@@ -25,12 +25,29 @@ public static class BioTaijiResonanceSystem
 
     public static bool IsEnabled => BodyFluidSettings.enableBioTaijiResonance;
 
+    public static YinYangZone ClassifyZoneForPawn(Pawn pawn, float yinYang)
+    {
+        if (!float.IsFinite(yinYang)) return YinYangZone.Equilibrium;
+        float bonus = 0f;
+        if (pawn != null)
+        {
+            try { bonus = Mathf.Clamp(PiercingEffectRules.GetBioTaijiEquilibriumToleranceBonus(pawn), 0f, 15f); }
+            catch { bonus = 0f; }
+        }
+        float halfWidth = DualCultivationMath.EquilibriumHalfWidth + bonus;
+        if (yinYang <= -DualCultivationMath.OverloadThreshold) return YinYangZone.YinStasis;
+        if (yinYang < -halfWidth) return YinYangZone.MildYin;
+        if (yinYang <= halfWidth) return YinYangZone.Equilibrium;
+        if (yinYang < DualCultivationMath.OverloadThreshold) return YinYangZone.MildYang;
+        return YinYangZone.YangOverload;
+    }
+
     public static float GetAssimilationRateMult(Pawn pawn)
     {
         if (!IsEnabled || pawn == null) return 1f;
         DualContractKind contract = ResolveContract(pawn, out _);
         YinYangZone zone = TryGetRecord(pawn, out var rec) && rec != null
-            ? DualCultivationMath.ClassifyZone(rec.yinYang)
+            ? ClassifyZoneForPawn(pawn, rec.yinYang)
             : YinYangZone.Equilibrium;
         int healed = CountPiercings(pawn, out bool hasUnhealed);
         return DualCultivationMath.ComputeResonanceRateMult(
@@ -65,10 +82,29 @@ public static class BioTaijiResonanceSystem
             return DualContractKind.MutualResonance;
         }
 
-        if ((pawn.IsPrisonerOfColony || pawn.IsSlaveOfColony) && AccessGate.HasRelevantLock(pawn))
+        if ((pawn.IsPrisonerOfColony || pawn.IsSlaveOfColony)
+            && AccessGate.HasRelevantLock(pawn)
+            && HasActiveLatexEngagement(pawn))
             return DualContractKind.UnilateralExtract;
 
         return DualContractKind.None;
+    }
+
+    /// <summary>仅当穿戴活体乳胶衣/纳米衣或存在活跃乳胶同化控制器时，囚犯/奴隶锁具才构成单向谐振契约。</summary>
+    static bool HasActiveLatexEngagement(Pawn pawn)
+    {
+        if (pawn == null) return false;
+        if (LatexAssimilationSystem.GetController(pawn) != null) return true;
+        List<Apparel> worn = pawn.apparel?.WornApparel;
+        if (worn == null) return false;
+        for (int i = 0; i < worn.Count; i++)
+        {
+            Apparel ap = worn[i];
+            if (ap == null) continue;
+            if (ap.TryGetComp<Comp_LivingLatexSuit>() != null || ap.TryGetComp<Comp_NanoBodysuit>() != null)
+                return true;
+        }
+        return false;
     }
 
     public static OrificeMasteryFlags GetOrificeMastery(Pawn pawn)
@@ -168,7 +204,7 @@ public static class BioTaijiResonanceSystem
 
         if (contract != DualContractKind.None)
         {
-            YinYangZone zone = DualCultivationMath.ClassifyZone(rec.yinYang);
+            YinYangZone zone = ClassifyZoneForPawn(pawn, rec.yinYang);
             if (zone == YinYangZone.Equilibrium)
             {
                 int healed = CountPiercings(pawn, out bool hasUnhealed);
@@ -194,7 +230,16 @@ public static class BioTaijiResonanceSystem
 
         if (kind == InfusedFluidKind.None) return;
 
-        float ml = kind == InfusedFluidKind.Milk ? 500f : (kind == InfusedFluidKind.GirlCum ? 5f : 10f);
+        float ml;
+        if (kind == InfusedFluidKind.Milk)
+        {
+            float nut = food.def?.ingestible?.CachedNutrition ?? 0f;
+            ml = nut > 0.001f ? (nut / 0.85f) * 500f : 500f;
+        }
+        else
+        {
+            ml = kind == InfusedFluidKind.GirlCum ? 5f : 10f;
+        }
         NotifyFluidAbsorbed(ingester, kind, ml, producer);
 
         // 兄妹合流 #3：深阶同胞伴侣体液安心 + 外人体液轻排斥
@@ -225,8 +270,8 @@ public static class BioTaijiResonanceSystem
         if (!IsEnabled || a == null || b == null) return false;
         if (!CatheterLinkUtility.BothOnLatexBed(a, b)) return false;
         if (!TryGetRecord(a, out var ra) || !TryGetRecord(b, out var rb)) return false;
-        return DualCultivationMath.ClassifyZone(ra.yinYang) == YinYangZone.Equilibrium
-            && DualCultivationMath.ClassifyZone(rb.yinYang) == YinYangZone.Equilibrium;
+        return ClassifyZoneForPawn(a, ra.yinYang) == YinYangZone.Equilibrium
+            && ClassifyZoneForPawn(b, rb.yinYang) == YinYangZone.Equilibrium;
     }
 
     public static void Tick()
@@ -249,6 +294,17 @@ public static class BioTaijiResonanceSystem
 
                 BioTaijiRecord rec = GetOrCreateRecord(p);
                 if (rec == null) continue;
+
+                // 解锁/解契后不再产生生理漂移与过载，自然将阴阳拉回 0
+                if (contract == DualContractKind.None)
+                {
+                    rec.yinYang = DualCultivationMath.PullTowardZero(rec.yinYang, 1.5f);
+                    if (rec.retreatTicks > 0)
+                        rec.retreatTicks = Math.Max(0, rec.retreatTicks - 250);
+                    YinYangZone idleZone = DualCultivationMath.ClassifyZone(rec.yinYang);
+                    SyncHediffs(p, rec, DualContractKind.None, idleZone);
+                    continue;
+                }
 
                 // 1. 生理自然漂移（极缓）与向 0 点回中
                 float drift = 0f;
@@ -300,14 +356,20 @@ public static class BioTaijiResonanceSystem
                     p.needs.food.CurLevel = Mathf.Min(p.needs.food.MaxLevel, p.needs.food.CurLevel + 0.004f);
                 }
 
-                // 4. 双人乳胶床闭关 + 瘢痕修复 + 同化跃迁
-                YinYangZone zone = DualCultivationMath.ClassifyZone(rec.yinYang);
+                // 4. 双人乳胶床闭关 + 瘢痕修复 + 同化跃迁 + Royalty 灵液共鸣
+                YinYangZone zone = ClassifyZoneForPawn(p, rec.yinYang);
                 if (zone != YinYangZone.Equilibrium && BodyFluidDefOf.BodyFluid_Concept_BioTaiji != null)
                     LessonAutoActivator.TeachOpportunity(BodyFluidDefOf.BodyFluid_Concept_BioTaiji, OpportunityType.GoodToKnow);
-                if (contract != DualContractKind.None && partner != null && CatheterLinkUtility.BothOnLatexBed(p, partner)
+
+                bool linkedNow = partner != null && CatheterLinkUtility.TryGetActiveLink(p, out Pawn curLink) && curLink == partner;
+                bool sameBedNow = partner != null && CatheterLinkUtility.BothOnLatexBed(p, partner);
+                if (ModsConfig.RoyaltyActive && (linkedNow || sameBedNow))
+                    TickRoyaltyPsyResonance(p, zone, sameBedNow, contract == DualContractKind.TwinOrigin);
+
+                if (contract != DualContractKind.None && partner != null && sameBedNow
                     && zone == YinYangZone.Equilibrium
                     && TryGetRecord(partner, out var bedPartnerRec)
-                    && DualCultivationMath.ClassifyZone(bedPartnerRec.yinYang) == YinYangZone.Equilibrium)
+                    && ClassifyZoneForPawn(partner, bedPartnerRec.yinYang) == YinYangZone.Equilibrium)
                 {
                     int healed = CountPiercings(p, out bool hasUnhealed);
                     float mult = DualCultivationMath.ComputeResonanceRateMult(
@@ -338,6 +400,58 @@ public static class BioTaijiResonanceSystem
                 SyncHediffs(p, rec, contract, zone);
             }
         }
+    }
+
+    /// <summary>Royalty 灵液共鸣：平衡态对连/同床双修稳步回复 Psyfocus 并加速神经热散逸；失衡态强行双修施加轻微神经热反噬。</summary>
+    static void TickRoyaltyPsyResonance(Pawn p, YinYangZone zone, bool sameBed, bool isTwin)
+    {
+        if (p == null || !p.HasPsylink || p.psychicEntropy == null) return;
+        if (zone == YinYangZone.Equilibrium)
+        {
+            float psyGain = sameBed ? 0.0045f : 0.0025f;
+            if (isTwin) psyGain *= 1.25f;
+            p.psychicEntropy.OffsetPsyfocusDirectly(psyGain);
+            if (p.psychicEntropy.EntropyValue > 0.05f)
+            {
+                float cool = sameBed ? 1.6f : 0.9f;
+                p.psychicEntropy.TryAddEntropy(-cool, source: null, scale: false, overLimit: false);
+            }
+        }
+        else if (zone is YinYangZone.YinStasis or YinYangZone.YangOverload)
+        {
+            float backlash = sameBed ? 1.4f : 0.8f;
+            p.psychicEntropy.TryAddEntropy(backlash, source: null, scale: false, overLimit: false);
+        }
+    }
+
+    /// <summary>供意识形态「体液调和仪」调用：按仪式品质校准阴阳向 0 收敛，并大幅推进闭关跃迁进度。</summary>
+    public static void ApplyHarmonizationRitualEffect(Pawn pawn, float ritualQuality01)
+    {
+        if (!IsEnabled || pawn == null || pawn.Dead || pawn.RaceProps?.Humanlike != true) return;
+        BioTaijiRecord rec = GetOrCreateRecord(pawn);
+        if (rec == null) return;
+
+        float q = Mathf.Clamp01(ritualQuality01);
+        float pullStep = Mathf.Lerp(22f, 65f, q);
+        rec.yinYang = DualCultivationMath.PullTowardZero(rec.yinYang, pullStep);
+
+        float xpGain = Mathf.Lerp(60f, 260f, q);
+        AwardXp(pawn, rec, xpGain);
+
+        if (rec.transitionReady && rec.tier < ResonanceTier.FullUnion)
+        {
+            int retreatBoost = Mathf.RoundToInt(RetreatDurationTicks * Mathf.Lerp(0.30f, 0.75f, q));
+            rec.retreatTicks = Math.Min(RetreatDurationTicks, rec.retreatTicks + retreatBoost);
+            if (rec.retreatTicks >= RetreatDurationTicks)
+            {
+                DualContractKind contract = ResolveContract(pawn, out Pawn partner);
+                CompleteTransition(pawn, partner, rec, contract == DualContractKind.TwinOrigin);
+            }
+        }
+
+        DualContractKind curContract = ResolveContract(pawn, out _);
+        YinYangZone zone = ClassifyZoneForPawn(pawn, rec.yinYang);
+        SyncHediffs(pawn, rec, curContract, zone);
     }
 
     static void AwardXp(Pawn pawn, BioTaijiRecord rec, float xp)
@@ -428,9 +542,10 @@ public static class BioTaijiResonanceSystem
     static void SyncHediffs(Pawn p, BioTaijiRecord rec, DualContractKind contract, YinYangZone zone)
     {
         if (p?.health?.hediffSet == null) return;
-        ToggleHediff(p, BodyFluidDefOf.BodyFluid_YinYang_Equilibrium, contract != DualContractKind.None && zone == YinYangZone.Equilibrium);
-        ToggleHediff(p, BodyFluidDefOf.BodyFluid_YinYang_YangOverload, zone == YinYangZone.YangOverload);
-        ToggleHediff(p, BodyFluidDefOf.BodyFluid_YinYang_YinStasis, zone == YinYangZone.YinStasis);
+        bool hasContract = contract != DualContractKind.None;
+        ToggleHediff(p, BodyFluidDefOf.BodyFluid_YinYang_Equilibrium, hasContract && zone == YinYangZone.Equilibrium);
+        ToggleHediff(p, BodyFluidDefOf.BodyFluid_YinYang_YangOverload, hasContract && zone == YinYangZone.YangOverload);
+        ToggleHediff(p, BodyFluidDefOf.BodyFluid_YinYang_YinStasis, hasContract && zone == YinYangZone.YinStasis);
 
         if (BodyFluidDefOf.BodyFluid_BioTaiji_Tier != null)
         {
@@ -479,4 +594,65 @@ public static class BioTaijiResonanceSystem
         ResonanceTier.FullUnion => isTwin ? "BodyFluid.BioTaiji.Tier5Twin".Translate() : "BodyFluid.BioTaiji.Tier5".Translate(),
         _ => "-",
     };
+
+    public static string ZoneLabel(YinYangZone zone) => zone switch
+    {
+        YinYangZone.YinStasis => "BodyFluid.BioTaiji.TipZoneYinStasis".Translate(),
+        YinYangZone.MildYin => "BodyFluid.BioTaiji.TipZoneMildYin".Translate(),
+        YinYangZone.Equilibrium => "BodyFluid.BioTaiji.TipZoneEquilibrium".Translate(),
+        YinYangZone.MildYang => "BodyFluid.BioTaiji.TipZoneMildYang".Translate(),
+        YinYangZone.YangOverload => "BodyFluid.BioTaiji.TipZoneYangOverload".Translate(),
+        _ => "-",
+    };
+}
+
+public class HediffCompProperties_BioTaijiTip : HediffCompProperties
+{
+    public HediffCompProperties_BioTaijiTip()
+    {
+        compClass = typeof(HediffComp_BioTaijiTip);
+    }
+}
+
+/// <summary>在健康页 BodyFluid_BioTaiji_Tier 悬停展示阴阳区间、阶数经验、五区完满数、闭关进度与套房达标状态。</summary>
+public class HediffComp_BioTaijiTip : HediffComp
+{
+    public override string CompTipStringExtra
+    {
+        get
+        {
+            Pawn p = Pawn;
+            if (p == null) return null;
+            if (!BioTaijiResonanceSystem.TryGetRecord(p, out BioTaijiRecord rec) || rec == null)
+                return null;
+
+            var sb = new System.Text.StringBuilder();
+            YinYangZone zone = BioTaijiResonanceSystem.ClassifyZoneForPawn(p, rec.yinYang);
+            string signVal = rec.yinYang >= 0f ? $"+{rec.yinYang:F1}" : rec.yinYang.ToString("F1");
+            sb.Append("BodyFluid.BioTaiji.TipYinYang".Translate(signVal, BioTaijiResonanceSystem.ZoneLabel(zone)));
+
+            float req = DualCultivationMath.NextTierXpRequired(rec.tier);
+            sb.AppendLine();
+            if (req > 0f)
+                sb.Append("BodyFluid.BioTaiji.TipXp".Translate(rec.tierXp.ToString("F0"), req.ToString("F0")));
+            else
+                sb.Append("BodyFluid.BioTaiji.TipXpMax".Translate());
+
+            int mastered = DualCultivationMath.CountMasteredOrifices(BioTaijiResonanceSystem.GetOrificeMastery(p));
+            sb.AppendLine();
+            sb.Append("BodyFluid.BioTaiji.TipOrifices".Translate(mastered, 5));
+
+            if (rec.transitionReady && rec.tier < ResonanceTier.FullUnion)
+            {
+                float pct = Mathf.Clamp01(rec.retreatTicks / (float)BioTaijiResonanceSystem.RetreatDurationTicks);
+                sb.AppendLine();
+                sb.Append("BodyFluid.BioTaiji.TipRetreat".Translate(pct.ToStringPercent()));
+            }
+
+            bool suiteOk = BioTaijiResonanceSystem.IsInNursingSuite(p);
+            sb.AppendLine();
+            sb.Append((suiteOk ? "BodyFluid.BioTaiji.TipSuiteMet" : "BodyFluid.BioTaiji.TipSuiteUnmet").Translate());
+            return sb.ToString();
+        }
+    }
 }

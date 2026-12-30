@@ -15,8 +15,19 @@ public abstract class SpecialThingFilterWorker_HumanMilkBase : SpecialThingFilte
         if (def == null) return false;
         if (def == BodyFluidDefOf.BodyFluid_HumanMilk) return true;
         string n = def.defName ?? "";
-        return n.StartsWith("BodyFluid_HumanMilk") || n == "BodyFluid_AlienMilk" || n == "VCE_HumanMilkCheese"
-            || n == "BodyFluid_PhytokinSapMilk" || n == "BodyFluid_FungoidSporeMilk" || n == "BodyFluid_FrozenBreastMilk";
+        return n.StartsWith("BodyFluid_HumanMilk")
+            || n == "BodyFluid_AlienMilk"
+            || n == "VCE_HumanMilkCheese"
+            || n == "BodyFluid_PhytokinSapMilk"
+            || n == "BodyFluid_FungoidSporeMilk"
+            || n == "BodyFluid_FrozenBreastMilk"
+            || n == "BodyFluid_AgedReserveMilk"
+            || n == "BodyFluid_AgedReserveCheese"
+            || n == "BodyFluid_ForemilkProteinPaste"
+            || n == "BodyFluid_CrimsonBloodMilk"
+            || n == "BodyFluid_HighmateNectarMilk"
+            || n == "BodyFluid_ImpidSpiceMilk"
+            || n == "BodyFluid_DirtmoleMineralMilk";
     }
 }
 

@@ -271,7 +271,9 @@ public static class AccessPolicyCore
         if (input.ActorMouthCheckRequired && input.ActorMouthBlocked)
             return AccessDecision.Deny(input.ActorMouthFailKey ?? FailMouthBlocked);
 
-        if (input.BlockedByMedicalExclusivity && input.Intent != AccessIntent.Emergency)
+        bool surgeryWithHeldKey = input.Intent == AccessIntent.Surgery
+            && HasHeldKeyForLockedTargetPort(input.TargetPortFacts);
+        if (input.BlockedByMedicalExclusivity && input.Intent != AccessIntent.Emergency && !surgeryWithHeldKey)
             return AccessDecision.Deny(FailMedicalExclusivity);
 
         if (input.TargetRefusingMilking && input.IsVoluntaryMilkingOrSuckle
@@ -309,11 +311,17 @@ public static class AccessPolicyCore
             bool portNeedsTempOpen = false;
             string portFail = null;
 
+            bool bypassMutualLock = (input.IsSelf && f.ActorHoldsPhysicalKeys)
+                || (input.Intent == AccessIntent.Surgery && f.ActorHoldsAllKeys)
+                || input.Intent == AccessIntent.Emergency;
+            bool effectiveMutualBlock = f.BlockedBySiblingMutualLock && !bypassMutualLock;
+            bool holdsKeyForPort = f.ActorHoldsAllKeys || (input.IsSelf && f.ActorHoldsPhysicalKeys);
+
             if (input.Intent == AccessIntent.WearOrRemove)
             {
                 if (f.HasAnyLock)
                 {
-                    if (f.BlockedBySiblingMutualLock)
+                    if (effectiveMutualBlock)
                     {
                         portAllowed = false;
                         portFail = FailMutualLock;
@@ -330,12 +338,12 @@ public static class AccessPolicyCore
                 bool needLockCheck = f.HasAnyPartOrInnerLock || (input.RequireMasterLockKey && f.HasMasterLock);
                 if (needLockCheck)
                 {
-                    if (f.BlockedBySiblingMutualLock)
+                    if (effectiveMutualBlock)
                     {
                         portAllowed = false;
                         portFail = FailMutualLock;
                     }
-                    else if (!f.ActorHoldsAllKeys && !canRemote)
+                    else if (!holdsKeyForPort && !canRemote)
                     {
                         portAllowed = false;
                         portFail = (input.RequireMasterLockKey && f.HasMasterLock && !f.HasAnyPartOrInnerLock)
@@ -351,12 +359,12 @@ public static class AccessPolicyCore
                 {
                     if (f.HasAnyPartOrInnerLock)
                     {
-                        if (f.BlockedBySiblingMutualLock && input.Intent != AccessIntent.Emergency)
+                        if (effectiveMutualBlock)
                         {
                             portAllowed = false;
                             portFail = FailMutualLock;
                         }
-                        else if (!f.ActorHoldsAllKeys)
+                        else if (!holdsKeyForPort)
                         {
                             portAllowed = false;
                             portFail = DefaultFailForPort(f);
@@ -428,6 +436,20 @@ public static class AccessPolicyCore
         FailNotOnMilkList => "BodyFluid.AccessFixWhitelist",
         _ => "BodyFluid.AccessFixGeneric"
     };
+
+    static bool HasHeldKeyForLockedTargetPort(PortLockFacts[] facts)
+    {
+        if (facts == null || facts.Length == 0) return false;
+        bool anyLocked = false;
+        for (int i = 0; i < facts.Length; i++)
+        {
+            PortLockFacts f = facts[i];
+            if (!f.IsActive || !f.HasAnyLock) continue;
+            anyLocked = true;
+            if (!f.ActorHoldsAllKeys) return false;
+        }
+        return anyLocked;
+    }
 
     static string DefaultFailForPort(PortLockFacts f)
     {

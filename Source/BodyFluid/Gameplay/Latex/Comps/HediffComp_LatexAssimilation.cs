@@ -526,8 +526,9 @@ public static partial class LatexAssimilationSystem
         {
             if (res.IsMutual && res.SameBed)
             {
-                // 移除纯时间白嫖精华：同床仅消费双修共享精华池
-                float budget = GameComponent_LatexResonancePool.Current?.TakeHalfShare(pawn, res.Partner, 0.25f) ?? 0f;
+                // 同床叠加穿戴活性衣被动速率（避免同床反比异床慢）+ 双修共享精华池
+                float budget = hasActiveMatching ? (PassiveSuitEssencePerDay * accelMult * dtDays) : 0f;
+                budget += GameComponent_LatexResonancePool.Current?.TakeHalfShare(pawn, res.Partner, 0.25f) ?? 0f;
                 if (budget > 0f)
                     AdvanceActiveLayer(pawn, ctrl, budget, consumeFluid: null);
                 if (ctrl.cachedIsFullyAssimilated)
@@ -1044,26 +1045,31 @@ public static partial class LatexAssimilationSystem
 
     /// <summary>
     /// Batch 4B：统一同化 HP 推进口（替代绕路直接修改 cachedOverallProgress）。
-    /// 自动应用活性催化剂 +15%、兄妹互绑追赶式同步同化（13.5），并写入真实部位/AnatomyNodeDef 独立进度。
+    /// 自动校验产主绑定、应用活性催化剂 +15%、兄妹互绑追赶式同步同化（13.5），并写入真实部位/AnatomyNodeDef 独立进度。
     /// </summary>
-    public static void AddAssimilationHp(Pawn pawn, float hp, string targetPartKey = null)
+    public static void AddAssimilationHp(Pawn pawn, float hp, string targetPartKey = null, Pawn source = null)
     {
         if (pawn?.health?.hediffSet == null || hp <= 0f) return;
         HediffComp_LatexAssimilation ctrl = GetController(pawn);
         if (ctrl == null) return;
+        // 严格单产主绑定校验：若传入了明确体液产主且与同化产主不匹配，则不推进同化
+        if (source != null && ctrl.producer != null && source != ctrl.producer)
+            return;
 
         if (BodyFluidDefOf.BodyFluid_FluidCatalystBuff != null
             && pawn.health.hediffSet.HasHediff(BodyFluidDefOf.BodyFluid_FluidCatalystBuff))
             hp *= 1f + BodyFluid.Data.AnatomyRoutingMath.CatalystRateBonus;
 
-        // 13.5：成年同胞互绑追赶式同步同化（落后方优先吸收增量）
+        // 13.5：成年同胞互绑追赶式同步同化（落后方优先吸收增量，需同样满足产主绑定）
         if (BodyFluid.Bond.SiblingBondUtility.TryGetAdultSiblingPartner(pawn, out Pawn sibPartner)
             && sibPartner != null && !sibPartner.Dead
             && LatexDualResonanceHelper.TryGetMutualPartner(pawn, out Pawn mutual, out _, out _)
             && mutual == sibPartner)
         {
             HediffComp_LatexAssimilation partnerCtrl = GetController(sibPartner);
-            if (partnerCtrl != null && partnerCtrl.cachedOverallProgress < ctrl.cachedOverallProgress - 0.005f)
+            if (partnerCtrl != null
+                && (source == null || partnerCtrl.producer == null || source == partnerCtrl.producer)
+                && partnerCtrl.cachedOverallProgress < ctrl.cachedOverallProgress - 0.005f)
             {
                 ApplyAssimilationHpDirect(sibPartner, partnerCtrl, hp, targetPartKey);
                 return;
@@ -1173,7 +1179,7 @@ public static partial class LatexAssimilationSystem
         if ((port & BodyFluid.Data.UnifiedBodyPort.Head) != 0)
         {
             float hDyn = GetDynamicAverage(pawn, ctrl, "Head");
-            float jawSev = GetPartSeverityOfDef(pawn, BodyFluidDefOf.BodyFluid_LatexPart_Extremity, JawDef);
+            float jawSev = GetPartSeverityOfDef(pawn, BodyFluidDefOf.BodyFluid_LatexPart_Jaw, JawDef);
             float brainSev = GetPartSeverityOfDef(pawn, BodyFluidDefOf.BodyFluid_LatexPart_Brain, BrainDef);
             return Mathf.Max(hDyn >= 0f ? hDyn : 0f, Mathf.Max(jawSev, brainSev));
         }
@@ -1853,6 +1859,21 @@ public static partial class LatexAssimilationSystem
         SyncMarkerHediff(pawn, BodyFluidDefOf.BodyFluid_LivingLatexEntity, false);
     }
 
+    /// <summary>已装仿生/超凡器官的部位覆膜增益减半（避免与仿生/超凡本体加成双倍叠爆）。</summary>
+    static float GetEffectiveBonusScale(Pawn pawn, HediffDef def)
+    {
+        if (pawn?.health?.hediffSet?.hediffs == null || def == null) return 1f;
+        List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
+        Hediff best = null;
+        for (int i = 0; i < hediffs.Count; i++)
+        {
+            Hediff h = hediffs[i];
+            if (h != null && h.def == def && (best == null || h.Severity > best.Severity))
+                best = h;
+        }
+        return best != null && HasAddedPartOn(pawn, best.Part) ? 0.5f : 1f;
+    }
+
     // Active query helpers wired into lactation, mastitis, portable pumps, and fluid feeder.
     static float GetSharedLatexFluidBonus(Pawn pawn)
     {
@@ -1860,8 +1881,9 @@ public static partial class LatexAssimilationSystem
         float bonus = 0f;
 
         float liverSev = GetMaxSeverityOfDef(pawn, BodyFluidDefOf.BodyFluid_LatexPart_Liver);
-        if (liverSev >= Stage4Threshold) bonus += 0.20f;
-        else if (liverSev >= Stage3Threshold) bonus += 0.10f;
+        float liverScale = GetEffectiveBonusScale(pawn, BodyFluidDefOf.BodyFluid_LatexPart_Liver);
+        if (liverSev >= Stage4Threshold) bonus += 0.20f * liverScale;
+        else if (liverSev >= Stage3Threshold) bonus += 0.10f * liverScale;
 
         if (GetMaxSeverityOfDef(pawn, BodyFluidDefOf.BodyFluid_LivingLatexState) >= 0.80f)
             bonus += 0.10f;
@@ -1878,8 +1900,9 @@ public static partial class LatexAssimilationSystem
     public static float GetBreastCapacityMultiplier(Pawn pawn)
     {
         float sev = GetMaxSeverityOfDef(pawn, BodyFluidDefOf.BodyFluid_LatexPart_Breasts);
-        if (sev >= Stage4Threshold) return 1.40f;
-        if (sev >= Stage3Threshold) return 1.20f;
+        float scale = GetEffectiveBonusScale(pawn, BodyFluidDefOf.BodyFluid_LatexPart_Breasts);
+        if (sev >= Stage4Threshold) return 1.00f + 0.40f * scale;
+        if (sev >= Stage3Threshold) return 1.00f + 0.20f * scale;
         return 1.00f;
     }
 
@@ -1889,23 +1912,26 @@ public static partial class LatexAssimilationSystem
     public static float GetBreastMastitisRiskMultiplier(Pawn pawn)
     {
         float sev = GetMaxSeverityOfDef(pawn, BodyFluidDefOf.BodyFluid_LatexPart_Breasts);
-        if (sev >= Stage4Threshold) return 0.15f;
-        if (sev >= Stage3Threshold) return 0.50f;
+        float scale = GetEffectiveBonusScale(pawn, BodyFluidDefOf.BodyFluid_LatexPart_Breasts);
+        if (sev >= Stage4Threshold) return Mathf.Lerp(1.00f, 0.15f, scale);
+        if (sev >= Stage3Threshold) return Mathf.Lerp(1.00f, 0.50f, scale);
         return 1.00f;
     }
 
     public static float GetGenitalYieldMultiplier(Pawn pawn)
     {
         float sev = GetMaxSeverityOfDef(pawn, BodyFluidDefOf.BodyFluid_LatexPart_Genitals);
-        float baseMult = sev >= Stage4Threshold ? 1.40f : (sev >= Stage3Threshold ? 1.20f : 1.00f);
-        return Mathf.Clamp(baseMult + GetSharedLatexFluidBonus(pawn), 1.00f, 1.80f);
+        float scale = GetEffectiveBonusScale(pawn, BodyFluidDefOf.BodyFluid_LatexPart_Genitals);
+        float baseBonus = sev >= Stage4Threshold ? 0.40f : (sev >= Stage3Threshold ? 0.20f : 0f);
+        return Mathf.Clamp(1.00f + baseBonus * scale + GetSharedLatexFluidBonus(pawn), 1.00f, 1.80f);
     }
 
     public static float GetFluidNutritionBonusMultiplier(Pawn pawn)
     {
         float sev = GetMaxSeverityOfDef(pawn, BodyFluidDefOf.BodyFluid_LatexPart_Stomach);
-        if (sev >= Stage4Threshold) return 1.35f;
-        if (sev >= Stage3Threshold) return 1.20f;
+        float scale = GetEffectiveBonusScale(pawn, BodyFluidDefOf.BodyFluid_LatexPart_Stomach);
+        if (sev >= Stage4Threshold) return 1.00f + 0.35f * scale;
+        if (sev >= Stage3Threshold) return 1.00f + 0.20f * scale;
         return 1.00f;
     }
 

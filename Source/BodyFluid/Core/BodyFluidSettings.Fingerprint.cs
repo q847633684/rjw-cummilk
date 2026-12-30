@@ -1,12 +1,13 @@
-using System.Globalization;
-using System.Text;
+using System;
 
 namespace BodyFluid.Core;
 
 internal partial class BodyFluidSettings
 {
-    static string settingsFingerprintBeforeDraw;
-    static string settingsFingerprintAfterDraw;
+    static int settingsHashBeforeDraw;
+    static bool hasSettingsHashBeforeDraw;
+    static int settingsHashAfterDraw;
+    static bool hasSettingsHashAfterDraw;
     static bool presetAppliedThisFrame;
 
     internal static void NotePresetApplied()
@@ -16,8 +17,8 @@ internal partial class BodyFluidSettings
 
     internal static void ForgetSettingsEditBaseline()
     {
-        settingsFingerprintAfterDraw = null;
-        settingsFingerprintBeforeDraw = null;
+        hasSettingsHashAfterDraw = false;
+        hasSettingsHashBeforeDraw = false;
     }
 
     internal static void MarkPlaystyleCustom()
@@ -31,138 +32,136 @@ internal partial class BodyFluidSettings
     internal void BeginSettingsEditCheck()
     {
         presetAppliedThisFrame = false;
-        if (settingsFingerprintAfterDraw != null
-            && CaptureSettingsFingerprint() != settingsFingerprintAfterDraw)
+        int now = ComputeSettingsHash();
+        if (hasSettingsHashAfterDraw && now != settingsHashAfterDraw)
         {
             MarkPlaystyleCustom();
         }
-        settingsFingerprintBeforeDraw = CaptureSettingsFingerprint();
+        settingsHashBeforeDraw = now;
+        hasSettingsHashBeforeDraw = true;
     }
 
     internal void EndSettingsEditCheck()
     {
-        string now = CaptureSettingsFingerprint();
+        int now = ComputeSettingsHash();
         if (!presetAppliedThisFrame
-            && settingsFingerprintBeforeDraw != null
-            && now != settingsFingerprintBeforeDraw)
+            && hasSettingsHashBeforeDraw
+            && now != settingsHashBeforeDraw)
         {
             MarkPlaystyleCustom();
         }
-        settingsFingerprintAfterDraw = CaptureSettingsFingerprint();
+        settingsHashAfterDraw = now;
+        hasSettingsHashAfterDraw = true;
         presetAppliedThisFrame = false;
     }
 
-    internal void MarkCustomIfBuffersChanged(string before)
+    internal void MarkCustomIfBuffersChanged(int before)
     {
-        if (before != null && CaptureSettingsFingerprint() != before)
+        if (ComputeSettingsHash() != before)
             MarkPlaystyleCustom();
     }
 
-    /// <summary>只记录预设管辖的玩法与数值。菜单、桥接、种族表、基因和 ACI 不在此列。</summary>
-    internal static string CaptureSettingsFingerprint()
+    /// <summary>只记录预设管辖的玩法与数值（零分配 HashCode）。菜单、桥接、种族表、基因和 ACI 不在此列。</summary>
+    internal static int ComputeSettingsHash()
     {
-        var sb = new StringBuilder(2048);
-        void B(bool v) => sb.Append(v ? '1' : '0').Append('|');
-        void F(float v) => sb.Append(v.ToString("R", CultureInfo.InvariantCulture)).Append('|');
-        void I(int v) => sb.Append(v.ToString(CultureInfo.InvariantCulture)).Append('|');
-
-        F(lactatingEfficiencyMultiplierPerStack);
-        F(breastfeedTime);
-        F(milkingWorkTotalBase);
-        F(milkingCapacityFactor);
-        F(breastfeedCapacityFactor);
-        F(nutritionToEnergyFactor);
-        I(lactationExtraNutritionBasis);
-        B(reabsorbNutritionEnabled);
-        F(reabsorbNutritionEfficiency);
-        B(lactatingGainEnabled);
-        F(lactatingGainCapModPercent);
-        B(rjwBreastSizeEnabled);
-        F(rjwBreastStorageRatio);
-        I((int)breastFlowSizeMode);
-        F(defaultFlowMultiplierForHumanlike);
-        F(baselineMilkDurationDays);
-        F(birthInducedMilkDurationDays);
-        B(rjwLustFromNursingEnabled);
-        B(rjwSexNeedLactatingBonusEnabled);
-        B(rjwSexSatisfactionAfterNursingEnabled);
-        F(rjwLactationFertilityFactor);
-        B(rjwLactatingInSexDescriptionEnabled);
-        B(rjwSexAddsLactationBoost);
-        F(rjwSexLactationBoostDeltaS);
-        B(rjwSexBoostLetdown);
-        B(enableRjwBreastVisualSync);
-        B(enableBreastAsymmetry);
-        B(enableSexStretchMilkRelief);
-        B(enableCumMilkPhysiologyLoop);
-        B(enableLactationSocial);
-        B(allowEmergencyWetNursing);
-        B(enableMilkTheft);
-        I((int)apparelOverflowMode);
-        B(enableSlaveMilkingSuppression);
-        B(enablePartnerJealousy);
-        B(enableCelebrityMilkPremium);
-        B(enableWeatherLactationMods);
-        B(enableWarmMilkDrinkThought);
-        B(allowAnimalMastitis);
-        B(allowMastitis);
-        F(mastitisBaseMtbDays);
-        F(overFullnessRiskMultiplier);
-        F(hygieneRiskMultiplier);
-        B(allowToleranceAffectMilk);
-        F(toleranceFlowImpactExponent);
-        B(enableToleranceDynamic);
-        F(toleranceDynamicMu);
-        F(toleranceDynamicNu);
-        F(mastitisMtbDaysMultiplierHumanlike);
-        F(mastitisMtbDaysMultiplierAnimal);
-        B(aiPreferHighFullnessTargets);
-        B(enableFullPoolLetter);
-        B(enablePressureFactor);
-        F(pressureFactorPc);
-        F(pressureFactorB);
-        F(pressureFactorMin);
-        B(enableLetdownReflex);
-        B(enableBioTaijiResonance);
-        F(letdownReflexDecayLambda);
-        F(letdownReflexStimulusDeltaR);
-        F(letdownReflexMin);
-        F(letdownReflexBoostMultiplier);
-        B(enableInflammationModel);
-        F(inflammationAlpha);
-        F(inflammationBeta);
-        F(inflammationGamma);
-        F(inflammationRho);
-        F(inflammationCrit);
-        F(lactationDecayInflammationEta);
-        B(enableTissueAdaptation);
-        F(adaptationTheta);
-        F(adaptationOmega);
-        F(adaptationCapMaxRatio);
-        B(enableMilkQuality);
-        F(milkQualityInflammationWeight);
-        F(milkQualityProtectionFactor);
-        B(Cumpilation_EnableCumflation);
-        F(Cumpilation_GlobalCumflationModifier);
-        B(Cumpilation_EnableStuffing);
-        F(Cumpilation_GlobalStuffingModifier);
-        B(Cumpilation_EnableBukkake);
-        F(Cumpilation_GlobalBukkakeModifier);
-        B(Cumpilation.Settings.EnableBukkakeFaceOverlay);
-        B(Cumpilation.Settings.EnableBukkakeBodyOverlay);
-        F(Cumpilation.Settings.BukkakeOverlayOpacity);
-        B(Cumpilation_EnableFluidGatheringWhileCleaning);
-        F(Cumpilation_MaxGatheringCheckDistance);
-        B(Cumpilation_EnableProgressingConsumptionThoughts);
-        B(Cumpilation_EnableOscillationMechanics);
-        B(Cumpilation_EnableOscillationMechanicsForAnimals);
-        B(CumpilationLeak_EnableFilthGeneration);
-        F(CumpilationLeak_AutoDeflateMinSeverity);
-        F(CumpilationLeak_AutoDeflateMaxDistance);
-        F(CumpilationLeak_LeakMult);
-        F(CumpilationLeak_LeakRate);
-        F(CumpilationLeak_DeflateMult);
-        F(CumpilationLeak_DeflateRate);
-        return sb.ToString();
+        var hc = new HashCode();
+        hc.Add(lactatingEfficiencyMultiplierPerStack);
+        hc.Add(breastfeedTime);
+        hc.Add(milkingWorkTotalBase);
+        hc.Add(milkingCapacityFactor);
+        hc.Add(breastfeedCapacityFactor);
+        hc.Add(nutritionToEnergyFactor);
+        hc.Add(lactationExtraNutritionBasis);
+        hc.Add(reabsorbNutritionEnabled);
+        hc.Add(reabsorbNutritionEfficiency);
+        hc.Add(lactatingGainEnabled);
+        hc.Add(lactatingGainCapModPercent);
+        hc.Add(rjwBreastSizeEnabled);
+        hc.Add(rjwBreastStorageRatio);
+        hc.Add((int)breastFlowSizeMode);
+        hc.Add(defaultFlowMultiplierForHumanlike);
+        hc.Add(baselineMilkDurationDays);
+        hc.Add(birthInducedMilkDurationDays);
+        hc.Add(rjwLustFromNursingEnabled);
+        hc.Add(rjwSexNeedLactatingBonusEnabled);
+        hc.Add(rjwSexSatisfactionAfterNursingEnabled);
+        hc.Add(rjwLactationFertilityFactor);
+        hc.Add(rjwLactatingInSexDescriptionEnabled);
+        hc.Add(rjwSexAddsLactationBoost);
+        hc.Add(rjwSexLactationBoostDeltaS);
+        hc.Add(rjwSexBoostLetdown);
+        hc.Add(enableRjwBreastVisualSync);
+        hc.Add(enableBreastAsymmetry);
+        hc.Add(enableSexStretchMilkRelief);
+        hc.Add(enableCumMilkPhysiologyLoop);
+        hc.Add(enableLactationSocial);
+        hc.Add(allowEmergencyWetNursing);
+        hc.Add(enableMilkTheft);
+        hc.Add((int)apparelOverflowMode);
+        hc.Add(enableSlaveMilkingSuppression);
+        hc.Add(enablePartnerJealousy);
+        hc.Add(enableCelebrityMilkPremium);
+        hc.Add(enableWeatherLactationMods);
+        hc.Add(enableWarmMilkDrinkThought);
+        hc.Add(allowAnimalMastitis);
+        hc.Add(allowMastitis);
+        hc.Add(mastitisBaseMtbDays);
+        hc.Add(overFullnessRiskMultiplier);
+        hc.Add(hygieneRiskMultiplier);
+        hc.Add(allowToleranceAffectMilk);
+        hc.Add(toleranceFlowImpactExponent);
+        hc.Add(enableToleranceDynamic);
+        hc.Add(toleranceDynamicMu);
+        hc.Add(toleranceDynamicNu);
+        hc.Add(mastitisMtbDaysMultiplierHumanlike);
+        hc.Add(mastitisMtbDaysMultiplierAnimal);
+        hc.Add(aiPreferHighFullnessTargets);
+        hc.Add(enableFullPoolLetter);
+        hc.Add(enablePressureFactor);
+        hc.Add(pressureFactorPc);
+        hc.Add(pressureFactorB);
+        hc.Add(pressureFactorMin);
+        hc.Add(enableLetdownReflex);
+        hc.Add(enableBioTaijiResonance);
+        hc.Add(letdownReflexDecayLambda);
+        hc.Add(letdownReflexStimulusDeltaR);
+        hc.Add(letdownReflexMin);
+        hc.Add(letdownReflexBoostMultiplier);
+        hc.Add(enableInflammationModel);
+        hc.Add(inflammationAlpha);
+        hc.Add(inflammationBeta);
+        hc.Add(inflammationGamma);
+        hc.Add(inflammationRho);
+        hc.Add(inflammationCrit);
+        hc.Add(lactationDecayInflammationEta);
+        hc.Add(enableTissueAdaptation);
+        hc.Add(adaptationTheta);
+        hc.Add(adaptationOmega);
+        hc.Add(adaptationCapMaxRatio);
+        hc.Add(enableMilkQuality);
+        hc.Add(milkQualityInflammationWeight);
+        hc.Add(milkQualityProtectionFactor);
+        hc.Add(Cumpilation_EnableCumflation);
+        hc.Add(Cumpilation_GlobalCumflationModifier);
+        hc.Add(Cumpilation_EnableStuffing);
+        hc.Add(Cumpilation_GlobalStuffingModifier);
+        hc.Add(Cumpilation_EnableBukkake);
+        hc.Add(Cumpilation_GlobalBukkakeModifier);
+        hc.Add(Cumpilation.Settings.EnableBukkakeFaceOverlay);
+        hc.Add(Cumpilation.Settings.EnableBukkakeBodyOverlay);
+        hc.Add(Cumpilation.Settings.BukkakeOverlayOpacity);
+        hc.Add(Cumpilation_EnableFluidGatheringWhileCleaning);
+        hc.Add(Cumpilation_MaxGatheringCheckDistance);
+        hc.Add(Cumpilation_EnableProgressingConsumptionThoughts);
+        hc.Add(Cumpilation_EnableOscillationMechanics);
+        hc.Add(Cumpilation_EnableOscillationMechanicsForAnimals);
+        hc.Add(CumpilationLeak_EnableFilthGeneration);
+        hc.Add(CumpilationLeak_AutoDeflateMinSeverity);
+        hc.Add(CumpilationLeak_AutoDeflateMaxDistance);
+        hc.Add(CumpilationLeak_LeakMult);
+        hc.Add(CumpilationLeak_LeakRate);
+        hc.Add(CumpilationLeak_DeflateMult);
+        hc.Add(CumpilationLeak_DeflateRate);
+        return hc.ToHashCode();
     }
 }

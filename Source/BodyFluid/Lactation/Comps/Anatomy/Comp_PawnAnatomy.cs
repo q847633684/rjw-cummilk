@@ -57,22 +57,127 @@ public class Comp_PawnAnatomy : ThingComp
     public const string NodeUrethraMale = "BodyFluid_Node_UrethraMale";
     public const string NodeUrethraFemale = "BodyFluid_Node_UrethraFemale";
 
+    const float GlandCongestionAccumPerRare = 0.008f; // 约 5 天满 1.0（需持续锁贞操或强榨）
+    const float GlandCongestionDecayPerRare = 0.004f; // 解锁后自然缓释
+
     private List<AnatomyNodeInstance> nodes = new List<AnatomyNodeInstance>();
+    private float glandCongestionLevel;
 
     public Pawn Pawn => parent as Pawn;
     public IReadOnlyList<AnatomyNodeInstance> Nodes => nodes;
     public bool HasActiveNodes => nodes != null && nodes.Count > 0;
+    public float GlandCongestionLevel => glandCongestionLevel;
 
     public override void PostExposeData()
     {
         base.PostExposeData();
         Scribe_Collections.Look(ref nodes, "BodyFluid.AnatomyNodes", LookMode.Deep);
+        Scribe_Values.Look(ref glandCongestionLevel, "BodyFluid.GlandCongestionLevel", 0f);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             nodes ??= new List<AnatomyNodeInstance>();
             if (Pawn != null && !Pawn.Dead && Pawn.RaceProps?.Humanlike == true)
                 SyncFromRjwParts();
         }
+    }
+
+    public override void CompTickRare()
+    {
+        base.CompTickRare();
+        Pawn pawn = Pawn;
+        if (pawn == null || pawn.Dead || pawn.Destroyed || !pawn.Spawned) return;
+        if (pawn.RaceProps?.Humanlike != true || AdultSurgeryAge.TooYoung(pawn)) return;
+
+        bool strained = IsUnderChastityOrForcedPump(pawn);
+        if (strained)
+        {
+            glandCongestionLevel = UnityEngine.Mathf.Clamp01(glandCongestionLevel + GlandCongestionAccumPerRare);
+        }
+        else if (glandCongestionLevel > 0f)
+        {
+            glandCongestionLevel = UnityEngine.Mathf.Max(0f, glandCongestionLevel - GlandCongestionDecayPerRare);
+        }
+
+        SyncGlandCongestionHediff(pawn);
+    }
+
+    static bool IsUnderChastityOrForcedPump(Pawn pawn)
+    {
+        if (pawn?.apparel?.WornApparel == null) return false;
+        Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(pawn);
+        if (nano != null)
+        {
+            if (nano.BreastPumpMode == NanoPumpMode.Forced || nano.GenitalPumpMode == NanoPumpMode.Forced)
+                return true;
+            if ((nano.GenitalsLocked && !nano.OpenGenitals) || (nano.AnusLocked && !nano.OpenAnus))
+                return true;
+        }
+        var worn = pawn.apparel.WornApparel;
+        for (int i = 0; i < worn.Count; i++)
+        {
+            Apparel ap = worn[i];
+            if (ap == null) continue;
+            var bp = ap.TryGetComp<Comp_PortableBreastPump>();
+            if (bp != null && bp.AutoPump && bp.ForcedMode) return true;
+            var gp = ap.TryGetComp<Comp_PortableGenitalPumpBase>();
+            if (gp != null && gp.AutoPump && gp.ForcedMode) return true;
+            if (ap.def is bondage_gear_def bg && (bg.blocks_penis || bg.blocks_vagina))
+                return true;
+        }
+        return false;
+    }
+
+    void SyncGlandCongestionHediff(Pawn pawn)
+    {
+        if (pawn?.health?.hediffSet == null) return;
+        HediffDef def = DefDatabase<HediffDef>.GetNamedSilentFail("BodyFluid_GlandCongestion");
+        if (def == null) return;
+        Hediff existing = pawn.health.hediffSet.GetFirstHediffOfDef(def);
+        if (glandCongestionLevel >= 0.15f)
+        {
+            if (existing == null)
+            {
+                existing = pawn.health.AddHediff(def);
+            }
+            if (existing != null)
+                existing.Severity = UnityEngine.Mathf.Clamp(glandCongestionLevel, 0.15f, 1.0f);
+        }
+        else if (existing != null)
+        {
+            pawn.health.RemoveHediff(existing);
+        }
+    }
+
+    /// <summary>清除腺体轻度郁结，并在原有郁结或强制舒缓时赋予短时舒缓增益（伴侣温和互动/乳胶温泉浸泡/医生理疗通用）。</summary>
+    public bool RelieveGlandCongestion(bool grantReliefEvenIfMild = false)
+    {
+        Pawn pawn = Pawn;
+        if (pawn?.health?.hediffSet == null || pawn.Dead) return false;
+        HediffDef congDef = DefDatabase<HediffDef>.GetNamedSilentFail("BodyFluid_GlandCongestion");
+        Hediff cong = congDef != null ? pawn.health.hediffSet.GetFirstHediffOfDef(congDef) : null;
+        bool hadCongestion = glandCongestionLevel >= 0.15f || cong != null;
+
+        glandCongestionLevel = 0f;
+        if (cong != null)
+            pawn.health.RemoveHediff(cong);
+
+        if (hadCongestion || grantReliefEvenIfMild)
+        {
+            HediffDef reliefDef = DefDatabase<HediffDef>.GetNamedSilentFail("BodyFluid_GlandSoothingRelief");
+            if (reliefDef != null)
+            {
+                Hediff existing = pawn.health.hediffSet.GetFirstHediffOfDef(reliefDef);
+                if (existing == null)
+                    pawn.health.AddHediff(reliefDef);
+                else
+                    existing.TryGetComp<HediffComp_Disappears>()?.ResetElapsedTicks();
+            }
+            ThoughtDef reliefThought = DefDatabase<ThoughtDef>.GetNamedSilentFail("BodyFluid_GlandSoothingThought");
+            if (reliefThought != null)
+                pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(reliefThought);
+            return true;
+        }
+        return false;
     }
 
     static void ClearChamberIfPresent(Pawn pawn, BodyFluid.Fluids.FluidInfusionChamber chamber)

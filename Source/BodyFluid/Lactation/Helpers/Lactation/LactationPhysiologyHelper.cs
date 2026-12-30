@@ -218,11 +218,12 @@ public static class LactationPhysiologyHelper
             pawn.health.RemoveHediff(h);
     }
 
-    /// <summary>温暖舒适房间（26–40°C）缓慢缓解轻中度乳腺炎。</summary>
+    /// <summary>温暖舒适房间（26–40°C）缓慢缓解轻中度乳腺炎（按 250-tick 周期调用，约 0.60/日）。</summary>
     public static void TryWarmRoomMastitisRelief(Pawn pawn)
     {
         if (!BodyFluidSettings.enableWeatherLactationMods) return;
         if (pawn == null || !pawn.Spawned || BodyFluidDefOf.BodyFluid_Mastitis == null || pawn.health?.hediffSet == null) return;
+        if (!pawn.health.hediffSet.HasHediff(BodyFluidDefOf.BodyFluid_Mastitis)) return;
         float temp = pawn.AmbientTemperature;
         if (temp < 26f || temp > 40f) return;
 

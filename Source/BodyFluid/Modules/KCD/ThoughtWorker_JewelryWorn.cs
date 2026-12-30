@@ -78,3 +78,21 @@ namespace BodyFluid.KCD;
             return stage < stageCount ? stage : stageCount - 1;
         }
     }
+
+    /// <summary>
+    /// 4.7 伴侣亲手锻造/安装的穿孔饰品烙印温情心情（stackLimit=1；佩戴期间常驻生效）。
+    /// </summary>
+    public class ThoughtWorker_KcdPartnerImprint : ThoughtWorker
+    {
+        protected override ThoughtState CurrentStateInternal(Pawn p)
+        {
+            List<Hediff> hediffs = p?.health?.hediffSet?.hediffs;
+            if (hediffs == null) return ThoughtState.Inactive;
+            for (int i = 0; i < hediffs.Count; i++)
+            {
+                if (hediffs[i] is Hediff_Piercing piercing && piercing.HasActivePartnerImprint)
+                    return ThoughtState.ActiveDefault;
+            }
+            return ThoughtState.Inactive;
+        }
+    }

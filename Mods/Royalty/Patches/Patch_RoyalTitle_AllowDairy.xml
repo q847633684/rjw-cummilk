@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
-	<!-- 贵族饮食允许人奶芝士/酸奶（与原版 Milk 并列） -->
+	<!-- 贵族饮食允许人奶芝士/酸奶/VCE 陈年人奶奶酪（与原版 Milk 并列） -->
 	<Operation Class="PatchOperationAdd">
 		<xpath>Defs/RoyalTitleDef/foodRequirement/allowedDefs</xpath>
 		<value>
 			<li>BodyFluid_HumanMilkCheese</li>
 			<li>BodyFluid_HumanMilkYogurt</li>
 			<li>BodyFluid_HumanMilk</li>
+			<li>BodyFluid_AgedReserveMilk</li>
+			<li>BodyFluid_AgedReserveCheese</li>
+			<li MayRequire="vanillaexpanded.vcooke">VCE_HumanMilkCheese</li>
 		</value>
 	</Operation>
 </Patch>

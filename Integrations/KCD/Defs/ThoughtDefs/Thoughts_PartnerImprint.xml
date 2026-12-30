@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 4.7 伴侣亲手锻造/安装的穿孔饰品温情烙印心情（stackLimit=1） -->
+	<ThoughtDef>
+		<defName>BodyFluid_KcdPartnerImprintThought</defName>
+		<workerClass>BodyFluid.KCD.ThoughtWorker_KcdPartnerImprint</workerClass>
+		<validWhileDespawned>true</validWhileDespawned>
+		<stackLimit>1</stackLimit>
+		<nullifyingTraits>
+			<li>Ascetic</li>
+		</nullifyingTraits>
+		<stages>
+			<li>
+				<label>partner's piercing imprint</label>
+				<description>Wearing a piercing forged or fitted by my partner's own hands makes me feel warmly cherished.</description>
+				<baseMoodEffect>3</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+</Defs>

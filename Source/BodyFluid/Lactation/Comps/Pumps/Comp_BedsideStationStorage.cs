@@ -292,30 +292,66 @@ public class Comp_BedsideStationStorage : ThingComp, IThingHolder
             yield break;
         }
 
+        if (innerContainer.Count == 1)
+        {
+            Thing single = innerContainer[0];
+            if (single != null)
+            {
+                yield return MakeTakeOption(selPawn, single);
+                FloatMenuOption eatOpt = MakeEatOption(selPawn, single);
+                if (eatOpt != null)
+                    yield return eatOpt;
+            }
+            yield break;
+        }
+
+        var takeOptions = new List<FloatMenuOption>(innerContainer.Count);
+        var eatOptions = new List<FloatMenuOption>(innerContainer.Count);
         for (int i = 0; i < innerContainer.Count; i++)
         {
             Thing t = innerContainer[i];
-            Thing target = t;
-            yield return new FloatMenuOption("BodyFluid.BedsideStationTake".Translate(t.LabelCap), () =>
-            {
-                Job job = JobMaker.MakeJob(BodyFluidDefOf.BodyFluid_TakeFromBedsideStation, parent, target);
-                job.count = target.stackCount;
-                selPawn.jobs.TryTakeOrderedJob(job, JobTag.Misc);
-            });
-
-            if (t.def.IsIngestible && selPawn.needs?.food != null)
-            {
-                if (!selPawn.CanConsumeMilkProduct(t) || !FoodUtility.WillEat(selPawn, t, selPawn))
-                {
-                    yield return new FloatMenuOption("BodyFluid.BedsideStationEat".Translate(t.LabelCap) + ": " + "BodyFluid.BedsideStationNotAllowed".Translate(), null);
-                    continue;
-                }
-                yield return new FloatMenuOption("BodyFluid.BedsideStationEat".Translate(t.LabelCap), () =>
-                {
-                    Job job = JobMaker.MakeJob(BodyFluidDefOf.BodyFluid_EatFromBedsideStation, parent, target);
-                    selPawn.jobs.TryTakeOrderedJob(job, JobTag.Misc);
-                });
-            }
+            if (t == null) continue;
+            takeOptions.Add(MakeTakeOption(selPawn, t));
+            FloatMenuOption eatOpt = MakeEatOption(selPawn, t);
+            if (eatOpt != null)
+                eatOptions.Add(eatOpt);
         }
+
+        if (takeOptions.Count > 0)
+        {
+            yield return new FloatMenuOption(
+                "BodyFluid.BedsideStationTakeSubmenu".Translate(takeOptions.Count),
+                () => Find.WindowStack.Add(new FloatMenu(takeOptions)));
+        }
+
+        if (eatOptions.Count > 0)
+        {
+            yield return new FloatMenuOption(
+                "BodyFluid.BedsideStationEatSubmenu".Translate(eatOptions.Count),
+                () => Find.WindowStack.Add(new FloatMenu(eatOptions)));
+        }
+    }
+
+    FloatMenuOption MakeTakeOption(Pawn selPawn, Thing target)
+    {
+        return new FloatMenuOption("BodyFluid.BedsideStationTake".Translate(target.LabelCap), () =>
+        {
+            Job job = JobMaker.MakeJob(BodyFluidDefOf.BodyFluid_TakeFromBedsideStation, parent, target);
+            job.count = target.stackCount;
+            selPawn.jobs.TryTakeOrderedJob(job, JobTag.Misc);
+        });
+    }
+
+    FloatMenuOption MakeEatOption(Pawn selPawn, Thing target)
+    {
+        if (!target.def.IsIngestible || selPawn.needs?.food == null)
+            return null;
+        if (!selPawn.CanConsumeMilkProduct(target) || !FoodUtility.WillEat(selPawn, target, selPawn))
+            return new FloatMenuOption("BodyFluid.BedsideStationEat".Translate(target.LabelCap) + ": " + "BodyFluid.BedsideStationNotAllowed".Translate(), null);
+        return new FloatMenuOption("BodyFluid.BedsideStationEat".Translate(target.LabelCap), () =>
+        {
+            Job job = JobMaker.MakeJob(BodyFluidDefOf.BodyFluid_EatFromBedsideStation, parent, target);
+            selPawn.jobs.TryTakeOrderedJob(job, JobTag.Misc);
+        });
     }
 }

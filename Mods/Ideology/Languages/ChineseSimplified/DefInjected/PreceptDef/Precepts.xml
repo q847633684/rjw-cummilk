@@ -32,4 +32,6 @@
   <BodyFluid_MilkProvision_Neutral.description>给他人提供人奶不带来特别的尊重或鄙视。</BodyFluid_MilkProvision_Neutral.description>
   <BodyFluid_MilkProvision_Despised.label>供给人奶者受鄙视</BodyFluid_MilkProvision_Despised.label>
   <BodyFluid_MilkProvision_Despised.description>给他人提供人奶或人奶制品的人令人鄙视。信徒会对给自己供奶或哺乳自己的人更反感。</BodyFluid_MilkProvision_Despised.description>
+  <BodyFluid_BioTaiji_HarmonizationRite.label>体液调和仪</BodyFluid_BioTaiji_HarmonizationRite.label>
+  <BodyFluid_BioTaiji_HarmonizationRite.description>信徒集会举行调和仪式，校准生物太极的阴阳平衡并引导缔契伴侣推进闭关跃迁。</BodyFluid_BioTaiji_HarmonizationRite.description>
 </LanguageData>

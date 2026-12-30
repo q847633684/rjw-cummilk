@@ -32,6 +32,44 @@ namespace BodyFluid.KCD;
     {
         readonly List<Hediff_Piercing> holeScratch = new();
 
+        /// <summary>4.7 轻量记录亲手锻造该穿孔饰品的工匠，用于佩戴时的伴侣烙印温情回忆。</summary>
+        public Pawn crafter;
+
+        public override void Notify_RecipeProduced(Pawn pawn)
+        {
+            base.Notify_RecipeProduced(pawn);
+            if (pawn != null)
+                crafter = pawn;
+        }
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_References.Look(ref crafter, "BodyFluid.KCD.Crafter");
+        }
+
+        public override void PostSplitOff(Thing piece)
+        {
+            base.PostSplitOff(piece);
+            if (crafter != null && piece?.TryGetComp<CompJewelryInstall>() is CompJewelryInstall other)
+                other.crafter = crafter;
+        }
+
+        public override bool AllowStackWith(Thing other)
+        {
+            if (!base.AllowStackWith(other)) return false;
+            CompJewelryInstall otherComp = other?.TryGetComp<CompJewelryInstall>();
+            return otherComp == null || otherComp.crafter == crafter;
+        }
+
+        public override string CompInspectStringExtra()
+        {
+            string baseStr = base.CompInspectStringExtra();
+            if (crafter == null) return baseStr;
+            string line = "BodyFluid.KCD.CraftedByInspect".Translate(crafter.LabelShort);
+            return baseStr.NullOrEmpty() ? line : baseStr + "\n" + line;
+        }
+
         public override IEnumerable<Gizmo> CompGetGizmosExtra()
         {
             if (parent.Map == null)

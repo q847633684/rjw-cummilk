@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_FillMilkAgingCask.reportString>正在向 TargetA 装入 TargetB。</BodyFluid_FillMilkAgingCask.reportString>
+	<BodyFluid_TakeAgedMilkFromCask.reportString>正在从 TargetA 取出臻选熟成乳品。</BodyFluid_TakeAgedMilkFromCask.reportString>
+</LanguageData>

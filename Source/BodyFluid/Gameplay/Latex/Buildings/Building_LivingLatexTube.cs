@@ -46,6 +46,8 @@ public class Building_LivingLatexTube : Building_LatexOccupantPod, IProducerFlui
     const float BukkakeMinSoakDays = FullCycleDays * 0.10f;
     const float MaintenanceTricklePerPulse = 0.001f;
     const float StasisTricklePerPulse = 0.0005f;
+    const float HumanMilkFreshHealEssencePerHp = 0.25f;
+    const float HumanMilkScarHealEssencePerHp = 1.50f;
     const int RejectionCooldownTicks = 1200;
 
     DefModExtension_LivingLatexTube TubeExt => def.GetModExtension<DefModExtension_LivingLatexTube>();
@@ -334,17 +336,23 @@ public class Building_LivingLatexTube : Building_LatexOccupantPod, IProducerFlui
         OnRegrowthTick?.Invoke(occ, activeProducer, activeLineage, DaysPerPulse, TryConsumeFluid);
         bool absorbedAny = storedAmount < beforeAssimFluid - 0.00001f;
 
+        var assimCtrl = LatexAssimilationSystem.GetController(occ);
+        bool stoppedAtCap = assimCtrl != null
+            && assimCtrl.stopAtCurrentLayer
+            && assimCtrl.stopLayerCap > 0
+            && assimCtrl.cachedActiveLayer > assimCtrl.stopLayerCap;
+
         if (!anyRepaired && !absorbedAny && storedAmount > 0f)
         {
             if (tubeMode == TubeMode.Stasis)
                 storedAmount = Mathf.Max(0f, storedAmount - StasisTricklePerPulse);
-            else if (storedAmount < 0.03f && !(IsFullyAssimilated?.Invoke(occ) ?? true))
+            else if (storedAmount < 0.03f && !(IsFullyAssimilated?.Invoke(occ) ?? true) && !stoppedAtCap)
                 storedAmount = 0f;
             else if (!allMatchingSuitsFull)
                 storedAmount = Mathf.Max(0f, storedAmount - MaintenanceTricklePerPulse);
         }
 
-        if (activeLineage == LivingLatexLineage.HumanMilk)
+        if (activeLineage == LivingLatexLineage.HumanMilk && storedAmount > 0.0001f)
         {
             ApplyHumanMilkHealing(occ);
         }
@@ -354,7 +362,9 @@ public class Building_LivingLatexTube : Building_LatexOccupantPod, IProducerFlui
 
         if (tubeMode == TubeMode.Maintenance)
         {
-            bool assimilationDone = OnAssimilationTick == null || (IsFullyAssimilated?.Invoke(occ) ?? true);
+            bool assimilationDone = OnAssimilationTick == null
+                || (IsFullyAssimilated?.Invoke(occ) ?? true)
+                || stoppedAtCap;
             bool regrowthDone = HasPendingRegrowth == null || !HasPendingRegrowth(occ, storedAmount);
             bool noFluid = storedAmount <= 0.01f;
             if ((allMatchingSuitsFull && assimilationDone && regrowthDone) || noFluid)
@@ -458,6 +468,7 @@ public class Building_LivingLatexTube : Building_LatexOccupantPod, IProducerFlui
 
     void ApplyHumanMilkHealing(Pawn occ)
     {
+        if (storedAmount <= 0.0001f) return;
         List<Hediff> hediffs = occ?.health?.hediffSet?.hediffs;
         if (hediffs == null) return;
         bool assimilated = IsFullyAssimilated?.Invoke(occ) ?? false;
@@ -480,9 +491,21 @@ public class Building_LivingLatexTube : Building_LatexOccupantPod, IProducerFlui
         }
 
         if (bestFresh != null)
-            bestFresh.Heal(healAmt);
+        {
+            float targetHeal = Mathf.Min(healAmt, bestFresh.Severity);
+            float maxAffordableHeal = storedAmount / HumanMilkFreshHealEssencePerHp;
+            float actualHeal = Mathf.Min(targetHeal, maxAffordableHeal);
+            if (actualHeal > 0.00001f && TryConsumeFluid(actualHeal * HumanMilkFreshHealEssencePerHp))
+                bestFresh.Heal(actualHeal);
+        }
         else if (bestScar != null)
-            bestScar.Heal(HumanMilkScarHealPerPulse);
+        {
+            float targetHeal = Mathf.Min(HumanMilkScarHealPerPulse, bestScar.Severity);
+            float maxAffordableHeal = storedAmount / HumanMilkScarHealEssencePerHp;
+            float actualHeal = Mathf.Min(targetHeal, maxAffordableHeal);
+            if (actualHeal > 0.00001f && TryConsumeFluid(actualHeal * HumanMilkScarHealEssencePerHp))
+                bestScar.Heal(actualHeal);
+        }
     }
 
     void ApplyStasisHediff(Pawn pawn)

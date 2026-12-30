@@ -215,8 +215,6 @@ public class Comp_LivingLatexSuit : ThingComp
         TryAutoMaintainInTube(wearer);
     }
 
-    int coopWarmTickCount;
-
     void TryCooperativeWarmingAndSeed(Pawn wearer)
     {
         LatexResonanceStatus res = LatexDualResonanceHelper.GetResonanceStatus(wearer);
@@ -224,12 +222,6 @@ public class Comp_LivingLatexSuit : ThingComp
 
         if (res.SameBed && LatexAssimilationSystem.GetController(wearer) == null)
             LatexAssimilationSystem.GetOrCreateController(wearer, res.Partner, lineage);
-
-        if (wearer.Drafted || res.Partner.Drafted) return;
-        coopWarmTickCount++;
-        if (coopWarmTickCount % 2 != 0) return;
-        if (parent?.def?.useHitPoints == true && parent.HitPoints < parent.MaxHitPoints)
-            parent.HitPoints = Math.Min(parent.MaxHitPoints, parent.HitPoints + 1);
     }
 
     void TryAutoMaintainInTube(Pawn wearer)
@@ -269,6 +261,11 @@ public class Comp_LivingLatexSuit : ThingComp
         float decayMult = LatexAssimilationSystem.GetSuitDecayMultiplier(wearer, parent);
         if (decayMult <= 0f)
             return;
+
+        // 1:1:1 经济守恒：互暖改为降衰减倍率（取消免费 +1 HP 永动）
+        LatexResonanceStatus res = LatexDualResonanceHelper.GetResonanceStatus(wearer);
+        if (res.IsMutual && res.InRange && res.Partner != null && !wearer.Drafted && !res.Partner.Drafted)
+            decayMult *= res.SameBed ? 0.35f : 0.60f;
 
         decayRemainder += parent.MaxHitPoints * (SuitProps.dailyDecayRatio / RareTicksPerDay) * decayMult;
         int loss = Mathf.FloorToInt(decayRemainder);

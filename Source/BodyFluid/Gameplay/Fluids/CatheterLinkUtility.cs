@@ -167,18 +167,17 @@ public static class CatheterLinkUtility
         float hours = rareTicks / 2500f;
         bool sameBed = BothOnLatexBed(pawn, partner);
         BodyFluid.Data.AnatomyRoutingMath.ResolveHourlyRates(true, sameBed, out float transferMlPerH, out _);
-        float capMl = FluidInfusionUtility.GetChamberCapacityMl(pawn, FluidInfusionChamber.Bladder);
-        float rate = capMl > 0.01f ? (transferMlPerH * hours) / capMl : 0f;
+        float transferMl = transferMlPerH * hours;
 
         // 13.7：移除旧纯时间互绑/导管白嫖同化，一切同化推进改走物理液体吸收 1:1:1
         int flowMode = GetFlowModeFor(pawn, partner);
         if (flowMode == 1)
         {
-            ExchangeBladders(pawn, partner, rate * 1.5f);
+            ExchangeBladders(pawn, partner, transferMl * 1.5f);
         }
         else if (flowMode == 2)
         {
-            ExchangeBladders(partner, pawn, rate * 1.5f);
+            ExchangeBladders(partner, pawn, transferMl * 1.5f);
         }
         else
         {
@@ -189,8 +188,8 @@ public static class CatheterLinkUtility
             {
                 bias = BodyFluid.Data.DualCultivationMath.ComputeAutoHarmonizeBias(rp.yinYang, rpt.yinYang);
             }
-            ExchangeBladders(pawn, partner, bias > 0 ? rate * 1.25f : rate);
-            ExchangeBladders(partner, pawn, bias < 0 ? rate * 1.25f : rate);
+            ExchangeBladders(pawn, partner, bias > 0 ? transferMl * 1.25f : transferMl);
+            ExchangeBladders(partner, pawn, bias < 0 ? transferMl * 1.25f : transferMl);
         }
 
         // 日常粘性：清醒靠近（≤4 格）且任一方在进食/娱乐时给予轻微伴随愉悦
@@ -329,46 +328,50 @@ public static class CatheterLinkUtility
         LinkTicksAccum[id] = cur + ticks;
     }
 
-    static void ExchangeBladders(Pawn from, Pawn to, float amount)
+    static void ExchangeBladders(Pawn from, Pawn to, float amountMl)
     {
-        if (amount <= 0f) return;
+        if (amountMl <= 0.01f) return;
         if (CatheterUtility.IsBuiltInHiddenByOpenUrethra(from) || CatheterUtility.IsBuiltInHiddenByOpenUrethra(to)) return;
         if (!CatheterUtility.TryGetActiveCatheter(from, out bool v1, out _, out _, out var h1) || !v1 || h1 == BagHangPosition.HighInfuse) return;
         if (!CatheterUtility.TryGetActiveCatheter(to, out bool v2, out _, out Thing toBag, out var h2) || !v2 || h2 == BagHangPosition.HighInfuse) return;
+
+        float fromCapMl = Mathf.Max(1f, FluidInfusionUtility.GetChamberCapacityMl(from, FluidInfusionChamber.Bladder));
+        float toCapMl = Mathf.Max(1f, FluidInfusionUtility.GetChamberCapacityMl(to, FluidInfusionChamber.Bladder));
 
         var src = FluidInfusionUtility.TryGet(from, FluidInfusionChamber.Bladder);
         if (src == null || src.TotalAmount <= 0f)
         {
             if (!DubsBadHygieneCompat.HasDrainableUrine(from)) return;
-            // 原生尿：只推自己的；对方满则改存袋/床边，不漏地、不停泵
-            float urine = amount * 0.5f;
+            // 原生尿：按绝对 mL 守恒推送，对方满则改存袋/床边，不漏地、不停泵
+            float urineMl = amountMl * 0.5f;
             var dst = FluidInfusionUtility.TryGet(to, FluidInfusionChamber.Bladder);
-            float room = dst == null ? 1f : Mathf.Max(0f, 1f - dst.TotalAmount);
-            float send = Mathf.Min(urine, room);
-            if (send > 0.0001f)
+            float roomMl = (dst == null ? 1f : Mathf.Max(0f, 1f - dst.TotalAmount)) * toCapMl;
+            float sendMl = Mathf.Min(urineMl, roomMl);
+            if (sendMl > 0.01f)
             {
-                float added = FluidInfusionUtility.AddFluid(to, FluidInfusionChamber.Bladder, InfusedFluidKind.Urine, send, from);
-                if (added > 0f)
+                float addedFrac = FluidInfusionUtility.AddFluid(to, FluidInfusionChamber.Bladder, InfusedFluidKind.Urine, sendMl / toCapMl, from);
+                float addedMl = addedFrac * toCapMl;
+                if (addedMl > 0f)
                 {
-                    DubsBadHygieneCompat.TryRelieveBladder(from, added);
-                    DubsBadHygieneCompat.TryAddBladderPressure(to, added * 0.5f);
+                    DubsBadHygieneCompat.TryRelieveBladder(from, addedMl / Comp_SterileBag.CapacityMl);
+                    DubsBadHygieneCompat.TryAddBladderPressure(to, (addedMl / Comp_SterileBag.CapacityMl) * 0.5f);
                 }
-                urine -= added;
+                urineMl -= addedMl;
             }
-            if (urine > 0.0001f)
-                TryStoreOverflow(from, to, InfusedFluidKind.Urine, urine, from, toBag);
+            if (urineMl > 0.01f)
+                TryStoreOverflowMl(from, to, InfusedFluidKind.Urine, urineMl, from, toBag);
             return;
         }
 
         // 自己的液体推完后，不再推回来自对方的液体，避免来回倒
-        DrainPreferOwn(src, from, to, amount, preferOwn: true, toBag);
+        DrainPreferOwn(src, from, to, amountMl, fromCapMl, toCapMl, preferOwn: true, toBag);
     }
 
-        static float DrainPreferOwn(HediffComp_FluidInfusion src, Pawn from, Pawn to, float want, bool preferOwn, Thing toBag = null)
+    static float DrainPreferOwn(HediffComp_FluidInfusion src, Pawn from, Pawn to, float wantMl, float fromCapMl, float toCapMl, bool preferOwn, Thing toBag = null)
     {
         FluidProducerUtility.PurgeProducerless(src);
-        float moved = 0f;
-        for (int guard = 0; guard < 8 && moved < want - 0.0001f; guard++)
+        float movedMl = 0f;
+        for (int guard = 0; guard < 8 && movedMl < wantMl - 0.01f; guard++)
         {
             int idx = -1;
             for (int i = 0; i < src.entries.Count; i++)
@@ -382,30 +385,34 @@ public static class CatheterLinkUtility
             }
             if (idx < 0) break;
             var pick = src.entries[idx];
-            float take = Mathf.Min(pick.amount, want - moved);
+            float pickAvailMl = pick.amount * fromCapMl;
+            float takeMl = Mathf.Min(pickAvailMl, wantMl - movedMl);
             var dst = FluidInfusionUtility.TryGet(to, FluidInfusionChamber.Bladder);
-            float room = dst == null ? 1f : Mathf.Max(0f, 1f - dst.TotalAmount);
-            float send = Mathf.Min(take, room);
-            float overflow = take - send;
-            pick.amount -= take;
-            float added = 0f;
-            if (send > 0.0001f)
-                added = FluidInfusionUtility.AddFluid(to, FluidInfusionChamber.Bladder, pick.kind, send, pick.sourceProducer);
-            float unsent = send - added + overflow;
-            if (unsent > 0.0001f)
+            float roomMl = (dst == null ? 1f : Mathf.Max(0f, 1f - dst.TotalAmount)) * toCapMl;
+            float sendMl = Mathf.Min(takeMl, roomMl);
+            float overflowMl = takeMl - sendMl;
+            pick.amount -= takeMl / fromCapMl;
+            float addedMl = 0f;
+            if (sendMl > 0.01f)
             {
-                float stored = TryStoreOverflow(from, to, pick.kind, unsent, pick.sourceProducer, toBag);
-                unsent -= stored;
-                if (unsent > 0.0001f)
-                    pick.amount += unsent; // 暂停送入：退回，不停泵、不漏地
+                float addedFrac = FluidInfusionUtility.AddFluid(to, FluidInfusionChamber.Bladder, pick.kind, sendMl / toCapMl, pick.sourceProducer);
+                addedMl = addedFrac * toCapMl;
             }
-            moved += take - Mathf.Max(0f, unsent);
+            float unsentMl = sendMl - addedMl + overflowMl;
+            if (unsentMl > 0.01f)
+            {
+                float storedMl = TryStoreOverflowMl(from, to, pick.kind, unsentMl, pick.sourceProducer, toBag);
+                unsentMl -= storedMl;
+                if (unsentMl > 0.01f)
+                    pick.amount += unsentMl / fromCapMl; // 暂停送入：按绝对 mL 退回，不停泵、不漏地
+            }
+            movedMl += takeMl - Mathf.Max(0f, unsentMl);
             if (pick.amount <= 0.0001f) src.entries.RemoveAt(idx);
             src.SyncSeverityFromEntries();
-            if (unsent > 0.0001f)
+            if (unsentMl > 0.01f)
                 break; // 对方满且无处可存：暂停本侧送入
         }
-        return moved;
+        return movedMl;
     }
 
     /// <summary>互绑伴侣例外：对连中，或高挂了互绑伴侣的无菌袋时，该来源视作伴侣兼容。</summary>
@@ -429,16 +436,24 @@ public static class CatheterLinkUtility
         return bag != null && !bag.IsEmpty && bag.SourceProducer == mutual;
     }
 
-    static float TryStoreOverflow(Pawn from, Pawn to, InfusedFluidKind kind, float amount, Pawn source, Thing toBag)
+    static float TryStoreOverflowMl(Pawn from, Pawn to, InfusedFluidKind kind, float amountMl, Pawn source, Thing toBag)
     {
-        if (amount <= 0.0001f) return 0f;
-        float stored = 0f;
+        if (amountMl <= 0.01f) return 0f;
+        float storedMl = 0f;
         Comp_SterileBag bag = toBag?.TryGetComp<Comp_SterileBag>();
         if (bag != null)
-            stored += Mathf.Max(0f, bag.Add(kind, amount, source));
-        if (stored < amount - 0.0001f)
-            stored += TryStoreOverflowExternal(from, to, kind, amount - stored, source, toBag);
-        return stored;
+        {
+            float bagCapMl = bag.TotalCapacityMl;
+            float storedBag = Mathf.Max(0f, bag.Add(kind, amountMl / bagCapMl, source));
+            storedMl += storedBag * bagCapMl;
+        }
+        if (storedMl < amountMl - 0.01f)
+        {
+            float remBagUnits = (amountMl - storedMl) / Comp_SterileBag.CapacityMl;
+            float storedExtUnits = TryStoreOverflowExternal(from, to, kind, remBagUnits, source, toBag);
+            storedMl += storedExtUnits * Comp_SterileBag.CapacityMl;
+        }
+        return storedMl;
     }
 
     /// <summary>
@@ -517,10 +532,12 @@ public static class CatheterLinkUtility
             TryAddThirstSafe(pawn, abs * 0.25f);
             if (e.kind == InfusedFluidKind.LivingLatex)
                 FluidInfusionUtility.RefreshLatexInfusionBuffs(pawn, e.sourceProducer);
-            // 1:1:1 同化推进（严格按真实 ThingDef 营养）+ 10 mL 精液/潮吹液活性催化剂
+            // 1:1:1 同化推进（严格按真实 ThingDef 营养，并校验产主匹配）+ 10 mL 精液/潮吹液活性催化剂
             float hpGain = FluidInfusionUtility.ComputeFluidAssimilationHp(e.kind, absorbedMl, e.sourceProducer);
             if (hpGain > 0f)
-                LatexAssimilationSystem.AddAssimilationHp(pawn, hpGain, BodyFluid.Fluids.RjwBodyPartLookup.Bladder?.defName);
+                LatexAssimilationSystem.AddAssimilationHp(pawn, hpGain, BodyFluid.Fluids.RjwBodyPartLookup.Bladder?.defName, e.sourceProducer);
+            if (e.kind == InfusedFluidKind.LivingLatex && nutri > 0f && BothHangingPartnerLatexBags(pawn))
+                GameComponent_LatexResonancePool.Current?.DepositFluidNutrition(pawn, nutri * 0.5f);
             FluidInfusionUtility.RecordFluidCatalystAbsorption(pawn, e.kind, absorbedMl);
             BodyFluid.Bond.BioTaijiResonanceSystem.NotifyFluidAbsorbed(pawn, e.kind, absorbedMl, e.sourceProducer);
             TryQualityFluidBuff(pawn, e.kind, e.sourceProducer);
@@ -587,18 +604,11 @@ public static class CatheterLinkUtility
 
     public static void TickMutualLatexBagResonance(Pawn pawn, int rareTicks)
     {
+        // 1:1:1 经济守恒：共鸣池仅在袋内活性乳胶被物理吸收/消耗时沉积（见 TickPartnerAbsorption / ApplyAbsorptionEffects），
+        // 不再仅凭空挂袋凭空时间生精华。
         if (pawn == null) return;
         int nowTick = Find.TickManager?.TicksGame ?? 0;
-        if (LastResonanceTick.TryGetValue(pawn.thingIDNumber, out int last) && last == nowTick) return;
         LastResonanceTick[pawn.thingIDNumber] = nowTick;
-        if (!LatexDualResonanceHelper.TryGetMutualPartner(pawn, out Pawn partner, out _, out _)) return;
-        if (pawn.Map == null || partner.Map != pawn.Map) return;
-        if (!FluidInfusionUtility.IsFullyAssimilated(pawn) || !FluidInfusionUtility.IsFullyAssimilated(partner)) return;
-        if (!HangingPartnerLatexBag(pawn, partner) || !HangingPartnerLatexBag(partner, pawn)) return;
-
-        // 13.4：互挂乳胶袋仅沉积共振/同化加速池，不再绕过物理路线重复支取饱食度
-        float scale = Mathf.Max(1f, rareTicks / 250f);
-        GameComponent_LatexResonancePool.Current?.DepositFluidNutrition(pawn, 0.004f * scale * 2f);
     }
 
     public static bool BothHangingPartnerLatexBags(Pawn pawn)

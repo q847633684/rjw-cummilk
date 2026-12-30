@@ -269,6 +269,27 @@ public static class NiceHealthTabCompat
             __result = mapped;
     }
 
+    static LoadedLanguage _cachedBtnLang;
+    static string _cachedCtrlLbl;
+    static float _cachedCtrlW;
+    static string _cachedXRayLbl;
+    static float _cachedXRayW;
+    static string _cachedWlLbl;
+    static float _cachedWlW;
+
+    static void EnsureHealthCardButtonCache()
+    {
+        LoadedLanguage lang = LanguageDatabase.activeLanguage;
+        if (_cachedBtnLang == lang && _cachedCtrlLbl != null) return;
+        _cachedBtnLang = lang;
+        _cachedCtrlLbl = "BodyFluid.NhtOpenQuickCtrlBtn".Translate();
+        _cachedCtrlW = Mathf.Max(54f, Text.CalcSize(_cachedCtrlLbl).x + 10f);
+        _cachedXRayLbl = "BodyFluid.NhtOpenXRayBtn".Translate();
+        _cachedXRayW = Mathf.Max(54f, Text.CalcSize(_cachedXRayLbl).x + 10f);
+        _cachedWlLbl = "BodyFluid.NhtOpenWhitelistBtn".Translate();
+        _cachedWlW = Mathf.Max(54f, Text.CalcSize(_cachedWlLbl).x + 10f);
+    }
+
     public static void DrawHealthCard_Postfix(Rect rect, Pawn pawn)
     {
         // 仅当 Nice Health Tab 与独立模组 TianTian.AnatomyXRay 同时加载时让位给纸娃娃；单装 NHT 时保留健康卡快捷按钮
@@ -279,34 +300,27 @@ public static class NiceHealthTabCompat
         try
         {
             Text.Font = GameFont.Tiny;
+            EnsureHealthCardButtonCache();
             const float btnH = 20f;
             const float gap = 4f;
             float y = rect.yMax - btnH - 6f;
             float curX = rect.xMax - 6f;
 
-            string ctrlLbl = "BodyFluid.NhtOpenQuickCtrlBtn".Translate();
-            float ctrlW = Mathf.Max(54f, Text.CalcSize(ctrlLbl).x + 10f);
-            curX -= ctrlW;
-            if (Widgets.ButtonText(new Rect(curX, y, ctrlW, btnH), ctrlLbl))
+            curX -= _cachedCtrlW;
+            if (Widgets.ButtonText(new Rect(curX, y, _cachedCtrlW, btnH), _cachedCtrlLbl))
                 NiceHealthTabQuickMenu.OpenOverview(pawn);
 
             if (AnatomyXRayCompat.IsActive)
             {
-                curX -= gap;
-                string xrayLbl = "BodyFluid.NhtOpenXRayBtn".Translate();
-                float xrayW = Mathf.Max(54f, Text.CalcSize(xrayLbl).x + 10f);
-                curX -= xrayW;
-                if (Widgets.ButtonText(new Rect(curX, y, xrayW, btnH), xrayLbl))
+                curX -= gap + _cachedXRayW;
+                if (Widgets.ButtonText(new Rect(curX, y, _cachedXRayW, btnH), _cachedXRayLbl))
                 {
                     AnatomyXRayCompat.TryOpenWindow(pawn, pawn.IsLactating() ? "Mammary" : "Pelvic");
                 }
             }
 
-            curX -= gap;
-            string wlLbl = "BodyFluid.NhtOpenWhitelistBtn".Translate();
-            float wlW = Mathf.Max(54f, Text.CalcSize(wlLbl).x + 10f);
-            curX -= wlW;
-            if (Widgets.ButtonText(new Rect(curX, y, wlW, btnH), wlLbl))
+            curX -= gap + _cachedWlW;
+            if (Widgets.ButtonText(new Rect(curX, y, _cachedWlW, btnH), _cachedWlLbl))
             {
                 FluidAccessPartFocus focus = pawn.IsLactating()
                     ? FluidAccessPartFocus.Breasts

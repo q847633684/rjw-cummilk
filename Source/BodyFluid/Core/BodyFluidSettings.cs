@@ -242,10 +242,38 @@ internal partial class BodyFluidSettings : ModSettings
     public static bool fertilityUsesStageFactor = false;
     // 3.3 动物差异化：种族 defName 对应药物进水倍率（未列出的种族为 1）。与参数联动表一致。
     public static Dictionary<string, float> raceDrugDeltaSMultiplierByDefName = new();
+    // Menstruation Fluids 运行期会把以下 4 项 Cumpilation 开关覆写为 false；独立保存玩家真实偏好以防被污染落盘。
+    static bool savedCumpilationEnableCumflation = true;
+    static bool savedCumpilationEnableStuffing = true;
+    static bool savedCumpilationLeakEnableFilthGeneration = true;
+    static bool savedCumpilationLeakEnablePrivacy = true;
+
     // Cumpilation：真实存储是 Cumpilation.Settings / Leaking.Settings 的字段（外部模组按字段写入）。
-    public static bool Cumpilation_EnableCumflation { get => Cumpilation.Settings.EnableCumflation; set => Cumpilation.Settings.EnableCumflation = value; }
+    public static bool Cumpilation_EnableCumflation
+    {
+        get => BodyFluid.Compat.MenstruationCompat.IsFluidsOverridingCumpilation
+            ? savedCumpilationEnableCumflation
+            : Cumpilation.Settings.EnableCumflation;
+        set
+        {
+            savedCumpilationEnableCumflation = value;
+            if (!BodyFluid.Compat.MenstruationCompat.IsFluidsOverridingCumpilation)
+                Cumpilation.Settings.EnableCumflation = value;
+        }
+    }
     public static float Cumpilation_GlobalCumflationModifier { get => Cumpilation.Settings.GlobalCumflationModifier; set => Cumpilation.Settings.GlobalCumflationModifier = value; }
-    public static bool Cumpilation_EnableStuffing { get => Cumpilation.Settings.EnableStuffing; set => Cumpilation.Settings.EnableStuffing = value; }
+    public static bool Cumpilation_EnableStuffing
+    {
+        get => BodyFluid.Compat.MenstruationCompat.IsFluidsOverridingCumpilation
+            ? savedCumpilationEnableStuffing
+            : Cumpilation.Settings.EnableStuffing;
+        set
+        {
+            savedCumpilationEnableStuffing = value;
+            if (!BodyFluid.Compat.MenstruationCompat.IsFluidsOverridingCumpilation)
+                Cumpilation.Settings.EnableStuffing = value;
+        }
+    }
     public static float Cumpilation_GlobalStuffingModifier { get => Cumpilation.Settings.GlobalStuffingModifier; set => Cumpilation.Settings.GlobalStuffingModifier = value; }
     public static bool Cumpilation_EnableBukkake { get => Cumpilation.Settings.EnableBukkake; set => Cumpilation.Settings.EnableBukkake = value; }
     public static float Cumpilation_GlobalBukkakeModifier { get => Cumpilation.Settings.GlobaleBukkakeModifier; set => Cumpilation.Settings.GlobaleBukkakeModifier = value; }
@@ -255,8 +283,30 @@ internal partial class BodyFluidSettings : ModSettings
     public static bool Cumpilation_EnableOscillationMechanics { get => Cumpilation.Settings.EnableOscillationMechanics; set => Cumpilation.Settings.EnableOscillationMechanics = value; }
     public static bool Cumpilation_EnableOscillationMechanicsForAnimals { get => Cumpilation.Settings.EnableOscillationMechanicsForAnimals; set => Cumpilation.Settings.EnableOscillationMechanicsForAnimals = value; }
     public static bool Cumpilation_EnableDebugLogging { get => Cumpilation.Settings.EnableCumpilationDebugLogging; set => Cumpilation.Settings.EnableCumpilationDebugLogging = value; }
-    public static bool CumpilationLeak_EnableFilthGeneration { get => Cumpilation.Leaking.Settings.EnableFilthGeneration; set => Cumpilation.Leaking.Settings.EnableFilthGeneration = value; }
-    public static bool CumpilationLeak_EnablePrivacy { get => Cumpilation.Leaking.Settings.EnablePrivacy; set => Cumpilation.Leaking.Settings.EnablePrivacy = value; }
+    public static bool CumpilationLeak_EnableFilthGeneration
+    {
+        get => BodyFluid.Compat.MenstruationCompat.IsFluidsOverridingCumpilation
+            ? savedCumpilationLeakEnableFilthGeneration
+            : Cumpilation.Leaking.Settings.EnableFilthGeneration;
+        set
+        {
+            savedCumpilationLeakEnableFilthGeneration = value;
+            if (!BodyFluid.Compat.MenstruationCompat.IsFluidsOverridingCumpilation)
+                Cumpilation.Leaking.Settings.EnableFilthGeneration = value;
+        }
+    }
+    public static bool CumpilationLeak_EnablePrivacy
+    {
+        get => BodyFluid.Compat.MenstruationCompat.IsFluidsOverridingCumpilation
+            ? savedCumpilationLeakEnablePrivacy
+            : Cumpilation.Leaking.Settings.EnablePrivacy;
+        set
+        {
+            savedCumpilationLeakEnablePrivacy = value;
+            if (!BodyFluid.Compat.MenstruationCompat.IsFluidsOverridingCumpilation)
+                Cumpilation.Leaking.Settings.EnablePrivacy = value;
+        }
+    }
     public static float CumpilationLeak_AutoDeflateMinSeverity { get => Cumpilation.Leaking.Settings.AutoDeflateMinSeverity; set => Cumpilation.Leaking.Settings.AutoDeflateMinSeverity = value; }
     public static float CumpilationLeak_AutoDeflateMaxDistance { get => Cumpilation.Leaking.Settings.AutoDeflateMaxDistance; set => Cumpilation.Leaking.Settings.AutoDeflateMaxDistance = value; }
     public static float CumpilationLeak_LeakMult { get => Cumpilation.Leaking.Settings.LeakMult; set => Cumpilation.Leaking.Settings.LeakMult = value; }
@@ -394,9 +444,18 @@ internal partial class BodyFluidSettings : ModSettings
 
     void ExposeCumpilationSettings()
     {
-        Scribe_Values.Look(ref Cumpilation.Settings.EnableCumflation, "Cumpilation.EnableCumflation", true);
+        bool fluidsOverriding = BodyFluid.Compat.MenstruationCompat.IsFluidsOverridingCumpilation;
+        if (Scribe.mode == LoadSaveMode.Saving && !fluidsOverriding)
+        {
+            savedCumpilationEnableCumflation = Cumpilation.Settings.EnableCumflation;
+            savedCumpilationEnableStuffing = Cumpilation.Settings.EnableStuffing;
+            savedCumpilationLeakEnableFilthGeneration = Cumpilation.Leaking.Settings.EnableFilthGeneration;
+            savedCumpilationLeakEnablePrivacy = Cumpilation.Leaking.Settings.EnablePrivacy;
+        }
+
+        Scribe_Values.Look(ref savedCumpilationEnableCumflation, "Cumpilation.EnableCumflation", true);
         Scribe_Values.Look(ref Cumpilation.Settings.GlobalCumflationModifier, "Cumpilation.GlobalCumflationModifier", 1.0f);
-        Scribe_Values.Look(ref Cumpilation.Settings.EnableStuffing, "Cumpilation.EnableStuffing", true);
+        Scribe_Values.Look(ref savedCumpilationEnableStuffing, "Cumpilation.EnableStuffing", true);
         Scribe_Values.Look(ref Cumpilation.Settings.GlobalStuffingModifier, "Cumpilation.GlobalStuffingModifier", 1.0f);
         Scribe_Values.Look(ref Cumpilation.Settings.EnableBukkake, "Cumpilation.EnableBukkake", true);
         Scribe_Values.Look(ref Cumpilation.Settings.GlobaleBukkakeModifier, "Cumpilation.GlobalBukkakeModifier", 1.0f);
@@ -409,14 +468,22 @@ internal partial class BodyFluidSettings : ModSettings
         Scribe_Values.Look(ref Cumpilation.Settings.EnableOscillationMechanics, "Cumpilation.EnableOscillationMechanics", true);
         Scribe_Values.Look(ref Cumpilation.Settings.EnableOscillationMechanicsForAnimals, "Cumpilation.EnableOscillationMechanicsForAnimals", false);
         Scribe_Values.Look(ref Cumpilation.Settings.EnableCumpilationDebugLogging, "Cumpilation.EnableDebugLogging", false);
-        Scribe_Values.Look(ref Cumpilation.Leaking.Settings.EnableFilthGeneration, "CumpilationLeak.EnableFilthGeneration", true);
-        Scribe_Values.Look(ref Cumpilation.Leaking.Settings.EnablePrivacy, "CumpilationLeak.EnablePrivacy", true);
+        Scribe_Values.Look(ref savedCumpilationLeakEnableFilthGeneration, "CumpilationLeak.EnableFilthGeneration", true);
+        Scribe_Values.Look(ref savedCumpilationLeakEnablePrivacy, "CumpilationLeak.EnablePrivacy", true);
         Scribe_Values.Look(ref Cumpilation.Leaking.Settings.AutoDeflateMinSeverity, "CumpilationLeak.AutoDeflateMinSeverity", 0.4f);
         Scribe_Values.Look(ref Cumpilation.Leaking.Settings.AutoDeflateMaxDistance, "CumpilationLeak.AutoDeflateMaxDistance", 100f);
         Scribe_Values.Look(ref Cumpilation.Leaking.Settings.LeakMult, "CumpilationLeak.LeakMult", 5.0f);
         Scribe_Values.Look(ref Cumpilation.Leaking.Settings.LeakRate, "CumpilationLeak.LeakRate", 1.0f);
         Scribe_Values.Look(ref Cumpilation.Leaking.Settings.DeflateMult, "CumpilationLeak.DeflateMult", 5.0f);
         Scribe_Values.Look(ref Cumpilation.Leaking.Settings.DeflateRate, "CumpilationLeak.DeflateRate", 1.0f);
+
+        if ((Scribe.mode == LoadSaveMode.LoadingVars || Scribe.mode == LoadSaveMode.PostLoadInit) && !fluidsOverriding)
+        {
+            Cumpilation.Settings.EnableCumflation = savedCumpilationEnableCumflation;
+            Cumpilation.Settings.EnableStuffing = savedCumpilationEnableStuffing;
+            Cumpilation.Leaking.Settings.EnableFilthGeneration = savedCumpilationLeakEnableFilthGeneration;
+            Cumpilation.Leaking.Settings.EnablePrivacy = savedCumpilationLeakEnablePrivacy;
+        }
     }
 
     void ExposePostLoadDefaults()
@@ -647,6 +714,31 @@ internal partial class BodyFluidSettings : ModSettings
         NotePresetApplied();
         if (showMessage)
             Messages.Message(messageKey.Translate(), MessageTypeDefOf.TaskCompletion, false);
+    }
+
+    /// <summary>恢复全部核心数值与菜单开关为初始默认（等同重新套用简单预设并重置杂项开关）。</summary>
+    public static void RestoreDefaults()
+    {
+        adultMinYears = AdultMinYearsFloor;
+        femaleAnimalAdultAlwaysLactating = false;
+        showMechOptions = true;
+        showColonistOptions = true;
+        showSlaveOptions = true;
+        showPrisonerOptions = true;
+        showAnimalOptions = true;
+        showMiscOptions = true;
+        forceChineseKinshipLabels = false;
+        overflowFilthDefName = "Filth_Vomit";
+        enableFluidRecipes = true;
+        fluidRecipeDefaultHumanMilk = false;
+        fluidRecipeDefaultCum = false;
+        fluidRecipeDefaultGirlCum = false;
+        siblingPartnerNaturalLactationEnabled = true;
+        siblingPartnerNaturalLactationChance = 0.35f;
+        siblingPartnerFluidAmountMult = 1.35f;
+        CumpilationLeak_EnablePrivacy = true;
+        ApplyPresetSimple(showMessage: false);
+        Messages.Message("BodyFluid.PresetDefaultsRestored".Translate(), MessageTypeDefOf.TaskCompletion, false);
     }
 
     static void SetFourLayerEnabled(bool on)

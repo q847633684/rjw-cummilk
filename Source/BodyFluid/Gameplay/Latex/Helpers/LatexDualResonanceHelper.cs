@@ -192,6 +192,10 @@ public static class LatexDualResonanceHelper
 
     public static void OnIntimateInteraction(Pawn a, Pawn b)
     {
+        // 4.6 伴侣温和互动/释放清除腺体郁结并转为舒缓增益
+        a?.GetAnatomyComp()?.RelieveGlandCongestion(grantReliefEvenIfMild: false);
+        b?.GetAnatomyComp()?.RelieveGlandCongestion(grantReliefEvenIfMild: false);
+
         if (!AreSameMapAlive(a, b)) return;
         if (!TryGetMutualPartner(a, out Pawn p, out Apparel suitA, out Apparel suitB) || p != b)
             return;
@@ -279,15 +283,43 @@ public static class LatexDualResonanceHelper
     const int EmergencyMsgCooldownTicks = 60000;
     const int DualSympatheticCooldownTicks = 600;
 
-    static readonly Dictionary<int, int> LastPartnerSeenOnMapTick = new();
+    static readonly Dictionary<long, int> LastPartnerSeenOnMapTick = new();
     static readonly Dictionary<int, int> LastEmergencyMsgTick = new();
     static readonly Dictionary<int, int> LastDualSympatheticTick = new();
+    static readonly List<Pawn> EmergencyPartnersScratch = new();
 
     public static void ClearEmergencyState()
     {
         LastPartnerSeenOnMapTick.Clear();
         LastEmergencyMsgTick.Clear();
         LastDualSympatheticTick.Clear();
+        EmergencyPartnersScratch.Clear();
+    }
+
+    static long WearerPartnerKey(Pawn wearer, Pawn partner)
+        => ((long)wearer.thingIDNumber << 32) | (uint)partner.thingIDNumber;
+
+    static void CollectEmergencyLockPartners(Pawn wearer, List<Pawn> output)
+    {
+        output.Clear();
+        List<Apparel> worn = wearer?.apparel?.WornApparel;
+        if (worn != null)
+        {
+            for (int i = 0; i < worn.Count; i++)
+            {
+                Apparel ap = worn[i];
+                if (ap == null) continue;
+                Comp_LockableApparel lc = ap.TryGetComp<Comp_LockableApparel>();
+                if (lc == null || !lc.IsLocked) continue;
+
+                Pawn prod = lc.LockProducer ?? ap.TryGetComp<Comp_ShowProducer>()?.producer;
+                if (prod != null && prod != wearer && !output.Contains(prod))
+                    output.Add(prod);
+            }
+        }
+
+        if (output.Count == 0 && TryGetPhysicalMutualPartner(wearer, out Pawn pp) && pp != null)
+            output.Add(pp);
     }
 
     public static void TickMutualEmergencyLifeSupport()
@@ -305,40 +337,43 @@ public static class LatexDualResonanceHelper
                 if (wearer == null || wearer.Dead || wearer.RaceProps?.Humanlike != true) continue;
                 if (wearer.apparel?.WornApparel == null) continue;
 
-                Pawn partner = null;
-                if (TryGetMutualPartner(wearer, out Pawn mp, out _, out _) && mp != null)
-                    partner = mp;
-                else if (TryGetDirectBinding(wearer, out Pawn dp, out _) && dp != null)
-                    partner = dp;
-                else if (TryGetPhysicalMutualPartner(wearer, out Pawn pp) && pp != null)
-                    partner = pp;
-                if (partner == null) continue;
+                CollectEmergencyLockPartners(wearer, EmergencyPartnersScratch);
+                if (EmergencyPartnersScratch.Count == 0) continue;
 
-                if (partner.Dead || partner.Destroyed)
+                for (int pIdx = 0; pIdx < EmergencyPartnersScratch.Count; pIdx++)
                 {
-                    ApplyEmergencyPartnerDead(wearer, partner, now);
-                    continue;
-                }
+                    Pawn partner = EmergencyPartnersScratch[pIdx];
+                    if (partner == null) continue;
 
-                if (partner.Spawned && partner.Map == wearer.Map)
-                {
-                    LastPartnerSeenOnMapTick[wearer.thingIDNumber] = now;
-                    if (!partner.Downed && (partner.health?.capacities?.CapableOf(PawnCapacityDefOf.Consciousness) ?? true))
-                        continue;
-                    ApplyEmergencyLifeSupport(wearer, partner, now);
-                }
-                else
-                {
-                    if (!LastPartnerSeenOnMapTick.TryGetValue(wearer.thingIDNumber, out int seenTick))
+                    long pairKey = WearerPartnerKey(wearer, partner);
+                    if (partner.Dead || partner.Destroyed)
                     {
-                        LastPartnerSeenOnMapTick[wearer.thingIDNumber] = now;
+                        LastPartnerSeenOnMapTick.Remove(pairKey);
+                        ApplyEmergencyPartnerDead(wearer, partner, now);
                         continue;
                     }
-                    if (now - seenTick >= EmergencyOffMapTicks)
+
+                    if (partner.Spawned && partner.Map == wearer.Map)
+                    {
+                        LastPartnerSeenOnMapTick[pairKey] = now;
+                        if (!partner.Downed && (partner.health?.capacities?.CapableOf(PawnCapacityDefOf.Consciousness) ?? true))
+                            continue;
                         ApplyEmergencyLifeSupport(wearer, partner, now);
+                    }
+                    else
+                    {
+                        if (!LastPartnerSeenOnMapTick.TryGetValue(pairKey, out int seenTick))
+                        {
+                            LastPartnerSeenOnMapTick[pairKey] = now;
+                            continue;
+                        }
+                        if (now - seenTick >= EmergencyOffMapTicks)
+                            ApplyEmergencyLifeSupport(wearer, partner, now);
+                    }
                 }
             }
         }
+        EmergencyPartnersScratch.Clear();
     }
 
     static void ApplyEmergencyPartnerDead(Pawn wearer, Pawn partner, int now)
@@ -356,6 +391,21 @@ public static class LatexDualResonanceHelper
                 {
                     lc.UnlockAndReturnLock(wearer, usedPhysicalKey: null, dropApparel: false, allowNeuralKey: true);
                     changed = true;
+                }
+                if (!NanoBodysuitUtility.IsNanoSuit(ap))
+                {
+                    var bp = ap.TryGetComp<Comp_PortableBreastPump>();
+                    if (bp != null && bp.ForcedMode)
+                    {
+                        bp.SetForcedMode(false, byKeyholder: true);
+                        changed = true;
+                    }
+                    var gp = ap.TryGetComp<Comp_PortableGenitalPumpBase>();
+                    if (gp != null && gp.ForcedMode)
+                    {
+                        gp.SetForcedMode(false, byKeyholder: true);
+                        changed = true;
+                    }
                 }
             }
         }
@@ -379,7 +429,7 @@ public static class LatexDualResonanceHelper
             }
         }
         if (changed && CanSendEmergencyMessage(wearer, now))
-            Messages.Message("BodyFluid.MutualEmergencyPartnerDead".Translate(wearer.LabelShort, partner.LabelShort), wearer, MessageTypeDefOf.CautionInput, false);
+            Messages.Message("BodyFluid.MutualEmergencyPartnerDead".Translate(wearer.LabelShort, partner?.LabelShort ?? "?"), wearer, MessageTypeDefOf.CautionInput, false);
     }
 
     static void ApplyEmergencyLifeSupport(Pawn wearer, Pawn partner, int now)

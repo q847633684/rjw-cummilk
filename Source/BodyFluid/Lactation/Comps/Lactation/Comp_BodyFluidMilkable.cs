@@ -29,10 +29,29 @@ public partial class Comp_BodyFluidMilkable : CompMilkable
            && !Pawn.RaceProps.Humanlike
            && !Pawn.IsEntity
            && !Pawn.IsLactating();
-    /// <summary>普通动物保留各自 milkIntervalDays；双池模式固定 1（不依赖此值）。</summary>
+    /// <summary>普通动物保留各自 milkIntervalDays 并透传 VRE 畜牧间隔偏移；双池模式固定 1（不依赖此值）。</summary>
     protected override int GatherResourcesIntervalDays
-        => UseVanillaAnimalTrack ? Mathf.Max(1, (props as CompProperties_Milkable)?.milkIntervalDays ?? 1) : 1;
-    protected override int ResourceAmount => Pawn != null ? (int)Pawn.MilkAmount() : 0;
+    {
+        get
+        {
+            if (!UseVanillaAnimalTrack) return 1;
+            int baseDays = (props as CompProperties_Milkable)?.milkIntervalDays ?? 1;
+            float offset = VanillaRanchingCompat.GetMilkIntervalOffset(Pawn);
+            return Mathf.Max(1, Mathf.RoundToInt(baseDays + offset));
+        }
+    }
+    protected override int ResourceAmount
+    {
+        get
+        {
+            if (Pawn == null) return 0;
+            float amt = Pawn.MilkAmount();
+            if (!UseVanillaAnimalTrack) return (int)amt;
+            float factor = VanillaRanchingCompat.GetMilkYieldFactor(Pawn);
+            if (Mathf.Approximately(factor, 1f)) return (int)amt;
+            return Mathf.Max(0, Mathf.RoundToInt(amt * Mathf.Max(0f, factor)));
+        }
+    }
     protected override ThingDef ResourceDef => Pawn?.MilkDef();
     protected virtual float fResourceAmount => Pawn != null ? Pawn.MilkAmount() : 0f;
     public float breastfedAmount = 0f;
@@ -1078,13 +1097,13 @@ public partial class Comp_BodyFluidMilkable : CompMilkable
             return;
         }
 
-        // 如厕泄精、淋浴清覆盖与奶污卫生与是否正在泌乳无关。
+        // 如厕泄精、淋浴清覆盖、温暖房间乳腺炎缓解与塞子胀奶维护与是否正在泌乳无关，统一按 250-tick 周期节流。
         if (p.IsHashIntervalTick(250, delta))
+        {
             DubsBadHygieneCompat.OnPawnRareTick(p, this);
-        LactationPhysiologyHelper.TryWarmRoomMastitisRelief(p);
-        // OPT-03：塞子×胀奶两档 Hediff 维护（与泌乳无关；未塞时直接摘除，开销极小）。
-        if (p.IsHashIntervalTick(250, delta))
+            LactationPhysiologyHelper.TryWarmRoomMastitisRelief(p);
             PlugEngorgementHelper.UpdatePlugEngorgedHediff(p);
+        }
         if (p.IsHashIntervalTick(90, delta))
             BodyFluidVisualHelper.TickFacadeFor(p, delta);
         if (p.IsHashIntervalTick(120, delta))

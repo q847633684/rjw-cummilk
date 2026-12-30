@@ -379,35 +379,6 @@ public static class HarmonyPatchSelfCheck
                 nhtPkg,
                 () =>
                 {
-                    var r = GenTypes.GetTypeInAnyAssembly("NiceHealthTab.DollPartRenderer");
-                    var d = GenTypes.GetTypeInAnyAssembly("NiceHealthTab.DollDrawer");
-                    return (r != null ? AccessTools.Method(r, "DrawPart") : null)
-                        ?? (d != null ? AccessTools.Method(d, "DrawPart") : null);
-                },
-                "NiceHealthTab DollPartRenderer/DollDrawer.DrawPart");
-
-            WarnOptionalBridge(
-                nhtPkg,
-                () =>
-                {
-                    var w = GenTypes.GetTypeInAnyAssembly("NiceHealthTab.DollWidget");
-                    return w != null ? AccessTools.Method(w, "DrawOverlay") : null;
-                },
-                "NiceHealthTab.DollWidget.DrawOverlay");
-
-            WarnOptionalBridge(
-                nhtPkg,
-                () =>
-                {
-                    var w = GenTypes.GetTypeInAnyAssembly("NiceHealthTab.DollWidget");
-                    return w != null ? AccessTools.Method(w, "get_HoverFilterPart") : null;
-                },
-                "NiceHealthTab.DollWidget.get_HoverFilterPart");
-
-            WarnOptionalBridge(
-                nhtPkg,
-                () =>
-                {
                     var t = AccessTools.TypeByName("NiceHealthTab.BodyPartIndexesRemapDefaultHuman");
                     return t?.GetMethod("Get", BindingFlags.Instance | BindingFlags.Public | BindingFlags.DeclaredOnly, null, new[] { typeof(int) }, null);
                 },

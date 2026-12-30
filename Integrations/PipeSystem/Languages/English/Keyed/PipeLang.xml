@@ -3,4 +3,6 @@
     <BodyFluid.Tap>tap</BodyFluid.Tap>
     <BodyFluid.Hidden>hidden</BodyFluid.Hidden>
     <BodyFluid.Valve>valve</BodyFluid.Valve>
+    <BodyFluid.PipeTrough.StatusActive>Piped heated milk trough active (maintaining {0} animal milk)</BodyFluid.PipeTrough.StatusActive>
+    <BodyFluid.PipeTrough.StatusUnpowered>Piped milk trough unpowered (refill &amp; chilling paused)</BodyFluid.PipeTrough.StatusUnpowered>
 </LanguageData>
