@@ -7,11 +7,14 @@ using Verse;
 
 namespace BodyFluid.Lactation;
 
+[StaticConstructorOnStartup]
+file static class MilkGizmoTextures
+{
+    public static readonly Texture2D MilkIcon = ContentFinder<Texture2D>.Get("UI/Icons/Milk", true);
+}
+
 public partial class Comp_BodyFluidMilkable
 {
-    static Texture2D _cachedMilkGizmoIcon;
-    static Texture2D MilkGizmoIcon => _cachedMilkGizmoIcon ??= ContentFinder<Texture2D>.Get("UI/Icons/Milk", true);
-
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
         foreach (Gizmo g in base.CompGetGizmosExtra())
@@ -26,7 +29,7 @@ public partial class Comp_BodyFluidMilkable
             {
                 defaultLabel = "BodyFluid.FluidAccessGizmo".Translate(),
                 defaultDesc = "BodyFluid.FluidAccessGizmoTip".Translate(),
-                icon = MilkGizmoIcon,
+                icon = MilkGizmoTextures.MilkIcon,
                 action = () =>
                 {
                     EnsureAllowedLists();

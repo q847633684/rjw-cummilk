@@ -18,6 +18,7 @@
 		<li IfModActive="vanillaexpanded.outposts">Mods/Outposts</li>
 		<li IfModActive="vanillaracesexpanded.phytokin,vanillaracesexpanded.fungoid,pupa.insectgirls">Mods/VRE</li>
 		<li IfModActive="vanillaexpanded.vcooke">Mods/VCE</li>
+		<li IfModActive="OTYOTY.SizedApparel">Mods/SizedApparel</li>
 		<!-- Integrations/：本模自带大型可插拔模块 -->
 		<!-- 内置标准 Latex 原料与橡胶树/橡胶盆栽；仅在未启用 Nekonomicon.Latex 与 rjw.shiny.expansion 时加载 -->
 		<li IfModNotActive="Nekonomicon.Latex,rjw.shiny.expansion">Integrations/Latex</li>

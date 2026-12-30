@@ -121,9 +121,6 @@
 			<foodType>Meal, AnimalProduct</foodType>
 			<babiesCanIngest>false</babiesCanIngest>
 		</ingestible>
-		<thingCategories>
-			<li>FoodMeals</li>
-		</thingCategories>
 		<tradeTags>
 			<li>BodyFluid_DairyProduct</li>
 			<li>ExoticMisc</li>
@@ -160,9 +157,6 @@
 			<preferability>MealSimple</preferability>
 			<foodType>Meal, AnimalProduct</foodType>
 		</ingestible>
-		<thingCategories>
-			<li>FoodMeals</li>
-		</thingCategories>
 		<tradeTags>
 			<li>BodyFluid_DairyProduct</li>
 		</tradeTags>

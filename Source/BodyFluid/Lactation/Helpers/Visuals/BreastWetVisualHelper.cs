@@ -11,6 +11,7 @@ using BodyFluid.Gear;
 namespace BodyFluid.Lactation;
 
 /// <summary>胸前洇湿/填充分侧叠层（不改 ShirtWet 存量）。</summary>
+[StaticConstructorOnStartup]
 public static class BreastWetVisualHelper
 {
     static readonly List<BreastPoolEntry> WetVisualPoolScratch = new(8);

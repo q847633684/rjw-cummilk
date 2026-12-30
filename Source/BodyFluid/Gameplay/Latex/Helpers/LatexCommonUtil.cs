@@ -15,6 +15,7 @@ namespace BodyFluid.Latex;
 /// Shared drawing, hediff, active-latex apparel, fluid stack, and producer-menu utilities
 /// used across the active latex ecosystem buildings and components.
 /// </summary>
+[StaticConstructorOnStartup]
 public static class LatexCommonUtil
 {
     static readonly Dictionary<Texture2D, Material> TransparentLayerMats = new();

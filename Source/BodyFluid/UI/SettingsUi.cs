@@ -223,8 +223,12 @@ public static class SettingsUi
         {
             if (string.IsNullOrEmpty(path))
                 continue;
-            if (iconCache.TryGetValue(path, out Texture2D cached) && cached != null && cached != BaseContent.BadTex)
-                return cached;
+            if (iconCache.TryGetValue(path, out Texture2D cached))
+            {
+                if (cached != null && cached != BaseContent.BadTex)
+                    return cached;
+                continue;
+            }
             Texture2D tex = ContentFinder<Texture2D>.Get(path, reportFailure: false);
             if (tex != null && tex != BaseContent.BadTex)
             {
