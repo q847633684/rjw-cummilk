@@ -171,6 +171,9 @@ public static class HarmonyPatchSelfCheck
                 AccessTools.Method(typeof(ApparelGraphicRecordGetter), nameof(ApparelGraphicRecordGetter.TryGetGraphicApparel)),
                 "ApparelGraphicRecordGetter.TryGetGraphicApparel");
             CheckPatched(harmony,
+                AccessTools.PropertyGetter(typeof(Thing), nameof(Thing.Graphic)),
+                "Thing.Graphic");
+            CheckPatched(harmony,
                 AccessTools.Method(typeof(Pawn_ApparelTracker), nameof(Pawn_ApparelTracker.IsLocked)),
                 "Pawn_ApparelTracker.IsLocked");
             CheckPatched(harmony,
@@ -240,15 +243,6 @@ public static class HarmonyPatchSelfCheck
                 "CompIngredients.PreAbsorbStack");
 
             WarnOptionalBridge(
-                new[] { "RJW.GonadzReloaded" },
-                () =>
-                {
-                    var hormones = AccessTools.TypeByName("Gonadz.ITab_Pawn_Hormones");
-                    return AccessTools.Method(hormones, "CalculateEstrogenStatic", new[] { typeof(Pawn) });
-                },
-                "Gonadz.CalculateEstrogenStatic");
-
-            WarnOptionalBridge(
                 new[] { "abscon.privacy.please", "Abscon.Privacy.Please" },
                 () =>
                 {
@@ -306,6 +300,9 @@ public static class HarmonyPatchSelfCheck
             var fert = AccessTools.Method(AccessTools.TypeByName("rjw.PawnCapacityWorker_Fertility"), "CalculateCapacityLevel");
             if (fert == null)
                 Log.WarningOnce("[BodyFluid] RJW PawnCapacityWorker_Fertility.CalculateCapacityLevel not found; lactation fertility factor bridge inactive.", 0x524A5746);
+            CheckPatched(harmony,
+                AccessTools.Method(typeof(HediffComp_SexPart), nameof(HediffComp_SexPart.GetFluidAmount)),
+                "HediffComp_SexPart.GetFluidAmount");
         }
         catch (Exception ex)
         {

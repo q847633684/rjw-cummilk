@@ -114,6 +114,146 @@ public static class AnatomyRoutingMath
         return 0f;
     }
 
+    /// <summary>睾丸平均直径（cm），对应精液产量 ×1.0。</summary>
+    public const float DefaultTestisDiameterCm = 4.5f;
+    /// <summary>卵巢平均直径（cm），对应生育 ×1.0。</summary>
+    public const float DefaultOvaryDiameterCm = 3.0f;
+    /// <summary>阴囊默认松弛。</summary>
+    public const float DefaultScrotumSlack = 1.3f;
+    public const float SingleGonadScale = 0.65f;
+    public const float MinGonadSizeFertilityScale = 0.70f;
+    public const float MaxGonadSizeFertilityScale = 1.35f;
+
+    static readonly float[] TestisDiameterTiersCm = { 1.5f, 3.0f, 4.5f, 6.5f, 9.0f, 12.0f };
+    static readonly float[] TestisYieldTiers = { 0.5f, 0.75f, 1.0f, 1.5f, 2.0f, 3.0f };
+    static readonly float[] OvaryDiameterTiersCm = { 1.0f, 2.0f, 3.0f, 4.5f, 6.5f, 9.0f };
+
+    /// <summary>尺寸读取：实例值优先，缺省回落到 Def 默认；非法值归 0。</summary>
+    public static float ResolveReservedMeasure(float instanceValue, float defDefault)
+    {
+        if (float.IsFinite(instanceValue) && instanceValue > 0f) return instanceValue;
+        if (float.IsFinite(defDefault) && defDefault > 0f) return defDefault;
+        return 0f;
+    }
+
+    /// <summary>按角色/宿主/节点生成稳定种子，保证同一角色左右尺寸可复现。</summary>
+    public static int StableGonadSeed(int pawnThingId, int parentLoadId, string nodeDefName)
+    {
+        unchecked
+        {
+            int hash = 17;
+            hash = hash * 31 + pawnThingId;
+            hash = hash * 31 + parentLoadId;
+            if (nodeDefName != null)
+            {
+                for (int i = 0; i < nodeDefName.Length; i++)
+                    hash = hash * 31 + nodeDefName[i];
+            }
+            return hash;
+        }
+    }
+
+    public static float RollTestisDiameterCm(int seed) => PickWeightedTier(TestisDiameterTiersCm, seed);
+
+    public static float RollOvaryDiameterCm(int seed) => PickWeightedTier(OvaryDiameterTiersCm, seed);
+
+    /// <summary>阴囊松弛落在 1.15–1.45，中位靠近默认 1.3。</summary>
+    public static float RollScrotumSlack(int seed)
+    {
+        return 1.15f + 0.30f * Hash01(seed);
+    }
+
+    /// <summary>睾丸直径 → 单侧精液产量倍率。4.5 cm = 1.0，档位间线性插值。</summary>
+    public static float MapTestisDiameterToYield(float diameterCm)
+    {
+        return InterpolateTiers(diameterCm, TestisDiameterTiersCm, TestisYieldTiers, 1f);
+    }
+
+    /// <summary>
+    /// 左右睾丸合计精液产量：完好侧产量取平均；仅一侧完好再乘 0.65；双侧缺损为 0。
+    /// 结扎不改产量，只让活力归零。
+    /// </summary>
+    public static float ComputeTestisYieldMultiplier(
+        bool leftIntact, float leftDiameterCm,
+        bool rightIntact, float rightDiameterCm)
+    {
+        int intactCount = 0;
+        float yieldSum = 0f;
+        if (leftIntact)
+        {
+            intactCount++;
+            yieldSum += MapTestisDiameterToYield(ResolveReservedMeasure(leftDiameterCm, DefaultTestisDiameterCm));
+        }
+        if (rightIntact)
+        {
+            intactCount++;
+            yieldSum += MapTestisDiameterToYield(ResolveReservedMeasure(rightDiameterCm, DefaultTestisDiameterCm));
+        }
+        if (intactCount <= 0) return 0f;
+        float avg = yieldSum / intactCount;
+        return intactCount == 1 ? avg * SingleGonadScale : avg;
+    }
+
+    /// <summary>尺寸相对平均值的生育缩放，夹在 0.70–1.35。</summary>
+    public static float ComputeGonadSizeFertilityScale(float diameterCm, float averageDiameterCm)
+    {
+        if (!float.IsFinite(diameterCm) || diameterCm <= 0f) return 1f;
+        if (!float.IsFinite(averageDiameterCm) || averageDiameterCm <= 0.01f) return 1f;
+        float scale = diameterCm / averageDiameterCm;
+        if (scale < MinGonadSizeFertilityScale) return MinGonadSizeFertilityScale;
+        if (scale > MaxGonadSizeFertilityScale) return MaxGonadSizeFertilityScale;
+        return scale;
+    }
+
+    /// <summary>睾丸生育倍率：完好度 × 完好侧平均直径。结扎不在这里归零。</summary>
+    public static float ComputeTestisFertilityScale(
+        bool leftIntact, float leftDiameterCm,
+        bool rightIntact, float rightDiameterCm)
+    {
+        float intact = ComputeTestisVitalityScale(leftIntact, rightIntact, anyVasectomized: false);
+        if (intact <= 0f) return 0f;
+        float avg = AverageIntactDiameter(leftIntact, leftDiameterCm, rightIntact, rightDiameterCm, DefaultTestisDiameterCm);
+        return intact * ComputeGonadSizeFertilityScale(avg, DefaultTestisDiameterCm);
+    }
+
+    /// <summary>卵巢生育倍率：完好度 × 完好侧平均直径。双侧完好平均 3.0 cm = 1.0。</summary>
+    public static float ComputeOvaryFertilityScale(
+        bool leftIntact, float leftDiameterCm,
+        bool rightIntact, float rightDiameterCm)
+    {
+        float intact = ComputeTestisVitalityScale(leftIntact, rightIntact, anyVasectomized: false);
+        if (intact <= 0f) return 0f;
+        float avg = AverageIntactDiameter(leftIntact, leftDiameterCm, rightIntact, rightDiameterCm, DefaultOvaryDiameterCm);
+        return intact * ComputeGonadSizeFertilityScale(avg, DefaultOvaryDiameterCm);
+    }
+
+    /// <summary>阴囊容积 mL ≈ 完好睾丸球体积之和 × 松弛。</summary>
+    public static float ComputeScrotumVolumeMl(
+        bool leftIntact, float leftDiameterCm,
+        bool rightIntact, float rightDiameterCm,
+        float slack)
+    {
+        float resolvedSlack = ResolveReservedMeasure(slack, DefaultScrotumSlack);
+        if (resolvedSlack <= 0f) resolvedSlack = DefaultScrotumSlack;
+        float volume = 0f;
+        if (leftIntact)
+            volume += SphereVolumeMl(ResolveReservedMeasure(leftDiameterCm, DefaultTestisDiameterCm));
+        if (rightIntact)
+            volume += SphereVolumeMl(ResolveReservedMeasure(rightDiameterCm, DefaultTestisDiameterCm));
+        return volume * resolvedSlack;
+    }
+
+    /// <summary>松弛越低郁结越快；默认 1.3 时倍率为 1。</summary>
+    public static float ComputeScrotumCongestionMult(float slack)
+    {
+        float resolved = ResolveReservedMeasure(slack, DefaultScrotumSlack);
+        if (resolved <= 0.01f) return 1f;
+        float mult = DefaultScrotumSlack / resolved;
+        if (mult < 0.75f) return 0.75f;
+        if (mult > 1.35f) return 1.35f;
+        return mult;
+    }
+
     /// <summary>
     /// 左右睾丸完好度对精子活力的缩放：结扎或双侧均缺 → 0；单侧缺损 → 0.65；双侧完好 → 1.0。
     /// </summary>
@@ -121,7 +261,81 @@ public static class AnatomyRoutingMath
     {
         if (anyVasectomized) return 0f;
         if (leftIntact && rightIntact) return 1f;
-        if (leftIntact || rightIntact) return 0.65f;
+        if (leftIntact || rightIntact) return SingleGonadScale;
         return 0f;
+    }
+
+    static float AverageIntactDiameter(
+        bool leftIntact, float leftDiameterCm,
+        bool rightIntact, float rightDiameterCm,
+        float fallback)
+    {
+        int count = 0;
+        float sum = 0f;
+        if (leftIntact)
+        {
+            count++;
+            sum += ResolveReservedMeasure(leftDiameterCm, fallback);
+        }
+        if (rightIntact)
+        {
+            count++;
+            sum += ResolveReservedMeasure(rightDiameterCm, fallback);
+        }
+        return count > 0 ? sum / count : fallback;
+    }
+
+    static float SphereVolumeMl(float diameterCm)
+    {
+        if (!float.IsFinite(diameterCm) || diameterCm <= 0f) return 0f;
+        float radius = diameterCm * 0.5f;
+        return (4f / 3f) * 3.14159265f * radius * radius * radius;
+    }
+
+    static float PickWeightedTier(float[] tiers, int seed)
+    {
+        if (tiers == null || tiers.Length == 0) return 0f;
+        float t = Hash01(seed);
+        int index;
+        if (t < 0.08f) index = 0;
+        else if (t < 0.22f) index = 1;
+        else if (t < 0.72f) index = 2;
+        else if (t < 0.88f) index = 3;
+        else if (t < 0.96f) index = 4;
+        else index = 5;
+        if (index >= tiers.Length) index = tiers.Length - 1;
+        return tiers[index];
+    }
+
+    static float InterpolateTiers(float value, float[] xs, float[] ys, float fallback)
+    {
+        if (!float.IsFinite(value) || xs == null || ys == null || xs.Length == 0 || xs.Length != ys.Length)
+            return fallback;
+        if (value <= xs[0]) return ys[0];
+        int last = xs.Length - 1;
+        if (value >= xs[last]) return ys[last];
+        for (int i = 1; i < xs.Length; i++)
+        {
+            if (value > xs[i]) continue;
+            float span = xs[i] - xs[i - 1];
+            if (span <= 0.0001f) return ys[i];
+            float t = (value - xs[i - 1]) / span;
+            return ys[i - 1] + (ys[i] - ys[i - 1]) * t;
+        }
+        return fallback;
+    }
+
+    static float Hash01(int seed)
+    {
+        unchecked
+        {
+            uint x = (uint)seed;
+            x ^= x >> 16;
+            x *= 0x7feb352du;
+            x ^= x >> 15;
+            x *= 0x846ca68bu;
+            x ^= x >> 16;
+            return (x & 0xFFFFFFu) / 16777215f;
+        }
     }
 }

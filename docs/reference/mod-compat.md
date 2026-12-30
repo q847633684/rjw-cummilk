@@ -41,7 +41,7 @@ Harmony：主入口 `PatchBootstrap.ApplyAll`（固定顺序）；废除全程�
 | RJW Genes | `Vegapnk.rjw.genes` | **可并存** | `About` 已声明 `loadBefore Vegapnk.rjw.genes`。需启用 `BodyFluid.Stub.Cumpilation` 才会加载其 `Mods/Cumpilation`（膨胀爱好/免疫、活体精液桶、吃精液回 Fertilin）。`RjwGenesCompat` 软桥：① `JobGiver_GetLifeForce.GetStoredCum` 以 `Priority.Last` Postfix 校验 `CanConsumeMilkProduct` 防产主限制死循环；② 自动椅/假阳具工位灌注（`FuckMachineTankInject`）同步 `rjw_genes_inflatable` / `rjw_genes_elasticity` 抵消 Hediff。胸围未由本模 `ForceSize` 时实时读 `Severity`（兼容 `rjw_genes_no_breasts`，不回弹、不覆写外部覆写）；已移除 `rjw_genes_big_breasts` / `extra_breasts` / 不存在的 `hyper_breasts` 重复基因倍率。**1.7 注意**：需确认上游是否已更新 1.7 程序集（其 1.6 DLL 直接引用已迁移命名空间的 `Hediff_Pregnant.Tick`） |
 | Sized Apparel for RJW（SAR / SA0） | `OTYOTY.SizedApparel` | **贴图设计目标**（About 强烈建议，非硬依赖） | 维护 BM/PM/VM（**无组合泵**）。BM 胸围锚 `Breasts_*`。PM/VM 无后缀 worn 对齐身体裆 UV；ApparelBodyParts 对齐 SAR 生殖器贴图像素空间（运行时骨骼偏移）。无 SAR 时三泵穿戴都按 SAR 器官比例落到官方原版躯干。`ShowPrivateCrotch`；勿 `IgnorBreastSize`。SABPE 7–10 不强制。`About` `loadAfter` |
 | Latex | `Nekonomicon.Latex` | **可并存，非依赖** | 纳米衣形态穿戴图已拷到 `Textures/Things/Pawn/Humanlike/Apparel/BodyFluid_NanoSuit` 等自有路径，不要改回原模组的 `LatexBodySuit` 路径。About 只写 1.6。运行时不借它的图 |
-| Gonadz Reloaded | `RJW.GonadzReloaded` | **软桥共存**（`b36bbec4` 已解除互斥） | `About.xml` 已移入 `<loadAfter>`；`Source/BodyFluid/Compat/GonadzCompat.cs` 通过反射对接 `Gonadz.GonadzApi`（睾丸/卵巢完好与损毁、阉割、器官生育力、多子宫倍率与雌激素流速），并打通 `rjw.parasite`（`loadBefore rjw.parasite`） |
+| Gonadz Reloaded | `RJW.GonadzReloaded` | **互斥** | About `incompatibleWith`。本模已有完整 `AnatomyNodeDef` 左右睾丸/卵巢树，勿与真性腺扩展同开 |
 | RJW Balls and Ovaries | `teheeitsme525.rjwgenderorgansmod` | **互斥** | About `incompatibleWith`。与本模真实腔室 / `AnatomyNodeDef` 勿同开 |
 | Industrial Milk 等 | 认 `akaster.equalmilking` | **可试** | 开 EqualMilking stub；与 Human Cattle 互斥时勿开该 stub |
 | Girl Cum Plus | `ROBTRG.RJWGirlCumPlus` | **硬互斥** | About `incompatibleWith`；本模自有 `BodyFluid_GirlCum` 始终随 RJW 加载。勿同开 |
@@ -82,7 +82,7 @@ Harmony：主入口 `PatchBootstrap.ApplyAll`（固定顺序）；废除全程�
 | Privacy Please | `PrivacyPleaseCompat` | 挤奶中 `PrivacyCheckForPawn` |
 | RJW Menstruation | `MenstruationCompat` | 本机基线 **lutepickle `dev`（含 1.7）**。周期流速：卵泡、排卵、黄体和怀孕略降，出血和恢复期回到基准。挤奶乳头进度；清洗阴道封堵（浮菜单+FailOn）。可配：`enableMenstruationWashCumflationDrain`（清洗→消退 Cumflation）、`enableDeflateDrainMenstrualCums`（放气/漏精→轻度排 cums）。`About` `loadAfter` 含 `rjw.menstruation`。多胎 PostBirth 幂等。边界见下「月经两套精液」 |
 | Menstruation Fluids | 同上 + 旧 defName | 本机基线 **ElToro `master`（含 1.7）**（其 `dev` 仅 1.6）。`MilkFullness` → 双池满度。方案 B：`Cumpilation_CumBucket` 等旧名；椅凳占位 `designationHotKey`/`Styleable` 供其 Remove。本模 `loadBefore` 含 `eltoro.rjw.menstruation.fluids`，让 Fluids 在本模 Def 之后打补丁。不要改回 `loadAfter`：Cumpilation 空壳排在本模之后，Fluids 又排在 `vegapnk.cumpilation` 之后，再让本模排到 Fluids 之后会循环加载 |
-| Gonadz Reloaded | `GonadzCompat` | 已解除互斥（`<loadAfter>`），反射软桥接 `Gonadz.GonadzApi` 与雌激素流速 |
+| Gonadz Reloaded | — | **互斥**（`incompatibleWith`），无软桥 |
 | Nice Health Tab | `NiceHealthTabCompat` / `NiceHealthTabDollOverlay` / `NiceHealthTabQuickMenu` | 健康页娃娃叠层与快捷菜单（`e3e69b39`、`330143a8`） |
 | RJW Climax / Stretching | `RjwClimaxCompat` / `RjwStretchingCompat` | 高潮与扩张软桥 |
 | RimJobWorld - Parasite | `About.xml` `<loadBefore>rjw.parasite</loadBefore>` | 本模先加载供其继承 `Cumpilation_BaseStuffed` / `Cumpilation_Hediff_Cum_Base` |
@@ -154,7 +154,7 @@ Harmony：主入口 `PatchBootstrap.ApplyAll`（固定顺序）；废除全程�
 
 `Cumpilation.Settings` 转到 `BodyFluidSettings`。第三方作者：探测请认 `TianTian.BodyFluids`；打补丁请用 `BodyFluid_*` Def 与新类型名。
 
-Gonadz 用 `IsActive("vegapnk.cumpilation")` 再反射 `CumflationUtility`。它的 Postfix 只声明 `(Pawn, ref float)`，原方法还有 `SexFluidDef`，签名偏松，一般仍能挂上。
+`RJW.GonadzReloaded` 已互斥，不再做 Cumpilation 探测软桥。
 
 ## X-Ray 2.0 独立模组与软桥（`TianTian.AnatomyXRay`）
 

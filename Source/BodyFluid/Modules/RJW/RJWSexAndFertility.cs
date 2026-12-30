@@ -439,6 +439,8 @@ public static class PawnCapacityWorker_Fertility_Lactating_Patch
     {
         Pawn pawn = diffSet?.pawn;
         if (pawn == null || __result <= 0f) return;
+        __result *= BodyFluid.Lactation.PawnAnatomyUtility.GetGonadFertilityScale(pawn);
+        if (__result <= 0f) return;
         if (!pawn.IsInLactatingState()) return;
         bool stageAlreadyApplied = RJWPregnancySettings.UseVanillaPregnancy && pawn.RaceProps.Humanlike;
         __result *= LactationPhysiologyHelper.GetRjwLactationFertilityMultiplier(pawn, stageAlreadyApplied);

@@ -532,7 +532,6 @@ public partial class Comp_BodyFluidMilkable : CompMilkable
         float basePerDay = drive * Mathf.Max(0f, hungerFactor)
             * Pawn.GetMilkFlowMultiplierFromGenes()
             * MenstruationCompat.GetFlowMultiplier(Pawn)
-            * GonadzCompat.GetEstrogenFlowMultiplier(Pawn)
             * BodyFluidSettings.defaultFlowMultiplierForHumanlike
             * LactationPhysiologyHelper.GetEffectiveEnvironmentFlowMultiplier(Pawn, this);
         entries ??= OpBreastPoolEntries();

@@ -167,8 +167,7 @@ public static class RJWSexPartExtensions
             resizableOrDeep = HasPartTag(vag, "Resizable") || HasPartTag(vag, "Deep");
         }
         return RjwOrificeMath.ComputeWombCapacityMl(lengthCm, girthCm, pawn.BodySize, pregnancyProgress01, resizableOrDeep)
-            * RjwOrificeMath.ComputeSlimeChamberCapacityMult(IsSlimePawn(pawn))
-            * BodyFluid.Compat.GonadzCompat.GetWombCountScale(pawn);
+            * RjwOrificeMath.ComputeSlimeChamberCapacityMult(IsSlimePawn(pawn));
     }
 
     public static float GetDynamicRectumCapacityMl(Pawn pawn)

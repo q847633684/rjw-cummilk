@@ -44,10 +44,18 @@ public static class Patch_ChineseKinship_GetRelationsString
         if (other == null)
             return;
 
-        if (ChineseKinshipHelper.ShouldApply && relations != null && relations.Count > 0)
-            __result = ChineseKinshipHelper.FormatRelationsString(selPawnForSocialInfo, other, relations, __result);
-        else
-            __result = ChineseKinshipHelper.AppendExtraKinshipLabels(selPawnForSocialInfo, other, __result);
+        try
+        {
+            if (ChineseKinshipHelper.ShouldApply && relations != null && relations.Count > 0)
+                __result = ChineseKinshipHelper.FormatRelationsString(selPawnForSocialInfo, other, relations, __result);
+            else
+                __result = ChineseKinshipHelper.AppendExtraKinshipLabels(selPawnForSocialInfo, other, __result);
+        }
+        catch (System.Exception ex)
+        {
+            Log.WarningOnce($"[BodyFluid] Chinese kinship relations UI failed: {ex.Message}",
+                selPawnForSocialInfo.thingIDNumber ^ (other.thingIDNumber * 397));
+        }
     }
 
     static void EnsureFields(System.Type entryType)
@@ -78,8 +86,16 @@ public static class Patch_ChineseKinship_GetPawnRowTooltip
         Pawn other = _otherPawnField?.GetValue(entry) as Pawn;
         if (other == null) return;
 
-        string breakdown = ChineseKinshipHelper.BuildKinshipTooltipBreakdown(selPawnForSocialInfo, other);
-        if (string.IsNullOrEmpty(breakdown)) return;
-        __result = string.IsNullOrEmpty(__result) ? breakdown : __result + "\n\n" + breakdown;
+        try
+        {
+            string breakdown = ChineseKinshipHelper.BuildKinshipTooltipBreakdown(selPawnForSocialInfo, other);
+            if (string.IsNullOrEmpty(breakdown)) return;
+            __result = string.IsNullOrEmpty(__result) ? breakdown : __result + "\n\n" + breakdown;
+        }
+        catch (System.Exception ex)
+        {
+            Log.WarningOnce($"[BodyFluid] Chinese kinship tooltip UI failed: {ex.Message}",
+                selPawnForSocialInfo.thingIDNumber ^ (other.thingIDNumber * 397));
+        }
     }
 }

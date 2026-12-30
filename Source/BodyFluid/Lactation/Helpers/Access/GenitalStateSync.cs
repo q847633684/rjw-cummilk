@@ -3,7 +3,6 @@ using System.Text;
 using Cumpilation;
 using Cumpilation.Cumflation;
 using HarmonyLib;
-using BodyFluid.Compat;
 using BodyFluid.Core;
 using BodyFluid.RJW;
 using RimWorld;
@@ -21,7 +20,7 @@ namespace BodyFluid.Lactation;
 /// <summary>
 /// 四分私处非 SexPart 状态同步与单一真相源：
 /// 排精量/爱液量 100% 读取 RJW 原生 HediffComp_SexPart.FluidAmount，不另造第二套算量公式。
-/// 仅补充实时精子活力 %、结扎、阴茎不应期 CD、外阴封口与阴道供体来源清单。
+/// 阴茎产量由解剖节点睾丸直径在 GetFluidAmount 之后乘倍率；此处只补充活力、结扎、不应期、封口与供体清单。
 /// </summary>
 public static class GenitalStateSync
 {
@@ -178,8 +177,6 @@ public static class GenitalStateSync
     {
         if (pawn?.health?.hediffSet == null) return 0f;
         if (IsVasectomized(pawn)) return 0f;
-        if (GonadzCompat.IsNeutered(pawn)) return 0f;
-        if (GonadzCompat.IsActive && GonadzCompat.GetOrganFertilityFactor(pawn, asFather: true) <= 0.001f) return 0f;
 
         bool fertile = false;
         try { fertile = Genital_Helper.has_penis_fertile(pawn); }
@@ -204,7 +201,6 @@ public static class GenitalStateSync
         {
             float testisScale = anatomy.GetTestisVitalityScale();
             if (testisScale <= 0.001f) return 0f;
-            raw *= testisScale;
         }
         return Mathf.Clamp(raw, 0.10f, 1f);
     }
@@ -245,6 +241,7 @@ public static class GenitalStateSync
         if (latexMult > 1.001f)
             sb.AppendLine("BodyFluid.GenitalTestes.LatexMult".Translate(latexMult.ToString("F2")));
 
+        AppendGonadMeasureTips(pawn, sb, male: true);
         return sb.ToString().TrimEnd();
     }
 
@@ -314,7 +311,51 @@ public static class GenitalStateSync
         else
             sb.AppendLine("BodyFluid.GenitalVagina.InseminationReady".Translate());
 
+        AppendGonadMeasureTips(pawn, sb, male: false);
         return sb.ToString().TrimEnd();
+    }
+
+    static void AppendGonadMeasureTips(Pawn pawn, StringBuilder sb, bool male)
+    {
+        Comp_PawnAnatomy anatomy = pawn?.GetAnatomyComp();
+        if (anatomy == null || sb == null) return;
+        if (!anatomy.HasActiveNodes)
+            anatomy.SyncFromRjwParts();
+
+        if (male)
+        {
+            if (!anatomy.TryGetPairedGonads(Comp_PawnAnatomy.NodeLeftTestis, Comp_PawnAnatomy.NodeRightTestis,
+                    out bool leftIntact, out float leftDiam, out bool rightIntact, out float rightDiam, out bool hasAny)
+                || !hasAny)
+                return;
+            sb.AppendLine("BodyFluid.GenitalTestes.Diameter".Translate(
+                FormatSideMeasure(leftIntact, leftDiam),
+                FormatSideMeasure(rightIntact, rightDiam)));
+            sb.AppendLine("BodyFluid.GenitalTestes.YieldMult".Translate(anatomy.GetTestisYieldMultiplier().ToString("F2")));
+            AnatomyNodeInstance scrotum = anatomy.GetNode(Comp_PawnAnatomy.NodeScrotum);
+            if (scrotum != null)
+            {
+                sb.AppendLine("BodyFluid.GenitalTestes.Scrotum".Translate(
+                    scrotum.ResolvedSlack.ToString("F2"),
+                    anatomy.GetScrotumVolumeMl().ToString("F0")));
+            }
+            return;
+        }
+
+        if (!anatomy.TryGetPairedGonads(Comp_PawnAnatomy.NodeLeftOvary, Comp_PawnAnatomy.NodeRightOvary,
+                out bool ovaryLeftIntact, out float ovaryLeftDiam, out bool ovaryRightIntact, out float ovaryRightDiam, out bool hasOvary)
+            || !hasOvary)
+            return;
+        sb.AppendLine("BodyFluid.GenitalVagina.OvaryDiameter".Translate(
+            FormatSideMeasure(ovaryLeftIntact, ovaryLeftDiam),
+            FormatSideMeasure(ovaryRightIntact, ovaryRightDiam)));
+        sb.AppendLine("BodyFluid.GenitalVagina.OvaryFertility".Translate(anatomy.GetOvaryFertilityScale().ToStringPercent()));
+    }
+
+    static string FormatSideMeasure(bool intact, float diameterCm)
+    {
+        if (!intact) return "BodyFluid.GenitalGonad.Missing".Translate();
+        return diameterCm.ToString("F1") + " cm";
     }
 
     static bool IsPenisSealed(Pawn pawn)

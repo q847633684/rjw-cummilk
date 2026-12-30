@@ -1,7 +1,7 @@
 # 真实身体部位、XML 器官树与统一权限（终版架构口径）
 
 > 本文件汇总原 `03` / `04` / `06` 的已拍板终版口径，作为现行按需真源。完整历史施工单见 `docs/archive/batches/`。
-> **已纠偏记录**：① `RJW.GonadzReloaded` 已在 `b36bbec4` 解除互斥，改走 `Compat/GonadzCompat.cs` 软反射桥共存；② 男女尿道实现为 XML `AnatomyNodeDef`（`BodyFluid_Node_UrethraMale/Female`），非真实 `BodyPartDef`。
+> **已纠偏记录**：① `RJW.GonadzReloaded` 已回到 `<incompatibleWith>`，软桥 `GonadzCompat` 已删除；② 男女尿道实现为 XML `AnatomyNodeDef`（`BodyFluid_Node_UrethraMale/Female`），非真实 `BodyPartDef`。
 
 ---
 
@@ -27,10 +27,16 @@
 
 双性尿道路由：有阴茎走 `BodyFluid_Node_UrethraMale`，仅阴道走 `BodyFluid_Node_UrethraFemale`，**均连向唯一 `BodyFluid_Bladder`**。
 
+性腺尺寸接入现行系统，不另造第二套器官：
+- 左右睾丸直径按角色稳定掷出普通 6 档（`1.5 / 3.0 / 4.5 / 6.5 / 9.0 / 12.0 cm`），平均 `4.5 cm` 对应精液产量 `×1.0`。RJW `GetFluidAmount` 仍算基础液量，本模只在阴茎结果上乘产量倍率。
+- 左右卵巢直径普通 6 档（`1.0 / 2.0 / 3.0 / 4.5 / 6.5 / 9.0 cm`），平均 `3.0 cm` 对应生育 `×1.0`。完好度沿用单侧 `0.65`。倍率写入原版 `Fertility` StatPart、RJW `PawnCapacityWorker_Fertility` 与供精受孕。
+- 阴囊松弛默认 `1.3`，容积 = 完好睾丸球体积之和 × 松弛；松弛偏低时腺体郁结加快。
+- 健康页「睾丸 / 阴道」悬停显示直径、产量或生育倍率、阴囊容积。结扎仍只让精子活力归零，不改排精量。
+`BodyFluid_Node_Penis` 只是挂在 RJW `Penis` Hediff 上的解剖节点，本模不另造真实阴茎 `BodyPartDef` 或第二套 RJW 性器官。
+
 ### 1.3 模组互斥与共存口径
 
-- **互斥（`About.xml` `<incompatibleWith>`）**：`teheeitsme525.rjwgenderorgansmod`（RJW Balls and Ovaries）、`rimworld.ekss.rjwex`、`ROBTRG.RJWGirlCumPlus`、`kcd.piercings`、`Euclidean.s16.core`、`Slug.GIY` 等（以 `About/About.xml` 为准）。
-- **已改共存**：`RJW.GonadzReloaded` 已移至 `<loadAfter>`，通过 `Source/BodyFluid/Compat/GonadzCompat.cs` 软反射桥对接。
+- **互斥（`About.xml` `<incompatibleWith>`）**：`teheeitsme525.rjwgenderorgansmod`（RJW Balls and Ovaries）、`RJW.GonadzReloaded`、`rimworld.ekss.rjwex`、`ROBTRG.RJWGirlCumPlus`、`kcd.piercings`、`Euclidean.s16.core`、`Slug.GIY` 等（以 `About/About.xml` 为准）。
 
 ---
 

@@ -104,8 +104,6 @@ internal partial class BodyFluidSettings : ModSettings
     public static bool enableMenstruationWashCumflationDrain = true;
     /// <summary>放气/漏精消退 Cumflation 时，轻度排出月经宫腔 cums（可关）。</summary>
     public static bool enableDeflateDrainMenstrualCums = true;
-    /// <summary>Gonadz 雌激素轻微调整流速（生殖内分泌；不含肚胀——肚≠乳）。</summary>
-    public static bool enableGonadzEstrogenFlowBridge = true;
     public static bool enableSexperienceMilkingXp = true;
     public static bool enableQuirksLactationBridge = true;
     public static bool enableHotSpringHygieneBonus = true;
@@ -369,7 +367,6 @@ internal partial class BodyFluidSettings : ModSettings
         Scribe_Values.Look(ref enableMenstruationFluidsBridge, "BodyFluid.EnableMenstruationFluidsBridge", true);
         Scribe_Values.Look(ref enableMenstruationWashCumflationDrain, "BodyFluid.EnableMenstruationWashCumflationDrain", true);
         Scribe_Values.Look(ref enableDeflateDrainMenstrualCums, "BodyFluid.EnableDeflateDrainMenstrualCums", true);
-        Scribe_Values.Look(ref enableGonadzEstrogenFlowBridge, "BodyFluid.EnableGonadzEstrogenFlowBridge", true);
         Scribe_Values.Look(ref enableSexperienceMilkingXp, "BodyFluid.EnableSexperienceMilkingXp", true);
         Scribe_Values.Look(ref enableQuirksLactationBridge, "BodyFluid.EnableQuirksLactationBridge", true);
         Scribe_Values.Look(ref enableHotSpringHygieneBonus, "BodyFluid.EnableHotSpringHygieneBonus", true);

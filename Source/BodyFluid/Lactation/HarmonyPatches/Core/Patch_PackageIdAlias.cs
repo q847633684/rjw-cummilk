@@ -9,7 +9,7 @@ namespace BodyFluid.Lactation;
 
 /// <summary>
 /// 旧 packageId / 旧程序集名探测软保：ModsConfig.IsActive 对 akaster.equalmilking / vegapnk.cumpilation 返回 true
-///（本模已加载时），供 Gonadz、月经 Fluids 等软检测。须在 Mod 构造里尽早 Patch。
+///（本模已加载时），供月经 Fluids 等软检测。须在 Mod 构造里尽早 Patch。
 /// About 硬依赖 / ModLister 仍需 CompatStubs 空壳（见 CompatStubs/README.md）。不伪装 ModLister。
 /// AssemblyResolve：Cumpilation / EqualMilking → BodyFluid.dll。不恢复旧 EM_* Def 或 Equal* 类型名。
 /// </summary>

@@ -5,7 +5,7 @@
 		<defName>BodyFluid_GenitalTestes</defName>
 		<hediffClass>BodyFluid.Lactation.Hediff_BodyFluidGenitalTestes</hediffClass>
 		<label>testes</label>
-		<description>Testicular sperm vitality and fertility status. Displays expected ejaculate mapped from RJW native fluid output.</description>
+		<description>Testicular sperm vitality, left/right diameter, scrotum slack, and expected ejaculate. RJW still computes the base fluid amount; testis diameter then scales that yield.</description>
 		<defaultLabelColor>(0.95,0.85,0.90)</defaultLabelColor>
 		<isBad>false</isBad>
 		<initialSeverity>0.50</initialSeverity>
@@ -95,7 +95,7 @@
 		<defName>BodyFluid_GenitalVagina</defName>
 		<hediffClass>BodyFluid.Lactation.Hediff_BodyFluidGenitalVagina</hediffClass>
 		<label>vagina</label>
-		<description>Internal fluid fill, donor source log, seal status, and insemination readiness.</description>
+		<description>Internal fluid fill, donor source log, seal status, left/right ovary diameter, and insemination readiness.</description>
 		<defaultLabelColor>(0.95,0.85,0.90)</defaultLabelColor>
 		<isBad>false</isBad>
 		<initialSeverity>0.01</initialSeverity>

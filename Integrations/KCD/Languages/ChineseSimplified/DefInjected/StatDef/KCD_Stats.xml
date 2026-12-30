@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<KCD_BodyModSuppression.label>奴隶压制偏移</KCD_BodyModSuppression.label>
+	<KCD_BodyModSuppression.description>此人的穿孔、纹身及类似改造带来的压制程度，随后会作用到压制衰减速率上。</KCD_BodyModSuppression.description>
+</LanguageData>

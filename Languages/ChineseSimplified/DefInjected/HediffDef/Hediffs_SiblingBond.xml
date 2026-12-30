@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_SiblingCoSleepEase.label>同胞同眠安稳</BodyFluid_SiblingCoSleepEase.label>
+	<BodyFluid_SiblingCoSleepEase.description>靠着成年同胞伴侣休息，泌乳带来的不适会稍微减轻。</BodyFluid_SiblingCoSleepEase.description>
+
+	<BodyFluid_SiblingAfterglowBed.label>私密余韵</BodyFluid_SiblingAfterglowBed.label>
+	<BodyFluid_SiblingAfterglowBed.description>私密卧室让亲密之后的平静持续得更久。</BodyFluid_SiblingAfterglowBed.description>
+
+	<BodyFluid_SiblingBattleBuddy.label>并肩作战</BodyFluid_SiblingBattleBuddy.label>
+	<BodyFluid_SiblingBattleBuddy.description>战斗中有同胞伴侣在侧，痛觉会稳一些。</BodyFluid_SiblingBattleBuddy.description>
+
+	<BodyFluid_SiblingRushRescue.label>紧急驰援</BodyFluid_SiblingRushRescue.label>
+	<BodyFluid_SiblingRushRescue.description>同胞伴侣倒下了——必须立刻赶到对方身边。</BodyFluid_SiblingRushRescue.description>
+
+	<BodyFluid_TwinContractMark.label>双生契约印记</BodyFluid_TwinContractMark.label>
+	<BodyFluid_TwinContractMark.description>成年同胞伴侣契约的永久印记，能稍微稳住精神崩溃。</BodyFluid_TwinContractMark.description>
+
+	<BodyFluid_TwinBondEmpathy.label>深度双生共感</BodyFluid_TwinBondEmpathy.label>
+	<BodyFluid_TwinBondEmpathy.description>相处时会分担伴侣的压力与疼痛。</BodyFluid_TwinBondEmpathy.description>
+
+	<BodyFluid_SiblingSeparationRestless.label>分离焦躁</BodyFluid_SiblingSeparationRestless.label>
+	<BodyFluid_SiblingSeparationRestless.description>双生契约仍在，但分开太久——焦躁且难以集中。</BodyFluid_SiblingSeparationRestless.description>
+
+	<BodyFluid_SiblingTraitEcho.label>双生特质回响</BodyFluid_SiblingTraitEcho.label>
+	<BodyFluid_SiblingTraitEcho.description>相处时，伴侣的核心特质会渗过来。</BodyFluid_SiblingTraitEcho.description>
+	<BodyFluid_SiblingTraitEcho.stages.0.label>浅回响</BodyFluid_SiblingTraitEcho.stages.0.label>
+	<BodyFluid_SiblingTraitEcho.stages.1.label>深回响</BodyFluid_SiblingTraitEcho.stages.1.label>
+
+	<BodyFluid_SiblingIdeoBedroom.label>封闭亲族内室</BodyFluid_SiblingIdeoBedroom.label>
+	<BodyFluid_SiblingIdeoBedroom.description>在封闭亲族教义下的私密同胞卧室。</BodyFluid_SiblingIdeoBedroom.description>
+
+	<BodyFluid_SiblingCoWorkMirror.label>镜像搭档</BodyFluid_SiblingCoWorkMirror.label>
+	<BodyFluid_SiblingCoWorkMirror.description>和同胞伴侣一起干活，节奏会稳下来。</BodyFluid_SiblingCoWorkMirror.description>
+
+	<BodyFluid_SiblingRescueDrive.label>救援冲动</BodyFluid_SiblingRescueDrive.label>
+	<BodyFluid_SiblingRescueDrive.description>伴侣陷入危机——必须冲过去。</BodyFluid_SiblingRescueDrive.description>
+
+	<BodyFluid_TwinNearDeathAnguish.label>濒死痛楚</BodyFluid_TwinNearDeathAnguish.label>
+	<BodyFluid_TwinNearDeathAnguish.description>契约伴侣濒死或刚失去至亲，注意力几乎只剩对方。</BodyFluid_TwinNearDeathAnguish.description>
+</LanguageData>

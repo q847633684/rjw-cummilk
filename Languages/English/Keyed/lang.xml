@@ -359,7 +359,6 @@
     <BodyFluid.MilkFlowGenes>Genes</BodyFluid.MilkFlowGenes>
     <BodyFluid.MilkFlowSetting>Setting</BodyFluid.MilkFlowSetting>
     <BodyFluid.MilkFlowMenstruation>Cycle</BodyFluid.MilkFlowMenstruation>
-    <BodyFluid.MilkFlowGonadz>Estrogen</BodyFluid.MilkFlowGonadz>
     <BodyFluid.MilkFlowEnvironment>Environment</BodyFluid.MilkFlowEnvironment>
     <BodyFluid.MilkFlowPressure>Pressure</BodyFluid.MilkFlowPressure>
     <BodyFluid.MilkFlowLetdown>Letdown</BodyFluid.MilkFlowLetdown>
@@ -438,6 +437,11 @@
     <BodyFluid.GenitalTestes.BlueBalls>Blue balls buildup: {0}</BodyFluid.GenitalTestes.BlueBalls>
     <BodyFluid.GenitalTestes.Drained>Drained fatigue: {0}</BodyFluid.GenitalTestes.Drained>
     <BodyFluid.GenitalTestes.LatexMult>Latex assimilation yield: ×{0}</BodyFluid.GenitalTestes.LatexMult>
+    <BodyFluid.GenitalTestes.Diameter>Testis diameter: L {0} / R {1}</BodyFluid.GenitalTestes.Diameter>
+    <BodyFluid.GenitalTestes.YieldMult>Semen yield multiplier: ×{0}</BodyFluid.GenitalTestes.YieldMult>
+    <BodyFluid.GenitalTestes.Scrotum>Scrotum slack {0}, volume ~{1} mL</BodyFluid.GenitalTestes.Scrotum>
+    <BodyFluid.GenitalGonad.Missing>missing</BodyFluid.GenitalGonad.Missing>
+    <BodyFluid.StatPartGonadFertility>Gonad size and intactness: {0}</BodyFluid.StatPartGonadFertility>
     <BodyFluid.GenitalPenis.Refractory>Refractory cooldown: ~{0} game min left</BodyFluid.GenitalPenis.Refractory>
     <BodyFluid.GenitalPenis.Ready>Status: Ready</BodyFluid.GenitalPenis.Ready>
     <BodyFluid.GenitalPenis.Streak>Recent streak (6h): {0}</BodyFluid.GenitalPenis.Streak>
@@ -451,6 +455,8 @@
     <BodyFluid.GenitalVagina.DonorLine>- {0}: {1} (~{2} mL)</BodyFluid.GenitalVagina.DonorLine>
     <BodyFluid.GenitalVagina.Pregnant>Fertility: Pregnant</BodyFluid.GenitalVagina.Pregnant>
     <BodyFluid.GenitalVagina.InseminationReady>Fertility: Ready for insemination</BodyFluid.GenitalVagina.InseminationReady>
+    <BodyFluid.GenitalVagina.OvaryDiameter>Ovary diameter: L {0} / R {1}</BodyFluid.GenitalVagina.OvaryDiameter>
+    <BodyFluid.GenitalVagina.OvaryFertility>Ovary fertility scale: {0}</BodyFluid.GenitalVagina.OvaryFertility>
     <BodyFluid.GenitalDevice.Chastity>Locked by chastity device</BodyFluid.GenitalDevice.Chastity>
     <BodyFluid.GenitalDevice.SealedPump>Locked pump (off / sealed)</BodyFluid.GenitalDevice.SealedPump>
     <BodyFluid.GenitalDevice.ForcedPump>Locked pump (forced milking)</BodyFluid.GenitalDevice.ForcedPump>
@@ -586,7 +592,6 @@
     <BodyFluid.TipModWeaning>Weaning</BodyFluid.TipModWeaning>
     <BodyFluid.TipModGenes>Genes</BodyFluid.TipModGenes>
     <BodyFluid.TipModMenstruation>Cycle</BodyFluid.TipModMenstruation>
-    <BodyFluid.TipModGonadz>Estrogen</BodyFluid.TipModGonadz>
     <BodyFluid.TipModEnvironment>Environment</BodyFluid.TipModEnvironment>
     <BodyFluid.TipModItem>{0}×{1}</BodyFluid.TipModItem>
     <BodyFluid.FoodTipLactationCompactFull>Lactation hunger 0 (pool full) · ≈{0} nutrition per full cycle</BodyFluid.FoodTipLactationCompactFull>
@@ -613,8 +618,6 @@
     <BodyFluid.EnableMenstruationWashCumflationDrainDesc>When washing clears uterine cums, also reduce Cumflation severity by a matching fraction. Requires RJW Menstruation.</BodyFluid.EnableMenstruationWashCumflationDrainDesc>
     <BodyFluid.EnableDeflateDrainMenstrualCums>Deflate → drain uterine cums</BodyFluid.EnableDeflateDrainMenstrualCums>
     <BodyFluid.EnableDeflateDrainMenstrualCumsDesc>When Cumflation severity drops from deflate/leak, lightly force-excrete menstrual cums. Requires RJW Menstruation.</BodyFluid.EnableDeflateDrainMenstrualCumsDesc>
-    <BodyFluid.EnableGonadzEstrogenFlowBridge>Gonadz estrogen flow bridge</BodyFluid.EnableGonadzEstrogenFlowBridge>
-    <BodyFluid.EnableGonadzEstrogenFlowBridgeDesc>Lightly scales milk flow from Gonadz estrogen (~1.10–0.90, higher estrogen lowers flow). Requires Gonadz Reloaded. No belly volume (belly ≠ breast).</BodyFluid.EnableGonadzEstrogenFlowBridgeDesc>
     <BodyFluid.EnableSexperienceMilkingXp>Sexperience XP from milking</BodyFluid.EnableSexperienceMilkingXp>
     <BodyFluid.EnableSexperienceMilkingXpDesc>Milking and nursing grant a little Sex skill XP when Sexperience is loaded.</BodyFluid.EnableSexperienceMilkingXpDesc>
     <BodyFluid.EnableQuirksLactationBridge>Quirks lactation bridge</BodyFluid.EnableQuirksLactationBridge>

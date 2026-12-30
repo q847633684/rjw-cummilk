@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_MilkingCeremonyOutcome.description>根据仪式品质，泌乳参与者获得短暂喷乳增益。持续 {MOODDAYS} 天，心情影响介于 {MINMOOD} 至 {MAXMOOD} 之间。</BodyFluid_MilkingCeremonyOutcome.description>
+	<BodyFluid_MilkingCeremonyOutcome.outcomeChances.0.label>尴尬</BodyFluid_MilkingCeremonyOutcome.outcomeChances.0.label>
+	<BodyFluid_MilkingCeremonyOutcome.outcomeChances.0.description>{0} 显得尴尬，事情没有收束。</BodyFluid_MilkingCeremonyOutcome.outcomeChances.0.description>
+	<BodyFluid_MilkingCeremonyOutcome.outcomeChances.1.label>平静</BodyFluid_MilkingCeremonyOutcome.outcomeChances.1.label>
+	<BodyFluid_MilkingCeremonyOutcome.outcomeChances.1.description>{0} 平静顺利。产主们感到可以喷乳。</BodyFluid_MilkingCeremonyOutcome.outcomeChances.1.description>
+	<BodyFluid_MilkingCeremonyOutcome.outcomeChances.2.label>蒙福</BodyFluid_MilkingCeremonyOutcome.outcomeChances.2.label>
+	<BodyFluid_MilkingCeremonyOutcome.outcomeChances.2.description>{0} 蒙福。喷乳在群体间顺畅流淌。</BodyFluid_MilkingCeremonyOutcome.outcomeChances.2.description>
+	<BodyFluid_MilkingCeremonyOutcome.comps.0.label>参与人数</BodyFluid_MilkingCeremonyOutcome.comps.0.label>
+</LanguageData>

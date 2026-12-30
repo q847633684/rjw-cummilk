@@ -63,8 +63,6 @@
     <li>dord.nuditymattersmore</li>
     <li>Nekonomicon.Latex</li>
     <li>rjw.shiny.expansion</li>
-    <!-- Gonadz Reloaded 先向 Pelvis 写入 ReproductiveOrgans，本模组后加载以 PatchOperationConditional 无冲突追加 BodyFluid_Bladder -->
-    <li>RJW.GonadzReloaded</li>
     <!-- 可选：Nice Health Tab 纸娃娃叠层与良性 Hediff 忽略（确保静态构造晚于对方初始化） -->
     <li>Andromeda.NiceHealthTab</li>
     <li>zoc2k.nicehealthtab.rjwgenitalia</li>
@@ -98,8 +96,9 @@
     <li>kcd.piercings</li>
     <!-- S16 内裤/内衣层已内置（Integrations/S16）；与 Euclidean.s16.core 勿同开 -->
     <li>Euclidean.s16.core</li>
-    <!-- 04 真实腔室 + 精细生殖解剖树（AnatomyNodeDef）已内置；与旧生殖器官扩展互斥（RJW.GonadzReloaded 已改为软桥共存） -->
+    <!-- 04 真实腔室 + 精细生殖解剖树（AnatomyNodeDef）已内置；与真性腺扩展互斥 -->
     <li>teheeitsme525.rjwgenderorgansmod</li>
+    <li>RJW.GonadzReloaded</li>
   </incompatibleWith>
   <description>
 Body Fluids (TianTian.BodyFluids) — RimWorld 1.7 lactation, semen/girl-cum fluid ecosystem (Cumpilation merged), living latex assimilation, hololock access control, Bio-Taiji living resonance, and sibling origin bonds. Requires Harmony, Biotech, and RJW.

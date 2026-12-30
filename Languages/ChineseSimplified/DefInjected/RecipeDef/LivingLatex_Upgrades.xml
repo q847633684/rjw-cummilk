@@ -47,4 +47,20 @@
 	<BodyFluid_UpgradeActivePetExosuit.label>升级为活性宠兽重型外骨骼</BodyFluid_UpgradeActivePetExosuit.label>
 	<BodyFluid_UpgradeActivePetExosuit.description>以活性乳胶紧身衣为核心构建狐纹重型装甲外骨骼。底衣与活性原液必须来自同一产主，成品继承产主与不低于底衣的品质。</BodyFluid_UpgradeActivePetExosuit.description>
 	<BodyFluid_UpgradeActivePetExosuit.jobString>正在升级活性宠兽重型外骨骼。</BodyFluid_UpgradeActivePetExosuit.jobString>
+
+	<BodyFluid_UpgradeActiveBra.label>升级为活性乳胶胸罩</BodyFluid_UpgradeActiveBra.label>
+	<BodyFluid_UpgradeActiveBra.description>向乳胶胸罩注入活性乳胶原液，升级为带内置吸奶泵控制的活性乳胶胸罩。</BodyFluid_UpgradeActiveBra.description>
+	<BodyFluid_UpgradeActiveBra.jobString>正在升级乳胶胸罩。</BodyFluid_UpgradeActiveBra.jobString>
+
+	<BodyFluid_UpgradeTransparentBra.label>升级为透明活性乳胶胸罩</BodyFluid_UpgradeTransparentBra.label>
+	<BodyFluid_UpgradeTransparentBra.description>用超织物精炼活性乳胶胸罩，升级为透明活性乳胶胸罩。</BodyFluid_UpgradeTransparentBra.description>
+	<BodyFluid_UpgradeTransparentBra.jobString>正在升级活性乳胶胸罩。</BodyFluid_UpgradeTransparentBra.jobString>
+
+	<BodyFluid_UpgradeActiveUnderwear.label>升级为活性乳胶内裤</BodyFluid_UpgradeActiveUnderwear.label>
+	<BodyFluid_UpgradeActiveUnderwear.description>向乳胶内裤注入活性乳胶原液，加入下身泵、导管与肛塞控制。</BodyFluid_UpgradeActiveUnderwear.description>
+	<BodyFluid_UpgradeActiveUnderwear.jobString>正在升级乳胶内裤。</BodyFluid_UpgradeActiveUnderwear.jobString>
+
+	<BodyFluid_UpgradeTransparentUnderwear.label>升级为透明活性乳胶内裤</BodyFluid_UpgradeTransparentUnderwear.label>
+	<BodyFluid_UpgradeTransparentUnderwear.description>用超织物精炼活性乳胶内裤，升级为透明活性乳胶内裤。</BodyFluid_UpgradeTransparentUnderwear.description>
+	<BodyFluid_UpgradeTransparentUnderwear.jobString>正在升级活性乳胶内裤。</BodyFluid_UpgradeTransparentUnderwear.jobString>
 </LanguageData>

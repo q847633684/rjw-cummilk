@@ -30,7 +30,7 @@
 | 设置字段 / 预设 / 种族奶 | `Core/BodyFluidSettings.cs`、`Core/BodyFluidSettings.Ui.cs`、`Core/BodyFluidSettings.RaceMilk.cs`、`UI/Widget_AdvancedSettings.cs` |
 | 体液食谱扩展 | `Gameplay/Fluids/Helpers/FluidRecipeExtender.cs`、`Gameplay/Fluids/HarmonyPatches/Patch_FluidRecipes.cs`、`Data/FluidRecipeMath.cs` |
 | ACI 血统世代 | `Modules/ACI/Core/Utilities/BloodlineGenerationMath.cs`（命名空间已统一为 `BodyFluid.ACI`） |
-| 外部软桥（含 Gonadz / Genes / NHT） | `Compat/<Mod>Compat.cs`（如 `GonadzCompat.cs`、`RjwGenesCompat.cs`、`NiceHealthTabCompat.cs`） |
+| 外部软桥（含 Genes / NHT） | `Compat/<Mod>Compat.cs`（如 `RjwGenesCompat.cs`、`NiceHealthTabCompat.cs`） |
 | Harmony 注册与常数 | `Core/PatchBootstrap.cs`、`Core/HarmonyPatchSelfCheck.cs`、`Lactation/Helpers/Core/Constants.cs` |
 | 纯公式单元测试 | `Source/BodyFluid.Tests/`（链接 `Source/BodyFluid/Data/`） |
 

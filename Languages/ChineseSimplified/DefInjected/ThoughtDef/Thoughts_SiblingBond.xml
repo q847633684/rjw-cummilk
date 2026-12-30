@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_SiblingUnspokenBond.stages.0.label>无需言语的羁绊</BodyFluid_SiblingUnspokenBond.stages.0.label>
+	<BodyFluid_SiblingUnspokenBond.stages.0.description>只有我们——不必多说。</BodyFluid_SiblingUnspokenBond.stages.0.description>
+
+	<BodyFluid_SiblingPublicAwkward.stages.0.label>被人看着</BodyFluid_SiblingPublicAwkward.stages.0.label>
+	<BodyFluid_SiblingPublicAwkward.stages.0.description>别人在看——有点尴尬。</BodyFluid_SiblingPublicAwkward.stages.0.description>
+
+	<BodyFluid_SiblingFamiliarTaste.stages.0.label>熟悉的味道</BodyFluid_SiblingFamiliarTaste.stages.0.label>
+	<BodyFluid_SiblingFamiliarTaste.stages.0.description>对方的味道以一种安静而亲密的方式安抚着我。</BodyFluid_SiblingFamiliarTaste.stages.0.description>
+
+	<BodyFluid_SiblingSharedVintage.stages.0.label>共享珍藏</BodyFluid_SiblingSharedVintage.stages.0.label>
+	<BodyFluid_SiblingSharedVintage.stages.0.description>我们分享了只属于彼此的封存饮品。</BodyFluid_SiblingSharedVintage.stages.0.description>
+
+	<BodyFluid_SiblingEntrusted.stages.0.label>彼此托付</BodyFluid_SiblingEntrusted.stages.0.label>
+	<BodyFluid_SiblingEntrusted.stages.0.description>钥匙与装备把我们系在一起——心意同步。</BodyFluid_SiblingEntrusted.stages.0.description>
+
+	<BodyFluid_SiblingReunion.stages.0.label>久别重逢</BodyFluid_SiblingReunion.stages.0.label>
+	<BodyFluid_SiblingReunion.stages.0.description>分开之后，终于又回到一起。</BodyFluid_SiblingReunion.stages.0.description>
+
+	<BodyFluid_SiblingCrisisCare.stages.0.label>危难照料</BodyFluid_SiblingCrisisCare.stages.0.label>
+	<BodyFluid_SiblingCrisisCare.stages.0.description>最痛的时候，是对方把我拉了回来。</BodyFluid_SiblingCrisisCare.stages.0.description>
+
+	<BodyFluid_SiblingIntimateAfterglow.stages.0.label>余韵（兄）</BodyFluid_SiblingIntimateAfterglow.stages.0.label>
+	<BodyFluid_SiblingIntimateAfterglow.stages.0.description>我照看自己的弟妹伴侣。</BodyFluid_SiblingIntimateAfterglow.stages.0.description>
+	<BodyFluid_SiblingIntimateAfterglow.stages.1.label>余韵（弟）</BodyFluid_SiblingIntimateAfterglow.stages.1.label>
+	<BodyFluid_SiblingIntimateAfterglow.stages.1.description>兄姐伴侣的温度还留着。</BodyFluid_SiblingIntimateAfterglow.stages.1.description>
+	<BodyFluid_SiblingIntimateAfterglow.stages.2.label>余韵（姐）</BodyFluid_SiblingIntimateAfterglow.stages.2.label>
+	<BodyFluid_SiblingIntimateAfterglow.stages.2.description>我照看自己的弟妹伴侣。</BodyFluid_SiblingIntimateAfterglow.stages.2.description>
+	<BodyFluid_SiblingIntimateAfterglow.stages.3.label>余韵（妹）</BodyFluid_SiblingIntimateAfterglow.stages.3.label>
+	<BodyFluid_SiblingIntimateAfterglow.stages.3.description>兄姐伴侣的照料还围着我。</BodyFluid_SiblingIntimateAfterglow.stages.3.description>
+
+	<BodyFluid_SiblingMilestoneYear.stages.0.label>相伴一年</BodyFluid_SiblingMilestoneYear.stages.0.label>
+	<BodyFluid_SiblingMilestoneYear.stages.0.description>整整一年守在彼此身边——羁绊更深了。</BodyFluid_SiblingMilestoneYear.stages.0.description>
+
+	<BodyFluid_SiblingMilestoneKey.stages.0.label>钥匙交缠</BodyFluid_SiblingMilestoneKey.stages.0.label>
+	<BodyFluid_SiblingMilestoneKey.stages.0.description>一季又一季握着对方的全息钥匙——信任成了习惯。</BodyFluid_SiblingMilestoneKey.stages.0.description>
+
+	<BodyFluid_SiblingPairedLatex.stages.0.label>成对乳胶</BodyFluid_SiblingPairedLatex.stages.0.label>
+	<BodyFluid_SiblingPairedLatex.stages.0.description>成套的活性乳胶——光泽与形状里的无声约定。</BodyFluid_SiblingPairedLatex.stages.0.description>
+
+	<BodyFluid_SiblingEmotionShare.stages.0.label>有你在</BodyFluid_SiblingEmotionShare.stages.0.label>
+	<BodyFluid_SiblingEmotionShare.stages.0.description>透过连结，对方的镇定托住了我的压力。</BodyFluid_SiblingEmotionShare.stages.0.description>
+
+	<BodyFluid_SiblingEmotionBuffer.stages.0.label>共享平静</BodyFluid_SiblingEmotionBuffer.stages.0.label>
+	<BodyFluid_SiblingEmotionBuffer.stages.0.description>短暂挡住情绪失控的缓冲。</BodyFluid_SiblingEmotionBuffer.stages.0.description>
+
+	<BodyFluid_SiblingForcedNecessity.stages.0.label>别无选择</BodyFluid_SiblingForcedNecessity.stages.0.label>
+	<BodyFluid_SiblingForcedNecessity.stages.0.description>为了活下去，只能接受外人的帮助。</BodyFluid_SiblingForcedNecessity.stages.0.description>
+
+	<BodyFluid_SiblingSelfAcceptance.stages.0.label>我们本就如此</BodyFluid_SiblingSelfAcceptance.stages.0.label>
+	<BodyFluid_SiblingSelfAcceptance.stages.0.description>这份羁绊正适合我们。</BodyFluid_SiblingSelfAcceptance.stages.0.description>
+
+	<BodyFluid_SiblingPartnerMutual.stages.0.label>只有你</BodyFluid_SiblingPartnerMutual.stages.0.label>
+	<BodyFluid_SiblingPartnerMutual.stages.0.description>同胞伴侣仍像家一样。</BodyFluid_SiblingPartnerMutual.stages.0.description>
+
+	<BodyFluid_SiblingColonyWhisper.stages.0.label>不该看见</BodyFluid_SiblingColonyWhisper.stages.0.label>
+	<BodyFluid_SiblingColonyWhisper.stages.0.description>那种事该关起门来。</BodyFluid_SiblingColonyWhisper.stages.0.description>
+
+	<BodyFluid_SiblingMealFavor.stages.0.label>留了一份</BodyFluid_SiblingMealFavor.stages.0.label>
+	<BodyFluid_SiblingMealFavor.stages.0.description>做了点好吃的，想起了对方的味道。</BodyFluid_SiblingMealFavor.stages.0.description>
+
+	<BodyFluid_SiblingMealTogether.stages.0.label>同桌而食</BodyFluid_SiblingMealTogether.stages.0.label>
+	<BodyFluid_SiblingMealTogether.stages.0.description>坐在同胞伴侣旁边吃饭，心里会稳一些。</BodyFluid_SiblingMealTogether.stages.0.description>
+
+	<BodyFluid_SiblingArtBond.stages.0.label>颜料里的故事</BodyFluid_SiblingArtBond.stages.0.label>
+	<BodyFluid_SiblingArtBond.stages.0.description>我塑这件作品时，对方就在附近。</BodyFluid_SiblingArtBond.stages.0.description>
+
+	<BodyFluid_SiblingPartnerLeaving.stages.0.label>别独自离开</BodyFluid_SiblingPartnerLeaving.stages.0.label>
+	<BodyFluid_SiblingPartnerLeaving.stages.0.description>同胞伴侣离开了地图——我们本该一起走。</BodyFluid_SiblingPartnerLeaving.stages.0.description>
+
+	<BodyFluid_SiblingSharedFacilityIrritant.stages.0.label>拥挤的床</BodyFluid_SiblingSharedFacilityIrritant.stages.0.label>
+	<BodyFluid_SiblingSharedFacilityIrritant.stages.0.description>我们只想彼此相守，陌生人却靠得太近。</BodyFluid_SiblingSharedFacilityIrritant.stages.0.description>
+
+	<BodyFluid_SiblingNightTalk.stages.0.label>夜谈</BodyFluid_SiblingNightTalk.stages.0.label>
+	<BodyFluid_SiblingNightTalk.stages.0.description>睡前说起旧日——安静的暖意。</BodyFluid_SiblingNightTalk.stages.0.description>
+
+	<BodyFluid_SiblingGuardJealousy.stages.0.label>别碰</BodyFluid_SiblingGuardJealousy.stages.0.label>
+	<BodyFluid_SiblingGuardJealousy.stages.0.description>有人插手我的同胞伴侣——我不会忘。</BodyFluid_SiblingGuardJealousy.stages.0.description>
+
+	<BodyFluid_SiblingMemorialGrief.stages.0.label>半个我没了</BodyFluid_SiblingMemorialGrief.stages.0.label>
+	<BodyFluid_SiblingMemorialGrief.stages.0.description>我的同胞伴侣死了。</BodyFluid_SiblingMemorialGrief.stages.0.description>
+</LanguageData>

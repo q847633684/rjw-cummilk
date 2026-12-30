@@ -193,6 +193,47 @@ public static class LatexApparelVisualCache
     static readonly object CacheLock = new();
     static readonly Dictionary<TexCacheKey, Texture2D> TextureCache = new();
     static readonly Dictionary<GraphicCacheKey, Graphic_LatexStylizedMulti> GraphicCache = new();
+    static readonly Dictionary<GroundLineageKey, Graphic> GroundLineageCache = new();
+
+    readonly struct GroundLineageKey : IEquatable<GroundLineageKey>
+    {
+        public readonly string Path;
+        public readonly LatexVisualMode Mode;
+        public readonly LivingLatexLineage Lineage;
+        public readonly Color Color;
+        public readonly Vector2 DrawSize;
+
+        public GroundLineageKey(string path, LatexVisualMode mode, LivingLatexLineage lineage, Color color, Vector2 drawSize)
+        {
+            Path = path ?? string.Empty;
+            Mode = mode;
+            Lineage = lineage;
+            Color = color;
+            DrawSize = drawSize;
+        }
+
+        public bool Equals(GroundLineageKey other)
+            => string.Equals(Path, other.Path, StringComparison.Ordinal)
+               && Mode == other.Mode
+               && Lineage == other.Lineage
+               && Color == other.Color
+               && DrawSize == other.DrawSize;
+
+        public override bool Equals(object obj) => obj is GroundLineageKey other && Equals(other);
+
+        public override int GetHashCode()
+        {
+            unchecked
+            {
+                int hash = Path.GetHashCode();
+                hash = (hash * 397) ^ (int)Mode;
+                hash = (hash * 397) ^ (int)Lineage;
+                hash = (hash * 397) ^ Color.GetHashCode();
+                hash = (hash * 397) ^ DrawSize.GetHashCode();
+                return hash;
+            }
+        }
+    }
 
     public static bool IsTransparent(LatexVisualMode mode)
         => mode == LatexVisualMode.ActiveTransparent || mode == LatexVisualMode.Sheer;
@@ -204,6 +245,7 @@ public static class LatexApparelVisualCache
             // 只丢引用。Graphic_ActiveLatexSingle 等会继续握着旧材质，Destroy 会粉图。
             TextureCache.Clear();
             GraphicCache.Clear();
+            GroundLineageCache.Clear();
         }
     }
 
@@ -299,6 +341,38 @@ public static class LatexApparelVisualCache
         lock (CacheLock)
         {
             GraphicCache[key] = created;
+        }
+        return created;
+    }
+
+    public static Graphic StylizeGroundGraphic(Graphic graphic, Apparel apparel)
+    {
+        if (graphic == null || apparel == null) return graphic;
+
+        LivingLatexLineage lineage = apparel.TryGetComp<Comp_LivingLatexSuit>()?.lineage ?? LivingLatexLineage.None;
+        if (lineage == LivingLatexLineage.None) return graphic;
+
+        LatexVisualMode mode = GetDeclaredVisualMode(apparel.def);
+        if (mode == LatexVisualMode.None) return graphic;
+
+        ApparelVisualParams visualParams = ApparelVisualParams.FromPreset(
+            mode,
+            lineage,
+            apparel.def.GetModExtension<DefModExtension_ApparelVisualStyle>());
+        var key = new GroundLineageKey(graphic.path, mode, lineage, graphic.color, graphic.drawSize);
+        lock (CacheLock)
+        {
+            if (GroundLineageCache.TryGetValue(key, out Graphic cached) && cached != null)
+                return cached;
+        }
+
+        Texture2D srcTex = ContentFinder<Texture2D>.Get(graphic.path, reportFailure: false);
+        if (srcTex == null) return graphic;
+
+        var created = new Graphic_LatexGroundSingle(graphic, visualParams, srcTex);
+        lock (CacheLock)
+        {
+            GroundLineageCache[key] = created;
         }
         return created;
     }
@@ -549,7 +623,10 @@ public abstract class Graphic_LatexStylizedSingleBase : Graphic_Single
         Texture2D srcTex = base.MatSingle?.mainTexture as Texture2D
                            ?? ContentFinder<Texture2D>.Get(req.path, reportFailure: false);
         if (srcTex != null)
-            _stylizedMat = LatexApparelVisualCache.BuildStylizedMaterial(srcTex, VisualMode, LivingLatexLineage.None, req.color);
+        {
+            ApparelVisualParams visualParams = ApparelVisualStyleRegistry.ResolveGroundParams(req.path, VisualMode);
+            _stylizedMat = LatexApparelVisualCache.BuildStylizedMaterial(srcTex, visualParams, req.color);
+        }
     }
 
     public override Material MatSingle => _stylizedMat ?? base.MatSingle;
@@ -583,4 +660,23 @@ public sealed class Graphic_SheerApparelSingle : Graphic_LatexStylizedSingleBase
 public sealed class Graphic_GlossyApparelSingle : Graphic_LatexStylizedSingleBase
 {
     protected override LatexVisualMode VisualMode => LatexVisualMode.Glossy;
+}
+
+public sealed class Graphic_LatexGroundSingle : Graphic_Single
+{
+    readonly Material _mat;
+
+    public Graphic_LatexGroundSingle(Graphic source, ApparelVisualParams visualParams, Texture2D srcTex)
+    {
+        path = source.path;
+        drawSize = source.drawSize;
+        data = source.data;
+        color = source.color;
+        colorTwo = source.colorTwo;
+        _mat = LatexApparelVisualCache.BuildStylizedMaterial(srcTex, visualParams, source.color);
+    }
+
+    public override Material MatSingle => _mat ?? BaseContent.BadMat;
+
+    public override Material MatAt(Rot4 rot, Thing thing = null) => MatSingle;
 }

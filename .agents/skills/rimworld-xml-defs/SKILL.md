@@ -37,7 +37,7 @@ description: Validate and edit RimWorld Mod XML files (Defs, Patches, Mods, Inte
 - `About.xml`：
   - `supportedVersions` 仅 `1.7`。
   - `loadBefore` 注意循环依赖：`eltoro.rjw.menstruation.fluids`、`Vegapnk.rjw.genes`、`rjw.parasite`。
-  - **`RJW.GonadzReloaded` 已改为软桥共存**（在 `<loadAfter>`，不在 `<incompatibleWith>`）。
+  - **`RJW.GonadzReloaded` 与 `teheeitsme525.rjwgenderorgansmod` 均在 `<incompatibleWith>`**（本模已有完整 `AnatomyNodeDef` 树，不与真性腺扩展同开）。
   - **Won't-Do**：绝不在 `About.xml` 的 `<loadAfter>` 补回 `rim.job.world.onahole`。
 
 ## 5. 编辑后快速校验命令（PowerShell 5.1）

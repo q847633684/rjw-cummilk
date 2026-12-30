@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 	<BodyFluid_GenitalTestes.label>睾丸</BodyFluid_GenitalTestes.label>
-	<BodyFluid_GenitalTestes.description>记录实时精子活力与生育状态，并直接按 RJW 原生流体量映射显示预期单次排精量。</BodyFluid_GenitalTestes.description>
+	<BodyFluid_GenitalTestes.description>记录实时精子活力、左右睾丸直径、阴囊松弛与预期排精量。基础液量仍由 RJW 计算，再按睾丸直径缩放产量。</BodyFluid_GenitalTestes.description>
 	<BodyFluid_GenitalTestes.stages.0.label>无精 / 结扎</BodyFluid_GenitalTestes.stages.0.label>
 	<BodyFluid_GenitalTestes.stages.1.label>虚弱</BodyFluid_GenitalTestes.stages.1.label>
 	<BodyFluid_GenitalTestes.stages.2.label>正常</BodyFluid_GenitalTestes.stages.2.label>
@@ -22,7 +22,7 @@
 	<BodyFluid_GenitalVulva.stages.3.label>泛滥</BodyFluid_GenitalVulva.stages.3.label>
 
 	<BodyFluid_GenitalVagina.label>阴道</BodyFluid_GenitalVagina.label>
-	<BodyFluid_GenitalVagina.description>汇总腔内体液充盈度、供体来源清单、封口状态与受孕就绪提示。</BodyFluid_GenitalVagina.description>
+	<BodyFluid_GenitalVagina.description>汇总腔内体液充盈度、供体来源清单、封口状态、左右卵巢直径与受孕就绪提示。</BodyFluid_GenitalVagina.description>
 	<BodyFluid_GenitalVagina.stages.0.label>空闲</BodyFluid_GenitalVagina.stages.0.label>
 	<BodyFluid_GenitalVagina.stages.1.label>微量残留</BodyFluid_GenitalVagina.stages.1.label>
 	<BodyFluid_GenitalVagina.stages.2.label>充盈</BodyFluid_GenitalVagina.stages.2.label>

@@ -26,6 +26,11 @@ public class AnatomyNodeInstance : IExposable
     public string nodeDefName;
     public bool intact = true;
     public bool vasectomized;
+    /// <summary>本节点直径（cm）。0 表示尚未写入，读取时回落到 Def 默认。</summary>
+    public float diameterCm;
+    /// <summary>阴囊松弛。0 表示尚未写入，读取时回落到 Def 默认。</summary>
+    public float slack;
+    public bool sizeRolled;
 
     private AnatomyNodeDef _cachedDef;
 
@@ -33,12 +38,46 @@ public class AnatomyNodeInstance : IExposable
         ? null
         : DefDatabase<AnatomyNodeDef>.GetNamedSilentFail(nodeDefName);
 
+    public float ResolvedDiameterCm => AnatomyRoutingMath.ResolveReservedMeasure(diameterCm, Def?.defaultDiameterCm ?? 0f);
+    public float ResolvedSlack => AnatomyRoutingMath.ResolveReservedMeasure(slack, Def?.defaultSlack ?? 0f);
+
+    public void EnsureGonadMeasures(int pawnThingId)
+    {
+        AnatomyNodeDef def = Def;
+        if (def == null) return;
+        bool usesDiameter = def.defaultDiameterCm > 0f;
+        bool usesSlack = def.defaultSlack > 0f;
+        if (!usesDiameter && !usesSlack) return;
+
+        if (!sizeRolled)
+        {
+            int seed = AnatomyRoutingMath.StableGonadSeed(pawnThingId, parentLoadId, nodeDefName);
+            if (usesDiameter)
+            {
+                diameterCm = nodeDefName == Comp_PawnAnatomy.NodeLeftOvary || nodeDefName == Comp_PawnAnatomy.NodeRightOvary
+                    ? AnatomyRoutingMath.RollOvaryDiameterCm(seed)
+                    : AnatomyRoutingMath.RollTestisDiameterCm(seed);
+            }
+            if (usesSlack)
+                slack = AnatomyRoutingMath.RollScrotumSlack(seed);
+            sizeRolled = true;
+        }
+
+        if (diameterCm <= 0f && usesDiameter)
+            diameterCm = def.defaultDiameterCm;
+        if (slack <= 0f && usesSlack)
+            slack = def.defaultSlack;
+    }
+
     public void ExposeData()
     {
         Scribe_Values.Look(ref parentLoadId, "parentLoadId", -1);
         Scribe_Values.Look(ref nodeDefName, "nodeDefName");
         Scribe_Values.Look(ref intact, "intact", true);
         Scribe_Values.Look(ref vasectomized, "vasectomized", false);
+        Scribe_Values.Look(ref diameterCm, "diameterCm", 0f);
+        Scribe_Values.Look(ref slack, "slack", 0f);
+        Scribe_Values.Look(ref sizeRolled, "sizeRolled", false);
     }
 }
 
@@ -54,6 +93,7 @@ public class Comp_PawnAnatomy : ThingComp
     public const string NodeRightTestis = "BodyFluid_Node_RightTestis";
     public const string NodeLeftOvary = "BodyFluid_Node_LeftOvary";
     public const string NodeRightOvary = "BodyFluid_Node_RightOvary";
+    public const string NodeScrotum = "BodyFluid_Node_Scrotum";
     public const string NodeUrethraMale = "BodyFluid_Node_UrethraMale";
     public const string NodeUrethraFemale = "BodyFluid_Node_UrethraFemale";
 
@@ -91,7 +131,8 @@ public class Comp_PawnAnatomy : ThingComp
         bool strained = IsUnderChastityOrForcedPump(pawn);
         if (strained)
         {
-            glandCongestionLevel = UnityEngine.Mathf.Clamp01(glandCongestionLevel + GlandCongestionAccumPerRare);
+            float accum = GlandCongestionAccumPerRare * GetScrotumCongestionMult();
+            glandCongestionLevel = UnityEngine.Mathf.Clamp01(glandCongestionLevel + accum);
         }
         else if (glandCongestionLevel > 0f)
         {
@@ -254,16 +295,16 @@ public class Comp_PawnAnatomy : ThingComp
         for (int p = 0; p < activeParents.Count; p++)
             activeLoadIds.Add(activeParents[p].loadId);
 
-        Dictionary<string, (bool intact, bool vasectomized)> staleByDef = null;
+        Dictionary<string, (bool intact, bool vasectomized, float diameterCm, float slack, bool sizeRolled)> staleByDef = null;
         for (int i = 0; i < nodes.Count; i++)
         {
             var inst = nodes[i];
             if (inst == null || string.IsNullOrEmpty(inst.nodeDefName)) continue;
             if (!activeLoadIds.Contains(inst.parentLoadId))
             {
-                staleByDef ??= new Dictionary<string, (bool, bool)>();
+                staleByDef ??= new Dictionary<string, (bool, bool, float, float, bool)>();
                 if (!staleByDef.ContainsKey(inst.nodeDefName))
-                    staleByDef[inst.nodeDefName] = (inst.intact, inst.vasectomized);
+                    staleByDef[inst.nodeDefName] = (inst.intact, inst.vasectomized, inst.diameterCm, inst.slack, inst.sizeRolled);
             }
         }
 
@@ -287,17 +328,26 @@ public class Comp_PawnAnatomy : ThingComp
                         ? (SexperienceCompat.TryGetHymenIntact(pawn) ?? true)
                         : true;
                     bool initialVas = false;
+                    float initialDiameter = def.defaultDiameterCm;
+                    float initialSlack = def.defaultSlack;
+                    bool initialRolled = false;
                     if (staleByDef != null && staleByDef.TryGetValue(def.defName, out var prev))
                     {
                         initialIntact = prev.intact;
                         initialVas = prev.vasectomized;
+                        if (prev.diameterCm > 0f) initialDiameter = prev.diameterCm;
+                        if (prev.slack > 0f) initialSlack = prev.slack;
+                        initialRolled = prev.sizeRolled || prev.diameterCm > 0f || prev.slack > 0f;
                     }
                     nodes.Add(new AnatomyNodeInstance
                     {
                         parentLoadId = ap.loadId,
                         nodeDefName = def.defName,
                         intact = initialIntact,
-                        vasectomized = initialVas
+                        vasectomized = initialVas,
+                        diameterCm = initialDiameter,
+                        slack = initialSlack,
+                        sizeRolled = initialRolled
                     });
                 }
             }
@@ -308,9 +358,10 @@ public class Comp_PawnAnatomy : ThingComp
             var inst = nodes[i];
             if (inst == null || string.IsNullOrEmpty(inst.nodeDefName) || !wanted.Contains((inst.parentLoadId, inst.nodeDefName)))
                 nodes.RemoveAt(i);
+            else
+                inst.EnsureGonadMeasures(pawn.thingIDNumber);
         }
         SyncHymenFromExternal();
-        SyncGonadsFromExternal();
     }
 
     int FindNodeIndex(int parentLoadId, string defName)
@@ -383,31 +434,6 @@ public class Comp_PawnAnatomy : ThingComp
             var n = nodes[i];
             if (n != null && n.nodeDefName == NodeHymen)
                 n.intact = extIntact.Value;
-        }
-    }
-
-    public void SyncGonadsFromExternal()
-    {
-        if (nodes == null || Pawn == null) return;
-        if (GonadzCompat.TryGetTestisIntactStates(Pawn, out bool lt, out bool rt))
-        {
-            for (int i = 0; i < nodes.Count; i++)
-            {
-                var n = nodes[i];
-                if (n == null) continue;
-                if (n.nodeDefName == NodeLeftTestis) n.intact = lt;
-                else if (n.nodeDefName == NodeRightTestis) n.intact = rt;
-            }
-        }
-        if (GonadzCompat.TryGetOvaryIntactStates(Pawn, out bool lo, out bool ro))
-        {
-            for (int i = 0; i < nodes.Count; i++)
-            {
-                var n = nodes[i];
-                if (n == null) continue;
-                if (n.nodeDefName == NodeLeftOvary) n.intact = lo;
-                else if (n.nodeDefName == NodeRightOvary) n.intact = ro;
-            }
         }
     }
 
@@ -503,6 +529,89 @@ public class Comp_PawnAnatomy : ThingComp
         if (!hasAnyTestis) return anyVas ? 0f : 1f;
         return AnatomyRoutingMath.ComputeTestisVitalityScale(anyLeftIntact, anyRightIntact, anyVas);
     }
+
+    public float GetTestisYieldMultiplier()
+    {
+        if (!TryGetPairedGonads(NodeLeftTestis, NodeRightTestis, out bool leftIntact, out float leftDiam, out bool rightIntact, out float rightDiam, out bool hasAny))
+            return 1f;
+        if (!hasAny) return 1f;
+        return AnatomyRoutingMath.ComputeTestisYieldMultiplier(leftIntact, leftDiam, rightIntact, rightDiam);
+    }
+
+    public float GetTestisFertilityScale()
+    {
+        if (!TryGetPairedGonads(NodeLeftTestis, NodeRightTestis, out bool leftIntact, out float leftDiam, out bool rightIntact, out float rightDiam, out bool hasAny))
+            return 1f;
+        if (!hasAny) return 1f;
+        return AnatomyRoutingMath.ComputeTestisFertilityScale(leftIntact, leftDiam, rightIntact, rightDiam);
+    }
+
+    public float GetOvaryFertilityScale()
+    {
+        if (!TryGetPairedGonads(NodeLeftOvary, NodeRightOvary, out bool leftIntact, out float leftDiam, out bool rightIntact, out float rightDiam, out bool hasAny))
+            return 1f;
+        if (!hasAny) return 1f;
+        return AnatomyRoutingMath.ComputeOvaryFertilityScale(leftIntact, leftDiam, rightIntact, rightDiam);
+    }
+
+    /// <summary>有卵巢用卵巢，有睾丸再乘睾丸；双性两边都乘。无对应节点时为 1。</summary>
+    public float GetGonadFertilityScale()
+    {
+        float scale = 1f;
+        bool hasOvary = GetNode(NodeLeftOvary) != null || GetNode(NodeRightOvary) != null;
+        bool hasTestis = GetNode(NodeLeftTestis) != null || GetNode(NodeRightTestis) != null;
+        if (hasOvary) scale *= GetOvaryFertilityScale();
+        if (hasTestis) scale *= GetTestisFertilityScale();
+        return scale;
+    }
+
+    public float GetScrotumVolumeMl()
+    {
+        if (!TryGetPairedGonads(NodeLeftTestis, NodeRightTestis, out bool leftIntact, out float leftDiam, out bool rightIntact, out float rightDiam, out bool hasAny) || !hasAny)
+            return 0f;
+        AnatomyNodeInstance scrotum = GetNode(NodeScrotum);
+        float slack = scrotum?.ResolvedSlack ?? AnatomyRoutingMath.DefaultScrotumSlack;
+        return AnatomyRoutingMath.ComputeScrotumVolumeMl(leftIntact, leftDiam, rightIntact, rightDiam, slack);
+    }
+
+    public float GetScrotumCongestionMult()
+    {
+        AnatomyNodeInstance scrotum = GetNode(NodeScrotum);
+        if (scrotum == null) return 1f;
+        return AnatomyRoutingMath.ComputeScrotumCongestionMult(scrotum.ResolvedSlack);
+    }
+
+    public bool TryGetPairedGonads(
+        string leftDef, string rightDef,
+        out bool leftIntact, out float leftDiameterCm,
+        out bool rightIntact, out float rightDiameterCm,
+        out bool hasAny)
+    {
+        leftIntact = false;
+        rightIntact = false;
+        leftDiameterCm = 0f;
+        rightDiameterCm = 0f;
+        hasAny = false;
+        if (nodes == null) return false;
+        for (int i = 0; i < nodes.Count; i++)
+        {
+            AnatomyNodeInstance n = nodes[i];
+            if (n == null) continue;
+            if (n.nodeDefName == leftDef)
+            {
+                hasAny = true;
+                leftIntact |= n.intact;
+                if (n.intact) leftDiameterCm = n.ResolvedDiameterCm;
+            }
+            else if (n.nodeDefName == rightDef)
+            {
+                hasAny = true;
+                rightIntact |= n.intact;
+                if (n.intact) rightDiameterCm = n.ResolvedDiameterCm;
+            }
+        }
+        return true;
+    }
 }
 
 /// <summary>Comp_PawnAnatomy 瞬态缓存（按 pawn.thingIDNumber 索引；读档/新局由 EmTransientCache.ClearAll 清空）。</summary>
@@ -520,6 +629,24 @@ public static class PawnAnatomyUtility
         if (comp != null)
             Cache[pawn.thingIDNumber] = comp;
         return comp;
+    }
+
+    public static float GetGonadFertilityScale(Pawn pawn)
+    {
+        Comp_PawnAnatomy anatomy = pawn.GetAnatomyComp();
+        if (anatomy == null) return 1f;
+        if (!anatomy.HasActiveNodes)
+            anatomy.SyncFromRjwParts();
+        return anatomy.GetGonadFertilityScale();
+    }
+
+    public static float GetOvaryFertilityScale(Pawn pawn)
+    {
+        Comp_PawnAnatomy anatomy = pawn.GetAnatomyComp();
+        if (anatomy == null) return 1f;
+        if (!anatomy.HasActiveNodes)
+            anatomy.SyncFromRjwParts();
+        return anatomy.GetOvaryFertilityScale();
     }
 
     public static void ClearTransientCaches()

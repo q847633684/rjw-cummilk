@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/StatDef[defName="Fertility"]/parts</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/StatDef[defName="Fertility"]/parts</xpath>
+			<value>
+				<li Class="BodyFluid.Lactation.StatPart_BodyFluidGonadFertility" />
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/StatDef[defName="Fertility"]</xpath>
+			<value>
+				<parts>
+					<li Class="BodyFluid.Lactation.StatPart_BodyFluidGonadFertility" />
+				</parts>
+			</value>
+		</nomatch>
+	</Operation>
+</Patch>

@@ -44,7 +44,7 @@ description: Apply Body Fluids (体液 / TianTian.BodyFluids) C# and Harmony arc
 1. `PackageIdAlias`（`BodyFluidMod` 构造期 `ApplyEarly`）
 2. `BodyFluid.{Lactation,Fluids,Latex,Bond,Gear}` 有界枚举（跳过 `Patch_CompMilkable`）+ 手动 `Patch_CompMilkable`、`JobDriver_Ingest_MilkProductCheck`、`Patch_ProlactinAddiction`
 3. `Cumpilation.*` + `CumpilationIntegration.ApplyPatches`
-4. `BodyFluid.Compat` 属性补丁 + 显式 `ApplyPatches`（`Menstruation`、`Vme`、`NiceHealthTab`、`DurAftermathVisuals`、`Onahole`、`RimworldAnimations`、`DubsBadHygiene`、`RjwGenes`、`SiblingGenes`、`Sexperience`、`Gonadz`、`AnatomyXRay`）
+4. `BodyFluid.Compat` 属性补丁 + 显式 `ApplyPatches`（`Menstruation`、`Vme`、`NiceHealthTab`、`DurAftermathVisuals`、`Onahole`、`RimworldAnimations`、`DubsBadHygiene`、`RjwGenes`、`SiblingGenes`、`Sexperience`、`AnatomyXRay`）
 5. `RjwPatchBootstrap.Apply`（`BodyFluid.RJW`）
 6. `BodyFluid.KCD` 有界枚举（`5b`）
 7. `AciPatchBootstrap.Apply`（`BodyFluid.ACI`，仅 `ModsConfig.BiotechActive`）

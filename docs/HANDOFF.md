@@ -15,23 +15,24 @@
 
 ## 最近交接
 
-## [2026-12-30 16:46] Grok 4.7 | Domain: 业务玩法 | Base: f09e0a9d -> WIP
-- **完成内容**：按用户要求恢复乳胶细腻观感。`GetOrCreateTexture` 重新按像素处理压暗、高光和透明高光回实；结果仍按源贴图缓存。透明暗部也乘血统/XML 染色。XML 观感真源、仅纳米主衣可切换样式这两条保持不变。
-- **改动文件**：`Source/BodyFluid/Gameplay/Latex/Helpers/LatexApparelVisualCache.cs`、`docs/{PROGRESS,HANDOFF,QA_CHECKLIST}.md`
-- **验证证据**：`dotnet build Source/BodyFluid.sln -c 1.7 -m:1` 0 警告 0 错误。
-- **遗留 / 交给下一棒**：未提交。细腻效果会在首次穿戴时生成缓存贴图，属预期。
-- **待实机验证**：`docs/QA_CHECKLIST.md` **4.11**
+## [2026-12-30 19:20] Grok 4.7 | Domain: 业务玩法 / 纯计算 / UI | Base: 9ff748d5 -> WIP
+- **完成内容**：把睾丸直径、卵巢直径、阴囊松弛接入现行系统。RJW 仍算基础排精量，阴茎 `GetFluidAmount` 再乘睾丸产量；卵巢/睾丸完好度与直径进入原版 Fertility、RJW 生育与供精；阴囊松弛决定容积并修正郁结速度；健康页悬停显示。
+- **改动文件**：`AnatomyRoutingMath.cs`、`AnatomyAndSideDrainTests.cs`、`Comp_PawnAnatomy.cs`、`GenitalStateSync.cs`、`Patch_SexPart_GonadFluidYield.cs`、`RJWSexAndFertility.cs`、`RjwInseminationHelper.cs`、`StatPart_BodyFluidGonadFertility.cs`、`Patches/StatPart_BodyFluidGonadFertility.xml`、`HarmonyPatchSelfCheck.cs`、`Languages/{English,ChineseSimplified}/Keyed/lang.xml`、`Defs/HediffDefs/Genital_FourPart_States.xml`、`docs/{PROGRESS,HANDOFF,QA_CHECKLIST,reference/permissions-and-anatomy}.md`
+- **验证证据**：`dotnet build Source/BodyFluid.sln -c 1.7 -m:1` 0 警告 0 错误；`dotnet test` 124/124；主包 Keyed 1813 1:1；相关 XML 解析通过；DLL 含 `Patch_SexPart_GonadFluidYield` 与 `StatPart_BodyFluidGonadFertility`。
+- **遗留 / 交给下一棒**：未提交。激素条和阴囊过大减速未做。
+- **待实机验证**：`docs/QA_CHECKLIST.md` **3.6**
 
-## [2026-12-30 16:40] Grok 4.7 | Domain: 业务玩法 / 外部兼容与 XML | Base: f09e0a9d -> WIP
-- **完成内容**：按「乳胶服装大修分析」落地清理，未合并衣服 Def。静态衣服只认 XML 观感；仅 `BodyFluid_NanoBodysuit` 可运行时切换样式。透明/不透明活体衣仍是两件，共用原贴图。外观改为材质染色 + `Cutout`/`Transparent`，不再 CPU 复制像素。活体胸罩/内裤继续 `sarApparelPartAlias` 复用 RDF 图。`RDF_Dollsuit` SAR 1293 张中仅 515 张哈希唯一，约 650 张为 1096 字节占位图；本轮不删，待目视后再清。
-- **改动文件**：`LatexApparelVisualCache.cs`、`NanoBodysuitUtility.cs`、`Patch_NanoBodysuit.cs`、`NiceHealthTabQuickMenu.cs`、`docs/{PROGRESS,HANDOFF,QA_CHECKLIST,ART_BACKLOG}.md`
-- **验证证据**：`dotnet build Source/BodyFluid.sln -c 1.7 -m:1` 0 警告 0 错误。未跑 `PrePushCheck.ps1`。
-- **遗留 / 交给下一棒**：未提交。Dollsuit SAR 占位图清理需实机确认后再做。衣服 Def 暂不合并。
-- **待实机验证**：`docs/QA_CHECKLIST.md` **4.11**
+## [2026-12-30 18:55] Grok 4.7 | Domain: 业务玩法 / 纯计算 | Base: 9ff748d5 -> WIP
+- **完成内容**：确认本模没有另做真实阴茎。在左右睾丸、左右卵巢、阴囊 `AnatomyNodeDef` 上预留直径/松弛字段与实例存档，默认 4.5 cm / 3.0 cm / 1.3。
+- **改动文件**：`AnatomyNodeDef.cs`、`Comp_PawnAnatomy.cs`、`AnatomyRoutingMath.cs`、`AnatomyAndSideDrainTests.cs`、`Defs/AnatomyNodeDefs/AnatomyNodes_Reproductive.xml`、`docs/{PROGRESS,HANDOFF,reference/permissions-and-anatomy}.md`
+- **验证证据**：`dotnet build Source/BodyFluid.sln -c 1.7 -m:1` 0 警告 0 错误；`dotnet test` 123/123；`AnatomyNodes_Reproductive.xml` 解析通过。
+- **遗留 / 交给下一棒**：字段已在下一轮接入玩法。
+- **待实机验证**：无
 
-## [2026-12-30 16:25] Grok 4.7 | Domain: 业务玩法 / 外部兼容与 XML | Base: f09e0a9d -> WIP
-- **完成内容**：统一乳胶服装外观声明。XML `DefModExtension_ApparelVisualStyle` 成为静态观感真源；启动扫描按扩展改写地面 `graphicClass`/`shaderType`。带纳米衣组件的衣服默认样式跟随 XML（透明款默认 `Transparent`，不再被曜黑盖掉）。普通纳米乳胶衣、赛博外骨骼/头盔、宠兽服补上 `ActiveOpaque`。RDF `CutoutComplex` 染色衣未改。胸罩内裤去掉 Comp 上重复的 `visualMode`。
-- **改动文件**：`Source/BodyFluid/Gameplay/Latex/Helpers/LatexApparelVisualCache.cs`、`DefModExtension_ApparelVisualStyle.cs`、`Comps/Comp_NanoBodysuit.cs`、`Defs/ThingDefs/Apparel_NanoStandalone.xml`、`Apparel_LivingLatex_BraUnderwear.xml`、`Apparel_RDF.xml`、`docs/{PROGRESS,HANDOFF,QA_CHECKLIST}.md`
-- **验证证据**：`dotnet build Source/BodyFluid.sln -c 1.7 -m:1` 0 警告 0 错误；改动 XML 解析通过。未跑 `PrePushCheck.ps1`（本轮无 Data 公式改动）。
-- **遗留 / 交给下一棒**：改动留在工作区，未提交。RDF 非 `CutoutComplex` 衣（人偶服、真空服等）仍走原版画法。
-- **待实机验证**：`docs/QA_CHECKLIST.md` **4.11**
+## [2026-12-30 17:30] Grok 4.7 | Domain: 外部兼容与 XML / 业务玩法 | Base: 9ff748d5 -> WIP
+- **完成内容**：按原 04 方案把 `RJW.GonadzReloaded` 改回互斥。删除软桥 `GonadzCompat`，以及雌激素流速、多子宫倍率、阉割/器官生育力、解剖节点同步、设置页开关和对应 Keyed。
+- **改动文件**：`About/About.xml`、`GonadzCompat.cs`（删除）、`PatchBootstrap.cs`、`HarmonyPatchSelfCheck.cs`、`BodyFluidSettings.cs`、`Widget_AdvancedSettings.cs`、`Comp_BodyFluidMilkable.Pool.cs`、`HediffComp_BodyFluidLactating.FlowDebug.cs`、`Comp_PawnAnatomy.cs`、`GenitalStateSync.cs`、`RJWSexPartExtensions.cs`、`Languages/{English,ChineseSimplified}/Keyed/lang.xml`、`docs/{PROGRESS,HANDOFF,QA_CHECKLIST,reference/*}.md`
+- **验证证据**：`PrePushCheck.ps1` OK（0 警告 0 错误、122/122、主包 Keyed 1806 1:1、XML 解析通过）。`Source/` 已无 `GonadzCompat` 引用。
+- **遗留 / 交给下一棒**：未提交。游戏模组列表需关掉 Gonadz Reloaded，否则会显示互斥。
+- **待实机验证**：`docs/QA_CHECKLIST.md` **3.2**
+

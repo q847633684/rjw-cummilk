@@ -29,6 +29,8 @@ public static class RjwInseminationHelper
         if (effVitality <= 0.001f) return false;
 
         float chance = 0.32f * effVitality;
+        chance *= BodyFluid.Lactation.PawnAnatomyUtility.GetOvaryFertilityScale(recipient);
+        if (chance <= 0.001f) return false;
         if (medic != null)
         {
             int med = medic.skills?.GetSkill(SkillDefOf.Medicine)?.Level ?? 0;

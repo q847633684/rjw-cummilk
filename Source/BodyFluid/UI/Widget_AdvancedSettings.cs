@@ -658,7 +658,6 @@ public class Widget_AdvancedSettings
         bool privacyInstalled = ModsConfig.IsActive("abscon.privacy.please") || ModsConfig.IsActive("Abscon.Privacy.Please");
         bool menstruationInstalled = ModsConfig.IsActive("rjw.menstruation");
         bool fluidsInstalled = ModsConfig.IsActive("eltoro.rjw.menstruation.fluids");
-        bool gonadzInstalled = ModsConfig.IsActive("RJW.GonadzReloaded");
         bool sexperienceInstalled = ModsConfig.IsActive("rjw.sexperience");
         bool quirksInstalled = ModsConfig.IsActive("rjw.quirks");
         bool dbhInstalled = DubsBadHygieneCompat.IsDubsBadHygieneActive();
@@ -669,7 +668,6 @@ public class Widget_AdvancedSettings
         DrawBridgeCheckbox(list, "BodyFluid.EnableMenstruationFluidsBridge", ref BodyFluidSettings.enableMenstruationFluidsBridge, "BodyFluid.EnableMenstruationFluidsBridgeDesc", fluidsInstalled);
         DrawBridgeCheckbox(list, "BodyFluid.EnableMenstruationWashCumflationDrain", ref BodyFluidSettings.enableMenstruationWashCumflationDrain, "BodyFluid.EnableMenstruationWashCumflationDrainDesc", menstruationInstalled);
         DrawBridgeCheckbox(list, "BodyFluid.EnableDeflateDrainMenstrualCums", ref BodyFluidSettings.enableDeflateDrainMenstrualCums, "BodyFluid.EnableDeflateDrainMenstrualCumsDesc", menstruationInstalled);
-        DrawBridgeCheckbox(list, "BodyFluid.EnableGonadzEstrogenFlowBridge", ref BodyFluidSettings.enableGonadzEstrogenFlowBridge, "BodyFluid.EnableGonadzEstrogenFlowBridgeDesc", gonadzInstalled);
         DrawBridgeCheckbox(list, "BodyFluid.EnableSexperienceMilkingXp", ref BodyFluidSettings.enableSexperienceMilkingXp, "BodyFluid.EnableSexperienceMilkingXpDesc", sexperienceInstalled);
         DrawBridgeCheckbox(list, "BodyFluid.EnableQuirksLactationBridge", ref BodyFluidSettings.enableQuirksLactationBridge, "BodyFluid.EnableQuirksLactationBridgeDesc", quirksInstalled);
         DrawBridgeCheckbox(list, "BodyFluid.EnableHotSpringHygieneBonus", ref BodyFluidSettings.enableHotSpringHygieneBonus, "BodyFluid.EnableHotSpringHygieneBonusDesc", dbhInstalled);

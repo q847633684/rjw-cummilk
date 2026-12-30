@@ -1,16 +1,24 @@
 # 体液（Body Fluids / TianTian.BodyFluids）总进度与状态（PROGRESS）
 
-> HEAD: `f09e0a9d` + 本轮 WIP（乳胶细腻观感恢复） | 更新时间: 2026-12-30 16:46 (北京时间)
+> HEAD: `9ff748d5` + 本轮 WIP（性腺尺寸接入排精、生育、郁结与健康页） | 更新时间: 2026-12-30 19:20 (北京时间)
 > 本文件是唯一活跃进度与状态真源。历史记录见 `docs/archive/`，多 AI 交接见 `docs/HANDOFF.md`，实机人工验收见 `docs/QA_CHECKLIST.md`，挂起贴图见 `docs/ART_BACKLOG.md`。
 
 ## 1. 近期落地（已入库）
 
+- **性腺尺寸接入现行系统（2026-12-30 WIP）**：
+  - [x] 左右睾丸/卵巢按角色稳定掷直径，阴囊掷松弛；睾丸直径缩放 RJW 排精量，卵巢/睾丸完好度与直径进入生育，阴囊松弛影响容积与郁结，健康页悬停显示。
+- **Gonadz Reloaded 改回互斥（2026-12-30 WIP）**：
+  - [x] 删除 `Compat/GonadzCompat.cs` 及流速/生育/解剖同步/设置页全部软桥调用；`About.xml` 将 `RJW.GonadzReloaded` 写回 `<incompatibleWith>`。
+- **实机未翻译与社交卡报错（2026-12-30 WIP）**：
+  - [x] 健康页同胞 Hediff / Thought、灌注 Thought、活体胸罩内裤、S16 Thought、ACI 日常家庭 Thought 等缺失中文 DefInjected 已补齐（标签审计缺口 0）。
+  - [x] `ChineseKinshipHelper` 改为快照配偶/关系列表，社交卡 Postfix 吞掉绘制期集合改写，避免 Character Editor 刷 `Collection was modified`。
 - **乳胶服装外观管线收口（2026-12-30 WIP）**：
   - [x] XML `DefModExtension_ApparelVisualStyle` 作为静态观感真源；启动扫描按扩展改写地面 `graphicClass`/`shaderType`。
   - [x] 透明/不透明活体衣保持两件 Def、共用贴图；仅 `BodyFluid_NanoBodysuit` 可运行时切换样式。
   - [x] 恢复逐像素乳胶细腻效果：压暗、高光、透明高光回实；结果按源贴图缓存。
   - [x] 活体胸罩/内裤继续 SAR alias 复用 RDF 图；`RDF_Dollsuit` 1293 张 SAR 图已评估（515 唯一哈希，约 650 张 1096 字节占位），本轮不删。
   - [x] 衣服 Def 暂不合并。
+  - [x] 地面 `Graphic_*Single` 读取 XML `alphaScale`/`glossBoost`/`darkenFactor`/`tint`；有血统的活体衣地面图同步血统染色。
 - **Wave 1 全域机制/性能/UI/外部生态联动修复 + Wave 2 七项新玩法扩展（4.2～4.8）（2026-12-30 WIP）**：
   - [x] **Wave 1 Lactation 与权限核心修复**：便携泵未外接变地面污渍并附警示；`BodyPortResolver` 伴侣死/倒/离图互锁豁免；`AccessPolicyCore` 放行持实体钥自救与持钥医疗手术（同步更新 `AccessPolicyTests`）；`TryWarmRoomMastitisRelief` 节流至 250-tick 与早退；`PawnRenderNode_BodyFluidOverlays` 廉价门控；`Patch_CompRottable_Unified` O(1) 活跃冻精罐查表与静态缓存；远行/乳胶舱暂停回乳衰减；`RaceMilkDefaultsBootstrap` 补 `VRE_Gauranlenkin`/`VRE_Animakin`；床边站多堆二级菜单；清理 3 项旧 NHT 纸娃娃符号巡检。
   - [x] **Wave 1 Gameplay（Fluids / Latex / Bond / RJW）核心修复**：独立肛塞无菌袋 250-tick 驱动与 O(W+N) 清理；互锁应急伴侣死亡/离图可达并停用独立泵强榨；乳胶舱停层契约弹出与人奶疗伤扣液；跨腔室/无菌袋/手动灌注按绝对 mL 守恒及精液共享三腔室容量；`CleanupProducerlessItems` 降频 15000-tick、豁免商业人奶/冷冻样本/活跃冻精罐/`producerKind` 并禁扫 `BuildingArtificial`；活性乳胶 1:1:1 经济守恒；生物太极数值悬停可视化、原版奶按营养折算 mL、无契约停止漂移与死 Pawn 清理；后期同化肝肾抗毒与仿生覆膜温和化；喂食机与假阳具工位对齐三模块权限；修复 `SiblingBondState` 判定顺序。
@@ -70,7 +78,7 @@
 - 原 `01-总待办与执行顺序.md` 中合入 `main` 的批次 1–5、UI 重构、权限三模块、`12.x`–`15.x` 及 `16.1–16.6` / `16.21` 均已归档至 `docs/archive/batches/01-legacy-master-todo.md`；需进游戏目视确认的项已统一收口到 `docs/QA_CHECKLIST.md`。
 - 贴图重绘挂起项（`16.7–16.19`）维护在 `docs/ART_BACKLOG.md`。
 - `13.9` 已按方案 B 收口（保留亲缘梯度、同房免疫加速与社交护短；其余裁入下方 Won't-Do）。
-- `RJW.GonadzReloaded` 已改为软桥共存（`Compat/GonadzCompat.cs`）；尿道实现为 XML `AnatomyNodeDef`（`BodyFluid_Node_UrethraMale/Female`）。
+- `RJW.GonadzReloaded` 已回到互斥（删除 `Compat/GonadzCompat.cs`）；尿道实现为 XML `AnatomyNodeDef`（`BodyFluid_Node_UrethraMale/Female`）。
 
 ## 3. 明确不做（Won't-Do）
 
@@ -100,7 +108,7 @@
 
 ## 5. 仓库基线指标（2026-12-30 实测）
 
-- 本地化 Keyed（全仓 100% `BodyFluid.*` 零例外）：主包 `5` 文件 `EN=1810 / ZH=1810`；`Integrations/ACI` `113` 键；`Integrations/KCD` `31` 键；`Integrations/PipeSystem` `6` 键（合计 `1960/1960`，全部 1:1 零差异、0 重复键、0 裸键）
+- 本地化 Keyed（全仓 100% `BodyFluid.*` 零例外）：主包 `5` 文件 `EN=1806 / ZH=1806`；`Integrations/ACI` `113` 键；`Integrations/KCD` `31` 键；`Integrations/PipeSystem` `6` 键（合计 `1956/1956`，全部 1:1 零差异、0 重复键、0 裸键）
 - 源码与 Def 结构：`7` 层纵向目录（`Data` 30 文件 / `Lactation` / `Gameplay` / `Modules`），`Defs/` 根目录 `0` 散落文件，0 裸 `defName`，根 `DefInjected` 0 可选模组残留
 - 身体架构：`6` 通用真实 `BodyPartDef` + `22` XML `AnatomyNodeDef`
 - 外部兼容：`12` `Mods/*`（含新建 `Mods/NMM`）+ `11` `Integrations/*` + `Compat/AnatomyXRayCompat.cs`（独立模组无硬引用软桥）

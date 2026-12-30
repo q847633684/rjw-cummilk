@@ -24,4 +24,18 @@ public class AnatomyNodeDef : Def
     public float flowCoeff = 1f;
     public bool canRegrow = true;
     public bool disableWhenPenisPresent = false;
+    /// <summary>预留：睾丸/卵巢默认直径（cm）。0 表示本节点不使用直径。</summary>
+    public float defaultDiameterCm;
+    /// <summary>预留：阴囊默认松弛。0 表示本节点不使用松弛。</summary>
+    public float defaultSlack;
+
+    public override System.Collections.Generic.IEnumerable<string> ConfigErrors()
+    {
+        foreach (string err in base.ConfigErrors())
+            yield return err;
+        if (defaultDiameterCm < 0f)
+            yield return defName + " defaultDiameterCm must be >= 0.";
+        if (defaultSlack < 0f)
+            yield return defName + " defaultSlack must be >= 0.";
+    }
 }

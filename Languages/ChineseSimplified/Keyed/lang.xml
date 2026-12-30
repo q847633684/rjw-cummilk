@@ -359,7 +359,6 @@
     <BodyFluid.MilkFlowGenes>基因</BodyFluid.MilkFlowGenes>
     <BodyFluid.MilkFlowSetting>设置</BodyFluid.MilkFlowSetting>
     <BodyFluid.MilkFlowMenstruation>周期</BodyFluid.MilkFlowMenstruation>
-    <BodyFluid.MilkFlowGonadz>雌激素</BodyFluid.MilkFlowGonadz>
     <BodyFluid.MilkFlowEnvironment>环境</BodyFluid.MilkFlowEnvironment>
     <BodyFluid.MilkFlowPressure>压力</BodyFluid.MilkFlowPressure>
     <BodyFluid.MilkFlowLetdown>喷乳反射</BodyFluid.MilkFlowLetdown>
@@ -438,6 +437,11 @@
     <BodyFluid.GenitalTestes.BlueBalls>蓄精程度：{0}</BodyFluid.GenitalTestes.BlueBalls>
     <BodyFluid.GenitalTestes.Drained>透支疲劳：{0}</BodyFluid.GenitalTestes.Drained>
     <BodyFluid.GenitalTestes.LatexMult>乳胶同化增产：×{0}</BodyFluid.GenitalTestes.LatexMult>
+    <BodyFluid.GenitalTestes.Diameter>睾丸直径：左 {0} / 右 {1}</BodyFluid.GenitalTestes.Diameter>
+    <BodyFluid.GenitalTestes.YieldMult>精液产量倍率：×{0}</BodyFluid.GenitalTestes.YieldMult>
+    <BodyFluid.GenitalTestes.Scrotum>阴囊松弛 {0}，容积约 {1} mL</BodyFluid.GenitalTestes.Scrotum>
+    <BodyFluid.GenitalGonad.Missing>缺损</BodyFluid.GenitalGonad.Missing>
+    <BodyFluid.StatPartGonadFertility>性腺尺寸与完好度：{0}</BodyFluid.StatPartGonadFertility>
     <BodyFluid.GenitalPenis.Refractory>不应期冷却：剩余约 {0} 游戏分钟</BodyFluid.GenitalPenis.Refractory>
     <BodyFluid.GenitalPenis.Ready>状态：就绪</BodyFluid.GenitalPenis.Ready>
     <BodyFluid.GenitalPenis.Streak>近 6 时连射次数：{0}</BodyFluid.GenitalPenis.Streak>
@@ -451,6 +455,8 @@
     <BodyFluid.GenitalVagina.DonorLine>- {0}：{1}（约 {2} mL）</BodyFluid.GenitalVagina.DonorLine>
     <BodyFluid.GenitalVagina.Pregnant>受孕状态：已怀孕</BodyFluid.GenitalVagina.Pregnant>
     <BodyFluid.GenitalVagina.InseminationReady>受孕状态：可授精 / 灌注</BodyFluid.GenitalVagina.InseminationReady>
+    <BodyFluid.GenitalVagina.OvaryDiameter>卵巢直径：左 {0} / 右 {1}</BodyFluid.GenitalVagina.OvaryDiameter>
+    <BodyFluid.GenitalVagina.OvaryFertility>卵巢生育倍率：{0}</BodyFluid.GenitalVagina.OvaryFertility>
     <BodyFluid.GenitalDevice.Chastity>贞操锁具封锁</BodyFluid.GenitalDevice.Chastity>
     <BodyFluid.GenitalDevice.SealedPump>带锁泵（已关 / 密封）</BodyFluid.GenitalDevice.SealedPump>
     <BodyFluid.GenitalDevice.ForcedPump>带锁泵（强榨中）</BodyFluid.GenitalDevice.ForcedPump>
@@ -586,7 +592,6 @@
     <BodyFluid.TipModWeaning>断奶</BodyFluid.TipModWeaning>
     <BodyFluid.TipModGenes>基因</BodyFluid.TipModGenes>
     <BodyFluid.TipModMenstruation>经期</BodyFluid.TipModMenstruation>
-    <BodyFluid.TipModGonadz>雌激素</BodyFluid.TipModGonadz>
     <BodyFluid.TipModEnvironment>环境</BodyFluid.TipModEnvironment>
     <BodyFluid.TipModItem>{0}×{1}</BodyFluid.TipModItem>
     <BodyFluid.FoodTipLactationCompactFull>泌乳耗粮 0（池满）· 满池约 {0} 营养</BodyFluid.FoodTipLactationCompactFull>
@@ -613,8 +618,6 @@
     <BodyFluid.EnableMenstruationWashCumflationDrainDesc>清洗排出宫腔 cums 时，按相同比例减轻 Cumflation 肚胀。需 RJW Menstruation。</BodyFluid.EnableMenstruationWashCumflationDrainDesc>
     <BodyFluid.EnableDeflateDrainMenstrualCums>放气→排出宫腔 cums</BodyFluid.EnableDeflateDrainMenstrualCums>
     <BodyFluid.EnableDeflateDrainMenstrualCumsDesc>放气/漏精消退 Cumflation 时，轻度强制排出月经宫腔 cums。需 RJW Menstruation。</BodyFluid.EnableDeflateDrainMenstrualCumsDesc>
-    <BodyFluid.EnableGonadzEstrogenFlowBridge>Gonadz 雌激素流速桥</BodyFluid.EnableGonadzEstrogenFlowBridge>
-    <BodyFluid.EnableGonadzEstrogenFlowBridgeDesc>根据 Gonadz 雌激素轻微调整产奶流速（约 1.10～0.90，雌激素越高流速越低）。需 Gonadz Reloaded。不含肚胀（肚≠乳）。</BodyFluid.EnableGonadzEstrogenFlowBridgeDesc>
     <BodyFluid.EnableSexperienceMilkingXp>挤奶/哺乳给 Sexperience XP</BodyFluid.EnableSexperienceMilkingXp>
     <BodyFluid.EnableSexperienceMilkingXpDesc>装有 Sexperience 时，挤奶与哺乳给予少量 Sex 技能经验。</BodyFluid.EnableSexperienceMilkingXpDesc>
     <BodyFluid.EnableQuirksLactationBridge>Quirks 恋乳桥</BodyFluid.EnableQuirksLactationBridge>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_FluidFullnessDiscomfort.stages.0.label>体液充盈不适</BodyFluid_FluidFullnessDiscomfort.stages.0.label>
+	<BodyFluid_FluidFullnessDiscomfort.stages.0.description>体内有异物在顶着，很难忽视。</BodyFluid_FluidFullnessDiscomfort.stages.0.description>
+
+	<BodyFluid_FluidUrineShame.stages.0.label>尿液灌注羞耻</BodyFluid_FluidUrineShame.stages.0.label>
+	<BodyFluid_FluidUrineShame.stages.0.description>化学灼痛和羞耻感不会很快消退。</BodyFluid_FluidUrineShame.stages.0.description>
+
+	<BodyFluid_EnjoysFluidFullness.stages.0.label>享受充盈</BodyFluid_EnjoysFluidFullness.stages.0.label>
+	<BodyFluid_EnjoysFluidFullness.stages.0.description>被撑开、被填满的感觉刚刚好。</BodyFluid_EnjoysFluidFullness.stages.0.description>
+
+	<BodyFluid_MasochistFluidExcitement.stages.0.label>痛楚充盈的兴奋</BodyFluid_MasochistFluidExcitement.stages.0.label>
+	<BodyFluid_MasochistFluidExcitement.stages.0.description>酸胀与刺痛反而令人兴奋。</BodyFluid_MasochistFluidExcitement.stages.0.description>
+
+	<BodyFluid_FluidInfusionIrritation.stages.0.label>灌注刺激</BodyFluid_FluidInfusionIrritation.stages.0.label>
+	<BodyFluid_FluidInfusionIrritation.stages.0.description>灌注刺激了敏感组织。</BodyFluid_FluidInfusionIrritation.stages.0.description>
+
+	<BodyFluid_CatheterHygieneDiscomfort.stages.0.label>导管卫生不适</BodyFluid_CatheterHygieneDiscomfort.stages.0.label>
+	<BodyFluid_CatheterHygieneDiscomfort.stages.0.description>长时间佩戴加上卫生不佳，导管处发痒。</BodyFluid_CatheterHygieneDiscomfort.stages.0.description>
+
+	<BodyFluid_CatheterLinkCompanionship.stages.0.label>导管连结陪伴</BodyFluid_CatheterLinkCompanionship.stages.0.label>
+	<BodyFluid_CatheterLinkCompanionship.stages.0.description>与羁绊伴侣共用闭环，亲密而安定。</BodyFluid_CatheterLinkCompanionship.stages.0.description>
+
+	<BodyFluid_CatheterLinkMissPartner.stages.0.label>思念导管连结</BodyFluid_CatheterLinkMissPartner.stages.0.label>
+	<BodyFluid_CatheterLinkMissPartner.stages.0.description>离开羁绊连结的伴侣后，心里空了一块。</BodyFluid_CatheterLinkMissPartner.stages.0.description>
+</LanguageData>

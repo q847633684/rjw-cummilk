@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<ACI_FamilyDaily_MissKin.stages.0.label>思念家人</ACI_FamilyDaily_MissKin.stages.0.label>
+	<ACI_FamilyDaily_MissKin.stages.0.description>亲人离开了——我总想起对方。</ACI_FamilyDaily_MissKin.stages.0.description>
+
+	<ACI_FamilyDaily_Reunion.stages.0.label>家人团聚</ACI_FamilyDaily_Reunion.stages.0.label>
+	<ACI_FamilyDaily_Reunion.stages.0.description>对方回来了——家里稳多了。</ACI_FamilyDaily_Reunion.stages.0.description>
+
+	<ACI_FamilyDaily_FamilyCare.stages.0.label>家人照料</ACI_FamilyDaily_FamilyCare.stages.0.label>
+	<ACI_FamilyDaily_FamilyCare.stages.0.description>难受的时候，我们互相照顾。</ACI_FamilyDaily_FamilyCare.stages.0.description>
+
+	<ACI_FamilyDaily_Worry.stages.0.label>担心亲人</ACI_FamilyDaily_Worry.stages.0.label>
+	<ACI_FamilyDaily_Worry.stages.0.description>家里出事了——胸口一直放不下。</ACI_FamilyDaily_Worry.stages.0.description>
+
+	<ACI_FamilyDaily_Squabble.stages.0.label>家人拌嘴</ACI_FamilyDaily_Squabble.stages.0.label>
+	<ACI_FamilyDaily_Squabble.stages.0.description>互相刺了几句——不大，但扎心。</ACI_FamilyDaily_Squabble.stages.0.description>
+</LanguageData>

@@ -49,18 +49,17 @@ public partial class HediffComp_BodyFluidLactating : HediffComp_Lactating
         r.Genes = Pawn.GetMilkFlowMultiplierFromGenes();
         r.Setting = BodyFluidSettings.defaultFlowMultiplierForHumanlike;
         r.Menstruation = MenstruationCompat.GetFlowMultiplier(Pawn);
-        r.Gonadz = GonadzCompat.GetEstrogenFlowMultiplier(Pawn);
         var milkComp = Comp_BodyFluidMilkable;
         r.Environment = LactationPhysiologyHelper.GetEffectiveEnvironmentFlowMultiplier(Pawn, milkComp);
         float flowLeftMult = Pawn.GetMilkFlowMultiplierFromRJW_Left();
         float flowRightMult = Pawn.GetMilkFlowMultiplierFromRJW_Right();
         r.RjwSum = flowLeftMult + flowRightMult;
-        float flow = r.Drive * r.Hunger * r.Conditions * r.Genes * r.Setting * r.Menstruation * r.Gonadz * r.Environment * r.RjwSum;
+        float flow = r.Drive * r.Hunger * r.Conditions * r.Genes * r.Setting * r.Menstruation * r.Environment * r.RjwSum;
         var entries = PoolEntriesFor(Pawn);
         // 压力、喷乳反射、状态（如乳腺炎）均按「哪对乳房的哪一侧」分别计算
         if (entries.Count > 0 && milkComp != null)
         {
-            float baseWithoutConditions = r.Drive * r.Hunger * r.Genes * r.Setting * r.Menstruation * r.Gonadz * r.Environment;
+            float baseWithoutConditions = r.Drive * r.Hunger * r.Genes * r.Setting * r.Menstruation * r.Environment;
             float flowWithAllFactors = 0f;
             float sumWeightedLetdown = 0f;
             float sumWeightedPressure = 0f;
@@ -94,7 +93,7 @@ public partial class HediffComp_BodyFluidLactating : HediffComp_Lactating
                 flow = baseWithoutConditions * flowWithAllFactors;
             else
             {
-                float basePerDayFallback = r.Drive * r.Hunger * r.Conditions * r.Genes * r.Setting * r.Menstruation * r.Gonadz * r.Environment;
+                float basePerDayFallback = r.Drive * r.Hunger * r.Conditions * r.Genes * r.Setting * r.Menstruation * r.Environment;
                 flow = basePerDayFallback * r.RjwSum;
                 // 回退支与实装一致：关压力时按撑大硬顶停，不用 maxFullness
                 if (milkComp.IsPoolFullForNutrition()) flow = 0f;
@@ -106,7 +105,7 @@ public partial class HediffComp_BodyFluidLactating : HediffComp_Lactating
         else
         {
             float stretchTotal = milkComp != null ? milkComp.GetStretchTotalCapacity() : maxF;
-            float basePerDay = r.Drive * r.Hunger * r.Conditions * r.Genes * r.Setting * r.Menstruation * r.Gonadz * r.Environment;
+            float basePerDay = r.Drive * r.Hunger * r.Conditions * r.Genes * r.Setting * r.Menstruation * r.Environment;
             if (BodyFluidSettings.enablePressureFactor)
             {
                 r.Pressure = BodyFluidSettings.GetPressureFactor(fullness / Mathf.Max(0.001f, stretchTotal));
@@ -134,7 +133,6 @@ public partial class HediffComp_BodyFluidLactating : HediffComp_Lactating
         public float Genes;
         public float Setting;
         public float Menstruation;
-        public float Gonadz;
         /// <summary>退奶平均值/应激/Cum/泵/产后曲线/昼夜/失血 × 口渴；与 UpdateMilkPools 同调。</summary>
         public float Environment;
         public float RjwSum;
@@ -144,7 +142,7 @@ public partial class HediffComp_BodyFluidLactating : HediffComp_Lactating
         public List<(string key, float weight, float flowMult)> SideWeights;
     }
 
-    /// <summary>健康页乳房悬停 DevMode：返回「生产机制」顺序的因子行（乳房体积、基因、设置、月经、Gonadz、状态、驱动、饥饿、压力、喷乳反射）。</summary>
+    /// <summary>健康页乳房悬停 DevMode：返回「生产机制」顺序的因子行（乳房体积、基因、设置、月经、状态、驱动、饥饿、压力、喷乳反射）。</summary>
     public static System.Collections.Generic.List<string> BuildBreastEfficiencyFactorLinesForDevMode(FlowBreakdown b, float sideMult, bool leftSide, float? letdownForSide = null, float? pressureForSide = null, float? conditionsForSide = null)
     {
         float letdown = letdownForSide ?? b.Letdown;
@@ -155,7 +153,6 @@ public partial class HediffComp_BodyFluidLactating : HediffComp_Lactating
         list.Add("BodyFluid.MilkFlowFactorLine".Translate("BodyFluid.MilkFlowGenes".Translate(), FormatFlowFactor(b.Genes)));
         list.Add("BodyFluid.MilkFlowFactorLine".Translate("BodyFluid.MilkFlowSetting".Translate(), FormatFlowFactor(b.Setting)));
         list.Add("BodyFluid.MilkFlowFactorLine".Translate("BodyFluid.MilkFlowMenstruation".Translate(), FormatFlowFactor(b.Menstruation)));
-        list.Add("BodyFluid.MilkFlowFactorLine".Translate("BodyFluid.MilkFlowGonadz".Translate(), FormatFlowFactor(b.Gonadz)));
         list.Add("BodyFluid.MilkFlowFactorLine".Translate("BodyFluid.MilkFlowEnvironment".Translate(), FormatFlowFactor(b.Environment)));
         list.Add("BodyFluid.MilkFlowFactorLine".Translate("BodyFluid.MilkFlowConditions".Translate(), FormatFlowFactor(conditions)));
         list.Add("BodyFluid.MilkFlowFactorLine".Translate("BodyFluid.MilkFlowDrive".Translate(), FormatFlowFactor(b.Drive)));
@@ -180,7 +177,6 @@ public partial class HediffComp_BodyFluidLactating : HediffComp_Lactating
         AddIf("BodyFluid.TipModConditions", b.Conditions);
         AddIf("BodyFluid.TipModGenes", b.Genes);
         AddIf("BodyFluid.TipModMenstruation", b.Menstruation);
-        AddIf("BodyFluid.TipModGonadz", b.Gonadz);
         AddIf("BodyFluid.TipModEnvironment", b.Environment);
         return parts.Count == 0 ? null : string.Join(" · ", parts);
     }

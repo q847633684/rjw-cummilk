@@ -35,6 +35,7 @@ public sealed class DefModExtension_ApparelVisualStyle : DefModExtension
 public static class ApparelVisualStyleRegistry
 {
     private static readonly Dictionary<string, string> _sarAliases = new(StringComparer.Ordinal);
+    private static readonly Dictionary<string, ApparelVisualParams> _groundParams = new(StringComparer.Ordinal);
 
     public static void CollectDef(ThingDef def)
     {
@@ -43,6 +44,12 @@ public static class ApparelVisualStyleRegistry
 
         if (!string.IsNullOrEmpty(ext.sarApparelPartAlias) && !string.IsNullOrEmpty(def.defName))
             _sarAliases[def.defName] = ext.sarApparelPartAlias;
+
+        if (ext.visualMode != LatexVisualMode.None && !string.IsNullOrEmpty(def.graphicData?.texPath))
+        {
+            _groundParams[GroundKey(def.graphicData.texPath, ext.visualMode)] =
+                ApparelVisualParams.FromPreset(ext.visualMode, LivingLatexLineage.None, ext);
+        }
 
         if (ext.revealUnderwearInSar
             && LatexApparelVisualCache.IsTransparent(ext.visualMode)
@@ -89,4 +96,16 @@ public static class ApparelVisualStyleRegistry
         StartupThingDefScan.EnsureScanned();
         return _sarAliases.TryGetValue(defName, out alias);
     }
+
+    public static ApparelVisualParams ResolveGroundParams(string path, LatexVisualMode mode)
+    {
+        StartupThingDefScan.EnsureScanned();
+        if (!string.IsNullOrEmpty(path)
+            && _groundParams.TryGetValue(GroundKey(path, mode), out ApparelVisualParams registered))
+            return registered;
+        return ApparelVisualParams.FromPreset(mode);
+    }
+
+    static string GroundKey(string path, LatexVisualMode mode)
+        => ((int)mode).ToString() + "|" + path;
 }

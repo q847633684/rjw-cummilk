@@ -134,7 +134,7 @@ flowchart TB
     end
 ```
 
-- **流速公式**：每侧流速 = 该侧条目的 FlowMultiplier × flowPerTickScale × **Conditions_侧** × **PressureFactor(P_侧)** × **R_侧 倍率**；flowPerTickScale = (drive×饥饿×Genes×月经×雌激素×流速倍率×**环境**)/日 × (deltaTicks/60000)，当前地图 deltaTicks=60，LOD=300。月经在卵泡、排卵、黄体和怀孕时略降流速，出血和恢复期为 1。Gonadz 雌激素按 `1.10 − 0.20 × t` 调整，雌激素越高流速越低。**环境** = `GetEffectiveEnvironmentFlowMultiplier`（退奶平均值/应激/Cum/泵/产后曲线/昼夜/失血 × Dubs 口渴），进水、悬停、额外饥饿三处同调。各侧再乘该侧退奶系数相对平均值的比例。产后未满 1 天流速 ×0.6，满 1 天且未满 3 天 ×1.3，之后 ×1.0。睡眠 ×1.12，醒着且当地 22:00 至 6:00 ×1.06，其余 ×0.95。`BloodLoss` 严重度不超过 0.30 时为 1，之后平滑降到严重度 1.00 时的 0.30。drive = `0.5 × yieldMult(Severity)`，激素饱和不再改 drive。**P_侧** = 该侧满度/该侧撑大容量（适应后基础×1.2）。**Conditions_侧**：有侧炎集合则仅命中侧受罚；否则 GetMilkFlowMultiplierFromConditions(该对 Part)。**R_侧**：按 sideKey 存于 letdownReflexByKey；吸奶/挤奶**仅对被扣量的侧**抬 R，随池步进衰减。公式与参数见第十二节。
+- **流速公式**：每侧流速 = 该侧条目的 FlowMultiplier × flowPerTickScale × **Conditions_侧** × **PressureFactor(P_侧)** × **R_侧 倍率**；flowPerTickScale = (drive×饥饿×Genes×月经×流速倍率×**环境**)/日 × (deltaTicks/60000)，当前地图 deltaTicks=60，LOD=300。月经在卵泡、排卵、黄体和怀孕时略降流速，出血和恢复期为 1。**环境** = `GetEffectiveEnvironmentFlowMultiplier`（退奶平均值/应激/Cum/泵/产后曲线/昼夜/失血 × Dubs 口渴），进水、悬停、额外饥饿三处同调。各侧再乘该侧退奶系数相对平均值的比例。产后未满 1 天流速 ×0.6，满 1 天且未满 3 天 ×1.3，之后 ×1.0。睡眠 ×1.12，醒着且当地 22:00 至 6:00 ×1.06，其余 ×0.95。`BloodLoss` 严重度不超过 0.30 时为 1，之后平滑降到严重度 1.00 时的 0.30。drive = `0.5 × yieldMult(Severity)`，激素饱和不再改 drive。**P_侧** = 该侧满度/该侧撑大容量（适应后基础×1.2）。**Conditions_侧**：有侧炎集合则仅命中侧受罚；否则 GetMilkFlowMultiplierFromConditions(该对 Part)。**R_侧**：按 sideKey 存于 letdownReflexByKey；吸奶/挤奶**仅对被扣量的侧**抬 R，随池步进衰减。公式与参数见第十二节。
 
 
 
@@ -307,7 +307,7 @@ flowchart TB
 - **双池流速**：**每个 hediff 表示一对乳房**。设置 `breastFlowSizeMode`（默认 SoftSqrt）：
   - **SoftSqrt（写实）**：`FlowMultiplier = Clamp(Def.fluidMultiplier × partFluidMultiplier) × √(基因前单侧容量/(0.5×容量系数))`（√ 钳 0.5～2）。**不要**用完整 `Comp.FluidMultiplier`（RJW 已在其中乘过 Severity）。
   - **FullFluidMultiplier（玩法）**：`FlowMultiplier = Clamp(Comp.FluidMultiplier)`，**不再**乘 √（避免尺寸双重计算）。
-  左/右汇总见 GetMilkFlowMultipliersFromRJW。**左池流速** = FlowMultiplier_左 × drive × 饥饿 × Conditions_左 × Genes × 设置倍率 × 月经周期 × Gonadz雌激素 × R_左 × Pressure_左（按侧）；右同理。drive = `0.5 × yieldMult(Severity)`，见〇节。无乳房 hediff 时不建池。关 `rjwBreastSizeEnabled` 时仍建池：每对容量 0.5、流速×1。
+  左/右汇总见 GetMilkFlowMultipliersFromRJW。**左池流速** = FlowMultiplier_左 × drive × 饥饿 × Conditions_左 × Genes × 设置倍率 × 月经周期 × R_左 × Pressure_左（按侧）；右同理。drive = `0.5 × yieldMult(Severity)`，见〇节。无乳房 hediff 时不建池。关 `rjwBreastSizeEnabled` 时仍建池：每对容量 0.5、流速×1。
 - **双池容量**：**每个 hediff 表示一对**。开启尺寸时：容量 = Clamp(Severity×容量系数, 0, 10)×**容量基因倍率**（与流速基因分离；√尺寸用基因前），**同时计入左池与右池**。左池总容量 = 右池总容量 = 所有 hediff 容量之和；总容量 = 2×该和（= maxFullness 基础，不含组织适应）。关尺寸时：每对左/右各 0.5（×容量基因）。无乳房 hediff / 列表为空时不建池（Active=false；见 要点.md）。
   - **Conditions**：**优先侧炎集合**（`mastitisInflamedSides` 含该 sideKey 才罚）；否则按 Part（GetMilkFlowMultiplierFromConditions）；无问题=1，最低 0.5。该侧 `ImmuneToMastitis` 时为 1。新挂炎时 Clear+只绑最满侧；已有炎只抬 Severity 不扩集合。
   - **Genes**：rjw-genes 基因加成（如大胸/多乳），无=1，Clamp 0.5～1.5。

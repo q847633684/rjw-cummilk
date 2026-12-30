@@ -75,6 +75,41 @@ public class AnatomyAndSideDrainTests
     }
 
     [Fact]
+    public void AnatomyRouting_ReservedGonadMeasuresPreferInstanceThenDefDefault()
+    {
+        Assert.Equal(4.5f, AnatomyRoutingMath.DefaultTestisDiameterCm, 4);
+        Assert.Equal(3.0f, AnatomyRoutingMath.DefaultOvaryDiameterCm, 4);
+        Assert.Equal(1.3f, AnatomyRoutingMath.DefaultScrotumSlack, 4);
+        Assert.Equal(5.2f, AnatomyRoutingMath.ResolveReservedMeasure(5.2f, 4.5f), 4);
+        Assert.Equal(4.5f, AnatomyRoutingMath.ResolveReservedMeasure(0f, 4.5f), 4);
+        Assert.Equal(3.0f, AnatomyRoutingMath.ResolveReservedMeasure(float.NaN, 3.0f), 4);
+        Assert.Equal(0f, AnatomyRoutingMath.ResolveReservedMeasure(0f, 0f), 4);
+        Assert.Equal(1.3f, AnatomyRoutingMath.ResolveReservedMeasure(-1f, 1.3f), 4);
+    }
+
+    [Fact]
+    public void AnatomyRouting_GonadSizeYieldFertilityAndScrotumVolume()
+    {
+        Assert.Equal(1.0f, AnatomyRoutingMath.MapTestisDiameterToYield(4.5f), 4);
+        Assert.Equal(0.5f, AnatomyRoutingMath.MapTestisDiameterToYield(1.5f), 4);
+        Assert.Equal(3.0f, AnatomyRoutingMath.MapTestisDiameterToYield(12.0f), 4);
+        Assert.Equal(1.0f, AnatomyRoutingMath.ComputeTestisYieldMultiplier(true, 4.5f, true, 4.5f), 4);
+        Assert.Equal(0.65f, AnatomyRoutingMath.ComputeTestisYieldMultiplier(true, 4.5f, false, 4.5f), 4);
+        Assert.Equal(0f, AnatomyRoutingMath.ComputeTestisYieldMultiplier(false, 4.5f, false, 4.5f), 4);
+        Assert.Equal(1.0f, AnatomyRoutingMath.ComputeTestisFertilityScale(true, 4.5f, true, 4.5f), 4);
+        Assert.Equal(1.0f, AnatomyRoutingMath.ComputeOvaryFertilityScale(true, 3.0f, true, 3.0f), 4);
+        Assert.Equal(0.65f, AnatomyRoutingMath.ComputeOvaryFertilityScale(true, 3.0f, false, 3.0f), 4);
+        Assert.True(AnatomyRoutingMath.ComputeScrotumVolumeMl(true, 4.5f, true, 4.5f, 1.3f) > 100f);
+        Assert.Equal(1.0f, AnatomyRoutingMath.ComputeScrotumCongestionMult(1.3f), 4);
+        Assert.True(AnatomyRoutingMath.ComputeScrotumCongestionMult(1.15f) > 1f);
+
+        int seed = AnatomyRoutingMath.StableGonadSeed(42, 7, "BodyFluid_Node_LeftTestis");
+        Assert.Equal(AnatomyRoutingMath.RollTestisDiameterCm(seed), AnatomyRoutingMath.RollTestisDiameterCm(seed), 4);
+        Assert.Contains(AnatomyRoutingMath.RollTestisDiameterCm(seed), new[] { 1.5f, 3.0f, 4.5f, 6.5f, 9.0f, 12.0f });
+        Assert.InRange(AnatomyRoutingMath.RollScrotumSlack(seed), 1.15f, 1.45f);
+    }
+
+    [Fact]
     public void Batch4A_ChamberCaps_UterusCurve_HourlyRates_And_OneToOneToOne()
     {
         Assert.Equal(40f, AnatomyRoutingMath.ComputeSharedChamberRemainingMl(100f, 40f, 20f), 4);

@@ -143,7 +143,7 @@ public static class ChineseKinshipHelper
             || b.relations.DirectRelationExists(PawnRelationDefOf.Child, a))
             return false;
 
-        foreach (PawnRelationDef def in a.GetRelations(b))
+        foreach (PawnRelationDef def in SnapshotRelations(a, b))
         {
             if (def == null) continue;
             if (def == _parentInLaw || def == _childInLaw || def == _siblingInLaw
@@ -290,7 +290,7 @@ public static class ChineseKinshipHelper
         EnsureExtraDefs();
         var lines = new List<string>();
         var rels = new List<PawnRelationDef>();
-        foreach (PawnRelationDef d in self.GetRelations(other))
+        foreach (PawnRelationDef d in SnapshotRelations(self, other))
         {
             if (d != null) rels.Add(d);
         }
@@ -344,10 +344,13 @@ public static class ChineseKinshipHelper
         label = null;
         if (self == null || other == null || self == other) return false;
 
-        // 1. 叔伯姑姨的配偶
-        if (other.GetSpouseCount(includeDead: true) > 0)
+        try
         {
-            foreach (Pawn sp in other.GetSpouses(includeDead: true))
+        // 1. 叔伯姑姨的配偶
+        List<Pawn> otherSpouses = SnapshotSpouses(other, includeDead: true);
+        if (otherSpouses.Count > 0)
+        {
+            foreach (Pawn sp in otherSpouses)
             {
                 if (sp == null || sp == self) continue;
                 if (!PawnRelationDefOf.UncleOrAunt.Worker.InRelation(self, sp)) continue;
@@ -373,12 +376,13 @@ public static class ChineseKinshipHelper
         }
 
         // 2. 妯娌（夫之兄弟的妻子）& 连襟（妻之姐妹的丈夫）
-        if (self.GetSpouseCount(includeDead: true) > 0 && other.GetSpouseCount(includeDead: true) > 0)
+        List<Pawn> selfSpouses = SnapshotSpouses(self, includeDead: true);
+        if (selfSpouses.Count > 0 && otherSpouses.Count > 0)
         {
-            foreach (Pawn mySpouse in self.GetSpouses(includeDead: true))
+            foreach (Pawn mySpouse in selfSpouses)
             {
                 if (mySpouse == null) continue;
-                foreach (Pawn theirSpouse in other.GetSpouses(includeDead: true))
+                foreach (Pawn theirSpouse in otherSpouses)
                 {
                     if (theirSpouse == null || theirSpouse == mySpouse || theirSpouse == self) continue;
                     if (!IsSiblingOrHalf(mySpouse, theirSpouse)) continue;
@@ -397,6 +401,14 @@ public static class ChineseKinshipHelper
             }
         }
         return false;
+        }
+        catch (System.Exception ex)
+        {
+            Log.WarningOnce($"[BodyFluid] ChineseKinshipHelper virtual in-law failed: {ex.Message}",
+                Gen.HashCombineInt(self.thingIDNumber, other.thingIDNumber));
+            label = null;
+            return false;
+        }
     }
 
     static string JoinDual(string a, string b)
@@ -1028,10 +1040,11 @@ public static class ChineseKinshipHelper
 
     static Pawn FindSpouseWhoseParentIs(Pawn self, Pawn parentInLaw)
     {
-        if (self.GetSpouseCount(includeDead: true) == 0)
+        List<Pawn> spouses = SnapshotSpouses(self, includeDead: true);
+        if (spouses.Count == 0)
             return null;
         PawnRelationWorker parentWorker = PawnRelationDefOf.Parent.Worker;
-        foreach (Pawn spouse in self.GetSpouses(includeDead: true))
+        foreach (Pawn spouse in spouses)
         {
             if (spouse != null && parentWorker.InRelation(spouse, parentInLaw))
                 return spouse;
@@ -1091,9 +1104,10 @@ public static class ChineseKinshipHelper
 
     static Pawn FindSpouseWhoseSiblingIs(Pawn self, Pawn siblingInLaw)
     {
-        if (self.GetSpouseCount(includeDead: true) == 0)
+        List<Pawn> spouses = SnapshotSpouses(self, includeDead: true);
+        if (spouses.Count == 0)
             return null;
-        foreach (Pawn spouse in self.GetSpouses(includeDead: true))
+        foreach (Pawn spouse in spouses)
         {
             if (spouse != null && IsSiblingOrHalf(spouse, siblingInLaw))
                 return spouse;
@@ -1104,9 +1118,10 @@ public static class ChineseKinshipHelper
     /// <summary>other 是我某位兄弟姐妹的配偶时，返回那位兄弟姐妹。</summary>
     static Pawn FindSiblingWhoseSpouseIs(Pawn self, Pawn siblingInLawSpouse)
     {
-        if (siblingInLawSpouse.GetSpouseCount(includeDead: true) == 0)
+        List<Pawn> spouses = SnapshotSpouses(siblingInLawSpouse, includeDead: true);
+        if (spouses.Count == 0)
             return null;
-        foreach (Pawn otherSpouse in siblingInLawSpouse.GetSpouses(includeDead: true))
+        foreach (Pawn otherSpouse in spouses)
         {
             if (otherSpouse != null && IsSiblingOrHalf(self, otherSpouse))
                 return otherSpouse;
@@ -1146,6 +1161,53 @@ public static class ChineseKinshipHelper
         if (otherTicks != refTicks)
             return otherTicks > refTicks;
         return other.thingIDNumber < reference.thingIDNumber;
+    }
+
+    /// <summary>复制配偶列表，避免 UI 绘制期间 DirectRelations 被改写导致枚举崩溃。</summary>
+    static List<Pawn> SnapshotSpouses(Pawn pawn, bool includeDead)
+    {
+        var result = new List<Pawn>();
+        List<DirectPawnRelation> rels = pawn?.relations?.DirectRelations;
+        if (rels == null)
+            return result;
+        try
+        {
+            int count = rels.Count;
+            for (int i = 0; i < count && i < rels.Count; i++)
+            {
+                DirectPawnRelation rel = rels[i];
+                if (rel?.def != PawnRelationDefOf.Spouse || rel.otherPawn == null)
+                    continue;
+                if (!includeDead && rel.otherPawn.Dead)
+                    continue;
+                if (!result.Contains(rel.otherPawn))
+                    result.Add(rel.otherPawn);
+            }
+        }
+        catch (System.Exception)
+        {
+            // Character Editor 等界面可能在绘制社交卡时改写关系表。
+        }
+        return result;
+    }
+
+    static List<PawnRelationDef> SnapshotRelations(Pawn self, Pawn other)
+    {
+        var result = new List<PawnRelationDef>();
+        if (self == null || other == null)
+            return result;
+        try
+        {
+            foreach (PawnRelationDef def in self.GetRelations(other))
+            {
+                if (def != null)
+                    result.Add(def);
+            }
+        }
+        catch (System.Exception)
+        {
+        }
+        return result;
     }
 
     static string T(string key)
