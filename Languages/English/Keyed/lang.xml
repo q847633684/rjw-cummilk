@@ -1115,8 +1115,8 @@
   <BodyFluid.PumpExtSterileBag>Sterile bag</BodyFluid.PumpExtSterileBag>
   <BodyFluid.PumpExtNone>Not connected</BodyFluid.PumpExtNone>
   <BodyFluid.CatheterLinkActive>Linked · {0}</BodyFluid.CatheterLinkActive>
-  <BodyFluid.CatheterLinkPaused>Auto-link paused</BodyFluid.CatheterLinkPaused>
-  <BodyFluid.CatheterLinkToggle>Auto-link</BodyFluid.CatheterLinkToggle>
+  <BodyFluid.CatheterLinkPaused>Resume auto-link</BodyFluid.CatheterLinkPaused>
+  <BodyFluid.CatheterLinkToggle>Pause auto-link</BodyFluid.CatheterLinkToggle>
   <BodyFluid.UrethraLocked>Urethra locked</BodyFluid.UrethraLocked>
   <BodyFluid.AnusBlocked>Anus blocked</BodyFluid.AnusBlocked>
     <BodyFluid.SterileBagInfuseWomb>Infuse womb of {0}</BodyFluid.SterileBagInfuseWomb>

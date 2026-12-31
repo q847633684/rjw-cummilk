@@ -1176,11 +1176,17 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
         bool armbinder,
         bool canTouch)
     {
-        if (!CatheterLinkUtility.TryGetActiveLink(target, out Pawn linkPartner) || linkPartner == null) return;
-        string flowLabel = CatheterLinkUtility.FlowModeLabel(target, linkPartner);
-        opts.Add(MakeActionOption(flowLabel, actor, target, UnifiedBodyPort.Urethra, isSelf, armbinder, canTouch, false,
-            () => CatheterLinkUtility.CycleFlowMode(target, linkPartner)));
+        bool hasLink = CatheterLinkUtility.TryGetActiveLink(target, out Pawn linkPartner) && linkPartner != null;
         bool paused = CatheterLinkUtility.IsAutoLinkPaused(target);
+        if (!hasLink && !paused) return;
+
+        if (hasLink)
+        {
+            string flowLabel = CatheterLinkUtility.FlowModeLabel(target, linkPartner);
+            opts.Add(MakeActionOption(flowLabel, actor, target, UnifiedBodyPort.Urethra, isSelf, armbinder, canTouch, false,
+                () => CatheterLinkUtility.CycleFlowMode(target, linkPartner)));
+        }
+
         string linkLabel = (paused ? "BodyFluid.CatheterLinkPaused" : "BodyFluid.CatheterLinkToggle").Translate();
         opts.Add(MakeActionOption(linkLabel, actor, target, UnifiedBodyPort.Urethra, isSelf, armbinder, canTouch, false,
             () => CatheterLinkUtility.SetAutoLinkPaused(target, !paused)));

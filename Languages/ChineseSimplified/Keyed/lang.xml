@@ -1115,8 +1115,8 @@
   <BodyFluid.PumpExtSterileBag>无菌袋</BodyFluid.PumpExtSterileBag>
   <BodyFluid.PumpExtNone>未接入</BodyFluid.PumpExtNone>
   <BodyFluid.CatheterLinkActive>对连中 · {0}</BodyFluid.CatheterLinkActive>
-  <BodyFluid.CatheterLinkPaused>自动对连已暂停</BodyFluid.CatheterLinkPaused>
-  <BodyFluid.CatheterLinkToggle>自动对连</BodyFluid.CatheterLinkToggle>
+  <BodyFluid.CatheterLinkPaused>恢复自动对连</BodyFluid.CatheterLinkPaused>
+  <BodyFluid.CatheterLinkToggle>暂停自动对连</BodyFluid.CatheterLinkToggle>
   <BodyFluid.UrethraLocked>尿道已上锁</BodyFluid.UrethraLocked>
   <BodyFluid.AnusBlocked>后庭已封堵</BodyFluid.AnusBlocked>
     <BodyFluid.SterileBagInfuseWomb>灌入{0}的子宫</BodyFluid.SterileBagInfuseWomb>
