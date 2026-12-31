@@ -81,13 +81,17 @@ internal static class LivingLatexRecipeRule
     public static Comp_LockableApparel FindFirstLockedIngredient(List<Thing> ingredients)
     {
         if (ingredients == null) return null;
+        Comp_LockableApparel hardwareFallback = null;
         for (int i = 0; i < ingredients.Count; i++)
         {
             Comp_LockableApparel lockComp = ingredients[i]?.TryGetComp<Comp_LockableApparel>();
-            if (lockComp != null && lockComp.IsLocked)
+            if (lockComp == null) continue;
+            if (lockComp.IsLocked)
                 return lockComp;
+            if (hardwareFallback == null && lockComp.HasLockHardware)
+                hardwareFallback = lockComp;
         }
-        return null;
+        return hardwareFallback;
     }
 
     public static bool IsTrackedIngredient(Thing ing, string trackedDefName, bool isSuitCrafting)

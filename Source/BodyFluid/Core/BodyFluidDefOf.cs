@@ -132,12 +132,6 @@ public static class BodyFluidDefOf
     public static RecipeDef BodyFluid_PasteurizeHumanMilk;
     public static ThingDef BodyFluid_FrozenBreastMilk;
     public static RecipeDef BodyFluid_PackFrozenBreastMilk;
-    [MayRequire("rim.job.world")]
-    public static JobDef BodyFluid_CoopNeuralUnbind;
-    [MayRequire("rim.job.world")]
-    public static JobDef BodyFluid_WaitCoopUnbind;
-    [MayRequire("rim.job.world")]
-    public static JobDef BodyFluid_InstallHololock;
     public static JobDef BodyFluid_KeyholderAdjustGear;
     public static WorkGiverDef BodyFluid_MilkEntity;
     public static PawnColumnDef BodyFluid_MilkFullness;

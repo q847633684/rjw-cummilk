@@ -47,7 +47,7 @@ public class Comp_PortableBreastPump : ThingComp
     CompProperties_PortableBreastPump Props => (CompProperties_PortableBreastPump)props;
 
     bool autoPump = true;
-    bool forcedMode;
+    PumpIntensityTier intensity = PumpIntensityTier.Basic;
     /// <summary>各侧本次抽出是否处于初乳期，仅用于本次出瓶时的品质标记（不存档、不留液）。</summary>
     readonly Dictionary<string, bool> colostrumBySide = new();
 
@@ -58,23 +58,26 @@ public class Comp_PortableBreastPump : ThingComp
 
     public bool AutoPump => autoPump;
     public bool IsLockedPump => IsLockedPumpDef();
-    public bool ForcedMode => forcedMode && IsLockedPump;
+    public PumpIntensityTier Intensity => intensity;
+    public bool ForcedMode => PumpIntensityMath.IsStrongTier(intensity);
+
+    internal void SetIntensityTier(PumpIntensityTier tier, bool byKeyholder = true)
+    {
+        if (IsLockedPump && !byKeyholder) return;
+        if (intensity == tier) return;
+        intensity = tier;
+        BodyFluid.UI.Window_ProducerRestrictions.NotifyStateChanged((parent as Apparel)?.Wearer);
+    }
 
     internal void SetForcedMode(bool on) => SetForcedMode(on, byKeyholder: true);
 
     internal void SetForcedMode(bool on, bool byKeyholder)
-    {
-        if (IsLockedPump && !byKeyholder) return;
-        bool prev = forcedMode;
-        forcedMode = on && IsLockedPump;
-        if (prev != forcedMode)
-            BodyFluid.UI.Window_ProducerRestrictions.NotifyStateChanged((parent as Apparel)?.Wearer);
-    }
+        => SetIntensityTier(on ? PumpIntensityTier.Strong : PumpIntensityTier.Basic, byKeyholder);
 
     /// <summary>14.2 统一停机回待机（关泵且退出强榨，保留独立字段）。</summary>
     internal void ResetToStandby()
     {
-        forcedMode = false;
+        intensity = PumpIntensityTier.Basic;
         SetAutoPump(false);
     }
 
@@ -179,7 +182,7 @@ public class Comp_PortableBreastPump : ThingComp
         Scribe_Collections.Look(ref pendingMilk, "BodyFluid.PendingMilk", LookMode.Value, LookMode.Value);
         pendingMilk ??= new Dictionary<string, float>();
         Scribe_Values.Look(ref autoPump, "BodyFluid.PortablePumpAuto", true);
-        Scribe_Values.Look(ref forcedMode, "BodyFluid.PortablePumpForced", false);
+        Scribe_Values.Look(ref intensity, "BodyFluid.PortablePumpTier", PumpIntensityTier.Basic);
     }
 
     public override void CompTickRare()
@@ -223,13 +226,13 @@ public class Comp_PortableBreastPump : ThingComp
         float decompress = StretchDecompressMult(eq);
         float bedVacuumMult = BodyFluid.Latex.Building_LatexBed.GetVacuumPumpRateMultiplier(wearer);
         bool forcedActive = ForcedMode;
-        float forcedMult = forcedActive ? 1.6f : 1f;
+        float tierFlowMult = PumpIntensityMath.BreastFlowMultiplier(intensity);
         // 深度睡眠+通电床边：一律 skim（可为 0），勿回落到全速；醒着躺床边不加速
         float want;
         if (TryBedsideSleepSkimWant(wearer, eq, hours, out float skimWant))
-            want = skimWant * bedVacuumMult * forcedMult;
+            want = skimWant * bedVacuumMult * tierFlowMult;
         else
-            want = Mathf.Max(0f, EffectiveUnitsPerHour) * hours * health * decompress * bedVacuumMult * forcedMult;
+            want = Mathf.Max(0f, EffectiveUnitsPerHour) * hours * health * decompress * bedVacuumMult * tierFlowMult;
 
         want = Mathf.Min(want, bagRoom / PortablePumpBedDrainHelper.FluidPerBottledItem);
         // 高挂无菌袋时泵不存液：保持泵运行与增益，但跳过抽液/出瓶/漏地，让乳汁留在乳房内
@@ -252,11 +255,12 @@ public class Comp_PortableBreastPump : ThingComp
         {
             Messages.Message("BodyFluid.PiercingHealPausedByPump".Translate(wearer.LabelShort), wearer, MessageTypeDefOf.CautionInput, false);
         }
+        float tierInflam = PumpIntensityMath.BreastExtraInflammationPulse(intensity);
+        if (BodyFluidSettings.enableInflammationModel && !Mathf.Approximately(tierInflam, 0f))
+            wearer.LactatingHediffWithComps()?.TryGetComp<HediffComp_BodyFluidLactating>()?.AddInflammationPulse(tierInflam);
         if (forcedActive)
         {
             var lactComp = wearer.LactatingHediffWithComps()?.TryGetComp<HediffComp_BodyFluidLactating>();
-            if (BodyFluidSettings.enableInflammationModel)
-                lactComp?.AddInflammationPulse(0.008f);
             if (wearer.needs?.rest != null)
                 wearer.needs.rest.CurLevel = Mathf.Max(0f, wearer.needs.rest.CurLevel - 0.005f);
             if (wearer.needs?.food != null)
@@ -434,7 +438,7 @@ public class Comp_PortableBreastPump : ThingComp
         if (PawnUtility.BodyResourceGrowthSpeed(wearer) > 0f)
             lactComp?.NotifySuckStimulus(drained > 0f ? 0.06f : 0.03f);
 
-        float letdown = EffectiveLetdownMult;
+        float letdown = EffectiveLetdownMult * PumpIntensityMath.BreastLetdownMultiplier(intensity);
         if (drained > 0f && drainedKeys.Count > 0)
         {
             lact.OnGatheredLetdownByKeys(drainedKeys, letdown);
@@ -538,8 +542,8 @@ public class Comp_PortableBreastPump : ThingComp
     public override string CompInspectStringExtra()
     {
         string state = autoPump ? "BodyFluid.PortablePumpOn".Translate() : "BodyFluid.PortablePumpOff".Translate();
-        if (autoPump && ForcedMode)
-            state += " (" + "BodyFluid.NanoPumpForced".Translate() + ")";
+        if (autoPump)
+            state += " (" + Comp_NanoBodysuit.PumpTierLabel(intensity) + ")";
         string s = state;
         if (parent is Apparel ap && ap.Wearer != null)
         {

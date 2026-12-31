@@ -31,6 +31,7 @@ public class CompProperties_LockableApparel : CompProperties
     public float lockedFluidPerHour = -1f;
     public bool hasLockedInflammationPulse;
     public float lockedInflammationPulse;
+    public bool defaultHasLockHardware;
 
     public CompProperties_LockableApparel()
     {
@@ -45,16 +46,30 @@ public class CompProperties_LockableApparel : CompProperties
 /// </summary>
 public class Comp_LockableApparel : ThingComp
 {
+    bool hasLockHardware;
     bool isLocked;
     string lockName;
     string lockKey;
     Pawn lockProducer;
 
     public CompProperties_LockableApparel LockProps => (CompProperties_LockableApparel)props;
+    public bool HasLockHardware => hasLockHardware;
     public bool IsLocked => isLocked;
     public string LockName => lockName;
     public string LockKey => lockKey;
     public Pawn LockProducer => lockProducer;
+
+    public void SetHasLockHardware(bool value)
+    {
+        hasLockHardware = value;
+    }
+
+    public override void PostPostMake()
+    {
+        base.PostPostMake();
+        if (RjwBondageHelper.Active && LockProps.defaultHasLockHardware)
+            hasLockHardware = true;
+    }
 
     public static bool IsLockedApparel(Apparel apparel)
         => apparel?.TryGetComp<Comp_LockableApparel>()?.IsLocked == true;
@@ -88,16 +103,20 @@ public class Comp_LockableApparel : ThingComp
     public override void PostExposeData()
     {
         base.PostExposeData();
+        Scribe_Values.Look(ref hasLockHardware, "BodyFluid.LockHasHardware", LockProps.defaultHasLockHardware);
         Scribe_Values.Look(ref isLocked, "BodyFluid.LockIsLocked", false);
         Scribe_Values.Look(ref lockName, "BodyFluid.LockName");
         Scribe_Values.Look(ref lockKey, "BodyFluid.LockKey");
         Scribe_References.Look(ref lockProducer, "BodyFluid.LockProducer", saveDestroyedThings: true);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit && isLocked)
+            hasLockHardware = true;
     }
 
     public override bool AllowStackWith(Thing t)
     {
-        if (isLocked) return false;
-        if (t?.TryGetComp<Comp_LockableApparel>()?.IsLocked == true) return false;
+        if (isLocked || hasLockHardware) return false;
+        Comp_LockableApparel other = t?.TryGetComp<Comp_LockableApparel>();
+        if (other != null && (other.IsLocked || other.HasLockHardware)) return false;
         return base.AllowStackWith(t);
     }
 
@@ -105,6 +124,8 @@ public class Comp_LockableApparel : ThingComp
     {
         if (isLocked && !lockName.NullOrEmpty())
             return label + " \"" + lockName + "\"";
+        if (hasLockHardware)
+            return label + " (" + "BodyFluid.Lock.HardwareTag".Translate() + ")";
         return label;
     }
 
@@ -113,7 +134,15 @@ public class Comp_LockableApparel : ThingComp
         string resLine = (parent as Apparel)?.Wearer is Pawn wearer
             ? LatexDualResonanceHelper.BuildInspectLine(wearer, parent as Apparel)
             : null;
-        if (!isLocked) return resLine;
+        if (!isLocked)
+        {
+            if (hasLockHardware)
+            {
+                string hwLine = "BodyFluid.Lock.InspectHardwareReady".Translate();
+                return resLine != null ? hwLine + "\n" + resLine : hwLine;
+            }
+            return resLine;
+        }
         string engraving = "BodyFluid.Lock.InspectEngraving".Translate(lockName ?? "?");
         string keyText = "BodyFluid.Lock.InspectKey".Translate(lockKey ?? "?");
         string baseText = lockProducer != null
@@ -122,85 +151,45 @@ public class Comp_LockableApparel : ThingComp
         return resLine != null ? baseText + "\n" + resLine : baseText;
     }
 
-    /// <summary>派发 1.5 秒原地读条安装全息锁任务（未生成或无任务器时回退直锁）。</summary>
-    public static bool TryOrderInstallLockJob(Pawn actor, Apparel targetApparel, Thing hololock)
+    /// <summary>RJW 式他人穿衣自动落锁：生成 32 位随机密钥与 1 枚实体 Holokey 交给穿衣者，默认锁定全部纳米衣子锁。</summary>
+    public bool EngageLockOnForcedWear(Pawn actor)
     {
-        if (actor == null || targetApparel == null || targetApparel.Destroyed) return false;
-        if (hololock == null || hololock.Destroyed) return false;
-        Comp_LockableApparel lockComp = targetApparel.TryGetComp<Comp_LockableApparel>();
-        if (lockComp == null || lockComp.IsLocked) return false;
-
-        JobDef jobDef = BodyFluidDefOf.BodyFluid_InstallHololock;
-        if (jobDef != null && actor.jobs != null && actor.Spawned)
-        {
-            Thing targetA = (Thing)targetApparel.Wearer ?? targetApparel;
-            Job job = JobMaker.MakeJob(jobDef, targetA, hololock, targetApparel);
-            job.count = 1;
-            return actor.jobs.TryTakeOrderedJob(job, JobTag.Misc);
-        }
-        return lockComp.LockWithNewKey(actor, hololock);
-    }
-
-    /// <summary>安装全息锁并生成全新 32 位大写十六进制随机密钥，始终发出 1 枚实体 Holokey（仅可通过手术入脑）。</summary>
-    public bool LockWithNewKey(Pawn actor, Thing consumedHololock = null)
-    {
-        if (!RjwBondageHelper.Active || isLocked) return false;
-        if (consumedHololock != null && consumedHololock.Destroyed) return false;
+        if (!RjwBondageHelper.Active || !hasLockHardware || isLocked) return false;
 
         string newKey = GenerateHexKey32();
         string newName = GenerateEngravedName(newKey);
         Pawn producer = parent.TryGetComp<Comp_ShowProducer>()?.producer;
 
-        if (consumedHololock != null)
-            ConsumeOne(consumedHololock);
-
         isLocked = true;
         lockName = newName;
         lockKey = newKey;
         lockProducer = producer;
-        BodyFluid.UI.Window_ProducerRestrictions.NotifyStateChanged((parent as Apparel)?.Wearer);
 
         Comp_NanoBodysuit nano = parent.TryGetComp<Comp_NanoBodysuit>();
-        if (nano != null)
-        {
-            nano.SetHoodLocked(true);
-            nano.SetBreastsLocked(true);
-            nano.SetGenitalsLocked(true);
-            nano.SetAnusLocked(true);
-            nano.SetUrethraLocked(true);
-        }
+        nano?.LockAllSupportedParts();
 
         Thing holokey = RjwBondageHelper.CreateStampedHolokey(lockName, lockKey, lockProducer);
-        if (holokey != null)
+        if (holokey != null && !RjwBondageHelper.GiveThingToPawnOrDrop(holokey, actor, parent))
         {
-            if (!RjwBondageHelper.GiveThingToPawnOrDrop(holokey, actor, parent))
-            {
-                // 无法安置唯一钥匙时回滚加锁，避免无钥软锁。
-                holokey.Destroy();
-                isLocked = false;
-                lockName = null;
-                lockKey = null;
-                lockProducer = null;
-                BodyFluid.UI.Window_ProducerRestrictions.NotifyStateChanged((parent as Apparel)?.Wearer);
-                if (nano != null)
-                {
-                    nano.SetHoodLocked(false);
-                    nano.SetBreastsLocked(false);
-                    nano.SetGenitalsLocked(false);
-                    nano.SetAnusLocked(false);
-                    nano.SetUrethraLocked(false);
-                }
-                return false;
-            }
+            // 无法安置唯一钥匙时回滚落锁，避免无钥软锁。
+            holokey.Destroy();
+            isLocked = false;
+            lockName = null;
+            lockKey = null;
+            lockProducer = null;
+            nano?.UnlockAllParts();
+            BodyFluid.UI.Window_ProducerRestrictions.NotifyStateChanged((parent as Apparel)?.Wearer);
+            return false;
         }
 
+        BodyFluid.UI.Window_ProducerRestrictions.NotifyStateChanged((parent as Apparel)?.Wearer);
         Messages.Message("BodyFluid.Lock.LockedWithKey".Translate(parent.LabelCap, lockName),
             actor ?? parent, MessageTypeDefOf.SilentInput, false);
         return true;
     }
 
-    /// <summary>完全解锁：销毁实体钥匙或（仅 allowNeuralKey=true 时）删除脑部条目，并退还 1 枚无配对干净 Hololock。</summary>
-    public bool UnlockAndReturnLock(Pawn actor, Thing usedPhysicalKey = null, bool dropApparel = false, bool allowNeuralKey = true)
+    /// <summary>解锁并脱下（RJW 式）：销毁配对钥匙、清除落锁与子锁、保留锁芯，不退还散装 Hololock。</summary>
+    public bool UnlockAndRemove(Pawn actor, Thing usedPhysicalKey = null, bool dropApparel = true, bool allowNeuralKey = false)
     {
         if (!RjwBondageHelper.Active || !isLocked) return false;
 
@@ -212,22 +201,24 @@ public class Comp_LockableApparel : ThingComp
 
         ClearLockState();
 
-        Thing cleanLock = RjwBondageHelper.CreateCleanHololock();
-        if (cleanLock != null)
-            RjwBondageHelper.GiveThingToPawnOrDrop(cleanLock, actor, parent);
-
         if (dropApparel && parent is Apparel ap && ap.Wearer != null)
+        {
+            ProtectAttachedSterileBag(ap.Wearer, ap);
             DropWornApparel(ap);
+        }
 
-        Messages.Message("BodyFluid.Lock.UnlockedRefund".Translate(parent.LabelCap, oldName ?? "?"),
+        Messages.Message("BodyFluid.Lock.UnlockedRemoved".Translate(parent.LabelCap, oldName ?? "?"),
             actor ?? parent, MessageTypeDefOf.SilentInput, false);
         return true;
     }
 
-    /// <summary>升级继承单把全息锁（不重建/消耗唯一密钥）。</summary>
+    /// <summary>升级继承锁芯与单把全息锁（不重建/消耗唯一密钥）。</summary>
     public void CopyLockFrom(Comp_LockableApparel source)
     {
-        if (source == null || !source.IsLocked) return;
+        if (source == null) return;
+        if (source.hasLockHardware || source.IsLocked)
+            hasLockHardware = true;
+        if (!source.IsLocked) return;
         isLocked = true;
         lockName = source.lockName;
         lockKey = source.lockKey;
@@ -244,21 +235,18 @@ public class Comp_LockableApparel : ThingComp
                 nano.SetGenitalsLocked(srcNano.GenitalsLocked);
                 nano.SetAnusLocked(srcNano.AnusLocked);
                 nano.SetUrethraLocked(srcNano.UrethraLocked);
+                nano.SetFormLocked(srcNano.FormLocked);
             }
             else
             {
-                nano.SetHoodLocked(true);
-                nano.SetBreastsLocked(true);
-                nano.SetGenitalsLocked(true);
-                nano.SetAnusLocked(true);
-                nano.SetUrethraLocked(true);
+                nano.LockAllSupportedParts();
             }
         }
     }
 
     /// <summary>
     /// 访问清障用的真解锁：清除锁态但保留锁名/密钥/产主，脱下的装备仍是原来那把钥匙的配对；
-    /// 不消耗钥匙、不退还 Hololock。失败回滚时用 RelockAfterAccess 原样锁回。
+    /// 不消耗钥匙。失败回滚时用 RelockAfterAccess 原样锁回。
     /// </summary>
     internal void UnlockForAccess()
     {
@@ -285,12 +273,23 @@ public class Comp_LockableApparel : ThingComp
         lockProducer = null;
     }
 
-    /// <summary>反软锁手术强拆：清除锁态、不退还 Hololock 并卸下衣物。</summary>
+    /// <summary>反软锁手术强拆：清除锁态、破坏锁芯（hasLockHardware = false）并卸下衣物。</summary>
     public void ForceClearLockWithoutRefund(Pawn wearer)
     {
         ClearLockState();
+        hasLockHardware = false;
         if (parent is Apparel ap && (wearer == null || ap.Wearer == wearer))
+        {
+            ProtectAttachedSterileBag(ap.Wearer, ap);
             DropWornApparel(ap);
+        }
+    }
+
+    /// <summary>伴侣死亡等应急解锁：不消耗钥匙、不脱衣、保留锁芯，解除落锁与全部子锁。</summary>
+    public void EmergencyClearLockKeepHardware()
+    {
+        if (!isLocked) return;
+        ClearLockState();
     }
 
     void ClearLockState()
@@ -301,14 +300,23 @@ public class Comp_LockableApparel : ThingComp
         lockKey = null;
         lockProducer = null;
 
-        Comp_NanoBodysuit nano = parent.TryGetComp<Comp_NanoBodysuit>();
-        if (nano != null)
+        parent.TryGetComp<Comp_NanoBodysuit>()?.UnlockAllParts();
+    }
+
+    static void ProtectAttachedSterileBag(Pawn wearer, Apparel ap)
+    {
+        if (wearer == null || ap == null) return;
+        Comp_Catheter cath = ap.TryGetComp<Comp_Catheter>();
+        if (cath?.AttachedBag != null)
         {
-            nano.SetHoodLocked(false);
-            nano.SetBreastsLocked(false);
-            nano.SetGenitalsLocked(false);
-            nano.SetAnusLocked(false);
-            nano.SetUrethraLocked(false);
+            Thing bag = cath.DetachBag();
+            if (bag != null) CatheterUtility.MoveBagToWearerInventory(wearer, bag, dropNearIfFull: true);
+        }
+        Comp_NanoBodysuit nano = ap.TryGetComp<Comp_NanoBodysuit>();
+        if (nano?.AttachedSterileBag != null)
+        {
+            Thing bag = nano.DetachSterileBag();
+            if (bag != null) CatheterUtility.MoveBagToWearerInventory(wearer, bag, dropNearIfFull: true);
         }
     }
 
@@ -321,17 +329,6 @@ public class Comp_LockableApparel : ThingComp
             wearer.apparel.TryDrop(ap, out _, wearer.PositionHeld, false);
         else
             wearer.apparel.Remove(ap);
-    }
-
-    static void ConsumeOne(Thing t)
-    {
-        if (t == null || t.Destroyed) return;
-        if (t.stackCount > 1)
-        {
-            t.SplitOff(1).Destroy();
-            return;
-        }
-        RjwBondageHelper.RemoveAndDestroyThing(t);
     }
 
     static string GenerateHexKey32()

@@ -879,14 +879,11 @@
     <BodyFluid.Lock.UnlockOption>解锁 {0}（保留穿戴）</BodyFluid.Lock.UnlockOption>
     <BodyFluid.Lock.UnlockAndRemoveOption>解锁并脱下 {0}</BodyFluid.Lock.UnlockAndRemoveOption>
     <BodyFluid.Lock.LockedWithKey>已锁定 {0}（“{1}”），并生成 1 枚配对全息钥匙。</BodyFluid.Lock.LockedWithKey>
-    <BodyFluid.Lock.UnlockedRefund>已解锁 {0}（“{1}”），旧密钥已失效销毁并退还 1 枚全息锁。</BodyFluid.Lock.UnlockedRefund>
     <BodyFluid.Lock.ForceRemoved>已强拆 {0} 的 {1}；全息锁已销毁（未退还）。</BodyFluid.Lock.ForceRemoved>
-    <BodyFluid.Lock.BrainKeyNoDirectUnlock>{0}：脑内密钥无法直接解锁脱衣（请使用双人神经解绑手术）</BodyFluid.Lock.BrainKeyNoDirectUnlock>
+    <BodyFluid.Lock.BrainKeyNoDirectUnlock>{0}：脑内密钥无法直接解锁脱衣（请在健康→手术中添加双人神经解绑）</BodyFluid.Lock.BrainKeyNoDirectUnlock>
     <BodyFluid.NeuralKeyring.InspectCount>已植入脑内密钥：{0}</BodyFluid.NeuralKeyring.InspectCount>
     <BodyFluid.NeuralKeyring.Entry>“{0}”（{1}）</BodyFluid.NeuralKeyring.Entry>
     <BodyFluid.NeuralKeyring.EntryWithProducer>“{0}”（{1} · 产主：{2}）</BodyFluid.NeuralKeyring.EntryWithProducer>
-    <BodyFluid.NeuralKeyring.GizmoLabel>神经密钥 ({0})</BodyFluid.NeuralKeyring.GizmoLabel>
-    <BodyFluid.NeuralKeyring.GizmoDesc>只读查看已植入脑部的全息密钥。脑内密钥仅授予日常控制权限，不可导出或直接解锁脱衣。</BodyFluid.NeuralKeyring.GizmoDesc>
     <BodyFluid.NeuralKeyring.Empty>（无已存储密钥）</BodyFluid.NeuralKeyring.Empty>
     <BodyFluid.NeuralKeyring.DuplicateKey>脑内已存在密钥“{0}”</BodyFluid.NeuralKeyring.DuplicateKey>
     <BodyFluid.NeuralKeyring.Implanted>已将全息钥匙“{1}”植入 {0} 的脑部神经记忆。</BodyFluid.NeuralKeyring.Implanted>
@@ -894,9 +891,7 @@
     <BodyFluid.NeuralKeyring.RejectionLetterLabel>神经密钥排异休眠：{0}</BodyFluid.NeuralKeyring.RejectionLetterLabel>
     <BodyFluid.NeuralKeyring.RejectionLetterText>{0} 尝试植入属于产主 {1} 的全息钥匙（“{2}”），触发了严重的神经排异并陷入永久低代谢休眠。\n\n唯一实体全息钥已原地保留。必须由其他医生执行“唤醒神经密钥排异者”手术方可恢复。</BodyFluid.NeuralKeyring.RejectionLetterText>
     <BodyFluid.NeuralKeyring.Revived>{0} 已从神经密钥排异休眠中苏醒。</BodyFluid.NeuralKeyring.Revived>
-    <BodyFluid.CoopUnbind.Option>双人神经解绑：{0}（持钥者：{1}）</BodyFluid.CoopUnbind.Option>
-    <BodyFluid.CoopUnbind.HelperTimeout>持钥者 {0} 未能及时就位，双人神经解绑已取消。</BodyFluid.CoopUnbind.HelperTimeout>
-    <BodyFluid.CoopUnbind.Completed>已完成双人神经解绑：从 {0} 剥离 {1}（神经密钥已从 {2} 移除并退还 1 枚全息锁）。</BodyFluid.CoopUnbind.Completed>
+    <BodyFluid.CoopUnbind.Completed>已完成双人神经解绑：从 {0} 剥离 {1}（神经密钥已从 {2} 移除，衣物保留锁芯）。</BodyFluid.CoopUnbind.Completed>
     <BodyFluid.LivingLatex.WithLineageLabel>{0}（{1}）</BodyFluid.LivingLatex.WithLineageLabel>
     <BodyFluid.LivingLatex.InspectLineage>基底：{0}</BodyFluid.LivingLatex.InspectLineage>
     <BodyFluid.LivingLatex.InspectActivity>活性：{0}（{1}）</BodyFluid.LivingLatex.InspectActivity>
@@ -911,8 +906,6 @@
     <BodyFluid.LivingLatex.Hemostasis>{0} 身上的 {1} 自动分泌凝胶，应急止住了 {2}。</BodyFluid.LivingLatex.Hemostasis>
     <BodyFluid.LivingLatex.HemostasisMote>紧急止血</BodyFluid.LivingLatex.HemostasisMote>
     <BodyFluid.LivingLatex.FieldRepaired>已对 {0} 涂抹修补：消耗 {1} 瓶活性乳胶原液，恢复 {2} 耐久（{3}/{4}）。</BodyFluid.LivingLatex.FieldRepaired>
-    <BodyFluid.LivingLatex.FieldRepairGizmo>应急涂抹修补（-{0}）</BodyFluid.LivingLatex.FieldRepairGizmo>
-    <BodyFluid.LivingLatex.FieldRepairGizmoDesc>消耗随身携带的同产主活性乳胶原液对 {0} 进行野外应急涂抹修补（每瓶修复 80 耐久）。修满需 {1} 瓶，当前可用 {2} 瓶。</BodyFluid.LivingLatex.FieldRepairGizmoDesc>
     <BodyFluid.LivingLatex.FieldRepairOption>涂抹修补 {0}（消耗 {1}/{2} 瓶）</BodyFluid.LivingLatex.FieldRepairOption>
     <BodyFluid.LivingLatex.MixedProducerBlocked>已拦截活性乳胶混料：禁止混用不同产主/基底或无产主印记的原料，已退回全部原料。</BodyFluid.LivingLatex.MixedProducerBlocked>
     <BodyFluid.LatexAssim.TipProducer>绑定产主：{0}</BodyFluid.LatexAssim.TipProducer>
@@ -1208,7 +1201,6 @@
   <BodyFluid.FluidAccessExternalAnalPlug>外部肛塞</BodyFluid.FluidAccessExternalAnalPlug>
   <BodyFluid.FluidAccessExtPowerOn>已通电</BodyFluid.FluidAccessExtPowerOn>
   <BodyFluid.FluidAccessExtPowerOff>断电</BodyFluid.FluidAccessExtPowerOff>
-  <BodyFluid.FluidAccessMasterUnlock>总锁：解锁</BodyFluid.FluidAccessMasterUnlock>
   <BodyFluid.FluidAccessMasterNeural>总锁：脑内密钥</BodyFluid.FluidAccessMasterNeural>
   <BodyFluid.FluidAccessMasterLocked>总锁：无钥匙</BodyFluid.FluidAccessMasterLocked>
   <BodyFluid.FluidAccessCathHiddenUrethraOpen>尿道口已打开，导尿管控制已隐藏</BodyFluid.FluidAccessCathHiddenUrethraOpen>
@@ -1494,8 +1486,6 @@
   <BodyFluid.WhitelistScopeAll>全部</BodyFluid.WhitelistScopeAll>
   <BodyFluid.WhitelistScopeMilk>乳房/乳汁</BodyFluid.WhitelistScopeMilk>
   <BodyFluid.WhitelistScopeCum>私处/精液</BodyFluid.WhitelistScopeCum>
-  <BodyFluid.MapLockMenuSelf>🔑 锁具管理（自己）▸</BodyFluid.MapLockMenuSelf>
-  <BodyFluid.MapLockMenuOther>🔑 锁具管理（{0}）▸</BodyFluid.MapLockMenuOther>
   <BodyFluid.MapLockUnlockGear>解锁：{0}</BodyFluid.MapLockUnlockGear>
   <BodyFluid.MapLockModeRemote>远程</BodyFluid.MapLockModeRemote>
   <BodyFluid.MapLockModeWalk>跑过去</BodyFluid.MapLockModeWalk>
@@ -1681,5 +1671,60 @@
   <BodyFluid.CryoBank.HighVitalitySamples>高活力冻存样本（≥90%）：{0}</BodyFluid.CryoBank.HighVitalitySamples>
   <BodyFluid.FluidFeedMachine.AutoPipeAnimalMilk>自动从奶管补充动物奶</BodyFluid.FluidFeedMachine.AutoPipeAnimalMilk>
   <BodyFluid.FluidFeedMachine.AutoPipeAnimalMilkDesc>开启后自动从相邻动物奶管网补充原版动物奶。严格仅限动物奶，绝不接入人奶或精液。</BodyFluid.FluidFeedMachine.AutoPipeAnimalMilkDesc>
+
+  <BodyFluid.Lock.HardwareTag>带锁</BodyFluid.Lock.HardwareTag>
+  <BodyFluid.Lock.InspectHardwareReady>已装配全息锁芯（他人为目标穿戴时自动落锁并生成实体钥匙）。</BodyFluid.Lock.InspectHardwareReady>
+  <BodyFluid.Lock.UnlockedRemoved>已解锁并脱下 {0}（钥匙 {1} 已销毁，锁芯保留）。</BodyFluid.Lock.UnlockedRemoved>
+  <BodyFluid.WearBlockedNanoClosed>无法穿戴：纳米衣{0}部位处于闭口状态，请先开口。</BodyFluid.WearBlockedNanoClosed>
+  <BodyFluid.NanoFormLock>形态锁</BodyFluid.NanoFormLock>
+  <BodyFluid.NanoPumpStrong>强力</BodyFluid.NanoPumpStrong>
+
+  <BodyFluid.NanoMenu.DressNano>为 {0} 穿上纳米衣</BodyFluid.NanoMenu.DressNano>
+  <BodyFluid.NanoMenu.DressLockedGear>为 {0} 穿上锁定装备</BodyFluid.NanoMenu.DressLockedGear>
+  <BodyFluid.NanoMenu.UndressNano>为 {0} 脱下纳米衣</BodyFluid.NanoMenu.UndressNano>
+  <BodyFluid.NanoMenu.UndressLockedGear>为 {0} 脱下锁定装备</BodyFluid.NanoMenu.UndressLockedGear>
+  <BodyFluid.NanoMenu.UndressNanoSelf>脱下纳米衣</BodyFluid.NanoMenu.UndressNanoSelf>
+  <BodyFluid.NanoMenu.UndressLockedGearSelf>脱下锁定装备</BodyFluid.NanoMenu.UndressLockedGearSelf>
+  <BodyFluid.NanoMenu.UndressOtherItem>为 {0} 脱下 {1}</BodyFluid.NanoMenu.UndressOtherItem>
+  <BodyFluid.NanoMenu.UndressSelfItem>脱下 {0}</BodyFluid.NanoMenu.UndressSelfItem>
+  <BodyFluid.NanoMenu.FromInventory>随身</BodyFluid.NanoMenu.FromInventory>
+  <BodyFluid.NanoMenu.ControlOther>对 {0} 的纳米衣控制</BodyFluid.NanoMenu.ControlOther>
+  <BodyFluid.NanoMenu.ControlOtherPiece>对 {0} 的 {1} 控制</BodyFluid.NanoMenu.ControlOtherPiece>
+  <BodyFluid.NanoMenu.ControlLockedGearOther>对 {0} 的锁定装备控制</BodyFluid.NanoMenu.ControlLockedGearOther>
+  <BodyFluid.NanoMenu.ControlSelf>对自己的纳米衣控制</BodyFluid.NanoMenu.ControlSelf>
+  <BodyFluid.NanoMenu.ControlSelfPiece>对自己的 {0} 控制</BodyFluid.NanoMenu.ControlSelfPiece>
+  <BodyFluid.NanoMenu.PartLocksGroup>部位锁</BodyFluid.NanoMenu.PartLocksGroup>
+  <BodyFluid.NanoMenu.HeadGroup>头部/头套</BodyFluid.NanoMenu.HeadGroup>
+  <BodyFluid.NanoMenu.FormGroup>服装形态</BodyFluid.NanoMenu.FormGroup>
+  <BodyFluid.NanoMenu.LockedGroupTag>{0}(已上锁)</BodyFluid.NanoMenu.LockedGroupTag>
+  <BodyFluid.NanoMenu.Unlock>开锁</BodyFluid.NanoMenu.Unlock>
+  <BodyFluid.NanoMenu.Lock>上锁</BodyFluid.NanoMenu.Lock>
+  <BodyFluid.NanoMenu.OpenOrifice>开口</BodyFluid.NanoMenu.OpenOrifice>
+  <BodyFluid.NanoMenu.CloseOrifice>闭口</BodyFluid.NanoMenu.CloseOrifice>
+  <BodyFluid.NanoMenu.BuiltInPumpOn>内置泵：开</BodyFluid.NanoMenu.BuiltInPumpOn>
+  <BodyFluid.NanoMenu.BuiltInPumpOff>内置泵：关</BodyFluid.NanoMenu.BuiltInPumpOff>
+  <BodyFluid.NanoMenu.BuiltInPumpTier>内置泵挡位：{0}</BodyFluid.NanoMenu.BuiltInPumpTier>
+  <BodyFluid.NanoMenu.ExternalPump>外置泵：{0}</BodyFluid.NanoMenu.ExternalPump>
+  <BodyFluid.NanoMenu.PumpOn>泵：开</BodyFluid.NanoMenu.PumpOn>
+  <BodyFluid.NanoMenu.PumpOff>泵：关</BodyFluid.NanoMenu.PumpOff>
+  <BodyFluid.NanoMenu.PumpTier>泵挡位：{0}</BodyFluid.NanoMenu.PumpTier>
+  <BodyFluid.NanoMenu.BuiltInCatheterOn>导尿管(内置)：开</BodyFluid.NanoMenu.BuiltInCatheterOn>
+  <BodyFluid.NanoMenu.BuiltInCatheterOff>导尿管(内置)：关</BodyFluid.NanoMenu.BuiltInCatheterOff>
+  <BodyFluid.NanoMenu.ExternalCatheterOn>导尿管(外置)：开</BodyFluid.NanoMenu.ExternalCatheterOn>
+  <BodyFluid.NanoMenu.ExternalCatheterOff>导尿管(外置)：关</BodyFluid.NanoMenu.ExternalCatheterOff>
+  <BodyFluid.NanoMenu.BagAttach>无菌袋：挂上</BodyFluid.NanoMenu.BagAttach>
+  <BodyFluid.NanoMenu.BagDetach>无菌袋：卸下 ({0}/{1}ml)</BodyFluid.NanoMenu.BagDetach>
+  <BodyFluid.NanoMenu.BagHangHigh>无菌袋：高挂</BodyFluid.NanoMenu.BagHangHigh>
+  <BodyFluid.NanoMenu.BagHangLow>无菌袋：低挂</BodyFluid.NanoMenu.BagHangLow>
+  <BodyFluid.NanoMenu.CloseBlockedByLockedExternal>无法闭口：该部位穿戴了已上锁的外部设备且缺少对应钥匙。</BodyFluid.NanoMenu.CloseBlockedByLockedExternal>
+  <BodyFluid.NanoMenu.ControlSelfGear>对自己的泵与导尿管控制</BodyFluid.NanoMenu.ControlSelfGear>
+  <BodyFluid.NanoMenu.BagHangToggle>无菌袋：{0} → {1}</BodyFluid.NanoMenu.BagHangToggle>
+  <BodyFluid.NanoMenu.MouthOpen>口部：开口</BodyFluid.NanoMenu.MouthOpen>
+  <BodyFluid.NanoMenu.MouthClose>口部：闭口</BodyFluid.NanoMenu.MouthClose>
+  <BodyFluid.NanoMenu.HoodForm>头套形态：{0}</BodyFluid.NanoMenu.HoodForm>
+  <BodyFluid.NanoMenu.HoodStyle>头套外观：{0}</BodyFluid.NanoMenu.HoodStyle>
+  <BodyFluid.NanoMenu.BodyForm>衣型：{0}</BodyFluid.NanoMenu.BodyForm>
+  <BodyFluid.NanoMenu.BodyStyle>外观：{0}</BodyFluid.NanoMenu.BodyStyle>
+  <BodyFluid.NanoMenu.RetractBlockedByPartLock>需先解锁所有身体部位</BodyFluid.NanoMenu.RetractBlockedByPartLock>
 </LanguageData>
 

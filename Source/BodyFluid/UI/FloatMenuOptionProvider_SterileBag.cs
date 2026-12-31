@@ -47,7 +47,8 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
         bool armbound = BodyPortResolver.IsWearingArmbinder(sel);
         List<Thing> bagsInInv = CollectBagsInInventory(sel);
         Thing bagToHang = PickBagForHanging(bagsInInv);
-        if (bagToHang != null && CanReceiveSterileBag(target))
+        bool nanoHandlesBag = NanoBodysuitUtility.GetWornCompForPart(target, NanoBodysuitQueryPart.Bladder) is { IsBodyLayerActive: true };
+        if (!nanoHandlesBag && bagToHang != null && CanReceiveSterileBag(target))
         {
             string hangLabel = "BodyFluid.SterileBagHangOnOther".Translate(target.LabelShort);
             if (armbound)
@@ -76,7 +77,7 @@ public class FloatMenuOptionProvider_SterileBag : FloatMenuOptionProvider
                     AccessExecutor.TryExecuteConfigure(req, Do, out _);
                 });
         }
-        if (CatheterUtility.TryGetActiveCatheter(target, out _, out _, out Thing wornBag, out _) && wornBag != null)
+        if (!nanoHandlesBag && CatheterUtility.TryGetActiveCatheter(target, out _, out _, out Thing wornBag, out _) && wornBag != null)
         {
             string detLabel = "BodyFluid.SterileBagDetach".Translate(target.LabelShort);
             if (armbound)

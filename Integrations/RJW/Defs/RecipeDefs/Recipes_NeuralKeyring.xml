@@ -131,4 +131,41 @@
 			</categories>
 		</fixedIngredientFilter>
 	</RecipeDef>
+
+	<RecipeDef ParentName="SurgeryFlesh">
+		<defName>BodyFluid_CoopNeuralUnbind</defName>
+		<label>co-op neural unbind locked apparel</label>
+		<description>Surgically release one brain-key-locked garment with the matching neural keyholder on the same map. Removes the neural key entry, strips the garment (retaining its lock core), and causes temporary shock and strip trauma.</description>
+		<workerClass>BodyFluid.RJW.Recipe_CoopNeuralUnbind</workerClass>
+		<jobString>Performing co-op neural unbinding.</jobString>
+		<workAmount>1800</workAmount>
+		<hideBodyPartNames>true</hideBodyPartNames>
+		<targetsBodyPart>false</targetsBodyPart>
+		<isViolation>false</isViolation>
+		<anesthetize>true</anesthetize>
+		<recipeUsers>
+			<li>Human</li>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">CreepJoiner</li>
+		</recipeUsers>
+		<workSkill>Medicine</workSkill>
+		<workSkillLearnFactor>1.5</workSkillLearnFactor>
+		<skillRequirements>
+			<Medicine>4</Medicine>
+		</skillRequirements>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Medicine</li>
+					</categories>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<categories>
+				<li>Medicine</li>
+			</categories>
+		</fixedIngredientFilter>
+	</RecipeDef>
 </Defs>

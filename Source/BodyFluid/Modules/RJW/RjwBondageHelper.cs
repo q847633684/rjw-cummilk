@@ -101,13 +101,6 @@ public static class RjwBondageHelper
         return holokey;
     }
 
-    public static Thing CreateCleanHololock()
-    {
-        if (!Active) return null;
-        ThingDef def = HololockDef;
-        return def != null ? ThingMaker.MakeThing(def) : null;
-    }
-
     public static bool GiveThingToPawnOrDrop(Thing thing, Pawn preferredPawn, Thing fallbackTarget)
     {
         if (thing == null) return false;

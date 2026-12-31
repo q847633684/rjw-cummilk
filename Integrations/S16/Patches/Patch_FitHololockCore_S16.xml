@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- 允许 S16 乳夹链铐在强拆破锁后回炉重装全息锁芯 -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/RecipeDef[defName="BodyFluid_FitHololockCore"]/ingredients/li[1]/filter/thingDefs</xpath>
+		<value>
+			<li>S16_NippleWristCuffs</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/RecipeDef[defName="BodyFluid_FitHololockCore"]/fixedIngredientFilter/thingDefs</xpath>
+		<value>
+			<li>S16_NippleWristCuffs</li>
+		</value>
+	</Operation>
+</Patch>

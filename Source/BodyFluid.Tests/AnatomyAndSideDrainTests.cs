@@ -127,5 +127,9 @@ public class AnatomyAndSideDrainTests
 
         Assert.Equal(0.85f, AnatomyRoutingMath.FluidMlToAssimilationHp(500f, 500f, 0.85f), 4);
         Assert.Equal(0.002f, AnatomyRoutingMath.FluidMlToAssimilationHp(10f, 10f, 0.002f), 5);
+        Assert.Equal(1000f, AnatomyRoutingMath.SterileBagCapacityMl, 4);
+        Assert.Equal(200f, AnatomyRoutingMath.BagMlPerBottledShare, 4);
+        Assert.Equal(0.85f, AnatomyRoutingMath.ComputeNutritionForMl(200f, AnatomyRoutingMath.BagMlPerBottledShare, 0.85f), 4);
+        Assert.Equal(0.002f, AnatomyRoutingMath.ComputeNutritionForMl(200f, AnatomyRoutingMath.BagMlPerBottledShare, 0.002f), 5);
     }
 }

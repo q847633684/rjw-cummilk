@@ -1,11 +1,14 @@
 # 体液（Body Fluids / TianTian.BodyFluids）总进度与状态（PROGRESS）
 
-> HEAD: `e45fc7ad` + 本轮 WIP（性腺尺寸接入排精、生育、郁结与健康页） | 更新时间: 2026-12-30 21:06 (北京时间)
+> HEAD: `77cfe500` + 本轮 WIP（袋账吸收按 200 mL = 1 瓶营养） | 更新时间: 2026-12-30 21:47 (北京时间)
 > 实机验收见 `docs/QA_CHECKLIST.md` 6.11：总结论仍不通过。生育双乘已改代码，待重启目视；女性年龄曲线仍未生效。
 > 本文件是唯一活跃进度与状态真源。历史记录见 `docs/archive/`，多 AI 交接见 `docs/HANDOFF.md`，实机人工验收见 `docs/QA_CHECKLIST.md`，挂起贴图见 `docs/ART_BACKLOG.md`。
 
 ## 1. 近期落地（已入库）
 
+- **对连入腔与无菌袋毫升统一（2026-12-30 WIP）**：
+  - [x] 泵对连入腔改走满袋 `1000 mL` 账：`1` 瓶份额 `0.2 = 200 mL`，与手灌/导管一致（`FluidInfusionUtility.BottledAmountToChamberFraction`）。瓶装饮用营养口径不变。待进游戏核对 1 瓶人奶对连与手灌都进约 200 mL。
+  - [x] 腔室吸收/同化改按袋账：`200 mL = 1` 瓶营养与同化 HP（`ComputeFluidNutrition`）。瓶装饮用口径不变。
 - **性腺尺寸接入现行系统（2026-12-30 WIP）**：
   - [x] 左右睾丸/卵巢按角色稳定掷直径，阴囊掷松弛；睾丸直径缩放 RJW 排精量，卵巢/睾丸完好度与直径进入生育，阴囊松弛影响容积与郁结，健康页悬停显示。
   - [x] 原版怀孕开启时，RJW 生育 Postfix 不再重复乘性腺倍率（`RJWSexAndFertility.cs`）。待重启后核对健康页不再出现 182%。

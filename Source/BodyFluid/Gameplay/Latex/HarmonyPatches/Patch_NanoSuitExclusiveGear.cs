@@ -16,20 +16,23 @@ namespace BodyFluid.Latex;
 /// <summary>
 /// 穿衣入口统一检查：
 /// 1. 带产主且已上全息锁的衣服只有产主本人能穿（自己穿或给别人穿都一样）；
-/// 2. 给别人穿（ForceTargetWear）时走 ForcedDress 意愿名单；
-/// 3. 纳米活体衣与独立泵/导尿管冲突时，先检查全部冲突旧装备的锁权限，任一没权限就拦住穿戴，什么都不拆；
+/// 2. 给别人穿（ForceTargetWear / GiveBondageGear）时走 ForcedDress 意愿名单，穿戴成功后自动落锁并生成实体 Holokey；
+/// 3. 纳米活体衣对应部位闭口时，禁止穿上外置便携泵 / 外置导尿管；
+/// 4. 纳米活体衣与独立泵/导尿管冲突时，先检查全部冲突旧装备的锁权限，任一没权限就拦住穿戴，什么都不拆；
 ///    允许脱除时，旧装备关联的带液集液袋留在穿戴者背包或穿戴者脚边。
 /// </summary>
 [HarmonyPatch(typeof(Pawn_ApparelTracker), nameof(Pawn_ApparelTracker.Wear))]
 public static class Patch_NanoSuitExclusiveGear_Wear
 {
-    public static bool Prefix(Pawn_ApparelTracker __instance, Apparel newApparel)
+    public static bool Prefix(Pawn_ApparelTracker __instance, Apparel newApparel, out (Pawn Actor, bool ForcedDress) __state)
     {
+        __state = (null, false);
         if (newApparel?.def == null || __instance?.pawn == null) return true;
         // 11.2 护栏：Recipe_UpgradeWornLockedLatex 原位升级手术内部 Wear 放行。
         if (Recipe_UpgradeWornLockedLatex.InInternalUpgradeWear) return true;
         Pawn pawn = __instance.pawn;
         Pawn actor = ResolveWearActor(pawn, newApparel, out bool forcedDress);
+        __state = (actor, forcedDress);
 
         // 1. 产主 + 全息锁：只有产主本人
         if (AccessGate.IsProducerHololockedApparel(newApparel, out Pawn producer) && actor != producer)
@@ -39,6 +42,38 @@ public static class Patch_NanoSuitExclusiveGear_Wear
         }
 
         bool addingNano = IsNanoBodysuitDef(newApparel.def);
+
+        // 1b. 闭口拦截：纳米衣对应部位闭口时，禁止穿上外置便携泵 / 外置导尿管
+        if (!addingNano && !Recipe_UpgradeWornLockedLatex.InInternalUpgradeWear)
+        {
+            if (newApparel.TryGetComp<Comp_PortableBreastPump>() != null)
+            {
+                Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornCompForPart(pawn, NanoBodysuitQueryPart.Breasts);
+                if (nano != null && nano.IsBodyLayerActive && nano.HasOpeningCapability(NanoOpeningFlags.Breasts) && !nano.OpenBreasts)
+                {
+                    Reject(pawn, actor, "BodyFluid.WearBlockedNanoClosed".Translate("BodyFluid.FluidAccessFuncBreasts".Translate()));
+                    return false;
+                }
+            }
+            if (Comp_PortableGenitalPumpBase.GetCompOn(newApparel, pawn) != null)
+            {
+                Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornCompForPart(pawn, NanoBodysuitQueryPart.Genitals);
+                if (nano != null && nano.IsBodyLayerActive && nano.HasOpeningCapability(NanoOpeningFlags.Genitals) && !nano.OpenGenitals)
+                {
+                    Reject(pawn, actor, "BodyFluid.WearBlockedNanoClosed".Translate("BodyFluid.FluidAccessFuncGenitals".Translate()));
+                    return false;
+                }
+            }
+            if (newApparel.TryGetComp<Comp_Catheter>() != null)
+            {
+                Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornCompForPart(pawn, NanoBodysuitQueryPart.Bladder);
+                if (nano != null && nano.IsBodyLayerActive && nano.HasOpeningCapability(NanoOpeningFlags.Urethra) && !nano.OpenUrethra)
+                {
+                    Reject(pawn, actor, "BodyFluid.WearBlockedNanoClosed".Translate("BodyFluid.FluidAccessFuncBladder".Translate()));
+                    return false;
+                }
+            }
+        }
 
         // 2. 给别人穿：ForcedDress 名单（囚犯/奴隶绕开名单），倒地/昏迷/手术仍须持钥
         if (forcedDress && actor != null && actor != pawn)
@@ -111,6 +146,18 @@ public static class Patch_NanoSuitExclusiveGear_Wear
         return true;
     }
 
+    public static void Postfix(Pawn_ApparelTracker __instance, Apparel newApparel, (Pawn Actor, bool ForcedDress) __state)
+    {
+        if (Recipe_UpgradeWornLockedLatex.InInternalUpgradeWear) return;
+        Pawn wearer = __instance?.pawn;
+        if (wearer == null || newApparel == null || newApparel.Wearer != wearer) return;
+        if (!__state.ForcedDress || __state.Actor == null || __state.Actor == wearer) return;
+
+        Comp_LockableApparel lc = newApparel.TryGetComp<Comp_LockableApparel>();
+        if (lc != null && lc.HasLockHardware && !lc.IsLocked)
+            lc.EngageLockOnForcedWear(__state.Actor);
+    }
+
     static bool IsBodyPartExclusive(ThingDef def)
     {
         if (def == null) return false;
@@ -134,7 +181,7 @@ public static class Patch_NanoSuitExclusiveGear_Wear
         return false;
     }
 
-    /// <summary>找出是谁在穿：本人 Wear 任务 → 本人；别人的 ForceTargetWear 指向本人和这件衣服 → 那个人；否则按本人处理。</summary>
+    /// <summary>找出是谁在穿：本人 Wear 任务 → 本人；别人的 ForceTargetWear / GiveBondageGear 指向本人和这件衣服 → 那个人；否则 null。</summary>
     static Pawn ResolveWearActor(Pawn wearer, Apparel apparel, out bool forcedDress)
     {
         forcedDress = false;
@@ -143,15 +190,22 @@ public static class Patch_NanoSuitExclusiveGear_Wear
             return wearer;
 
         Map map = wearer.MapHeld;
-        if (map != null && JobDefOf.ForceTargetWear != null)
+        if (map != null)
         {
             IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
             for (int i = 0; i < pawns.Count; i++)
             {
                 Pawn p = pawns[i];
                 Job j = p?.CurJob;
-                if (p == null || p == wearer || j == null || j.def != JobDefOf.ForceTargetWear) continue;
-                if (j.targetA.Thing == wearer && (j.targetB.Thing == apparel || p.carryTracker?.CarriedThing == apparel))
+                if (p == null || p == wearer || j?.def == null) continue;
+                if (JobDefOf.ForceTargetWear != null && j.def == JobDefOf.ForceTargetWear
+                    && j.targetA.Thing == wearer && (j.targetB.Thing == apparel || p.carryTracker?.CarriedThing == apparel))
+                {
+                    forcedDress = true;
+                    return p;
+                }
+                if (j.def.defName == "GiveBondageGear"
+                    && j.targetB.Thing == wearer && (j.targetA.Thing == apparel || p.carryTracker?.CarriedThing == apparel))
                 {
                     forcedDress = true;
                     return p;

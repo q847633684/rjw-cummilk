@@ -449,7 +449,7 @@ public static class AccessGate
         if (!ignoreMasterLock)
         {
             Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(wearer);
-            if (nano != null && nano.IsHololocked && !nano.OpenGenitals && !CanUnlockPart(actor, wearer, UnifiedBodyPort.Genitals))
+            if (nano != null && nano.GenitalsLocked && !nano.OpenGenitals && !CanUnlockPart(actor, wearer, UnifiedBodyPort.Genitals))
             {
                 failKey = "BodyFluid.NanoSuitBodyLocked";
                 return false;
@@ -487,7 +487,7 @@ public static class AccessGate
         if (!ignoreMasterLock)
         {
             Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(wearer);
-            if (nano != null && nano.IsHololocked && !nano.OpenAnus && !CanUnlockPart(actor, wearer, UnifiedBodyPort.Anus))
+            if (nano != null && nano.AnusLocked && !nano.OpenAnus && !CanUnlockPart(actor, wearer, UnifiedBodyPort.Anus))
             {
                 failKey = "BodyFluid.NanoSuitBodyLocked";
                 return false;

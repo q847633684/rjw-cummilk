@@ -73,6 +73,7 @@ public class Comp_NanoBodysuit : ThingComp
     bool genitalsLocked;
     bool anusLocked;
     bool urethraLocked;
+    bool formLocked;
     bool openBreasts;
     bool openGenitals;
     bool openAnus;
@@ -85,6 +86,8 @@ public class Comp_NanoBodysuit : ThingComp
     bool hasBuiltInCatheter = true;
     NanoPumpMode breastPumpMode = NanoPumpMode.Basic;
     NanoPumpMode genitalPumpMode = NanoPumpMode.Basic;
+    PumpIntensityTier lastBreastPumpTier = PumpIntensityTier.Basic;
+    PumpIntensityTier lastGenitalPumpTier = PumpIntensityTier.Basic;
     NanoHoodForm hoodBeforeNeed = NanoHoodForm.None;
     int lastSwitchTick = -99999;
     int lastBodyNeedTick = -99999;
@@ -112,6 +115,9 @@ public class Comp_NanoBodysuit : ThingComp
     public bool GenitalsLocked => IsHololocked && genitalsLocked;
     public bool AnusLocked => IsHololocked && anusLocked;
     public bool UrethraLocked => IsHololocked && urethraLocked;
+    public bool FormLocked => IsHololocked && formLocked;
+    public bool AnyBodyPartLocked => BreastsLocked || GenitalsLocked || AnusLocked || UrethraLocked;
+    public bool HasFormControls => IsFullBodyMorph || LatexApparelVisualCache.UsesRuntimeNanoStyle(Suit?.def);
     public bool OpenBreasts => openBreasts;
     public bool OpenGenitals => openGenitals;
     public bool OpenAnus => openAnus;
@@ -178,6 +184,7 @@ public class Comp_NanoBodysuit : ThingComp
         Scribe_Values.Look(ref genitalsLocked, "BodyFluid.NanoGenitalsLocked", false);
         Scribe_Values.Look(ref anusLocked, "BodyFluid.NanoAnusLocked", false);
         Scribe_Values.Look(ref urethraLocked, "BodyFluid.NanoUrethraLocked", false);
+        Scribe_Values.Look(ref formLocked, "BodyFluid.NanoFormLocked", false);
         Scribe_Values.Look(ref openBreasts, "BodyFluid.NanoOpenBreasts", false);
         Scribe_Values.Look(ref openGenitals, "BodyFluid.NanoOpenGenitals", false);
         Scribe_Values.Look(ref openAnus, "BodyFluid.NanoOpenAnus", false);
@@ -190,6 +197,8 @@ public class Comp_NanoBodysuit : ThingComp
         Scribe_Values.Look(ref hasBuiltInCatheter, "BodyFluid.NanoHasBuiltInCatheter", true);
         Scribe_Values.Look(ref breastPumpMode, "BodyFluid.NanoBreastPumpMode", NanoPumpMode.Basic);
         Scribe_Values.Look(ref genitalPumpMode, "BodyFluid.NanoGenitalPumpMode", NanoPumpMode.Basic);
+        Scribe_Values.Look(ref lastBreastPumpTier, "BodyFluid.NanoLastBreastTier", PumpIntensityTier.Basic);
+        Scribe_Values.Look(ref lastGenitalPumpTier, "BodyFluid.NanoLastGenitalTier", PumpIntensityTier.Basic);
         Scribe_Values.Look(ref hoodBeforeNeed, "BodyFluid.NanoHoodBeforeNeed", NanoHoodForm.None);
         Scribe_Values.Look(ref lastSwitchTick, "BodyFluid.NanoLastSwitch", -99999);
         Scribe_Values.Look(ref lastBodyNeedTick, "BodyFluid.NanoLastBodyNeed", -99999);
@@ -301,16 +310,17 @@ public class Comp_NanoBodysuit : ThingComp
         string s = "BodyFluid.NanoSuitInspect".Translate(
             bodyStr,
             hoodStr,
-            IsHololocked ? "BodyFluid.NanoLocked".Translate() : "BodyFluid.NanoUnlocked".Translate(),
+            FormLocked ? "BodyFluid.NanoLocked".Translate() : "BodyFluid.NanoUnlocked".Translate(),
             HoodLocked ? "BodyFluid.NanoLocked".Translate() : "BodyFluid.NanoUnlocked".Translate());
 
-        if (IsHololocked && (breastsLocked || genitalsLocked || anusLocked || urethraLocked))
+        if (IsHololocked && (breastsLocked || genitalsLocked || anusLocked || urethraLocked || formLocked))
         {
-            var lockList = new List<string>(4);
+            var lockList = new List<string>(5);
             if (breastsLocked) lockList.Add("BodyFluid.NanoBreastsLock".Translate());
             if (genitalsLocked) lockList.Add("BodyFluid.NanoGenitalsLock".Translate());
             if (anusLocked) lockList.Add("BodyFluid.NanoAnusLock".Translate());
             if (urethraLocked) lockList.Add("BodyFluid.NanoUrethraLock".Translate());
+            if (formLocked) lockList.Add("BodyFluid.NanoFormLock".Translate());
             s += "\n" + string.Join(" · ", lockList);
         }
 
@@ -347,7 +357,8 @@ public class Comp_NanoBodysuit : ThingComp
 
     public bool SetBodyForm(NanoBodyForm form, bool ai, bool byKeyholder = false)
     {
-        if (!byKeyholder && IsHololocked) return false;
+        if (!PumpIntensityMath.CanChangeNanoBodyForm(form == NanoBodyForm.None, AnyBodyPartLocked, FormLocked, byKeyholder))
+            return false;
         if (form == bodyForm)
         {
             if (ai && bodyOpenedByAi)
@@ -398,7 +409,7 @@ public class Comp_NanoBodysuit : ThingComp
     public bool SetBodyStyle(NanoVisualStyle style, bool byKeyholder = false)
     {
         if (style == bodyStyle) return true;
-        if (!byKeyholder && IsHololocked) return false;
+        if (!byKeyholder && FormLocked) return false;
         bodyStyle = style;
         Dirty(Suit?.Wearer);
         return true;
@@ -571,12 +582,32 @@ public class Comp_NanoBodysuit : ThingComp
         };
     }
 
+    public static PumpIntensityTier ToIntensityTier(NanoPumpMode mode) => mode switch
+    {
+        NanoPumpMode.Gentle => PumpIntensityTier.Gentle,
+        NanoPumpMode.Strong => PumpIntensityTier.Strong,
+        _ => PumpIntensityTier.Basic
+    };
+
+    public static NanoPumpMode ToNanoMode(PumpIntensityTier tier) => tier switch
+    {
+        PumpIntensityTier.Gentle => NanoPumpMode.Gentle,
+        PumpIntensityTier.Strong => NanoPumpMode.Strong,
+        _ => NanoPumpMode.Basic
+    };
+
+    public bool SetBreastPumpEnabled(bool on, bool byKeyholder = false)
+        => SetBreastPumpMode(on ? ToNanoMode(lastBreastPumpTier) : NanoPumpMode.Off, byKeyholder);
+
+    public bool SetGenitalPumpEnabled(bool on, bool byKeyholder = false)
+        => SetGenitalPumpMode(on ? ToNanoMode(lastGenitalPumpTier) : NanoPumpMode.Off, byKeyholder);
+
     public bool SetBreastPumpMode(NanoPumpMode mode, bool byKeyholder = false)
     {
         if (!byKeyholder && BreastsLocked) return false;
         if (mode != NanoPumpMode.Off && openBreasts) return false;
-        if (mode == NanoPumpMode.Forced && !IsHololocked)
-            mode = NanoPumpMode.Basic;
+        if (mode != NanoPumpMode.Off)
+            lastBreastPumpTier = ToIntensityTier(mode);
         if (breastPumpMode == mode) return true;
         breastPumpMode = mode;
         if (mode != NanoPumpMode.Off && Suit?.Wearer != null)
@@ -590,8 +621,8 @@ public class Comp_NanoBodysuit : ThingComp
     {
         if (!byKeyholder && GenitalsLocked) return false;
         if (mode != NanoPumpMode.Off && openGenitals) return false;
-        if (mode == NanoPumpMode.Forced && !IsHololocked)
-            mode = NanoPumpMode.Basic;
+        if (mode != NanoPumpMode.Off)
+            lastGenitalPumpTier = ToIntensityTier(mode);
         if (genitalPumpMode == mode) return true;
         genitalPumpMode = mode;
         if (mode != NanoPumpMode.Off && Suit?.Wearer != null)
@@ -649,6 +680,37 @@ public class Comp_NanoBodysuit : ThingComp
         if (locked && !IsHololocked) return;
         if (urethraLocked == locked) return;
         urethraLocked = locked;
+        BodyFluid.UI.Window_ProducerRestrictions.NotifyStateChanged(Suit?.Wearer);
+    }
+
+    public void SetFormLocked(bool locked)
+    {
+        if (locked && !IsHololocked) return;
+        if (formLocked == locked) return;
+        formLocked = locked;
+        BodyFluid.UI.Window_ProducerRestrictions.NotifyStateChanged(Suit?.Wearer);
+    }
+
+    public void LockAllSupportedParts()
+    {
+        if (!IsHololocked) return;
+        if (HasOpeningCapability(NanoOpeningFlags.Breasts)) breastsLocked = true;
+        if (HasOpeningCapability(NanoOpeningFlags.Genitals)) genitalsLocked = true;
+        if (HasOpeningCapability(NanoOpeningFlags.Anus)) anusLocked = true;
+        if (HasOpeningCapability(NanoOpeningFlags.Urethra)) urethraLocked = true;
+        if (HasOpeningCapability(NanoOpeningFlags.Head)) hoodLocked = true;
+        if (HasFormControls) formLocked = true;
+        BodyFluid.UI.Window_ProducerRestrictions.NotifyStateChanged(Suit?.Wearer);
+    }
+
+    public void UnlockAllParts()
+    {
+        hoodLocked = false;
+        breastsLocked = false;
+        genitalsLocked = false;
+        anusLocked = false;
+        urethraLocked = false;
+        formLocked = false;
         BodyFluid.UI.Window_ProducerRestrictions.NotifyStateChanged(Suit?.Wearer);
     }
 
@@ -719,7 +781,7 @@ public class Comp_NanoBodysuit : ThingComp
             lastBodyNeedTick = now;
         else if (now - lastBodyNeedTick >= NanoBodysuitUtility.SwitchCooldownTicks)
         {
-            if (bodyOpenedByAi && !IsHololocked)
+            if (bodyOpenedByAi && !FormLocked && !AnyBodyPartLocked)
             {
                 SetBodyForm(NanoBodyForm.Suit, ai: true);
                 bodyOpenedByAi = false;
@@ -791,7 +853,7 @@ public class Comp_NanoBodysuit : ThingComp
         if (breast != null)
         {
             breast.SetAutoPump(runBreast);
-            breast.SetForcedMode(runBreast && breastPumpMode == NanoPumpMode.Forced);
+            breast.SetIntensityTier(ToIntensityTier(breastPumpMode));
         }
 
         bool runGenital = bodyActive && NanoBodysuitUtility.NanoPumpShouldRun(Suit, breast: false);
@@ -800,7 +862,7 @@ public class Comp_NanoBodysuit : ThingComp
         if (cum != null)
         {
             cum.SetAutoPump(runCum);
-            cum.SetForcedMode(runCum && genitalPumpMode == NanoPumpMode.Forced);
+            cum.SetIntensityTier(ToIntensityTier(genitalPumpMode));
         }
 
         bool runVag = runGenital && HasPumpCapability(NanoPumpFlags.Vagina);
@@ -808,7 +870,7 @@ public class Comp_NanoBodysuit : ThingComp
         if (vag != null)
         {
             vag.SetAutoPump(runVag);
-            vag.SetForcedMode(runVag && genitalPumpMode == NanoPumpMode.Forced);
+            vag.SetIntensityTier(ToIntensityTier(genitalPumpMode));
         }
     }
 
@@ -868,7 +930,15 @@ public class Comp_NanoBodysuit : ThingComp
     public static string PumpModeLabel(NanoPumpMode mode) => mode switch
     {
         NanoPumpMode.Off => "BodyFluid.NanoStateOff".Translate(),
-        NanoPumpMode.Forced => "BodyFluid.NanoPumpForced".Translate(),
+        NanoPumpMode.Gentle => "BodyFluid.NhtPumpModeGentle".Translate(),
+        NanoPumpMode.Strong => "BodyFluid.NanoPumpStrong".Translate(),
+        _ => "BodyFluid.NanoPumpBasic".Translate()
+    };
+
+    public static string PumpTierLabel(PumpIntensityTier tier) => tier switch
+    {
+        PumpIntensityTier.Gentle => "BodyFluid.NhtPumpModeGentle".Translate(),
+        PumpIntensityTier.Strong => "BodyFluid.NanoPumpStrong".Translate(),
         _ => "BodyFluid.NanoPumpBasic".Translate()
     };
 }

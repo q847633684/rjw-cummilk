@@ -519,9 +519,9 @@ public static class BioTaijiResonanceSystem
         Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(p);
         if (nano != null)
         {
-            if (nano.BreastPumpMode == NanoPumpMode.Forced)
+            if (nano.BreastPumpMode == NanoPumpMode.Strong)
                 nano.SetBreastPumpMode(NanoPumpMode.Basic, byKeyholder: true);
-            if (nano.GenitalPumpMode == NanoPumpMode.Forced)
+            if (nano.GenitalPumpMode == NanoPumpMode.Strong)
                 nano.SetGenitalPumpMode(NanoPumpMode.Basic, byKeyholder: true);
         }
         if (p.apparel?.WornApparel != null)

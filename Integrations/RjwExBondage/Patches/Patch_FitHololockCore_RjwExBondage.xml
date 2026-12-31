@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- 允许 RjwExBondage 拘束装备及膨胀肛塞在强拆破锁后回炉重装全息锁芯 -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/RecipeDef[defName="BodyFluid_FitHololockCore"]/ingredients/li[1]/filter/thingDefs</xpath>
+		<value>
+			<li>Armbinder</li>
+			<li>Blindfold</li>
+			<li>ChastityBelt</li>
+			<li>ChastityBeltO</li>
+			<li>ChastityCage</li>
+			<li>GagBall</li>
+			<li>GagRing</li>
+			<li>Legbinder</li>
+			<li>AnalPlugExpandable</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/RecipeDef[defName="BodyFluid_FitHololockCore"]/fixedIngredientFilter/thingDefs</xpath>
+		<value>
+			<li>Armbinder</li>
+			<li>Blindfold</li>
+			<li>ChastityBelt</li>
+			<li>ChastityBeltO</li>
+			<li>ChastityCage</li>
+			<li>GagBall</li>
+			<li>GagRing</li>
+			<li>Legbinder</li>
+			<li>AnalPlugExpandable</li>
+		</value>
+	</Operation>
+</Patch>

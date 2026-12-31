@@ -13,6 +13,9 @@
 			<li>Metallic</li>
 		</stuffCategories>
 		<costStuffCount>60</costStuffCount>
+		<costList>
+			<Hololock>1</Hololock>
+		</costList>
 		<recipeMaker>
 			<researchPrerequisite>BodyFluid_Research_BasicBondage</researchPrerequisite>
 			<workSpeedStat>GeneralLaborSpeed</workSpeedStat>

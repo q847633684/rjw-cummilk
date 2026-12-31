@@ -928,14 +928,11 @@
     <BodyFluid.Lock.UnlockOption>Unlock {0} (keep worn)</BodyFluid.Lock.UnlockOption>
     <BodyFluid.Lock.UnlockAndRemoveOption>Unlock and remove {0}</BodyFluid.Lock.UnlockAndRemoveOption>
     <BodyFluid.Lock.LockedWithKey>Locked {0} ("{1}") and spawned 1 matching Holokey.</BodyFluid.Lock.LockedWithKey>
-    <BodyFluid.Lock.UnlockedRefund>Unlocked {0} ("{1}"). The key was destroyed and 1 clean Hololock was returned.</BodyFluid.Lock.UnlockedRefund>
     <BodyFluid.Lock.ForceRemoved>Force-removed {1} from {0}; the hololock was destroyed without refund.</BodyFluid.Lock.ForceRemoved>
-    <BodyFluid.Lock.BrainKeyNoDirectUnlock>{0}: brain key cannot unlock/remove directly (use co-op neural unbinding)</BodyFluid.Lock.BrainKeyNoDirectUnlock>
+    <BodyFluid.Lock.BrainKeyNoDirectUnlock>{0}: brain key cannot unlock/remove directly (schedule Co-op Neural Unbind in Health → Operations)</BodyFluid.Lock.BrainKeyNoDirectUnlock>
     <BodyFluid.NeuralKeyring.InspectCount>Implanted neural keys: {0}</BodyFluid.NeuralKeyring.InspectCount>
     <BodyFluid.NeuralKeyring.Entry>"{0}" ({1})</BodyFluid.NeuralKeyring.Entry>
     <BodyFluid.NeuralKeyring.EntryWithProducer>"{0}" ({1} · producer: {2})</BodyFluid.NeuralKeyring.EntryWithProducer>
-    <BodyFluid.NeuralKeyring.GizmoLabel>Neural keys ({0})</BodyFluid.NeuralKeyring.GizmoLabel>
-    <BodyFluid.NeuralKeyring.GizmoDesc>Read-only list of holographic keys implanted in the brain. Brain keys grant everyday control only and cannot be exported or used for direct removal.</BodyFluid.NeuralKeyring.GizmoDesc>
     <BodyFluid.NeuralKeyring.Empty>(no stored keys)</BodyFluid.NeuralKeyring.Empty>
     <BodyFluid.NeuralKeyring.DuplicateKey>Key "{0}" is already implanted in this brain</BodyFluid.NeuralKeyring.DuplicateKey>
     <BodyFluid.NeuralKeyring.Implanted>Implanted Holokey "{1}" into {0}'s brain neural memory.</BodyFluid.NeuralKeyring.Implanted>
@@ -943,9 +940,7 @@
     <BodyFluid.NeuralKeyring.RejectionLetterLabel>Neural key rejection: {0}</BodyFluid.NeuralKeyring.RejectionLetterLabel>
     <BodyFluid.NeuralKeyring.RejectionLetterText>{0} attempted to implant a Holokey ("{2}") stamped to producer {1}, triggering severe neural rejection and permanent metabolic stasis.\n\nThe unique physical Holokey was preserved on the ground. Another doctor must perform the awakening surgery to reverse this condition.</BodyFluid.NeuralKeyring.RejectionLetterText>
     <BodyFluid.NeuralKeyring.Revived>{0} has awakened from neural key rejection stasis.</BodyFluid.NeuralKeyring.Revived>
-    <BodyFluid.CoopUnbind.Option>Co-op neural unbind: {0} (keyholder: {1})</BodyFluid.CoopUnbind.Option>
-    <BodyFluid.CoopUnbind.HelperTimeout>Keyholder {0} failed to get into position; co-op neural unbinding cancelled.</BodyFluid.CoopUnbind.HelperTimeout>
-    <BodyFluid.CoopUnbind.Completed>Co-op neural unbinding complete: stripped {1} from {0} (key cleared from {2}, 1 clean Hololock returned).</BodyFluid.CoopUnbind.Completed>
+    <BodyFluid.CoopUnbind.Completed>Co-op neural unbinding complete: stripped {1} from {0} (key cleared from {2}; garment retains its lock core).</BodyFluid.CoopUnbind.Completed>
     <BodyFluid.LivingLatex.WithLineageLabel>{0} ({1})</BodyFluid.LivingLatex.WithLineageLabel>
     <BodyFluid.LivingLatex.InspectLineage>Lineage: {0}</BodyFluid.LivingLatex.InspectLineage>
     <BodyFluid.LivingLatex.InspectActivity>Activity: {0} ({1})</BodyFluid.LivingLatex.InspectActivity>
@@ -960,8 +955,6 @@
     <BodyFluid.LivingLatex.Hemostasis>{0}'s {1} secreted bio-gel to staunch {2}.</BodyFluid.LivingLatex.Hemostasis>
     <BodyFluid.LivingLatex.HemostasisMote>Hemostasis</BodyFluid.LivingLatex.HemostasisMote>
     <BodyFluid.LivingLatex.FieldRepaired>Smear-repaired {0}: used {1} living latex essence vial(s), restored {2} HP ({3}/{4}).</BodyFluid.LivingLatex.FieldRepaired>
-    <BodyFluid.LivingLatex.FieldRepairGizmo>Smear repair (-{0})</BodyFluid.LivingLatex.FieldRepairGizmo>
-    <BodyFluid.LivingLatex.FieldRepairGizmoDesc>Consume carried matching-producer living latex essence to smear-repair {0} (80 HP per vial). Full repair needs {1}; available: {2}.</BodyFluid.LivingLatex.FieldRepairGizmoDesc>
     <BodyFluid.LivingLatex.FieldRepairOption>Smear-repair {0} (use {1}/{2} vials)</BodyFluid.LivingLatex.FieldRepairOption>
     <BodyFluid.LivingLatex.MixedProducerBlocked>Blocked mixed living latex crafting: ingredients must share one stamped producer and lineage. All consumed ingredients were refunded.</BodyFluid.LivingLatex.MixedProducerBlocked>
     <BodyFluid.LatexAssim.TipProducer>Bonded producer: {0}</BodyFluid.LatexAssim.TipProducer>
@@ -1208,7 +1201,6 @@
   <BodyFluid.FluidAccessExternalAnalPlug>External anal plug</BodyFluid.FluidAccessExternalAnalPlug>
   <BodyFluid.FluidAccessExtPowerOn>Powered</BodyFluid.FluidAccessExtPowerOn>
   <BodyFluid.FluidAccessExtPowerOff>Unpowered</BodyFluid.FluidAccessExtPowerOff>
-  <BodyFluid.FluidAccessMasterUnlock>Master lock: Unlock</BodyFluid.FluidAccessMasterUnlock>
   <BodyFluid.FluidAccessMasterNeural>Master lock: Neural key</BodyFluid.FluidAccessMasterNeural>
   <BodyFluid.FluidAccessMasterLocked>Master lock: No key</BodyFluid.FluidAccessMasterLocked>
   <BodyFluid.FluidAccessCathHiddenUrethraOpen>Urethral opening open; catheter controls hidden</BodyFluid.FluidAccessCathHiddenUrethraOpen>
@@ -1494,8 +1486,6 @@
   <BodyFluid.WhitelistScopeAll>All</BodyFluid.WhitelistScopeAll>
   <BodyFluid.WhitelistScopeMilk>Milk</BodyFluid.WhitelistScopeMilk>
   <BodyFluid.WhitelistScopeCum>Semen</BodyFluid.WhitelistScopeCum>
-  <BodyFluid.MapLockMenuSelf>🔑 Lock management (Self) ▸</BodyFluid.MapLockMenuSelf>
-  <BodyFluid.MapLockMenuOther>🔑 Lock management ({0}) ▸</BodyFluid.MapLockMenuOther>
   <BodyFluid.MapLockUnlockGear>Unlock: {0}</BodyFluid.MapLockUnlockGear>
   <BodyFluid.MapLockModeRemote>Remote</BodyFluid.MapLockModeRemote>
   <BodyFluid.MapLockModeWalk>Walk</BodyFluid.MapLockModeWalk>
@@ -1681,5 +1671,60 @@
   <BodyFluid.CryoBank.HighVitalitySamples>High-vitality samples (≥90%): {0}</BodyFluid.CryoBank.HighVitalitySamples>
   <BodyFluid.FluidFeedMachine.AutoPipeAnimalMilk>Auto pipe refill (animal milk)</BodyFluid.FluidFeedMachine.AutoPipeAnimalMilk>
   <BodyFluid.FluidFeedMachine.AutoPipeAnimalMilkDesc>Automatically refill this feeding machine from an adjacent animal milk pipe network. Strictly accepts animal milk only (never human milk or semen).</BodyFluid.FluidFeedMachine.AutoPipeAnimalMilkDesc>
+
+  <BodyFluid.Lock.HardwareTag>locked-core</BodyFluid.Lock.HardwareTag>
+  <BodyFluid.Lock.InspectHardwareReady>Fitted with a hololock core (auto-locks with a stamped Holokey when forced onto another pawn).</BodyFluid.Lock.InspectHardwareReady>
+  <BodyFluid.Lock.UnlockedRemoved>Unlocked and removed {0} (key {1} consumed; lock core retained).</BodyFluid.Lock.UnlockedRemoved>
+  <BodyFluid.WearBlockedNanoClosed>Cannot wear: nano suit {0} opening is closed. Open it first.</BodyFluid.WearBlockedNanoClosed>
+  <BodyFluid.NanoFormLock>Form lock</BodyFluid.NanoFormLock>
+  <BodyFluid.NanoPumpStrong>Strong</BodyFluid.NanoPumpStrong>
+
+  <BodyFluid.NanoMenu.DressNano>Dress {0} in nano suit</BodyFluid.NanoMenu.DressNano>
+  <BodyFluid.NanoMenu.DressLockedGear>Dress {0} in locked gear</BodyFluid.NanoMenu.DressLockedGear>
+  <BodyFluid.NanoMenu.UndressNano>Remove nano suit from {0}</BodyFluid.NanoMenu.UndressNano>
+  <BodyFluid.NanoMenu.UndressLockedGear>Remove locked gear from {0}</BodyFluid.NanoMenu.UndressLockedGear>
+  <BodyFluid.NanoMenu.UndressNanoSelf>Remove nano suit</BodyFluid.NanoMenu.UndressNanoSelf>
+  <BodyFluid.NanoMenu.UndressLockedGearSelf>Remove locked gear</BodyFluid.NanoMenu.UndressLockedGearSelf>
+  <BodyFluid.NanoMenu.UndressOtherItem>Remove {1} from {0}</BodyFluid.NanoMenu.UndressOtherItem>
+  <BodyFluid.NanoMenu.UndressSelfItem>Remove {0}</BodyFluid.NanoMenu.UndressSelfItem>
+  <BodyFluid.NanoMenu.FromInventory>inv.</BodyFluid.NanoMenu.FromInventory>
+  <BodyFluid.NanoMenu.ControlOther>Nano suit control: {0}</BodyFluid.NanoMenu.ControlOther>
+  <BodyFluid.NanoMenu.ControlOtherPiece>{1} control: {0}</BodyFluid.NanoMenu.ControlOtherPiece>
+  <BodyFluid.NanoMenu.ControlLockedGearOther>Locked gear control: {0}</BodyFluid.NanoMenu.ControlLockedGearOther>
+  <BodyFluid.NanoMenu.ControlSelf>Own nano suit control</BodyFluid.NanoMenu.ControlSelf>
+  <BodyFluid.NanoMenu.ControlSelfPiece>Own {0} control</BodyFluid.NanoMenu.ControlSelfPiece>
+  <BodyFluid.NanoMenu.PartLocksGroup>Part locks</BodyFluid.NanoMenu.PartLocksGroup>
+  <BodyFluid.NanoMenu.HeadGroup>Head / hood</BodyFluid.NanoMenu.HeadGroup>
+  <BodyFluid.NanoMenu.FormGroup>Garment form</BodyFluid.NanoMenu.FormGroup>
+  <BodyFluid.NanoMenu.LockedGroupTag>{0} (locked)</BodyFluid.NanoMenu.LockedGroupTag>
+  <BodyFluid.NanoMenu.Unlock>Unlock</BodyFluid.NanoMenu.Unlock>
+  <BodyFluid.NanoMenu.Lock>Lock</BodyFluid.NanoMenu.Lock>
+  <BodyFluid.NanoMenu.OpenOrifice>Open</BodyFluid.NanoMenu.OpenOrifice>
+  <BodyFluid.NanoMenu.CloseOrifice>Close</BodyFluid.NanoMenu.CloseOrifice>
+  <BodyFluid.NanoMenu.BuiltInPumpOn>Built-in pump: on</BodyFluid.NanoMenu.BuiltInPumpOn>
+  <BodyFluid.NanoMenu.BuiltInPumpOff>Built-in pump: off</BodyFluid.NanoMenu.BuiltInPumpOff>
+  <BodyFluid.NanoMenu.BuiltInPumpTier>Built-in pump tier: {0}</BodyFluid.NanoMenu.BuiltInPumpTier>
+  <BodyFluid.NanoMenu.ExternalPump>External pump: {0}</BodyFluid.NanoMenu.ExternalPump>
+  <BodyFluid.NanoMenu.PumpOn>Pump: on</BodyFluid.NanoMenu.PumpOn>
+  <BodyFluid.NanoMenu.PumpOff>Pump: off</BodyFluid.NanoMenu.PumpOff>
+  <BodyFluid.NanoMenu.PumpTier>Pump tier: {0}</BodyFluid.NanoMenu.PumpTier>
+  <BodyFluid.NanoMenu.BuiltInCatheterOn>Catheter (built-in): on</BodyFluid.NanoMenu.BuiltInCatheterOn>
+  <BodyFluid.NanoMenu.BuiltInCatheterOff>Catheter (built-in): off</BodyFluid.NanoMenu.BuiltInCatheterOff>
+  <BodyFluid.NanoMenu.ExternalCatheterOn>Catheter (external): on</BodyFluid.NanoMenu.ExternalCatheterOn>
+  <BodyFluid.NanoMenu.ExternalCatheterOff>Catheter (external): off</BodyFluid.NanoMenu.ExternalCatheterOff>
+  <BodyFluid.NanoMenu.BagAttach>Sterile bag: attach</BodyFluid.NanoMenu.BagAttach>
+  <BodyFluid.NanoMenu.BagDetach>Sterile bag: detach ({0}/{1}ml)</BodyFluid.NanoMenu.BagDetach>
+  <BodyFluid.NanoMenu.BagHangHigh>Sterile bag: hang high</BodyFluid.NanoMenu.BagHangHigh>
+  <BodyFluid.NanoMenu.BagHangLow>Sterile bag: hang low</BodyFluid.NanoMenu.BagHangLow>
+  <BodyFluid.NanoMenu.CloseBlockedByLockedExternal>Cannot close opening: a locked external device occupies this port and you lack its key.</BodyFluid.NanoMenu.CloseBlockedByLockedExternal>
+  <BodyFluid.NanoMenu.ControlSelfGear>Own pump &amp; catheter control</BodyFluid.NanoMenu.ControlSelfGear>
+  <BodyFluid.NanoMenu.BagHangToggle>Sterile bag: {0} → {1}</BodyFluid.NanoMenu.BagHangToggle>
+  <BodyFluid.NanoMenu.MouthOpen>Mouth: open</BodyFluid.NanoMenu.MouthOpen>
+  <BodyFluid.NanoMenu.MouthClose>Mouth: close</BodyFluid.NanoMenu.MouthClose>
+  <BodyFluid.NanoMenu.HoodForm>Hood form: {0}</BodyFluid.NanoMenu.HoodForm>
+  <BodyFluid.NanoMenu.HoodStyle>Hood style: {0}</BodyFluid.NanoMenu.HoodStyle>
+  <BodyFluid.NanoMenu.BodyForm>Body form: {0}</BodyFluid.NanoMenu.BodyForm>
+  <BodyFluid.NanoMenu.BodyStyle>Appearance: {0}</BodyFluid.NanoMenu.BodyStyle>
+  <BodyFluid.NanoMenu.RetractBlockedByPartLock>unlock all body parts first</BodyFluid.NanoMenu.RetractBlockedByPartLock>
 </LanguageData>
 

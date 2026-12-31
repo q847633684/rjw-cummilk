@@ -9,7 +9,7 @@
 		<smeltable>false</smeltable>
 		<recipeMaker IsNull="True" />
 		<label>active latex catsuit</label>
-		<description>A polished, active latex catsuit stabilized with neutroamine. Though worn as clothing, its adaptive structure protects like steel plate armor, can be fitted with a hololock, and performs emergency hemostasis at the cost of durability.</description>
+		<description>A polished, active latex catsuit stabilized with neutroamine. Though worn as clothing, its adaptive structure protects like steel plate armor, has a built-in hololock core (auto-locks when forced onto another pawn), and performs emergency hemostasis at the cost of durability.</description>
 		<tickerType>Rare</tickerType>
 		<techLevel>Industrial</techLevel>
 		<graphicData>

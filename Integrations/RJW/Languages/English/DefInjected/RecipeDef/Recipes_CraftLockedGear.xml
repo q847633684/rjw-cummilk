@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BodyFluid_FitHololockCore.label>fit hololock core</BodyFluid_FitHololockCore.label>
+	<BodyFluid_FitHololockCore.description>Install a hololock core into an unlocked lockable garment (ordinary latex wear, portable pump, or catheter), preserving its quality, dye, durability, and producer stamp. Once fitted, forcing another pawn to wear it automatically locks it and produces a matching Holokey.</BodyFluid_FitHololockCore.description>
+	<BodyFluid_FitHololockCore.jobString>Fitting hololock core.</BodyFluid_FitHololockCore.jobString>
+</LanguageData>

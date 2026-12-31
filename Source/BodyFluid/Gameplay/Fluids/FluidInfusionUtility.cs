@@ -489,32 +489,22 @@ public static class FluidInfusionUtility
             _ => 0,
         };
         if (code == 0 || code == 5) return 0f;
-        float mlPerBottle = BodyFluid.Data.AnatomyRoutingMath.MlPerBottledItem(code);
+        // 腔室液体走袋账：200 mL = 1 瓶份额。瓶装饮用仍用 MlPerBottledItem 的 500/10/5/250。
         return BodyFluid.Data.AnatomyRoutingMath.ComputeNutritionForMl(
-            absorbedMl, mlPerBottle, GetNutritionPerBottle(kind, source));
+            absorbedMl, BodyFluid.Data.AnatomyRoutingMath.BagMlPerBottledShare, GetNutritionPerBottle(kind, source));
     }
 
     /// <summary>1:1:1 同化换算：1 真实营养 = 1 同化 HP。</summary>
     public static float ComputeFluidAssimilationHp(InfusedFluidKind kind, float absorbedMl, Pawn source)
         => ComputeFluidNutrition(kind, absorbedMl, source);
 
-    /// <summary>把「瓶装份额 (0.2/瓶)」按真实 500/10/5/250 mL 换算为目标腔室的填充比例。</summary>
+    /// <summary>把泵/对连的瓶装份额按无菌袋账换成腔室填充比例：满袋 1.0 = 1000 mL，1 瓶份额 0.2 = 200 mL。</summary>
     public static float BottledAmountToChamberFraction(Pawn target, FluidInfusionChamber chamber, InfusedFluidKind kind, float bottledFraction)
     {
         if (target == null || bottledFraction <= 0f) return 0f;
         float capMl = GetChamberCapacityMl(target, chamber);
         if (capMl <= 0.01f) return 0f;
-        int code = kind switch
-        {
-            InfusedFluidKind.Cum => 1,
-            InfusedFluidKind.Milk => 2,
-            InfusedFluidKind.GirlCum => 3,
-            InfusedFluidKind.LivingLatex => 4,
-            InfusedFluidKind.Urine => 5,
-            _ => 2,
-        };
-        float bottles = bottledFraction / PortablePumpBedDrainHelper.FluidPerBottledItem;
-        float ml = bottles * BodyFluid.Data.AnatomyRoutingMath.MlPerBottledItem(code);
+        float ml = bottledFraction * Comp_SterileBag.CapacityMl;
         return ml / capMl;
     }
 
@@ -614,7 +604,8 @@ public static class FluidInfusionUtility
         }
 
         if (absorbedMl > 0f && RJWSexPartExtensions.DoesFluidQuenchThirst(source, kind))
-            BodyFluid.Compat.DubsBadHygieneCompat.RestoreThirstForReabsorb(pawn, (absorbedMl / 500f) * 0.4f);
+            BodyFluid.Compat.DubsBadHygieneCompat.RestoreThirstForReabsorb(
+                pawn, (absorbedMl / BodyFluid.Data.AnatomyRoutingMath.BagMlPerBottledShare) * 0.4f);
 
         if (absorbedMl > 0f)
             RJWSexPartExtensions.TryTriggerSexFluidIngestionDoers(pawn, kind, absorbedMl, source);

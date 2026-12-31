@@ -41,8 +41,9 @@ public enum NanoVisualStyle : byte
 public enum NanoPumpMode : byte
 {
     Off = 0,
-    Basic = 1,
-    Forced = 2
+    Gentle = 1,
+    Basic = 2,
+    Strong = 3
 }
 
 public enum NanoBodysuitQueryPart : byte
@@ -280,7 +281,7 @@ public static class NanoBodysuitUtility
         failKey = null;
         Comp_NanoBodysuit comp = GetWornComp(wearer);
         if (comp == null || !comp.IsFullBodyMorph || comp.BodyForm == NanoBodyForm.None) return true;
-        if (comp.IsHololocked)
+        if (comp.FormLocked || (openAs == NanoBodyForm.None && comp.AnyBodyPartLocked))
         {
             failKey = "BodyFluid.NanoSuitBodyLocked";
             return false;

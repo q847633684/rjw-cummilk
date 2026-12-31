@@ -148,7 +148,7 @@ public class Comp_PawnAnatomy : ThingComp
         Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(pawn);
         if (nano != null)
         {
-            if (nano.BreastPumpMode == NanoPumpMode.Forced || nano.GenitalPumpMode == NanoPumpMode.Forced)
+            if (nano.BreastPumpMode == NanoPumpMode.Strong || nano.GenitalPumpMode == NanoPumpMode.Strong)
                 return true;
             if ((nano.GenitalsLocked && !nano.OpenGenitals) || (nano.AnusLocked && !nano.OpenAnus))
                 return true;

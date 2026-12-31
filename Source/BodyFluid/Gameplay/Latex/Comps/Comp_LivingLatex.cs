@@ -521,35 +521,4 @@ public class Comp_LivingLatexSuit : ThingComp
         if (ratio < 0.80f) return "BodyFluid.LivingLatex.Tier.Stable".Translate();
         return "BodyFluid.LivingLatex.Tier.Brimming".Translate();
     }
-
-    public override IEnumerable<Gizmo> CompGetWornGizmosExtra()
-    {
-        foreach (Gizmo g in base.CompGetWornGizmosExtra())
-            yield return g;
-
-        if (parent is not Apparel ap) yield break;
-        Pawn wearer = ap.Wearer;
-        if (wearer == null || !wearer.IsColonistPlayerControlled) yield break;
-        if (ap.def?.useHitPoints != true || ap.HitPoints >= ap.MaxHitPoints) yield break;
-
-        Thing fluid = FindMatchingFluidOnPawn(wearer, ap);
-        if (fluid == null) yield break;
-
-        int missingHp = ap.MaxHitPoints - ap.HitPoints;
-        int needed = RepairCostFor(missingHp);
-        int planned = Math.Min(needed, fluid.stackCount);
-
-        yield return new Command_Action
-        {
-            defaultLabel = "BodyFluid.LivingLatex.FieldRepairGizmo".Translate(planned),
-            defaultDesc = "BodyFluid.LivingLatex.FieldRepairGizmoDesc".Translate(ap.LabelCap, needed, fluid.stackCount),
-            icon = BodyFluidDefOf.BodyFluid_LivingLatex?.uiIcon ?? BaseContent.BadTex,
-            action = () =>
-            {
-                Thing currentFluid = FindMatchingFluidOnPawn(wearer, ap);
-                if (currentFluid == null || ap.HitPoints >= ap.MaxHitPoints) return;
-                TryFieldRepair(wearer, currentFluid, ap);
-            }
-        };
-    }
 }

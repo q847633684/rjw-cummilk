@@ -50,7 +50,7 @@ public static class Patch_Pawn_ApparelTracker_IsLocked_Lockable
     }
 }
 
-/// <summary>合并原 Patch_NanoBodysuitHolokey：实体 Holokey 解锁任何匹配的 Comp_LockableApparel，销毁钥匙并退还 1 枚干净 Hololock。束臂与双生互锁会拒绝开锁。</summary>
+/// <summary>实体 Holokey 解锁任何匹配的 Comp_LockableApparel：销毁钥匙、脱下衣物、保留锁芯（不退还散装 Hololock）。束臂与双生互锁会拒绝开锁。</summary>
 [HarmonyPatch]
 public static class Patch_CompUnlockBondageGear_DoEffect_Lockable
 {
@@ -100,7 +100,7 @@ public static class Patch_CompUnlockBondageGear_DoEffect_Lockable
                 anyLockableLocked = true;
                 if (string.Equals(lockComp.LockKey, key, StringComparison.Ordinal))
                 {
-                    lockComp.UnlockAndReturnLock(actor ?? p, usedPhysicalKey: __instance.parent, dropApparel: false);
+                    lockComp.UnlockAndRemove(actor ?? p, usedPhysicalKey: __instance.parent, dropApparel: true, allowNeuralKey: false);
                     return false;
                 }
             }
@@ -151,14 +151,15 @@ public static class Patch_CompUnlockBondageGear_DoEffect_Lockable
     }
 }
 
-/// <summary>未穿戴的已锁 Comp_LockableApparel，以及导尿管 / 肛塞类装备，评分 -1e5f，防止小人自动换穿。</summary>
+/// <summary>未穿戴的已锁或带锁芯 Comp_LockableApparel，以及导尿管 / 肛塞类装备，评分 -1e5f，防止小人自动换穿。</summary>
 [HarmonyPatch(typeof(JobGiver_OptimizeApparel), nameof(JobGiver_OptimizeApparel.ApparelScoreRaw))]
 public static class Patch_JobGiver_OptimizeApparel_LockableScore
 {
     public static void Postfix(Pawn pawn, Apparel ap, ref float __result)
     {
         if (ap == null || ap.Wearer == pawn) return;
-        if (Comp_LockableApparel.IsLockedApparel(ap) || IsAiAvoidedGear(ap))
+        Comp_LockableApparel lc = ap.TryGetComp<Comp_LockableApparel>();
+        if ((lc != null && (lc.IsLocked || lc.HasLockHardware)) || IsAiAvoidedGear(ap))
             __result -= 1e5f;
     }
 
@@ -167,6 +168,20 @@ public static class Patch_JobGiver_OptimizeApparel_LockableScore
     {
         if (ap.def is BodyFluid.Gear.anal_plug_def) return true;
         return ap.TryGetComp<BodyFluid.Fluids.Comp_Catheter>() != null;
+    }
+}
+
+/// <summary>通用改装配方 BodyFluid_FitHololockCore 选料过滤：仅允许无锁芯且未上锁的可锁服装。</summary>
+[HarmonyPatch(typeof(Bill), nameof(Bill.IsFixedOrAllowedIngredient), typeof(Thing))]
+public static class Patch_Bill_IsFixedOrAllowedIngredient_FitHololock
+{
+    public static void Postfix(Bill __instance, Thing thing, ref bool __result)
+    {
+        if (!__result || __instance?.recipe?.defName != "BodyFluid_FitHololockCore") return;
+        if (thing is not Apparel ap) return;
+        Comp_LockableApparel lc = ap.TryGetComp<Comp_LockableApparel>();
+        if (lc == null || lc.HasLockHardware || lc.IsLocked)
+            __result = false;
     }
 }
 

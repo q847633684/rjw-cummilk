@@ -120,7 +120,7 @@
 | 4.9 1.7 原生钩子与 7 大域修复回归 | 部分通过 | 启动与进图无 BodyFluid 红字；纳米分体衣/奶管未逐项目视 |
 | 4.10 Wave 1 机制/UI/外部生态修复回归 | 部分通过 | Onahole 软链日志已出现；NMM/VRE 启动无 BodyFluid 红字。泵未外接、互锁自救未逐项布置 |
 | 4.11 乳胶服装外观声明统一 | 部分通过 | 地上 T2 活体衣中文名正常；T3 透明衣地面图仍偏暗，未做穿上身后透视 |
-| 4.12 健康页中文与社交卡关系 | 部分通过 | 本模健康页中文正常；社交卡未再刷 `Collection was modified`。NMM 气泡重启后仍英文 |
+| 4.12 健康页中文与社交卡关系 | 部分通过 | 本模健康页中文正常；社交卡未再刷 `Collection was modified`。本轮重启后 NMM 地图气泡与社交日志已是中文 |
 | 5.1 (4.2) 单产主无酒精臻选窖藏 & 前奶出口 | 阻塞 | 需 5–7 日熟成，本轮未布置窖藏桶 |
 | 5.2 (4.3) Anomaly 虚空异奶与诡秘乳压 | 阻塞 | 未布置异奶与收容实体 |
 | 5.3 (4.4) Biotech 绯红血乳与三异种奶 | 阻塞 | 本档殖民者无对应异种 |
@@ -133,9 +133,9 @@
 | 6.3 解剖树与健康页无红字 | 通过 | 进图无 BodyFluid 红字；Mags 在 240+ tick 后已有「外阴 / 阴道」。母牛无幽灵部位 |
 | 6.4 性腺尺寸生成、显示、读档 | 失败 | 悬停中文与读档尺寸通过；Anna 信息/健康页生育力未按年龄归零 |
 | 6.5 排精量、生育、结扎、郁结 | 失败 | Jelle 结扎后活力 0、排精量仍约 9.3 mL。女性生育双乘。复通因研究未完成未跑。郁结/扶她未跑 |
-| 6.6 中文健康页与社交卡 | 部分通过 | NHT、Giddy-Up 教学已中文。NMM 气泡仍英文 |
-| 6.7 乳胶外观 | 部分通过 | 已刷 T2/T3 地上衣；穿戴透视与血统染色未完成 |
-| 6.8 Onahole 无复用与软桥 | 部分通过 | 启动有 Onahole soft link；已刷十字架。未做上机暂停泵 |
+| 6.6 中文健康页与社交卡 | 通过 | NHT、Giddy-Up 教学已中文。重启后 NMM 地图气泡与 Wilk/Thedric 社交日志已中文 |
+| 6.7 乳胶外观 | 部分通过 | Anna 已强制穿上透明活性乳胶紧身衣（T3），健康页出现「活性乳胶活性」「纳米衣包裹」。当前镜头下透视不够清楚，血统染色未对照 |
+| 6.8 Onahole 无复用与软桥 | 部分通过 | 启动有 Onahole soft link。Anna 穿着泵和 T3 乳胶衣被绑上十字架再解开，泵和衣服都还在。上机前后检视都是「吸奶器：关」，因为泵一直没打开，暂停/恢复仍未目视。日志无 DropCumFilth |
 | 6.9 既有清单回归 1.1–5.7 | 部分通过 | 已逐条记录通过/失败/阻塞，见上表 |
 
 ---
@@ -251,6 +251,12 @@
 - [ ] **6.8.3 装 `rim.job.world.onahole.ext`**：启动日志可出现 Onahole soft link active。上机后便携泵暂停，解开后恢复。挤奶机从本模乳池扣奶。`DropCumFilth` 无红字。
 - [ ] **6.8.4** 不把「未把 `rim.job.world.onahole` 写回 loadAfter」报成缺口。
 
+### 6.12 对连入腔与无菌袋毫升
+
+- [ ] **6.12.1** 吸奶泵抽出约 1 瓶人奶，对连灌进伴侣膀胱：膀胱增量约 200 mL，不是 500 mL。
+- [ ] **6.12.2** 同样 1 瓶人奶先进无菌袋再手灌：膀胱增量也约 200 mL，与 6.12.1 一致。
+- [ ] **6.12.3** 互绑伴侣把这约 200 mL 人奶吸收完：营养与同化 HP 都应回到约 0.85，不能只剩约 0.34。
+
 ### 6.9 既有清单回归
 
 按顺序执行本文件 **1.1–1.5、2.1–2.3、3.1–3.5、4.1–4.12、5.1–5.7**。每条在下方总表记录通过 / 失败 / 阻塞。失败必须写复现步骤、`Player.log` 摘录和文件线索。
@@ -290,7 +296,7 @@
 
 1. `Source/BodyFluid/Modules/RJW/RJWSexAndFertility.cs` | 高 | 原版怀孕路径下性腺倍率被乘了两次，Anna/Natalya 健康页生育能力变成 182%。**代码已改**：`UseVanillaPregnancy` 且人形时 Postfix 不再乘 `GetGonadFertilityScale()`。待重启游戏后复测健康页应回到约 135%。
 2. 女性年龄生育曲线未体现在 Fertility 数值上 | 高 | 原版 Biotech `Fertility` 女性曲线 50 岁应为 0。Anna 50 岁悬停「生育力属性：135%」，与卵巢倍率相同。Mags 44 岁健康页生育能力 96%，原版该年龄应接近 3%。对照：Bastian 17 岁男性生育力属性 85%，与男性年龄曲线方向一致。`Patches/StatPart_BodyFluidGonadFertility.xml` 只追加性腺 part，源 XML 仍保留年龄 parts。建议：查运行时 `StatDefOf.Fertility.parts` 是否仍含 `StatPart_FertilityByGenderAge`，以及女性 `AgeFactor` 是否被旁路。
-3. NMM 气泡重启后仍英文 | 中 | `rjw-zh` 已加载且 Keyed 含 `NMM.Opinion.*`，地图气泡仍显示 `I was examined, my naked body...`。建议：核对运行时 `CanTranslate` 是否命中这些键，以及气泡是否把英文原文写进了存档。
+3. NMM 气泡重启后仍英文 | 已复测关闭 | 本轮重启读档后，Wilk/Thedric 社交日志和地图气泡均为中文，例如「当我赤裸溜达被抓个正着…」。气泡由 Interaction Bubbles 调用 `ToGameStringFromPOV`，与日志同源。残留：中文句里仍可能出现 `Jelle's` 这类英文所有格。
 
 Mags 缺「外阴 / 阴道」行已复测：读档后推进 tick，健康页已有「外阴（干爽）」「阴道（空闲）」。不再列为当前失败项。根因仍是 `GenitalStateSync.Sync` 主要挂在乳池 Comp 的 240 tick。
 
@@ -305,14 +311,17 @@ Mags 缺「外阴 / 阴道」行已复测：读档后推进 tick，健康页已�
 | 出现位置 | 英文/花体原文 | 来源模组 | 说明 |
 |---|---|---|---|
 | Nice Health Tab 健康页 | 原 `Allow Food:` / `Medicine:` | Nice Health Tab (`Andromeda.NiceHealthTab`) | 重启后已显示「允许进食:」「医疗:」 |
-| 地图对话气泡 | `I was examined, my naked body...` 等整段英文 | [OWL] NMM Combined Edition (`dord.nuditymattersmore`) | 重启并推进 120 tick 后仍英文 |
+| 地图对话气泡 | 原 `I was examined, my naked body...` | [OWL] NMM Combined Edition (`dord.nuditymattersmore`) | 气泡主体已中文。残留 `Jelle's` / `Bastian's` 来自 NMM 代码写死的英文所有格 |
+| 地图对话气泡 | `How's the sex life going, Mila?` | Dirty Talk (`rjw.dirtytalk`) | 补丁把英文规则直接加进原版 `Chitchat`。已在 `rjw-zh` 补替换补丁，待重启 |
+| 地图对话气泡 | `Hey, Natalya!` / `Last time I ate, the dining area wasn't very nice...` | SpeakUp (`jpt.speakup`) | 已补 KindWords / Insult / Slight / Romance / Animals / 笑话 / 附近植物 / 通用打招呼替换。本局重启时装上了 DeepTalk、KindWords、笑话、附近植物；Insult 等是启动后才写入，需再重启。笑话里图书管理员那句 xpath 因引号失败，已改成 contains。想法/天气/主 Chitchat 大段仍待译 |
 | 角色页特性 | 未翻译特性名（英文原文） | RimJobWorld Pedophilia Extension (`rim.job.world.pe`) | 按要求不翻译 |
-| 文化名 | `Eldritch机械族` | 原版 Ideology / 随机文化名 | 前缀未译，后半「机械族」已译 |
+| 文化名 | `Eldritch机械族` | Vanilla Ideology Expanded - Memes and Structures | 存档已写死生成名。VEZH 已把 `memeAdjective->eldritch` 译成「外神」，旧档不会重 roll |
 | 教学助手 | 原 `Giddy-up:` | Giddy-Up 2 - Continued | 重启后已显示「骑乘：动物技能 / 如何骑乘 / 敌方骑手」 |
-| 动物健康页 | `Average` | RJW 动物性器官 | 母牛「牛阴道 / 哺乳动物肛门」仍英文档位 |
+| 动物健康页 | 原 `Average` / `Nipples` | RJW Race Support (`asmr.rjw.racesupport`) | 重启后已中文：狗「飞机场 / 平均」，牛「平均 / 飞机场」，象「紧致 / 平均」，猴「平均 / 松弛」，野猪「松弛」，乌龟「平均」 |
 | 底栏主按钮 | `RJW`、`MissileGirl` | RimJobWorld、Missile Girl | 主按钮标签保持英文缩写/品牌名 |
 | 右下性能条 | `TPS:` `FPS:` | 原版开发者覆盖 / 性能显示 | 调试信息，不是玩法文案 |
 | 体液设置页 | `RJW`、`Def×partFluid`、`FluidMultiplier` | 体液 (`TianTian.BodyFluids`) | 中文句里保留公式/接口名 |
+| 装备页 | `Dev tool...` | RPG Style Inventory Revamped (`sandy.rpgstyleinventory.avilmask.revamped`) | 按钮文字写死在 DLL，没有 Keyed 键可补 |
 
 本模健康页「睾丸 / 阴道 / 阴茎状态」、性腺悬停和体液设置 6 页签主体是中文，没有 `BodyFluid.*` 裸键。
 
@@ -321,7 +330,9 @@ Mags 缺「外阴 / 阴道」行已复测：读档后推进 tick，健康页已�
 - 6.2.1 轮次 B：Gonadz 互斥提示（需改模组列表并重启）
 - 6.5.3 复通：本档「临床生殖医疗」未完成，手术单无复通
 - 6.5.6 郁结、6.5.7 扶她
-- 6.8.3 上机暂停泵
+- 6.8.3 上机暂停泵：穿戴、上机、解绑已复测。泵在上机前后都是关。要先从健康页/XRay 把泵打开，再绑一次。测完需确认「束缚时脱光囚犯」是否回到默认
+- 6.7 穿戴透视与血统染色对照
+- 6.12.1 / 6.12.2 / 6.12.3 对连与无菌袋毫升
 - 4.7 Anatomy X-Ray 双模
 - 1.1–1.3、2.1–2.3、3.4、5.1–5.4、5.6–5.7：缺布置或需多日推进
 

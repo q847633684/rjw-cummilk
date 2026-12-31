@@ -41,7 +41,7 @@ public class Comp_SterileBag : ThingComp
     internal List<BagEntry> EntriesForProducerPurge => entries;
 
     /// <summary>无菌袋物理基准容量（mL）：1.0 满袋 = 1000 mL（对齐标准膀胱基准容量）。</summary>
-    public const float CapacityMl = 1000f;
+    public const float CapacityMl = BodyFluid.Data.AnatomyRoutingMath.SterileBagCapacityMl;
 
     public CompProperties_SterileBag Props => (CompProperties_SterileBag)props;
     public float TotalCapacityMl => Capacity * CapacityMl;

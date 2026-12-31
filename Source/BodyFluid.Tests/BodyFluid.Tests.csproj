@@ -34,6 +34,7 @@
     <Compile Include="..\BodyFluid\Data\NanoSuitCapabilities.cs" Link="NanoSuitCapabilities.cs" />
     <Compile Include="..\BodyFluid\Data\AccessPolicyCore.cs" Link="AccessPolicyCore.cs" />
     <Compile Include="..\BodyFluid\Data\DualCultivationMath.cs" Link="DualCultivationMath.cs" />
+    <Compile Include="..\BodyFluid\Data\PumpIntensityMath.cs" Link="PumpIntensityMath.cs" />
     <Compile Include="..\BodyFluid\Modules\ACI\Core\Utilities\BloodlineGenerationMath.cs" Link="BloodlineGenerationMath.cs" />
   </ItemGroup>
 

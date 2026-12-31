@@ -1,21 +1,18 @@
 using System;
 using System.Collections.Generic;
 using BodyFluid.Core;
+using BodyFluid.Lactation;
+using BodyFluid.Latex;
 using RimWorld;
 using Verse;
 using Verse.AI;
-using BodyFluid.Data;
-using BodyFluid.Lactation;
-using BodyFluid.Fluids;
-using BodyFluid.Latex;
-using BodyFluid.Bond;
-using BodyFluid.Gear;
 
 namespace BodyFluid.UI;
 
 /// <summary>
-/// Right-click context menu for field emergency smear repair of worn living latex suits
-/// using a matching-producer ground BodyFluid_LivingLatex stack.
+/// 活性乳胶衣战地应急修补右键菜单（仅右键，无底部 Gizmo）：
+/// - 右击地面同产主 BodyFluid_LivingLatex 精华 → 走近修补身上受损的活性乳胶衣；
+/// - 右击自己（随身携带同产主精华）→ 原地消耗背包精华修补身上受损的活性乳胶衣。
 /// </summary>
 public class FloatMenuOptionProvider_LivingLatex : FloatMenuOptionProvider
 {
@@ -23,7 +20,7 @@ public class FloatMenuOptionProvider_LivingLatex : FloatMenuOptionProvider
     protected override bool Undrafted => true;
     protected override bool Multiselect => false;
     protected override bool RequiresManipulation => true;
-    protected override bool CanSelfTarget => false;
+    protected override bool CanSelfTarget => true;
     protected override bool MechanoidCanDo => false;
     public override bool CanTargetDespawned => false;
 
@@ -31,6 +28,8 @@ public class FloatMenuOptionProvider_LivingLatex : FloatMenuOptionProvider
     {
         if (!base.TargetThingValid(thing, context)) return false;
         if (thing == null || !thing.Spawned) return false;
+        if (thing is Pawn p)
+            return p == context.FirstSelectedPawn;
         if (BodyFluidDefOf.BodyFluid_LivingLatex == null || thing.def != BodyFluidDefOf.BodyFluid_LivingLatex)
             return false;
         return thing.TryGetComp<Comp_LivingLatexFluid>() != null;
@@ -40,8 +39,45 @@ public class FloatMenuOptionProvider_LivingLatex : FloatMenuOptionProvider
     {
         Pawn selPawn = context.FirstSelectedPawn;
         if (selPawn == null || selPawn.Faction != Faction.OfPlayer) yield break;
-        if (BodyFluidDefOf.BodyFluid_FieldRepairLivingLatex == null) yield break;
         if (selPawn.apparel?.WornApparel == null) yield break;
+
+        bool armbound = BodyPortResolver.IsWearingArmbinder(selPawn);
+
+        // 右击自己：使用随身背包中的同产主活性乳胶精华修补
+        if (clickedThing is Pawn targetPawn)
+        {
+            if (targetPawn != selPawn) yield break;
+            List<Apparel> wornSelf = selPawn.apparel.WornApparel;
+            for (int i = 0; i < wornSelf.Count; i++)
+            {
+                Apparel ap = wornSelf[i];
+                if (ap == null || ap.def?.useHitPoints != true || ap.HitPoints >= ap.MaxHitPoints) continue;
+                if (ap.TryGetComp<Comp_LivingLatexSuit>() == null) continue;
+                Thing fluid = Comp_LivingLatexSuit.FindMatchingFluidOnPawn(selPawn, ap);
+                if (fluid == null) continue;
+
+                int missingHp = ap.MaxHitPoints - ap.HitPoints;
+                int needed = Comp_LivingLatexSuit.RepairCostFor(missingHp);
+                int planned = Math.Min(needed, fluid.stackCount);
+                string repairLabel = "BodyFluid.LivingLatex.FieldRepairOption".Translate(ap.LabelCap, planned, needed);
+                if (armbound)
+                {
+                    yield return new FloatMenuOption(repairLabel + " (" + "BodyFluid.FailArmbinderHands".Translate() + ")", null);
+                    continue;
+                }
+                Apparel capSuit = ap;
+                yield return new FloatMenuOption(repairLabel, () =>
+                {
+                    Thing currentFluid = Comp_LivingLatexSuit.FindMatchingFluidOnPawn(selPawn, capSuit);
+                    if (currentFluid == null || capSuit.Destroyed || capSuit.Wearer != selPawn || capSuit.HitPoints >= capSuit.MaxHitPoints) return;
+                    Comp_LivingLatexSuit.TryFieldRepair(selPawn, currentFluid, capSuit);
+                });
+            }
+            yield break;
+        }
+
+        // 右击地面活性乳胶精华：前往拾取并修补
+        if (BodyFluidDefOf.BodyFluid_FieldRepairLivingLatex == null) yield break;
         if (!selPawn.CanReach(clickedThing, PathEndMode.ClosestTouch, Danger.Some)) yield break;
         if (!selPawn.CanReserve(clickedThing)) yield break;
 
@@ -59,7 +95,7 @@ public class FloatMenuOptionProvider_LivingLatex : FloatMenuOptionProvider
             int planned = Math.Min(needed, clickedThing.stackCount);
             Apparel targetSuit = ap;
             string repairLabel = "BodyFluid.LivingLatex.FieldRepairOption".Translate(targetSuit.LabelCap, planned, needed);
-            if (BodyFluid.Lactation.BodyPortResolver.IsWearingArmbinder(selPawn))
+            if (armbound)
             {
                 yield return new FloatMenuOption(repairLabel + " (" + "BodyFluid.FailArmbinderHands".Translate() + ")", null);
                 continue;

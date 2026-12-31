@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- RJW 启用时：所有活性/纳米乳胶服装默认自带全息锁芯 -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[
+			defName="BodyFluid_NanoBodysuit" or
+			defName="BodyFluid_CyberBitchSuit" or
+			defName="BodyFluid_CyberBitchSuitHelmet" or
+			defName="RDF_PetSuit" or
+			defName="LL_LivingLatexCatsuit" or
+			defName="LL_LivingLatexHarness" or
+			defName="LL_LivingLatexKittenMask" or
+			defName="LL_LivingLatexBra" or
+			defName="LL_LivingLatexUnderwear" or
+			defName="LL_TransparentLivingLatexCatsuit" or
+			defName="LL_TransparentLivingLatexHarness" or
+			defName="LL_TransparentLivingLatexKittenMask" or
+			defName="LL_TransparentLivingLatexBra" or
+			defName="LL_TransparentLivingLatexUnderwear"
+		]/comps/li[@Class="BodyFluid.Gear.CompProperties_LockableApparel"]</xpath>
+		<value>
+			<defaultHasLockHardware>true</defaultHasLockHardware>
+		</value>
+	</Operation>
+
+	<!-- 一阶活性升级配方直接消耗 1 个 Hololock（后续透明/纳米/重甲升级自动继承锁芯不重复扣） -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/RecipeDef[
+			defName="BodyFluid_UpgradeActiveCatsuit" or
+			defName="BodyFluid_UpgradeActiveHarness" or
+			defName="BodyFluid_UpgradeActiveKittenMask" or
+			defName="BodyFluid_UpgradeActiveBra" or
+			defName="BodyFluid_UpgradeActiveUnderwear" or
+			defName="BodyFluid_UpgradeActiveCyberExosuit" or
+			defName="BodyFluid_UpgradeActiveCyberHelmet"
+		]/ingredients</xpath>
+		<value>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Hololock</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/RecipeDef[
+			defName="BodyFluid_UpgradeActiveCatsuit" or
+			defName="BodyFluid_UpgradeActiveHarness" or
+			defName="BodyFluid_UpgradeActiveKittenMask" or
+			defName="BodyFluid_UpgradeActiveBra" or
+			defName="BodyFluid_UpgradeActiveUnderwear" or
+			defName="BodyFluid_UpgradeActiveCyberExosuit" or
+			defName="BodyFluid_UpgradeActiveCyberHelmet"
+		]/fixedIngredientFilter/thingDefs</xpath>
+		<value>
+			<li>Hololock</li>
+		</value>
+	</Operation>
+</Patch>

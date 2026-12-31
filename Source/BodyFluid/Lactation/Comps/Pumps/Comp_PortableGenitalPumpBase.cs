@@ -46,18 +46,19 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
     protected CompProperties_PortableGenitalPumpBase BaseProps => (CompProperties_PortableGenitalPumpBase)props;
 
     bool autoPump = true;
-    bool forcedMode;
+    PumpIntensityTier intensity = PumpIntensityTier.Basic;
     float stimProgress;
     int lastWearerId = -1;
 
     public bool AutoPump => autoPump;
     public bool IsLockedPump => Comp_LockableApparel.IsLockedApparel(parent as Apparel);
-    public bool ForcedMode => forcedMode && IsLockedPump;
+    public PumpIntensityTier Intensity => intensity;
+    public bool ForcedMode => PumpIntensityMath.IsStrongTier(intensity);
 
     public float EffectiveFluidPerHour =>
         parent.TryGetComp<Comp_LockableApparel>()?.GetEffectiveFluidPerHour(BaseProps.fluidPerHour) ?? BaseProps.fluidPerHour;
     public float EffectiveOrgasmIntervalHours =>
-        Mathf.Max(0.1f, ForcedMode ? BaseProps.forcedOrgasmIntervalHours : BaseProps.normalOrgasmIntervalHours);
+        PumpIntensityMath.GenitalOrgasmIntervalHours(intensity, BaseProps.normalOrgasmIntervalHours, BaseProps.forcedOrgasmIntervalHours);
 
     internal void SetAutoPump(bool on) => SetAutoPump(on, byKeyholder: true);
 
@@ -71,23 +72,25 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
         BodyFluid.UI.Window_ProducerRestrictions.NotifyStateChanged((parent as Apparel)?.Wearer);
     }
 
+    internal void SetIntensityTier(PumpIntensityTier tier, bool byKeyholder = true)
+    {
+        if (IsLockedPump && !byKeyholder) return;
+        if (intensity == tier) return;
+        intensity = tier;
+        BodyFluid.UI.Window_ProducerRestrictions.NotifyStateChanged((parent as Apparel)?.Wearer);
+    }
+
     internal void SetForcedMode(bool on) => SetForcedMode(on, byKeyholder: true);
 
     internal void SetForcedMode(bool on, bool byKeyholder)
-    {
-        if (IsLockedPump && !byKeyholder) return;
-        bool prev = forcedMode;
-        forcedMode = on && IsLockedPump;
-        if (prev != forcedMode)
-            BodyFluid.UI.Window_ProducerRestrictions.NotifyStateChanged((parent as Apparel)?.Wearer);
-    }
+        => SetIntensityTier(on ? PumpIntensityTier.Strong : PumpIntensityTier.Basic, byKeyholder);
 
     /// <summary>14.2 统一停机回待机（关泵且退出强榨，不破坏独立字段）。</summary>
     internal void ResetToStandby()
     {
-        bool changed = autoPump || forcedMode;
+        bool changed = autoPump || intensity != PumpIntensityTier.Basic;
         autoPump = false;
-        forcedMode = false;
+        intensity = PumpIntensityTier.Basic;
         if (changed)
             BodyFluid.UI.Window_ProducerRestrictions.NotifyStateChanged((parent as Apparel)?.Wearer);
     }
@@ -262,7 +265,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
     {
         base.PostExposeData();
         Scribe_Values.Look(ref autoPump, AutoScribeKey, true);
-        Scribe_Values.Look(ref forcedMode, $"{KeyPrefix}ForcedMode", false);
+        Scribe_Values.Look(ref intensity, $"{KeyPrefix}PumpTier", PumpIntensityTier.Basic);
         Scribe_Collections.Look(ref pendingFluid, "BodyFluid.PendingPumpFluid", LookMode.Deep);
         pendingFluid ??= new List<PendingPumpFluid>();
         Scribe_Values.Look(ref stimProgress, $"{KeyPrefix}StimProgress", 0f);
@@ -288,9 +291,6 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
         if (!BodyFluid.Latex.NanoBodysuitUtility.NanoPumpShouldRun(apparel, breast: false)) return;
         Pawn wearer = apparel.Wearer;
         if (wearer == null || wearer.Dead || !wearer.Spawned) return;
-        if (!IsLockedPump && forcedMode)
-            forcedMode = false;
-
         SyncWearer(wearer);
         if (!RetryPendingFluid(wearer)) return;
         if (PumpExternalConnectionUtility.IsConnectedBagBlocked(wearer, wearer, out _)) return;
@@ -304,7 +304,8 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
         float hours = GenTicks.TickRareInterval / (float)GenDate.TicksPerHour;
         float health = Mathf.Clamp(wearer.HealthScale, 0.25f, 1f);
         float bedVacuumMult = BodyFluid.Latex.Building_LatexBed.GetVacuumPumpRateMultiplier(wearer);
-        float want = Mathf.Max(0f, EffectiveFluidPerHour) * hours * health * bedVacuumMult;
+        float tierFlowMult = PumpIntensityMath.GenitalFlowMultiplier(intensity);
+        float want = Mathf.Max(0f, EffectiveFluidPerHour) * hours * health * bedVacuumMult * tierFlowMult;
 
         // 高挂无菌袋时泵不存液：保持刺激/高潮与增益，跳过抽液/出瓶/漏地，液体留在对应器官
         bool highHangBlocked = CatheterUtility.IsFlowPathActive(wearer, out var hangPos)
@@ -321,7 +322,7 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
         if (ShouldPauseForFatigue(wearer, forcedActive))
             return;
 
-        float intervalHours = Mathf.Max(0.1f, forcedActive ? BaseProps.forcedOrgasmIntervalHours : BaseProps.normalOrgasmIntervalHours);
+        float intervalHours = PumpIntensityMath.GenitalOrgasmIntervalHours(intensity, BaseProps.normalOrgasmIntervalHours, BaseProps.forcedOrgasmIntervalHours);
         float rjwStimMult = BodyFluid.Data.RjwOrificeMath.ComputeGenitalPumpStimMult(
             RJWSexPartExtensions.GetRaceSexDrive(wearer),
             RJWSexPartExtensions.HasMultipleOrPrehensileGenital(wearer),
@@ -577,10 +578,9 @@ public abstract class Comp_PortableGenitalPumpBase : ThingComp
     public override string CompInspectStringExtra()
     {
         string state = autoPump ? $"{KeyPrefix}On".Translate() : $"{KeyPrefix}Off".Translate();
-        string mode = ForcedMode
-            ? "BodyFluid.PortableGenitalPumpModeForced".Translate()
-            : "BodyFluid.PortableGenitalPumpModeNormal".Translate();
-        string s = state + "\n" + mode;
+        if (autoPump)
+            state += " (" + Comp_NanoBodysuit.PumpTierLabel(intensity) + ")";
+        string s = state;
         if (parent is Apparel ap && ap.Wearer != null)
         {
             SyncWearer(ap.Wearer);

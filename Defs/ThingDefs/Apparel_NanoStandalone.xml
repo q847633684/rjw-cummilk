@@ -465,7 +465,7 @@
 	<ThingDef ParentName="ApparelMakeableBase">
 		<defName>BodyFluid_CyberBitchSuit</defName>
 		<label>active cyber heavy exosuit</label>
-		<description>A heavy spacer-tier active latex combat exosuit reinforced with plasteel, uranium, and an AI persona core. While worn its active latex decays slowly, performs emergency hemostasis, and can be maintained in an active latex immersion tube; it can also be fitted with a hololock.</description>
+		<description>A heavy spacer-tier active latex combat exosuit reinforced with plasteel, uranium, and an AI persona core. While worn its active latex decays slowly, performs emergency hemostasis, and can be maintained in an active latex immersion tube; comes with a built-in hololock core.</description>
 		<tickerType>Rare</tickerType>
 		<graphicData>
 			<texPath>Things/Pawn/Humanlike/Apparel/BodyFluid_CyberBitchSuit/BitchSuit_Thin_north</texPath>

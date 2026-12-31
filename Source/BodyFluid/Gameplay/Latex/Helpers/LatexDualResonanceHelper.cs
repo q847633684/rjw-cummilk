@@ -389,7 +389,7 @@ public static class LatexDualResonanceHelper
                 Comp_LockableApparel lc = ap.TryGetComp<Comp_LockableApparel>();
                 if (lc != null && lc.IsLocked && (lc.LockProducer == partner || ap.TryGetComp<Comp_ShowProducer>()?.producer == partner))
                 {
-                    lc.UnlockAndReturnLock(wearer, usedPhysicalKey: null, dropApparel: false, allowNeuralKey: true);
+                    lc.EmergencyClearLockKeepHardware();
                     changed = true;
                 }
                 if (!NanoBodysuitUtility.IsNanoSuit(ap))
@@ -417,12 +417,12 @@ public static class LatexDualResonanceHelper
                 nano.SetOpenMouth(true, byKeyholder: true);
                 changed = true;
             }
-            if (nano.BreastPumpMode == NanoPumpMode.Forced)
+            if (nano.BreastPumpMode == NanoPumpMode.Strong)
             {
                 nano.SetBreastPumpMode(NanoPumpMode.Off, byKeyholder: true);
                 changed = true;
             }
-            if (nano.GenitalPumpMode == NanoPumpMode.Forced)
+            if (nano.GenitalPumpMode == NanoPumpMode.Strong)
             {
                 nano.SetGenitalPumpMode(NanoPumpMode.Off, byKeyholder: true);
                 changed = true;
@@ -447,12 +447,12 @@ public static class LatexDualResonanceHelper
                 nano.SetOpenMouth(true, byKeyholder: true);
                 changed = true;
             }
-            if (nano.BreastPumpMode == NanoPumpMode.Forced)
+            if (nano.BreastPumpMode == NanoPumpMode.Strong)
             {
                 nano.SetBreastPumpMode(severe ? NanoPumpMode.Off : NanoPumpMode.Basic, byKeyholder: true);
                 changed = true;
             }
-            if (nano.GenitalPumpMode == NanoPumpMode.Forced)
+            if (nano.GenitalPumpMode == NanoPumpMode.Strong)
             {
                 nano.SetGenitalPumpMode(severe ? NanoPumpMode.Off : NanoPumpMode.Basic, byKeyholder: true);
                 changed = true;

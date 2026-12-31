@@ -267,7 +267,7 @@ public class Building_LatexBed : Building_Bed
             if (nano != null)
             {
                 if (autoClose
-                    && !nano.IsHololocked
+                    && !nano.FormLocked
                     && nano.BodyForm != NanoBodyForm.Suit
                     && !NanoBodysuitUtility.IsBodyNeedActive(sleeper)
                     && !NanoBodysuitUtility.IsMouthNeedActive(sleeper))

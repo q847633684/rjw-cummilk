@@ -44,7 +44,9 @@
 			<li>
 				<compClass>CompQuality</compClass>
 			</li>
-			<li Class="BodyFluid.Gear.CompProperties_LockableApparel" />
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
+				<defaultHasLockHardware>true</defaultHasLockHardware>
+			</li>
 		</comps>
 		<apparel>
 			<canBeDesiredForIdeo>true</canBeDesiredForIdeo>

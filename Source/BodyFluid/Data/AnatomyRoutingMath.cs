@@ -10,6 +10,10 @@ public static class AnatomyRoutingMath
     public const float GirlCumUnitMl = 5f;
     public const float LivingLatexBottleMl = 250f;
     public const float UrineUnitMl = 250f;
+    /// <summary>无菌袋满袋容量。与标准膀胱基准对齐。</summary>
+    public const float SterileBagCapacityMl = 1000f;
+    /// <summary>袋账里 1 瓶份额对应的毫升：0.2 × 1000 = 200。吸收/同化按此还原 1 瓶营养。</summary>
+    public const float BagMlPerBottledShare = 200f;
     public const float RjwFluidPerUnit = 20f;
     /// <summary>1 单位精液(20 fluid) = 10 mL → 0.5 mL / fluid。</summary>
     public const float RjwFluidToCumMlFactor = CumUnitMl / RjwFluidPerUnit;

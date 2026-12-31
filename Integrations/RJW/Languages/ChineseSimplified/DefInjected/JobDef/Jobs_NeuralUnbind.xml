@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LanguageData>
-	<BodyFluid_CoopNeuralUnbind.reportString>正在对 TargetA 执行双人神经解绑手术。</BodyFluid_CoopNeuralUnbind.reportString>
-	<BodyFluid_WaitCoopUnbind.reportString>正在协助对 TargetA 进行神经解绑。</BodyFluid_WaitCoopUnbind.reportString>
-	<BodyFluid_InstallHololock.reportString>正在为 TargetA 安装全息锁。</BodyFluid_InstallHololock.reportString>
-</LanguageData>

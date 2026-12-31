@@ -1,23 +1,29 @@
 using System;
 using System.Collections.Generic;
+using BodyFluid.Core;
+using BodyFluid.Data;
+using BodyFluid.Fluids;
+using BodyFluid.Gear;
+using BodyFluid.Lactation;
+using BodyFluid.Latex;
 using BodyFluid.RJW;
 using RimWorld;
+using UnityEngine;
 using Verse;
 using Verse.AI;
-using BodyFluid.Data;
-using BodyFluid.Lactation;
-using BodyFluid.Fluids;
-using BodyFluid.Latex;
-using BodyFluid.Bond;
-using BodyFluid.Gear;
 
 namespace BodyFluid.UI;
 
 /// <summary>
-/// 地图右键仅保留唯一收纳入口「锁具管理 ▸」：
-/// - 选中 A 右击 B：只显示 A 有权操作的锁具/部位锁项（不可远程走近 1.5s，100% 同化可远程瞬间切换）。
-/// - 选中 A 右击自己：若 A 持有自己的实体钥匙，同样显示自己的锁具/部位锁项。
-/// - 体液权限白名单保留在 RJW 菜单 / 表格列 / Gizmo，不再挂在地图右键。
+/// 统一纳米衣 / 带锁装备地图右键菜单（RimWorld 1.7 FloatMenuOptionProvider）：
+/// - 选中 A 右击 B：
+///   · 为 B 穿上纳米衣 / 为 B 穿上锁定装备（调用原版 JobDefOf.ForceTargetWear，不要求 A 已有钥匙，穿后自动落锁发 Holokey）
+///   · 为 B 脱下纳米衣 / 为 B 脱下锁定装备（仅持物理 Holokey 时显示，走近 1.5s 销毁钥匙并脱下保留锁芯）
+///   · 对 B 的纳米衣控制 ▸（部位锁：胸/生殖器/尿道/肛门/头部 + 服装形态；仅持钥人显示）
+///   · 若 B 未穿纳米衣但穿了已锁外置泵/导尿管且 A 持钥：对 B 的锁定装备控制 ▸
+/// - 小人 B 右击自己：
+///   · 对自己的纳米衣控制 ▸（已锁且无钥的分组直接显示 XXX(已上锁) 灰显不展开；未锁分组展开操控，无开锁/上锁按钮）
+///   · 若 B 恰好持有自己衣服的物理钥匙，同时显示脱下按钮并开放开锁/上锁。
 /// </summary>
 public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
 {
@@ -37,239 +43,463 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
         Pawn actor = context.FirstSelectedPawn;
         if (actor == null || !actor.IsColonistPlayerControlled) yield break;
         if (clickedThing is not Pawn target || target.Dead || target.apparel?.WornApparel == null) yield break;
-        if (!BodyPortResolver.HasAnyLockedGear(target)) yield break;
 
         bool isSelf = actor == target;
-        // 访客/盟友保护：禁止对访客擅自解锁
         if (!isSelf && AccessGate.IsVisitorOrAllyOperator(target)) yield break;
+
         bool canTouch = isSelf || actor.CanReach(target, PathEndMode.Touch, Danger.Some);
         bool armbinder = BodyPortResolver.IsWearingArmbinder(actor);
         bool mutualBlocked = BodyPortResolver.IsBlockedBySiblingMutualLock(actor, target, isEmergency: false);
 
-        var lockOpts = new List<FloatMenuOption>(10);
+        if (!isSelf)
+        {
+            foreach (FloatMenuOption o in BuildOtherTargetOptions(actor, target, canTouch, armbinder, mutualBlocked))
+                yield return o;
+        }
+        else
+        {
+            foreach (FloatMenuOption o in BuildSelfTargetOptions(actor, armbinder))
+                yield return o;
+        }
+    }
+
+    static IEnumerable<FloatMenuOption> BuildOtherTargetOptions(
+        Pawn actor,
+        Pawn target,
+        bool canTouch,
+        bool armbinder,
+        bool mutualBlocked)
+    {
+        // 1. 为 B 穿上纳米衣 / 锁定装备（原版 ForceTargetWear）
+        var nanoToWear = CollectWearableApparel(actor, wantNano: true);
+        if (nanoToWear.Count > 0)
+            yield return BuildForceDressFolder("BodyFluid.NanoMenu.DressNano".Translate(target.LabelShort), actor, target, nanoToWear, armbinder);
+
+        var lockedGearToWear = CollectWearableApparel(actor, wantNano: false);
+        if (lockedGearToWear.Count > 0)
+            yield return BuildForceDressFolder("BodyFluid.NanoMenu.DressLockedGear".Translate(target.LabelShort), actor, target, lockedGearToWear, armbinder);
+
         var worn = target.apparel.WornApparel;
-        int hololockedNanoCount = 0;
-        for (int i = 0; i < worn.Count; i++)
-        {
-            Comp_NanoBodysuit c = worn[i]?.TryGetComp<Comp_NanoBodysuit>();
-            if (c != null && c.IsHololocked) hololockedNanoCount++;
-        }
-
-        for (int i = 0; i < worn.Count; i++)
-        {
-            Comp_NanoBodysuit nano = worn[i]?.TryGetComp<Comp_NanoBodysuit>();
-            if (nano == null || !nano.IsHololocked) continue;
-
-            TryAddNanoPartLockOption(lockOpts, actor, target, nano, isSelf, canTouch, armbinder,
-                UnifiedBodyPort.Breasts, NanoOpeningFlags.Breasts,
-                "BodyFluid.FluidAccessFuncBreasts", nano.BreastsLocked,
-                () => nano.SetBreastsLocked(!nano.BreastsLocked));
-
-            TryAddNanoPartLockOption(lockOpts, actor, target, nano, isSelf, canTouch, armbinder,
-                UnifiedBodyPort.Genitals, NanoOpeningFlags.Genitals,
-                "BodyFluid.FluidAccessFuncGenitals", nano.GenitalsLocked,
-                () => nano.SetGenitalsLocked(!nano.GenitalsLocked));
-
-            TryAddNanoPartLockOption(lockOpts, actor, target, nano, isSelf, canTouch, armbinder,
-                UnifiedBodyPort.Urethra, NanoOpeningFlags.Urethra,
-                "BodyFluid.FluidAccessFuncBladder", nano.UrethraLocked,
-                () => nano.SetUrethraLocked(!nano.UrethraLocked));
-
-            TryAddNanoPartLockOption(lockOpts, actor, target, nano, isSelf, canTouch, armbinder,
-                UnifiedBodyPort.Anus, NanoOpeningFlags.Anus,
-                "BodyFluid.FluidAccessFuncAnus", nano.AnusLocked,
-                () => nano.SetAnusLocked(!nano.AnusLocked));
-
-            TryAddNanoPartLockOption(lockOpts, actor, target, nano, isSelf, canTouch, armbinder,
-                UnifiedBodyPort.Head, NanoOpeningFlags.Head,
-                "BodyFluid.FluidAccessLockNameHood", nano.HoodLocked,
-                () => nano.SetHoodLocked(!nano.HoodLocked));
-
-            if (nano.Suit != null && RjwBondageHelper.HasMatchingPhysicalHolokey(actor, nano.Suit))
-            {
-                string masterLabel = "BodyFluid.FluidAccessMasterUnlock".Translate();
-                if (hololockedNanoCount > 1)
-                    masterLabel = $"{masterLabel} ({nano.Suit.LabelCap})";
-                if (armbinder)
-                {
-                    lockOpts.Add(new FloatMenuOption(
-                        $"{masterLabel} ({"BodyFluid.FailArmbinderHolokey".Translate()})", null));
-                }
-                else if (mutualBlocked && !isSelf)
-                {
-                    lockOpts.Add(new FloatMenuOption(
-                        $"{masterLabel} ({"BodyFluid.SiblingBond.RejectUnlockOnlyYou".Translate()})", null));
-                }
-                else if (!canTouch)
-                {
-                    lockOpts.Add(new FloatMenuOption(
-                        "BodyFluid.NanoOpenFluidAccessUnreachable".Translate(masterLabel, "BodyFluid.NanoUnreachable".Translate()), null));
-                }
-                else
-                {
-                    string modeTag = isSelf ? "" : $" ({"BodyFluid.MapLockModeWalk".Translate()})";
-                    Comp_NanoBodysuit capturedNano = nano;
-                    lockOpts.Add(new FloatMenuOption(masterLabel + modeTag, () =>
-                    {
-                        Action doUnlock = () =>
-                        {
-                            if (capturedNano.Suit.TryGetComp<Comp_LockableApparel>()?.UnlockAndReturnLock(
-                                    actor, usedPhysicalKey: null, dropApparel: false, allowNeuralKey: false) == true)
-                                Window_ProducerRestrictions.NotifyStateChanged(target);
-                        };
-                        if (isSelf)
-                            doUnlock();
-                        else if (JobDriver_KeyholderAdjustGear.QueueAction(actor, target, doUnlock))
-                            Messages.Message("BodyFluid.FluidAccessQueuedKeyholder".Translate(actor.LabelShort), target, MessageTypeDefOf.NeutralEvent, false);
-                        else
-                            Messages.Message("BodyFluid.NanoUnreachable".Translate(), target, MessageTypeDefOf.RejectInput, false);
-                    }));
-                    string removeLabel = "BodyFluid.Lock.UnlockAndRemoveOption".Translate(nano.Suit.LabelCap);
-                    lockOpts.Add(new FloatMenuOption(removeLabel + modeTag, () =>
-                    {
-                        Action doRemove = () =>
-                        {
-                            if (capturedNano.Suit.TryGetComp<Comp_LockableApparel>()?.UnlockAndReturnLock(
-                                    actor, usedPhysicalKey: null, dropApparel: true, allowNeuralKey: false) == true)
-                                Window_ProducerRestrictions.NotifyStateChanged(target);
-                        };
-                        if (isSelf)
-                            doRemove();
-                        else if (JobDriver_KeyholderAdjustGear.QueueAction(actor, target, doRemove))
-                            Messages.Message("BodyFluid.FluidAccessQueuedKeyholder".Translate(actor.LabelShort), target, MessageTypeDefOf.NeutralEvent, false);
-                        else
-                            Messages.Message("BodyFluid.NanoUnreachable".Translate(), target, MessageTypeDefOf.RejectInput, false);
-                    }));
-                }
-            }
-            else if (nano.Suit != null)
-            {
-                Comp_LockableApparel suitLc = nano.Suit.TryGetComp<Comp_LockableApparel>();
-                if (suitLc != null && NeuralKeyringUtility.HasKey(actor, suitLc.LockKey))
-                {
-                    lockOpts.Add(new FloatMenuOption("BodyFluid.Lock.BrainKeyNoDirectUnlock".Translate(nano.Suit.LabelCap), null));
-                }
-            }
-        }
+        var nanoSuits = new List<Comp_NanoBodysuit>(2);
+        var removeNanoOpts = new List<FloatMenuOption>(2);
+        var removeGearOpts = new List<FloatMenuOption>(4);
 
         for (int i = 0; i < worn.Count; i++)
         {
             Apparel ap = worn[i];
-            if (ap == null || ap.TryGetComp<Comp_NanoBodysuit>() != null) continue;
-            Comp_LockableApparel lc = ap.TryGetComp<Comp_LockableApparel>();
-            if (lc == null || !lc.IsLocked) continue;
-
-            bool hasPhysical = RjwBondageHelper.HasMatchingPhysicalHolokey(actor, ap);
-            bool hasNeural = NeuralKeyringUtility.HasKey(actor, lc.LockKey);
-            if (!hasPhysical && !hasNeural) continue;
-
-            if (!hasPhysical && hasNeural)
+            if (ap == null) continue;
+            Comp_NanoBodysuit nano = ap.TryGetComp<Comp_NanoBodysuit>();
+            if (nano != null)
             {
-                lockOpts.Add(new FloatMenuOption("BodyFluid.Lock.BrainKeyNoDirectUnlock".Translate(ap.LabelCap), null));
+                nanoSuits.Add(nano);
+                if (nano.IsHololocked)
+                    TryAddRemoveOption(removeNanoOpts, actor, target, ap, canTouch, armbinder, mutualBlocked, isSelf: false);
                 continue;
             }
-
-            string gearLabel = "BodyFluid.MapLockUnlockGear".Translate(ap.LabelCap);
-            if (armbinder)
-            {
-                lockOpts.Add(new FloatMenuOption(
-                    $"{gearLabel} ({"BodyFluid.FailArmbinderHolokey".Translate()})", null));
-                continue;
-            }
-            if (mutualBlocked && !isSelf)
-            {
-                lockOpts.Add(new FloatMenuOption(
-                    $"{gearLabel} ({"BodyFluid.SiblingBond.RejectUnlockOnlyYou".Translate()})", null));
-                continue;
-            }
-            if (!isSelf && !canTouch)
-            {
-                lockOpts.Add(new FloatMenuOption(
-                    "BodyFluid.NanoOpenFluidAccessUnreachable".Translate(gearLabel, "BodyFluid.NanoUnreachable".Translate()), null));
-                continue;
-            }
-
-            string modeTag = isSelf ? "" : $" ({"BodyFluid.MapLockModeWalk".Translate()})";
-            Comp_LockableApparel capLc = lc;
-            lockOpts.Add(new FloatMenuOption(gearLabel + modeTag, () =>
-            {
-                Action doUnlock = () =>
-                {
-                    if (capLc.UnlockAndReturnLock(actor, usedPhysicalKey: null, dropApparel: false, allowNeuralKey: false))
-                        Window_ProducerRestrictions.NotifyStateChanged(target);
-                };
-                if (isSelf)
-                    doUnlock();
-                else if (JobDriver_KeyholderAdjustGear.QueueAction(actor, target, doUnlock))
-                    Messages.Message("BodyFluid.FluidAccessQueuedKeyholder".Translate(actor.LabelShort), target, MessageTypeDefOf.NeutralEvent, false);
-                else
-                    Messages.Message("BodyFluid.NanoUnreachable".Translate(), target, MessageTypeDefOf.RejectInput, false);
-            }));
-
-            string removeGearLabel = "BodyFluid.Lock.UnlockAndRemoveOption".Translate(ap.LabelCap);
-            lockOpts.Add(new FloatMenuOption(removeGearLabel + modeTag, () =>
-            {
-                Action doRemove = () =>
-                {
-                    if (capLc.UnlockAndReturnLock(actor, usedPhysicalKey: null, dropApparel: true, allowNeuralKey: false))
-                        Window_ProducerRestrictions.NotifyStateChanged(target);
-                };
-                if (isSelf)
-                    doRemove();
-                else if (JobDriver_KeyholderAdjustGear.QueueAction(actor, target, doRemove))
-                    Messages.Message("BodyFluid.FluidAccessQueuedKeyholder".Translate(actor.LabelShort), target, MessageTypeDefOf.NeutralEvent, false);
-                else
-                    Messages.Message("BodyFluid.NanoUnreachable".Translate(), target, MessageTypeDefOf.RejectInput, false);
-            }));
+            if (Comp_LockableApparel.IsLockedApparel(ap))
+                TryAddRemoveOption(removeGearOpts, actor, target, ap, canTouch, armbinder, mutualBlocked, isSelf: false);
         }
 
-        if (lockOpts.Count == 0) yield break;
+        // 2. 为 B 脱下纳米衣 / 锁定装备
+        if (removeNanoOpts.Count == 1)
+            yield return removeNanoOpts[0];
+        else if (removeNanoOpts.Count > 1)
+            yield return new FloatMenuOption("BodyFluid.NanoMenu.UndressNano".Translate(target.LabelShort) + " ▸",
+                () => Find.WindowStack?.Add(new FloatMenu(removeNanoOpts)));
 
-        string rootLabel = isSelf
-            ? "BodyFluid.MapLockMenuSelf".Translate()
-            : "BodyFluid.MapLockMenuOther".Translate(target.LabelShort);
-        yield return new FloatMenuOption(rootLabel, () => Find.WindowStack?.Add(new FloatMenu(lockOpts)));
+        if (removeGearOpts.Count == 1)
+            yield return removeGearOpts[0];
+        else if (removeGearOpts.Count > 1)
+            yield return new FloatMenuOption("BodyFluid.NanoMenu.UndressLockedGear".Translate(target.LabelShort) + " ▸",
+                () => Find.WindowStack?.Add(new FloatMenu(removeGearOpts)));
+
+        // 3. 对 B 的纳米衣控制（仅持钥人显示）
+        NanoOpeningFlags coveredOpenings = NanoOpeningFlags.None;
+        for (int i = 0; i < nanoSuits.Count; i++)
+        {
+            Comp_NanoBodysuit nano = nanoSuits[i];
+            if (nano.Suit == null) continue;
+            bool authorized = nano.IsHololocked
+                && (RjwBondageHelper.HasMatchingHolokey(actor, nano.Suit)
+                    || LatexAssimilationSystem.CanProducerRemoteControl(actor, target));
+            if (!authorized) continue;
+
+            if (nano.HasOpeningCapability(NanoOpeningFlags.Breasts))
+                coveredOpenings |= NanoOpeningFlags.Breasts;
+            if (nano.HasOpeningCapability(NanoOpeningFlags.Genitals))
+                coveredOpenings |= NanoOpeningFlags.Genitals;
+            if (nano.HasOpeningCapability(NanoOpeningFlags.Urethra))
+                coveredOpenings |= NanoOpeningFlags.Urethra;
+
+            string label = nanoSuits.Count > 1
+                ? "BodyFluid.NanoMenu.ControlOtherPiece".Translate(target.LabelShort, nano.Suit.LabelShort)
+                : "BodyFluid.NanoMenu.ControlOther".Translate(target.LabelShort);
+            Comp_NanoBodysuit capNano = nano;
+            yield return new FloatMenuOption(label + " ▸", () =>
+            {
+                var rootOpts = BuildNanoControlRootOptions(actor, target, capNano, isSelf: false, showLockToggles: true, armbinder, canTouch);
+                if (rootOpts.Count > 0)
+                    Find.WindowStack?.Add(new FloatMenu(rootOpts));
+            });
+        }
+
+        // 4. 未被任何已展开纳米衣的对应部位菜单覆盖的外置泵/导尿管兜底入口
+        var extOpts = BuildStandaloneExternalControlOptions(actor, target, isSelf: false, armbinder, canTouch, coveredOpenings);
+        if (extOpts.Count > 0)
+        {
+            yield return new FloatMenuOption("BodyFluid.NanoMenu.ControlLockedGearOther".Translate(target.LabelShort) + " ▸",
+                () => Find.WindowStack?.Add(new FloatMenu(extOpts)));
+        }
     }
 
-    static void TryAddNanoPartLockOption(
-        List<FloatMenuOption> lockOpts,
+    static IEnumerable<FloatMenuOption> BuildSelfTargetOptions(Pawn actor, bool armbinder)
+    {
+        var worn = actor.apparel.WornApparel;
+        var nanoSuits = new List<Comp_NanoBodysuit>(2);
+        var selfRemoveNanoOpts = new List<FloatMenuOption>(2);
+        var selfRemoveGearOpts = new List<FloatMenuOption>(4);
+
+        for (int i = 0; i < worn.Count; i++)
+        {
+            Apparel ap = worn[i];
+            if (ap == null) continue;
+            Comp_NanoBodysuit nano = ap.TryGetComp<Comp_NanoBodysuit>();
+            if (nano != null)
+            {
+                nanoSuits.Add(nano);
+                if (nano.IsHololocked && RjwBondageHelper.HasMatchingPhysicalHolokey(actor, ap))
+                    TryAddRemoveOption(selfRemoveNanoOpts, actor, actor, ap, canTouch: true, armbinder, mutualBlocked: false, isSelf: true);
+                continue;
+            }
+            if (Comp_LockableApparel.IsLockedApparel(ap) && RjwBondageHelper.HasMatchingPhysicalHolokey(actor, ap))
+                TryAddRemoveOption(selfRemoveGearOpts, actor, actor, ap, canTouch: true, armbinder, mutualBlocked: false, isSelf: true);
+        }
+
+        if (selfRemoveNanoOpts.Count == 1)
+            yield return selfRemoveNanoOpts[0];
+        else if (selfRemoveNanoOpts.Count > 1)
+            yield return new FloatMenuOption("BodyFluid.NanoMenu.UndressNanoSelf".Translate() + " ▸",
+                () => Find.WindowStack?.Add(new FloatMenu(selfRemoveNanoOpts)));
+
+        if (selfRemoveGearOpts.Count == 1)
+            yield return selfRemoveGearOpts[0];
+        else if (selfRemoveGearOpts.Count > 1)
+            yield return new FloatMenuOption("BodyFluid.NanoMenu.UndressLockedGearSelf".Translate() + " ▸",
+                () => Find.WindowStack?.Add(new FloatMenu(selfRemoveGearOpts)));
+
+        NanoOpeningFlags coveredOpenings = NanoOpeningFlags.None;
+        for (int i = 0; i < nanoSuits.Count; i++)
+        {
+            Comp_NanoBodysuit nano = nanoSuits[i];
+            if (nano.Suit == null) continue;
+            bool holdsSelfKey = nano.IsHololocked && RjwBondageHelper.HasMatchingHolokey(actor, nano.Suit);
+
+            if (nano.HasOpeningCapability(NanoOpeningFlags.Breasts) && (holdsSelfKey || !nano.BreastsLocked))
+                coveredOpenings |= NanoOpeningFlags.Breasts;
+            if (nano.HasOpeningCapability(NanoOpeningFlags.Genitals) && (holdsSelfKey || !nano.GenitalsLocked))
+                coveredOpenings |= NanoOpeningFlags.Genitals;
+            if (nano.HasOpeningCapability(NanoOpeningFlags.Urethra) && (holdsSelfKey || !nano.UrethraLocked))
+                coveredOpenings |= NanoOpeningFlags.Urethra;
+
+            string label = nanoSuits.Count > 1
+                ? "BodyFluid.NanoMenu.ControlSelfPiece".Translate(nano.Suit.LabelShort)
+                : "BodyFluid.NanoMenu.ControlSelf".Translate();
+            Comp_NanoBodysuit capNano = nano;
+            yield return new FloatMenuOption(label + " ▸", () =>
+            {
+                var rootOpts = BuildNanoControlRootOptions(actor, actor, capNano, isSelf: true, showLockToggles: holdsSelfKey, armbinder, canTouch: true);
+                if (rootOpts.Count > 0)
+                    Find.WindowStack?.Add(new FloatMenu(rootOpts));
+            });
+        }
+
+        var extOpts = BuildStandaloneExternalControlOptions(actor, actor, isSelf: true, armbinder, canTouch: true, coveredOpenings);
+        if (extOpts.Count > 0)
+        {
+            yield return new FloatMenuOption("BodyFluid.NanoMenu.ControlSelfGear".Translate() + " ▸",
+                () => Find.WindowStack?.Add(new FloatMenu(extOpts)));
+        }
+    }
+
+    static List<Apparel> CollectWearableApparel(Pawn actor, bool wantNano)
+    {
+        var list = new List<Apparel>();
+        var seen = new HashSet<Apparel>();
+
+        bool Matches(Apparel ap)
+        {
+            if (ap?.def == null || !ap.def.IsApparel || ap.Destroyed) return false;
+            if (!seen.Add(ap)) return false;
+            bool isNano = ap.TryGetComp<Comp_NanoBodysuit>() != null;
+            if (wantNano) return isNano;
+            if (isNano) return false;
+            Comp_LockableApparel lc = ap.TryGetComp<Comp_LockableApparel>();
+            return lc != null && lc.HasLockHardware && !lc.IsLocked;
+        }
+
+        if (actor.inventory?.innerContainer != null)
+        {
+            var inv = actor.inventory.innerContainer;
+            for (int i = 0; i < inv.Count; i++)
+            {
+                if (inv[i] is Apparel ap && Matches(ap))
+                    list.Add(ap);
+            }
+        }
+
+        Map map = actor.Map;
+        if (map?.listerThings != null)
+        {
+            var ground = map.listerThings.ThingsInGroup(ThingRequestGroup.Apparel);
+            for (int i = 0; i < ground.Count && list.Count < 24; i++)
+            {
+                if (ground[i] is not Apparel ap || !ap.Spawned || ap.Wearer != null) continue;
+                if (ap.IsForbidden(actor) || ap.IsBurning()) continue;
+                if (!actor.CanReach(ap, PathEndMode.ClosestTouch, Danger.Some)) continue;
+                if (!actor.CanReserve(ap)) continue;
+                if (Matches(ap))
+                    list.Add(ap);
+            }
+        }
+
+        return list;
+    }
+
+    static FloatMenuOption BuildForceDressFolder(string folderLabel, Pawn actor, Pawn target, List<Apparel> items, bool armbinder)
+    {
+        if (armbinder)
+            return new FloatMenuOption($"{folderLabel} ({"BodyFluid.FailArmbinderHands".Translate()})", null);
+
+        return new FloatMenuOption(folderLabel + " ▸", () =>
+        {
+            var opts = new List<FloatMenuOption>(items.Count);
+            for (int i = 0; i < items.Count; i++)
+            {
+                Apparel ap = items[i];
+                bool fromInv = actor.inventory?.innerContainer?.Contains(ap) == true;
+                string srcTag = fromInv ? $" ({"BodyFluid.NanoMenu.FromInventory".Translate()})" : "";
+                string itemLabel = ap.LabelCap + srcTag;
+
+                string disableReason = ValidateForceDressTarget(actor, target, ap);
+                if (disableReason != null)
+                {
+                    opts.Add(new FloatMenuOption($"{itemLabel} ({disableReason})", null));
+                    continue;
+                }
+
+                Apparel capAp = ap;
+                opts.Add(new FloatMenuOption(itemLabel, () => StartVanillaForceTargetWear(actor, target, capAp)));
+            }
+            if (opts.Count > 0)
+                Find.WindowStack?.Add(new FloatMenu(opts));
+        });
+    }
+
+    static string ValidateForceDressTarget(Pawn actor, Pawn target, Apparel ap)
+    {
+        if (ap == null || ap.Destroyed) return "BodyFluid.NanoUnreachable".Translate();
+        if (target.apparel.WouldReplaceLockedApparel(ap))
+            return "WouldReplaceLockedApparel".Translate().CapitalizeFirst();
+        if (!ApparelUtility.HasPartsToWear(target, ap.def))
+            return "CannotWearBecauseOfMissingBodyParts".Translate().CapitalizeFirst();
+        if (!EquipmentUtility.CanEquip(ap, target, out string cantReason))
+            return cantReason;
+        if (AccessGate.IsProducerHololockedApparel(ap, out Pawn prod) && actor != prod)
+            return "BodyFluid.WearProducerOnly".Translate(ap.LabelCap, prod.LabelShort);
+        bool genital = NanoBodysuitUtility.IsNanoSuit(ap)
+            || ap.TryGetComp<Comp_PortableGenitalPumpBase>() != null
+            || ap.TryGetComp<Comp_Catheter>() != null;
+        if (!AccessGate.PassesForcedDressLists(actor, target, genital, out string listFail))
+            return (listFail ?? "BodyFluid.FailNotOnMilkList").Translate(target.LabelShort);
+        return null;
+    }
+
+    static void StartVanillaForceTargetWear(Pawn actor, Pawn target, Apparel apparel)
+    {
+        if (actor == null || target == null || apparel == null || apparel.Destroyed) return;
+        Apparel toWear = apparel;
+
+        // 若衣物在 A 背包里，先原版 TryDrop 到脚边，再走原版 JobDefOf.ForceTargetWear
+        if (actor.inventory?.innerContainer?.Contains(apparel) == true)
+        {
+            if (!actor.inventory.innerContainer.TryDrop(apparel, actor.Position, actor.Map, ThingPlaceMode.Near, out Thing dropped)
+                || dropped is not Apparel droppedAp || !droppedAp.Spawned)
+            {
+                Messages.Message("BodyFluid.NanoUnreachable".Translate(), actor, MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            toWear = droppedAp;
+        }
+
+        toWear.SetForbidden(false);
+        Job job = JobMaker.MakeJob(JobDefOf.ForceTargetWear, target, toWear);
+        actor.jobs?.TryTakeOrderedJob(job, JobTag.Misc);
+    }
+
+    static void TryAddRemoveOption(
+        List<FloatMenuOption> list,
+        Pawn actor,
+        Pawn target,
+        Apparel ap,
+        bool canTouch,
+        bool armbinder,
+        bool mutualBlocked,
+        bool isSelf)
+    {
+        Comp_LockableApparel lc = ap.TryGetComp<Comp_LockableApparel>();
+        if (lc == null || !lc.IsLocked) return;
+
+        bool hasPhysical = RjwBondageHelper.HasMatchingPhysicalHolokey(actor, ap);
+        bool hasNeural = NeuralKeyringUtility.HasKey(actor, lc.LockKey);
+        if (!hasPhysical && !hasNeural) return;
+
+        if (!hasPhysical && hasNeural)
+        {
+            list.Add(new FloatMenuOption("BodyFluid.Lock.BrainKeyNoDirectUnlock".Translate(ap.LabelCap), null));
+            return;
+        }
+
+        string label = isSelf
+            ? "BodyFluid.NanoMenu.UndressSelfItem".Translate(ap.LabelCap)
+            : "BodyFluid.NanoMenu.UndressOtherItem".Translate(target.LabelShort, ap.LabelCap);
+        if (armbinder)
+        {
+            list.Add(new FloatMenuOption($"{label} ({"BodyFluid.FailArmbinderHolokey".Translate()})", null));
+            return;
+        }
+        if (mutualBlocked && !isSelf)
+        {
+            list.Add(new FloatMenuOption($"{label} ({"BodyFluid.SiblingBond.RejectUnlockOnlyYou".Translate()})", null));
+            return;
+        }
+        if (!isSelf && !canTouch)
+        {
+            list.Add(new FloatMenuOption($"{label} ({"BodyFluid.NanoUnreachable".Translate()})", null));
+            return;
+        }
+
+        string modeTag = isSelf ? "" : $" ({"BodyFluid.MapLockModeWalk".Translate()})";
+        Comp_LockableApparel capLc = lc;
+        list.Add(new FloatMenuOption(label + modeTag, () =>
+        {
+            void DoRemove()
+            {
+                if (capLc.UnlockAndRemove(actor, usedPhysicalKey: null, dropApparel: true, allowNeuralKey: false))
+                    Window_ProducerRestrictions.NotifyStateChanged(target);
+            }
+            if (isSelf)
+                DoRemove();
+            else if (JobDriver_KeyholderAdjustGear.QueueAction(actor, target, DoRemove))
+                Messages.Message("BodyFluid.FluidAccessQueuedKeyholder".Translate(actor.LabelShort), target, MessageTypeDefOf.NeutralEvent, false);
+            else
+                Messages.Message("BodyFluid.NanoUnreachable".Translate(), target, MessageTypeDefOf.RejectInput, false);
+        }));
+    }
+
+    static List<FloatMenuOption> BuildNanoControlRootOptions(
         Pawn actor,
         Pawn target,
         Comp_NanoBodysuit nano,
         bool isSelf,
-        bool canTouch,
+        bool showLockToggles,
         bool armbinder,
-        UnifiedBodyPort port,
-        NanoOpeningFlags capFlag,
-        string partLabelKey,
-        bool currentlyLocked,
-        Action toggleLock)
+        bool canTouch)
     {
-        if (!nano.HasOpeningCapability(capFlag)) return;
-        if (!BodyPortResolver.IsAuthorizedKeyholder(actor, target, port)) return;
+        var root = new List<FloatMenuOption>(2);
+        var partOpts = new List<FloatMenuOption>(5);
 
+        if (nano.HasOpeningCapability(NanoOpeningFlags.Breasts))
+        {
+            AddPartFolder(partOpts, "BodyFluid.FluidAccessFuncBreasts".Translate(),
+                locked: nano.BreastsLocked, isSelf, showLockToggles,
+                () => BuildBreastMenu(actor, target, nano, isSelf, showLockToggles, armbinder, canTouch));
+        }
+
+        if (nano.HasOpeningCapability(NanoOpeningFlags.Genitals))
+        {
+            AddPartFolder(partOpts, "BodyFluid.FluidAccessFuncGenitals".Translate(),
+                locked: nano.GenitalsLocked, isSelf, showLockToggles,
+                () => BuildGenitalMenu(actor, target, nano, isSelf, showLockToggles, armbinder, canTouch));
+        }
+
+        if (nano.HasOpeningCapability(NanoOpeningFlags.Urethra))
+        {
+            AddPartFolder(partOpts, "BodyFluid.FluidAccessFuncBladder".Translate(),
+                locked: nano.UrethraLocked, isSelf, showLockToggles,
+                () => BuildUrethraMenu(actor, target, nano, isSelf, showLockToggles, armbinder, canTouch));
+        }
+
+        if (nano.HasOpeningCapability(NanoOpeningFlags.Anus))
+        {
+            AddPartFolder(partOpts, "BodyFluid.FluidAccessFuncAnus".Translate(),
+                locked: nano.AnusLocked, isSelf, showLockToggles,
+                () => BuildAnusMenu(actor, target, nano, isSelf, showLockToggles, armbinder, canTouch));
+        }
+
+        if (nano.HasOpeningCapability(NanoOpeningFlags.Head))
+        {
+            AddPartFolder(partOpts, "BodyFluid.NanoMenu.HeadGroup".Translate(),
+                locked: nano.HoodLocked, isSelf, showLockToggles,
+                () => BuildHeadMenu(actor, target, nano, isSelf, showLockToggles, armbinder, canTouch));
+        }
+
+        if (partOpts.Count > 0)
+            root.Add(new FloatMenuOption("BodyFluid.NanoMenu.PartLocksGroup".Translate() + " ▸",
+                () => Find.WindowStack?.Add(new FloatMenu(partOpts))));
+
+        if (nano.HasFormControls)
+        {
+            AddPartFolder(root, "BodyFluid.NanoMenu.FormGroup".Translate(),
+                locked: nano.FormLocked, isSelf, showLockToggles,
+                () => BuildFormMenu(actor, target, nano, isSelf, showLockToggles, armbinder, canTouch));
+        }
+
+        return root;
+    }
+
+    static void AddPartFolder(
+        List<FloatMenuOption> parent,
+        string partName,
+        bool locked,
+        bool isSelf,
+        bool showLockToggles,
+        Func<List<FloatMenuOption>> buildChildren)
+    {
+        if (isSelf && locked && !showLockToggles)
+        {
+            parent.Add(new FloatMenuOption("BodyFluid.NanoMenu.LockedGroupTag".Translate(partName), null));
+            return;
+        }
+        parent.Add(new FloatMenuOption(partName + " ▸", () =>
+        {
+            var children = buildChildren();
+            if (children != null && children.Count > 0)
+                Find.WindowStack?.Add(new FloatMenu(children));
+        }));
+    }
+
+    static FloatMenuOption MakeActionOption(
+        string label,
+        Pawn actor,
+        Pawn target,
+        UnifiedBodyPort port,
+        bool isSelf,
+        bool armbinder,
+        bool canTouch,
+        bool requireMasterKey,
+        Action apply)
+    {
         bool canRemote = !isSelf && BodyPortResolver.IsRemoteControlAllowed(actor, target, port);
-        string baseLabel = (currentlyLocked ? "BodyFluid.NhtMenuUnlockPart" : "BodyFluid.NhtMenuLockPart")
-            .Translate(partLabelKey.Translate());
-
         if (armbinder && !canRemote)
-        {
-            lockOpts.Add(new FloatMenuOption(
-                $"{baseLabel} ({"BodyFluid.FailArmbinderHolokey".Translate()})", null));
-            return;
-        }
+            return new FloatMenuOption($"{label} ({"BodyFluid.FailArmbinderHands".Translate()})", null);
         if (!isSelf && !canRemote && !canTouch)
-        {
-            lockOpts.Add(new FloatMenuOption(
-                "BodyFluid.NanoOpenFluidAccessUnreachable".Translate(baseLabel, "BodyFluid.NanoUnreachable".Translate()), null));
-            return;
-        }
+            return new FloatMenuOption($"{label} ({"BodyFluid.NanoUnreachable".Translate()})", null);
 
         string modeTag = isSelf ? "" : (canRemote
             ? $" ({"BodyFluid.MapLockModeRemote".Translate()})"
             : $" ({"BodyFluid.MapLockModeWalk".Translate()})");
 
-        lockOpts.Add(new FloatMenuOption(baseLabel + modeTag, () =>
+        return new FloatMenuOption(label + modeTag, () =>
         {
             AccessExecutor.TryExecuteConfigure(new AccessRequest
             {
@@ -278,12 +508,642 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
                 TargetPorts = port,
                 Intent = AccessIntent.Configure,
                 NeedsHands = true,
-                RequireMasterLockKey = true
+                RequireMasterLockKey = requireMasterKey
             }, () =>
             {
-                toggleLock();
+                apply();
                 Window_ProducerRestrictions.NotifyStateChanged(target);
             }, out _);
+        });
+    }
+
+    static List<FloatMenuOption> BuildBreastMenu(Pawn actor, Pawn target, Comp_NanoBodysuit nano, bool isSelf, bool showLockToggles, bool armbinder, bool canTouch)
+    {
+        var opts = new List<FloatMenuOption>(6);
+        if (showLockToggles && nano.IsHololocked)
+        {
+            string lkLabel = (nano.BreastsLocked ? "BodyFluid.NanoMenu.Unlock" : "BodyFluid.NanoMenu.Lock").Translate();
+            opts.Add(MakeActionOption(lkLabel, actor, target, UnifiedBodyPort.Breasts, isSelf, armbinder, canTouch, true,
+                () => nano.SetBreastsLocked(!nano.BreastsLocked)));
+        }
+
+        string openLabel = (nano.OpenBreasts ? "BodyFluid.NanoMenu.CloseOrifice" : "BodyFluid.NanoMenu.OpenOrifice").Translate();
+        opts.Add(MakeActionOption(openLabel, actor, target, UnifiedBodyPort.Breasts, isSelf, armbinder, canTouch, false,
+            () =>
+            {
+                if (!nano.SetOpening(breasts: !nano.OpenBreasts, byKeyholder: showLockToggles || !nano.BreastsLocked, actor: actor))
+                    Messages.Message("BodyFluid.NanoMenu.CloseBlockedByLockedExternal".Translate(), target, MessageTypeDefOf.RejectInput, false);
+            }));
+
+        if (nano.IsBodyLayerActive && !nano.OpenBreasts && nano.HasPumpCapability(NanoPumpFlags.Breast))
+        {
+            bool isOn = nano.BreastPumpMode != NanoPumpMode.Off;
+            string pToggle = (isOn ? "BodyFluid.NanoMenu.BuiltInPumpOff" : "BodyFluid.NanoMenu.BuiltInPumpOn").Translate();
+            opts.Add(MakeActionOption(pToggle, actor, target, UnifiedBodyPort.Breasts, isSelf, armbinder, canTouch, false,
+                () => nano.SetBreastPumpEnabled(!isOn, byKeyholder: showLockToggles || !nano.BreastsLocked)));
+
+            if (isOn)
+            {
+                PumpIntensityTier cur = Comp_NanoBodysuit.ToIntensityTier(nano.BreastPumpMode);
+                opts.Add(BuildTierSubmenu("BodyFluid.NanoMenu.BuiltInPumpTier".Translate(Comp_NanoBodysuit.PumpTierLabel(cur)),
+                    cur, actor, target, UnifiedBodyPort.Breasts, isSelf, armbinder, canTouch,
+                    tier => nano.SetBreastPumpMode(Comp_NanoBodysuit.ToNanoMode(tier), byKeyholder: showLockToggles || !nano.BreastsLocked)));
+            }
+        }
+
+        // 外置便携吸乳器（仅实际穿戴时显示）
+        var worn = target.apparel?.WornApparel;
+        if (worn != null)
+        {
+            for (int i = 0; i < worn.Count; i++)
+            {
+                Apparel ap = worn[i];
+                if (ap == null || NanoBodysuitUtility.IsNanoSuit(ap)) continue;
+                Comp_PortableBreastPump bp = ap.TryGetComp<Comp_PortableBreastPump>();
+                if (bp == null) continue;
+                AddExternalPumpFolder(opts, ap, bp.AutoPump, bp.Intensity, actor, target, UnifiedBodyPort.Breasts, isSelf, armbinder, canTouch,
+                    on => bp.SetAutoPump(on, byKeyholder: true),
+                    tier => bp.SetIntensityTier(tier, byKeyholder: true));
+            }
+        }
+
+        return opts;
+    }
+
+    static List<FloatMenuOption> BuildGenitalMenu(Pawn actor, Pawn target, Comp_NanoBodysuit nano, bool isSelf, bool showLockToggles, bool armbinder, bool canTouch)
+    {
+        var opts = new List<FloatMenuOption>(7);
+        if (showLockToggles && nano.IsHololocked)
+        {
+            string lkLabel = (nano.GenitalsLocked ? "BodyFluid.NanoMenu.Unlock" : "BodyFluid.NanoMenu.Lock").Translate();
+            opts.Add(MakeActionOption(lkLabel, actor, target, UnifiedBodyPort.Genitals, isSelf, armbinder, canTouch, true,
+                () => nano.SetGenitalsLocked(!nano.GenitalsLocked)));
+        }
+
+        string openLabel = (nano.OpenGenitals ? "BodyFluid.NanoMenu.CloseOrifice" : "BodyFluid.NanoMenu.OpenOrifice").Translate();
+        opts.Add(MakeActionOption(openLabel, actor, target, UnifiedBodyPort.Genitals, isSelf, armbinder, canTouch, false,
+            () =>
+            {
+                if (!nano.SetOpening(genitals: !nano.OpenGenitals, byKeyholder: showLockToggles || !nano.GenitalsLocked, actor: actor))
+                    Messages.Message("BodyFluid.NanoMenu.CloseBlockedByLockedExternal".Translate(), target, MessageTypeDefOf.RejectInput, false);
+            }));
+
+        if (nano.IsBodyLayerActive && !nano.OpenGenitals && (nano.HasPumpCapability(NanoPumpFlags.Cum) || nano.HasPumpCapability(NanoPumpFlags.Vagina)))
+        {
+            bool isOn = nano.GenitalPumpMode != NanoPumpMode.Off;
+            string pToggle = (isOn ? "BodyFluid.NanoMenu.BuiltInPumpOff" : "BodyFluid.NanoMenu.BuiltInPumpOn").Translate();
+            opts.Add(MakeActionOption(pToggle, actor, target, UnifiedBodyPort.Genitals, isSelf, armbinder, canTouch, false,
+                () => nano.SetGenitalPumpEnabled(!isOn, byKeyholder: showLockToggles || !nano.GenitalsLocked)));
+
+            if (isOn)
+            {
+                PumpIntensityTier cur = Comp_NanoBodysuit.ToIntensityTier(nano.GenitalPumpMode);
+                opts.Add(BuildTierSubmenu("BodyFluid.NanoMenu.BuiltInPumpTier".Translate(Comp_NanoBodysuit.PumpTierLabel(cur)),
+                    cur, actor, target, UnifiedBodyPort.Genitals, isSelf, armbinder, canTouch,
+                    tier => nano.SetGenitalPumpMode(Comp_NanoBodysuit.ToNanoMode(tier), byKeyholder: showLockToggles || !nano.GenitalsLocked)));
+            }
+        }
+
+        if (nano.IsBodyLayerActive && !nano.OpenGenitals && nano.HasPlugCapability(NanoPlugFlags.Vagina)
+            && BodyPortResolver.IsPortPhysicallyPresent(target, UnifiedBodyPort.Vagina))
+        {
+            string vpLabel = (nano.VaginalPlugWorn ? "BodyFluid.UiVaginalPlugRemove" : "BodyFluid.UiVaginalPlugWear").Translate();
+            opts.Add(MakeActionOption(vpLabel, actor, target, UnifiedBodyPort.Vagina, isSelf, armbinder, canTouch, false,
+                () => nano.SetVaginalPlugWorn(!nano.VaginalPlugWorn, byKeyholder: showLockToggles || !nano.GenitalsLocked)));
+        }
+
+        var worn = target.apparel?.WornApparel;
+        if (worn != null)
+        {
+            for (int i = 0; i < worn.Count; i++)
+            {
+                Apparel ap = worn[i];
+                if (ap == null || NanoBodysuitUtility.IsNanoSuit(ap)) continue;
+                Comp_PortableGenitalPumpBase gp = ap.TryGetComp<Comp_PortableGenitalPumpBase>();
+                if (gp == null) continue;
+                UnifiedBodyPort port = ap.TryGetComp<Comp_PortableCumPump>() != null ? UnifiedBodyPort.Penis : UnifiedBodyPort.Vagina;
+                AddExternalPumpFolder(opts, ap, gp.AutoPump, gp.Intensity, actor, target, port, isSelf, armbinder, canTouch,
+                    on => gp.SetAutoPump(on, byKeyholder: true),
+                    tier => gp.SetIntensityTier(tier, byKeyholder: true));
+            }
+        }
+
+        return opts;
+    }
+
+    static List<FloatMenuOption> BuildUrethraMenu(Pawn actor, Pawn target, Comp_NanoBodysuit nano, bool isSelf, bool showLockToggles, bool armbinder, bool canTouch)
+    {
+        var opts = new List<FloatMenuOption>(7);
+        if (showLockToggles && nano.IsHololocked)
+        {
+            string lkLabel = (nano.UrethraLocked ? "BodyFluid.NanoMenu.Unlock" : "BodyFluid.NanoMenu.Lock").Translate();
+            opts.Add(MakeActionOption(lkLabel, actor, target, UnifiedBodyPort.Urethra, isSelf, armbinder, canTouch, true,
+                () => nano.SetUrethraLocked(!nano.UrethraLocked)));
+        }
+
+        string openLabel = (nano.OpenUrethra ? "BodyFluid.NanoMenu.CloseOrifice" : "BodyFluid.NanoMenu.OpenOrifice").Translate();
+        opts.Add(MakeActionOption(openLabel, actor, target, UnifiedBodyPort.Urethra, isSelf, armbinder, canTouch, false,
+            () =>
+            {
+                if (!nano.SetOpening(urethra: !nano.OpenUrethra, byKeyholder: showLockToggles || !nano.UrethraLocked, actor: actor))
+                    Messages.Message("BodyFluid.NanoMenu.CloseBlockedByLockedExternal".Translate(), target, MessageTypeDefOf.RejectInput, false);
+            }));
+
+        if (nano.IsBodyLayerActive && !nano.OpenUrethra && nano.HasBuiltInCatheter)
+        {
+            string cLabel = (nano.CatheterValveOpen ? "BodyFluid.NanoMenu.BuiltInCatheterOff" : "BodyFluid.NanoMenu.BuiltInCatheterOn").Translate();
+            opts.Add(MakeActionOption(cLabel, actor, target, UnifiedBodyPort.Urethra, isSelf, armbinder, canTouch, false,
+                () => nano.SetCatheterValveOpen(!nano.CatheterValveOpen, byKeyholder: showLockToggles || !nano.UrethraLocked)));
+        }
+
+        Comp_Catheter extCath = CatheterUtility.GetWornCatheterComp(target);
+        if (extCath != null)
+        {
+            bool extLocked = Comp_LockableApparel.IsLockedApparel(extCath.Apparel);
+            bool hasExtKey = !extLocked || RjwBondageHelper.HasMatchingHolokey(actor, extCath.Apparel);
+            string ecLabel = (extCath.ValveOpen ? "BodyFluid.NanoMenu.ExternalCatheterOff" : "BodyFluid.NanoMenu.ExternalCatheterOn").Translate();
+            if (!hasExtKey)
+                opts.Add(new FloatMenuOption("BodyFluid.NanoMenu.LockedGroupTag".Translate(ecLabel), null));
+            else
+                opts.Add(MakeActionOption(ecLabel, actor, target, UnifiedBodyPort.Urethra, isSelf, armbinder, canTouch, false,
+                    () => extCath.SetValveOpen(!extCath.ValveOpen)));
+        }
+
+        AddSterileBagControls(opts, actor, target, nano, isSelf, armbinder, canTouch);
+        return opts;
+    }
+
+    static List<FloatMenuOption> BuildAnusMenu(Pawn actor, Pawn target, Comp_NanoBodysuit nano, bool isSelf, bool showLockToggles, bool armbinder, bool canTouch)
+    {
+        var opts = new List<FloatMenuOption>(4);
+        if (showLockToggles && nano.IsHololocked)
+        {
+            string lkLabel = (nano.AnusLocked ? "BodyFluid.NanoMenu.Unlock" : "BodyFluid.NanoMenu.Lock").Translate();
+            opts.Add(MakeActionOption(lkLabel, actor, target, UnifiedBodyPort.Anus, isSelf, armbinder, canTouch, true,
+                () => nano.SetAnusLocked(!nano.AnusLocked)));
+        }
+
+        string openLabel = (nano.OpenAnus ? "BodyFluid.NanoMenu.CloseOrifice" : "BodyFluid.NanoMenu.OpenOrifice").Translate();
+        opts.Add(MakeActionOption(openLabel, actor, target, UnifiedBodyPort.Anus, isSelf, armbinder, canTouch, false,
+            () =>
+            {
+                if (!nano.SetOpening(anus: !nano.OpenAnus, byKeyholder: showLockToggles || !nano.AnusLocked, actor: actor))
+                    Messages.Message("BodyFluid.NanoMenu.CloseBlockedByLockedExternal".Translate(), target, MessageTypeDefOf.RejectInput, false);
+            }));
+
+        if (nano.IsBodyLayerActive && !nano.OpenAnus && nano.HasPlugCapability(NanoPlugFlags.Anus) && NanoBodysuitUtility.PluggedDef != null)
+        {
+            string plugLabel = (nano.PlugWorn ? "BodyFluid.NanoPlugRemoveBtn" : "BodyFluid.NanoPlugWearBtn").Translate();
+            opts.Add(MakeActionOption(plugLabel, actor, target, UnifiedBodyPort.Anus, isSelf, armbinder, canTouch, false,
+                () => nano.SetPlugWorn(!nano.PlugWorn, byKeyholder: showLockToggles || !nano.AnusLocked)));
+        }
+
+        return opts;
+    }
+
+    static List<FloatMenuOption> BuildHeadMenu(Pawn actor, Pawn target, Comp_NanoBodysuit nano, bool isSelf, bool showLockToggles, bool armbinder, bool canTouch)
+    {
+        var opts = new List<FloatMenuOption>(5);
+        if (showLockToggles && nano.IsHololocked)
+        {
+            string lkLabel = (nano.HoodLocked ? "BodyFluid.NanoMenu.Unlock" : "BodyFluid.NanoMenu.Lock").Translate();
+            opts.Add(MakeActionOption(lkLabel, actor, target, UnifiedBodyPort.Head, isSelf, armbinder, canTouch, true,
+                () => nano.SetHoodLocked(!nano.HoodLocked)));
+        }
+
+        string mouthLabel = (nano.OpenMouth ? "BodyFluid.NanoMenu.MouthClose" : "BodyFluid.NanoMenu.MouthOpen").Translate();
+        opts.Add(MakeActionOption(mouthLabel, actor, target, UnifiedBodyPort.Head, isSelf, armbinder, canTouch, false,
+            () => nano.SetOpenMouth(!nano.OpenMouth, byKeyholder: showLockToggles || !nano.HoodLocked)));
+
+        if (nano.IsFullBodyMorph)
+        {
+            opts.Add(new FloatMenuOption("BodyFluid.NanoMenu.HoodForm".Translate(Comp_NanoBodysuit.HoodLabel(nano.HoodForm)) + " ▸", () =>
+            {
+                NanoHoodForm[] forms = { NanoHoodForm.None, NanoHoodForm.Hood, NanoHoodForm.Cat, NanoHoodForm.Glory };
+                var sub = new List<FloatMenuOption>(forms.Length);
+                for (int i = 0; i < forms.Length; i++)
+                {
+                    NanoHoodForm f = forms[i];
+                    string prefix = nano.HoodForm == f ? "● " : "○ ";
+                    sub.Add(MakeActionOption(prefix + Comp_NanoBodysuit.HoodLabel(f), actor, target, UnifiedBodyPort.Head, isSelf, armbinder, canTouch, false,
+                        () => nano.SetHoodForm(f, ai: false, byKeyholder: showLockToggles || !nano.HoodLocked)));
+                }
+                Find.WindowStack?.Add(new FloatMenu(sub));
+            }));
+        }
+
+        if (nano.HoodForm != NanoHoodForm.None && LatexApparelVisualCache.UsesRuntimeNanoStyle(nano.Suit?.def))
+        {
+            opts.Add(new FloatMenuOption("BodyFluid.NanoMenu.HoodStyle".Translate(Comp_NanoBodysuit.StyleLabel(nano.HoodStyle)) + " ▸", () =>
+            {
+                NanoVisualStyle[] styles = { NanoVisualStyle.Transparent, NanoVisualStyle.Invisible, NanoVisualStyle.Obsidian };
+                var sub = new List<FloatMenuOption>(styles.Length);
+                for (int i = 0; i < styles.Length; i++)
+                {
+                    NanoVisualStyle st = styles[i];
+                    string prefix = nano.HoodStyle == st ? "● " : "○ ";
+                    sub.Add(MakeActionOption(prefix + Comp_NanoBodysuit.StyleLabel(st), actor, target, UnifiedBodyPort.Head, isSelf, armbinder, canTouch, false,
+                        () => nano.SetHoodStyle(st, byKeyholder: showLockToggles || !nano.HoodLocked)));
+                }
+                Find.WindowStack?.Add(new FloatMenu(sub));
+            }));
+        }
+
+        return opts;
+    }
+
+    static FloatMenuOption MakeFormActionOption(
+        string label,
+        Pawn actor,
+        Pawn target,
+        Comp_NanoBodysuit nano,
+        bool isSelf,
+        bool armbinder,
+        bool canTouch,
+        bool isLockToggle,
+        Action apply)
+    {
+        bool canRemote = !isSelf && LatexAssimilationSystem.CanProducerRemoteControl(actor, target);
+        bool hasSuitKey = nano?.Suit != null && RjwBondageHelper.HasMatchingHolokey(actor, nano.Suit);
+        if (armbinder && !canRemote)
+            return new FloatMenuOption($"{label} ({"BodyFluid.FailArmbinderHands".Translate()})", null);
+        if (!isSelf && BodyPortResolver.IsBlockedBySiblingMutualLock(actor, target, isEmergency: false))
+            return new FloatMenuOption($"{label} ({"BodyFluid.SiblingBond.RejectUnlockOnlyYou".Translate()})", null);
+        if (!isSelf && !canRemote && !canTouch)
+            return new FloatMenuOption($"{label} ({"BodyFluid.NanoUnreachable".Translate()})", null);
+
+        string modeTag = isSelf ? "" : (canRemote
+            ? $" ({"BodyFluid.MapLockModeRemote".Translate()})"
+            : $" ({"BodyFluid.MapLockModeWalk".Translate()})");
+
+        return new FloatMenuOption(label + modeTag, () =>
+        {
+            bool allowed = isLockToggle
+                ? (hasSuitKey || canRemote)
+                : (!nano.FormLocked || hasSuitKey || canRemote);
+            if (!allowed)
+            {
+                Messages.Message("BodyFluid.NanoSuitBodyLocked".Translate(), target, MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            void DoApply()
+            {
+                apply();
+                Window_ProducerRestrictions.NotifyStateChanged(target);
+            }
+            if (isSelf || canRemote)
+                DoApply();
+            else if (JobDriver_KeyholderAdjustGear.QueueAction(actor, target, DoApply))
+                Messages.Message("BodyFluid.FluidAccessQueuedKeyholder".Translate(actor.LabelShort), target, MessageTypeDefOf.NeutralEvent, false);
+            else
+                Messages.Message("BodyFluid.NanoUnreachable".Translate(), target, MessageTypeDefOf.RejectInput, false);
+        });
+    }
+
+    static List<FloatMenuOption> BuildFormMenu(Pawn actor, Pawn target, Comp_NanoBodysuit nano, bool isSelf, bool showLockToggles, bool armbinder, bool canTouch)
+    {
+        var opts = new List<FloatMenuOption>(4);
+        if (showLockToggles && nano.IsHololocked)
+        {
+            string lkLabel = (nano.FormLocked ? "BodyFluid.NanoMenu.Unlock" : "BodyFluid.NanoMenu.Lock").Translate();
+            opts.Add(MakeFormActionOption(lkLabel, actor, target, nano, isSelf, armbinder, canTouch, isLockToggle: true,
+                () => nano.SetFormLocked(!nano.FormLocked)));
+        }
+
+        if (nano.IsFullBodyMorph)
+        {
+            opts.Add(new FloatMenuOption("BodyFluid.NanoMenu.BodyForm".Translate(Comp_NanoBodysuit.BodyLabel(nano.BodyForm)) + " ▸", () =>
+            {
+                NanoBodyForm[] forms = { NanoBodyForm.None, NanoBodyForm.Harness, NanoBodyForm.Suit, NanoBodyForm.Robe };
+                var sub = new List<FloatMenuOption>(forms.Length);
+                bool anyPartLocked = nano.AnyBodyPartLocked;
+                for (int i = 0; i < forms.Length; i++)
+                {
+                    NanoBodyForm f = forms[i];
+                    string prefix = nano.BodyForm == f ? "● " : "○ ";
+                    if (f == NanoBodyForm.None && anyPartLocked)
+                    {
+                        sub.Add(new FloatMenuOption($"{prefix}{Comp_NanoBodysuit.BodyLabel(f)} ({"BodyFluid.NanoMenu.RetractBlockedByPartLock".Translate()})", null));
+                        continue;
+                    }
+                    sub.Add(MakeFormActionOption(prefix + Comp_NanoBodysuit.BodyLabel(f), actor, target, nano, isSelf, armbinder, canTouch, isLockToggle: false,
+                        () => nano.SetBodyForm(f, ai: false, byKeyholder: showLockToggles || !nano.FormLocked)));
+                }
+                Find.WindowStack?.Add(new FloatMenu(sub));
+            }));
+        }
+
+        if (LatexApparelVisualCache.UsesRuntimeNanoStyle(nano.Suit?.def))
+        {
+            opts.Add(new FloatMenuOption("BodyFluid.NanoMenu.BodyStyle".Translate(Comp_NanoBodysuit.StyleLabel(nano.BodyStyle)) + " ▸", () =>
+            {
+                NanoVisualStyle[] styles = { NanoVisualStyle.Transparent, NanoVisualStyle.Invisible, NanoVisualStyle.Obsidian };
+                var sub = new List<FloatMenuOption>(styles.Length);
+                for (int i = 0; i < styles.Length; i++)
+                {
+                    NanoVisualStyle st = styles[i];
+                    string prefix = nano.BodyStyle == st ? "● " : "○ ";
+                    sub.Add(MakeFormActionOption(prefix + Comp_NanoBodysuit.StyleLabel(st), actor, target, nano, isSelf, armbinder, canTouch, isLockToggle: false,
+                        () => nano.SetBodyStyle(st, byKeyholder: showLockToggles || !nano.FormLocked)));
+                }
+                Find.WindowStack?.Add(new FloatMenu(sub));
+            }));
+        }
+
+        return opts;
+    }
+
+    static void AddExternalPumpFolder(
+        List<FloatMenuOption> opts,
+        Apparel pumpApparel,
+        bool isOn,
+        PumpIntensityTier curTier,
+        Pawn actor,
+        Pawn target,
+        UnifiedBodyPort port,
+        bool isSelf,
+        bool armbinder,
+        bool canTouch,
+        Action<bool> setOn,
+        Action<PumpIntensityTier> setTier)
+    {
+        bool locked = Comp_LockableApparel.IsLockedApparel(pumpApparel);
+        bool hasKey = !locked || RjwBondageHelper.HasMatchingHolokey(actor, pumpApparel)
+            || BodyPortResolver.IsRemoteControlAllowed(actor, target, port);
+        string title = "BodyFluid.NanoMenu.ExternalPump".Translate(pumpApparel.LabelShortCap);
+        if (!hasKey)
+        {
+            opts.Add(new FloatMenuOption("BodyFluid.NanoMenu.LockedGroupTag".Translate(title), null));
+            return;
+        }
+        opts.Add(new FloatMenuOption(title + " ▸", () =>
+        {
+            var sub = new List<FloatMenuOption>(2)
+            {
+                MakeActionOption((isOn ? "BodyFluid.NanoMenu.PumpOff" : "BodyFluid.NanoMenu.PumpOn").Translate(),
+                    actor, target, port, isSelf, armbinder, canTouch, false, () => setOn(!isOn))
+            };
+            if (isOn)
+            {
+                sub.Add(BuildTierSubmenu("BodyFluid.NanoMenu.PumpTier".Translate(Comp_NanoBodysuit.PumpTierLabel(curTier)),
+                    curTier, actor, target, port, isSelf, armbinder, canTouch, setTier));
+            }
+            Find.WindowStack?.Add(new FloatMenu(sub));
         }));
+    }
+
+    static FloatMenuOption BuildTierSubmenu(
+        string title,
+        PumpIntensityTier current,
+        Pawn actor,
+        Pawn target,
+        UnifiedBodyPort port,
+        bool isSelf,
+        bool armbinder,
+        bool canTouch,
+        Action<PumpIntensityTier> setter)
+    {
+        return new FloatMenuOption(title + " ▸", () =>
+        {
+            PumpIntensityTier[] tiers = { PumpIntensityTier.Gentle, PumpIntensityTier.Basic, PumpIntensityTier.Strong };
+            var sub = new List<FloatMenuOption>(3);
+            for (int i = 0; i < tiers.Length; i++)
+            {
+                PumpIntensityTier t = tiers[i];
+                string prefix = current == t ? "● " : "○ ";
+                sub.Add(MakeActionOption(prefix + Comp_NanoBodysuit.PumpTierLabel(t),
+                    actor, target, port, isSelf, armbinder, canTouch, false, () => setter(t)));
+            }
+            Find.WindowStack?.Add(new FloatMenu(sub));
+        });
+    }
+
+    static void AddSterileBagControls(
+        List<FloatMenuOption> opts,
+        Pawn actor,
+        Pawn target,
+        Comp_NanoBodysuit nano,
+        bool isSelf,
+        bool armbinder,
+        bool canTouch)
+    {
+        bool hasCath = CatheterUtility.TryGetActiveCatheter(target, out _, out _, out Thing attachedBag, out BagHangPosition hangPos);
+        if (attachedBag == null && nano?.AttachedSterileBag != null)
+            attachedBag = nano.AttachedSterileBag;
+
+        if (attachedBag != null && !attachedBag.Destroyed)
+        {
+            Comp_SterileBag bc = attachedBag.TryGetComp<Comp_SterileBag>();
+            int capMl = bc != null ? Mathf.RoundToInt(bc.TotalCapacityMl) : Mathf.RoundToInt(Comp_SterileBag.CapacityMl);
+            int curMl = bc != null ? Mathf.RoundToInt(bc.Amount * bc.TotalCapacityMl) : 0;
+            opts.Add(MakeActionOption("BodyFluid.NanoMenu.BagDetach".Translate(curMl, capMl),
+                actor, target, UnifiedBodyPort.Urethra, isSelf, armbinder, canTouch, false, () =>
+                {
+                    Thing detached = CatheterUtility.TryDetachBag(target, byKeyholder: true);
+                    if (detached == null && nano?.AttachedSterileBag != null)
+                        detached = nano.DetachSterileBag();
+                    if (detached != null)
+                        CatheterUtility.MoveBagToWearerInventory(target, detached, dropNearIfFull: true);
+                }));
+
+            string highMark = hangPos == BagHangPosition.HighInfuse ? "● " : "○ ";
+            string lowMark = hangPos == BagHangPosition.LowDrain ? "● " : "○ ";
+            opts.Add(MakeActionOption(highMark + "BodyFluid.NanoMenu.BagHangHigh".Translate(),
+                actor, target, UnifiedBodyPort.Urethra, isSelf, armbinder, canTouch, false, () =>
+                {
+                    CatheterUtility.TrySetHang(target, BagHangPosition.HighInfuse, byKeyholder: true);
+                }));
+            opts.Add(MakeActionOption(lowMark + "BodyFluid.NanoMenu.BagHangLow".Translate(),
+                actor, target, UnifiedBodyPort.Urethra, isSelf, armbinder, canTouch, false, () =>
+                {
+                    CatheterUtility.TrySetHang(target, BagHangPosition.LowDrain, byKeyholder: true);
+                }));
+            return;
+        }
+
+        bool canAttach = hasCath
+            || (nano != null && nano.HasBuiltInCatheter && nano.IsBodyLayerActive)
+            || Comp_PortableBreastPump.GetWornBreastPump(target) != null
+            || Comp_PortableGenitalPumpBase.GetWornGenitalPump(target, lockedOnly: false) != null
+            || GameComponent_AnalSterileBag.HasInterface(target);
+        if (!canAttach) return;
+
+        string attachLabel = "BodyFluid.NanoMenu.BagAttach".Translate();
+        bool canRemote = !isSelf && BodyPortResolver.IsRemoteControlAllowed(actor, target, UnifiedBodyPort.Urethra);
+        if (armbinder && !canRemote)
+        {
+            opts.Add(new FloatMenuOption($"{attachLabel} ({"BodyFluid.FailArmbinderHands".Translate()})", null));
+            return;
+        }
+        opts.Add(new FloatMenuOption(attachLabel, () =>
+        {
+            Thing bag = FindAvailableSterileBag(actor, target, out bool fromMapGround);
+            if (bag == null)
+            {
+                Messages.Message("BodyFluid.SterileBagNoneAvailable".Translate(), target, MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+
+            void AttachNow(Thing b)
+            {
+                if (b == null || b.Destroyed || target.Dead || target.Destroyed) return;
+                if (b.Spawned) b.DeSpawn();
+                if (!CatheterUtility.TryAttachBag(target, b, byKeyholder: true, out string fail))
+                {
+                    if (target.Map != null && b.holdingOwner == null)
+                        GenPlace.TryPlaceThing(b, target.Position, target.Map, ThingPlaceMode.Near);
+                    if (!fail.NullOrEmpty())
+                        Messages.Message(fail, target, MessageTypeDefOf.RejectInput, false);
+                }
+                else
+                {
+                    CatheterLinkUtility.NotifyManualBagAttach(target);
+                }
+                Window_ProducerRestrictions.NotifyStateChanged(target);
+            }
+
+            if (!fromMapGround)
+            {
+                AccessExecutor.TryExecuteConfigure(new AccessRequest
+                {
+                    Actor = actor,
+                    Target = target,
+                    TargetPorts = UnifiedBodyPort.Urethra,
+                    Intent = AccessIntent.Configure,
+                    NeedsHands = true
+                }, () => AttachNow(bag), out _);
+                return;
+            }
+
+            // 地面无菌袋：先走到袋子旁拾取，再挂接到目标身上（禁止隔空瞬移）
+            if (!JobDriver_KeyholderAdjustGear.QueueThingAction(actor, bag, () =>
+            {
+                if (bag.Destroyed || !bag.Spawned || target.Dead || target.Destroyed) return;
+                bag.DeSpawn();
+                if (actor.inventory?.innerContainer == null || !actor.inventory.innerContainer.TryAdd(bag))
+                {
+                    if (actor.Map != null)
+                        GenPlace.TryPlaceThing(bag, actor.Position, actor.Map, ThingPlaceMode.Near);
+                    return;
+                }
+                if (isSelf)
+                {
+                    AttachNow(bag);
+                    return;
+                }
+                AccessExecutor.TryExecuteConfigure(new AccessRequest
+                {
+                    Actor = actor,
+                    Target = target,
+                    TargetPorts = UnifiedBodyPort.Urethra,
+                    Intent = AccessIntent.Configure,
+                    NeedsHands = true
+                }, () => AttachNow(bag), out _);
+            }))
+            {
+                Messages.Message("BodyFluid.NanoUnreachable".Translate(), bag, MessageTypeDefOf.RejectInput, false);
+            }
+        }));
+    }
+
+    static Thing FindAvailableSterileBag(Pawn actor, Pawn target, out bool fromMapGround)
+    {
+        fromMapGround = false;
+        ThingDef bagDef = BodyFluidDefOf.BodyFluid_SterileBag;
+        if (bagDef == null) return null;
+
+        static Thing ScanInv(Pawn p, ThingDef def, bool preferEmpty)
+        {
+            var inv = p?.inventory?.innerContainer;
+            if (inv == null) return null;
+            Thing fallback = null;
+            for (int i = 0; i < inv.Count; i++)
+            {
+                Thing t = inv[i];
+                if (t?.def != def) continue;
+                if (t.TryGetComp<Comp_SterileBag>() is { IsEmpty: true }) return t;
+                fallback ??= t;
+            }
+            return preferEmpty ? null : fallback;
+        }
+
+        Thing found = ScanInv(actor, bagDef, true) ?? ScanInv(target, bagDef, true)
+            ?? ScanInv(actor, bagDef, false) ?? ScanInv(target, bagDef, false);
+        if (found != null) return found;
+
+        Map map = target?.Map ?? actor?.Map;
+        if (map?.listerThings == null) return null;
+        var mapBags = map.listerThings.ThingsOfDef(bagDef);
+        for (int i = 0; i < mapBags.Count; i++)
+        {
+            Thing t = mapBags[i];
+            if (t == null || !t.Spawned || t.Destroyed || t.IsForbidden(actor)) continue;
+            if (t.TryGetComp<Comp_SterileBag>() is { IsEmpty: true }
+                && actor.CanReserveAndReach(t, PathEndMode.ClosestTouch, Danger.Some))
+            {
+                fromMapGround = true;
+                return t;
+            }
+        }
+        return null;
+    }
+
+    static List<FloatMenuOption> BuildStandaloneExternalControlOptions(
+        Pawn actor,
+        Pawn target,
+        bool isSelf,
+        bool armbinder,
+        bool canTouch,
+        NanoOpeningFlags coveredOpenings)
+    {
+        var opts = new List<FloatMenuOption>(6);
+        var worn = target.apparel?.WornApparel;
+        if (worn == null) return opts;
+
+        bool addedBagControls = false;
+        for (int i = 0; i < worn.Count; i++)
+        {
+            Apparel ap = worn[i];
+            if (ap == null || NanoBodysuitUtility.IsNanoSuit(ap)) continue;
+            bool locked = Comp_LockableApparel.IsLockedApparel(ap);
+            if (!isSelf && !locked) continue;
+            if (locked && !RjwBondageHelper.HasMatchingHolokey(actor, ap)) continue;
+
+            Comp_PortableBreastPump bp = ap.TryGetComp<Comp_PortableBreastPump>();
+            if (bp != null)
+            {
+                if ((coveredOpenings & NanoOpeningFlags.Breasts) != 0) continue;
+                AddExternalPumpFolder(opts, ap, bp.AutoPump, bp.Intensity, actor, target, UnifiedBodyPort.Breasts, isSelf, armbinder, canTouch,
+                    on => bp.SetAutoPump(on, byKeyholder: true),
+                    tier => bp.SetIntensityTier(tier, byKeyholder: true));
+                continue;
+            }
+
+            Comp_PortableGenitalPumpBase gp = ap.TryGetComp<Comp_PortableGenitalPumpBase>();
+            if (gp != null)
+            {
+                if ((coveredOpenings & NanoOpeningFlags.Genitals) != 0) continue;
+                UnifiedBodyPort port = ap.TryGetComp<Comp_PortableCumPump>() != null ? UnifiedBodyPort.Penis : UnifiedBodyPort.Vagina;
+                AddExternalPumpFolder(opts, ap, gp.AutoPump, gp.Intensity, actor, target, port, isSelf, armbinder, canTouch,
+                    on => gp.SetAutoPump(on, byKeyholder: true),
+                    tier => gp.SetIntensityTier(tier, byKeyholder: true));
+                continue;
+            }
+
+            Comp_Catheter cath = ap.TryGetComp<Comp_Catheter>();
+            if (cath != null)
+            {
+                if ((coveredOpenings & NanoOpeningFlags.Urethra) != 0) continue;
+                string ecLabel = (cath.ValveOpen ? "BodyFluid.NanoMenu.ExternalCatheterOff" : "BodyFluid.NanoMenu.ExternalCatheterOn").Translate();
+                opts.Add(MakeActionOption(ecLabel, actor, target, UnifiedBodyPort.Urethra, isSelf, armbinder, canTouch, false,
+                    () => cath.SetValveOpen(!cath.ValveOpen)));
+                if (!addedBagControls)
+                {
+                    AddSterileBagControls(opts, actor, target, null, isSelf, armbinder, canTouch);
+                    addedBagControls = true;
+                }
+            }
+        }
+        return opts;
     }
 }

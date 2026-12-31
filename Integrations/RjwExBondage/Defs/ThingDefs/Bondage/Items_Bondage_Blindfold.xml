@@ -16,6 +16,7 @@
 		<costStuffCount>10</costStuffCount>
 		<costList>
 			<Steel>4</Steel>
+			<Hololock>1</Hololock>
 		</costList>
 		<recipeMaker>
 			<researchPrerequisite>BodyFluid_Research_BasicBondage</researchPrerequisite>

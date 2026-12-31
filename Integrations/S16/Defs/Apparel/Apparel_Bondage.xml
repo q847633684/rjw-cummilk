@@ -70,7 +70,7 @@
 	<rjw.bondage_gear_def ParentName="BodyFluid_BondageGearBase">
     <defName>S16_NippleWristCuffs</defName>
     <label>nipple wrist cuffs</label>
-    <description>Metallic wrist cuffs linked by chains to nipple clamps. Can be fitted with a hololock.</description>
+    <description>Metallic wrist cuffs linked by chains to nipple clamps. Built-in hololock core (auto-locks when forced onto another pawn).</description>
 	<thingClass>rjw.Restraints</thingClass>
     <graphicData>
       <texPath>Things/Apparel/Bondage/S16_NippleWristCuffs/S16_NippleWristCuffs</texPath>
@@ -82,6 +82,9 @@
     <stuffCategories>
       <li>Metallic</li>
     </stuffCategories>
+    <costList>
+      <Hololock>1</Hololock>
+    </costList>
     <statBases>                                                   
       <WorkToMake>20000</WorkToMake>
       <Mass>4</Mass>

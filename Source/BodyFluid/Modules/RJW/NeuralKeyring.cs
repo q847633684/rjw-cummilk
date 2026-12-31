@@ -141,42 +141,6 @@ public class HediffComp_NeuralKeyring : HediffComp
         }
     }
 
-    public override IEnumerable<Gizmo> CompGetGizmos()
-    {
-        foreach (Gizmo g in base.CompGetGizmos())
-            yield return g;
-
-        if (!RjwBondageHelper.Active) yield break;
-        Pawn pawn = Pawn;
-        if (pawn == null || !pawn.IsColonistPlayerControlled || pawn.Dead) yield break;
-
-        yield return new Command_Action
-        {
-            defaultLabel = "BodyFluid.NeuralKeyring.GizmoLabel".Translate(keys.Count),
-            defaultDesc = "BodyFluid.NeuralKeyring.GizmoDesc".Translate(),
-            icon = NeuralKeyringUtility.GizmoIcon,
-            action = OpenInspectMenu
-        };
-
-        foreach (Gizmo remote in LatexAssimilationSystem.BuildProducerKeyringRemoteGizmos(pawn))
-            yield return remote;
-    }
-
-    void OpenInspectMenu()
-    {
-        var options = new List<FloatMenuOption>();
-        if (keys.Count == 0)
-        {
-            options.Add(new FloatMenuOption("BodyFluid.NeuralKeyring.Empty".Translate(), null));
-        }
-        else
-        {
-            for (int i = 0; i < keys.Count; i++)
-                options.Add(new FloatMenuOption(FormatEntry(keys[i]), null));
-        }
-        Find.WindowStack.Add(new FloatMenu(options));
-    }
-
     static string FormatEntry(NeuralKeyEntry entry)
     {
         if (entry == null) return "?";
@@ -191,7 +155,6 @@ public class HediffComp_NeuralKeyring : HediffComp
 [StaticConstructorOnStartup]
 public static class NeuralKeyringUtility
 {
-    static Texture2D _gizmoIcon;
     static HediffDef _keyringDef;
     static bool _keyringDefResolved;
     static HediffDef _rejectionDef;
@@ -218,10 +181,6 @@ public static class NeuralKeyringUtility
         }
         return _rejectionDef;
     }
-
-    public static Texture2D GizmoIcon =>
-        _gizmoIcon ??= ContentFinder<Texture2D>.Get("Things/Pawn/Humanlike/Apparel/Bondage/holokey", reportFailure: false)
-            ?? BaseContent.BadTex;
 
     public static HediffWithComps GetKeyringHediff(Pawn pawn)
     {
@@ -561,6 +520,78 @@ public class Recipe_ForceRemoveLockedApparel : Recipe_Surgery
         }
 
         Messages.Message("BodyFluid.Lock.ForceRemoved".Translate(pawn.LabelShort, label),
+            pawn, MessageTypeDefOf.NeutralEvent, false);
+    }
+}
+
+/// <summary>原版手术账单：双人神经解绑（由同图存活且未倒地的脑内持钥者配合解除绑定并脱下锁定衣物，保留锁芯）。</summary>
+public class Recipe_CoopNeuralUnbind : Recipe_Surgery
+{
+    static bool TryFindTargetAndKeyholder(Pawn patient, out Apparel targetApparel, out Comp_LockableApparel lockComp, out Pawn keyHolder)
+    {
+        targetApparel = null;
+        lockComp = null;
+        keyHolder = null;
+        if (!RjwBondageHelper.Active || patient == null || patient.Dead || patient.MapHeld == null) return false;
+        var worn = patient.apparel?.WornApparel;
+        if (worn == null) return false;
+
+        for (int i = 0; i < worn.Count; i++)
+        {
+            Apparel ap = worn[i];
+            Comp_LockableApparel lc = ap?.TryGetComp<Comp_LockableApparel>();
+            if (lc == null || !lc.IsLocked) continue;
+
+            Pawn holder = NeuralKeyringUtility.FindLiveKeyHolderOnMap(patient.MapHeld, lc.LockKey);
+            if (holder == null || holder.Dead || holder.Destroyed || holder.Downed) continue;
+
+            targetApparel = ap;
+            lockComp = lc;
+            keyHolder = holder;
+            return true;
+        }
+        return false;
+    }
+
+    public override bool AvailableOnNow(Thing thing, BodyPartRecord part = null)
+        => thing is Pawn patient && TryFindTargetAndKeyholder(patient, out _, out _, out _);
+
+    public override void ApplyOnPawn(Pawn pawn, BodyPartRecord part, Pawn billDoer, List<Thing> ingredients, Bill bill)
+    {
+        if (!TryFindTargetAndKeyholder(pawn, out Apparel ap, out Comp_LockableApparel lockComp, out Pawn keyHolder))
+            return;
+
+        string gearLabel = ap.LabelCap;
+        if (!lockComp.UnlockAndRemove(keyHolder, usedPhysicalKey: null, dropApparel: true, allowNeuralKey: true))
+            return;
+
+        HediffDef shockDef = BodyFluidDefOf.BodyFluid_NeuralUnbindShock
+            ?? DefDatabase<HediffDef>.GetNamedSilentFail("BodyFluid_NeuralUnbindShock");
+        if (shockDef != null && !keyHolder.Dead && keyHolder.health?.hediffSet != null)
+        {
+            BodyPartRecord brain = keyHolder.health.hediffSet.GetBrain();
+            Hediff shock = HediffMaker.MakeHediff(shockDef, keyHolder, brain);
+            shock.Severity = 1f;
+            keyHolder.health.AddHediff(shock, brain);
+        }
+
+        HediffDef traumaDef = BodyFluidDefOf.BodyFluid_LatexStripTrauma
+            ?? DefDatabase<HediffDef>.GetNamedSilentFail("BodyFluid_LatexStripTrauma");
+        if (traumaDef != null && !pawn.Dead && pawn.health?.hediffSet != null)
+        {
+            Hediff trauma = HediffMaker.MakeHediff(traumaDef, pawn);
+            trauma.Severity = 1f;
+            pawn.health.AddHediff(trauma);
+        }
+
+        if (!pawn.Dead)
+        {
+            int med = billDoer?.skills?.GetSkill(SkillDefOf.Medicine)?.Level ?? 0;
+            float burnDmg = Mathf.Clamp(6f - med * 0.25f, 1f, 6f);
+            pawn.TakeDamage(new DamageInfo(DamageDefOf.Burn, burnDmg, 0f, -1f, billDoer, pawn.RaceProps?.body?.corePart));
+        }
+
+        Messages.Message("BodyFluid.CoopUnbind.Completed".Translate(pawn.LabelShort, gearLabel, keyHolder.LabelShort),
             pawn, MessageTypeDefOf.NeutralEvent, false);
     }
 }

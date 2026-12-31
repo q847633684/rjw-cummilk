@@ -1,13 +1,8 @@
 using System.Collections.Generic;
+using BodyFluid.Gear;
 using BodyFluid.RJW;
 using RimWorld;
-using UnityEngine;
 using Verse;
-using BodyFluid.Data;
-using BodyFluid.Lactation;
-using BodyFluid.Fluids;
-using BodyFluid.Bond;
-using BodyFluid.Gear;
 
 namespace BodyFluid.Latex;
 
@@ -37,33 +32,4 @@ public static partial class LatexAssimilationSystem
         }
         return false;
     }
-
-    public static IEnumerable<Gizmo> BuildProducerKeyringRemoteGizmos(Pawn producer)
-    {
-        if (producer == null || producer.Dead || !producer.Spawned || producer.Map?.mapPawns == null)
-            yield break;
-        if (!producer.IsColonistPlayerControlled)
-            yield break;
-
-        // Remote emergency deploy for 100%-assimilated pawns housed inside Display Pods.
-        foreach (Building_LatexDisplayPod pod in Building_LatexDisplayPod.AllPodsOnMap(producer.Map))
-        {
-            Pawn occ = pod.Occupant;
-            if (occ == null || occ == producer || occ.Dead) continue;
-            if (!IsPawnFullyAssimilated(occ)) continue;
-            if (GetPawnAssimilationProducer(occ) != producer) continue;
-
-            Building_LatexDisplayPod capturedPod = pod;
-            yield return new Command_Action
-            {
-                defaultLabel = "BodyFluid.LatexDisplayPod.RemoteDeployLabel".Translate(occ.LabelShort),
-                defaultDesc = "BodyFluid.LatexDisplayPod.RemoteDeployDesc".Translate(occ.LabelShort),
-                icon = RemoteDeployIcon,
-                action = () => capturedPod.EjectContents(),
-            };
-        }
-    }
-
-    static Texture2D _cachedRemoteDeployIcon;
-    static Texture2D RemoteDeployIcon => _cachedRemoteDeployIcon ??= ContentFinder<Texture2D>.Get("UI/Commands/PodEject", false) ?? BaseContent.BadTex;
 }

@@ -9,4 +9,7 @@
 	<BodyFluid_ForceRemoveLockedApparel.label>force-remove hololocked apparel</BodyFluid_ForceRemoveLockedApparel.label>
 	<BodyFluid_ForceRemoveLockedApparel.description>Cut away one hololocked garment without its key. Destroys the hololock with no refund and carries a risk of minor burns.</BodyFluid_ForceRemoveLockedApparel.description>
 	<BodyFluid_ForceRemoveLockedApparel.jobString>Force-removing hololocked apparel.</BodyFluid_ForceRemoveLockedApparel.jobString>
+	<BodyFluid_CoopNeuralUnbind.label>co-op neural unbind locked apparel</BodyFluid_CoopNeuralUnbind.label>
+	<BodyFluid_CoopNeuralUnbind.description>Surgically release one brain-key-locked garment with the matching neural keyholder on the same map. Removes the neural key entry, strips the garment (retaining its lock core), and causes temporary shock and strip trauma.</BodyFluid_CoopNeuralUnbind.description>
+	<BodyFluid_CoopNeuralUnbind.jobString>Performing co-op neural unbinding.</BodyFluid_CoopNeuralUnbind.jobString>
 </LanguageData>
