@@ -31,7 +31,7 @@ public static class SiblingExclusivityHelper
         if (gc == null || !gc.TryGet(subject, partner, out GameComponent_SiblingBond.PairRecord rec))
             return false;
         bool contracted = SiblingBondState.GetStage(subject, partner) >= SiblingBondStage.Contracted;
-        if (!contracted && !rec.twinMutualLock) return false;
+        if (!contracted) return false;
         if (SiblingBondUtility.MutualHolokeys(subject, partner) && context is BlockContext.Medical or BlockContext.Strip)
             return false;
         if (IsEmergencyBypass(subject, context))

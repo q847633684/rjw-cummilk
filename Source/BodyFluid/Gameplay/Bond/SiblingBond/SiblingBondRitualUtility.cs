@@ -76,24 +76,6 @@ public static class SiblingBondRitualUtility
         return true;
     }
 
-    public static bool TrySetMutualLock(Pawn pawn, bool on)
-    {
-        if (!SiblingBondUtility.TryGetAdultSiblingPartner(pawn, out Pawn partner)) return false;
-        if (SiblingBondState.GetStage(pawn, partner) < SiblingBondStage.Bonded) return false;
-        var gc = GameComponent_SiblingBond.Ensure();
-        if (gc == null) return false;
-        GameComponent_SiblingBond.PairRecord rec = gc.GetOrCreate(pawn, partner);
-        if (on && !rec.twinContract && !SiblingBondUtility.MutualHolokeys(pawn, partner))
-            return false;
-        rec.twinMutualLock = on;
-        if (on)
-        {
-            gc.RecordArchive(ArchiveCodes.MutualLock, pawn, partner);
-            SiblingBondState.NudgeEmotion(pawn, partner, 6f, 8f, -3f);
-            SiblingBondState.NudgeEmotion(partner, pawn, 6f, 8f, -3f);
-        }
-        return true;
-    }
 
     public static bool TrySetDeepEmpathy(Pawn pawn, bool on)
     {

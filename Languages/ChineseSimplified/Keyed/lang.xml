@@ -510,8 +510,6 @@
     <BodyFluid.SiblingBond.FailOpinion>双方好感不足。</BodyFluid.SiblingBond.FailOpinion>
     <BodyFluid.SiblingBond.FailPrivateRoom>需在双人私密卧室。</BodyFluid.SiblingBond.FailPrivateRoom>
     <BodyFluid.SiblingBond.FailAlreadyContract>已缔结契约。</BodyFluid.SiblingBond.FailAlreadyContract>
-    <BodyFluid.SiblingBond.Gizmo.MutualLock>双生互锁</BodyFluid.SiblingBond.Gizmo.MutualLock>
-    <BodyFluid.SiblingBond.Gizmo.MutualLockDesc>对外排他与部位钥限制（危急可豁免）。</BodyFluid.SiblingBond.Gizmo.MutualLockDesc>
     <BodyFluid.SiblingBond.ArchiveMerge>（×{0}）</BodyFluid.SiblingBond.ArchiveMerge>
     <BodyFluid.SiblingBond.Archive.Intimacy>亲密 · 第 {0} 天</BodyFluid.SiblingBond.Archive.Intimacy>
     <BodyFluid.SiblingBond.Archive.Reunion>重逢 · 第 {0} 天</BodyFluid.SiblingBond.Archive.Reunion>
@@ -521,7 +519,6 @@
     <BodyFluid.SiblingBond.Archive.KeySeason>互钥一季 · 第 {0} 天</BodyFluid.SiblingBond.Archive.KeySeason>
     <BodyFluid.SiblingBond.Archive.Romance>确立伴侣 · 第 {0} 天</BodyFluid.SiblingBond.Archive.Romance>
     <BodyFluid.SiblingBond.Archive.Contract>双生契约 · 第 {0} 天</BodyFluid.SiblingBond.Archive.Contract>
-    <BodyFluid.SiblingBond.Archive.MutualLock>互锁开启 · 第 {0} 天</BodyFluid.SiblingBond.Archive.MutualLock>
     <BodyFluid.SiblingBond.Archive.Generic>羁绊事件 · 第 {0} 天</BodyFluid.SiblingBond.Archive.Generic>
     <BodyFluid.SiblingBond.CatheterPausedDuty>对连因任务暂停——已安全收管 {0} 的管路；空闲后可再接回。</BodyFluid.SiblingBond.CatheterPausedDuty>
     <BodyFluid.SiblingBond.CatheterPausedGentle>对连轻轻断开——{0} 的软管已收好，待你们再相聚。</BodyFluid.SiblingBond.CatheterPausedGentle>

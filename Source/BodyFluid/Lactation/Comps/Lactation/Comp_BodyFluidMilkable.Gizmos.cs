@@ -40,13 +40,6 @@ public partial class Comp_BodyFluidMilkable
             };
         }
 
-        if (SiblingBondUtility.FeatureEnabled
-            && pawn.IsColonistPlayerControlled
-            && SiblingBondUtility.TryGetAdultSiblingPartner(pawn, out _))
-        {
-            foreach (Gizmo sg in SiblingBondGizmos.GetGizmos(pawn))
-                yield return sg;
-        }
     }
 
     public override List<PawnRenderNode> CompRenderNodes()

@@ -231,7 +231,7 @@ public static class BodyPortResolver
         var gc = GameComponent_SiblingBond.Instance;
         if (gc == null || !gc.TryGet(target, partner, out GameComponent_SiblingBond.PairRecord rec))
             return false;
-        if (!rec.twinMutualLock && SiblingBondState.GetStage(target, partner) < SiblingBondStage.Contracted)
+        if (SiblingBondState.GetStage(target, partner) < SiblingBondStage.Contracted)
             return false;
         if (actor == partner) return false;
         if (IsSiblingPartnerUnavailableForMutualLock(target, partner))
@@ -600,7 +600,7 @@ public static class BodyPortResolver
         {
             var gc = GameComponent_SiblingBond.Instance;
             if (gc != null && gc.TryGet(target, partner, out GameComponent_SiblingBond.PairRecord rec)
-                && (rec.twinMutualLock || SiblingBondState.GetStage(target, partner) >= SiblingBondStage.Contracted))
+                && SiblingBondState.GetStage(target, partner) >= SiblingBondStage.Contracted)
             {
                 return partner.LabelShort;
             }

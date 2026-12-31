@@ -34,7 +34,7 @@ public static class SiblingBondDebug
         if (rec != null)
         {
             var em = SiblingBondState.GetEmotion(p, partner);
-            sb.AppendLine($"Contract: {rec.twinContract}  MutualLock: {rec.twinMutualLock}  Empathy: {rec.deepEmpathy}");
+            sb.AppendLine($"Contract: {rec.twinContract}  Empathy: {rec.deepEmpathy}");
             sb.AppendLine($"Trust/Attach/Resent → {em.trust:0.#}/{em.attachment:0.#}/{em.resentment:0.#}");
         }
         sb.AppendLine($"Private bedroom: {SiblingBondEnvironmentHelper.IsPrivateSiblingBedroom(p, partner)}");

@@ -59,7 +59,7 @@ public static class SiblingBondState
     {
         var gc = GameComponent_SiblingBond.Instance;
         if (gc == null || !gc.TryGet(a, b, out GameComponent_SiblingBond.PairRecord rec)) return false;
-        return rec.twinContract || rec.twinMutualLock;
+        return rec.twinContract;
     }
 
     public static bool DeepEmpathyEnabled(Pawn a, Pawn b)

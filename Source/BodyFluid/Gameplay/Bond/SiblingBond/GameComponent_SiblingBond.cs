@@ -21,7 +21,6 @@ public class GameComponent_SiblingBond : GameComponent
         public int mutualKeySinceDay = -1;
         public int bondStrength;
         public bool twinContract;
-        public bool twinMutualLock;
         public bool deepEmpathy;
         public int lastTogetherRoomTick = -1;
         public int mergedRoutineCount;
@@ -43,7 +42,6 @@ public class GameComponent_SiblingBond : GameComponent
             Scribe_Values.Look(ref mutualKeySinceDay, "mutualKeySinceDay", -1);
             Scribe_Values.Look(ref bondStrength, "bondStrength", 0);
             Scribe_Values.Look(ref twinContract, "twinContract", false);
-            Scribe_Values.Look(ref twinMutualLock, "twinMutualLock", false);
             Scribe_Values.Look(ref deepEmpathy, "deepEmpathy", false);
             Scribe_Values.Look(ref lastTogetherRoomTick, "lastTogetherRoomTick", -1);
             Scribe_Values.Look(ref mergedRoutineCount, "mergedRoutineCount", 0);
@@ -200,7 +198,7 @@ public class GameComponent_SiblingBond : GameComponent
     {
         if (!SiblingBondUtility.IsAdultSiblingRomancePair(a, b)) return SiblingBondStage.None;
         if (!TryGet(a, b, out PairRecord rec)) return SiblingBondStage.Basic;
-        if (rec.twinContract || rec.twinMutualLock) return SiblingBondStage.Contracted;
+        if (rec.twinContract) return SiblingBondStage.Contracted;
         if (MeetsBondedThreshold(a, b, rec)) return SiblingBondStage.Bonded;
         return SiblingBondStage.Basic;
     }
@@ -325,7 +323,6 @@ public class GameComponent_SiblingBond : GameComponent
             ArchiveCodes.MilestoneKeySeason => "BodyFluid.SiblingBond.Archive.KeySeason",
             ArchiveCodes.RomanceLinked => "BodyFluid.SiblingBond.Archive.Romance",
             ArchiveCodes.TwinContract => "BodyFluid.SiblingBond.Archive.Contract",
-            ArchiveCodes.MutualLock => "BodyFluid.SiblingBond.Archive.MutualLock",
             _ => "BodyFluid.SiblingBond.Archive.Generic",
         };
         return key.Translate(ev.absDay);

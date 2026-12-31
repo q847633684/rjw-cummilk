@@ -510,8 +510,6 @@
     <BodyFluid.SiblingBond.FailOpinion>Opinion too low.</BodyFluid.SiblingBond.FailOpinion>
     <BodyFluid.SiblingBond.FailPrivateRoom>Requires a private couple bedroom.</BodyFluid.SiblingBond.FailPrivateRoom>
     <BodyFluid.SiblingBond.FailAlreadyContract>Contract already sealed.</BodyFluid.SiblingBond.FailAlreadyContract>
-    <BodyFluid.SiblingBond.Gizmo.MutualLock>Twin mutual lock</BodyFluid.SiblingBond.Gizmo.MutualLock>
-    <BodyFluid.SiblingBond.Gizmo.MutualLockDesc>Outsider exclusivity and keyholder locks (emergency bypass).</BodyFluid.SiblingBond.Gizmo.MutualLockDesc>
     <BodyFluid.SiblingBond.ArchiveMerge> (×{0})</BodyFluid.SiblingBond.ArchiveMerge>
     <BodyFluid.SiblingBond.Archive.Intimacy>Intimacy · day {0}</BodyFluid.SiblingBond.Archive.Intimacy>
     <BodyFluid.SiblingBond.Archive.Reunion>Reunion · day {0}</BodyFluid.SiblingBond.Archive.Reunion>
@@ -521,7 +519,6 @@
     <BodyFluid.SiblingBond.Archive.KeySeason>Key season · day {0}</BodyFluid.SiblingBond.Archive.KeySeason>
     <BodyFluid.SiblingBond.Archive.Romance>Romance linked · day {0}</BodyFluid.SiblingBond.Archive.Romance>
     <BodyFluid.SiblingBond.Archive.Contract>Twin contract · day {0}</BodyFluid.SiblingBond.Archive.Contract>
-    <BodyFluid.SiblingBond.Archive.MutualLock>Mutual lock · day {0}</BodyFluid.SiblingBond.Archive.MutualLock>
     <BodyFluid.SiblingBond.Archive.Generic>Bond event · day {0}</BodyFluid.SiblingBond.Archive.Generic>
     <BodyFluid.SiblingBond.CatheterPausedDuty>Catheter link paused for duty—{0} is stowed safely; rest to reconnect.</BodyFluid.SiblingBond.CatheterPausedDuty>
     <BodyFluid.SiblingBond.CatheterPausedGentle>Catheter link eased apart—{0}'s line is tucked away until you meet again.</BodyFluid.SiblingBond.CatheterPausedGentle>

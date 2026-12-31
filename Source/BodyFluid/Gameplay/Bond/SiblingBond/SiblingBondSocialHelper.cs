@@ -21,7 +21,6 @@ public static class ArchiveCodes
     public const int MilestoneKeySeason = 6;
     public const int RomanceLinked = 7;
     public const int TwinContract = 8;
-    public const int MutualLock = 9;
 }
 
 /// <summary>心情、里程碑、重逢与风味增强（阶段一/二轻量玩法）。</summary>
