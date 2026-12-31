@@ -50,6 +50,7 @@ public static class Patch_ChineseKinship_GetRelationsString
                 __result = ChineseKinshipHelper.FormatRelationsString(selPawnForSocialInfo, other, relations, __result);
             else
                 __result = ChineseKinshipHelper.AppendExtraKinshipLabels(selPawnForSocialInfo, other, __result);
+            __result = SocialBondNotesHelper.AppendRowShortTags(selPawnForSocialInfo, other, __result);
         }
         catch (System.Exception ex)
         {
@@ -89,8 +90,11 @@ public static class Patch_ChineseKinship_GetPawnRowTooltip
         try
         {
             string breakdown = ChineseKinshipHelper.BuildKinshipTooltipBreakdown(selPawnForSocialInfo, other);
-            if (string.IsNullOrEmpty(breakdown)) return;
-            __result = string.IsNullOrEmpty(__result) ? breakdown : __result + "\n\n" + breakdown;
+            if (!string.IsNullOrEmpty(breakdown))
+                __result = string.IsNullOrEmpty(__result) ? breakdown : __result + "\n\n" + breakdown;
+            string bondNotes = SocialBondNotesHelper.BuildSocialTooltipNotes(selPawnForSocialInfo, other);
+            if (!string.IsNullOrEmpty(bondNotes))
+                __result = string.IsNullOrEmpty(__result) ? bondNotes : __result + "\n\n" + bondNotes;
         }
         catch (System.Exception ex)
         {

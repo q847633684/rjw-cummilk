@@ -1697,5 +1697,31 @@
   <BodyFluid.NanoMenu.BodyForm>Body form: {0}</BodyFluid.NanoMenu.BodyForm>
   <BodyFluid.NanoMenu.BodyStyle>Appearance: {0}</BodyFluid.NanoMenu.BodyStyle>
   <BodyFluid.NanoMenu.RetractBlockedByPartLock>unlock all body parts first</BodyFluid.NanoMenu.RetractBlockedByPartLock>
+
+    <!-- Social tab unified notes & catheter link feedback -->
+    <BodyFluid.Social.TooltipHeader>Body Fluid &amp; Bond Notes</BodyFluid.Social.TooltipHeader>
+    <BodyFluid.Social.TagMutualLock>Twin mutual lock</BodyFluid.Social.TagMutualLock>
+    <BodyFluid.Social.TagCatheterLinked>Catheter linked</BodyFluid.Social.TagCatheterLinked>
+    <BodyFluid.Social.TagCatheterPaused>Link paused</BodyFluid.Social.TagCatheterPaused>
+    <BodyFluid.Social.TagNeuralResonance>Neural resonance</BodyFluid.Social.TagNeuralResonance>
+    <BodyFluid.Social.TagPhysicalMutual>Physical bond</BodyFluid.Social.TagPhysicalMutual>
+    <BodyFluid.Social.NoteMutualLock>Twin contract active (outsider mutual-lock protection enabled)</BodyFluid.Social.NoteMutualLock>
+    <BodyFluid.Social.NoteMutualLockEmpathy>Twin contract active (mutual-lock protection &amp; deep empathy enabled)</BodyFluid.Social.NoteMutualLockEmpathy>
+    <BodyFluid.Social.NoteCatheterFlow>Catheter link: {0}</BodyFluid.Social.NoteCatheterFlow>
+    <BodyFluid.Social.NoteCatheterPaused>Auto catheter link paused (resume via urethra right-click menu)</BodyFluid.Social.NoteCatheterPaused>
+    <BodyFluid.Social.NoteOtherHoldsKeys>Holds your holokeys: {0}</BodyFluid.Social.NoteOtherHoldsKeys>
+    <BodyFluid.Social.NoteOtherRemoteControl>Has remote control over you</BodyFluid.Social.NoteOtherRemoteControl>
+    <BodyFluid.Social.NoteSelfRemoteControl>You have remote control over them</BodyFluid.Social.NoteSelfRemoteControl>
+    <BodyFluid.Social.NoteTierPhysical>Latex resonance: Tier 1 physical bond (same-bed linking)</BodyFluid.Social.NoteTierPhysical>
+    <BodyFluid.Social.NoteTierNeural>Latex resonance: Tier 2 neural resonance (same-room linking &amp; remote control)</BodyFluid.Social.NoteTierNeural>
+    <BodyFluid.Social.NoteBioTaiji>Bio-Taiji: {0} ({1})</BodyFluid.Social.NoteBioTaiji>
+    <BodyFluid.Social.NoteWhitelist>Fluid whitelist: {0}</BodyFluid.Social.NoteWhitelist>
+    <BodyFluid.Social.PermSuckle>Breastfeed</BodyFluid.Social.PermSuckle>
+    <BodyFluid.Social.PermHandMilk>Hand-milk</BodyFluid.Social.PermHandMilk>
+    <BodyFluid.Social.PermMachineMilk>Machine-milk</BodyFluid.Social.PermMachineMilk>
+    <BodyFluid.Social.PermMilkConsume>Milk</BodyFluid.Social.PermMilkConsume>
+    <BodyFluid.Social.PermCumConsume>Cum</BodyFluid.Social.PermCumConsume>
+    <BodyFluid.CatheterLinkPausedMsg>{0}: auto catheter linking paused.</BodyFluid.CatheterLinkPausedMsg>
+    <BodyFluid.CatheterLinkResumedMsg>{0}: auto catheter linking resumed (will reconnect in the same room).</BodyFluid.CatheterLinkResumedMsg>
 </LanguageData>
 

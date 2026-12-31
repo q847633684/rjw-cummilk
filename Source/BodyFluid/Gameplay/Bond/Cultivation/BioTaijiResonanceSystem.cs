@@ -216,17 +216,34 @@ public static class BioTaijiResonanceSystem
         }
     }
 
+    static InfusedFluidKind ResolveIngestedFluidKind(Thing food)
+    {
+        ThingDef def = food?.def;
+        if (def == null) return InfusedFluidKind.None;
+        if (def == BodyFluidDefOf.BodyFluid_HumanMilk) return InfusedFluidKind.Milk;
+        if (def == FluidRecipeExtender.GirlCumDef()) return InfusedFluidKind.GirlCum;
+        if (def == FluidRecipeExtender.CumDef()) return InfusedFluidKind.Cum;
+
+        FluidMealKind mealKind = FluidRecipeExtender.KindOf(food);
+        if (mealKind == FluidMealKind.GirlCum) return InfusedFluidKind.GirlCum;
+        if (mealKind == FluidMealKind.Cum) return InfusedFluidKind.Cum;
+        if (mealKind == FluidMealKind.HumanMilk) return InfusedFluidKind.Milk;
+
+        // 第三方体液物品回退匹配
+        string defName = def.defName ?? "";
+        if (defName.IndexOf("GirlCum", StringComparison.OrdinalIgnoreCase) >= 0)
+            return InfusedFluidKind.GirlCum;
+        if (defName.IndexOf("Cum", StringComparison.OrdinalIgnoreCase) >= 0 || defName.IndexOf("Semen", StringComparison.OrdinalIgnoreCase) >= 0)
+            return InfusedFluidKind.Cum;
+        if (defName.IndexOf("Milk", StringComparison.OrdinalIgnoreCase) >= 0)
+            return InfusedFluidKind.Milk;
+        return InfusedFluidKind.None;
+    }
+
     public static void NotifyIngestedFluid(Pawn ingester, Thing food, Pawn producer)
     {
         if (!IsEnabled || ingester == null || food == null || ingester.Dead) return;
-        string defName = food.def?.defName ?? "";
-        InfusedFluidKind kind = InfusedFluidKind.None;
-        if (defName.IndexOf("GirlCum", StringComparison.OrdinalIgnoreCase) >= 0)
-            kind = InfusedFluidKind.GirlCum;
-        else if (defName.IndexOf("Cum", StringComparison.OrdinalIgnoreCase) >= 0 || defName.IndexOf("Semen", StringComparison.OrdinalIgnoreCase) >= 0)
-            kind = InfusedFluidKind.Cum;
-        else if (defName.IndexOf("Milk", StringComparison.OrdinalIgnoreCase) >= 0)
-            kind = InfusedFluidKind.Milk;
+        InfusedFluidKind kind = ResolveIngestedFluidKind(food);
 
         if (kind == InfusedFluidKind.None) return;
 
@@ -274,6 +291,26 @@ public static class BioTaijiResonanceSystem
             && ClassifyZoneForPawn(b, rb.yinYang) == YinYangZone.Equilibrium;
     }
 
+    /// <summary>O(1) 预筛：排除完全无活体衣、无锁具、无同化控制器的普通路人/殖民者，避免 250 tick 全图 O(N²) 互绑扫描。</summary>
+    static bool HasQuickCultivationCandidate(Pawn p)
+    {
+        if (LatexAssimilationSystem.GetController(p) != null) return true;
+        List<Apparel> worn = p.apparel?.WornApparel;
+        if (worn != null)
+        {
+            for (int i = 0; i < worn.Count; i++)
+            {
+                Apparel ap = worn[i];
+                if (ap == null) continue;
+                if (Comp_LockableApparel.IsLockedApparel(ap)
+                    || ap.TryGetComp<Comp_LivingLatexSuit>() != null
+                    || ap.TryGetComp<Comp_NanoBodysuit>() != null)
+                    return true;
+            }
+        }
+        return false;
+    }
+
     public static void Tick()
     {
         if (!IsEnabled || Current.Game == null || Find.TickManager == null || Find.Maps == null) return;
@@ -287,6 +324,7 @@ public static class BioTaijiResonanceSystem
             {
                 Pawn p = spawned[i];
                 if (p == null || p.Dead || p.RaceProps?.Humanlike != true) continue;
+                if (!TryGetRecord(p, out _) && !HasQuickCultivationCandidate(p)) continue;
                 DualContractKind contract = ResolveContract(p, out Pawn partner);
                 if (contract == DualContractKind.None && !TryGetRecord(p, out _)) continue;
                 if (contract != DualContractKind.None && BodyFluidDefOf.BodyFluid_Concept_MutualLock != null)
@@ -543,7 +581,8 @@ public static class BioTaijiResonanceSystem
     {
         if (p?.health?.hediffSet == null) return;
         bool hasContract = contract != DualContractKind.None;
-        ToggleHediff(p, BodyFluidDefOf.BodyFluid_YinYang_Equilibrium, hasContract && zone == YinYangZone.Equilibrium);
+        bool isMutual = contract == DualContractKind.MutualResonance || contract == DualContractKind.TwinOrigin;
+        ToggleHediff(p, BodyFluidDefOf.BodyFluid_YinYang_Equilibrium, isMutual && zone == YinYangZone.Equilibrium);
         ToggleHediff(p, BodyFluidDefOf.BodyFluid_YinYang_YangOverload, hasContract && zone == YinYangZone.YangOverload);
         ToggleHediff(p, BodyFluidDefOf.BodyFluid_YinYang_YinStasis, hasContract && zone == YinYangZone.YinStasis);
 

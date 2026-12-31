@@ -1697,5 +1697,31 @@
   <BodyFluid.NanoMenu.BodyForm>衣型：{0}</BodyFluid.NanoMenu.BodyForm>
   <BodyFluid.NanoMenu.BodyStyle>外观：{0}</BodyFluid.NanoMenu.BodyStyle>
   <BodyFluid.NanoMenu.RetractBlockedByPartLock>需先解锁所有身体部位</BodyFluid.NanoMenu.RetractBlockedByPartLock>
+
+    <!-- 社交栏统一备注 & 互连反馈 -->
+    <BodyFluid.Social.TooltipHeader>体液与契约备注</BodyFluid.Social.TooltipHeader>
+    <BodyFluid.Social.TagMutualLock>双生互锁</BodyFluid.Social.TagMutualLock>
+    <BodyFluid.Social.TagCatheterLinked>互连中</BodyFluid.Social.TagCatheterLinked>
+    <BodyFluid.Social.TagCatheterPaused>互连暂停</BodyFluid.Social.TagCatheterPaused>
+    <BodyFluid.Social.TagNeuralResonance>神经共鸣</BodyFluid.Social.TagNeuralResonance>
+    <BodyFluid.Social.TagPhysicalMutual>实体互绑</BodyFluid.Social.TagPhysicalMutual>
+    <BodyFluid.Social.NoteMutualLock>已缔结双生契约（对外互锁排他保护生效中）</BodyFluid.Social.NoteMutualLock>
+    <BodyFluid.Social.NoteMutualLockEmpathy>已缔结双生契约（对外互锁排他保护 + 深度共鸣生效中）</BodyFluid.Social.NoteMutualLockEmpathy>
+    <BodyFluid.Social.NoteCatheterFlow>导尿管互连：{0}</BodyFluid.Social.NoteCatheterFlow>
+    <BodyFluid.Social.NoteCatheterPaused>导尿管自动互连已暂停（右键尿道菜单可恢复）</BodyFluid.Social.NoteCatheterPaused>
+    <BodyFluid.Social.NoteOtherHoldsKeys>对方持有你的全息钥：{0}</BodyFluid.Social.NoteOtherHoldsKeys>
+    <BodyFluid.Social.NoteOtherRemoteControl>对方拥有对你的远程控制权</BodyFluid.Social.NoteOtherRemoteControl>
+    <BodyFluid.Social.NoteSelfRemoteControl>你拥有对对方的远程控制权</BodyFluid.Social.NoteSelfRemoteControl>
+    <BodyFluid.Social.NoteTierPhysical>乳胶共鸣：一档实体互绑（支持同床对连）</BodyFluid.Social.NoteTierPhysical>
+    <BodyFluid.Social.NoteTierNeural>乳胶共鸣：二档神经共鸣（支持同房对连与远程互控）</BodyFluid.Social.NoteTierNeural>
+    <BodyFluid.Social.NoteBioTaiji>生物太极：{0}（{1}）</BodyFluid.Social.NoteBioTaiji>
+    <BodyFluid.Social.NoteWhitelist>体液白名单：{0}</BodyFluid.Social.NoteWhitelist>
+    <BodyFluid.Social.PermSuckle>亲喂</BodyFluid.Social.PermSuckle>
+    <BodyFluid.Social.PermHandMilk>手挤</BodyFluid.Social.PermHandMilk>
+    <BodyFluid.Social.PermMachineMilk>机挤</BodyFluid.Social.PermMachineMilk>
+    <BodyFluid.Social.PermMilkConsume>饮奶</BodyFluid.Social.PermMilkConsume>
+    <BodyFluid.Social.PermCumConsume>精液</BodyFluid.Social.PermCumConsume>
+    <BodyFluid.CatheterLinkPausedMsg>{0} 已暂停导尿管自动互连。</BodyFluid.CatheterLinkPausedMsg>
+    <BodyFluid.CatheterLinkResumedMsg>{0} 已恢复导尿管自动互连，同室靠近时将自动重连。</BodyFluid.CatheterLinkResumedMsg>
 </LanguageData>
 

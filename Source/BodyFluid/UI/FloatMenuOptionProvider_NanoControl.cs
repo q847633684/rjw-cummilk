@@ -369,7 +369,7 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
         }
         if (mutualBlocked && !isSelf)
         {
-            list.Add(new FloatMenuOption($"{label} ({"BodyFluid.SiblingBond.RejectUnlockOnlyYou".Translate()})", null));
+            list.Add(new FloatMenuOption($"{label} ({"BodyFluid.SiblingBond.RejectUnlockOnlyYou".Translate()} — {"BodyFluid.AccessFixMutual".Translate()})", null));
             return;
         }
         if (!isSelf && !canTouch)
@@ -772,7 +772,7 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
         if (armbinder && !canRemote)
             return new FloatMenuOption($"{label} ({"BodyFluid.FailArmbinderHands".Translate()})", null);
         if (!isSelf && BodyPortResolver.IsBlockedBySiblingMutualLock(actor, target, isEmergency: false))
-            return new FloatMenuOption($"{label} ({"BodyFluid.SiblingBond.RejectUnlockOnlyYou".Translate()})", null);
+            return new FloatMenuOption($"{label} ({"BodyFluid.SiblingBond.RejectUnlockOnlyYou".Translate()} — {"BodyFluid.AccessFixMutual".Translate()})", null);
         if (!isSelf && !canRemote && !canTouch)
             return new FloatMenuOption($"{label} ({"BodyFluid.NanoUnreachable".Translate()})", null);
 
@@ -1189,7 +1189,13 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
 
         string linkLabel = (paused ? "BodyFluid.CatheterLinkPaused" : "BodyFluid.CatheterLinkToggle").Translate();
         opts.Add(MakeActionOption(linkLabel, actor, target, UnifiedBodyPort.Urethra, isSelf, armbinder, canTouch, false,
-            () => CatheterLinkUtility.SetAutoLinkPaused(target, !paused)));
+            () =>
+            {
+                bool nextPaused = !paused;
+                CatheterLinkUtility.SetAutoLinkPaused(target, nextPaused);
+                string msgKey = nextPaused ? "BodyFluid.CatheterLinkPausedMsg" : "BodyFluid.CatheterLinkResumedMsg";
+                Messages.Message(msgKey.Translate(target.LabelShort), target, MessageTypeDefOf.SilentInput, false);
+            }));
     }
 
     static void AddChastityCageControls(
