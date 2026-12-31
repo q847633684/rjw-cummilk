@@ -39,11 +39,11 @@ internal static class NiceHealthTabQuickMenu
 
     public static void OpenForPort(Pawn target, UnifiedBodyPort port, Pawn explicitActor = null, bool fromXRay = false)
     {
-        _ = explicitActor;
+        Pawn actor = explicitActor ?? Find.Selector?.SingleSelectedThing as Pawn;
         if (target == null || target.Destroyed || !target.RaceProps.Humanlike) return;
         var opts = new List<FloatMenuOption>(8);
 
-        if (BodyPortResolver.IsPortLocked(target, port))
+        if (BodyPortResolver.IsPortLockedForActor(target, port, actor))
         {
             opts.Add(MakeLockedOption(target, port));
             if (!fromXRay && AnatomyXRayCompat.IsActive)
@@ -82,7 +82,7 @@ internal static class NiceHealthTabQuickMenu
 
     public static void OpenOverview(Pawn target, Pawn explicitActor = null, bool fromXRay = false)
     {
-        _ = explicitActor;
+        Pawn actor = explicitActor ?? Find.Selector?.SingleSelectedThing as Pawn;
         if (target == null || target.Destroyed || !target.RaceProps.Humanlike) return;
         var opts = new List<FloatMenuOption>(10);
 
@@ -94,9 +94,9 @@ internal static class NiceHealthTabQuickMenu
                 null));
         }
 
-        TryAddPortOverviewEntry(opts, target, UnifiedBodyPort.Breasts, "BodyFluid.FluidAccessFuncBreasts", fromXRay);
-        TryAddPortOverviewEntry(opts, target, UnifiedBodyPort.Urethra, "BodyFluid.FluidAccessFuncBladder", fromXRay);
-        TryAddPortOverviewEntry(opts, target, UnifiedBodyPort.Genitals, "BodyFluid.FluidAccessFuncGenitals", fromXRay);
+        TryAddPortOverviewEntry(opts, target, actor, UnifiedBodyPort.Breasts, "BodyFluid.FluidAccessFuncBreasts", fromXRay);
+        TryAddPortOverviewEntry(opts, target, actor, UnifiedBodyPort.Urethra, "BodyFluid.FluidAccessFuncBladder", fromXRay);
+        TryAddPortOverviewEntry(opts, target, actor, UnifiedBodyPort.Genitals, "BodyFluid.FluidAccessFuncGenitals", fromXRay);
 
         var contractOpts = new List<FloatMenuOption>(2);
         AddContractOptions(contractOpts, target);
@@ -114,16 +114,16 @@ internal static class NiceHealthTabQuickMenu
         Find.WindowStack?.Add(new FloatMenu(opts));
     }
 
-    static void TryAddPortOverviewEntry(List<FloatMenuOption> opts, Pawn target, UnifiedBodyPort port, string labelKey, bool fromXRay)
+    static void TryAddPortOverviewEntry(List<FloatMenuOption> opts, Pawn target, Pawn actor, UnifiedBodyPort port, string labelKey, bool fromXRay)
     {
-        if (!HasAnyControlsForPort(target, port)) return;
-        opts.Add(new FloatMenuOption("▸ " + labelKey.Translate(), () => OpenForPort(target, port, fromXRay: fromXRay)));
+        if (!HasAnyControlsForPort(target, actor, port)) return;
+        opts.Add(new FloatMenuOption("▸ " + labelKey.Translate(), () => OpenForPort(target, port, actor, fromXRay: fromXRay)));
     }
 
-    static bool HasAnyControlsForPort(Pawn target, UnifiedBodyPort port)
+    static bool HasAnyControlsForPort(Pawn target, Pawn actor, UnifiedBodyPort port)
     {
         if (target == null || target.Destroyed) return false;
-        if (BodyPortResolver.IsPortLocked(target, port)) return true;
+        if (BodyPortResolver.IsPortLockedForActor(target, port, actor)) return true;
         var probe = new List<FloatMenuOption>(4);
         if ((port & UnifiedBodyPort.Breasts) != 0)
             AddBreastOptions(probe, target);

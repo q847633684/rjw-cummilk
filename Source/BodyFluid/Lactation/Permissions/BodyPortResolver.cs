@@ -498,6 +498,22 @@ public static class BodyPortResolver
         return false;
     }
 
+    /// <summary>按操作者权限判定端口是否视为上锁（持钥人或远程控制权人放行，无钥人/兄妹互锁拦截）。</summary>
+    public static bool IsPortLockedForActor(Pawn target, UnifiedBodyPort port, Pawn actor)
+    {
+        if (target == null || port == UnifiedBodyPort.None) return false;
+        for (int i = 0; i < SinglePortOrder.Length; i++)
+        {
+            UnifiedBodyPort single = SinglePortOrder[i];
+            if ((port & single) == 0) continue;
+            PortLockFacts f = GetPortFacts(target, single, actor);
+            if (!f.HasAnyPartOrInnerLock) continue;
+            if (actor == null || f.BlockedBySiblingMutualLock || (!f.ActorHoldsAllKeys && !f.ActorCanRemoteControl))
+                return true;
+        }
+        return false;
+    }
+
     /// <summary>端口是否被锁闭以致无法正常使用（排除「开启但锁定」状态）。</summary>
     public static bool IsPortLockedShut(Pawn target, UnifiedBodyPort port)
     {

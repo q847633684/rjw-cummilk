@@ -736,7 +736,7 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
         {
             opts.Add(new FloatMenuOption("BodyFluid.NanoMenu.HoodStyle".Translate(Comp_NanoBodysuit.StyleLabel(nano.HoodStyle)) + " ▸", () =>
             {
-                NanoVisualStyle[] styles = { NanoVisualStyle.Transparent, NanoVisualStyle.Invisible, NanoVisualStyle.Obsidian };
+                NanoVisualStyle[] styles = { NanoVisualStyle.Base, NanoVisualStyle.Transparent, NanoVisualStyle.Invisible, NanoVisualStyle.Obsidian };
                 var sub = new List<FloatMenuOption>(styles.Length);
                 for (int i = 0; i < styles.Length; i++)
                 {
@@ -837,7 +837,7 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
         {
             opts.Add(new FloatMenuOption("BodyFluid.NanoMenu.BodyStyle".Translate(Comp_NanoBodysuit.StyleLabel(nano.BodyStyle)) + " ▸", () =>
             {
-                NanoVisualStyle[] styles = { NanoVisualStyle.Transparent, NanoVisualStyle.Invisible, NanoVisualStyle.Obsidian };
+                NanoVisualStyle[] styles = { NanoVisualStyle.Base, NanoVisualStyle.Transparent, NanoVisualStyle.Invisible, NanoVisualStyle.Obsidian };
                 var sub = new List<FloatMenuOption>(styles.Length);
                 for (int i = 0; i < styles.Length; i++)
                 {
@@ -1107,7 +1107,7 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
             if (ap == null || NanoBodysuitUtility.IsNanoSuit(ap)) continue;
             bool locked = Comp_LockableApparel.IsLockedApparel(ap);
             if (!isSelf && !locked) continue;
-            if (locked && !RjwBondageHelper.HasMatchingHolokey(actor, ap)) continue;
+            if (!isSelf && locked && !RjwBondageHelper.HasMatchingHolokey(actor, ap)) continue;
 
             Comp_PortableBreastPump bp = ap.TryGetComp<Comp_PortableBreastPump>();
             if (bp != null)
@@ -1135,6 +1135,13 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
             {
                 if ((coveredOpenings & NanoOpeningFlags.Urethra) != 0) continue;
                 string ecLabel = (cath.ValveOpen ? "BodyFluid.NanoMenu.ExternalCatheterOff" : "BodyFluid.NanoMenu.ExternalCatheterOn").Translate();
+                bool hasCathKey = !locked || RjwBondageHelper.HasMatchingHolokey(actor, ap)
+                    || BodyPortResolver.IsRemoteControlAllowed(actor, target, UnifiedBodyPort.Urethra);
+                if (!hasCathKey)
+                {
+                    opts.Add(new FloatMenuOption("BodyFluid.NanoMenu.LockedGroupTag".Translate(ecLabel), null));
+                    continue;
+                }
                 opts.Add(MakeActionOption(ecLabel, actor, target, UnifiedBodyPort.Urethra, isSelf, armbinder, canTouch, false,
                     () => cath.SetValveOpen(!cath.ValveOpen)));
                 if (!addedBagControls)
