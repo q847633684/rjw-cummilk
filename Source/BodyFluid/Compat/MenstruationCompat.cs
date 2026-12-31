@@ -248,54 +248,6 @@ public static class MenstruationCompat
             : null;
     }
 
-    public static bool TryToggleWombWindow(Pawn pawn)
-    {
-        if (pawn == null || !ModsConfig.IsActive("rjw.menstruation")) return false;
-        EnsureVisualProps();
-        if (_getFirstComp == null || _mToggleWombWindow == null) return false;
-        try
-        {
-            object comp = _getFirstCompDelegate != null
-                ? _getFirstCompDelegate(pawn)
-                : _getFirstComp.Invoke(null, new object[] { pawn });
-            if (comp == null) return false;
-            _mToggleWombWindow.Invoke(null, new object[] { pawn, comp });
-            return true;
-        }
-        catch (Exception ex)
-        {
-            Log.WarningOnce($"[BodyFluid] Menstruation ToggleWindow failed: {ex.Message}", 0x4D454E61);
-            return false;
-        }
-    }
-
-    public static bool TryToggleCleanWomb(Pawn pawn)
-    {
-        if (pawn == null || !ModsConfig.IsActive("rjw.menstruation")) return false;
-        if (BodyFluid.Lactation.BodyPortResolver.IsPortBlocked(pawn, BodyFluid.Data.UnifiedBodyPort.Genitals))
-        {
-            Messages.Message("BodyFluid.MenstruationWashBlocked".Translate(), pawn, MessageTypeDefOf.RejectInput, false);
-            return false;
-        }
-        EnsureVisualProps();
-        if (_getFirstComp == null || _fDoCleanWomb == null) return false;
-        try
-        {
-            object comp = _getFirstCompDelegate != null
-                ? _getFirstCompDelegate(pawn)
-                : _getFirstComp.Invoke(null, new object[] { pawn });
-            if (comp == null) return false;
-            bool cur = Convert.ToBoolean(_fDoCleanWomb.GetValue(comp));
-            _fDoCleanWomb.SetValue(comp, !cur);
-            return true;
-        }
-        catch (Exception ex)
-        {
-            Log.WarningOnce($"[BodyFluid] Menstruation DoCleanWomb toggle failed: {ex.Message}", 0x4D454E62);
-            return false;
-        }
-    }
-
     public static MenstruationVisualSnapshot ReadVisualSnapshot(Pawn pawn)
     {
         MenstruationVisualSnapshot snap = default;

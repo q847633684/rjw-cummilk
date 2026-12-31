@@ -402,54 +402,6 @@ public static class RJWSexPartExtensions
         return list.Count > 0 ? string.Join(" · ", list) : null;
     }
 
-    public static bool HasAnyFertilityTogglePart(Pawn pawn)
-    {
-        if (pawn?.health?.hediffSet == null) return false;
-        IReadOnlyList<Hediff> parts;
-        try { parts = pawn.GetAllSexPartsCached(); }
-        catch { return false; }
-        if (parts == null) return false;
-        for (int i = 0; i < parts.Count; i++)
-        {
-            if (HasPartTag(parts[i], "FertilityToggle"))
-                return true;
-        }
-        return false;
-    }
-
-    /// <summary>-1 = ImpregnationBlocker(禁用), 0 = 正常, 1 = FertilityEnhancer(增强)。</summary>
-    public static int GetFertilityToggleState(Pawn pawn)
-    {
-        if (pawn?.health?.hediffSet == null) return 0;
-        HediffDef blockerDef = DefDatabase<HediffDef>.GetNamedSilentFail("ImpregnationBlocker");
-        if (blockerDef != null && pawn.health.hediffSet.HasHediff(blockerDef)) return -1;
-        HediffDef enhancerDef = DefDatabase<HediffDef>.GetNamedSilentFail("FertilityEnhancer");
-        if (enhancerDef != null && pawn.health.hediffSet.HasHediff(enhancerDef)) return 1;
-        return 0;
-    }
-
-    /// <summary>完全复用 RJW SexualityCardNG.ChangeFertility 三态切换逻辑。</summary>
-    public static void CycleFertilityToggle(Pawn pawn)
-    {
-        if (pawn?.health?.hediffSet == null) return;
-        BodyPartRecord genitalia = Genital_Helper.get_genitalsBPR(pawn);
-        HediffDef blockerDef = DefDatabase<HediffDef>.GetNamedSilentFail("ImpregnationBlocker");
-        HediffDef enhancerDef = DefDatabase<HediffDef>.GetNamedSilentFail("FertilityEnhancer");
-        if (blockerDef == null || enhancerDef == null) return;
-
-        Hediff blocker = pawn.health.hediffSet.GetFirstHediffOfDef(blockerDef);
-        Hediff enhancer = pawn.health.hediffSet.GetFirstHediffOfDef(enhancerDef);
-        if (blocker != null)
-            pawn.health.RemoveHediff(blocker);
-        else if (enhancer == null)
-            pawn.health.AddHediff(enhancerDef, genitalia);
-        else
-        {
-            pawn.health.RemoveHediff(enhancer);
-            pawn.health.AddHediff(blockerDef, genitalia);
-        }
-    }
-
     public static bool HasMultipleOrPrehensileGenital(Pawn pawn)
     {
         if (pawn == null) return false;

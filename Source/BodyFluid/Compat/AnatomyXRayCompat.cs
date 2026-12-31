@@ -29,7 +29,6 @@ internal static class AnatomyXRayCompat
     static MethodInfo _notifyChanged;
     static MethodInfo _recordStroke;
     static MethodInfo _registerData;
-    static MethodInfo _registerMenu;
     static readonly List<BreastPoolEntry> ScratchPools = new(8);
 
     public static bool IsActive
@@ -46,7 +45,6 @@ internal static class AnatomyXRayCompat
                     _notifyChanged = AccessTools.Method(bridge, "NotifyStateChanged", [typeof(Pawn)]);
                     _recordStroke = AccessTools.Method(bridge, "RecordSexStroke", [typeof(Pawn), typeof(Pawn)]);
                     _registerData = AccessTools.Method(bridge, "RegisterDataProvider", [typeof(Func<Pawn, object>)]);
-                    _registerMenu = AccessTools.Method(bridge, "RegisterPortMenuHandler", [typeof(Action<Pawn, string, bool>)]);
                     _active = _openWindow != null;
                 }
             }
@@ -62,8 +60,6 @@ internal static class AnatomyXRayCompat
         {
             Func<Pawn, object> provider = BuildPawnOverlayDict;
             _registerData?.Invoke(null, [provider]);
-            Action<Pawn, string, bool> menuHandler = HandlePortMenu;
-            _registerMenu?.Invoke(null, [menuHandler]);
             Log.Message("[BodyFluid] Connected to TianTian.AnatomyXRay via AnatomyXRayCompat soft-bridge.");
         }
         catch (Exception ex)
@@ -93,15 +89,6 @@ internal static class AnatomyXRayCompat
     {
         if (!IsActive || pawn == null) return;
         try { _recordStroke?.Invoke(null, [pawn, partner]); } catch { }
-    }
-
-    static void HandlePortMenu(Pawn target, string portName, bool fromXRay)
-    {
-        if (target == null) return;
-        if (!Enum.TryParse(portName, ignoreCase: true, out UnifiedBodyPort port))
-            port = UnifiedBodyPort.Breasts;
-        Pawn actor = Find.Selector?.SingleSelectedThing as Pawn;
-        NiceHealthTabQuickMenu.OpenForPort(target, port, actor, fromXRay);
     }
 
     static object BuildPawnOverlayDict(Pawn pawn)

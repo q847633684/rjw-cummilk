@@ -159,15 +159,6 @@ public class WorkGiver_BodyFluidMilk : WorkGiver_Milk
         if (cumflation != null && cumflation.Severity > 0.75f && comp.Fullness < comp.maxFullness * 0.75f)
             return false;
 
-        if (comp.maxFullness > 0.01f && comp.MilkSettings != null)
-        {
-            float ratio = comp.Fullness / comp.maxFullness;
-            if (comp.MilkSettings.milkShiftMode == BodyFluid.Data.MilkShiftMode.ForemilkHigh && ratio < 0.70f)
-                return false;
-            if (comp.MilkSettings.milkShiftMode == BodyFluid.Data.MilkShiftMode.HindmilkLow
-                && ratio > 0.55f && ratio < 0.95f)
-                return false;
-        }
         return true;
     }
 

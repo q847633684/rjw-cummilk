@@ -18,37 +18,15 @@ public static class SiblingBondGizmos
             yield break;
 
         if (!rec.twinContract)
+            yield break;
+
+        yield return new Command_Toggle
         {
-            bool can = SiblingBondRitualUtility.CanPerformTwinContract(pawn, out string failKey);
-            var contract = new Command_Action
-            {
-                defaultLabel = "BodyFluid.SiblingBond.Gizmo.Contract".Translate(),
-                defaultDesc = "BodyFluid.SiblingBond.Gizmo.ContractDesc".Translate(),
-                icon = TexButton.Add,
-                action = () => SiblingBondRitualUtility.TryPerformTwinContract(pawn),
-            };
-            if (!can)
-                contract.Disable(failKey?.Translate());
-            yield return contract;
-        }
-        else
-        {
-            yield return new Command_Toggle
-            {
-                defaultLabel = "BodyFluid.SiblingBond.Gizmo.MutualLock".Translate(),
-                defaultDesc = "BodyFluid.SiblingBond.Gizmo.MutualLockDesc".Translate(),
-                icon = TexButton.Delete,
-                isActive = () => rec.twinMutualLock,
-                toggleAction = () => SiblingBondRitualUtility.TrySetMutualLock(pawn, !rec.twinMutualLock),
-            };
-            yield return new Command_Toggle
-            {
-                defaultLabel = "BodyFluid.SiblingBond.Gizmo.DeepEmpathy".Translate(),
-                defaultDesc = "BodyFluid.SiblingBond.Gizmo.EmpathyDesc".Translate(),
-                icon = TexButton.Info,
-                isActive = () => rec.deepEmpathy,
-                toggleAction = () => SiblingBondRitualUtility.TrySetDeepEmpathy(pawn, !rec.deepEmpathy),
-            };
-        }
+            defaultLabel = "BodyFluid.SiblingBond.Gizmo.MutualLock".Translate(),
+            defaultDesc = "BodyFluid.SiblingBond.Gizmo.MutualLockDesc".Translate(),
+            icon = TexButton.Delete,
+            isActive = () => rec.twinMutualLock,
+            toggleAction = () => SiblingBondRitualUtility.TrySetMutualLock(pawn, !rec.twinMutualLock),
+        };
     }
 }

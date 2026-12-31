@@ -510,12 +510,8 @@
     <BodyFluid.SiblingBond.FailOpinion>Opinion too low.</BodyFluid.SiblingBond.FailOpinion>
     <BodyFluid.SiblingBond.FailPrivateRoom>Requires a private couple bedroom.</BodyFluid.SiblingBond.FailPrivateRoom>
     <BodyFluid.SiblingBond.FailAlreadyContract>Contract already sealed.</BodyFluid.SiblingBond.FailAlreadyContract>
-    <BodyFluid.SiblingBond.Gizmo.Contract>Twin contract ritual</BodyFluid.SiblingBond.Gizmo.Contract>
-    <BodyFluid.SiblingBond.Gizmo.ContractDesc>One-time ritual: permanent mark and deep empathy.</BodyFluid.SiblingBond.Gizmo.ContractDesc>
     <BodyFluid.SiblingBond.Gizmo.MutualLock>Twin mutual lock</BodyFluid.SiblingBond.Gizmo.MutualLock>
     <BodyFluid.SiblingBond.Gizmo.MutualLockDesc>Outsider exclusivity and keyholder locks (emergency bypass).</BodyFluid.SiblingBond.Gizmo.MutualLockDesc>
-    <BodyFluid.SiblingBond.Gizmo.DeepEmpathy>Deep empathy</BodyFluid.SiblingBond.Gizmo.DeepEmpathy>
-    <BodyFluid.SiblingBond.Gizmo.EmpathyDesc>Share stress and pain while together.</BodyFluid.SiblingBond.Gizmo.EmpathyDesc>
     <BodyFluid.SiblingBond.ArchiveMerge> (×{0})</BodyFluid.SiblingBond.ArchiveMerge>
     <BodyFluid.SiblingBond.Archive.Intimacy>Intimacy · day {0}</BodyFluid.SiblingBond.Archive.Intimacy>
     <BodyFluid.SiblingBond.Archive.Reunion>Reunion · day {0}</BodyFluid.SiblingBond.Archive.Reunion>
@@ -1338,15 +1334,8 @@
   <BodyFluid.BioTaiji.SuiteBonus>Nursing suite +20%</BodyFluid.BioTaiji.SuiteBonus>
   <BodyFluid.BioTaiji.PiercingBonus>Conductive piercings ×{0}</BodyFluid.BioTaiji.PiercingBonus>
   <BodyFluid.SiblingBond.CardTitle>Twin Origin Bond · {0}</BodyFluid.SiblingBond.CardTitle>
-  <BodyFluid.SiblingBond.FormContractBtn>Form Twin Contract</BodyFluid.SiblingBond.FormContractBtn>
   <BodyFluid.SiblingBond.ContractSigned>Twin Contract active</BodyFluid.SiblingBond.ContractSigned>
-  <BodyFluid.SiblingBond.EmpathyOn>Deep empathy: On</BodyFluid.SiblingBond.EmpathyOn>
-  <BodyFluid.SiblingBond.EmpathyOff>Deep empathy: Off</BodyFluid.SiblingBond.EmpathyOff>
   <BodyFluid.SiblingBond.ArchiveEmpty>No bond milestones recorded yet</BodyFluid.SiblingBond.ArchiveEmpty>
-  <BodyFluid.MilkShift.Any>Shift: Any</BodyFluid.MilkShift.Any>
-  <BodyFluid.MilkShift.Foremilk>Shift: Foremilk (≥70%)</BodyFluid.MilkShift.Foremilk>
-  <BodyFluid.MilkShift.Hindmilk>Shift: Hindmilk (≤55%)</BodyFluid.MilkShift.Hindmilk>
-  <BodyFluid.MilkShift.Tip>Toggle auto-milking timing: Any / High ≥70% (hydrating foremilk) / Mid-low (rich hindmilk, ≥95% safety cap)</BodyFluid.MilkShift.Tip>
   <BodyFluid.MilkPairPrefAuto>Priority pair: Auto</BodyFluid.MilkPairPrefAuto>
   <BodyFluid.MilkPairPrefN>Priority pair: #{0}</BodyFluid.MilkPairPrefN>
   <BodyFluid.MilkPairPrefTip>Assign which breast pair drains first on multi-pair pawns</BodyFluid.MilkPairPrefTip>
@@ -1401,14 +1390,11 @@
   <BodyFluid.UiFertilityToggleBlocked>Fertility: blocked</BodyFluid.UiFertilityToggleBlocked>
   <BodyFluid.UiFertilityToggleNormal>Fertility: normal</BodyFluid.UiFertilityToggleNormal>
   <BodyFluid.UiFertilityToggleEnhanced>Fertility: enhanced</BodyFluid.UiFertilityToggleEnhanced>
-  <BodyFluid.UiFertilityToggleTip>Uses RJW's high-tech fertility toggle to cycle: Blocked (ImpregnationBlocker) → Normal → Enhanced (FertilityEnhancer).</BodyFluid.UiFertilityToggleTip>
   <BodyFluid.UiNeedSexHorny>Sex need: {0} (horny)</BodyFluid.UiNeedSexHorny>
   <BodyFluid.UiNeedSexLabel>Sex need: {0}</BodyFluid.UiNeedSexLabel>
   <BodyFluid.UiRjwDesigComfort>Comfort</BodyFluid.UiRjwDesigComfort>
   <BodyFluid.UiRjwDesigService>Service</BodyFluid.UiRjwDesigService>
   <BodyFluid.UiRjwDesigBreeding>Breeding</BodyFluid.UiRjwDesigBreeding>
-  <BodyFluid.NhtOpenXRayBtn>X-Ray</BodyFluid.NhtOpenXRayBtn>
-  <BodyFluid.NhtMenuOpenXRay>Open dynamic X-Ray view...</BodyFluid.NhtMenuOpenXRay>
   <BodyFluid.UiOpenXRayBtn>X-Ray</BodyFluid.UiOpenXRayBtn>
   <BodyFluid.UiOpenXRayTip>Open the non-blocking 2D dynamic 4-chamber X-Ray cutaway window</BodyFluid.UiOpenXRayTip>
   <BodyFluid.XRaySubtitle>Live 2D dynamic 4-chamber X-Ray cutaway</BodyFluid.XRaySubtitle>
@@ -1470,8 +1456,6 @@
   <BodyFluid.TopoAnus>Anus</BodyFluid.TopoAnus>
   <BodyFluid.TopoWear>Suit</BodyFluid.TopoWear>
   <BodyFluid.LivingLatexTube.NipplePriorityHint>{0} is lactating with a missing nipple; the living latex tube will prioritize regrowing the nipple first.</BodyFluid.LivingLatexTube.NipplePriorityHint>
-  <BodyFluid.NhtOpenWhitelistBtn>Whitelist</BodyFluid.NhtOpenWhitelistBtn>
-  <BodyFluid.NhtOpenQuickCtrlBtn>Controls▾</BodyFluid.NhtOpenQuickCtrlBtn>
   <BodyFluid.NhtMenuLockPart>Lock: {0}</BodyFluid.NhtMenuLockPart>
   <BodyFluid.NhtMenuUnlockPart>Unlock: {0}</BodyFluid.NhtMenuUnlockPart>
   <BodyFluid.NhtMenuCycleBodyForm>Suit form → {0}</BodyFluid.NhtMenuCycleBodyForm>
@@ -1489,25 +1473,15 @@
   <BodyFluid.MapLockUnlockGear>Unlock: {0}</BodyFluid.MapLockUnlockGear>
   <BodyFluid.MapLockModeRemote>Remote</BodyFluid.MapLockModeRemote>
   <BodyFluid.MapLockModeWalk>Walk</BodyFluid.MapLockModeWalk>
-  <BodyFluid.XRayMenuLockedNeedUnlock>🔒 Locked — requires {0} to unlock</BodyFluid.XRayMenuLockedNeedUnlock>
-  <BodyFluid.XRayMenuNoControls>No controls available for this part</BodyFluid.XRayMenuNoControls>
   <BodyFluid.KeyholderFallback>the keyholder</BodyFluid.KeyholderFallback>
   <BodyFluid.XRayFolderPump>Breast pump mode</BodyFluid.XRayFolderPump>
-  <BodyFluid.XRayFolderLactationCare>Lactation care</BodyFluid.XRayFolderLactationCare>
-  <BodyFluid.XRayFolderCatheter>Catheter &amp; link</BodyFluid.XRayFolderCatheter>
   <BodyFluid.XRayFolderSterileBag>Sterile bag</BodyFluid.XRayFolderSterileBag>
-  <BodyFluid.XRayFolderGenitalGear>Genital gear &amp; pump</BodyFluid.XRayFolderGenitalGear>
-  <BodyFluid.XRayFolderMenstruationCare>Menstruation &amp; hygiene</BodyFluid.XRayFolderMenstruationCare>
   <BodyFluid.XRayFolderHood>Hood form &amp; style</BodyFluid.XRayFolderHood>
   <BodyFluid.XRayFolderSuitMaster>Living suit controls</BodyFluid.XRayFolderSuitMaster>
-  <BodyFluid.XRayFolderContract>Contract &amp; empathy</BodyFluid.XRayFolderContract>
   <BodyFluid.XRayRightClickHint>Right-click organs to control</BodyFluid.XRayRightClickHint>
   <BodyFluid.XRayMenstruationWindowBtn>Cycle</BodyFluid.XRayMenstruationWindowBtn>
   <BodyFluid.XRayCleanWombOn>Clean</BodyFluid.XRayCleanWombOn>
   <BodyFluid.XRayCleanWombOff>Stop clean</BodyFluid.XRayCleanWombOff>
-  <BodyFluid.XRayMenuCleanWombOn>Mark vaginal cleaning</BodyFluid.XRayMenuCleanWombOn>
-  <BodyFluid.XRayMenuCleanWombOff>Cancel vaginal cleaning</BodyFluid.XRayMenuCleanWombOff>
-  <BodyFluid.XRayMenuOpenWombWindow>Open menstruation womb window</BodyFluid.XRayMenuOpenWombWindow>
   <BodyFluid.MenstruationWashBlocked>Genital access is blocked; cannot clean the womb.</BodyFluid.MenstruationWashBlocked>
   <BodyFluid.XRayBirthHistory>Births: H {0} · A {1} · E {2}</BodyFluid.XRayBirthHistory>
   <BodyFluid.XRayDevReloadBtn>Reload XRay</BodyFluid.XRayDevReloadBtn>

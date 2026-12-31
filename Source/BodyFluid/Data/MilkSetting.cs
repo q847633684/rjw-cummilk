@@ -2,14 +2,6 @@ using Verse;
 
 namespace BodyFluid.Data;
 
-/// <summary>挤奶班次策略（提案 B：前奶 / 后奶时机决策）。</summary>
-public enum MilkShiftMode : byte
-{
-    Any = 0,
-    ForemilkHigh = 1,
-    HindmilkLow = 2,
-}
-
 /// <summary>逐人：自挤手/机、被喂食、亲喂/挤奶优先侧。他人名单在 Comp。见 记忆库/要点.md。</summary>
 public class MilkSettings : IExposable
 {
@@ -24,8 +16,6 @@ public class MilkSettings : IExposable
     public int preferPairIndex = -1;
     /// <summary>优先乳对的稳定父级 RJW 乳房 loadID：-1=自动（优先于 preferPairIndex）。</summary>
     public int preferPairLoadId = -1;
-    /// <summary>自动挤奶班次策略：随时 / 偏前奶（≥70%）/ 偏后奶（25%~55%）。</summary>
-    public MilkShiftMode milkShiftMode = MilkShiftMode.Any;
 
     public void ExposeData()
     {
@@ -36,7 +26,6 @@ public class MilkSettings : IExposable
         Scribe_Values.Look(ref preferMilkSide, "BodyFluid.PreferMilkSide", BreastSidePreference.Auto);
         Scribe_Values.Look(ref preferPairIndex, "BodyFluid.PreferPairIndex", -1);
         Scribe_Values.Look(ref preferPairLoadId, "BodyFluid.PreferPairLoadId", -1);
-        Scribe_Values.Look(ref milkShiftMode, "BodyFluid.MilkShiftMode", MilkShiftMode.Any);
     }
 
     public MilkSettings Copy()
@@ -49,8 +38,7 @@ public class MilkSettings : IExposable
             preferBreastfeedSide = preferBreastfeedSide,
             preferMilkSide = preferMilkSide,
             preferPairIndex = preferPairIndex,
-            preferPairLoadId = preferPairLoadId,
-            milkShiftMode = milkShiftMode
+            preferPairLoadId = preferPairLoadId
         };
     }
 }

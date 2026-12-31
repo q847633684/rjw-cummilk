@@ -422,6 +422,13 @@ public class GameComponent_SiblingBond : GameComponent
             if (!SiblingBondUtility.IsAdultSiblingRomancePair(lo, hi)) continue;
             if (lo.Map != hi.Map) continue;
             SiblingBondSocialHelper.TickPair(this, lo, hi, rec);
+            if (!rec.twinContract && SiblingBondRitualUtility.CanPerformTwinContract(lo, out _))
+                SiblingBondRitualUtility.TryPerformTwinContract(lo);
+            else if (rec.twinContract && !rec.deepEmpathy && rec.pairStatus == SiblingBondStatus.Normal)
+            {
+                rec.deepEmpathy = true;
+                TwinBondUtility.SyncEmpathyHediff(lo, hi, true);
+            }
             TwinBondUtility.TickPairLowFrequency(lo, hi);
         }
     }

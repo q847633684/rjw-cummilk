@@ -510,12 +510,8 @@
     <BodyFluid.SiblingBond.FailOpinion>双方好感不足。</BodyFluid.SiblingBond.FailOpinion>
     <BodyFluid.SiblingBond.FailPrivateRoom>需在双人私密卧室。</BodyFluid.SiblingBond.FailPrivateRoom>
     <BodyFluid.SiblingBond.FailAlreadyContract>已缔结契约。</BodyFluid.SiblingBond.FailAlreadyContract>
-    <BodyFluid.SiblingBond.Gizmo.Contract>双生契约仪式</BodyFluid.SiblingBond.Gizmo.Contract>
-    <BodyFluid.SiblingBond.Gizmo.ContractDesc>一次性仪式：永久契约标记并开启深度共鸣。</BodyFluid.SiblingBond.Gizmo.ContractDesc>
     <BodyFluid.SiblingBond.Gizmo.MutualLock>双生互锁</BodyFluid.SiblingBond.Gizmo.MutualLock>
     <BodyFluid.SiblingBond.Gizmo.MutualLockDesc>对外排他与部位钥限制（危急可豁免）。</BodyFluid.SiblingBond.Gizmo.MutualLockDesc>
-    <BodyFluid.SiblingBond.Gizmo.DeepEmpathy>深度共鸣</BodyFluid.SiblingBond.Gizmo.DeepEmpathy>
-    <BodyFluid.SiblingBond.Gizmo.EmpathyDesc>同房时分担情绪与痛感。</BodyFluid.SiblingBond.Gizmo.EmpathyDesc>
     <BodyFluid.SiblingBond.ArchiveMerge>（×{0}）</BodyFluid.SiblingBond.ArchiveMerge>
     <BodyFluid.SiblingBond.Archive.Intimacy>亲密 · 第 {0} 天</BodyFluid.SiblingBond.Archive.Intimacy>
     <BodyFluid.SiblingBond.Archive.Reunion>重逢 · 第 {0} 天</BodyFluid.SiblingBond.Archive.Reunion>
@@ -1338,15 +1334,8 @@
   <BodyFluid.BioTaiji.SuiteBonus>闭环护理室 +20%</BodyFluid.BioTaiji.SuiteBonus>
   <BodyFluid.BioTaiji.PiercingBonus>导流穿孔 ×{0}</BodyFluid.BioTaiji.PiercingBonus>
   <BodyFluid.SiblingBond.CardTitle>同源双生羁绊 · {0}</BodyFluid.SiblingBond.CardTitle>
-  <BodyFluid.SiblingBond.FormContractBtn>立双生契约</BodyFluid.SiblingBond.FormContractBtn>
   <BodyFluid.SiblingBond.ContractSigned>已结双生契</BodyFluid.SiblingBond.ContractSigned>
-  <BodyFluid.SiblingBond.EmpathyOn>深度共鸣：开</BodyFluid.SiblingBond.EmpathyOn>
-  <BodyFluid.SiblingBond.EmpathyOff>深度共鸣：关</BodyFluid.SiblingBond.EmpathyOff>
   <BodyFluid.SiblingBond.ArchiveEmpty>暂无羁绊里程碑记录</BodyFluid.SiblingBond.ArchiveEmpty>
-  <BodyFluid.MilkShift.Any>班次：随时挤</BodyFluid.MilkShift.Any>
-  <BodyFluid.MilkShift.Foremilk>班次：偏前奶(≥70%)</BodyFluid.MilkShift.Foremilk>
-  <BodyFluid.MilkShift.Hindmilk>班次：偏后奶(≤55%)</BodyFluid.MilkShift.Hindmilk>
-  <BodyFluid.MilkShift.Tip>切换自动挤奶时机：随时 / 满 ≥70%（解渴前奶）/ 中低水位（高营养后奶，≥95% 防胀兜底）</BodyFluid.MilkShift.Tip>
   <BodyFluid.MilkPairPrefAuto>优先乳对：自动</BodyFluid.MilkPairPrefAuto>
   <BodyFluid.MilkPairPrefN>优先乳对：第 {0} 对</BodyFluid.MilkPairPrefN>
   <BodyFluid.MilkPairPrefTip>多对乳房角色可指定优先扣池的乳对（亲喂/机挤分工）</BodyFluid.MilkPairPrefTip>
@@ -1401,14 +1390,11 @@
   <BodyFluid.UiFertilityToggleBlocked>生育开关：禁用</BodyFluid.UiFertilityToggleBlocked>
   <BodyFluid.UiFertilityToggleNormal>生育开关：正常</BodyFluid.UiFertilityToggleNormal>
   <BodyFluid.UiFertilityToggleEnhanced>生育开关：增强</BodyFluid.UiFertilityToggleEnhanced>
-  <BodyFluid.UiFertilityToggleTip>复用 RJW 高科技义体生育开关，循环切换：禁用（ImpregnationBlocker）→ 正常 → 增强（FertilityEnhancer）。</BodyFluid.UiFertilityToggleTip>
   <BodyFluid.UiNeedSexHorny>性欲：{0}（饥渴）</BodyFluid.UiNeedSexHorny>
   <BodyFluid.UiNeedSexLabel>性欲：{0}</BodyFluid.UiNeedSexLabel>
   <BodyFluid.UiRjwDesigComfort>慰藉</BodyFluid.UiRjwDesigComfort>
   <BodyFluid.UiRjwDesigService>侍奉</BodyFluid.UiRjwDesigService>
   <BodyFluid.UiRjwDesigBreeding>繁育</BodyFluid.UiRjwDesigBreeding>
-  <BodyFluid.NhtOpenXRayBtn>X光</BodyFluid.NhtOpenXRayBtn>
-  <BodyFluid.NhtMenuOpenXRay>打开动态 X 光透视...</BodyFluid.NhtMenuOpenXRay>
   <BodyFluid.UiOpenXRayBtn>X光</BodyFluid.UiOpenXRayBtn>
   <BodyFluid.UiOpenXRayTip>打开独立非阻塞高清动态 2D X 光四腔室透视窗</BodyFluid.UiOpenXRayTip>
   <BodyFluid.XRaySubtitle>实时 2D 动态 X 光四腔室剖面透视</BodyFluid.XRaySubtitle>
@@ -1470,8 +1456,6 @@
   <BodyFluid.TopoAnus>后庭</BodyFluid.TopoAnus>
   <BodyFluid.TopoWear>总览</BodyFluid.TopoWear>
   <BodyFluid.LivingLatexTube.NipplePriorityHint>{0} 处于泌乳期且乳头缺失，培养仓将优先再生乳头以恢复自然排乳。</BodyFluid.LivingLatexTube.NipplePriorityHint>
-  <BodyFluid.NhtOpenWhitelistBtn>白名单</BodyFluid.NhtOpenWhitelistBtn>
-  <BodyFluid.NhtOpenQuickCtrlBtn>操控▾</BodyFluid.NhtOpenQuickCtrlBtn>
   <BodyFluid.NhtMenuLockPart>锁定：{0}</BodyFluid.NhtMenuLockPart>
   <BodyFluid.NhtMenuUnlockPart>解锁：{0}</BodyFluid.NhtMenuUnlockPart>
   <BodyFluid.NhtMenuCycleBodyForm>切换衣形 → {0}</BodyFluid.NhtMenuCycleBodyForm>
@@ -1489,25 +1473,15 @@
   <BodyFluid.MapLockUnlockGear>解锁：{0}</BodyFluid.MapLockUnlockGear>
   <BodyFluid.MapLockModeRemote>远程</BodyFluid.MapLockModeRemote>
   <BodyFluid.MapLockModeWalk>跑过去</BodyFluid.MapLockModeWalk>
-  <BodyFluid.XRayMenuLockedNeedUnlock>🔒 已锁定 — 需要 {0} 解锁</BodyFluid.XRayMenuLockedNeedUnlock>
-  <BodyFluid.XRayMenuNoControls>当前部位无可用操控</BodyFluid.XRayMenuNoControls>
   <BodyFluid.KeyholderFallback>持钥人</BodyFluid.KeyholderFallback>
   <BodyFluid.XRayFolderPump>吸乳泵挡位</BodyFluid.XRayFolderPump>
-  <BodyFluid.XRayFolderLactationCare>泌乳护理</BodyFluid.XRayFolderLactationCare>
-  <BodyFluid.XRayFolderCatheter>导尿管与连管</BodyFluid.XRayFolderCatheter>
   <BodyFluid.XRayFolderSterileBag>无菌袋管理</BodyFluid.XRayFolderSterileBag>
-  <BodyFluid.XRayFolderGenitalGear>私处器具与泵</BodyFluid.XRayFolderGenitalGear>
-  <BodyFluid.XRayFolderMenstruationCare>月经与清洁护理</BodyFluid.XRayFolderMenstruationCare>
   <BodyFluid.XRayFolderHood>头套形态与外观</BodyFluid.XRayFolderHood>
   <BodyFluid.XRayFolderSuitMaster>活体衣总控</BodyFluid.XRayFolderSuitMaster>
-  <BodyFluid.XRayFolderContract>契约与共情</BodyFluid.XRayFolderContract>
   <BodyFluid.XRayRightClickHint>右键器官操控</BodyFluid.XRayRightClickHint>
   <BodyFluid.XRayMenstruationWindowBtn>月经窗</BodyFluid.XRayMenstruationWindowBtn>
   <BodyFluid.XRayCleanWombOn>清洗</BodyFluid.XRayCleanWombOn>
   <BodyFluid.XRayCleanWombOff>取消清洗</BodyFluid.XRayCleanWombOff>
-  <BodyFluid.XRayMenuCleanWombOn>标记阴道清洗</BodyFluid.XRayMenuCleanWombOn>
-  <BodyFluid.XRayMenuCleanWombOff>取消阴道清洗</BodyFluid.XRayMenuCleanWombOff>
-  <BodyFluid.XRayMenuOpenWombWindow>打开月经子宫窗</BodyFluid.XRayMenuOpenWombWindow>
   <BodyFluid.MenstruationWashBlocked>生殖道受阻，无法清洗子宫。</BodyFluid.MenstruationWashBlocked>
   <BodyFluid.XRayBirthHistory>生育: 人{0} · 兽{1} · 卵{2}</BodyFluid.XRayBirthHistory>
   <BodyFluid.XRayDevReloadBtn>重载 XRay</BodyFluid.XRayDevReloadBtn>

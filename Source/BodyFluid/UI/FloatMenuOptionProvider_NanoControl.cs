@@ -567,6 +567,7 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
             }
         }
 
+        AddAbsorbSwapControls(opts, actor, target, genital: false, isSelf, armbinder, canTouch);
         return opts;
     }
 
@@ -628,6 +629,8 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
             }
         }
 
+        AddChastityCageControls(opts, actor, target, isSelf, armbinder, canTouch);
+        AddAbsorbSwapControls(opts, actor, target, genital: true, isSelf, armbinder, canTouch);
         return opts;
     }
 
@@ -670,6 +673,7 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
         }
 
         AddSterileBagControls(opts, actor, target, nano, isSelf, armbinder, canTouch);
+        AddCatheterLinkControls(opts, actor, target, isSelf, armbinder, canTouch);
         return opts;
     }
 
@@ -1147,10 +1151,135 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
                 if (!addedBagControls)
                 {
                     AddSterileBagControls(opts, actor, target, null, isSelf, armbinder, canTouch);
+                    AddCatheterLinkControls(opts, actor, target, isSelf, armbinder, canTouch);
                     addedBagControls = true;
                 }
             }
         }
+
+        if ((coveredOpenings & NanoOpeningFlags.Breasts) == 0)
+            AddAbsorbSwapControls(opts, actor, target, genital: false, isSelf, armbinder, canTouch);
+        if ((coveredOpenings & NanoOpeningFlags.Genitals) == 0)
+        {
+            AddChastityCageControls(opts, actor, target, isSelf, armbinder, canTouch);
+            AddAbsorbSwapControls(opts, actor, target, genital: true, isSelf, armbinder, canTouch);
+        }
+
         return opts;
+    }
+
+    static void AddCatheterLinkControls(
+        List<FloatMenuOption> opts,
+        Pawn actor,
+        Pawn target,
+        bool isSelf,
+        bool armbinder,
+        bool canTouch)
+    {
+        if (!CatheterLinkUtility.TryGetActiveLink(target, out Pawn linkPartner) || linkPartner == null) return;
+        string flowLabel = CatheterLinkUtility.FlowModeLabel(target, linkPartner);
+        opts.Add(MakeActionOption(flowLabel, actor, target, UnifiedBodyPort.Urethra, isSelf, armbinder, canTouch, false,
+            () => CatheterLinkUtility.CycleFlowMode(target, linkPartner)));
+        bool paused = CatheterLinkUtility.IsAutoLinkPaused(target);
+        string linkLabel = (paused ? "BodyFluid.CatheterLinkPaused" : "BodyFluid.CatheterLinkToggle").Translate();
+        opts.Add(MakeActionOption(linkLabel, actor, target, UnifiedBodyPort.Urethra, isSelf, armbinder, canTouch, false,
+            () => CatheterLinkUtility.SetAutoLinkPaused(target, !paused)));
+    }
+
+    static void AddChastityCageControls(
+        List<FloatMenuOption> opts,
+        Pawn actor,
+        Pawn target,
+        bool isSelf,
+        bool armbinder,
+        bool canTouch)
+    {
+        var worn = target.apparel?.WornApparel;
+        if (worn == null) return;
+        Apparel cage = null;
+        Comp_ChastityCageSize sizeComp = null;
+        for (int i = 0; i < worn.Count; i++)
+        {
+            Comp_ChastityCageSize sc = worn[i]?.TryGetComp<Comp_ChastityCageSize>();
+            if (sc != null)
+            {
+                cage = worn[i];
+                sizeComp = sc;
+                break;
+            }
+        }
+        if (cage == null || sizeComp == null) return;
+
+        string title = "BodyFluid.ChastityCage.SizeGizmo".Translate(Comp_ChastityCageSize.SizeLabel(sizeComp.Size));
+        bool locked = Comp_LockableApparel.IsLockedApparel(cage);
+        bool hasPerm = locked
+            ? (RjwBondageHelper.HasMatchingHolokey(actor, cage) || BodyPortResolver.IsRemoteControlAllowed(actor, target, UnifiedBodyPort.Genitals))
+            : isSelf;
+        if (!hasPerm)
+        {
+            if (isSelf && locked)
+                opts.Add(new FloatMenuOption("BodyFluid.NanoMenu.LockedGroupTag".Translate(title), null));
+            return;
+        }
+
+        opts.Add(new FloatMenuOption(title + " ▸", () =>
+        {
+            ChastityCageSize[] sizes = { ChastityCageSize.Standard, ChastityCageSize.Small, ChastityCageSize.Micro };
+            var sub = new List<FloatMenuOption>(3);
+            for (int i = 0; i < sizes.Length; i++)
+            {
+                ChastityCageSize sz = sizes[i];
+                string prefix = sizeComp.Size == sz ? "● " : "○ ";
+                sub.Add(MakeActionOption(prefix + Comp_ChastityCageSize.SizeLabel(sz),
+                    actor, target, UnifiedBodyPort.Genitals, isSelf, armbinder, canTouch, false,
+                    () => sizeComp.SetSize(sz)));
+            }
+            Find.WindowStack?.Add(new FloatMenu(sub));
+        }));
+    }
+
+    static void AddAbsorbSwapControls(
+        List<FloatMenuOption> opts,
+        Pawn actor,
+        Pawn target,
+        bool genital,
+        bool isSelf,
+        bool armbinder,
+        bool canTouch)
+    {
+        var worn = target.apparel?.WornApparel;
+        if (worn == null) return;
+        Apparel found = null;
+        Comp_ApparelFluidAbsorb absorb = null;
+        for (int i = 0; i < worn.Count; i++)
+        {
+            Apparel ap = worn[i];
+            Comp_ApparelFluidAbsorb ab = ap?.TryGetComp<Comp_ApparelFluidAbsorb>();
+            if (ab == null) continue;
+            if (!(genital ? ab.AbsorbsGenital : ab.AbsorbsMilk)) continue;
+            if (ab.FillRatio < 0.75f) continue;
+            found = ap;
+            absorb = ab;
+            break;
+        }
+        if (found == null || absorb == null) return;
+
+        string label = (genital ? "BodyFluid.AbsorbSwapUnderwear" : "BodyFluid.AbsorbSwapPad").Translate();
+        UnifiedBodyPort port = genital ? UnifiedBodyPort.Genitals : UnifiedBodyPort.Breasts;
+        bool locked = Comp_LockableApparel.IsLockedApparel(found);
+        bool hasPerm = !locked || RjwBondageHelper.HasMatchingHolokey(actor, found)
+            || BodyPortResolver.IsRemoteControlAllowed(actor, target, port);
+        if (!hasPerm)
+        {
+            if (isSelf && locked)
+                opts.Add(new FloatMenuOption("BodyFluid.NanoMenu.LockedGroupTag".Translate(label), null));
+            return;
+        }
+
+        opts.Add(MakeActionOption(label, actor, target, port, isSelf, armbinder, canTouch, false, () =>
+        {
+            absorb.ClearStored();
+            RealisticOverflowWetHelper.OnPadSwap(target);
+        }));
     }
 }

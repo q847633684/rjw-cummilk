@@ -113,7 +113,6 @@ public static class EmTransientCache
         MilkingChestDropVisualHelper.ClearTransientCaches();
         RjwPartListCache.Clear();
         Window_ProducerRestrictions.ClearTransientCaches();
-        NiceHealthTabQuickMenu.ClearTransientCaches();
         Cumpilation.Bukkake.Visuals.BukkakeTierCache.Clear();
         CatheterFlowUtility.ClearTransientCaches();
         SiblingGenesCompat.ClearTransientCaches();

@@ -21,7 +21,6 @@ namespace BodyFluid.Compat;
 public static class NiceHealthTabCompat
 {
     static bool _applied;
-    static MethodInfo _drawHealthCard;
 
     static bool? _installed;
 
@@ -38,14 +37,6 @@ public static class NiceHealthTabCompat
             {
                 TryIgnoreBenignHediffs();
                 TryInstallDefaultHumanIndexGuard(harmony);
-            }
-            var healthUtil = typeof(HealthCardUtility);
-            _drawHealthCard = AccessTools.Method(healthUtil, "DrawPawnHealthCard",
-                new[] { typeof(Rect), typeof(Pawn), typeof(bool), typeof(bool) });
-            if (_drawHealthCard != null)
-            {
-                harmony.Patch(_drawHealthCard, postfix: new HarmonyMethod(typeof(NiceHealthTabCompat), nameof(DrawHealthCard_Postfix)));
-                Log.Message("[BodyFluid] Health card overlay hook active.");
             }
         }
         catch (Exception ex)
@@ -267,71 +258,5 @@ public static class NiceHealthTabCompat
         if (index < 0 || index > _maxVanillaKey || __result != index) return;
         if (_vanillaHumanShiftMap.TryGetValue(index, out int mapped))
             __result = mapped;
-    }
-
-    static LoadedLanguage _cachedBtnLang;
-    static string _cachedCtrlLbl;
-    static float _cachedCtrlW;
-    static string _cachedXRayLbl;
-    static float _cachedXRayW;
-    static string _cachedWlLbl;
-    static float _cachedWlW;
-
-    static void EnsureHealthCardButtonCache()
-    {
-        LoadedLanguage lang = LanguageDatabase.activeLanguage;
-        if (_cachedBtnLang == lang && _cachedCtrlLbl != null) return;
-        _cachedBtnLang = lang;
-        _cachedCtrlLbl = "BodyFluid.NhtOpenQuickCtrlBtn".Translate();
-        _cachedCtrlW = Mathf.Max(54f, Text.CalcSize(_cachedCtrlLbl).x + 10f);
-        _cachedXRayLbl = "BodyFluid.NhtOpenXRayBtn".Translate();
-        _cachedXRayW = Mathf.Max(54f, Text.CalcSize(_cachedXRayLbl).x + 10f);
-        _cachedWlLbl = "BodyFluid.NhtOpenWhitelistBtn".Translate();
-        _cachedWlW = Mathf.Max(54f, Text.CalcSize(_cachedWlLbl).x + 10f);
-    }
-
-    public static void DrawHealthCard_Postfix(Rect rect, Pawn pawn)
-    {
-        // 仅当 Nice Health Tab 与独立模组 TianTian.AnatomyXRay 同时加载时让位给纸娃娃；单装 NHT 时保留健康卡快捷按钮
-        if ((Installed && AnatomyXRayCompat.IsActive) || pawn == null || !pawn.RaceProps.Humanlike || !pawn.IsAdult()) return;
-
-        var prevFont = Text.Font;
-        var prev = GUI.color;
-        try
-        {
-            Text.Font = GameFont.Tiny;
-            EnsureHealthCardButtonCache();
-            const float btnH = 20f;
-            const float gap = 4f;
-            float y = rect.yMax - btnH - 6f;
-            float curX = rect.xMax - 6f;
-
-            curX -= _cachedCtrlW;
-            if (Widgets.ButtonText(new Rect(curX, y, _cachedCtrlW, btnH), _cachedCtrlLbl))
-                NiceHealthTabQuickMenu.OpenOverview(pawn);
-
-            if (AnatomyXRayCompat.IsActive)
-            {
-                curX -= gap + _cachedXRayW;
-                if (Widgets.ButtonText(new Rect(curX, y, _cachedXRayW, btnH), _cachedXRayLbl))
-                {
-                    AnatomyXRayCompat.TryOpenWindow(pawn, pawn.IsLactating() ? "Mammary" : "Pelvic");
-                }
-            }
-
-            curX -= gap + _cachedWlW;
-            if (Widgets.ButtonText(new Rect(curX, y, _cachedWlW, btnH), _cachedWlLbl))
-            {
-                FluidAccessPartFocus focus = pawn.IsLactating()
-                    ? FluidAccessPartFocus.Breasts
-                    : FluidAccessPartFocus.All;
-                Window_ProducerRestrictions.OpenFocused(pawn, focus);
-            }
-        }
-        finally
-        {
-            Text.Font = prevFont;
-            GUI.color = prev;
-        }
     }
 }
