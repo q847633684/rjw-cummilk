@@ -7,7 +7,7 @@
 		<category>Item</category>
 		<soul_type>BodyFluid.Gear.anal_plug_soul</soul_type>
 		<thingCategories>
-			<li>BodyFluid_PumpsPlugs</li>
+			<li>BodyFluid_FluidCare</li>
 		</thingCategories>
 		<selectable>True</selectable>
 		<pathCost>10</pathCost>

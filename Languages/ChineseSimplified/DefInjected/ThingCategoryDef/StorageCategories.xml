@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
     <BodyFluid_Lewd.label>情趣</BodyFluid_Lewd.label>
-    <BodyFluid_FluidCare.label>护理</BodyFluid_FluidCare.label>
-    <BodyFluid_PumpsPlugs.label>泵和塞</BodyFluid_PumpsPlugs.label>
-    <BodyFluid_Nipple.label>乳头</BodyFluid_Nipple.label>
-    <BodyFluid_Vibrators.label>震动器</BodyFluid_Vibrators.label>
-    <BodyFluid_ActiveLatex.label>活性乳胶与纳米装备</BodyFluid_ActiveLatex.label>
-    <BodyFluid_LatexWear.label>乳胶服装</BodyFluid_LatexWear.label>
-    <BodyFluid_S16Wear.label>S16 情趣服装</BodyFluid_S16Wear.label>
+    <BodyFluid_FluidCare.label>体液护理与泵具</BodyFluid_FluidCare.label>
+    <BodyFluid_LatexWear.label>乳胶日常与情趣服饰</BodyFluid_LatexWear.label>
+    <BodyFluid_ActiveLatex.label>活性乳胶与重型外骨骼</BodyFluid_ActiveLatex.label>
+    <BodyFluid_Nipple.label>乳头饰具与电动器具</BodyFluid_Nipple.label>
+    <BodyFluid_BondageGear.label>拘束与贞操装备</BodyFluid_BondageGear.label>
 </LanguageData>

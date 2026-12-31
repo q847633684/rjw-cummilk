@@ -28,7 +28,7 @@
 			<li>BasicClothing</li>
 		</tradeTags>
 		<thingCategories>
-			<li>Apparel</li>
+			<li>BodyFluid_FluidCare</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>200</MaxHitPoints>

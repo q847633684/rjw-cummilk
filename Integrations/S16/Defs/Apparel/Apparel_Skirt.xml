@@ -19,7 +19,7 @@
       <EquipDelay>3.0</EquipDelay>
     </statBases>
     <thingCategories>
-      <li>S16_Skirt</li>
+      <li>BodyFluid_LatexWear</li>
     </thingCategories>
     <equippedStatOffsets>
       <SexSatisfaction>0.2</SexSatisfaction>

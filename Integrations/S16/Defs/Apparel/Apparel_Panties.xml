@@ -25,12 +25,12 @@
             <SexSatisfaction>0.2</SexSatisfaction>
         </equippedStatOffsets>
         <thingCategories>
-            <li>S16_Underwear</li>
+            <li>BodyFluid_LatexWear</li>
         </thingCategories>
         <apparel>
             <countsAsClothingForNudity>false</countsAsClothingForNudity>
             <bodyPartGroups>
-                <li>Legs</li>
+                <li>GenitalsBPG</li>
             </bodyPartGroups>
             <wornGraphicPath>Things/Apparel/Panties/MicroThong/S16Panties1</wornGraphicPath>
             <layers>
@@ -83,11 +83,11 @@
             <SexSatisfaction>0.1</SexSatisfaction>
         </equippedStatOffsets>
         <thingCategories>
-            <li>S16_Underwear</li>
+            <li>BodyFluid_LatexWear</li>
         </thingCategories>
         <apparel>
             <bodyPartGroups>
-                <li>Legs</li>
+                <li>GenitalsBPG</li>
             </bodyPartGroups>
             <wornGraphicPath>Things/Apparel/Panties/Thong/S16Panties2</wornGraphicPath>
             <layers>
@@ -140,11 +140,11 @@
             <SexSatisfaction>0.1</SexSatisfaction>
         </equippedStatOffsets>
         <thingCategories>
-            <li>S16_Underwear</li>
+            <li>BodyFluid_LatexWear</li>
         </thingCategories>
         <apparel>
             <bodyPartGroups>
-                <li>Legs</li>
+                <li>GenitalsBPG</li>
             </bodyPartGroups>
             <wornGraphicPath>Things/Apparel/Panties/HighThong/S16Panties4</wornGraphicPath>
             <layers>
@@ -197,12 +197,12 @@
             <SexSatisfaction>0.1</SexSatisfaction>
         </equippedStatOffsets>
         <thingCategories>
-            <li>S16_Underwear</li>
+            <li>BodyFluid_LatexWear</li>
         </thingCategories>
         <apparel>
             <countsAsClothingForNudity>false</countsAsClothingForNudity>
             <bodyPartGroups>
-                <li>Legs</li>
+                <li>GenitalsBPG</li>
             </bodyPartGroups>
             <wornGraphicPath>Things/Apparel/Panties/Tape/S16Panties3</wornGraphicPath>
             <layers>

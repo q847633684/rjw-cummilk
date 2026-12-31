@@ -38,7 +38,7 @@
 			</skillRequirements>
 		</recipeMaker>
 		<thingCategories>
-			<li>BodyFluid_PumpsPlugs</li>
+			<li>BodyFluid_FluidCare</li>
 		</thingCategories>
 		<apparel>
 			<countsAsClothingForNudity>false</countsAsClothingForNudity>

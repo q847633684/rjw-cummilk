@@ -4,7 +4,7 @@
 	<RecipeDef>
 		<defName>BodyFluid_FitHololockCore</defName>
 		<label>fit hololock core</label>
-		<description>Install a hololock core into an unlocked lockable garment (ordinary latex wear, portable pump, or catheter), preserving its quality, dye, durability, and producer stamp. Once fitted, forcing another pawn to wear it automatically locks it and produces a matching Holokey.</description>
+		<description>Install a hololock core into an unlocked lockable garment (latex wear, active latex, nano suit, vacuum suit, portable pump, catheter, or plug), preserving its quality, dye, durability, and producer stamp. Once fitted, forcing another pawn to wear it automatically locks it and produces a matching Holokey.</description>
 		<jobString>Fitting hololock core.</jobString>
 		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 		<workSkill>Crafting</workSkill>
@@ -38,6 +38,16 @@
 						<li>RDF_LatexFaceMask</li>
 						<li>RDF_DollMask</li>
 						<li>RDF_DollCollar</li>
+				<li>RDF_Dollsuit</li>
+				<li>RDF_VacSuit</li>
+				<li>RDF_VacHelmet</li>
+				<li>RDF_ArmoredVacSuit</li>
+				<li>RDF_ArmoredVacHelmet</li>
+						<li>RDF_Dollsuit</li>
+						<li>RDF_VacSuit</li>
+						<li>RDF_VacHelmet</li>
+						<li>RDF_ArmoredVacSuit</li>
+						<li>RDF_ArmoredVacHelmet</li>
 						<li>BodyFluid_NanoBodysuit</li>
 						<li>BodyFluid_CyberBitchSuit</li>
 						<li>BodyFluid_CyberBitchSuitHelmet</li>

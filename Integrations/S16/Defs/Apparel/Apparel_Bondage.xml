@@ -21,7 +21,7 @@
 	  <StuffEffectMultiplierArmor>0.3</StuffEffectMultiplierArmor>
     </statBases>
     <thingCategories>
-      <li>S16_Bondage</li>
+      <li>BodyFluid_BondageGear</li>
     </thingCategories>
     <equippedStatOffsets>
       <SexSatisfaction>0.2</SexSatisfaction>
@@ -53,6 +53,7 @@
 			</partsToAffect>
 		</li>
     <li><compClass>CompColorable</compClass></li>
+          <li Class="BodyFluid.Gear.CompProperties_LockableApparel" />
     </comps>
 	<recipeMaker>
       <recipeUsers>
@@ -92,7 +93,7 @@
 	  <StuffEffectMultiplierArmor>0.2</StuffEffectMultiplierArmor>
     </statBases>
     <thingCategories>
-      <li>S16_Bondage</li>
+      <li>BodyFluid_BondageGear</li>
     </thingCategories>
     <equippedStatOffsets>
       <SexSatisfaction>0.2</SexSatisfaction>

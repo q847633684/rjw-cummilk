@@ -26,7 +26,7 @@
       <SexSatisfaction>0.2</SexSatisfaction>
     </equippedStatOffsets>
     <thingCategories>
-      <li>S16_Armor</li>
+      <li>BodyFluid_ActiveLatex</li>
     </thingCategories>
 	<tradeTags>
       <li>HiTechArmor</li>

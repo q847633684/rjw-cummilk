@@ -5,7 +5,7 @@
 		<thingClass>rjw.bondage_gear</thingClass>
 		<category>Item</category>
 		<thingCategories>
-			<li>Bondage</li>
+			<li>BodyFluid_BondageGear</li>
 		</thingCategories>
 		<selectable>True</selectable>
 		<pathCost>10</pathCost>

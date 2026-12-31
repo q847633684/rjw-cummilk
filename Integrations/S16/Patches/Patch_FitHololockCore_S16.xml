@@ -5,12 +5,14 @@
 		<xpath>Defs/RecipeDef[defName="BodyFluid_FitHololockCore"]/ingredients/li[1]/filter/thingDefs</xpath>
 		<value>
 			<li>S16_NippleWristCuffs</li>
+			<li>S16_ChainHarnessA</li>
 		</value>
 	</Operation>
 	<Operation Class="PatchOperationAdd">
 		<xpath>Defs/RecipeDef[defName="BodyFluid_FitHololockCore"]/fixedIngredientFilter/thingDefs</xpath>
 		<value>
 			<li>S16_NippleWristCuffs</li>
+			<li>S16_ChainHarnessA</li>
 		</value>
 	</Operation>
 </Patch>

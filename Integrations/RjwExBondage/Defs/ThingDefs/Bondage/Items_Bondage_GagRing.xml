@@ -6,7 +6,7 @@
 		<label>ring gag</label>
 		<description>A ring gag that prevents talking and allows oral interaction. Can be fitted with a hololock.</description>
 		<thingCategories>
-			<li>BodyFluid_PumpsPlugs</li>
+			<li>BodyFluid_BondageGear</li>
 		</thingCategories>
 		<graphicData>
 			<texPath>Items/GagRing/gag_ring</texPath>

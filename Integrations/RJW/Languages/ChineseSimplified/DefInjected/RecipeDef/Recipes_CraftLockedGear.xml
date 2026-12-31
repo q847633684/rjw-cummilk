@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 	<BodyFluid_FitHololockCore.label>为服装装配全息锁芯</BodyFluid_FitHololockCore.label>
-	<BodyFluid_FitHololockCore.description>为无锁可锁服装（普通乳胶衣、便携泵或导尿管）装配全息锁芯，保留原品质、染色、耐久与产主印记。装配后，由他人为目标穿戴时会自动落锁并生成唯一配对实体钥匙。</BodyFluid_FitHololockCore.description>
+	<BodyFluid_FitHololockCore.description>为无锁可锁服装（普通/活性乳胶衣、纳米衣、真空服、便携泵、导尿管或塞具）装配全息锁芯，保留原品质、染色、耐久与产主印记。装配后，由他人为目标穿戴时会自动落锁并生成唯一配对实体钥匙。</BodyFluid_FitHololockCore.description>
 	<BodyFluid_FitHololockCore.jobString>正在装配全息锁芯。</BodyFluid_FitHololockCore.jobString>
 </LanguageData>

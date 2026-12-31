@@ -25,8 +25,8 @@
             <li>BodyFluid_FluidCare</li>
         </thingCategories>
         <apparel>
-            <bodyPartGroups><li>Torso</li></bodyPartGroups>
-            <layers><li>OnSkin</li></layers>
+            <bodyPartGroups><li>ChestBPG</li></bodyPartGroups>
+            <layers><li>BeltsOnSkinBondage</li></layers>
             <wornGraphicPath>Things/Pawn/Humanlike/Apparel/NursingPad/NursingPad_Dry</wornGraphicPath>
             <tags><li>BodyFluid</li><li>SizedApparel_IgnorBreastSize</li></tags>
             <developmentalStageFilter>Adult</developmentalStageFilter>
@@ -64,7 +64,7 @@
             <li>BodyFluid_FluidCare</li>
         </thingCategories>
         <apparel>
-            <bodyPartGroups><li>Torso</li></bodyPartGroups>
+            <bodyPartGroups><li>ChestBPG</li></bodyPartGroups>
             <layers><li>BeltsOnSkinBondage</li></layers>
             <wornGraphicPath>Things/Pawn/Humanlike/Apparel/NursingPad/NursingPad_Dry</wornGraphicPath>
             <tags><li>BodyFluid</li><li>SizedApparel_IgnorBreastSize</li></tags>
@@ -144,7 +144,7 @@
         </thingCategories>
         <apparel>
             <countsAsClothingForNudity>false</countsAsClothingForNudity>
-            <bodyPartGroups><li>Torso</li></bodyPartGroups>
+            <bodyPartGroups><li>ChestBPG</li></bodyPartGroups>
             <layers><li>BeltsOnSkinBondage</li></layers>
             <wornGraphicPath>Things/Pawn/Humanlike/Apparel/NippleRing/NippleRing</wornGraphicPath>
             <tags><li>SizedApparel_IgnorBreastSize</li><li>BodyFluid_NippleJewelry</li></tags>
@@ -182,7 +182,7 @@
         </thingCategories>
         <apparel>
             <countsAsClothingForNudity>false</countsAsClothingForNudity>
-            <bodyPartGroups><li>Torso</li></bodyPartGroups>
+            <bodyPartGroups><li>ChestBPG</li></bodyPartGroups>
             <layers><li>BeltsOnSkinBondage</li></layers>
             <wornGraphicPath>Things/Pawn/Humanlike/Apparel/NippleBarbell/NippleBarbell</wornGraphicPath>
             <tags><li>SizedApparel_IgnorBreastSize</li><li>BodyFluid_NippleJewelry</li></tags>
@@ -222,7 +222,7 @@
         </thingCategories>
         <apparel>
             <countsAsClothingForNudity>false</countsAsClothingForNudity>
-            <bodyPartGroups><li>Torso</li></bodyPartGroups>
+            <bodyPartGroups><li>ChestBPG</li></bodyPartGroups>
             <layers><li>BeltsOnSkinBondage</li></layers>
             <wornGraphicPath>Things/Pawn/Humanlike/Apparel/NippleClamp/NippleClamp</wornGraphicPath>
             <tags><li>SizedApparel_IgnorBreastSize</li><li>BodyFluid_NippleJewelry</li></tags>
@@ -262,7 +262,7 @@
         </thingCategories>
         <apparel>
             <countsAsClothingForNudity>false</countsAsClothingForNudity>
-            <bodyPartGroups><li>Torso</li></bodyPartGroups>
+            <bodyPartGroups><li>ChestBPG</li></bodyPartGroups>
             <layers><li>BeltsOnSkinBondage</li></layers>
             <wornGraphicPath>Things/Pawn/Humanlike/Apparel/NipplePastie/NipplePastie</wornGraphicPath>
             <tags><li>SizedApparel_IgnorBreastSize</li><li>BodyFluid_NippleJewelry</li></tags>
@@ -295,12 +295,11 @@
             <recipeUsers><li>TableMachining</li><li>ElectricSmithy</li></recipeUsers>
         </recipeMaker>
         <thingCategories>
-            <li>BodyFluid_Vibrators</li>
             <li>BodyFluid_Nipple</li>
         </thingCategories>
         <apparel>
             <countsAsClothingForNudity>false</countsAsClothingForNudity>
-            <bodyPartGroups><li>Torso</li></bodyPartGroups>
+            <bodyPartGroups><li>ChestBPG</li></bodyPartGroups>
             <layers><li>BeltsOnSkinBondage</li></layers>
             <wornGraphicPath>Things/Pawn/Humanlike/Apparel/NippleVibrator/NippleVibrator</wornGraphicPath>
             <tags><li>SizedApparel_IgnorBreastSize</li><li>BodyFluid_NippleJewelry</li></tags>

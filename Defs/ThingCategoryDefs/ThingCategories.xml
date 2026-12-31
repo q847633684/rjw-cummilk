@@ -8,43 +8,31 @@
 
     <ThingCategoryDef>
         <defName>BodyFluid_FluidCare</defName>
-        <label>fluid care apparel</label>
-        <parent>BodyFluid_Lewd</parent>
-    </ThingCategoryDef>
-
-    <ThingCategoryDef>
-        <defName>BodyFluid_PumpsPlugs</defName>
-        <label>pumps and plugs</label>
-        <parent>BodyFluid_Lewd</parent>
-    </ThingCategoryDef>
-
-    <ThingCategoryDef>
-        <defName>BodyFluid_Nipple</defName>
-        <label>nipple jewelry</label>
-        <parent>BodyFluid_Lewd</parent>
-    </ThingCategoryDef>
-
-    <ThingCategoryDef>
-        <defName>BodyFluid_Vibrators</defName>
-        <label>vibrators</label>
-        <parent>BodyFluid_Lewd</parent>
-    </ThingCategoryDef>
-
-    <ThingCategoryDef>
-        <defName>BodyFluid_ActiveLatex</defName>
-        <label>active latex and nano gear</label>
+        <label>fluid care and pumps</label>
         <parent>BodyFluid_Lewd</parent>
     </ThingCategoryDef>
 
     <ThingCategoryDef>
         <defName>BodyFluid_LatexWear</defName>
-        <label>latex wear</label>
+        <label>latex and intimate apparel</label>
         <parent>BodyFluid_Lewd</parent>
     </ThingCategoryDef>
 
     <ThingCategoryDef>
-        <defName>BodyFluid_S16Wear</defName>
-        <label>S16 lewd apparel</label>
+        <defName>BodyFluid_ActiveLatex</defName>
+        <label>active latex and exosuits</label>
+        <parent>BodyFluid_Lewd</parent>
+    </ThingCategoryDef>
+
+    <ThingCategoryDef>
+        <defName>BodyFluid_Nipple</defName>
+        <label>nipple gear and vibrators</label>
+        <parent>BodyFluid_Lewd</parent>
+    </ThingCategoryDef>
+
+    <ThingCategoryDef>
+        <defName>BodyFluid_BondageGear</defName>
+        <label>bondage and chastity gear</label>
         <parent>BodyFluid_Lewd</parent>
     </ThingCategoryDef>
 </Defs>

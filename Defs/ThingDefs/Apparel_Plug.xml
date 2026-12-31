@@ -39,7 +39,7 @@
             </recipeUsers>
         </recipeMaker>
         <thingCategories>
-            <li>BodyFluid_PumpsPlugs</li>
+            <li>BodyFluid_FluidCare</li>
         </thingCategories>
         <apparel>
             <countsAsClothingForNudity>false</countsAsClothingForNudity>
@@ -47,7 +47,7 @@
                 <li>GenitalsBPG</li>
             </bodyPartGroups>
             <layers>
-                <li>AnalInsertableBondage</li>
+                <li>VaginalInsertableBondage</li>
             </layers>
             <wornGraphicPath>Things/Pawn/Humanlike/Apparel/VagPlug/VagPlug</wornGraphicPath>
             <tags>

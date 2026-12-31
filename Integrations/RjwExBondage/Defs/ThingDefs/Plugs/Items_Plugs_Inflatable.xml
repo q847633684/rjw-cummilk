@@ -22,7 +22,6 @@
 		<prostateBoost>0.30</prostateBoost>
 		<comps>
 			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
-				<defaultHasLockHardware>true</defaultHasLockHardware>
 				<blocksAnusWhenLocked>true</blocksAnusWhenLocked>
 			</li>
 		</comps>
@@ -43,7 +42,6 @@
 		<costStuffCount>5</costStuffCount>
 		<costList>
 			<ComponentIndustrial>1</ComponentIndustrial>
-			<Hololock>1</Hololock>
 		</costList>
 	</BodyFluid.Gear.anal_plug_def>
 </Defs>

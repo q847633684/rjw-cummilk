@@ -6,7 +6,7 @@
 		<label>ball gag</label>
 		<description>A ball gag that prevents talking and other oral interactions. Can be fitted with a hololock.</description>
 		<thingCategories>
-			<li>BodyFluid_PumpsPlugs</li>
+			<li>BodyFluid_BondageGear</li>
 		</thingCategories>
 		<graphicData>
 			<texPath>Items/GagBall/gag_ball</texPath>

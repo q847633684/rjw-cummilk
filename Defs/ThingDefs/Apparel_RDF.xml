@@ -220,7 +220,7 @@
 		<apparel>
 			<countsAsClothingForNudity>true</countsAsClothingForNudity>
 			<bodyPartGroups>
-				<li>Torso</li>
+				<li>ChestBPG</li>
 			</bodyPartGroups>
 			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/RDFLatexBra/RDFLatexBra</wornGraphicPath>
 			<layers>
@@ -300,7 +300,8 @@
 		<apparel>
 			<countsAsClothingForNudity>true</countsAsClothingForNudity>
 			<bodyPartGroups>
-				<li>Legs</li>
+				<li>GenitalsBPG</li>
+				<li>AnusBPG</li>
 			</bodyPartGroups>
 			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/RDFUnderwear/RDFUnderwear</wornGraphicPath>
 			<layers>
@@ -907,7 +908,7 @@
 			<Latex>36</Latex>
 		</costList>
 		<thingCategories>
-			<li>BodyFluid_LatexWear</li>
+			<li>BodyFluid_BondageGear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>120</MaxHitPoints>
@@ -995,7 +996,7 @@
 			<Latex>34</Latex>
 		</costList>
 		<thingCategories>
-			<li>BodyFluid_LatexWear</li>
+			<li>BodyFluid_BondageGear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>120</MaxHitPoints>
@@ -1083,7 +1084,7 @@
 			<Latex>32</Latex>
 		</costList>
 		<thingCategories>
-			<li>BodyFluid_LatexWear</li>
+			<li>BodyFluid_BondageGear</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>120</MaxHitPoints>
@@ -1225,6 +1226,13 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
+					<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
+				<blocksBreastsWhenLocked>true</blocksBreastsWhenLocked>
+				<blocksPenisWhenLocked>true</blocksPenisWhenLocked>
+				<blocksVaginaWhenLocked>true</blocksVaginaWhenLocked>
+				<blocksAnusWhenLocked>true</blocksAnusWhenLocked>
+				<blocksUrethraWhenLocked>true</blocksUrethraWhenLocked>
+			</li>
 		</comps>
 	</ThingDef>
 
@@ -1250,7 +1258,7 @@
 		</costList>
 		<tradeability>Sellable</tradeability>
 		<thingCategories>
-			<li>BodyFluid_LatexWear</li>
+			<li>BodyFluid_BondageGear</li>
 		</thingCategories>
 		<tradeTags>
 			<li>BasicClothing</li>
@@ -1478,7 +1486,7 @@
 			<ComponentIndustrial>3</ComponentIndustrial>
 		</costList>
 		<thingCategories>
-			<li>BodyFluid_LatexWear</li>
+			<li>BodyFluid_ActiveLatex</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>240</MaxHitPoints>
@@ -1529,6 +1537,15 @@
 			<canBeGeneratedToSatisfyWarmth>true</canBeGeneratedToSatisfyWarmth>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
+			<comps>
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
+				<blocksBreastsWhenLocked>true</blocksBreastsWhenLocked>
+				<blocksPenisWhenLocked>true</blocksPenisWhenLocked>
+				<blocksVaginaWhenLocked>true</blocksVaginaWhenLocked>
+				<blocksAnusWhenLocked>true</blocksAnusWhenLocked>
+				<blocksUrethraWhenLocked>true</blocksUrethraWhenLocked>
+			</li>
+		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="HatMakeableBase">
@@ -1548,7 +1565,7 @@
 			<ComponentIndustrial>2</ComponentIndustrial>
 		</costList>
 		<thingCategories>
-			<li>BodyFluid_LatexWear</li>
+			<li>BodyFluid_ActiveLatex</li>
 		</thingCategories>
 		<statBases>
 			<MaxHitPoints>180</MaxHitPoints>
@@ -1592,6 +1609,11 @@
 			<canBeDesiredForIdeo>true</canBeDesiredForIdeo>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
+			<comps>
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
+				<blocksOralWhenLocked>true</blocksOralWhenLocked>
+			</li>
+		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="ApparelMakeableBase">
@@ -1608,7 +1630,7 @@
 		<generateCommonality>0.01</generateCommonality>
 		<tradeability>All</tradeability>
 		<thingCategories>
-			<li>BodyFluid_LatexWear</li>
+			<li>BodyFluid_ActiveLatex</li>
 		</thingCategories>
 		<statBases>
 			<MarketValue>3200</MarketValue>
@@ -1653,6 +1675,15 @@
 			<canBeGeneratedToSatisfyWarmth>true</canBeGeneratedToSatisfyWarmth>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
+			<comps>
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
+				<blocksBreastsWhenLocked>true</blocksBreastsWhenLocked>
+				<blocksPenisWhenLocked>true</blocksPenisWhenLocked>
+				<blocksVaginaWhenLocked>true</blocksVaginaWhenLocked>
+				<blocksAnusWhenLocked>true</blocksAnusWhenLocked>
+				<blocksUrethraWhenLocked>true</blocksUrethraWhenLocked>
+			</li>
+		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="HatMakeableBase">
@@ -1669,7 +1700,7 @@
 		<generateCommonality>0.01</generateCommonality>
 		<tradeability>All</tradeability>
 		<thingCategories>
-			<li>BodyFluid_LatexWear</li>
+			<li>BodyFluid_ActiveLatex</li>
 		</thingCategories>
 		<statBases>
 			<MarketValue>1400</MarketValue>
@@ -1703,6 +1734,11 @@
 			<canBeDesiredForIdeo>true</canBeDesiredForIdeo>
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
+			<comps>
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
+				<blocksOralWhenLocked>true</blocksOralWhenLocked>
+			</li>
+		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="ApparelMakeableBase">
@@ -1843,7 +1879,7 @@
 			<displayPriority>220</displayPriority>
 		</recipeMaker>
 		<thingCategories>
-			<li>BodyFluid_LatexWear</li>
+			<li>BodyFluid_BondageGear</li>
 		</thingCategories>
 		<!--
 	      IMPLEMENTATION NOTE — "STRIP ON EQUIP":

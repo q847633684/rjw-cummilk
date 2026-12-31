@@ -19,7 +19,7 @@
       <EquipDelay>3</EquipDelay>
     </statBases>
     <thingCategories>
-      <li>S16_Dress</li>
+      <li>BodyFluid_LatexWear</li>
     </thingCategories>
     <equippedStatOffsets>
       <SexSatisfaction>0.2</SexSatisfaction>
@@ -80,7 +80,7 @@
       <SexSatisfaction>0.2</SexSatisfaction>
     </equippedStatOffsets>
     <thingCategories>
-      <li>S16_Dress</li>
+      <li>BodyFluid_LatexWear</li>
     </thingCategories>
     <apparel>
       <bodyPartGroups>
@@ -138,7 +138,7 @@
       <SlaveSuppressionOffset MayRequire="Ludeon.RimWorld.Ideology">0.2</SlaveSuppressionOffset>
     </equippedStatOffsets>
     <thingCategories>
-      <li>S16_Dress</li>
+      <li>BodyFluid_LatexWear</li>
     </thingCategories>
     <apparel>
       <bodyPartGroups>
