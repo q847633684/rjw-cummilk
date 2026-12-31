@@ -867,9 +867,6 @@
     <BodyFluid.NanoMouthLockedAlertDesc>有殖民者饥饿，但纳米头套盖住嘴且已上锁。请解锁头套或喂食。</BodyFluid.NanoMouthLockedAlertDesc>
     <BodyFluid.Lock.InspectEngraving>刻字：{0}</BodyFluid.Lock.InspectEngraving>
     <BodyFluid.Lock.InspectKey>加密密钥：{0}</BodyFluid.Lock.InspectKey>
-    <BodyFluid.Lock.InstallLockOption>加装全息锁：{0}</BodyFluid.Lock.InstallLockOption>
-    <BodyFluid.Lock.InstallLockTargetOption>将全息锁装在 {1} 的 {0} 上</BodyFluid.Lock.InstallLockTargetOption>
-    <BodyFluid.Lock.UnlockOption>解锁 {0}（保留穿戴）</BodyFluid.Lock.UnlockOption>
     <BodyFluid.Lock.UnlockAndRemoveOption>解锁并脱下 {0}</BodyFluid.Lock.UnlockAndRemoveOption>
     <BodyFluid.Lock.LockedWithKey>已锁定 {0}（“{1}”），并生成 1 枚配对全息钥匙。</BodyFluid.Lock.LockedWithKey>
     <BodyFluid.Lock.ForceRemoved>已强拆 {0} 的 {1}；全息锁已销毁（未退还）。</BodyFluid.Lock.ForceRemoved>
@@ -1558,9 +1555,6 @@
   <BodyFluid.RestrictQuickCopyEmpty>暂无其他可复制的产主</BodyFluid.RestrictQuickCopyEmpty>
   <BodyFluid.RestrictQuickCopiedMsg>已将 {0} 的体液白名单复制到 {1}。</BodyFluid.RestrictQuickCopiedMsg>
 
-  <BodyFluid.Lock.InstallLockOnPawnGroup>给人物穿戴衣物加装全息锁 ({0}) ▸</BodyFluid.Lock.InstallLockOnPawnGroup>
-  <BodyFluid.Lock.InstallLockPawnSubmenu>{0}（{1} 件可锁衣物）▸</BodyFluid.Lock.InstallLockPawnSubmenu>
-  <BodyFluid.Lock.InstallLockOnGroundGroup>给地面衣物加装全息锁 ({0}) ▸</BodyFluid.Lock.InstallLockOnGroundGroup>
   <BodyFluid.SterileBagHangOnOtherSubmenu>把无菌袋挂给他人 ({0}) ▸</BodyFluid.SterileBagHangOnOtherSubmenu>
   <BodyFluid.SterileBagInfuseWombSubmenu>灌入 {0} 的子宫（{1} 袋）▸</BodyFluid.SterileBagInfuseWombSubmenu>
   <BodyFluid.SterileBagInfuseAnusSubmenu>灌入 {0} 的后庭（{1} 袋）▸</BodyFluid.SterileBagInfuseAnusSubmenu>

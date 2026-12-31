@@ -916,9 +916,6 @@
     <BodyFluid.NanoMouthLockedAlertDesc>A colonist is hungry while the nano hood covers the mouth and that hood is locked. Unlock the hood or feed them.</BodyFluid.NanoMouthLockedAlertDesc>
     <BodyFluid.Lock.InspectEngraving>Engraving: {0}</BodyFluid.Lock.InspectEngraving>
     <BodyFluid.Lock.InspectKey>Crypto key: {0}</BodyFluid.Lock.InspectKey>
-    <BodyFluid.Lock.InstallLockOption>Fit hololock on {0}</BodyFluid.Lock.InstallLockOption>
-    <BodyFluid.Lock.InstallLockTargetOption>Fit hololock on {1}'s {0}</BodyFluid.Lock.InstallLockTargetOption>
-    <BodyFluid.Lock.UnlockOption>Unlock {0} (keep worn)</BodyFluid.Lock.UnlockOption>
     <BodyFluid.Lock.UnlockAndRemoveOption>Unlock and remove {0}</BodyFluid.Lock.UnlockAndRemoveOption>
     <BodyFluid.Lock.LockedWithKey>Locked {0} ("{1}") and spawned 1 matching Holokey.</BodyFluid.Lock.LockedWithKey>
     <BodyFluid.Lock.ForceRemoved>Force-removed {1} from {0}; the hololock was destroyed without refund.</BodyFluid.Lock.ForceRemoved>
@@ -1558,9 +1555,6 @@
   <BodyFluid.RestrictQuickCopyEmpty>No other producers available to copy from</BodyFluid.RestrictQuickCopyEmpty>
   <BodyFluid.RestrictQuickCopiedMsg>Copied fluid whitelist from {0} to {1}.</BodyFluid.RestrictQuickCopiedMsg>
 
-  <BodyFluid.Lock.InstallLockOnPawnGroup>Install hololock on person ({0}) ▸</BodyFluid.Lock.InstallLockOnPawnGroup>
-  <BodyFluid.Lock.InstallLockPawnSubmenu>{0} ({1} items) ▸</BodyFluid.Lock.InstallLockPawnSubmenu>
-  <BodyFluid.Lock.InstallLockOnGroundGroup>Install hololock on ground apparel ({0}) ▸</BodyFluid.Lock.InstallLockOnGroundGroup>
   <BodyFluid.SterileBagHangOnOtherSubmenu>Attach sterile bag to others ({0}) ▸</BodyFluid.SterileBagHangOnOtherSubmenu>
   <BodyFluid.SterileBagInfuseWombSubmenu>Infuse into {0}'s womb ({1} bags) ▸</BodyFluid.SterileBagInfuseWombSubmenu>
   <BodyFluid.SterileBagInfuseAnusSubmenu>Infuse into {0}'s rectum ({1} bags) ▸</BodyFluid.SterileBagInfuseAnusSubmenu>

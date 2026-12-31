@@ -352,20 +352,5 @@ public class Comp_LockableApparel : ThingComp
         return "LOCK-" + key.Substring(0, 6);
     }
 
-    public static Thing FindThingOfDefOnPawn(Pawn pawn, ThingDef def)
-    {
-        if (pawn == null || def == null) return null;
-        if (pawn.carryTracker?.CarriedThing?.def == def)
-            return pawn.carryTracker.CarriedThing;
-        if (pawn.inventory?.innerContainer != null)
-        {
-            var list = pawn.inventory.innerContainer;
-            for (int i = 0; i < list.Count; i++)
-            {
-                if (list[i]?.def == def) return list[i];
-            }
-        }
-        return null;
-    }
 
 }
