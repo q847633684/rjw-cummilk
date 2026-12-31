@@ -1255,8 +1255,11 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
     {
         var worn = target.apparel?.WornApparel;
         if (worn == null) return;
-        Apparel found = null;
-        Comp_ApparelFluidAbsorb absorb = null;
+
+        string label = (genital ? "BodyFluid.AbsorbSwapUnderwear" : "BodyFluid.AbsorbSwapPad").Translate();
+        UnifiedBodyPort port = genital ? UnifiedBodyPort.Genitals : UnifiedBodyPort.Breasts;
+        Comp_ApparelFluidAbsorb actionable = null;
+        bool anyLockedForSelf = false;
         for (int i = 0; i < worn.Count; i++)
         {
             Apparel ap = worn[i];
@@ -1264,27 +1267,30 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
             if (ab == null) continue;
             if (!(genital ? ab.AbsorbsGenital : ab.AbsorbsMilk)) continue;
             if (ab.FillRatio < 0.75f) continue;
-            found = ap;
-            absorb = ab;
-            break;
-        }
-        if (found == null || absorb == null) return;
 
-        string label = (genital ? "BodyFluid.AbsorbSwapUnderwear" : "BodyFluid.AbsorbSwapPad").Translate();
-        UnifiedBodyPort port = genital ? UnifiedBodyPort.Genitals : UnifiedBodyPort.Breasts;
-        bool locked = Comp_LockableApparel.IsLockedApparel(found);
-        bool hasPerm = !locked || RjwBondageHelper.HasMatchingHolokey(actor, found)
-            || BodyPortResolver.IsRemoteControlAllowed(actor, target, port);
-        if (!hasPerm)
-        {
+            bool locked = Comp_LockableApparel.IsLockedApparel(ap);
+            bool hasPerm = locked
+                ? (RjwBondageHelper.HasMatchingHolokey(actor, ap) || BodyPortResolver.IsRemoteControlAllowed(actor, target, port))
+                : (isSelf || AccessGate.IsDownedOrSurgery(target));
+            if (hasPerm)
+            {
+                actionable = ab;
+                break;
+            }
             if (isSelf && locked)
+                anyLockedForSelf = true;
+        }
+
+        if (actionable == null)
+        {
+            if (anyLockedForSelf)
                 opts.Add(new FloatMenuOption("BodyFluid.NanoMenu.LockedGroupTag".Translate(label), null));
             return;
         }
 
         opts.Add(MakeActionOption(label, actor, target, port, isSelf, armbinder, canTouch, false, () =>
         {
-            absorb.ClearStored();
+            actionable.ClearStored();
             RealisticOverflowWetHelper.OnPadSwap(target);
         }));
     }

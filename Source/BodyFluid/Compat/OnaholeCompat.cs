@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq.Expressions;
 using System.Reflection;
@@ -13,17 +13,30 @@ using BodyFluid.Fluids;
 using BodyFluid.Latex;
 using BodyFluid.Bond;
 using BodyFluid.Gear;
+using rjw;
+using Cumpilation.Gathering;
 
 namespace BodyFluid.Compat;
 
 /// <summary>RJW Onahole Extension 软联动：未装则无效果。</summary>
 public static class OnaholeCompat
 {
-    struct PumpPauseState
+    struct MilkStampContext
     {
-        public bool BreastWasOn;
-        public bool GenitalWasOn;
+        public Pawn Pawn;
+        public Comp_BodyFluidMilkable Milkable;
+        public float Quality;
+        public bool Active;
     }
+
+    [ThreadStatic] static MilkStampContext _milkStampCtx;
+    [ThreadStatic] static int _cumCollectorConvertDepth;
+    static readonly List<string> MilkingDrainedKeysScratch = new(4);
+    static ThingDef _vanillaMilkDef;
+    static Func<Pawn, object> _getOnaholeBedDel;
+    static Func<object, float, ThingDef, float> _bedTryStoreCumDel;
+    static Action<SexFluidDef, float> _setFluidPerBedUnitDel;
+    public static bool ShouldSelfDivertLeakedCum { get; private set; }
 
     static bool _applied;
     static Func<Pawn, bool> _isOnaholeDel;
@@ -34,7 +47,6 @@ public static class OnaholeCompat
     static Func<object, object> _milkingBedGetter;
     static Func<object, List<float>> _milkingMilkPerTickGetter;
     static ThingDef _cumpilationPlugDef;
-    static readonly Dictionary<int, PumpPauseState> PauseByPawnId = new();
     static readonly List<string> OnaholeModPackageIds = new()
     {
         "rjw.onahole",
@@ -53,7 +65,7 @@ public static class OnaholeCompat
         }
     }
 
-    public static void ClearTransientCaches() => PauseByPawnId.Clear();
+    public static void ClearTransientCaches() { }
 
     public static void ApplyPatches(Harmony harmony)
     {
@@ -69,11 +81,17 @@ public static class OnaholeCompat
             }
 
             var bind = AccessTools.Method(bedType, "Notify_PawnBind");
-            var unbind = AccessTools.Method(bedType, "Notify_PawnUnbind");
             if (bind != null)
                 harmony.Patch(bind, postfix: new HarmonyMethod(typeof(OnaholeCompat), nameof(OnBind_Postfix)));
-            if (unbind != null)
-                harmony.Patch(unbind, postfix: new HarmonyMethod(typeof(OnaholeCompat), nameof(OnUnbind_Postfix)));
+            var tryStore = AccessTools.Method(bedType, "TryStore", new[] { typeof(Thing) });
+            if (tryStore != null)
+                harmony.Patch(tryStore, prefix: new HarmonyMethod(typeof(OnaholeCompat), nameof(BedTryStore_Prefix)));
+            Type collectorType = AccessTools.TypeByName("RJW_Onahole.Comps.CompCumCollector");
+            var convert = collectorType != null ? AccessTools.Method(collectorType, "TryConvertFilth") : null;
+            if (convert != null)
+                harmony.Patch(convert,
+                    prefix: new HarmonyMethod(typeof(OnaholeCompat), nameof(CumCollector_TryConvertFilth_Prefix)),
+                    finalizer: new HarmonyMethod(typeof(OnaholeCompat), nameof(CumCollector_TryConvertFilth_Finalizer)));
 
             harmony.Patch(
                 AccessTools.Method(typeof(Comp_PortableBreastPump), nameof(Comp_PortableBreastPump.CompTickRare)),
@@ -126,6 +144,8 @@ public static class OnaholeCompat
 
             _cumpilationPlugDef = DefDatabase<ThingDef>.GetNamedSilentFail("Cumpilation_Apparel_Plug");
 
+            SetupCumpilationSelfBridge();
+
             Log.Message("[BodyFluid] Onahole soft link active (bind/unbind, portable pump, plug hide, milk pool).");
         }
         catch (Exception ex)
@@ -164,33 +184,23 @@ public static class OnaholeCompat
     // Harmony passes Bed + Pawn from Building_OnaholeBed.Notify_PawnBind — keep signature compatible via object pawn param.
     public static void OnBind_Postfix(Pawn pawn)
     {
-        if (pawn == null) return;
-        PausePortableGear(pawn);
+        if (pawn == null || !IsPawnBound(pawn)) return;
+        ClearBoundPumpStim(pawn);
         BodyFluidVisualHelper.PulseActivity(pawn, cum: 0.12f, girl: 0.1f);
     }
 
-    public static void OnUnbind_Postfix(Pawn pawn)
+    static void ClearBoundPumpStim(Pawn pawn)
     {
-        if (pawn == null) return;
-        if (!PauseByPawnId.TryGetValue(pawn.thingIDNumber, out PumpPauseState state))
-            return;
-        PauseByPawnId.Remove(pawn.thingIDNumber);
-        Comp_PortableBreastPump.TryResumePumpAfterAccess(pawn, state.BreastWasOn);
-        Comp_PortableGenitalPumpBase.TryResumeGenitalPumpAfterAccess(pawn, state.GenitalWasOn);
+        Comp_BodyFluidMilkable eq = pawn?.Comp_BodyFluidMilkable();
+        if (eq == null) return;
+        if (Find.TickManager != null && eq.portablePumpStimUntilTick > Find.TickManager.TicksGame)
+            eq.portablePumpStimUntilTick = 0;
+        LactationPhysiologyHelper.EndSessionDrain(eq);
     }
-
-    static void PausePortableGear(Pawn pawn)
-    {
-        var state = new PumpPauseState();
-        Comp_PortableBreastPump.TryStopPumpForAccess(pawn, pawn, out state.BreastWasOn);
-        Comp_PortableGenitalPumpBase.TryStopGenitalPumpForAccess(pawn, pawn, out state.GenitalWasOn);
-        PauseByPawnId[pawn.thingIDNumber] = state;
-    }
-
     public static bool IsPawnBound(Pawn pawn)
     {
         if (pawn == null || !Installed) return false;
-        if (_isOnaholeDel == null) return PauseByPawnId.ContainsKey(pawn.thingIDNumber);
+        if (_isOnaholeDel == null) return false;
         return _isOnaholeDel(pawn);
     }
 
@@ -205,8 +215,7 @@ public static class OnaholeCompat
         if (!Installed) return true;
         Pawn wearer = (__instance.parent as Apparel)?.Wearer;
         if (wearer == null || !IsPawnBound(wearer)) return true;
-        if (__instance.AutoPump)
-            Comp_PortableBreastPump.TryStopPumpForAccess(wearer, wearer, out _);
+        ClearBoundPumpStim(wearer);
         return false;
     }
 
@@ -215,8 +224,6 @@ public static class OnaholeCompat
         if (!Installed) return true;
         Pawn wearer = (__instance.parent as Apparel)?.Wearer;
         if (wearer == null || !IsPawnBound(wearer)) return true;
-        if (__instance.AutoPump)
-            Comp_PortableGenitalPumpBase.TryStopGenitalPumpForAccess(wearer, wearer, out _);
         return false;
     }
 
@@ -236,7 +243,7 @@ public static class OnaholeCompat
         Pawn pawn = parent?.pawn;
         if (pawn == null) return true;
         var eq = pawn.Comp_BodyFluidMilkable();
-        if (eq == null || !pawn.IsLactating()) return true;
+        if (eq == null || eq.UseVanillaAnimalTrack || !pawn.IsMilkable() || !pawn.IsLactating()) return true;
 
         var props = _milkingPropsGetter?.Invoke(__instance);
         var milkPerTick = props != null ? _milkingMilkPerTickGetter?.Invoke(props) : null;
@@ -250,19 +257,147 @@ public static class OnaholeCompat
         if (poolTotal <= DualMilkStoreMath.Epsilon) return false;
 
         float request = pumped * Mathf.Max(poolTotal, eq.maxFullness * 0.01f);
-        float drained = eq.DrainDualStore(request, ignoreBreastLock: true, countAsEmptying: true, wantIsNutrition: false);
+        MilkingDrainedKeysScratch.Clear();
+        float drained = eq.DrainDualStore(request, MilkingDrainedKeysScratch, ignoreBreastLock: true, countAsEmptying: true, wantIsNutrition: false);
         if (drained <= DualMilkStoreMath.Epsilon) return false;
+
+        // 泌乳维持由 DrainDualStore 内 NotifyCountedDrain 负责；不碰原版 Severity（本模 Severity = 产量档）。
+        var lactHediff = pawn.LactatingHediffWithComps();
+        lactHediff?.OnGatheredLetdownByKeys(MilkingDrainedKeysScratch, 0.3f);
+        lactHediff?.OnGathered(drained * 0.25f);
 
         object bed = _milkingBedGetter?.Invoke(__instance);
         if (bed != null && _bedPumpMilkDel != null)
         {
-            ThingDef milkDef = pawn.MilkDef();
+            string primaryKey = MilkingDrainedKeysScratch.Count > 0 ? MilkingDrainedKeysScratch[0] : null;
+            ThingDef milkDef = (!string.IsNullOrEmpty(primaryKey) ? eq.ResolveMilkDefForSide(primaryKey) : null) ?? pawn.MilkDef();
+            if (milkDef == null)
+            {
+                milkDef = pawn.RaceProps?.Humanlike == true
+                    ? BodyFluidDefOf.BodyFluid_HumanMilk
+                    : (_vanillaMilkDef ??= DefDatabase<ThingDef>.GetNamedSilentFail("Milk"));
+            }
             float pumpUnits = ConvertDrainedPoolToBedItems(drained, milkDef);
-            _bedPumpMilkDel(bed, pumpUnits, milkDef);
+            float stampQuality = MilkQualityHelper.QualityForGather(pawn, MilkingDrainedKeysScratch);
+            try
+            {
+                _milkStampCtx = new MilkStampContext { Pawn = pawn, Milkable = eq, Quality = stampQuality, Active = true };
+                _bedPumpMilkDel(bed, pumpUnits, milkDef);
+            }
+            finally
+            {
+                _milkStampCtx = default;
+            }
         }
         return false;
     }
 
+    public static void BedTryStore_Prefix(Thing thing)
+    {
+        if (thing == null) return;
+        MilkStampContext ctx = _milkStampCtx;
+        if (ctx.Active && ctx.Pawn != null)
+        {
+            if (thing.TryGetComp<Comp_ShowProducer>() is Comp_ShowProducer show)
+            {
+                if (ctx.Pawn.RaceProps?.Humanlike == true)
+                {
+                    show.producer = ctx.Pawn;
+                    show.producerKind = ctx.Pawn.kindDef;
+                }
+                if (ctx.Quality >= 0f) show.milkQuality = ctx.Quality;
+                LactationPhysiologyHelper.ApplyColostrumStamp(show, ctx.Milkable);
+                var fo = Comp_ShowProducer.FlavorFromDef(thing.def);
+                if (fo != MilkFlavorOrigin.None) show.ApplyFlavorStamp(fo);
+            }
+            if (thing.TryGetComp<Comp_DonorSemen>() is Comp_DonorSemen donor)
+            {
+                donor.donor = ctx.Pawn;
+                donor.donorKind = ctx.Pawn.kindDef;
+                float vitality = GenitalStateSync.ComputeSpermVitality(ctx.Pawn);
+                HediffDef prepDef = DefDatabase<HediffDef>.GetNamedSilentFail(Recipe_HighVitalitySemenPrep.HediffDefName);
+                if (vitality > 0.001f && prepDef != null && ctx.Pawn.health?.hediffSet?.HasHediff(prepDef) == true)
+                    vitality = Mathf.Clamp01(Mathf.Max(vitality + 0.18f, 0.95f));
+                donor.vitality = vitality;
+                donor.filledAtTick = Find.TickManager?.TicksGame ?? -1;
+            }
+            return;
+        }
+        if (_cumCollectorConvertDepth > 0
+            && thing.TryGetComp<Comp_ShowProducer>() is Comp_ShowProducer mixed && mixed.producer == null)
+            mixed.mixedProducer = true;
+    }
+
+    public static void CumCollector_TryConvertFilth_Prefix() => _cumCollectorConvertDepth++;
+
+    public static void CumCollector_TryConvertFilth_Finalizer(Exception __exception)
+    {
+        if (_cumCollectorConvertDepth > 0) _cumCollectorConvertDepth--;
+    }
+
+    static void SetupCumpilationSelfBridge()
+    {
+        if (AccessTools.TypeByName("RJW_Onahole.CumpilationBootstrap") != null) return; // 上游空壳桥已接管
+        try
+        {
+            var getBed = AccessTools.Method("RJW_Onahole.Extensions.OnaholeExt:OnaholeBed", new[] { typeof(Pawn) });
+            Type bedType = AccessTools.TypeByName("RJW_Onahole.Building_OnaholeBed");
+            var tryStoreCum = bedType != null ? AccessTools.Method(bedType, "TryStoreCum", new[] { typeof(float), typeof(ThingDef) }) : null;
+            var setUnit = AccessTools.Method("RJW_Onahole.Data.FluidBedUnits:SetFluidPerBedUnit", new[] { typeof(SexFluidDef), typeof(float) });
+            if (getBed != null)
+            {
+                var p = Expression.Parameter(typeof(Pawn), "p");
+                _getOnaholeBedDel = Expression.Lambda<Func<Pawn, object>>(Expression.Convert(Expression.Call(getBed, p), typeof(object)), p).Compile();
+            }
+            if (tryStoreCum != null)
+            {
+                var b = Expression.Parameter(typeof(object), "b");
+                var a = Expression.Parameter(typeof(float), "a");
+                var d = Expression.Parameter(typeof(ThingDef), "d");
+                _bedTryStoreCumDel = Expression.Lambda<Func<object, float, ThingDef, float>>(
+                    Expression.Call(Expression.Convert(b, bedType), tryStoreCum, a, d), b, a, d).Compile();
+            }
+            if (setUnit != null)
+                _setFluidPerBedUnitDel = (Action<SexFluidDef, float>)Delegate.CreateDelegate(typeof(Action<SexFluidDef, float>), setUnit);
+
+            SexFluidDef cumDef = DefDatabase<SexFluidDef>.GetNamedSilentFail("Cum");
+            ThingDef cumThing = DefDatabase<ThingDef>.GetNamedSilentFail("Cumpilation_Cum");
+            FluidGatheringDef gathering = cumDef != null ? GatheringUtility.LookupFluidGatheringDef(cumDef) : null;
+            if (cumDef != null && cumThing != null && gathering != null && gathering.fluidRequiredForOneUnit > 0f)
+            {
+                if (cumDef.consumable == null)
+                {
+                    cumDef.baseNutrition = 0f;
+                    cumDef.consumable = cumThing;
+                    cumDef.consumableFluidRatio = 1f / gathering.fluidRequiredForOneUnit;
+                }
+                if (gathering.filthNecessaryForOneUnit > 0 && _setFluidPerBedUnitDel != null)
+                    _setFluidPerBedUnitDel(cumDef, gathering.fluidRequiredForOneUnit / gathering.filthNecessaryForOneUnit);
+            }
+
+            if (_getOnaholeBedDel != null && _bedTryStoreCumDel != null)
+            {
+                ShouldSelfDivertLeakedCum = true;
+                Log.Message("[BodyFluid] Onahole Cumpilation self-bridge active (vegapnk.cumpilation stub not required).");
+            }
+            else
+                Log.Warning("[BodyFluid] Onahole Extension detected without vegapnk.cumpilation stub and self-bridge reflection failed; enable BodyFluid.Stub.Cumpilation if cum collection is needed.");
+        }
+        catch (Exception ex)
+        {
+            Log.Warning($"[BodyFluid] Onahole Cumpilation self-bridge failed: {ex.Message}; enable BodyFluid.Stub.Cumpilation if cum collection is needed.");
+        }
+    }
+
+    public static float TryDivertLeakedCum(Pawn pawn, float amountLeaked, SexFluidDef fluid, FluidGatheringDef gathering)
+    {
+        if (!ShouldSelfDivertLeakedCum || pawn == null || amountLeaked <= 0f || fluid?.filth == null) return amountLeaked;
+        if (gathering == null || gathering.filthNecessaryForOneUnit <= 0 || gathering.fluidRequiredForOneUnit <= 0f) return amountLeaked;
+        object bed = _getOnaholeBedDel(pawn);
+        if (bed == null) return amountLeaked;
+        float fluidPerFilth = gathering.fluidRequiredForOneUnit / gathering.filthNecessaryForOneUnit;
+        return _bedTryStoreCumDel(bed, amountLeaked / fluidPerFilth, fluid.filth) * fluidPerFilth;
+    }
     /// <summary>
     /// 将乳池当量换算为 Onahole 床储奶件数：人奶基准 1 池单位 = 1 瓶（0.85 营养），
     /// 动物奶（如原版 Milk，0.05 营养/份）按营养等价换算为 17 份/池单位，排除精液等极低营养体液。

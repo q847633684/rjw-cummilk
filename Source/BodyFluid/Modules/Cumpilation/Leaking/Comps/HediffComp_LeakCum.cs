@@ -112,6 +112,8 @@ public class HediffComp_LeakCum : HediffComp
         float fluidPerFilth = (fgDef != null && fgDef.fluidRequiredForOneUnit > 0f && fgDef.filthNecessaryForOneUnit > 0f)
             ? (fgDef.fluidRequiredForOneUnit / fgDef.filthNecessaryForOneUnit)
             : 2.5f;
+        if (BodyFluid.Compat.OnaholeCompat.ShouldSelfDivertLeakedCum)
+            amountLeaked = BodyFluid.Compat.OnaholeCompat.TryDivertLeakedCum(parent.pawn, amountLeaked, fluid, fgDef);
         while (amountLeaked >= fluidPerFilth)
         {
             FilthMaker.TryMakeFilth(parent.pawn.PositionHeld, parent.pawn.MapHeld, fluid.filth);

@@ -275,8 +275,8 @@ public class Comp_ShowProducer : ThingComp
             || parent?.TryGetComp<Comp_LivingLatexSuit>() != null;
         if (!meal && !isLivingLatex)
         {
-            bool unstamped = producer == null && milkQuality < 0f;
-            bool otherUnstamped = otherComp.producer == null && otherComp.milkQuality < 0f;
+            bool unstamped = producer == null && !mixedProducer && milkQuality < 0f;
+            bool otherUnstamped = otherComp.producer == null && !otherComp.mixedProducer && otherComp.milkQuality < 0f;
             if ((unstamped || otherUnstamped) && craftedAtTick != otherComp.craftedAtTick)
                 return false;
         }
