@@ -646,13 +646,58 @@ public partial class HediffComp_BodyFluidLactating : HediffComp_Lactating
         Comp_BodyFluidMilkable?.SetFullness(fullness);
     }
 
-    /// <summary>单向只读镜像：将唯一主库（左右乳池）的当前总营养覆写到原版 Charge 供外部读取，不产奶不扣粮。</summary>
-    public void SyncChargeFromPool(bool triggerGathered = true)
+    // Charge 双向对账状态（不存档：读档后首次同步前为 NaN，跳过对账）
+    private float _lastWrittenCharge = float.NaN;
+    private bool _inSyncCharge;
+
+    internal void ResetChargeReconcileState() => _lastWrittenCharge = float.NaN;
+
+    /// <summary>
+    /// 原版 Biotech Charge 相对上次本模组写入值的双向差值对账：
+    /// 外部模组通过 GreedyConsume / 直接修改 Charge 抽奶或加奶时，同步回主乳池（不二次扣营养）。
+    /// </summary>
+    internal bool ReconcileExternalChargeDelta()
     {
         var milk = Comp_BodyFluidMilkable;
+        if (milk == null || milk.UseVanillaAnimalTrack || float.IsNaN(_lastWrittenCharge)) return false;
+        float delta = Charge - _lastWrittenCharge;
+        if (Mathf.Abs(delta) <= 1E-4f) return false;
+        _lastWrittenCharge = Charge;
+        if (delta < 0f)
+        {
+            milk.DrainDualStore(-delta, wantIsNutrition: true, ignoreBreastLock: true, countAsEmptying: true);
+        }
+        else
+        {
+            float perUnit = MilkNutrition.PerPoolUnit(Pawn);
+            float poolEq = (!milk.IsNonFoodMilk() && perUnit > DualMilkStoreMath.Epsilon)
+                ? (delta / perUnit)
+                : delta;
+            milk.AddExternalMilkToPools(poolEq);
+        }
+        return true;
+    }
+
+    /// <summary>双向对账镜像：先将外部对原版 Charge 的抽/灌同步回唯一主库（左右乳池），再覆写最新镜像值，不产奶不扣粮。</summary>
+    public void SyncChargeFromPool(bool triggerGathered = true)
+    {
+        if (_inSyncCharge) return;
+        var milk = Comp_BodyFluidMilkable;
         if (milk == null || milk.UseVanillaAnimalTrack) return;
-        float full = Props?.fullChargeAmount ?? 1f;
-        Charge = DualMilkStoreMath.ComputeMirroredCharge(milk.TotalNutrition(), full);
+        _inSyncCharge = true;
+        try
+        {
+            bool changed = ReconcileExternalChargeDelta();
+            float full = Props?.fullChargeAmount ?? 1f;
+            Charge = DualMilkStoreMath.ComputeMirroredCharge(milk.TotalNutrition(), full);
+            _lastWrittenCharge = Charge;
+            if (changed)
+                milk.SyncBaseFullness();
+        }
+        finally
+        {
+            _inSyncCharge = false;
+        }
     }
 
     new public HediffCompProperties_BodyFluidLactating Props

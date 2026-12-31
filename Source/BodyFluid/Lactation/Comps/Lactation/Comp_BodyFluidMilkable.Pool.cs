@@ -372,7 +372,7 @@ public partial class Comp_BodyFluidMilkable : CompMilkable
     /// 故将「可挤就绪」编码为 fullness≥1，未就绪时写入 &lt;1 的相对进度。
     /// 就绪条件用合计池当量；编码仍用池水位 cur（禁止把 TotalNutrition 原样写入）。
     /// </summary>
-    private void SyncBaseFullness()
+    internal void SyncBaseFullness()
     {
         if (_inSyncBaseFullness) return;
         _inSyncBaseFullness = true;
@@ -389,8 +389,9 @@ public partial class Comp_BodyFluidMilkable : CompMilkable
     void SyncBaseFullnessCore()
     {
         if (UseVanillaAnimalTrack) return;
-        // 先对账：外部模组若降低了基类值，按 scale 换成池当量后走 DrainDualStore
-        ReconcileExternalBaseDrain();
+        // 先双向对账：同步外部模组对基类 fullness 与原版 Charge 的抽/灌变动回主乳池
+        ReconcileExternalBaseDelta();
+        Pawn?.LactatingHediffComp()?.ReconcileExternalChargeDelta();
 
         float eq = TotalPoolEquivalent();
         float maxF = Mathf.Max(0.01f, maxFullness);
@@ -402,9 +403,10 @@ public partial class Comp_BodyFluidMilkable : CompMilkable
         float scale;
         if (ready)
         {
-            // 就绪编码用合计当量（可 >1）；scale 避免 Charge 独撑就绪时为 0
-            fullness = Mathf.Max(1f, eq);
-            scale = eq < 1f ? Mathf.Max(eq, 1e-4f) : 1f;
+            // 严格钳制在 [0, 1]：满足原版 ActiveAndFull (fullness >= 1)，
+            // 且避免外部模组 Clamp01(fullness + delta) 将 >1 的大杯值压回 1 触发虚假抽干。
+            fullness = 1f;
+            scale = Mathf.Max(eq, 1e-4f);
         }
         else
         {
@@ -413,7 +415,7 @@ public partial class Comp_BodyFluidMilkable : CompMilkable
         }
         _lastWrittenBaseFullness = fullness;
         _lastWrittenBaseScale = scale;
-        // 单向只读镜像：每次池水位同步后立即刷新原版 Charge
+        // 刷新原版 Charge 镜像（已在上文完成对账，此处只写入新镜像值）
         Pawn?.LactatingHediffComp()?.SyncChargeFromPool(triggerGathered: false);
     }
 
@@ -423,18 +425,70 @@ public partial class Comp_BodyFluidMilkable : CompMilkable
     bool _inSyncBaseFullness;
 
     /// <summary>
-    /// 基类 fullness 相对上次本模组写入值被降低 → 视为外部抽取，按 scale 换算成池量从双池扣除。
-    /// 与具体外部模组无关，覆盖所有直接写 CompMilkable.fullness 的调用方。只处理减少，不处理外部增加。
+    /// 基类 fullness 相对上次本模组写入值的双向差值对账：
+    /// 减少 → 视为外部抽取，走 DrainDualStore；
+    /// 增加 → 视为外部注入（如电击/第三方催乳），按剩容入池、不二次扣营养。
+    /// 与具体外部模组无关，覆盖所有直接读写 CompMilkable.fullness 的调用方。
     /// </summary>
-    private void ReconcileExternalBaseDrain()
+    private void ReconcileExternalBaseDelta()
     {
         if (float.IsNaN(_lastWrittenBaseFullness) || _lastWrittenBaseScale <= 0f) return;
-        float drop = _lastWrittenBaseFullness - fullness;
-        if (drop <= 1E-4f) return;
-        float poolEqWanted = drop * _lastWrittenBaseScale;
-        if (poolEqWanted <= DualMilkStoreMath.Epsilon) return;
-        // 外部按基类 fullness 抽：按合计当量走双库比例扣（胸锁外设已抽到，绕过）
-        DrainDualStore(poolEqWanted, wantIsNutrition: false, ignoreBreastLock: true, countAsEmptying: true);
+        float delta = fullness - _lastWrittenBaseFullness;
+        if (Mathf.Abs(delta) <= 1E-4f) return;
+        float poolEq = Mathf.Abs(delta) * _lastWrittenBaseScale;
+        if (poolEq <= DualMilkStoreMath.Epsilon) return;
+        _lastWrittenBaseFullness = fullness;
+        if (delta < 0f)
+        {
+            // 外部按基类 fullness 抽：按合计当量走比例扣（胸锁外设已抽到，绕过）
+            DrainDualStore(poolEq, wantIsNutrition: false, ignoreBreastLock: true, countAsEmptying: true);
+        }
+        else
+        {
+            // 外部按基类 fullness 灌：按各侧剩余撑大容量入池，不二次扣营养
+            AddExternalMilkToPools(poolEq);
+        }
+    }
+
+    /// <summary>外部模组增加 fullness/Charge 时按剩余容积分配入池（带防暴增上限，绝不二次扣营养）。</summary>
+    internal void AddExternalMilkToPools(float poolEqWanted)
+    {
+        if (UseVanillaAnimalTrack || Pawn == null || poolEqWanted <= DualMilkStoreMath.Epsilon) return;
+        if (Pawn.IsLactating() != true) return;
+        var entries = OpBreastPoolEntries();
+        if (entries == null || entries.Count == 0) return;
+
+        // 防暴增上限：避免调试工具一次性写满造成异常超灌
+        float singleStepCap = Mathf.Max(0.5f, maxFullness * 0.5f);
+        float addWanted = Mathf.Min(poolEqWanted, singleStepCap);
+
+        breastFullness ??= new Dictionary<string, float>();
+        float baseMax = SumEntryCapacity(entries, 0f);
+        float adaptMult = GetAdaptationCapacityMultiplier(baseMax);
+
+        float totalHeadroom = 0f;
+        for (int i = 0; i < entries.Count; i++)
+        {
+            var e = entries[i];
+            if (string.IsNullOrEmpty(e.Key)) continue;
+            float cur = GetFullnessForKey(e.Key);
+            float stretch = e.Capacity * GetSideAdaptationMultiplier(e.Key, e.Capacity, adaptMult) * e.StretchCapFactor;
+            totalHeadroom += Mathf.Max(0f, stretch - cur);
+        }
+        if (totalHeadroom <= DualMilkStoreMath.Epsilon) return;
+
+        float toDistribute = Mathf.Min(addWanted, totalHeadroom);
+        for (int i = 0; i < entries.Count; i++)
+        {
+            var e = entries[i];
+            if (string.IsNullOrEmpty(e.Key)) continue;
+            float cur = GetFullnessForKey(e.Key);
+            float stretch = e.Capacity * GetSideAdaptationMultiplier(e.Key, e.Capacity, adaptMult) * e.StretchCapFactor;
+            float headroom = Mathf.Max(0f, stretch - cur);
+            if (headroom <= DualMilkStoreMath.Epsilon) continue;
+            breastFullness[e.Key] = cur + toDistribute * (headroom / totalHeadroom);
+        }
+        SyncLeftRightFromBreastFullness(entries);
     }
 
     /// <summary>从 per-breast 字典汇总到 leftFullness / rightFullness（按 GetBreastPoolEntries 的 IsLeft）。</summary>
@@ -501,6 +555,8 @@ public partial class Comp_BodyFluidMilkable : CompMilkable
         gatherCarryover = 0f;
         ClearMastitisSides();
         ResetSideWeaning();
+        _lastWrittenBaseFullness = float.NaN;
+        Pawn?.LactatingHediffComp()?.ResetChargeReconcileState();
         SyncBaseFullness();
         BreastSideSync.ClearAll(Pawn);
         BodyFluid.RJW.RJWBreastVisualSync.ClearOwnedForces(this, dirty: true);
