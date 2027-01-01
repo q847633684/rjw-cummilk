@@ -1,6 +1,6 @@
 # 体液（Body Fluids / TianTian.BodyFluids）总进度与状态（PROGRESS）
 
-> HEAD: `3a87fb8c` + 活体紧身衣形态/层/开口改版已改代码，待进游戏目视 | 更新时间: 2027-01-01 21:00 (北京时间)
+> HEAD: `1d5b9001` + 自建内衣层/收回层已撤回 | 更新时间: 2027-01-01 23:05 (北京时间)
 > 实机验收见 `docs/QA_CHECKLIST.md` 6.11：总结论仍不通过。生育双乘已改代码，待重启目视；女性年龄曲线仍未生效。
 > 本文件是唯一活跃进度与状态真源。历史记录见 `docs/archive/`，多 AI 交接见 `docs/HANDOFF.md`，实机人工验收见 `docs/QA_CHECKLIST.md`，挂起贴图见 `docs/ART_BACKLOG.md`。
 
@@ -92,12 +92,14 @@
   - 制作台只做默认闭口整衣。开口 XML 不得带 `recipeMaker`，也不得进入升级/手术配方的原料或产物。现行默认开口本就是闭口（`Comp_NanoBodysuit` 的 `openBreasts` 等默认为 `false`）；T1 紧身衣/袍/束带在裁缝台制作，T2 活体紧身衣由闭口 `BodyFluid_NanoSuit` 升级而来。
 - [x] **身体权限继续读开口**：哺乳、性交、挤奶、如厕、口部使用等仍走 `BodyPortResolver` → `AccessPolicy` → `AccessExecutor`，继续读取开口事实。原版只接管穿衣互斥与部位覆盖，不接管身体接触权限。
 - [x] **AI 让路跟着改**：现行哺乳切袍、性交切束带、如厕收回。袍改外罩后，哺乳不能再靠“换成袍”解除紧身衣密封，应开胸或把底层切到束带/收回。
-- [x] **衣服冲突清单**：已整理，见 `docs/reference/nano-apparel-conflicts.md`。内裤和普通胸罩改到 `BodyFluid_Underwear`，并加 `Torso`，开口后仍与密封紧身衣冲突。
+- [x] **衣服冲突清单**：已整理，见 `docs/reference/nano-apparel-conflicts.md`。
 - [x] **活体紧身衣不含头开口**：`LL_LivingLatexCatsuit` 的 `openings` 改为胸、下体、尿道、后庭。开口和形态变体从母 Def 继承。头套仍走独立面罩，或 T3 纳米衣自带的头套形态。
 - [x] **活性束带不含头开口**：`LL_LivingLatexHarness` 同样只保留胸、下体、尿道、后庭。
 - [x] **仅纳米衣含头开口**：T3 `BodyFluid_NanoBodysuit` 及其形态变体保留头、胸、下体、尿道、后庭，因为纳米衣可切换头套形态。其余带开口衣服都不含头：活体紧身衣、活性束带、赛博外骨骼、RDF 宠物重甲、胸罩、内裤。RDF 宠物重甲上锁后仍由 `blocksOralWhenLocked` 封口。
 - [x] **取消独立透明阶，T2 活体衣可切透明**：删除 `LL_TransparentLivingLatex*` 衣物、开口变体和对应升级/在身手术。T2 紧身衣、束带、猫耳面罩、胸罩、内裤在形态菜单里切换不透明/透明。纳米衣组装和在身手术改吃 T2 三件套。纳米衣仍保留原有更多外观项。
 - [x] **纳米衣显示名改为 T3**：原 T4 活性纳米紧身衣及形态变体的中英显示名改为 T3·终阶。`defName` 仍是 `BodyFluid_NanoBodysuit`。赛博外骨骼自己的 T3 编号未改。
+- [x] **恢复加层之后的改动**：`1d5b9001` 之后未提交的数值、覆盖、胸罩内裤贴皮层、删除 `BodyFluid_Underwear`、收回真脱衣试验已撤回。
+- [x] **撤回自建内衣层和收回层**：删除 `BodyFluid_Underwear`、`BodyFluid_Retracted` 及其中文注入。紧身衣不再占内衣层。内裤、胸罩、S16 丁字裤补丁回到加层前。收回形态改占 `OnSkin` 颈部。
 
 ### 真 bug
 

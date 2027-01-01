@@ -16,22 +16,14 @@
 		<value><layers><li>BeltsOnSkinBondage</li></layers></value>
 	</Operation>
 
-	<!-- 普通内裤走内衣层，密封紧身衣始终占用这一层 -->
+	<!-- 内裤线 -->
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/ThingDef[defName="BodyFluid_AbsorbentUnderwear" or defName="RDF_Underwear" or defName="LL_LivingLatexUnderwear"]/apparel/bodyPartGroups</xpath>
-		<value><bodyPartGroups><li>Torso</li><li>GenitalsBPG</li><li>AnusBPG</li></bodyPartGroups></value>
-	</Operation>
-	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName="BodyFluid_AbsorbentUnderwear" or defName="RDF_Underwear" or defName="LL_LivingLatexUnderwear"]/apparel/layers</xpath>
-		<value><layers><li>BodyFluid_Underwear</li></layers></value>
+		<value><bodyPartGroups><li>GenitalsBPG</li><li>AnusBPG</li></bodyPartGroups></value>
 	</Operation>
 	<Operation Class="PatchOperationReplace">
 		<xpath>Defs/ThingDef[defName="RDF_LatexBra" or defName="LL_LivingLatexBra"]/apparel/bodyPartGroups</xpath>
-		<value><bodyPartGroups><li>Torso</li><li>ChestBPG</li></bodyPartGroups></value>
-	</Operation>
-	<Operation Class="PatchOperationReplace">
-		<xpath>Defs/ThingDef[defName="RDF_LatexBra" or defName="LL_LivingLatexBra"]/apparel/layers</xpath>
-		<value><layers><li>BodyFluid_Underwear</li></layers></value>
+		<value><bodyPartGroups><li>ChestBPG</li></bodyPartGroups></value>
 	</Operation>
 
 	<!-- 导尿管层：可插入（尿道），与 RJW 插入层并列占用 -->
