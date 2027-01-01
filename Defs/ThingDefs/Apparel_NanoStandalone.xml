@@ -54,10 +54,18 @@
 				<li>Shoulders</li>
 				<li>Arms</li>
 				<li>Legs</li>
+				<li>ChestBPG</li>
+				<li>GenitalsBPG</li>
+				<li>AnusBPG</li>
 			</bodyPartGroups>
 			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoSuit/LatexBodySuit</wornGraphicPath>
 			<layers>
 				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>VaginalInsertableBondage</li>
+				<li>AnalInsertableBondage</li>
+				<li>BodyFluid_UrethralInsertable</li>
 			</layers>
 			<tags>
 				<li>IndustrialBasic</li>
@@ -137,7 +145,7 @@
 			</bodyPartGroups>
 			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoRobe/LatexBodySuit</wornGraphicPath>
 			<layers>
-				<li>OnSkin</li>
+				<li>Middle</li>
 			</layers>
 			<tags>
 				<li>IndustrialBasic</li>
@@ -209,7 +217,7 @@
 			</bodyPartGroups>
 			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoHarness/Harness</wornGraphicPath>
 			<layers>
-				<li>Middle</li>
+				<li>OnSkin</li>
 			</layers>
 			<tags>
 				<li>IndustrialBasic</li>
@@ -532,7 +540,9 @@
 		<comps>
 			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
 			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit" />
-			<li Class="BodyFluid.Latex.CompProperties_NanoBodysuit" />
+			<li Class="BodyFluid.Latex.CompProperties_NanoBodysuit">
+				<openings>Breasts, Genitals, Urethra, Anus</openings>
+			</li>
 			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<blocksBreastsWhenLocked>true</blocksBreastsWhenLocked>
 				<blocksPenisWhenLocked>true</blocksPenisWhenLocked>

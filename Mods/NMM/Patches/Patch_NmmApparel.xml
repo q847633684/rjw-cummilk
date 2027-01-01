@@ -2,7 +2,7 @@
 <!--
   Nudity Matters More CE（dord.nuditymattersmore）纯 XML 兼容补丁（按 LoadFolders IfModActive 加载）。
   精确对齐 NMM 1.7 Defs/Coverage/NMM_ApparelGroups.xml 的 8 个 NMMApparelGroupDef 列表：
-  - 透明活性乳胶系（Catsuit / Harness / Bra / Underwear）与纳米束缚带/便携泵：视为透视/无遮蔽（NoTopCoverage / NoBottomCoverage）
+  - 活性乳胶束带、纳米束缚带与便携泵：视为透视/无遮蔽（NoTopCoverage / NoBottomCoverage）
   - 乳贴与哺乳文胸/吸湿内裤：准确归入 CoverBreasts / BraLike / BottomUnderwear
   - S16 内置情趣裙（S16_ZDress）补充 Slip 归类（S16 其他乳贴/内裤/链带/透视裙/振动器已在 NMM 原生列表中收录）
 -->
@@ -12,9 +12,6 @@
 		<match Class="PatchOperationAdd">
 			<xpath>Defs/NudityMattersMore.NMMApparelGroupDef[defName="NMM_Apparel_NoTopCoverage"]/apparel</xpath>
 			<value>
-				<li>LL_TransparentLivingLatexCatsuit</li>
-				<li>LL_TransparentLivingLatexHarness</li>
-				<li>LL_TransparentLivingLatexBra</li>
 				<li>LL_LivingLatexHarness</li>
 				<li>BodyFluid_NanoHarness</li>
 				<li>BodyFluid_PortableBreastPump</li>
@@ -31,9 +28,6 @@
 		<match Class="PatchOperationAdd">
 			<xpath>Defs/NudityMattersMore.NMMApparelGroupDef[defName="NMM_Apparel_NoBottomCoverage"]/apparel</xpath>
 			<value>
-				<li>LL_TransparentLivingLatexCatsuit</li>
-				<li>LL_TransparentLivingLatexHarness</li>
-				<li>LL_TransparentLivingLatexUnderwear</li>
 				<li>LL_LivingLatexHarness</li>
 				<li>BodyFluid_NanoHarness</li>
 				<li>BodyFluid_PortableCumPump</li>

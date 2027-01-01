@@ -16,89 +16,14 @@
 	</RecipeDef>
 
 	<RecipeDef ParentName="BodyFluid_WornLatexUpgradeBase">
-		<defName>BodyFluid_SurgeryUpgrade_TransparentCatsuit</defName>
-		<label>in-place upgrade: transparent active catsuit</label>
-		<description>Weave hyperweave and neutroamine directly into the wearer's locked active latex catsuit while preserving its hololock and brain-key binding. Only the unique brain keyholder may perform this procedure.</description>
-		<jobString>Upgrading worn active latex catsuit.</jobString>
-		<workAmount>4000</workAmount>
-		<ingredients>
-			<li><filter><thingDefs><li>Hyperweave</li></thingDefs></filter><count>20</count></li>
-			<li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>4</count></li>
-		</ingredients>
-		<fixedIngredientFilter>
-			<thingDefs>
-				<li>Hyperweave</li>
-				<li>Neutroamine</li>
-			</thingDefs>
-		</fixedIngredientFilter>
-		<modExtensions>
-			<li Class="BodyFluid.Latex.DefModExtension_WornLatexUpgrade">
-				<sourceApparelDef>LL_LivingLatexCatsuit</sourceApparelDef>
-				<targetApparelDef>LL_TransparentLivingLatexCatsuit</targetApparelDef>
-				<requiredResearch>BodyFluid_Research_TransparentLatex</requiredResearch>
-			</li>
-		</modExtensions>
-	</RecipeDef>
-
-	<RecipeDef ParentName="BodyFluid_WornLatexUpgradeBase">
-		<defName>BodyFluid_SurgeryUpgrade_TransparentHarness</defName>
-		<label>in-place upgrade: transparent active harness</label>
-		<description>Weave hyperweave and neutroamine directly into the wearer's locked active latex harness while preserving its hololock and brain-key binding. Only the unique brain keyholder may perform this procedure.</description>
-		<jobString>Upgrading worn active latex harness.</jobString>
-		<workAmount>2500</workAmount>
-		<ingredients>
-			<li><filter><thingDefs><li>Hyperweave</li></thingDefs></filter><count>10</count></li>
-			<li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>2</count></li>
-		</ingredients>
-		<fixedIngredientFilter>
-			<thingDefs>
-				<li>Hyperweave</li>
-				<li>Neutroamine</li>
-			</thingDefs>
-		</fixedIngredientFilter>
-		<modExtensions>
-			<li Class="BodyFluid.Latex.DefModExtension_WornLatexUpgrade">
-				<sourceApparelDef>LL_LivingLatexHarness</sourceApparelDef>
-				<targetApparelDef>LL_TransparentLivingLatexHarness</targetApparelDef>
-				<requiredResearch>BodyFluid_Research_TransparentLatex</requiredResearch>
-			</li>
-		</modExtensions>
-	</RecipeDef>
-
-	<RecipeDef ParentName="BodyFluid_WornLatexUpgradeBase">
-		<defName>BodyFluid_SurgeryUpgrade_TransparentKittenMask</defName>
-		<label>in-place upgrade: transparent active kitten mask</label>
-		<description>Weave hyperweave and neutroamine directly into the wearer's locked active latex kitten mask while preserving its hololock and brain-key binding. Only the unique brain keyholder may perform this procedure.</description>
-		<jobString>Upgrading worn active kitten mask.</jobString>
-		<workAmount>1800</workAmount>
-		<ingredients>
-			<li><filter><thingDefs><li>Hyperweave</li></thingDefs></filter><count>8</count></li>
-			<li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>2</count></li>
-		</ingredients>
-		<fixedIngredientFilter>
-			<thingDefs>
-				<li>Hyperweave</li>
-				<li>Neutroamine</li>
-			</thingDefs>
-		</fixedIngredientFilter>
-		<modExtensions>
-			<li Class="BodyFluid.Latex.DefModExtension_WornLatexUpgrade">
-				<sourceApparelDef>LL_LivingLatexKittenMask</sourceApparelDef>
-				<targetApparelDef>LL_TransparentLivingLatexKittenMask</targetApparelDef>
-				<requiredResearch>BodyFluid_Research_TransparentLatex</requiredResearch>
-			</li>
-		</modExtensions>
-	</RecipeDef>
-
-	<RecipeDef ParentName="BodyFluid_WornLatexUpgradeBase">
 		<defName>BodyFluid_SurgeryUpgrade_ActiveNanoBodysuit</defName>
 		<label>in-place upgrade: active nano bodysuit</label>
-		<description>Fuse matching transparent active latex modules, robe, hoods, portable pumps, essence, and spacer components directly onto the wearer's locked transparent active catsuit while preserving its hololock and brain-key binding. Only the unique brain keyholder may perform this procedure.</description>
+		<description>Fuse matching active latex modules, robe, hoods, portable pumps, essence, and spacer components directly onto the wearer's locked active catsuit while preserving its hololock and brain-key binding. Only the unique brain keyholder may perform this procedure.</description>
 		<jobString>Upgrading worn suit into active nano bodysuit.</jobString>
 		<workAmount>16000</workAmount>
 		<ingredients>
-			<li><filter><thingDefs><li>LL_TransparentLivingLatexHarness</li></thingDefs></filter><count>1</count></li>
-			<li><filter><thingDefs><li>LL_TransparentLivingLatexKittenMask</li></thingDefs></filter><count>1</count></li>
+			<li><filter><thingDefs><li>LL_LivingLatexHarness</li></thingDefs></filter><count>1</count></li>
+			<li><filter><thingDefs><li>LL_LivingLatexKittenMask</li></thingDefs></filter><count>1</count></li>
 			<li><filter><thingDefs><li>BodyFluid_NanoRobe</li></thingDefs></filter><count>1</count></li>
 			<li><filter><thingDefs><li>BodyFluid_NanoHood</li></thingDefs></filter><count>1</count></li>
 			<li><filter><thingDefs><li>BodyFluid_NanoGloryHoleHood</li></thingDefs></filter><count>1</count></li>
@@ -110,8 +35,8 @@
 		</ingredients>
 		<fixedIngredientFilter>
 			<thingDefs>
-				<li>LL_TransparentLivingLatexHarness</li>
-				<li>LL_TransparentLivingLatexKittenMask</li>
+				<li>LL_LivingLatexHarness</li>
+				<li>LL_LivingLatexKittenMask</li>
 				<li>BodyFluid_NanoRobe</li>
 				<li>BodyFluid_NanoHood</li>
 				<li>BodyFluid_NanoGloryHoleHood</li>
@@ -124,7 +49,7 @@
 		</fixedIngredientFilter>
 		<modExtensions>
 			<li Class="BodyFluid.Latex.DefModExtension_WornLatexUpgrade">
-				<sourceApparelDef>LL_TransparentLivingLatexCatsuit</sourceApparelDef>
+				<sourceApparelDef>LL_LivingLatexCatsuit</sourceApparelDef>
 				<targetApparelDef>BodyFluid_NanoBodysuit</targetApparelDef>
 				<requiredResearch>BodyFluid_Research_NanoBodysuit</requiredResearch>
 			</li>
@@ -162,43 +87,4 @@
 		</modExtensions>
 	</RecipeDef>
 
-	<RecipeDef ParentName="BodyFluid_WornLatexUpgradeBase">
-		<defName>BodyFluid_SurgeryUpgrade_TransparentBra</defName>
-		<label>in-place upgrade: transparent active bra</label>
-		<description>Weave hyperweave into the wearer's locked active latex bra while preserving hololock and brain-key binding.</description>
-		<jobString>Upgrading worn active latex bra.</jobString>
-		<workAmount>2200</workAmount>
-		<ingredients>
-			<li><filter><thingDefs><li>Hyperweave</li></thingDefs></filter><count>12</count></li>
-			<li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>3</count></li>
-		</ingredients>
-		<fixedIngredientFilter><thingDefs><li>Hyperweave</li><li>Neutroamine</li></thingDefs></fixedIngredientFilter>
-		<modExtensions>
-			<li Class="BodyFluid.Latex.DefModExtension_WornLatexUpgrade">
-				<sourceApparelDef>LL_LivingLatexBra</sourceApparelDef>
-				<targetApparelDef>LL_TransparentLivingLatexBra</targetApparelDef>
-				<requiredResearch>BodyFluid_Research_TransparentLatex</requiredResearch>
-			</li>
-		</modExtensions>
-	</RecipeDef>
-
-	<RecipeDef ParentName="BodyFluid_WornLatexUpgradeBase">
-		<defName>BodyFluid_SurgeryUpgrade_TransparentUnderwear</defName>
-		<label>in-place upgrade: transparent active underwear</label>
-		<description>Weave hyperweave into the wearer's locked active latex underwear while preserving hololock and brain-key binding.</description>
-		<jobString>Upgrading worn active latex underwear.</jobString>
-		<workAmount>2200</workAmount>
-		<ingredients>
-			<li><filter><thingDefs><li>Hyperweave</li></thingDefs></filter><count>12</count></li>
-			<li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>3</count></li>
-		</ingredients>
-		<fixedIngredientFilter><thingDefs><li>Hyperweave</li><li>Neutroamine</li></thingDefs></fixedIngredientFilter>
-		<modExtensions>
-			<li Class="BodyFluid.Latex.DefModExtension_WornLatexUpgrade">
-				<sourceApparelDef>LL_LivingLatexUnderwear</sourceApparelDef>
-				<targetApparelDef>LL_TransparentLivingLatexUnderwear</targetApparelDef>
-				<requiredResearch>BodyFluid_Research_TransparentLatex</requiredResearch>
-			</li>
-		</modExtensions>
-	</RecipeDef>
 </Defs>

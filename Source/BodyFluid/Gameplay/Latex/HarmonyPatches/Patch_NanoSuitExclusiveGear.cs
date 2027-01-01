@@ -43,38 +43,6 @@ public static class Patch_NanoSuitExclusiveGear_Wear
 
         bool addingNano = IsNanoBodysuitDef(newApparel.def);
 
-        // 1b. 闭口拦截：纳米衣对应部位闭口时，禁止穿上外置便携泵 / 外置导尿管
-        if (!addingNano && !Recipe_UpgradeWornLockedLatex.InInternalUpgradeWear)
-        {
-            if (newApparel.TryGetComp<Comp_PortableBreastPump>() != null)
-            {
-                Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornCompForPart(pawn, NanoBodysuitQueryPart.Breasts);
-                if (nano != null && nano.IsBodyLayerActive && nano.HasOpeningCapability(NanoOpeningFlags.Breasts) && !nano.OpenBreasts)
-                {
-                    Reject(pawn, actor, "BodyFluid.WearBlockedNanoClosed".Translate("BodyFluid.FluidAccessFuncBreasts".Translate()));
-                    return false;
-                }
-            }
-            if (Comp_PortableGenitalPumpBase.GetCompOn(newApparel, pawn) != null)
-            {
-                Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornCompForPart(pawn, NanoBodysuitQueryPart.Genitals);
-                if (nano != null && nano.IsBodyLayerActive && nano.HasOpeningCapability(NanoOpeningFlags.Genitals) && !nano.OpenGenitals)
-                {
-                    Reject(pawn, actor, "BodyFluid.WearBlockedNanoClosed".Translate("BodyFluid.FluidAccessFuncGenitals".Translate()));
-                    return false;
-                }
-            }
-            if (newApparel.TryGetComp<Comp_Catheter>() != null)
-            {
-                Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornCompForPart(pawn, NanoBodysuitQueryPart.Bladder);
-                if (nano != null && nano.IsBodyLayerActive && nano.HasOpeningCapability(NanoOpeningFlags.Urethra) && !nano.OpenUrethra)
-                {
-                    Reject(pawn, actor, "BodyFluid.WearBlockedNanoClosed".Translate("BodyFluid.FluidAccessFuncBladder".Translate()));
-                    return false;
-                }
-            }
-        }
-
         // 2. 给别人穿：ForcedDress 名单（囚犯/奴隶绕开名单），倒地/昏迷/手术仍须持钥
         if (forcedDress && actor != null && actor != pawn)
         {
@@ -168,7 +136,8 @@ public static class Patch_NanoSuitExclusiveGear_Wear
     }
 
     internal static bool IsNanoBodysuitDef(ThingDef def)
-        => def != null && (def == BodyFluidDefOf.BodyFluid_NanoBodysuit
+        => def != null && (NanoApparelCoverage.IsFamilyDef(def)
+            || def == BodyFluidDefOf.BodyFluid_NanoBodysuit
             || def.defName == "BodyFluid_NanoBodysuit"
             || def.GetCompProperties<CompProperties_NanoBodysuit>() != null);
 

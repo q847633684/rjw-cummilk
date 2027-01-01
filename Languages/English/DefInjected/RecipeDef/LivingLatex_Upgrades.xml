@@ -12,20 +12,8 @@
 	<BodyFluid_UpgradeActiveKittenMask.description>Infuse a latex cat hood with active latex essence and stabilizing neutroamine, upgrading it into an active latex kitten mask stamped with the essence donor and lineage while preserving best quality.</BodyFluid_UpgradeActiveKittenMask.description>
 	<BodyFluid_UpgradeActiveKittenMask.jobString>Upgrading latex cat hood.</BodyFluid_UpgradeActiveKittenMask.jobString>
 
-	<BodyFluid_UpgradeTransparentCatsuit.label>upgrade to transparent active latex catsuit</BodyFluid_UpgradeTransparentCatsuit.label>
-	<BodyFluid_UpgradeTransparentCatsuit.description>Weave hyperweave and stabilizing neutroamine into an existing active latex catsuit, upgrading it into a transparent active latex catsuit while preserving donor stamp, lineage, and best quality.</BodyFluid_UpgradeTransparentCatsuit.description>
-	<BodyFluid_UpgradeTransparentCatsuit.jobString>Upgrading active latex catsuit.</BodyFluid_UpgradeTransparentCatsuit.jobString>
-
-	<BodyFluid_UpgradeTransparentHarness.label>upgrade to transparent active latex harness</BodyFluid_UpgradeTransparentHarness.label>
-	<BodyFluid_UpgradeTransparentHarness.description>Weave hyperweave and stabilizing neutroamine into an existing active latex harness, upgrading it into a transparent active latex harness while preserving donor stamp, lineage, and best quality.</BodyFluid_UpgradeTransparentHarness.description>
-	<BodyFluid_UpgradeTransparentHarness.jobString>Upgrading active latex harness.</BodyFluid_UpgradeTransparentHarness.jobString>
-
-	<BodyFluid_UpgradeTransparentKittenMask.label>upgrade to transparent active latex kitten mask</BodyFluid_UpgradeTransparentKittenMask.label>
-	<BodyFluid_UpgradeTransparentKittenMask.description>Weave hyperweave and stabilizing neutroamine into an existing active latex kitten mask, upgrading it into a transparent active latex kitten mask while preserving donor stamp, lineage, and best quality.</BodyFluid_UpgradeTransparentKittenMask.description>
-	<BodyFluid_UpgradeTransparentKittenMask.jobString>Upgrading active latex kitten mask.</BodyFluid_UpgradeTransparentKittenMask.jobString>
-
 	<BodyFluid_UpgradeActiveNanoBodysuit.label>assemble active nano bodysuit</BodyFluid_UpgradeActiveNanoBodysuit.label>
-	<BodyFluid_UpgradeActiveNanoBodysuit.description>Integrate a complete transparent active latex set, robe, full hood, open-mouth hood, portable pump modules, active latex essence, and spacer components into an active nano bodysuit capable of toggling glossy obsidian and optical transparent modes across all six morph forms. All transparent active garments and essence must share the same donor.</BodyFluid_UpgradeActiveNanoBodysuit.description>
+	<BodyFluid_UpgradeActiveNanoBodysuit.description>Integrate a complete active latex set, robe, full hood, open-mouth hood, portable pump modules, active latex essence, and spacer components into an active nano bodysuit capable of toggling glossy obsidian and optical transparent modes across all six morph forms. All active garments and essence must share the same donor.</BodyFluid_UpgradeActiveNanoBodysuit.description>
 	<BodyFluid_UpgradeActiveNanoBodysuit.jobString>Assembling active nano bodysuit.</BodyFluid_UpgradeActiveNanoBodysuit.jobString>
 
 	<BodyFluid_UpgradeArmoredVacSuit.label>upgrade to armored latex vacuum suit</BodyFluid_UpgradeArmoredVacSuit.label>

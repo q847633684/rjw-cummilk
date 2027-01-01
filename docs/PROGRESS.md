@@ -1,11 +1,13 @@
 # 体液（Body Fluids / TianTian.BodyFluids）总进度与状态（PROGRESS）
 
-> HEAD: `77cfe500` + 本轮 WIP（袋账吸收按 200 mL = 1 瓶营养） | 更新时间: 2026-12-30 21:47 (北京时间)
+> HEAD: `3a87fb8c` + 活体紧身衣形态/层/开口改版已改代码，待进游戏目视 | 更新时间: 2027-01-01 21:00 (北京时间)
 > 实机验收见 `docs/QA_CHECKLIST.md` 6.11：总结论仍不通过。生育双乘已改代码，待重启目视；女性年龄曲线仍未生效。
 > 本文件是唯一活跃进度与状态真源。历史记录见 `docs/archive/`，多 AI 交接见 `docs/HANDOFF.md`，实机人工验收见 `docs/QA_CHECKLIST.md`，挂起贴图见 `docs/ART_BACKLOG.md`。
 
 ## 1. 近期落地（已入库）
 
+- **删除未使用的 S16 贴身层（2027-01-01 WIP）**：
+  - [x] 删除 `S16_OnSkin` 定义与中文注入。本模 S16 衣服已改走 RJW 的 `BeltsOnSkinBondage`，没有任何衣服再引用这一层。
 - **对连入腔与无菌袋毫升统一（2026-12-30 WIP）**：
   - [x] 泵对连入腔改走满袋 `1000 mL` 账：`1` 瓶份额 `0.2 = 200 mL`，与手灌/导管一致（`FluidInfusionUtility.BottledAmountToChamberFraction`）。瓶装饮用营养口径不变。待进游戏核对 1 瓶人奶对连与手灌都进约 200 mL。
   - [x] 腔室吸收/同化改按袋账：`200 mL = 1` 瓶营养与同化 HP（`ComputeFluidNutrition`）。瓶装饮用口径不变。
@@ -66,6 +68,36 @@
   - 本仓仅保留零硬引用反射软桥 `Source/BodyFluid/Compat/AnatomyXRayCompat.cs`，并清理 96 张未引用旧 `Textures/UI/XRay/` PNG。
 
 ## 2. 活跃待办与已知问题
+
+### 活体紧身衣形态 / 层 / 开口
+
+> 2027-01-01 用户口径。代码已改，待进游戏目视。此前 `nano_suit_coverage_and_layer_gate.patch` 不按原样合入。
+
+- [x] **衣身两轴，不再三形态互斥替换**（`Comp_NanoBodysuit` / `NanoBodyForm` / `FloatMenuOptionProvider_NanoControl` / `NanoBodysuitUtility.BodyPath`）：
+  - 底层：收回 / 活性紧身衣 / 活性束带。紧身衣与束带互斥，同一时间只能有一种。
+  - 外层：乳胶袍可开可关。
+  - 允许：只穿紧身衣、只穿束带、只穿袍、紧身衣外罩袍、束带外罩袍。
+  - 禁止：紧身衣与束带同时穿。
+  - 袍不再替换底层贴图；底层继续画紧身衣或束带，袍另挂外层（做法接近现有头套 render node）。
+- [x] **服装层**（`Defs/ThingDefs/Apparel_NanoBodysuit.xml`、`Apparel_LivingLatex.xml`、`Apparel_NanoStandalone.xml`、`Patches/Patch_ApparelLayersFull.xml`）：
+  - 活性紧身衣 / 纳米紧身衣：保持 `OnSkin`。
+  - 活性束带：改到 `OnSkin`，与紧身衣同层互斥。撤销现行把束带改到 `BeltsOnSkinBondage` 的补丁。
+  - 乳胶袍：从 `OnSkin` 改到 `Middle`，可单独穿，也可罩在紧身衣或束带上。
+- [x] **密封看底层**：底层是紧身衣才算全身密封；只穿袍或底层是束带不算。袍在外面不改变底层密封。密封紧身衣下贴身层只留皮肤、项圈/钥匙项链/纹身，以及开口后对应部位的功能件；普通内衣内裤即使开口也不放行。
+- [x] **开口改成多份 XML，穿戴互斥交给原版**：
+  - 开口状态做成多份 XML（闭口紧身衣保留 `ChestBPG` / `GenitalsBPG` / `AnusBPG` 等覆盖组；打开哪一处，对应 XML 就去掉该部位组）。
+  - 穿衣能不能叠、部位盖没盖，交给原版 `CanWearTogether` / `bodyPartGroups` / 层规则。
+  - C# 不再做开口**穿戴**判断：删除或停用 `Patch_NanoSuitExclusiveGear_Wear` 里按 `OpenBreasts` / `OpenGenitals` / `OpenUrethra` 拦截泵和导尿管的逻辑，也不再新写一套 C# 覆盖门禁去替代原版。
+  - 开闭口动作本身仍可由现有菜单/锁触发，但触发后应切到对应开口 XML，而不是只改 C# 布尔值再在 Harmony 里补判穿戴。
+  - 制作台只做默认闭口整衣。开口 XML 不得带 `recipeMaker`，也不得进入升级/手术配方的原料或产物。现行默认开口本就是闭口（`Comp_NanoBodysuit` 的 `openBreasts` 等默认为 `false`）；T1 紧身衣/袍/束带在裁缝台制作，T2 活体紧身衣由闭口 `BodyFluid_NanoSuit` 升级而来。
+- [x] **身体权限继续读开口**：哺乳、性交、挤奶、如厕、口部使用等仍走 `BodyPortResolver` → `AccessPolicy` → `AccessExecutor`，继续读取开口事实。原版只接管穿衣互斥与部位覆盖，不接管身体接触权限。
+- [x] **AI 让路跟着改**：现行哺乳切袍、性交切束带、如厕收回。袍改外罩后，哺乳不能再靠“换成袍”解除紧身衣密封，应开胸或把底层切到束带/收回。
+- [x] **衣服冲突清单**：已整理，见 `docs/reference/nano-apparel-conflicts.md`。内裤和普通胸罩改到 `BodyFluid_Underwear`，并加 `Torso`，开口后仍与密封紧身衣冲突。
+- [x] **活体紧身衣不含头开口**：`LL_LivingLatexCatsuit` 的 `openings` 改为胸、下体、尿道、后庭。开口和形态变体从母 Def 继承。头套仍走独立面罩，或 T3 纳米衣自带的头套形态。
+- [x] **活性束带不含头开口**：`LL_LivingLatexHarness` 同样只保留胸、下体、尿道、后庭。
+- [x] **仅纳米衣含头开口**：T3 `BodyFluid_NanoBodysuit` 及其形态变体保留头、胸、下体、尿道、后庭，因为纳米衣可切换头套形态。其余带开口衣服都不含头：活体紧身衣、活性束带、赛博外骨骼、RDF 宠物重甲、胸罩、内裤。RDF 宠物重甲上锁后仍由 `blocksOralWhenLocked` 封口。
+- [x] **取消独立透明阶，T2 活体衣可切透明**：删除 `LL_TransparentLivingLatex*` 衣物、开口变体和对应升级/在身手术。T2 紧身衣、束带、猫耳面罩、胸罩、内裤在形态菜单里切换不透明/透明。纳米衣组装和在身手术改吃 T2 三件套。纳米衣仍保留原有更多外观项。
+- [x] **纳米衣显示名改为 T3**：原 T4 活性纳米紧身衣及形态变体的中英显示名改为 T3·终阶。`defName` 仍是 `BodyFluid_NanoBodysuit`。赛博外骨骼自己的 T3 编号未改。
 
 ### 真 bug
 

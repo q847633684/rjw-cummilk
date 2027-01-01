@@ -28,7 +28,8 @@ public static class Patch_NanoBodysuitGraphic
             return false;
         }
 
-        bool usesMorphSuitPath = apparel.def == BodyFluidDefOf.BodyFluid_NanoBodysuit
+        bool usesMorphSuitPath = NanoApparelCoverage.IsFamilyDef(apparel.def)
+            || apparel.def == BodyFluidDefOf.BodyFluid_NanoBodysuit
             || (apparel.def?.apparel?.wornGraphicPath?.Contains("BodyFluid_NanoSuit") ?? false);
         if (!usesMorphSuitPath)
             return true;

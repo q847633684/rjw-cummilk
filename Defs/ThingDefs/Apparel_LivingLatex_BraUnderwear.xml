@@ -5,7 +5,7 @@
 		<smeltable>false</smeltable>
 		<recipeMaker IsNull="True" />
 		<label>active latex bra</label>
-		<description>Active latex bra with a built-in breast pump and chest locks. No genital catheter, anal plug, or lower-body pumps.</description>
+		<description>Active latex bra with a built-in breast pump and chest locks. No genital catheter, anal plug, or lower-body pumps. The wearer can switch the bra between opaque and transparent appearances.</description>
 		<tickerType>Rare</tickerType>
 		<techLevel>Industrial</techLevel>
 		<graphicData>
@@ -69,79 +69,11 @@
 	</ThingDef>
 
 	<ThingDef ParentName="ApparelMakeableBase">
-		<defName>LL_TransparentLivingLatexBra</defName>
-		<smeltable>false</smeltable>
-		<recipeMaker IsNull="True" />
-		<label>transparent active latex bra</label>
-		<description>Clear active latex bra upgraded from a standard active latex bra.</description>
-		<tickerType>Rare</tickerType>
-		<graphicData>
-			<texPath>Things/Pawn/Humanlike/Apparel/RDFLatexBra/RDFLatexBra_south</texPath>
-			<graphicClass>BodyFluid.Latex.Graphic_TransparentLatexSingle</graphicClass>
-			<shaderType>Transparent</shaderType>
-		</graphicData>
-		<thingCategories>
-			<li>BodyFluid_ActiveLatex</li>
-		</thingCategories>
-		<statBases>
-			<MarketValue>900</MarketValue>
-			<MaxHitPoints>200</MaxHitPoints>
-			<WorkToMake>4200</WorkToMake>
-			<Mass>0.35</Mass>
-			<EquipDelay>1.2</EquipDelay>
-		</statBases>
-		<apparel>
-			<bodyPartGroups>
-				<li>ChestBPG</li>
-			</bodyPartGroups>
-			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/RDFLatexBra/RDFLatexBra</wornGraphicPath>
-			<layers>
-				<li>BeltsOnSkinBondage</li>
-			</layers>
-			<tags>
-				<li>BodyFluid_LatexApparel</li>
-				<li>LL_LivingLatex</li>
-			</tags>
-			<developmentalStageFilter>Adult</developmentalStageFilter>
-		</apparel>
-		<comps>
-			<li>
-				<compClass>CompColorable</compClass>
-			</li>
-			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
-			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit" />
-			<li Class="BodyFluid.Latex.CompProperties_NanoBodysuit">
-				<pieceScope>Upper</pieceScope>
-				<pumps>Breast</pumps>
-				<plugs>None</plugs>
-				<infusions>Breasts</infusions>
-				<openings>Breasts</openings>
-			</li>
-			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
-				<blocksBreastsWhenLocked>true</blocksBreastsWhenLocked>
-				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
-			</li>
-			<li Class="BodyFluid.Lactation.CompProperties_PortableBreastPump">
-				<unitsPerHour>0.35</unitsPerHour>
-				<minFullness>0.05</minFullness>
-				<letdownMult>1.1</letdownMult>
-				<inflammationPulse>-0.004</inflammationPulse>
-			</li>
-		</comps>
-		<modExtensions>
-			<li Class="BodyFluid.Latex.DefModExtension_ApparelVisualStyle">
-				<visualMode>ActiveTransparent</visualMode>
-				<sarApparelPartAlias>RDF_LatexBra</sarApparelPartAlias>
-			</li>
-		</modExtensions>
-	</ThingDef>
-
-	<ThingDef ParentName="ApparelMakeableBase">
 		<defName>LL_LivingLatexUnderwear</defName>
 		<smeltable>false</smeltable>
 		<recipeMaker IsNull="True" />
 		<label>active latex underwear</label>
-		<description>Active latex underwear with genital pumps, built-in catheter and anal plug, and lower locks. No breast pump or chest openings.</description>
+		<description>Active latex underwear with genital pumps, built-in catheter and anal plug, and lower locks. No breast pump or chest openings. The wearer can switch the underwear between opaque and transparent appearances.</description>
 		<tickerType>Rare</tickerType>
 		<graphicData>
 			<texPath>Things/Pawn/Humanlike/Apparel/RDFUnderwear/RDFUnderwear_south</texPath>
@@ -203,71 +135,4 @@
 		</modExtensions>
 	</ThingDef>
 
-	<ThingDef ParentName="ApparelMakeableBase">
-		<defName>LL_TransparentLivingLatexUnderwear</defName>
-		<smeltable>false</smeltable>
-		<recipeMaker IsNull="True" />
-		<label>transparent active latex underwear</label>
-		<description>Clear active latex underwear upgraded from standard active latex underwear.</description>
-		<tickerType>Rare</tickerType>
-		<graphicData>
-			<texPath>Things/Pawn/Humanlike/Apparel/RDFUnderwear/RDFUnderwear_south</texPath>
-			<graphicClass>BodyFluid.Latex.Graphic_TransparentLatexSingle</graphicClass>
-			<shaderType>Transparent</shaderType>
-		</graphicData>
-		<thingCategories>
-			<li>BodyFluid_ActiveLatex</li>
-		</thingCategories>
-		<statBases>
-			<MarketValue>980</MarketValue>
-			<MaxHitPoints>210</MaxHitPoints>
-			<WorkToMake>4600</WorkToMake>
-			<Mass>0.28</Mass>
-			<EquipDelay>1.2</EquipDelay>
-		</statBases>
-		<apparel>
-			<bodyPartGroups>
-				<li>GenitalsBPG</li>
-				<li>AnusBPG</li>
-			</bodyPartGroups>
-			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/RDFUnderwear/RDFUnderwear</wornGraphicPath>
-			<layers>
-				<li>BeltsOnSkinBondage</li>
-			</layers>
-			<tags>
-				<li>BodyFluid_LatexApparel</li>
-				<li>LL_LivingLatex</li>
-			</tags>
-			<developmentalStageFilter>Adult</developmentalStageFilter>
-		</apparel>
-		<comps>
-			<li>
-				<compClass>CompColorable</compClass>
-			</li>
-			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
-			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit" />
-			<li Class="BodyFluid.Latex.CompProperties_NanoBodysuit">
-				<pieceScope>Lower</pieceScope>
-				<pumps>Cum, Vagina</pumps>
-				<plugs>Anus, Vagina</plugs>
-				<infusions>Vagina, Anus, Bladder</infusions>
-				<openings>Genitals, Urethra, Anus</openings>
-			</li>
-			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
-				<blocksPenisWhenLocked>true</blocksPenisWhenLocked>
-				<blocksVaginaWhenLocked>true</blocksVaginaWhenLocked>
-				<blocksAnusWhenLocked>true</blocksAnusWhenLocked>
-				<blocksUrethraWhenLocked>true</blocksUrethraWhenLocked>
-				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
-			</li>
-			<li Class="BodyFluid.Lactation.CompProperties_PortableCumPump" />
-			<li Class="BodyFluid.Lactation.CompProperties_PortableVaginaPump" />
-		</comps>
-		<modExtensions>
-			<li Class="BodyFluid.Latex.DefModExtension_ApparelVisualStyle">
-				<visualMode>ActiveTransparent</visualMode>
-				<sarApparelPartAlias>RDF_Underwear</sarApparelPartAlias>
-			</li>
-		</modExtensions>
-	</ThingDef>
 </Defs>

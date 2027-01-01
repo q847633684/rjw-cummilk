@@ -6,4 +6,18 @@
 		<label>urethral insertable</label>
 		<drawOrder>3</drawOrder>
 	</ApparelLayerDef>
+
+	<!-- 普通内衣内裤专用层。密封紧身衣始终占用，开口后也不放行。 -->
+	<ApparelLayerDef>
+		<defName>BodyFluid_Underwear</defName>
+		<label>underwear</label>
+		<drawOrder>-10</drawOrder>
+	</ApparelLayerDef>
+
+	<!-- 收回形态仍需可穿戴部位，但不与其它衣服抢层。 -->
+	<ApparelLayerDef>
+		<defName>BodyFluid_Retracted</defName>
+		<label>retracted</label>
+		<drawOrder>-20</drawOrder>
+	</ApparelLayerDef>
 </Defs>

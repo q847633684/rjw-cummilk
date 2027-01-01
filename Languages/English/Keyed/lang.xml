@@ -1688,7 +1688,9 @@
   <BodyFluid.NanoMenu.MouthClose>Mouth: close</BodyFluid.NanoMenu.MouthClose>
   <BodyFluid.NanoMenu.HoodForm>Hood form: {0}</BodyFluid.NanoMenu.HoodForm>
   <BodyFluid.NanoMenu.HoodStyle>Hood style: {0}</BodyFluid.NanoMenu.HoodStyle>
-  <BodyFluid.NanoMenu.BodyForm>Body form: {0}</BodyFluid.NanoMenu.BodyForm>
+    <BodyFluid.NanoMenu.BodyForm>Body form: {0}</BodyFluid.NanoMenu.BodyForm>
+    <BodyFluid.NanoMenu.RobeOn>Wear latex robe</BodyFluid.NanoMenu.RobeOn>
+    <BodyFluid.NanoMenu.RobeOff>Remove latex robe</BodyFluid.NanoMenu.RobeOff>
   <BodyFluid.NanoMenu.BodyStyle>Appearance: {0}</BodyFluid.NanoMenu.BodyStyle>
   <BodyFluid.NanoMenu.RetractBlockedByPartLock>unlock all body parts first</BodyFluid.NanoMenu.RetractBlockedByPartLock>
 

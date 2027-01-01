@@ -308,7 +308,7 @@ public static class BodyPortResolver
         ref bool hasInnerLock,
         ref string failKey)
     {
-        if (nano.IsFullBodyMorph && nano.BodyForm == NanoBodyForm.None && port != UnifiedBodyPort.Head)
+        if (nano.IsFullBodyMorph && nano.BodyForm == NanoBodyForm.None && !nano.RobeWorn && port != UnifiedBodyPort.Head)
             return;
 
         switch (port)

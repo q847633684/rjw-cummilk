@@ -102,10 +102,21 @@ public static class NanoBodysuitUtility
             Apparel a = worn[i];
             Comp_NanoBodysuit comp = a?.TryGetComp<Comp_NanoBodysuit>();
             if (comp == null) continue;
-            any ??= comp;
             if (IsFullBodyNanoApparel(a.def)) full = comp;
+            else if (any == null && HasBodyNanoRole(comp)) any = comp;
         }
         return full ?? any;
+    }
+
+    static bool HasBodyNanoRole(Comp_NanoBodysuit comp)
+    {
+        if (comp == null) return false;
+        if (comp.IsFullBodyMorph) return true;
+        if (IsUpperPieceNano(comp.Suit?.def) || IsLowerPieceNano(comp.Suit?.def)) return true;
+        return comp.HasOpeningCapability(NanoOpeningFlags.Breasts)
+            || comp.HasOpeningCapability(NanoOpeningFlags.Genitals)
+            || comp.HasOpeningCapability(NanoOpeningFlags.Urethra)
+            || comp.HasOpeningCapability(NanoOpeningFlags.Anus);
     }
 
     public static Comp_NanoBodysuit GetWornCompForPart(Pawn pawn, NanoBodysuitQueryPart part)
@@ -129,7 +140,7 @@ public static class NanoBodysuitUtility
                 upper = comp;
             else if (IsLowerPieceNano(a.def))
                 lower = comp;
-            else
+            else if (HasBodyNanoRole(comp))
                 nonPieceFallback ??= comp;
         }
 
@@ -145,13 +156,13 @@ public static class NanoBodysuitUtility
     internal static bool IsFullBodyNanoApparel(ThingDef def)
     {
         if (def == null) return false;
+        if (NanoApparelCoverage.IsFamilyDef(def)) return true;
         var props = def.GetCompProperties<CompProperties_NanoBodysuit>();
         if (props != null && props.pieceScope != BodyFluid.Data.NanoPieceScope.Auto)
             return props.pieceScope == BodyFluid.Data.NanoPieceScope.FullBody;
         string n = def.defName;
         if (n == "BodyFluid_NanoBodysuit" || n == "BodyFluid_CyberBitchSuit" || n == "RDF_PetSuit") return true;
         if (n.StartsWith("LL_LivingLatex") && n.Contains("Catsuit")) return true;
-        if (n.StartsWith("LL_TransparentLivingLatex") && n.Contains("Catsuit")) return true;
         if (n == "BodyFluid_NanoSuit" || n == "BodyFluid_NanoRobe" || n == "RDF_Dollsuit") return true;
         return false;
     }
@@ -280,13 +291,14 @@ public static class NanoBodysuitUtility
     {
         failKey = null;
         Comp_NanoBodysuit comp = GetWornComp(wearer);
-        if (comp == null || !comp.IsFullBodyMorph || comp.BodyForm == NanoBodyForm.None) return true;
+        if (comp == null || !comp.IsFullBodyMorph || (comp.BodyForm == NanoBodyForm.None && !comp.RobeWorn)) return true;
         if (comp.FormLocked || (openAs == NanoBodyForm.None && comp.AnyBodyPartLocked))
         {
             failKey = "BodyFluid.NanoSuitBodyLocked";
             return false;
         }
-        if (openAs == NanoBodyForm.Suit) openAs = NanoBodyForm.Robe;
+        if (openAs == NanoBodyForm.Suit || openAs == NanoBodyForm.Robe)
+            return true;
         return comp.SetBodyForm(openAs, ai: true);
     }
 
@@ -309,9 +321,9 @@ public static class NanoBodysuitUtility
     static NanoBodyForm AiBodyOpenForm(JobDef need)
     {
         if (IsToiletNeedJob(need)) return NanoBodyForm.None;
-        if (IsBreastNeedJob(need)) return NanoBodyForm.Robe;
+        if (IsBreastNeedJob(need)) return NanoBodyForm.Suit;
         if (IsBodyNeedJob(need)) return NanoBodyForm.Harness;
-        return NanoBodyForm.Robe;
+        return NanoBodyForm.Suit;
     }
 
     static NanoHoodForm AiHoodOpenForm(JobDef need)
@@ -349,12 +361,12 @@ public static class NanoBodysuitUtility
         {
             case NanoBodyForm.Suit:
                 return SuitPath(comp);
-            case NanoBodyForm.Robe:
-                return "Things/Pawn/Humanlike/Apparel/BodyFluid_NanoRobe/LatexBodySuit";
             case NanoBodyForm.Harness:
                 return "Things/Pawn/Humanlike/Apparel/BodyFluid_NanoHarness/Harness";
             default:
-                return null;
+                return comp.RobeWorn
+                    ? "Things/Pawn/Humanlike/Apparel/BodyFluid_NanoRobe/LatexBodySuit"
+                    : null;
         }
     }
 

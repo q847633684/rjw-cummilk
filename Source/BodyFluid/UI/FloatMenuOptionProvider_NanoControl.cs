@@ -818,7 +818,7 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
         {
             opts.Add(new FloatMenuOption("BodyFluid.NanoMenu.BodyForm".Translate(Comp_NanoBodysuit.BodyLabel(nano.BodyForm)) + " ▸", () =>
             {
-                NanoBodyForm[] forms = { NanoBodyForm.None, NanoBodyForm.Harness, NanoBodyForm.Suit, NanoBodyForm.Robe };
+                NanoBodyForm[] forms = { NanoBodyForm.None, NanoBodyForm.Harness, NanoBodyForm.Suit };
                 var sub = new List<FloatMenuOption>(forms.Length);
                 bool anyPartLocked = nano.AnyBodyPartLocked;
                 for (int i = 0; i < forms.Length; i++)
@@ -835,13 +835,20 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
                 }
                 Find.WindowStack?.Add(new FloatMenu(sub));
             }));
+            string robeLabel = nano.RobeWorn
+                ? "BodyFluid.NanoMenu.RobeOff".Translate()
+                : "BodyFluid.NanoMenu.RobeOn".Translate();
+            opts.Add(MakeFormActionOption(robeLabel, actor, target, nano, isSelf, armbinder, canTouch, isLockToggle: false,
+                () => nano.SetRobeWorn(!nano.RobeWorn, ai: false, byKeyholder: showLockToggles || !nano.FormLocked)));
         }
 
         if (LatexApparelVisualCache.UsesRuntimeNanoStyle(nano.Suit?.def))
         {
             opts.Add(new FloatMenuOption("BodyFluid.NanoMenu.BodyStyle".Translate(Comp_NanoBodysuit.StyleLabel(nano.BodyStyle)) + " ▸", () =>
             {
-                NanoVisualStyle[] styles = { NanoVisualStyle.Base, NanoVisualStyle.Transparent, NanoVisualStyle.Invisible, NanoVisualStyle.Obsidian };
+                NanoVisualStyle[] styles = LatexApparelVisualCache.UsesFullNanoStyleMenu(nano.Suit?.def)
+                    ? new[] { NanoVisualStyle.Base, NanoVisualStyle.Transparent, NanoVisualStyle.Invisible, NanoVisualStyle.Obsidian }
+                    : new[] { NanoVisualStyle.Obsidian, NanoVisualStyle.Transparent };
                 var sub = new List<FloatMenuOption>(styles.Length);
                 for (int i = 0; i < styles.Length; i++)
                 {

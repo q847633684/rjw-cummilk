@@ -1814,7 +1814,9 @@
 			</li>
 			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
 			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit" />
-			<li Class="BodyFluid.Latex.CompProperties_NanoBodysuit" />
+			<li Class="BodyFluid.Latex.CompProperties_NanoBodysuit">
+				<openings>Breasts, Genitals, Urethra, Anus</openings>
+			</li>
 			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 				<blocksOralWhenLocked>true</blocksOralWhenLocked>

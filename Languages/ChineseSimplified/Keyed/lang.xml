@@ -1689,6 +1689,8 @@
   <BodyFluid.NanoMenu.HoodForm>头套形态：{0}</BodyFluid.NanoMenu.HoodForm>
   <BodyFluid.NanoMenu.HoodStyle>头套外观：{0}</BodyFluid.NanoMenu.HoodStyle>
   <BodyFluid.NanoMenu.BodyForm>衣型：{0}</BodyFluid.NanoMenu.BodyForm>
+  <BodyFluid.NanoMenu.RobeOn>穿上乳胶袍</BodyFluid.NanoMenu.RobeOn>
+  <BodyFluid.NanoMenu.RobeOff>脱下乳胶袍</BodyFluid.NanoMenu.RobeOff>
   <BodyFluid.NanoMenu.BodyStyle>外观：{0}</BodyFluid.NanoMenu.BodyStyle>
   <BodyFluid.NanoMenu.RetractBlockedByPartLock>需先解锁所有身体部位</BodyFluid.NanoMenu.RetractBlockedByPartLock>
 

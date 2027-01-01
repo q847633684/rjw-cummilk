@@ -268,7 +268,20 @@ public static class LatexApparelVisualCache
             : NanoVisualStyle.Obsidian;
 
     public static bool UsesRuntimeNanoStyle(ThingDef def)
-        => def != null && def == BodyFluidDefOf.BodyFluid_NanoBodysuit;
+    {
+        string n = def?.defName;
+        if (n.NullOrEmpty()) return false;
+        if (n == "BodyFluid_NanoBodysuit" || n.StartsWith("BodyFluid_NanoBodysuit_"))
+            return true;
+        return n.StartsWith("LL_LivingLatex");
+    }
+
+    public static bool UsesFullNanoStyleMenu(ThingDef def)
+    {
+        string n = def?.defName;
+        return n != null
+            && (n == "BodyFluid_NanoBodysuit" || n.StartsWith("BodyFluid_NanoBodysuit_"));
+    }
 
     public static LatexVisualMode GetVisualMode(Apparel apparel, bool isHood = false)
     {

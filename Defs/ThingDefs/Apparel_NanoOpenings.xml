@@ -1,0 +1,1651 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_Robe</defName>
+		<label>active latex catsuit, with robe</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>ChestBPG</li>
+				<li>GenitalsBPG</li>
+				<li>AnusBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>VaginalInsertableBondage</li>
+				<li>AnalInsertableBondage</li>
+				<li>BodyFluid_UrethralInsertable</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_B</defName>
+		<label>active latex catsuit, open chest</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>GenitalsBPG</li>
+				<li>AnusBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>VaginalInsertableBondage</li>
+				<li>AnalInsertableBondage</li>
+				<li>BodyFluid_UrethralInsertable</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_Robe_B</defName>
+		<label>active latex catsuit, with robe, open chest</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>GenitalsBPG</li>
+				<li>AnusBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>VaginalInsertableBondage</li>
+				<li>AnalInsertableBondage</li>
+				<li>BodyFluid_UrethralInsertable</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_G</defName>
+		<label>active latex catsuit, open genitals</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>ChestBPG</li>
+				<li>AnusBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>AnalInsertableBondage</li>
+				<li>BodyFluid_UrethralInsertable</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_Robe_G</defName>
+		<label>active latex catsuit, with robe, open genitals</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>ChestBPG</li>
+				<li>AnusBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>AnalInsertableBondage</li>
+				<li>BodyFluid_UrethralInsertable</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_A</defName>
+		<label>active latex catsuit, open anus</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>ChestBPG</li>
+				<li>GenitalsBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>VaginalInsertableBondage</li>
+				<li>BodyFluid_UrethralInsertable</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_Robe_A</defName>
+		<label>active latex catsuit, with robe, open anus</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>ChestBPG</li>
+				<li>GenitalsBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>VaginalInsertableBondage</li>
+				<li>BodyFluid_UrethralInsertable</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_U</defName>
+		<label>active latex catsuit, open urethra</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>ChestBPG</li>
+				<li>GenitalsBPG</li>
+				<li>AnusBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>VaginalInsertableBondage</li>
+				<li>AnalInsertableBondage</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_Robe_U</defName>
+		<label>active latex catsuit, with robe, open urethra</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>ChestBPG</li>
+				<li>GenitalsBPG</li>
+				<li>AnusBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>VaginalInsertableBondage</li>
+				<li>AnalInsertableBondage</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_BG</defName>
+		<label>active latex catsuit, open chest and genitals</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>AnusBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>AnalInsertableBondage</li>
+				<li>BodyFluid_UrethralInsertable</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_Robe_BG</defName>
+		<label>active latex catsuit, with robe, open chest and genitals</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>AnusBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>AnalInsertableBondage</li>
+				<li>BodyFluid_UrethralInsertable</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_BA</defName>
+		<label>active latex catsuit, open chest and anus</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>GenitalsBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>VaginalInsertableBondage</li>
+				<li>BodyFluid_UrethralInsertable</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_Robe_BA</defName>
+		<label>active latex catsuit, with robe, open chest and anus</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>GenitalsBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>VaginalInsertableBondage</li>
+				<li>BodyFluid_UrethralInsertable</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_BU</defName>
+		<label>active latex catsuit, open chest and urethra</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>GenitalsBPG</li>
+				<li>AnusBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>VaginalInsertableBondage</li>
+				<li>AnalInsertableBondage</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_Robe_BU</defName>
+		<label>active latex catsuit, with robe, open chest and urethra</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>GenitalsBPG</li>
+				<li>AnusBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>VaginalInsertableBondage</li>
+				<li>AnalInsertableBondage</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_GA</defName>
+		<label>active latex catsuit, open genitals and anus</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>ChestBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>BodyFluid_UrethralInsertable</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_Robe_GA</defName>
+		<label>active latex catsuit, with robe, open genitals and anus</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>ChestBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>BodyFluid_UrethralInsertable</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_GU</defName>
+		<label>active latex catsuit, open genitals and urethra</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>ChestBPG</li>
+				<li>AnusBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>AnalInsertableBondage</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_Robe_GU</defName>
+		<label>active latex catsuit, with robe, open genitals and urethra</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>ChestBPG</li>
+				<li>AnusBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>AnalInsertableBondage</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_AU</defName>
+		<label>active latex catsuit, open anus and urethra</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>ChestBPG</li>
+				<li>GenitalsBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>VaginalInsertableBondage</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_Robe_AU</defName>
+		<label>active latex catsuit, with robe, open anus and urethra</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>ChestBPG</li>
+				<li>GenitalsBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>VaginalInsertableBondage</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_BGA</defName>
+		<label>active latex catsuit, open chest, genitals and anus</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>BodyFluid_UrethralInsertable</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_Robe_BGA</defName>
+		<label>active latex catsuit, with robe, open chest, genitals and anus</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>BodyFluid_UrethralInsertable</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_BGU</defName>
+		<label>active latex catsuit, open chest, genitals and urethra</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>AnusBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>AnalInsertableBondage</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_Robe_BGU</defName>
+		<label>active latex catsuit, with robe, open chest, genitals and urethra</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>AnusBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>AnalInsertableBondage</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_BAU</defName>
+		<label>active latex catsuit, open chest, anus and urethra</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>GenitalsBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>VaginalInsertableBondage</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_Robe_BAU</defName>
+		<label>active latex catsuit, with robe, open chest, anus and urethra</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>GenitalsBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>VaginalInsertableBondage</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_GAU</defName>
+		<label>active latex catsuit, open genitals, anus and urethra</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>ChestBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_Robe_GAU</defName>
+		<label>active latex catsuit, with robe, open genitals, anus and urethra</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>ChestBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_BGAU</defName>
+		<label>active latex catsuit, open all</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_Robe_BGAU</defName>
+		<label>active latex catsuit, with robe, open all</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_Harness</defName>
+		<label>active latex catsuit, harness form</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Shoulders</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_HarnessRobe</defName>
+		<label>active latex catsuit, harness form with robe</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Shoulders</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_RobeOnly</defName>
+		<label>active latex catsuit, robe form</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+			</bodyPartGroups>
+			<layers>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="LL_LivingLatexCatsuit">
+		<defName>LL_LivingLatexCatsuit_Retracted</defName>
+		<label>active latex catsuit, retracted</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Neck</li>
+			</bodyPartGroups>
+			<layers>
+				<li>BodyFluid_Retracted</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_Robe</defName>
+		<label>active nano bodysuit, with robe</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>ChestBPG</li>
+				<li>GenitalsBPG</li>
+				<li>AnusBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>VaginalInsertableBondage</li>
+				<li>AnalInsertableBondage</li>
+				<li>BodyFluid_UrethralInsertable</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_B</defName>
+		<label>active nano bodysuit, open chest</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>GenitalsBPG</li>
+				<li>AnusBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>VaginalInsertableBondage</li>
+				<li>AnalInsertableBondage</li>
+				<li>BodyFluid_UrethralInsertable</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_Robe_B</defName>
+		<label>active nano bodysuit, with robe, open chest</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>GenitalsBPG</li>
+				<li>AnusBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>VaginalInsertableBondage</li>
+				<li>AnalInsertableBondage</li>
+				<li>BodyFluid_UrethralInsertable</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_G</defName>
+		<label>active nano bodysuit, open genitals</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>ChestBPG</li>
+				<li>AnusBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>AnalInsertableBondage</li>
+				<li>BodyFluid_UrethralInsertable</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_Robe_G</defName>
+		<label>active nano bodysuit, with robe, open genitals</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>ChestBPG</li>
+				<li>AnusBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>AnalInsertableBondage</li>
+				<li>BodyFluid_UrethralInsertable</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_A</defName>
+		<label>active nano bodysuit, open anus</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>ChestBPG</li>
+				<li>GenitalsBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>VaginalInsertableBondage</li>
+				<li>BodyFluid_UrethralInsertable</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_Robe_A</defName>
+		<label>active nano bodysuit, with robe, open anus</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>ChestBPG</li>
+				<li>GenitalsBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>VaginalInsertableBondage</li>
+				<li>BodyFluid_UrethralInsertable</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_U</defName>
+		<label>active nano bodysuit, open urethra</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>ChestBPG</li>
+				<li>GenitalsBPG</li>
+				<li>AnusBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>VaginalInsertableBondage</li>
+				<li>AnalInsertableBondage</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_Robe_U</defName>
+		<label>active nano bodysuit, with robe, open urethra</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>ChestBPG</li>
+				<li>GenitalsBPG</li>
+				<li>AnusBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>VaginalInsertableBondage</li>
+				<li>AnalInsertableBondage</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_BG</defName>
+		<label>active nano bodysuit, open chest and genitals</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>AnusBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>AnalInsertableBondage</li>
+				<li>BodyFluid_UrethralInsertable</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_Robe_BG</defName>
+		<label>active nano bodysuit, with robe, open chest and genitals</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>AnusBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>AnalInsertableBondage</li>
+				<li>BodyFluid_UrethralInsertable</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_BA</defName>
+		<label>active nano bodysuit, open chest and anus</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>GenitalsBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>VaginalInsertableBondage</li>
+				<li>BodyFluid_UrethralInsertable</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_Robe_BA</defName>
+		<label>active nano bodysuit, with robe, open chest and anus</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>GenitalsBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>VaginalInsertableBondage</li>
+				<li>BodyFluid_UrethralInsertable</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_BU</defName>
+		<label>active nano bodysuit, open chest and urethra</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>GenitalsBPG</li>
+				<li>AnusBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>VaginalInsertableBondage</li>
+				<li>AnalInsertableBondage</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_Robe_BU</defName>
+		<label>active nano bodysuit, with robe, open chest and urethra</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>GenitalsBPG</li>
+				<li>AnusBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>VaginalInsertableBondage</li>
+				<li>AnalInsertableBondage</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_GA</defName>
+		<label>active nano bodysuit, open genitals and anus</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>ChestBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>BodyFluid_UrethralInsertable</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_Robe_GA</defName>
+		<label>active nano bodysuit, with robe, open genitals and anus</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>ChestBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>BodyFluid_UrethralInsertable</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_GU</defName>
+		<label>active nano bodysuit, open genitals and urethra</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>ChestBPG</li>
+				<li>AnusBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>AnalInsertableBondage</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_Robe_GU</defName>
+		<label>active nano bodysuit, with robe, open genitals and urethra</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>ChestBPG</li>
+				<li>AnusBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>AnalInsertableBondage</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_AU</defName>
+		<label>active nano bodysuit, open anus and urethra</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>ChestBPG</li>
+				<li>GenitalsBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>VaginalInsertableBondage</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_Robe_AU</defName>
+		<label>active nano bodysuit, with robe, open anus and urethra</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>ChestBPG</li>
+				<li>GenitalsBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>VaginalInsertableBondage</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_BGA</defName>
+		<label>active nano bodysuit, open chest, genitals and anus</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>BodyFluid_UrethralInsertable</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_Robe_BGA</defName>
+		<label>active nano bodysuit, with robe, open chest, genitals and anus</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>BodyFluid_UrethralInsertable</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_BGU</defName>
+		<label>active nano bodysuit, open chest, genitals and urethra</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>AnusBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>AnalInsertableBondage</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_Robe_BGU</defName>
+		<label>active nano bodysuit, with robe, open chest, genitals and urethra</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>AnusBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>AnalInsertableBondage</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_BAU</defName>
+		<label>active nano bodysuit, open chest, anus and urethra</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>GenitalsBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>VaginalInsertableBondage</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_Robe_BAU</defName>
+		<label>active nano bodysuit, with robe, open chest, anus and urethra</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>GenitalsBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>VaginalInsertableBondage</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_GAU</defName>
+		<label>active nano bodysuit, open genitals, anus and urethra</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>ChestBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_Robe_GAU</defName>
+		<label>active nano bodysuit, with robe, open genitals, anus and urethra</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+				<li>ChestBPG</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_BGAU</defName>
+		<label>active nano bodysuit, open all</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_Robe_BGAU</defName>
+		<label>active nano bodysuit, with robe, open all</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_Harness</defName>
+		<label>active nano bodysuit, harness form</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Shoulders</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_HarnessRobe</defName>
+		<label>active nano bodysuit, harness form with robe</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Shoulders</li>
+			</bodyPartGroups>
+			<layers>
+				<li>OnSkin</li>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_RobeOnly</defName>
+		<label>active nano bodysuit, robe form</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+			</bodyPartGroups>
+			<layers>
+				<li>Middle</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+	<ThingDef ParentName="BodyFluid_NanoBodysuit">
+		<defName>BodyFluid_NanoBodysuit_Retracted</defName>
+		<label>active nano bodysuit, retracted</label>
+		<recipeMaker IsNull="True" />
+		<generateCommonality>0</generateCommonality>
+		<tradeability>None</tradeability>
+		<apparel>
+			<bodyPartGroups>
+				<li>Neck</li>
+			</bodyPartGroups>
+			<layers>
+				<li>BodyFluid_Retracted</li>
+			</layers>
+		</apparel>
+	</ThingDef>
+</Defs>

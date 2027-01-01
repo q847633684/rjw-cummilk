@@ -221,8 +221,6 @@ public static class BioTaijiResonanceSystem
         ThingDef def = food?.def;
         if (def == null) return InfusedFluidKind.None;
         if (def == BodyFluidDefOf.BodyFluid_HumanMilk) return InfusedFluidKind.Milk;
-        if (def == FluidRecipeExtender.GirlCumDef()) return InfusedFluidKind.GirlCum;
-        if (def == FluidRecipeExtender.CumDef()) return InfusedFluidKind.Cum;
 
         FluidMealKind mealKind = FluidRecipeExtender.KindOf(food);
         if (mealKind == FluidMealKind.GirlCum) return InfusedFluidKind.GirlCum;

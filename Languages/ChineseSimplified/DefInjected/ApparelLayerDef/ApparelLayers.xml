@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 	<BodyFluid_UrethralInsertable.label>可插入（尿道）</BodyFluid_UrethralInsertable.label>
+	<BodyFluid_Underwear.label>内衣</BodyFluid_Underwear.label>
+	<BodyFluid_Retracted.label>收回</BodyFluid_Retracted.label>
 </LanguageData>

@@ -312,7 +312,7 @@
 	<ResearchProjectDef>
 		<defName>BodyFluid_Research_TransparentLatex</defName>
 		<label>optical transparent active latex</label>
-		<description>Weave hyperweave into active latex membranes for superior durability and clarity. Unlocks Route 1B transparent active latex upgrades and armored latex vacuum suits and helmets.</description>
+		<description>Weave hyperweave into latex membranes for superior durability and clarity. Unlocks armored latex vacuum suits and helmets.</description>
 		<baseCost>1200</baseCost>
 		<techLevel>Spacer</techLevel>
 		<tab>BodyFluid_ResearchTab</tab>

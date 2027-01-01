@@ -166,178 +166,13 @@
 	</RecipeDef>
 
 	<!-- ============================================================
-	     Route 1B: Active Latex -> Transparent Active Latex
-	     ============================================================ -->
-	<RecipeDef>
-		<defName>BodyFluid_UpgradeTransparentCatsuit</defName>
-		<label>upgrade to transparent active latex catsuit</label>
-		<description>Weave hyperweave and stabilizing neutroamine into an existing active latex catsuit, upgrading it into a transparent active latex catsuit while preserving donor stamp, lineage, and best quality.</description>
-		<jobString>Upgrading active latex catsuit.</jobString>
-		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
-		<workSkill>Crafting</workSkill>
-		<effectWorking>Tailor</effectWorking>
-		<soundWorking>Recipe_Tailor</soundWorking>
-		<workAmount>4000</workAmount>
-		<allowMixingIngredients>false</allowMixingIngredients>
-		<recipeUsers>
-			<li>ElectricTailoringBench</li>
-			<li>HandTailoringBench</li>
-		</recipeUsers>
-		<researchPrerequisite>BodyFluid_Research_TransparentLatex</researchPrerequisite>
-		<ingredients>
-			<li>
-				<filter>
-					<thingDefs>
-						<li>LL_LivingLatexCatsuit</li>
-					</thingDefs>
-				</filter>
-				<count>1</count>
-			</li>
-			<li>
-				<filter>
-					<thingDefs>
-						<li>Hyperweave</li>
-					</thingDefs>
-				</filter>
-				<count>20</count>
-			</li>
-			<li>
-				<filter>
-					<thingDefs>
-						<li>Neutroamine</li>
-					</thingDefs>
-				</filter>
-				<count>4</count>
-			</li>
-		</ingredients>
-		<fixedIngredientFilter>
-			<thingDefs>
-				<li>LL_LivingLatexCatsuit</li>
-				<li>Hyperweave</li>
-				<li>Neutroamine</li>
-			</thingDefs>
-		</fixedIngredientFilter>
-		<products>
-			<LL_TransparentLivingLatexCatsuit>1</LL_TransparentLivingLatexCatsuit>
-		</products>
-	</RecipeDef>
-
-	<RecipeDef>
-		<defName>BodyFluid_UpgradeTransparentHarness</defName>
-		<label>upgrade to transparent active latex harness</label>
-		<description>Weave hyperweave and stabilizing neutroamine into an existing active latex harness, upgrading it into a transparent active latex harness while preserving donor stamp, lineage, and best quality.</description>
-		<jobString>Upgrading active latex harness.</jobString>
-		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
-		<workSkill>Crafting</workSkill>
-		<effectWorking>Tailor</effectWorking>
-		<soundWorking>Recipe_Tailor</soundWorking>
-		<workAmount>2500</workAmount>
-		<allowMixingIngredients>false</allowMixingIngredients>
-		<recipeUsers>
-			<li>ElectricTailoringBench</li>
-			<li>HandTailoringBench</li>
-		</recipeUsers>
-		<researchPrerequisite>BodyFluid_Research_TransparentLatex</researchPrerequisite>
-		<ingredients>
-			<li>
-				<filter>
-					<thingDefs>
-						<li>LL_LivingLatexHarness</li>
-					</thingDefs>
-				</filter>
-				<count>1</count>
-			</li>
-			<li>
-				<filter>
-					<thingDefs>
-						<li>Hyperweave</li>
-					</thingDefs>
-				</filter>
-				<count>10</count>
-			</li>
-			<li>
-				<filter>
-					<thingDefs>
-						<li>Neutroamine</li>
-					</thingDefs>
-				</filter>
-				<count>2</count>
-			</li>
-		</ingredients>
-		<fixedIngredientFilter>
-			<thingDefs>
-				<li>LL_LivingLatexHarness</li>
-				<li>Hyperweave</li>
-				<li>Neutroamine</li>
-			</thingDefs>
-		</fixedIngredientFilter>
-		<products>
-			<LL_TransparentLivingLatexHarness>1</LL_TransparentLivingLatexHarness>
-		</products>
-	</RecipeDef>
-
-	<RecipeDef>
-		<defName>BodyFluid_UpgradeTransparentKittenMask</defName>
-		<label>upgrade to transparent active latex kitten mask</label>
-		<description>Weave hyperweave and stabilizing neutroamine into an existing active latex kitten mask, upgrading it into a transparent active latex kitten mask while preserving donor stamp, lineage, and best quality.</description>
-		<jobString>Upgrading active latex kitten mask.</jobString>
-		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
-		<workSkill>Crafting</workSkill>
-		<effectWorking>Tailor</effectWorking>
-		<soundWorking>Recipe_Tailor</soundWorking>
-		<workAmount>1800</workAmount>
-		<allowMixingIngredients>false</allowMixingIngredients>
-		<recipeUsers>
-			<li>ElectricTailoringBench</li>
-			<li>HandTailoringBench</li>
-		</recipeUsers>
-		<researchPrerequisite>BodyFluid_Research_TransparentLatex</researchPrerequisite>
-		<ingredients>
-			<li>
-				<filter>
-					<thingDefs>
-						<li>LL_LivingLatexKittenMask</li>
-					</thingDefs>
-				</filter>
-				<count>1</count>
-			</li>
-			<li>
-				<filter>
-					<thingDefs>
-						<li>Hyperweave</li>
-					</thingDefs>
-				</filter>
-				<count>8</count>
-			</li>
-			<li>
-				<filter>
-					<thingDefs>
-						<li>Neutroamine</li>
-					</thingDefs>
-				</filter>
-				<count>2</count>
-			</li>
-		</ingredients>
-		<fixedIngredientFilter>
-			<thingDefs>
-				<li>LL_LivingLatexKittenMask</li>
-				<li>Hyperweave</li>
-				<li>Neutroamine</li>
-			</thingDefs>
-		</fixedIngredientFilter>
-		<products>
-			<LL_TransparentLivingLatexKittenMask>1</LL_TransparentLivingLatexKittenMask>
-		</products>
-	</RecipeDef>
-
-	<!-- ============================================================
 	     Route 1C: Ultimate Synthesis -> Active Nano Bodysuit
 	     (RJW patch adds Portable Cum & Vagina Pumps)
 	     ============================================================ -->
 	<RecipeDef>
 		<defName>BodyFluid_UpgradeActiveNanoBodysuit</defName>
 		<label>assemble active nano bodysuit</label>
-		<description>Integrate a complete transparent active latex set, robe, full hood, open-mouth hood, portable pump modules, active latex essence, and spacer components into an active nano bodysuit capable of toggling glossy obsidian and optical transparent modes across all six morph forms. All transparent active garments and essence must share the same donor.</description>
+		<description>Integrate a complete active latex set, robe, full hood, open-mouth hood, portable pump modules, active latex essence, and spacer components into an active nano bodysuit capable of toggling glossy obsidian and optical transparent modes across all six morph forms. All active garments and essence must share the same donor.</description>
 		<jobString>Assembling active nano bodysuit.</jobString>
 		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 		<workSkill>Crafting</workSkill>
@@ -356,7 +191,7 @@
 			<li>
 				<filter>
 					<thingDefs>
-						<li>LL_TransparentLivingLatexCatsuit</li>
+						<li>LL_LivingLatexCatsuit</li>
 					</thingDefs>
 				</filter>
 				<count>1</count>
@@ -364,7 +199,7 @@
 			<li>
 				<filter>
 					<thingDefs>
-						<li>LL_TransparentLivingLatexHarness</li>
+						<li>LL_LivingLatexHarness</li>
 					</thingDefs>
 				</filter>
 				<count>1</count>
@@ -372,7 +207,7 @@
 			<li>
 				<filter>
 					<thingDefs>
-						<li>LL_TransparentLivingLatexKittenMask</li>
+						<li>LL_LivingLatexKittenMask</li>
 					</thingDefs>
 				</filter>
 				<count>1</count>
@@ -444,9 +279,9 @@
 		</ingredients>
 		<fixedIngredientFilter>
 			<thingDefs>
-				<li>LL_TransparentLivingLatexCatsuit</li>
-				<li>LL_TransparentLivingLatexHarness</li>
-				<li>LL_TransparentLivingLatexKittenMask</li>
+				<li>LL_LivingLatexCatsuit</li>
+				<li>LL_LivingLatexHarness</li>
+				<li>LL_LivingLatexKittenMask</li>
 				<li>BodyFluid_NanoRobe</li>
 				<li>BodyFluid_NanoHood</li>
 				<li>BodyFluid_NanoGloryHoleHood</li>
@@ -848,33 +683,6 @@
 	</RecipeDef>
 
 	<RecipeDef>
-		<defName>BodyFluid_UpgradeTransparentBra</defName>
-		<label>upgrade to transparent active latex bra</label>
-		<description>Refine an active latex bra with hyperweave into a transparent active latex bra.</description>
-		<jobString>Upgrading active latex bra.</jobString>
-		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
-		<workSkill>Crafting</workSkill>
-		<effectWorking>Tailor</effectWorking>
-		<soundWorking>Recipe_Tailor</soundWorking>
-		<workAmount>5500</workAmount>
-		<allowMixingIngredients>false</allowMixingIngredients>
-		<recipeUsers>
-			<li>ElectricTailoringBench</li>
-			<li>HandTailoringBench</li>
-		</recipeUsers>
-		<researchPrerequisite>BodyFluid_Research_TransparentLatex</researchPrerequisite>
-		<ingredients>
-			<li><filter><thingDefs><li>LL_LivingLatexBra</li></thingDefs></filter><count>1</count></li>
-			<li><filter><thingDefs><li>Hyperweave</li></thingDefs></filter><count>12</count></li>
-			<li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>3</count></li>
-		</ingredients>
-		<fixedIngredientFilter>
-			<thingDefs><li>LL_LivingLatexBra</li><li>Hyperweave</li><li>Neutroamine</li></thingDefs>
-		</fixedIngredientFilter>
-		<products><LL_TransparentLivingLatexBra>1</LL_TransparentLivingLatexBra></products>
-	</RecipeDef>
-
-	<RecipeDef>
 		<defName>BodyFluid_UpgradeActiveUnderwear</defName>
 		<label>upgrade to active latex underwear</label>
 		<description>Infuse latex underwear with active latex essence, adding lower-body pumps, catheter, and plug controls.</description>
@@ -901,30 +709,4 @@
 		<products><LL_LivingLatexUnderwear>1</LL_LivingLatexUnderwear></products>
 	</RecipeDef>
 
-	<RecipeDef>
-		<defName>BodyFluid_UpgradeTransparentUnderwear</defName>
-		<label>upgrade to transparent active latex underwear</label>
-		<description>Refine active latex underwear with hyperweave into a transparent active latex underwear.</description>
-		<jobString>Upgrading active latex underwear.</jobString>
-		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
-		<workSkill>Crafting</workSkill>
-		<effectWorking>Tailor</effectWorking>
-		<soundWorking>Recipe_Tailor</soundWorking>
-		<workAmount>5500</workAmount>
-		<allowMixingIngredients>false</allowMixingIngredients>
-		<recipeUsers>
-			<li>ElectricTailoringBench</li>
-			<li>HandTailoringBench</li>
-		</recipeUsers>
-		<researchPrerequisite>BodyFluid_Research_TransparentLatex</researchPrerequisite>
-		<ingredients>
-			<li><filter><thingDefs><li>LL_LivingLatexUnderwear</li></thingDefs></filter><count>1</count></li>
-			<li><filter><thingDefs><li>Hyperweave</li></thingDefs></filter><count>12</count></li>
-			<li><filter><thingDefs><li>Neutroamine</li></thingDefs></filter><count>3</count></li>
-		</ingredients>
-		<fixedIngredientFilter>
-			<thingDefs><li>LL_LivingLatexUnderwear</li><li>Hyperweave</li><li>Neutroamine</li></thingDefs>
-		</fixedIngredientFilter>
-		<products><LL_TransparentLivingLatexUnderwear>1</LL_TransparentLivingLatexUnderwear></products>
-	</RecipeDef>
 </Defs>

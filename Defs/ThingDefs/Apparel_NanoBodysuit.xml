@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-	<ThingDef ParentName="ApparelMakeableBase">
+	<ThingDef Name="BodyFluid_NanoBodysuit" ParentName="ApparelMakeableBase">
 		<defName>BodyFluid_NanoBodysuit</defName>
 		<label>active nano bodysuit</label>
 		<description>A skintight active latex nano suit that can retract, seal into a full latex suit, or reshape into a robe or harness, switching smoothly between glossy obsidian and optical transparent appearances across all six body and hood forms. The hood is switched separately. While sealed it restricts movement and keeps the built-in pumps, breast seal, and anal plug running. Comes with a built-in hololock core (auto-locks when forced onto another pawn).</description>
@@ -41,10 +41,18 @@
 				<li>Shoulders</li>
 				<li>Arms</li>
 				<li>Legs</li>
+				<li>ChestBPG</li>
+				<li>GenitalsBPG</li>
+				<li>AnusBPG</li>
 			</bodyPartGroups>
 			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoSuit/LatexBodySuit</wornGraphicPath>
 			<layers>
 				<li>OnSkin</li>
+				<li>BodyFluid_Underwear</li>
+				<li>BeltsOnSkinBondage</li>
+				<li>VaginalInsertableBondage</li>
+				<li>AnalInsertableBondage</li>
+				<li>BodyFluid_UrethralInsertable</li>
 			</layers>
 			<tags>
 				<li>Spacer</li>
@@ -59,6 +67,13 @@
 					<rotDrawMode>Fresh</rotDrawMode>
 					<pawnType>HumanlikeOnly</pawnType>
 				</li>
+				<li Class="BodyFluid.Latex.PawnRenderNodeProperties_NanoRobe">
+					<debugLabel>NanoBodysuitRobe</debugLabel>
+					<parentTagDef>Body</parentTagDef>
+					<baseLayer>40</baseLayer>
+					<rotDrawMode>Fresh</rotDrawMode>
+					<pawnType>HumanlikeOnly</pawnType>
+				</li>
 			</renderNodeProperties>
 		</apparel>
 		<thingCategories>
@@ -67,7 +82,9 @@
 		<comps>
 			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
 			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit" />
-			<li Class="BodyFluid.Latex.CompProperties_NanoBodysuit" />
+			<li Class="BodyFluid.Latex.CompProperties_NanoBodysuit">
+				<openings>Head, Breasts, Genitals, Urethra, Anus</openings>
+			</li>
 			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<blocksBreastsWhenLocked>true</blocksBreastsWhenLocked>
 				<blocksPenisWhenLocked>true</blocksPenisWhenLocked>

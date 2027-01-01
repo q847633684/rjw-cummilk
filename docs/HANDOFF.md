@@ -15,25 +15,27 @@
 
 ## 最近交接
 
-## [2026-12-31 14:05] Antigravity | Domain: 业务玩法 | Base: 77cfe500 -> WIP
-- **完成内容**：彻底消除健康页/X-Ray 平行控制链，收口至唯一地图右键 `FloatMenuOptionProvider_NanoControl`：迁移导尿管双人互连流向/暂停自动互连、贞操笼调尺、潮湿≥75%更换溢乳垫/吸液内裤进右键菜单；开放纳米衣 `Base` 外观、本人视角已锁外置泵/导尿管灰显；删除 `NiceHealthTabQuickMenu.cs`、健康卡底栏「操控/X光/白名单」按钮、`AnatomyXRayCompat` 端口菜单回调、`MilkShiftMode`（纯动态前/后奶）、以及无用 `CycleFertilityToggle`/`TryToggleCleanWomb`/`TryToggleWombWindow`；同胞契约与深度共鸣改为 `GameComponent_SiblingBond.TickPairsLowFrequency` 自动触发（仅留 `MutualLock` 开关）；成对清理 26 条旧 Keyed 死键。
-- **改动文件**：`Source/BodyFluid/UI/FloatMenuOptionProvider_NanoControl.cs`、`Source/BodyFluid/Data/MilkSetting.cs`、`Source/BodyFluid/Lactation/Givers/WorkGiver_BodyFluidMilk.cs`、`Source/BodyFluid/Lactation/Helpers/Core/EmTransientCache.cs`、`Source/BodyFluid/Lactation/Permissions/BodyPortResolver.cs`、`Source/BodyFluid/Gameplay/Bond/SiblingBond/{GameComponent_SiblingBond,SiblingBondGizmos}.cs`、`Source/BodyFluid/Compat/{NiceHealthTabCompat,AnatomyXRayCompat,MenstruationCompat}.cs`（删 `NiceHealthTabQuickMenu.cs`）、`Source/BodyFluid/Modules/RJW/RJWSexPartExtensions.cs`、`Languages/{ChineseSimplified,English}/Keyed/lang.xml`
-- **验证证据**：`dotnet build Source/BodyFluid.sln -c 1.7 -m:1` **0 警告 0 错误**；`dotnet test Source/BodyFluid.Tests/BodyFluid.Tests.csproj -c 1.7` **142/142** 通过；`Scripts/PrePushCheck.ps1` 全绿（主包 Keyed EN/ZH `1830/1830` 1:1、XML 全量解析零报错）。
-- **遗留 / 交给下一棒**：旧存档不兼容新 enum/lock 字段，请用新档测实机菜单与穿脱自动落锁。
-- **待实机验证**：地图右键全量菜单（纳米衣/外观含基础/部位锁/外置泵/导尿管互连/无菌袋/贞操笼调尺/潮湿≥75%换垫）、健康卡无多余按钮、同胞达标自动立契约与开深度共鸣。
+## [2027-01-01 21:00] Grok 4.7 | Domain: 本地化与工具 | Base: 3a87fb8c -> WIP
+- **完成内容**：活性纳米紧身衣显示名从 T4 改为 T3。中英标签、形态/开口变体中文名，以及 T1/T2 描述里指向纳米衣的 T4 一并改成 T3。`defName` 仍是 `BodyFluid_NanoBodysuit`。赛博外骨骼自己的 T3 编号未改。
+- **改动文件**：`Languages/{ChineseSimplified,English}/DefInjected/ThingDef/{NanoBodysuit,LivingLatex,Apparel_NanoStandalone}.xml`、`Languages/ChineseSimplified/DefInjected/ThingDef/Apparel_NanoOpenings.xml`、`docs/{PROGRESS,HANDOFF,QA_CHECKLIST,reference/nano-apparel-conflicts}.md`
+- **验证证据**：XML 全量解析零报错。`PrePushCheck.ps1` 通过：编译零警告零错误、单测 142、Keyed 1:1。MCP reload 后 `BodyFluid_NanoBodysuit` 与收回变体 `validate_def` 通过。`Languages/` 已无 T4。未进游戏。
+- **遗留 / 交给下一棒**：赛博外骨骼仍叫 T3，和纳米衣的 T3 是两条线。
+- **待实机验证**：见 `docs/QA_CHECKLIST.md` 7.10。
 
-## [2026-12-30 22:44] Grok 4.7 | Domain: 本地化与工具 | Base: 77cfe500 -> WIP
-- **完成内容**：上一局 UI 绘制卡住后重启并读回 `BodyFluid_QA_gonad`。补了 SpeakUp 多份中文替换。Anna 穿上 T3 透明乳胶衣，背包接过无菌袋。Mags 再次把她绑上十字架并解开。泵和乳胶衣上机后仍穿着。
-- **改动文件**：`DD-oher-zh-main/1.7/SpeakUp/Patches/*.xml`、`docs/QA_CHECKLIST.md`、`docs/HANDOFF.md`
-- **验证证据**：启动日志 `Onahole soft link active`。Anna 健康页「束缚」「当肉便器」，解开后「Anna, 庸医恢复了行动能力。」装备页仍有「透明活性乳胶紧身衣（T3）」和「便携式吸奶器」。检视「吸奶器：关」。日志无 DropCumFilth。
-- **遗留 / 交给下一棒**：6.8.3 要先打开泵再绑。健康页纸娃娃点击没打开 XRay/端口菜单。SpeakUp 想法/天气/主闲聊大段未译。Insult 等补丁需再重启。6.12 未跑。
-- **待实机验证**：打开泵后复测暂停/恢复。6.7 透视对照。6.12。再重启看 SpeakUp 中文。
+## [2027-01-01 20:45] Grok 4.7 | Domain: 业务玩法 / 外部兼容与 XML | Base: 3a87fb8c -> WIP
+- **完成内容**：取消独立 T3 活体衣。T2 紧身衣、束带、猫耳面罩、胸罩、内裤可在形态菜单切换不透明/透明。删除 T3 Def、开口变体和 T2→T3 升级/在身手术。T4 组装和在身手术改吃 T2 三件套。T2 数值保持原 T2。T4 仍保留原有更多外观项。
+- **改动文件**：`Source/BodyFluid/Gameplay/Latex/Helpers/{LatexApparelVisualCache,NanoApparelCoverage,NanoBodysuitUtility}.cs`、`Source/BodyFluid/UI/FloatMenuOptionProvider_NanoControl.cs`、`Defs/ThingDefs/Apparel_{LivingLatex,LivingLatex_BraUnderwear,NanoOpenings}.xml`、`Defs/RecipeDefs/Recipes_{LivingLatex_Upgrades,WornLatexUpgradeSurgery}.xml`、`Patches/Patch_{ApparelLayersFull,RjwApparelLayers}.xml`、`Integrations/RJW/Defs/RecipeDefs/Recipes_CraftLockedGear.xml`、`Mods/NMM/Patches/Patch_NmmApparel.xml`、相关 DefInjected、`docs/{PROGRESS,HANDOFF,QA_CHECKLIST,reference/nano-apparel-conflicts}.md`
+- **验证证据**：`dotnet build Source/BodyFluid.sln -c 1.7 -m:1` 零警告零错误。`PrePushCheck.ps1` 通过：单测 142、Keyed 1:1、XML 解析。MCP reload 后 T2 五件 `validate_def` 通过；`LL_TransparentLivingLatexCatsuit` 已不存在；`TransparentLivingLatex` / `UpgradeTransparent` 搜索为 0。T4 组装与在身手术已改吃 T2。未进游戏。
+- **遗留 / 交给下一棒**：NMM 仍按 Def 判断遮蔽，T2 切到透明后不会自动改成无遮蔽。地上物品图仍走不透明贴图，透明只作用在穿戴外观。
+- **待实机验证**：见 `docs/QA_CHECKLIST.md` 7.9。
 
-## [2026-12-30 22:16] Grok 4.7 | Domain: 本地化与工具 | Base: 77cfe500 -> WIP
-- **完成内容**：查清上一轮「泵消失」是 Sandy 简洁模式没列出已穿装备。Anna 强制穿戴便携泵成功。Mags 把 Anna 绑上十字架再解开成功。Onahole 默认脱衣会剥泵。SpeakUp 深入交谈英文句已定位，并补了 1.7 加载与 DeepTalk 中文替换。
-- **改动文件**：`DD-oher-zh-main/1.7/SpeakUp/LoadFolders.xml`、`DD-oher-zh-main/1.7/SpeakUp/Patches/DeepTalk_Chinese.xml`、`docs/QA_CHECKLIST.md`、`docs/HANDOFF.md`
-- **验证证据**：装备页「便携式吸奶器, 强制」；Anna 健康页出现「束缚」「当肉便器」；解开后「Anna, 庸医恢复了行动能力。」地上泵检视「吸奶器：关」。气泡出现 `Lately I've had a lot on my mind, Anna — Mostly about...`
-- **遗留 / 交给下一棒**：6.8.3 暂停/恢复未目视完成。未接容器时自主逻辑会关泵。本轮为复测关掉了「束缚时脱光囚犯」，UI 点击卡住后没勾回去。SpeakUp 其余补丁仍是英文。Dirty Talk 补丁仍待重启。
-- **待实机验证**：重启后看 SpeakUp DeepTalk 是否中文。恢复 Onahole 脱衣设置。继续 6.8.3 暂停/恢复、6.7、6.12。
+## [2027-01-01 20:25] Grok 4.7 | Domain: 外部兼容与 XML | Base: 3a87fb8c -> WIP
+- **完成内容**：只有 T4 纳米衣保留头部开口，因为它能切换头套形态。其余带开口衣服都不含头：活体紧身衣、活性束带、赛博外骨骼、RDF 宠物重甲、胸罩、内裤。纳米衣形态变体从母 Def 继承头部开口。
+- **改动文件**：`Defs/ThingDefs/Apparel_{NanoBodysuit,NanoStandalone,RDF}.xml`、`docs/{PROGRESS,HANDOFF,QA_CHECKLIST}.md`
+- **验证证据**：XML 全量解析零报错。`validate_def` 对纳米衣、赛博外骨骼、RDF 宠物重甲通过。加载后纳米衣 `openings` 含 `Head`；赛博外骨骼和 RDF 宠物重甲为 `Breasts, Genitals, Urethra, Anus`。未编译，无 C# 改动。未进游戏。
+- **遗留 / 交给下一棒**：RDF 宠物重甲仍覆盖 `FullHead`，上锁封口走 `blocksOralWhenLocked`，不再走纳米头部开口菜单。
+- **待实机验证**：见 `docs/QA_CHECKLIST.md` 7.8。
+
+
 
 
