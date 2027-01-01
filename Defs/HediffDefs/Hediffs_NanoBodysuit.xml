@@ -40,21 +40,4 @@
 		</stages>
 	</HediffDef>
 
-	<HediffDef>
-		<defName>BodyFluid_NanoHoodEars</defName>
-		<label>nano hood covered ears</label>
-		<description>The nano hood covers the ears.</description>
-		<hediffClass>HediffWithComps</hediffClass>
-		<isBad>true</isBad>
-		<stages>
-			<li>
-				<capMods>
-					<li>
-						<capacity>Hearing</capacity>
-						<postFactor>0.5</postFactor>
-					</li>
-				</capMods>
-			</li>
-		</stages>
-	</HediffDef>
 </Defs>

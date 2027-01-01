@@ -715,11 +715,7 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
                 () => nano.SetHoodLocked(!nano.HoodLocked)));
         }
 
-        string mouthLabel = (nano.OpenMouth ? "BodyFluid.NanoMenu.MouthClose" : "BodyFluid.NanoMenu.MouthOpen").Translate();
-        opts.Add(MakeActionOption(mouthLabel, actor, target, UnifiedBodyPort.Head, isSelf, armbinder, canTouch, false,
-            () => nano.SetOpenMouth(!nano.OpenMouth, byKeyholder: showLockToggles || !nano.HoodLocked)));
-
-        if (nano.IsFullBodyMorph)
+        if (nano.HasHoodMorph)
         {
             opts.Add(new FloatMenuOption("BodyFluid.NanoMenu.HoodForm".Translate(Comp_NanoBodysuit.HoodLabel(nano.HoodForm)) + " ▸", () =>
             {
@@ -730,7 +726,11 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
                     NanoHoodForm f = forms[i];
                     string prefix = nano.HoodForm == f ? "● " : "○ ";
                     sub.Add(MakeActionOption(prefix + Comp_NanoBodysuit.HoodLabel(f), actor, target, UnifiedBodyPort.Head, isSelf, armbinder, canTouch, false,
-                        () => nano.SetHoodForm(f, ai: false, byKeyholder: showLockToggles || !nano.HoodLocked)));
+                        () =>
+                        {
+                            if (!nano.SetHoodForm(f, ai: false, byKeyholder: showLockToggles || !nano.HoodLocked, actor: actor))
+                                Messages.Message("BodyFluid.NanoMenu.CloseBlockedByLockedExternal".Translate(), target, MessageTypeDefOf.RejectInput, false);
+                        }));
                 }
                 Find.WindowStack?.Add(new FloatMenu(sub));
             }));
@@ -831,15 +831,26 @@ public class FloatMenuOptionProvider_NanoControl : FloatMenuOptionProvider
                         continue;
                     }
                     sub.Add(MakeFormActionOption(prefix + Comp_NanoBodysuit.BodyLabel(f), actor, target, nano, isSelf, armbinder, canTouch, isLockToggle: false,
-                        () => nano.SetBodyForm(f, ai: false, byKeyholder: showLockToggles || !nano.FormLocked)));
+                        () =>
+                        {
+                            if (!nano.SetBodyForm(f, ai: false, byKeyholder: showLockToggles || !nano.FormLocked, actor: actor))
+                                Messages.Message("BodyFluid.NanoMenu.CloseBlockedByLockedExternal".Translate(), target, MessageTypeDefOf.RejectInput, false);
+                        }));
                 }
                 Find.WindowStack?.Add(new FloatMenu(sub));
             }));
-            string robeLabel = nano.RobeWorn
-                ? "BodyFluid.NanoMenu.RobeOff".Translate()
-                : "BodyFluid.NanoMenu.RobeOn".Translate();
-            opts.Add(MakeFormActionOption(robeLabel, actor, target, nano, isSelf, armbinder, canTouch, isLockToggle: false,
-                () => nano.SetRobeWorn(!nano.RobeWorn, ai: false, byKeyholder: showLockToggles || !nano.FormLocked)));
+            if (nano.HasRobeMorph)
+            {
+                string robeLabel = nano.RobeWorn
+                    ? "BodyFluid.NanoMenu.RobeOff".Translate()
+                    : "BodyFluid.NanoMenu.RobeOn".Translate();
+                opts.Add(MakeFormActionOption(robeLabel, actor, target, nano, isSelf, armbinder, canTouch, isLockToggle: false,
+                    () =>
+                    {
+                        if (!nano.SetRobeWorn(!nano.RobeWorn, ai: false, byKeyholder: showLockToggles || !nano.FormLocked, actor: actor))
+                            Messages.Message("BodyFluid.NanoMenu.CloseBlockedByLockedExternal".Translate(), target, MessageTypeDefOf.RejectInput, false);
+                    }));
+            }
         }
 
         if (LatexApparelVisualCache.UsesRuntimeNanoStyle(nano.Suit?.def))

@@ -149,7 +149,6 @@ public static class BodyFluidDefOf
     public static ApparelLayerDef BodyFluid_UrethralInsertable;
     public static BodyFluid.Lactation.LatexAssimilationCostDef BodyFluid_DefaultLatexAssimilationCosts;
     public static HediffDef BodyFluid_NanoHoodMouth;
-    public static HediffDef BodyFluid_NanoHoodEars;
     public static ThoughtDef BodyFluid_HadSexWhileLactating;
     public static ThoughtDef BodyFluid_ForcedMilking;
     public static ThoughtDef BodyFluid_PartnerAteMyProduct;

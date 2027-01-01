@@ -346,7 +346,7 @@ public static class BodyPortResolver
 
             case UnifiedBodyPort.Head:
                 if (!nano.HasOpeningCapability(NanoOpeningFlags.Head)) return;
-                if (nano.MouthCovered && !nano.OpenMouth) allOpen = false;
+                if (nano.MouthCovered) allOpen = false;
                 if (nano.HoodLocked) { hasPartLock = true; failKey ??= AccessPolicyCore.FailMouthBlocked; }
                 break;
         }

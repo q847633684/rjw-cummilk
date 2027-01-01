@@ -156,7 +156,6 @@ public static class NanoBodysuitUtility
     internal static bool IsFullBodyNanoApparel(ThingDef def)
     {
         if (def == null) return false;
-        if (NanoApparelCoverage.IsFamilyDef(def)) return true;
         var props = def.GetCompProperties<CompProperties_NanoBodysuit>();
         if (props != null && props.pieceScope != BodyFluid.Data.NanoPieceScope.Auto)
             return props.pieceScope == BodyFluid.Data.NanoPieceScope.FullBody;
@@ -225,7 +224,7 @@ public static class NanoBodysuitUtility
     {
         if (!IsNanoSuit(apparel)) return true;
         Comp_NanoBodysuit nano = apparel.TryGetComp<Comp_NanoBodysuit>();
-        if (nano == null || !nano.IsBodyLayerActive) return false;
+        if (nano == null || (nano.IsFullBodyMorph ? nano.BodyForm != NanoBodyForm.Suit : !nano.IsBodyLayerActive)) return false;
         bool hasCap = breast
             ? nano.HasPumpCapability(NanoPumpFlags.Breast)
             : (nano.HasPumpCapability(NanoPumpFlags.Cum) || nano.HasPumpCapability(NanoPumpFlags.Vagina));
@@ -327,12 +326,7 @@ public static class NanoBodysuitUtility
     }
 
     static NanoHoodForm AiHoodOpenForm(JobDef need)
-    {
-        if (need == null || need == BodyFluidDefOf.BodyFluid_ComfortLactatingPartner)
-            return NanoHoodForm.Glory;
-        if (IsMouthNeedJob(need)) return NanoHoodForm.None;
-        return NanoHoodForm.Glory;
-    }
+        => NanoHoodForm.None;
 
     static bool IsActorBreastNeedJob(JobDef def)
         => def == JobDefOf.Breastfeed

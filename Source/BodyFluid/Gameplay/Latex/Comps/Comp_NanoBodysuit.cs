@@ -79,7 +79,6 @@ public class Comp_NanoBodysuit : ThingComp
     bool openGenitals;
     bool openAnus;
     bool openUrethra;
-    bool openMouth;
     bool vaginalPlugWorn;
     bool catheterValveOpen;
     BodyFluid.Fluids.BagHangPosition catheterHangPos = BodyFluid.Fluids.BagHangPosition.None;
@@ -124,7 +123,6 @@ public class Comp_NanoBodysuit : ThingComp
     public bool OpenGenitals => openGenitals;
     public bool OpenAnus => openAnus;
     public bool OpenUrethra => openUrethra;
-    public bool OpenMouth => openMouth;
     public bool VaginalPlugWorn => vaginalPlugWorn;
     public bool CatheterValveOpen => catheterValveOpen;
     public BodyFluid.Fluids.BagHangPosition CatheterHangPos => catheterHangPos;
@@ -134,6 +132,8 @@ public class Comp_NanoBodysuit : ThingComp
 
     public bool IsFullBodyMorph => PieceScope == NanoPieceScope.FullBody
         || (PieceScope == NanoPieceScope.Auto && NanoBodysuitUtility.IsFullBodyNanoApparel(Suit?.def));
+    public bool HasRobeMorph => NanoSuitCoveragePolicy.HasBuiltInRobeMorph(Suit?.def);
+    public bool HasHoodMorph => NanoSuitCoveragePolicy.HasBuiltInHoodMorph(Suit?.def);
     public bool IsBodyLayerActive => Suit?.def != null && (!IsFullBodyMorph || bodyForm != NanoBodyForm.None || robeWorn);
     public bool IsSealedSuit => IsFullBodyMorph && bodyForm == NanoBodyForm.Suit;
 
@@ -142,17 +142,6 @@ public class Comp_NanoBodysuit : ThingComp
     public bool HasPlugCapability(NanoPlugFlags flag) => (Props.plugs & flag) == flag;
     public bool HasInfusionCapability(NanoInfusionFlags flag) => (Props.infusions & flag) == flag;
     public NanoPieceScope PieceScope => Props.pieceScope;
-
-    public bool SetOpenMouth(bool open, bool byKeyholder = false)
-    {
-        if (openMouth == open) return true;
-        if (!byKeyholder && HoodLocked) return false;
-        openMouth = open;
-        Pawn pawn = Suit?.Wearer;
-        SyncEffects(pawn);
-        Dirty(pawn);
-        return true;
-    }
 
     public bool SetVaginalPlugWorn(bool worn, bool byKeyholder = false)
     {
@@ -167,8 +156,7 @@ public class Comp_NanoBodysuit : ThingComp
     }
     public NanoPumpMode BreastPumpMode => breastPumpMode;
     public NanoPumpMode GenitalPumpMode => genitalPumpMode;
-    public bool MouthCovered => hoodForm == NanoHoodForm.Hood || hoodForm == NanoHoodForm.Cat;
-    public bool EarsCovered => hoodForm != NanoHoodForm.None;
+    public bool MouthCovered => hoodForm != NanoHoodForm.None;
     public bool AddedPlug => addedPlug;
     /// <summary>肛塞是否佩戴（独立于后庭开口）。</summary>
     public bool PlugWorn => plugWorn;
@@ -198,7 +186,6 @@ public class Comp_NanoBodysuit : ThingComp
         Scribe_Values.Look(ref openGenitals, "BodyFluid.NanoOpenGenitals", false);
         Scribe_Values.Look(ref openAnus, "BodyFluid.NanoOpenAnus", false);
         Scribe_Values.Look(ref openUrethra, "BodyFluid.NanoOpenUrethra", false);
-        Scribe_Values.Look(ref openMouth, "BodyFluid.NanoOpenMouth", false);
         Scribe_Values.Look(ref vaginalPlugWorn, "BodyFluid.NanoVaginalPlugWorn", false);
         Scribe_Values.Look(ref catheterValveOpen, "BodyFluid.NanoCatheterValveOpen", false);
         Scribe_Values.Look(ref catheterHangPos, "BodyFluid.NanoCatheterHangPos", BodyFluid.Fluids.BagHangPosition.None);
@@ -231,7 +218,6 @@ public class Comp_NanoBodysuit : ThingComp
     {
         base.Notify_Equipped(pawn);
         ApplyPieceScopeDefaults();
-        NanoApparelCoverage.Sync(this);
         SyncEffects(pawn);
         Dirty(pawn);
     }
@@ -367,10 +353,10 @@ public class Comp_NanoBodysuit : ThingComp
         return "BodyFluid.NanoSlitGenitals".Translate();
     }
 
-    public bool SetBodyForm(NanoBodyForm form, bool ai, bool byKeyholder = false)
+    public bool SetBodyForm(NanoBodyForm form, bool ai, bool byKeyholder = false, Pawn actor = null, bool allowDropExternal = true)
     {
         if (form == NanoBodyForm.Robe)
-            return SetRobeWorn(true, ai, byKeyholder);
+            return SetRobeWorn(true, ai, byKeyholder, actor, allowDropExternal);
         bool retract = form == NanoBodyForm.None;
         if (!PumpIntensityMath.CanChangeNanoBodyForm(retract, AnyBodyPartLocked, FormLocked, byKeyholder))
             return false;
@@ -381,31 +367,29 @@ public class Comp_NanoBodysuit : ThingComp
             if (!ai) Dirty(Suit?.Wearer);
             return true;
         }
-        NanoBodyForm prevForm = bodyForm;
-        bool prevRobe = robeWorn;
+        bool nextRobe = retract ? false : robeWorn;
+        Pawn pawn = Suit?.Wearer;
+        if (!TryClearConflictsForState(pawn, form, nextRobe, hoodForm, openBreasts, openGenitals, openAnus, openUrethra, actor, ai, allowDropExternal))
+            return false;
         bodyForm = form;
-        if (retract) robeWorn = false;
+        robeWorn = nextRobe;
         bodyOpenedByAi = ai && form != NanoBodyForm.Suit;
         if (bodyOpenedByAi)
             lastBodyNeedTick = Find.TickManager?.TicksGame ?? 0;
         MarkSwitched();
-        if (!NanoApparelCoverage.Sync(this))
-        {
-            bodyForm = prevForm;
-            robeWorn = prevRobe;
-            return false;
-        }
-        Pawn pawn = Suit?.Wearer;
         SyncEffects(pawn);
         Dirty(pawn);
         return true;
     }
 
-    public bool SetRobeWorn(bool worn, bool ai = false, bool byKeyholder = false)
+    public bool SetRobeWorn(bool worn, bool ai = false, bool byKeyholder = false, Pawn actor = null, bool allowDropExternal = true)
     {
+        if (!HasRobeMorph) return false;
         if (!byKeyholder && FormLocked) return false;
         if (robeWorn == worn) return true;
-        bool prev = robeWorn;
+        Pawn pawn = Suit?.Wearer;
+        if (worn && !TryClearConflictsForState(pawn, bodyForm, true, hoodForm, openBreasts, openGenitals, openAnus, openUrethra, actor, ai, allowDropExternal))
+            return false;
         robeWorn = worn;
         if (ai && worn)
         {
@@ -413,22 +397,21 @@ public class Comp_NanoBodysuit : ThingComp
             lastBodyNeedTick = Find.TickManager?.TicksGame ?? 0;
         }
         MarkSwitched();
-        if (!NanoApparelCoverage.Sync(this))
-        {
-            robeWorn = prev;
-            return false;
-        }
-        Pawn pawn = Suit?.Wearer;
         SyncEffects(pawn);
         Dirty(pawn);
         return true;
     }
 
-    public bool SetHoodForm(NanoHoodForm form, bool ai, bool byKeyholder = false)
+    public bool SetHoodForm(NanoHoodForm form, bool ai, bool byKeyholder = false, Pawn actor = null, bool allowDropExternal = true)
     {
+        if (form != NanoHoodForm.None && !HasHoodMorph) return false;
         if (!byKeyholder && HoodLocked) return false;
+        Pawn pawn = Suit?.Wearer;
+        if (form != NanoHoodForm.None
+            && !TryClearConflictsForState(pawn, bodyForm, robeWorn, form, openBreasts, openGenitals, openAnus, openUrethra, actor, ai, allowDropExternal))
+            return false;
         bool wasCovered = MouthCovered;
-        bool willCover = form == NanoHoodForm.Hood || form == NanoHoodForm.Cat;
+        bool willCover = form != NanoHoodForm.None;
         if (!ai)
         {
             hoodBeforeNeed = form;
@@ -447,7 +430,6 @@ public class Comp_NanoBodysuit : ThingComp
         if (ai && hoodOpenedByAi)
             lastMouthNeedTick = Find.TickManager?.TicksGame ?? 0;
         MarkSwitched();
-        Pawn pawn = Suit?.Wearer;
         SyncEffects(pawn);
         Dirty(pawn);
         return true;
@@ -479,7 +461,7 @@ public class Comp_NanoBodysuit : ThingComp
         return okBody || okHood;
     }
 
-    public bool SetOpening(bool? breasts = null, bool? genitals = null, bool? anus = null, bool ai = false, bool byKeyholder = false, bool? urethra = null, Pawn actor = null)
+    public bool SetOpening(bool? breasts = null, bool? genitals = null, bool? anus = null, bool ai = false, bool byKeyholder = false, bool? urethra = null, Pawn actor = null, bool allowDropExternal = true)
     {
         bool changed = false;
 
@@ -530,22 +512,33 @@ public class Comp_NanoBodysuit : ThingComp
 
         // 12.7 / 13.8 #3：关口前先检查外部占用设备（已验权）；有带锁外部设备且无钥匙则拦截，未锁设备自动摘除，关口后泵回待机
         Pawn wearer = Suit?.Wearer;
-        if (breasts == false && openBreasts && !TryClearExternalOccupiersForClose(wearer, BodyFluid.Data.UnifiedBodyPort.Breasts, actor, ai))
-            return false;
-        if (genitals == false && openGenitals && !TryClearExternalOccupiersForClose(wearer, BodyFluid.Data.UnifiedBodyPort.Genitals, actor, ai))
-            return false;
-        if (anus == false && openAnus && !TryClearExternalOccupiersForClose(wearer, BodyFluid.Data.UnifiedBodyPort.Anus, actor, ai))
-            return false;
-        if (urethra == false && openUrethra && !TryClearExternalOccupiersForClose(wearer, BodyFluid.Data.UnifiedBodyPort.Urethra, actor, ai))
-            return false;
-
-        bool prevBreasts = openBreasts;
-        bool prevGenitals = openGenitals;
-        bool prevAnus = openAnus;
-        bool prevUrethra = openUrethra;
-        bool prevPlug = plugWorn;
-        NanoPumpMode prevBreastPump = breastPumpMode;
-        NanoPumpMode prevGenitalPump = genitalPumpMode;
+        bool closingAny = (breasts == false && openBreasts)
+            || (genitals == false && openGenitals)
+            || (anus == false && openAnus)
+            || (urethra == false && openUrethra);
+        if (closingAny)
+        {
+            if (NanoSuitCoveragePolicy.IsDynamicMorphSuit(Suit?.def))
+            {
+                bool nextB = breasts ?? openBreasts;
+                bool nextG = genitals ?? openGenitals;
+                bool nextA = anus ?? openAnus;
+                bool nextU = urethra ?? openUrethra;
+                if (!TryClearConflictsForState(wearer, bodyForm, robeWorn, hoodForm, nextB, nextG, nextA, nextU, actor, ai, allowDropExternal))
+                    return false;
+            }
+            else
+            {
+                if (breasts == false && openBreasts && !TryClearExternalOccupiersForClose(wearer, BodyFluid.Data.UnifiedBodyPort.Breasts, actor, ai, allowDropExternal))
+                    return false;
+                if (genitals == false && openGenitals && !TryClearExternalOccupiersForClose(wearer, BodyFluid.Data.UnifiedBodyPort.Genitals, actor, ai, allowDropExternal))
+                    return false;
+                if (anus == false && openAnus && !TryClearExternalOccupiersForClose(wearer, BodyFluid.Data.UnifiedBodyPort.Anus, actor, ai, allowDropExternal))
+                    return false;
+                if (urethra == false && openUrethra && !TryClearExternalOccupiersForClose(wearer, BodyFluid.Data.UnifiedBodyPort.Urethra, actor, ai, allowDropExternal))
+                    return false;
+            }
+        }
 
         if (breasts.HasValue && openBreasts != breasts.Value)
         {
@@ -585,17 +578,6 @@ public class Comp_NanoBodysuit : ThingComp
 
         if (changed)
         {
-            if (!NanoApparelCoverage.Sync(this))
-            {
-                openBreasts = prevBreasts;
-                openGenitals = prevGenitals;
-                openAnus = prevAnus;
-                openUrethra = prevUrethra;
-                plugWorn = prevPlug;
-                breastPumpMode = prevBreastPump;
-                genitalPumpMode = prevGenitalPump;
-                return false;
-            }
             Pawn pawn = Suit?.Wearer;
             SyncEffects(pawn);
             Dirty(pawn);
@@ -621,7 +603,6 @@ public class Comp_NanoBodysuit : ThingComp
         dest.openGenitals = openGenitals;
         dest.openAnus = openAnus;
         dest.openUrethra = openUrethra;
-        dest.openMouth = openMouth;
         dest.vaginalPlugWorn = vaginalPlugWorn;
         dest.catheterValveOpen = catheterValveOpen;
         dest.catheterHangPos = catheterHangPos;
@@ -644,7 +625,65 @@ public class Comp_NanoBodysuit : ThingComp
         dest.plugWorn = plugWorn;
     }
 
-    bool TryClearExternalOccupiersForClose(Pawn wearer, BodyFluid.Data.UnifiedBodyPort port, Pawn actor, bool ai)
+    bool TryClearConflictsForState(
+        Pawn wearer,
+        NanoBodyForm targetForm,
+        bool targetRobe,
+        NanoHoodForm targetHood,
+        bool openB,
+        bool openG,
+        bool openA,
+        bool openU,
+        Pawn actor,
+        bool ai,
+        bool allowDropExternal = true)
+    {
+        var worn = wearer?.apparel?.WornApparel;
+        if (worn == null || worn.Count == 0 || Suit?.def == null) return true;
+        if (!NanoSuitCoveragePolicy.IsDynamicMorphSuit(Suit.def)) return true;
+
+        List<Apparel> toDrop = null;
+        BodyDef body = wearer.RaceProps?.body;
+        for (int i = 0; i < worn.Count; i++)
+        {
+            Apparel ap = worn[i];
+            if (ap?.def == null || ap == Suit) continue;
+            if (!NanoSuitCoveragePolicy.ConflictsWithState(
+                    Suit.def, targetForm, targetRobe, targetHood, openB, openG, openA, openU, ap.def, body, out _))
+                continue;
+            if (!allowDropExternal)
+                return false;
+            if (AccessGate.IsGearLocked(ap))
+            {
+                if (ai || actor == null)
+                    return false;
+                if (BodyFluid.Lactation.BodyPortResolver.IsBlockedBySiblingMutualLock(actor, wearer, isEmergency: false))
+                    return false;
+                if (!BodyFluid.RJW.RjwBondageHelper.HasMatchingPhysicalHolokey(actor, ap))
+                    return false;
+            }
+            toDrop ??= new List<Apparel>(4);
+            toDrop.Add(ap);
+        }
+
+        if (toDrop != null)
+        {
+            for (int i = 0; i < toDrop.Count; i++)
+            {
+                Apparel ap = toDrop[i];
+                Patch_NanoSuitExclusiveGear_Wear.KeepLinkedSterileBagWithWearer(wearer, ap);
+                wearer.apparel.Remove(ap);
+                if (ap.Spawned) ap.DeSpawn();
+                if (wearer.MapHeld != null)
+                    GenPlace.TryPlaceThing(ap, wearer.PositionHeld, wearer.MapHeld, ThingPlaceMode.Near);
+                else
+                    wearer.inventory?.innerContainer?.TryAddOrTransfer(ap);
+            }
+        }
+        return true;
+    }
+
+    bool TryClearExternalOccupiersForClose(Pawn wearer, BodyFluid.Data.UnifiedBodyPort port, Pawn actor, bool ai, bool allowDropExternal = true)
     {
         var worn = wearer?.apparel?.WornApparel;
         if (worn == null || worn.Count == 0) return true;
@@ -654,21 +693,33 @@ public class Comp_NanoBodysuit : ThingComp
             Apparel ap = worn[i];
             if (ap == null || ap == Suit) continue;
             if (!ExternalApparelOccupiesPort(ap, port)) continue;
-            bool locked = Comp_LockableApparel.IsLockedApparel(ap)
-                || (ap.def is rjw.bondage_gear_def && ap.TryGetComp<Comp_LockableApparel>() == null);
-            if (locked)
+            if (!allowDropExternal)
+                return false;
+            if (AccessGate.IsGearLocked(ap))
             {
-                if (ai || actor == null || !BodyFluid.RJW.RjwBondageHelper.HasMatchingPhysicalHolokey(actor, ap))
+                if (ai || actor == null)
                     return false;
-                continue;
+                if (BodyFluid.Lactation.BodyPortResolver.IsBlockedBySiblingMutualLock(actor, wearer, isEmergency: false))
+                    return false;
+                if (!BodyFluid.RJW.RjwBondageHelper.HasMatchingPhysicalHolokey(actor, ap))
+                    return false;
             }
             toDrop ??= new List<Apparel>(2);
             toDrop.Add(ap);
         }
-        if (toDrop != null && wearer.Spawned && wearer.Map != null)
+        if (toDrop != null)
         {
             for (int i = 0; i < toDrop.Count; i++)
-                wearer.apparel.TryDrop(toDrop[i], out _, wearer.PositionHeld, forbid: false);
+            {
+                Apparel ap = toDrop[i];
+                Patch_NanoSuitExclusiveGear_Wear.KeepLinkedSterileBagWithWearer(wearer, ap);
+                wearer.apparel.Remove(ap);
+                if (ap.Spawned) ap.DeSpawn();
+                if (wearer.MapHeld != null)
+                    GenPlace.TryPlaceThing(ap, wearer.PositionHeld, wearer.MapHeld, ThingPlaceMode.Near);
+                else
+                    wearer.inventory?.innerContainer?.TryAddOrTransfer(ap);
+            }
         }
         return true;
     }
@@ -880,8 +931,8 @@ public class Comp_NanoBodysuit : ThingComp
         else if (hoodOpenedByAi && !HoodLocked
             && now - lastMouthNeedTick >= NanoBodysuitUtility.SwitchCooldownTicks)
         {
-            SetHoodForm(hoodBeforeNeed, ai: true);
-            hoodOpenedByAi = false;
+            if (SetHoodForm(hoodBeforeNeed, ai: true, allowDropExternal: false))
+                hoodOpenedByAi = false;
         }
 
         if (bodyNeed)
@@ -892,22 +943,26 @@ public class Comp_NanoBodysuit : ThingComp
             {
                 bool restored = true;
                 if (bodyForm != NanoBodyForm.Suit)
-                    restored = SetBodyForm(NanoBodyForm.Suit, ai: true);
+                    restored = SetBodyForm(NanoBodyForm.Suit, ai: true, allowDropExternal: false);
                 if (robeWorn)
-                    restored = SetRobeWorn(false, ai: true) && restored;
+                    restored = SetRobeWorn(false, ai: true, allowDropExternal: false) && restored;
                 if (restored)
                     bodyOpenedByAi = false;
             }
             if (aiOpenedBreasts || aiOpenedGenitals || aiOpenedAnus)
             {
-                SetOpening(
+                bool closed = SetOpening(
                     breasts: aiOpenedBreasts && !BreastsLocked ? false : (bool?)null,
                     genitals: aiOpenedGenitals && !GenitalsLocked ? false : (bool?)null,
                     anus: aiOpenedAnus && !AnusLocked ? false : (bool?)null,
-                    ai: true);
-                if (!BreastsLocked) aiOpenedBreasts = false;
-                if (!GenitalsLocked) aiOpenedGenitals = false;
-                if (!AnusLocked) aiOpenedAnus = false;
+                    ai: true,
+                    allowDropExternal: false);
+                if (closed)
+                {
+                    if (!BreastsLocked) aiOpenedBreasts = false;
+                    if (!GenitalsLocked) aiOpenedGenitals = false;
+                    if (!AnusLocked) aiOpenedAnus = false;
+                }
             }
         }
     }
@@ -916,16 +971,14 @@ public class Comp_NanoBodysuit : ThingComp
     {
         if (pawn?.health?.hediffSet == null) return;
         bool isWorn = Suit?.Wearer == pawn;
-        bool bodyActive = isWorn && (!IsFullBodyMorph || bodyForm != NanoBodyForm.None || robeWorn);
+        bool pumpsActive = isWorn && (!IsFullBodyMorph || bodyForm == NanoBodyForm.Suit);
         bool wrapped = isWorn && IsSealedSuit;
         bool keepWrapped = wrapped || HasOtherWornNanoState(pawn, checkWrapped: true);
         bool keepMouth = (isWorn && MouthCovered) || HasOtherWornNanoState(pawn, checkMouth: true);
-        bool keepEars = (isWorn && EarsCovered) || HasOtherWornNanoState(pawn, checkEars: true);
         SetHediff(pawn, BodyFluidDefOf.BodyFluid_NanoSuitWrapped, keepWrapped);
         SetHediff(pawn, BodyFluidDefOf.BodyFluid_NanoHoodMouth, keepMouth);
-        SetHediff(pawn, BodyFluidDefOf.BodyFluid_NanoHoodEars, keepEars);
-        SyncPlug(pawn, bodyActive && HasPlugCapability(NanoPlugFlags.Anus) && plugWorn);
-        SyncPumps(bodyActive);
+        SyncPlug(pawn, pumpsActive && HasPlugCapability(NanoPlugFlags.Anus) && plugWorn);
+        SyncPumps(pumpsActive);
     }
 
     void ClearEffects(Pawn pawn)
@@ -936,12 +989,10 @@ public class Comp_NanoBodysuit : ThingComp
             SetHediff(pawn, BodyFluidDefOf.BodyFluid_NanoSuitWrapped, false);
         if (!HasOtherWornNanoState(pawn, checkMouth: true))
             SetHediff(pawn, BodyFluidDefOf.BodyFluid_NanoHoodMouth, false);
-        if (!HasOtherWornNanoState(pawn, checkEars: true))
-            SetHediff(pawn, BodyFluidDefOf.BodyFluid_NanoHoodEars, false);
         SyncPlug(pawn, false);
     }
 
-    bool HasOtherWornNanoState(Pawn pawn, bool checkWrapped = false, bool checkMouth = false, bool checkEars = false)
+    bool HasOtherWornNanoState(Pawn pawn, bool checkWrapped = false, bool checkMouth = false)
     {
         var worn = pawn?.apparel?.WornApparel;
         if (worn == null) return false;
@@ -953,7 +1004,6 @@ public class Comp_NanoBodysuit : ThingComp
             if (other == null) continue;
             if (checkWrapped && other.IsSealedSuit) return true;
             if (checkMouth && other.MouthCovered) return true;
-            if (checkEars && other.EarsCovered) return true;
         }
         return false;
     }

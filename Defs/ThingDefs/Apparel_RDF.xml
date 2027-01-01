@@ -1200,10 +1200,11 @@
 			<countsAsClothingForNudity>true</countsAsClothingForNudity>
 			<bodyPartGroups>
 				<li>Torso</li>
-				<li>Neck</li>
 				<li>Shoulders</li>
 				<li>Arms</li>
+				<li>Hands</li>
 				<li>Legs</li>
+				<li>Feet</li>
 			</bodyPartGroups>
 			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/RDFDollsuit/RDFDollsuit</wornGraphicPath>
 			<layers>
@@ -1519,7 +1520,9 @@
 				<li>Neck</li>
 				<li>Shoulders</li>
 				<li>Arms</li>
+				<li>Hands</li>
 				<li>Legs</li>
+				<li>Feet</li>
 			</bodyPartGroups>
 			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/RDFVacsuit/RDFVacsuit</wornGraphicPath>
 			<layers>
@@ -1655,7 +1658,9 @@
 				<li>Neck</li>
 				<li>Shoulders</li>
 				<li>Arms</li>
+				<li>Hands</li>
 				<li>Legs</li>
+				<li>Feet</li>
 			</bodyPartGroups>
 			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/RDFArmoredVacsuit/RDFArmoredVacsuit</wornGraphicPath>
 			<layers>
@@ -1782,7 +1787,9 @@
 				<li>Neck</li>
 				<li>Shoulders</li>
 				<li>Arms</li>
+				<li>Hands</li>
 				<li>Legs</li>
+				<li>Feet</li>
 				<li>FullHead</li>
 			</bodyPartGroups>
 			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/RDFPetSuit/RDFPetSuit</wornGraphicPath>

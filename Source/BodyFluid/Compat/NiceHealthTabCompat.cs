@@ -114,7 +114,6 @@ public static class NiceHealthTabCompat
             AddIgnoreDef(addTarget, BodyFluidDefOf.BodyFluid_MilkStuffed);
             AddIgnoreDef(addTarget, BodyFluidDefOf.BodyFluid_NanoSuitWrapped);
             AddIgnoreDef(addTarget, BodyFluidDefOf.BodyFluid_NanoHoodMouth);
-            AddIgnoreDef(addTarget, BodyFluidDefOf.BodyFluid_NanoHoodEars);
             AddIgnoreDef(addTarget, BodyFluidDefOf.BodyFluid_NeuralKeyring);
             AddIgnoreDef(addTarget, BodyFluidDefOf.BodyFluid_Prolactin_High);
             AddIgnoreDef(addTarget, BodyFluidDefOf.BodyFluid_SiblingCoSleepEase);

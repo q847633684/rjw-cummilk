@@ -12,8 +12,20 @@
 	<BodyFluid_UpgradeActiveKittenMask.description>向普通乳胶猫耳头套注入活性乳胶原液与中性胺，升级为活性乳胶猫耳面罩，继承原液产主与基底，且品质不低于底衣。</BodyFluid_UpgradeActiveKittenMask.description>
 	<BodyFluid_UpgradeActiveKittenMask.jobString>正在升级乳胶猫耳头套。</BodyFluid_UpgradeActiveKittenMask.jobString>
 
+	<BodyFluid_UpgradeActiveRobe.label>升级为活性乳胶长袍</BodyFluid_UpgradeActiveRobe.label>
+	<BodyFluid_UpgradeActiveRobe.description>向普通乳胶长袍注入活性乳胶原液与中性胺，升级为活性乳胶长袍，继承原液产主与基底，且品质不低于底衣。</BodyFluid_UpgradeActiveRobe.description>
+	<BodyFluid_UpgradeActiveRobe.jobString>正在升级乳胶长袍。</BodyFluid_UpgradeActiveRobe.jobString>
+
+	<BodyFluid_UpgradeActiveHood.label>升级为活性乳胶头套</BodyFluid_UpgradeActiveHood.label>
+	<BodyFluid_UpgradeActiveHood.description>向普通乳胶头套注入活性乳胶原液与中性胺，升级为活性乳胶头套，继承原液产主与基底，且品质不低于底衣。</BodyFluid_UpgradeActiveHood.description>
+	<BodyFluid_UpgradeActiveHood.jobString>正在升级乳胶头套。</BodyFluid_UpgradeActiveHood.jobString>
+
+	<BodyFluid_UpgradeActiveGloryHoleHood.label>升级为活性狗嘴头套</BodyFluid_UpgradeActiveGloryHoleHood.label>
+	<BodyFluid_UpgradeActiveGloryHoleHood.description>向普通狗嘴头套注入活性乳胶原液与中性胺，升级为活性狗嘴头套，继承原液产主与基底，且品质不低于底衣。</BodyFluid_UpgradeActiveGloryHoleHood.description>
+	<BodyFluid_UpgradeActiveGloryHoleHood.jobString>正在升级狗嘴头套。</BodyFluid_UpgradeActiveGloryHoleHood.jobString>
+
 	<BodyFluid_UpgradeActiveNanoBodysuit.label>组装活性纳米紧身衣</BodyFluid_UpgradeActiveNanoBodysuit.label>
-	<BodyFluid_UpgradeActiveNanoBodysuit.description>将活性乳胶三件套、乳胶长袍、全封乳胶头套、开口乳胶头套与便携泵模块、活性乳胶原液及精密部件融合为活性纳米紧身衣，并解锁全部 6 种形态的黑亮/透明双外观切换。全部活性底衣与活性原液必须来自同一产主，成品继承产主与不低于底衣最高品质的品质。</BodyFluid_UpgradeActiveNanoBodysuit.description>
+	<BodyFluid_UpgradeActiveNanoBodysuit.description>将全套 T2 活性乳胶衣身、束带、长袍、三种活性头套与便携泵模块、活性乳胶原液及精密部件融合为活性纳米紧身衣，并解锁全部 6 种形态的黑亮/透明双外观切换。全部活性底衣与活性原液必须来自同一产主，成品继承产主与不低于底衣最高品质的品质。</BodyFluid_UpgradeActiveNanoBodysuit.description>
 	<BodyFluid_UpgradeActiveNanoBodysuit.jobString>正在组装活性纳米紧身衣。</BodyFluid_UpgradeActiveNanoBodysuit.jobString>
 
 	<BodyFluid_UpgradeArmoredVacSuit.label>升级为装甲乳胶真空服</BodyFluid_UpgradeArmoredVacSuit.label>

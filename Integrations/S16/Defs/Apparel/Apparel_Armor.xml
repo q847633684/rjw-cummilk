@@ -37,7 +37,9 @@
         <li>Neck</li>
         <li>Shoulders</li>
         <li>Arms</li>
+        <li>Hands</li>
         <li>Legs</li>
+        <li>Feet</li>
       </bodyPartGroups>
       <wornGraphicPath>Things/Apparel/Armor/Carbon/CarbonA/S16_CarbonA</wornGraphicPath>
       <layers>

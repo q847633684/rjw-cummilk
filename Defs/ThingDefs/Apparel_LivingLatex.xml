@@ -31,21 +31,22 @@
 			<MaxHitPoints>320</MaxHitPoints>
 			<WorkToMake>8000</WorkToMake>
 			<Mass>2</Mass>
-			<ArmorRating_Sharp>0.81</ArmorRating_Sharp>
-			<ArmorRating_Blunt>0.405</ArmorRating_Blunt>
-			<ArmorRating_Heat>0.54</ArmorRating_Heat>
-			<Insulation_Cold>10</Insulation_Cold>
-			<Insulation_Heat>8</Insulation_Heat>
+			<ArmorRating_Sharp>0.62</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.36</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.46</ArmorRating_Heat>
+			<Insulation_Cold>20</Insulation_Cold>
+			<Insulation_Heat>14</Insulation_Heat>
 			<EquipDelay>1.5</EquipDelay>
 		</statBases>
 		<apparel>
 			<countsAsClothingForNudity>true</countsAsClothingForNudity>
 			<bodyPartGroups>
 				<li>Torso</li>
-				<li>Neck</li>
 				<li>Shoulders</li>
 				<li>Arms</li>
+				<li>Hands</li>
 				<li>Legs</li>
+				<li>Feet</li>
 				<li>ChestBPG</li>
 				<li>GenitalsBPG</li>
 				<li>AnusBPG</li>
@@ -53,10 +54,6 @@
 			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoSuit/LatexBodySuit</wornGraphicPath>
 			<layers>
 				<li>OnSkin</li>
-				<li>BeltsOnSkinBondage</li>
-				<li>VaginalInsertableBondage</li>
-				<li>AnalInsertableBondage</li>
-				<li>BodyFluid_UrethralInsertable</li>
 			</layers>
 			<tags>
 				<li>IndustrialBasic</li>
@@ -65,15 +62,6 @@
 				<li>LL_Standard</li>
 				<li>LL_Catsuit</li>
 			</tags>
-			<renderNodeProperties>
-				<li Class="BodyFluid.Latex.PawnRenderNodeProperties_NanoRobe">
-					<debugLabel>LivingLatexCatsuitRobe</debugLabel>
-					<parentTagDef>Body</parentTagDef>
-					<baseLayer>40</baseLayer>
-					<rotDrawMode>Fresh</rotDrawMode>
-					<pawnType>HumanlikeOnly</pawnType>
-				</li>
-			</renderNodeProperties>
 			<defaultOutfitTags>
 				<li>Worker</li>
 			</defaultOutfitTags>
@@ -145,17 +133,22 @@
 			<MaxHitPoints>180</MaxHitPoints>
 			<WorkToMake>4000</WorkToMake>
 			<Mass>1</Mass>
+			<ArmorRating_Sharp>0.22</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.14</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.18</ArmorRating_Heat>
+			<Insulation_Cold>8</Insulation_Cold>
+			<Insulation_Heat>6</Insulation_Heat>
 			<EquipDelay>1.5</EquipDelay>
 		</statBases>
 		<apparel>
 			<countsAsClothingForNudity>true</countsAsClothingForNudity>
 			<bodyPartGroups>
 				<li>Torso</li>
-				<li>Shoulders</li>
 			</bodyPartGroups>
 			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoHarness/Harness</wornGraphicPath>
 			<layers>
 				<li>OnSkin</li>
+				<li>BeltsOnSkinBondage</li>
 			</layers>
 			<tags>
 				<li>IndustrialBasic</li>
@@ -174,7 +167,7 @@
 			<developmentalStageFilter>Adult</developmentalStageFilter>
 		</apparel>
 		<equippedStatOffsets>
-			<PawnBeauty>1</PawnBeauty>
+			<PawnBeauty>1.5</PawnBeauty>
 		</equippedStatOffsets>
 		<comps>
 			<li>
@@ -237,10 +230,10 @@
 			<WorkToMake>2000</WorkToMake>
 			<Mass>0.6</Mass>
 			<ArmorRating_Sharp>0.45</ArmorRating_Sharp>
-			<ArmorRating_Blunt>0.225</ArmorRating_Blunt>
-			<ArmorRating_Heat>0.30</ArmorRating_Heat>
-			<Insulation_Cold>2</Insulation_Cold>
-			<Insulation_Heat>2</Insulation_Heat>
+			<ArmorRating_Blunt>0.25</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.32</ArmorRating_Heat>
+			<Insulation_Cold>10</Insulation_Cold>
+			<Insulation_Heat>8</Insulation_Heat>
 			<EquipDelay>1.5</EquipDelay>
 		</statBases>
 		<apparel>
@@ -269,6 +262,263 @@
 		</apparel>
 		<equippedStatOffsets>
 			<PawnBeauty>1.5</PawnBeauty>
+		</equippedStatOffsets>
+		<comps>
+			<li>
+				<compClass>CompColorable</compClass>
+			</li>
+			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
+			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit" />
+			<li Class="BodyFluid.Latex.CompProperties_NanoBodysuit">
+				<pumps>None</pumps>
+				<plugs>None</plugs>
+				<infusions>None</infusions>
+				<openings>None</openings>
+			</li>
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
+				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
+				<blocksOralWhenLocked>true</blocksOralWhenLocked>
+			</li>
+		</comps>
+		<modExtensions>
+			<li Class="BodyFluid.Latex.DefModExtension_ApparelVisualStyle">
+				<visualMode>ActiveOpaque</visualMode>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="ApparelMakeableBase">
+		<defName>LL_LivingLatexRobe</defName>
+		<smeltable>false</smeltable>
+		<recipeMaker IsNull="True" />
+		<label>active latex robe</label>
+		<description>A sleek active latex robe stabilized with neutroamine. Worn in the middle layer over skintight suits, it provides adaptive protection, emergency hemostasis, and runtime opaque/transparent switching.</description>
+		<tickerType>Rare</tickerType>
+		<techLevel>Industrial</techLevel>
+		<graphicData>
+			<texPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoRobe/LatexBodySuit_Female_Human_0_south</texPath>
+			<graphicClass>BodyFluid.Latex.Graphic_ActiveLatexSingle</graphicClass>
+		</graphicData>
+		<generateCommonality>0</generateCommonality>
+		<generateAllowChance>0</generateAllowChance>
+		<tradeability>Sellable</tradeability>
+		<tradeTags>
+			<li>BasicClothing</li>
+		</tradeTags>
+		<thingCategories>
+			<li>BodyFluid_ActiveLatex</li>
+		</thingCategories>
+		<uiIconScale>1.0</uiIconScale>
+		<statBases>
+			<MarketValue>750</MarketValue>
+			<MaxHitPoints>240</MaxHitPoints>
+			<WorkToMake>5000</WorkToMake>
+			<Mass>1.4</Mass>
+			<ArmorRating_Sharp>0.42</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.26</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.32</ArmorRating_Heat>
+			<Insulation_Cold>22</Insulation_Cold>
+			<Insulation_Heat>16</Insulation_Heat>
+			<EquipDelay>1.5</EquipDelay>
+		</statBases>
+		<apparel>
+			<countsAsClothingForNudity>true</countsAsClothingForNudity>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+			</bodyPartGroups>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoRobe/LatexBodySuit</wornGraphicPath>
+			<layers>
+				<li>Middle</li>
+			</layers>
+			<tags>
+				<li>IndustrialBasic</li>
+				<li>BodyFluid_LatexApparel</li>
+				<li>LL_LivingLatex</li>
+				<li>LL_Standard</li>
+			</tags>
+			<defaultOutfitTags>
+				<li>Worker</li>
+			</defaultOutfitTags>
+			<canBeDesiredForIdeo>true</canBeDesiredForIdeo>
+			<canBeGeneratedToSatisfyWarmth>true</canBeGeneratedToSatisfyWarmth>
+			<canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>
+			<developmentalStageFilter>Adult</developmentalStageFilter>
+		</apparel>
+		<equippedStatOffsets>
+			<PawnBeauty>1.5</PawnBeauty>
+		</equippedStatOffsets>
+		<comps>
+			<li>
+				<compClass>CompColorable</compClass>
+			</li>
+			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
+			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit" />
+			<li Class="BodyFluid.Latex.CompProperties_NanoBodysuit">
+				<pumps>None</pumps>
+				<plugs>None</plugs>
+				<infusions>None</infusions>
+				<openings>None</openings>
+			</li>
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
+				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
+			</li>
+		</comps>
+		<modExtensions>
+			<li Class="BodyFluid.Latex.DefModExtension_ApparelVisualStyle">
+				<visualMode>ActiveOpaque</visualMode>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="HatMakeableBase">
+		<defName>LL_LivingLatexHood</defName>
+		<smeltable>false</smeltable>
+		<recipeMaker IsNull="True" />
+		<label>active latex hood</label>
+		<description>A smooth full-coverage active latex hood stabilized with neutroamine. Locking it seals the mouth and provides a port for automatic fluid feeding machines. The wearer can switch between opaque and transparent appearances.</description>
+		<tickerType>Rare</tickerType>
+		<techLevel>Industrial</techLevel>
+		<graphicData>
+			<texPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoHood/LatexHood_south</texPath>
+			<graphicClass>BodyFluid.Latex.Graphic_ActiveLatexSingle</graphicClass>
+		</graphicData>
+		<generateCommonality>0</generateCommonality>
+		<generateAllowChance>0</generateAllowChance>
+		<tradeability>Sellable</tradeability>
+		<tradeTags>
+			<li>BasicClothing</li>
+		</tradeTags>
+		<thingCategories>
+			<li>BodyFluid_ActiveLatex</li>
+		</thingCategories>
+		<uiIconScale>1.4</uiIconScale>
+		<statBases>
+			<MarketValue>420</MarketValue>
+			<MaxHitPoints>130</MaxHitPoints>
+			<WorkToMake>2000</WorkToMake>
+			<Mass>0.6</Mass>
+			<ArmorRating_Sharp>0.45</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.25</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.32</ArmorRating_Heat>
+			<Insulation_Cold>10</Insulation_Cold>
+			<Insulation_Heat>8</Insulation_Heat>
+			<EquipDelay>1.5</EquipDelay>
+		</statBases>
+		<apparel>
+			<countsAsClothingForNudity>false</countsAsClothingForNudity>
+			<bodyPartGroups>
+				<li>FullHead</li>
+			</bodyPartGroups>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoHood/LatexHood</wornGraphicPath>
+			<layers>
+				<li>Overhead</li>
+			</layers>
+			<tags>
+				<li>IndustrialBasic</li>
+				<li>BodyFluid_LatexApparel</li>
+				<li>LL_LivingLatex</li>
+				<li>LL_Standard</li>
+				<li>LL_Mask</li>
+			</tags>
+			<defaultOutfitTags>
+				<li>Worker</li>
+			</defaultOutfitTags>
+			<canBeDesiredForIdeo>true</canBeDesiredForIdeo>
+			<canBeGeneratedToSatisfyWarmth>true</canBeGeneratedToSatisfyWarmth>
+			<canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>
+			<developmentalStageFilter>Adult</developmentalStageFilter>
+		</apparel>
+		<equippedStatOffsets>
+			<PawnBeauty>1.0</PawnBeauty>
+		</equippedStatOffsets>
+		<comps>
+			<li>
+				<compClass>CompColorable</compClass>
+			</li>
+			<li Class="BodyFluid.Gear.CompProperties_ShowProducer" />
+			<li Class="BodyFluid.Latex.CompProperties_LivingLatexSuit" />
+			<li Class="BodyFluid.Latex.CompProperties_NanoBodysuit">
+				<pumps>None</pumps>
+				<plugs>None</plugs>
+				<infusions>None</infusions>
+				<openings>None</openings>
+			</li>
+			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
+				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
+				<blocksOralWhenLocked>true</blocksOralWhenLocked>
+			</li>
+		</comps>
+		<modExtensions>
+			<li Class="BodyFluid.Latex.DefModExtension_ApparelVisualStyle">
+				<visualMode>ActiveOpaque</visualMode>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="HatMakeableBase">
+		<defName>LL_LivingLatexGloryHoleHood</defName>
+		<smeltable>false</smeltable>
+		<recipeMaker IsNull="True" />
+		<label>active latex muzzle hood</label>
+		<description>An active latex muzzle hood stabilized with neutroamine. Locking it seals the mouth and provides a port for automatic fluid feeding machines. The wearer can switch between opaque and transparent appearances.</description>
+		<tickerType>Rare</tickerType>
+		<techLevel>Industrial</techLevel>
+		<graphicData>
+			<texPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoGloryHoleHood/LatexGloryHoleHood_south</texPath>
+			<graphicClass>BodyFluid.Latex.Graphic_ActiveLatexSingle</graphicClass>
+		</graphicData>
+		<generateCommonality>0</generateCommonality>
+		<generateAllowChance>0</generateAllowChance>
+		<tradeability>Sellable</tradeability>
+		<tradeTags>
+			<li>BasicClothing</li>
+		</tradeTags>
+		<thingCategories>
+			<li>BodyFluid_ActiveLatex</li>
+		</thingCategories>
+		<uiIconScale>1.4</uiIconScale>
+		<statBases>
+			<MarketValue>400</MarketValue>
+			<MaxHitPoints>130</MaxHitPoints>
+			<WorkToMake>2000</WorkToMake>
+			<Mass>0.6</Mass>
+			<ArmorRating_Sharp>0.38</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.22</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.28</ArmorRating_Heat>
+			<Insulation_Cold>8</Insulation_Cold>
+			<Insulation_Heat>6</Insulation_Heat>
+			<EquipDelay>1.5</EquipDelay>
+		</statBases>
+		<apparel>
+			<countsAsClothingForNudity>false</countsAsClothingForNudity>
+			<bodyPartGroups>
+				<li>FullHead</li>
+			</bodyPartGroups>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoGloryHoleHood/LatexGloryHoleHood</wornGraphicPath>
+			<layers>
+				<li>Overhead</li>
+			</layers>
+			<tags>
+				<li>IndustrialBasic</li>
+				<li>BodyFluid_LatexApparel</li>
+				<li>LL_LivingLatex</li>
+				<li>LL_Standard</li>
+				<li>LL_Mask</li>
+			</tags>
+			<defaultOutfitTags>
+				<li>Worker</li>
+			</defaultOutfitTags>
+			<canBeDesiredForIdeo>true</canBeDesiredForIdeo>
+			<canBeGeneratedToSatisfyWarmth>true</canBeGeneratedToSatisfyWarmth>
+			<canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>
+			<developmentalStageFilter>Adult</developmentalStageFilter>
+		</apparel>
+		<equippedStatOffsets>
+			<PawnBeauty>1.0</PawnBeauty>
 		</equippedStatOffsets>
 		<comps>
 			<li>

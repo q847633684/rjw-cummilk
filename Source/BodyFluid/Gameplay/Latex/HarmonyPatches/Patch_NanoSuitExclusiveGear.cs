@@ -56,16 +56,35 @@ public static class Patch_NanoSuitExclusiveGear_Wear
 
         var worn = __instance.WornApparel;
         if (worn == null) return true;
+
+        // 2b. 动态形态活体/纳米衣穿戴时的实时冲突拦截（非同类替换）
+        if (!addingNano)
+        {
+            Comp_NanoBodysuit wornNano = NanoSuitCoveragePolicy.FindDynamicMorphSuit(pawn);
+            if (wornNano != null && wornNano.Suit != newApparel
+                && NanoSuitCoveragePolicy.ConflictsWithWornNanoSuit(wornNano, newApparel.def, pawn.RaceProps?.body, out _))
+            {
+                Reject(pawn, actor, "BodyFluid.WearBlockedByNanoSuit".Translate(newApparel.LabelCap, wornNano.Suit.LabelCap));
+                return false;
+            }
+        }
+
         bool stripConflicts = addingNano || IsBodyPartExclusive(newApparel.def);
         if (!stripConflicts) return true;
 
-        // 3a. 先收集全部冲突旧装备（RJW 部位组 + 层互斥）
+        // 3a. 先收集全部冲突旧装备（原版部位组 + 层互斥 + 动态纳米衣冲突）
+        Comp_NanoBodysuit newNanoComp = addingNano && NanoSuitCoveragePolicy.IsDynamicMorphSuit(newApparel.def)
+            ? newApparel.TryGetComp<Comp_NanoBodysuit>()
+            : null;
         var conflicts = new List<Apparel>();
         for (int i = 0; i < worn.Count; i++)
         {
             Apparel ap = worn[i];
             if (ap?.def == null || ap == newApparel) continue;
-            if (!ApparelUtility.CanWearTogether(newApparel.def, ap.def, pawn.RaceProps.body))
+            bool vanillaConflict = !ApparelUtility.CanWearTogether(newApparel.def, ap.def, pawn.RaceProps.body);
+            bool dynamicConflict = newNanoComp != null
+                && NanoSuitCoveragePolicy.ConflictsWithWornNanoSuit(newNanoComp, ap.def, pawn.RaceProps?.body, out _);
+            if (vanillaConflict || dynamicConflict)
                 conflicts.Add(ap);
         }
         if (conflicts.Count == 0) return true;
@@ -136,7 +155,7 @@ public static class Patch_NanoSuitExclusiveGear_Wear
     }
 
     internal static bool IsNanoBodysuitDef(ThingDef def)
-        => def != null && (NanoApparelCoverage.IsFamilyDef(def)
+        => def != null && (NanoSuitCoveragePolicy.IsDynamicMorphSuit(def)
             || def == BodyFluidDefOf.BodyFluid_NanoBodysuit
             || def.defName == "BodyFluid_NanoBodysuit"
             || def.GetCompProperties<CompProperties_NanoBodysuit>() != null);
@@ -186,7 +205,7 @@ public static class Patch_NanoSuitExclusiveGear_Wear
     }
 
     /// <summary>旧装备关联的无菌集液袋：解除关联，留在穿戴者背包；背包放不下或无背包时放在穿戴者脚边。</summary>
-    static void KeepLinkedSterileBagWithWearer(Pawn wearer, Apparel old)
+    internal static void KeepLinkedSterileBagWithWearer(Pawn wearer, Apparel old)
     {
         if (wearer == null || old == null) return;
         Thing bag = null;

@@ -271,17 +271,16 @@ public static class LatexApparelVisualCache
     {
         string n = def?.defName;
         if (n.NullOrEmpty()) return false;
-        if (n == "BodyFluid_NanoBodysuit" || n.StartsWith("BodyFluid_NanoBodysuit_"))
+        if (n == "BodyFluid_NanoBodysuit"
+            || n == "BodyFluid_NanoHood"
+            || n == "BodyFluid_NanoHoodCat"
+            || n == "BodyFluid_NanoGloryHoleHood")
             return true;
         return n.StartsWith("LL_LivingLatex");
     }
 
     public static bool UsesFullNanoStyleMenu(ThingDef def)
-    {
-        string n = def?.defName;
-        return n != null
-            && (n == "BodyFluid_NanoBodysuit" || n.StartsWith("BodyFluid_NanoBodysuit_"));
-    }
+        => def?.defName == "BodyFluid_NanoBodysuit";
 
     public static LatexVisualMode GetVisualMode(Apparel apparel, bool isHood = false)
     {

@@ -13,15 +13,15 @@
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<statBases>
-			<MarketValue>4800</MarketValue>
+			<MarketValue>4900</MarketValue>
 			<MaxHitPoints>200</MaxHitPoints>
 			<WorkToMake>24000</WorkToMake>
 			<Mass>3</Mass>
-			<ArmorRating_Sharp>0.72</ArmorRating_Sharp>
-			<ArmorRating_Blunt>0.68</ArmorRating_Blunt>
-			<ArmorRating_Heat>0.75</ArmorRating_Heat>
-			<Insulation_Cold>500</Insulation_Cold>
-			<Insulation_Heat>500</Insulation_Heat>
+			<ArmorRating_Sharp>0.92</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.58</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.68</ArmorRating_Heat>
+			<Insulation_Cold>25</Insulation_Cold>
+			<Insulation_Heat>18</Insulation_Heat>
 			<EquipDelay>2</EquipDelay>
 		</statBases>
 		<equippedStatOffsets>
@@ -33,14 +33,16 @@
 			<TradePriceImprovement>0.5</TradePriceImprovement>
 			<WorkSpeedGlobal>0.30</WorkSpeedGlobal>
 			<CarryingCapacity>40</CarryingCapacity>
+			<PawnBeauty>3.0</PawnBeauty>
 		</equippedStatOffsets>
 		<apparel>
 			<bodyPartGroups>
 				<li>Torso</li>
-				<li>Neck</li>
 				<li>Shoulders</li>
 				<li>Arms</li>
+				<li>Hands</li>
 				<li>Legs</li>
+				<li>Feet</li>
 				<li>ChestBPG</li>
 				<li>GenitalsBPG</li>
 				<li>AnusBPG</li>
@@ -48,10 +50,6 @@
 			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoSuit/LatexBodySuit</wornGraphicPath>
 			<layers>
 				<li>OnSkin</li>
-				<li>BeltsOnSkinBondage</li>
-				<li>VaginalInsertableBondage</li>
-				<li>AnalInsertableBondage</li>
-				<li>BodyFluid_UrethralInsertable</li>
 			</layers>
 			<tags>
 				<li>Spacer</li>

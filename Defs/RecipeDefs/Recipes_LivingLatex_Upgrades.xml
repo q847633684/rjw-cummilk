@@ -165,6 +165,168 @@
 		</products>
 	</RecipeDef>
 
+	<RecipeDef>
+		<defName>BodyFluid_UpgradeActiveRobe</defName>
+		<label>upgrade to active latex robe</label>
+		<description>Infuse a latex robe with active latex essence and stabilizing neutroamine, upgrading it into an active latex robe stamped with the essence donor and lineage while preserving best quality.</description>
+		<jobString>Upgrading latex robe.</jobString>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<workSkill>Crafting</workSkill>
+		<effectWorking>Tailor</effectWorking>
+		<soundWorking>Recipe_Tailor</soundWorking>
+		<workAmount>4000</workAmount>
+		<allowMixingIngredients>false</allowMixingIngredients>
+		<recipeUsers>
+			<li>ElectricTailoringBench</li>
+			<li>HandTailoringBench</li>
+		</recipeUsers>
+		<researchPrerequisite>BodyFluid_Research_ActiveLatex</researchPrerequisite>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>BodyFluid_NanoRobe</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>BodyFluid_LivingLatex</li>
+					</thingDefs>
+				</filter>
+				<count>12</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Neutroamine</li>
+					</thingDefs>
+				</filter>
+				<count>6</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>BodyFluid_NanoRobe</li>
+				<li>BodyFluid_LivingLatex</li>
+				<li>Neutroamine</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<LL_LivingLatexRobe>1</LL_LivingLatexRobe>
+		</products>
+	</RecipeDef>
+
+	<RecipeDef>
+		<defName>BodyFluid_UpgradeActiveHood</defName>
+		<label>upgrade to active latex hood</label>
+		<description>Infuse a latex hood with active latex essence and stabilizing neutroamine, upgrading it into an active latex hood stamped with the essence donor and lineage while preserving best quality.</description>
+		<jobString>Upgrading latex hood.</jobString>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<workSkill>Crafting</workSkill>
+		<effectWorking>Tailor</effectWorking>
+		<soundWorking>Recipe_Tailor</soundWorking>
+		<workAmount>2000</workAmount>
+		<allowMixingIngredients>false</allowMixingIngredients>
+		<recipeUsers>
+			<li>ElectricTailoringBench</li>
+			<li>HandTailoringBench</li>
+		</recipeUsers>
+		<researchPrerequisite>BodyFluid_Research_ActiveLatex</researchPrerequisite>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>BodyFluid_NanoHood</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>BodyFluid_LivingLatex</li>
+					</thingDefs>
+				</filter>
+				<count>6</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Neutroamine</li>
+					</thingDefs>
+				</filter>
+				<count>4</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>BodyFluid_NanoHood</li>
+				<li>BodyFluid_LivingLatex</li>
+				<li>Neutroamine</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<LL_LivingLatexHood>1</LL_LivingLatexHood>
+		</products>
+	</RecipeDef>
+
+	<RecipeDef>
+		<defName>BodyFluid_UpgradeActiveGloryHoleHood</defName>
+		<label>upgrade to active latex muzzle hood</label>
+		<description>Infuse a latex muzzle hood with active latex essence and stabilizing neutroamine, upgrading it into an active latex muzzle hood stamped with the essence donor and lineage while preserving best quality.</description>
+		<jobString>Upgrading latex muzzle hood.</jobString>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<workSkill>Crafting</workSkill>
+		<effectWorking>Tailor</effectWorking>
+		<soundWorking>Recipe_Tailor</soundWorking>
+		<workAmount>2000</workAmount>
+		<allowMixingIngredients>false</allowMixingIngredients>
+		<recipeUsers>
+			<li>ElectricTailoringBench</li>
+			<li>HandTailoringBench</li>
+		</recipeUsers>
+		<researchPrerequisite>BodyFluid_Research_ActiveLatex</researchPrerequisite>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>BodyFluid_NanoGloryHoleHood</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>BodyFluid_LivingLatex</li>
+					</thingDefs>
+				</filter>
+				<count>6</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Neutroamine</li>
+					</thingDefs>
+				</filter>
+				<count>4</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>BodyFluid_NanoGloryHoleHood</li>
+				<li>BodyFluid_LivingLatex</li>
+				<li>Neutroamine</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<LL_LivingLatexGloryHoleHood>1</LL_LivingLatexGloryHoleHood>
+		</products>
+	</RecipeDef>
+
 	<!-- ============================================================
 	     Route 1C: Ultimate Synthesis -> Active Nano Bodysuit
 	     (RJW patch adds Portable Cum & Vagina Pumps)
@@ -215,7 +377,7 @@
 			<li>
 				<filter>
 					<thingDefs>
-						<li>BodyFluid_NanoRobe</li>
+						<li>LL_LivingLatexRobe</li>
 					</thingDefs>
 				</filter>
 				<count>1</count>
@@ -223,7 +385,7 @@
 			<li>
 				<filter>
 					<thingDefs>
-						<li>BodyFluid_NanoHood</li>
+						<li>LL_LivingLatexHood</li>
 					</thingDefs>
 				</filter>
 				<count>1</count>
@@ -231,7 +393,7 @@
 			<li>
 				<filter>
 					<thingDefs>
-						<li>BodyFluid_NanoGloryHoleHood</li>
+						<li>LL_LivingLatexGloryHoleHood</li>
 					</thingDefs>
 				</filter>
 				<count>1</count>
@@ -282,9 +444,9 @@
 				<li>LL_LivingLatexCatsuit</li>
 				<li>LL_LivingLatexHarness</li>
 				<li>LL_LivingLatexKittenMask</li>
-				<li>BodyFluid_NanoRobe</li>
-				<li>BodyFluid_NanoHood</li>
-				<li>BodyFluid_NanoGloryHoleHood</li>
+				<li>LL_LivingLatexRobe</li>
+				<li>LL_LivingLatexHood</li>
+				<li>LL_LivingLatexGloryHoleHood</li>
 				<li>BodyFluid_PortableBreastPump</li>
 				<li>BodyFluid_LivingLatex</li>
 				<li>Plasteel</li>

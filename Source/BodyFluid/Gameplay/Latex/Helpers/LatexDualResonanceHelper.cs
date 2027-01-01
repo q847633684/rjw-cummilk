@@ -412,9 +412,9 @@ public static class LatexDualResonanceHelper
         Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(wearer);
         if (nano != null)
         {
-            if (nano.HoodLocked || !nano.OpenMouth)
+            if (nano.HoodForm != NanoHoodForm.None)
             {
-                nano.SetOpenMouth(true, byKeyholder: true);
+                nano.SetHoodForm(NanoHoodForm.None, ai: false, byKeyholder: true);
                 changed = true;
             }
             if (nano.BreastPumpMode == NanoPumpMode.Strong)
@@ -442,9 +442,9 @@ public static class LatexDualResonanceHelper
         Comp_NanoBodysuit nano = NanoBodysuitUtility.GetWornComp(wearer);
         if (nano != null)
         {
-            if (food01 < 0.35f && !nano.OpenMouth && nano.HoodForm != NanoHoodForm.None)
+            if (food01 < 0.35f && nano.HoodForm != NanoHoodForm.None)
             {
-                nano.SetOpenMouth(true, byKeyholder: true);
+                nano.SetHoodForm(NanoHoodForm.None, ai: false, byKeyholder: true);
                 changed = true;
             }
             if (nano.BreastPumpMode == NanoPumpMode.Strong)

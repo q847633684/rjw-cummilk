@@ -24,9 +24,9 @@
 		<ingredients>
 			<li><filter><thingDefs><li>LL_LivingLatexHarness</li></thingDefs></filter><count>1</count></li>
 			<li><filter><thingDefs><li>LL_LivingLatexKittenMask</li></thingDefs></filter><count>1</count></li>
-			<li><filter><thingDefs><li>BodyFluid_NanoRobe</li></thingDefs></filter><count>1</count></li>
-			<li><filter><thingDefs><li>BodyFluid_NanoHood</li></thingDefs></filter><count>1</count></li>
-			<li><filter><thingDefs><li>BodyFluid_NanoGloryHoleHood</li></thingDefs></filter><count>1</count></li>
+			<li><filter><thingDefs><li>LL_LivingLatexRobe</li></thingDefs></filter><count>1</count></li>
+			<li><filter><thingDefs><li>LL_LivingLatexHood</li></thingDefs></filter><count>1</count></li>
+			<li><filter><thingDefs><li>LL_LivingLatexGloryHoleHood</li></thingDefs></filter><count>1</count></li>
 			<li><filter><thingDefs><li>BodyFluid_PortableBreastPump</li></thingDefs></filter><count>1</count></li>
 			<li><filter><thingDefs><li>BodyFluid_LivingLatex</li></thingDefs></filter><count>6</count></li>
 			<li><filter><thingDefs><li>Plasteel</li></thingDefs></filter><count>40</count></li>
@@ -37,9 +37,9 @@
 			<thingDefs>
 				<li>LL_LivingLatexHarness</li>
 				<li>LL_LivingLatexKittenMask</li>
-				<li>BodyFluid_NanoRobe</li>
-				<li>BodyFluid_NanoHood</li>
-				<li>BodyFluid_NanoGloryHoleHood</li>
+				<li>LL_LivingLatexRobe</li>
+				<li>LL_LivingLatexHood</li>
+				<li>LL_LivingLatexGloryHoleHood</li>
 				<li>BodyFluid_PortableBreastPump</li>
 				<li>BodyFluid_LivingLatex</li>
 				<li>Plasteel</li>

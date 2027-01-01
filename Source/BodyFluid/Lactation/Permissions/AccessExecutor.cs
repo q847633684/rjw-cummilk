@@ -27,6 +27,7 @@ public sealed class AccessExecutionSession
         public UnifiedBodyPort OpenedPorts;
         public bool RemovedAnalPlug;
         public bool RemovedVaginalPlug;
+        public NanoHoodForm PreviousHoodForm;
     }
 }
 
@@ -127,10 +128,12 @@ public static class AccessExecutor
                 if (!nano.OpenAnus && nano.SetOpening(anus: true, byKeyholder: true))
                     openedOnSuit |= UnifiedBodyPort.Anus;
             }
+            NanoHoodForm previousHoodForm = NanoHoodForm.None;
             if ((decision.AllowedPorts & UnifiedBodyPort.Head) != 0
-                && nano.HasOpeningCapability(NanoOpeningFlags.Head) && nano.MouthCovered && !nano.OpenMouth)
+                && nano.HasOpeningCapability(NanoOpeningFlags.Head) && nano.MouthCovered)
             {
-                if (nano.SetOpenMouth(true, byKeyholder: true))
+                previousHoodForm = nano.HoodForm;
+                if (nano.SetHoodForm(NanoHoodForm.None, ai: false, byKeyholder: true, actor: req.Actor))
                     openedOnSuit |= UnifiedBodyPort.Head;
             }
 
@@ -141,7 +144,8 @@ public static class AccessExecutor
                     Suit = nano,
                     OpenedPorts = openedOnSuit,
                     RemovedAnalPlug = removedAnalPlug,
-                    RemovedVaginalPlug = removedVaginalPlug
+                    RemovedVaginalPlug = removedVaginalPlug,
+                    PreviousHoodForm = previousHoodForm
                 });
             }
         }
@@ -168,10 +172,10 @@ public static class AccessExecutor
             bool? closeUrethra = (rec.OpenedPorts & UnifiedBodyPort.Urethra) != 0 ? false : (bool?)null;
 
             if (closeBreasts.HasValue || closeGenitals.HasValue || closeAnus.HasValue || closeUrethra.HasValue)
-                nano.SetOpening(breasts: closeBreasts, genitals: closeGenitals, anus: closeAnus, urethra: closeUrethra, byKeyholder: true);
+                nano.SetOpening(breasts: closeBreasts, genitals: closeGenitals, anus: closeAnus, urethra: closeUrethra, byKeyholder: true, allowDropExternal: false);
 
-            if ((rec.OpenedPorts & UnifiedBodyPort.Head) != 0)
-                nano.SetOpenMouth(false, byKeyholder: true);
+            if ((rec.OpenedPorts & UnifiedBodyPort.Head) != 0 && rec.PreviousHoodForm != NanoHoodForm.None)
+                nano.SetHoodForm(rec.PreviousHoodForm, ai: false, byKeyholder: true, allowDropExternal: false);
         }
 
         session.OpenedSuits.Clear();

@@ -50,10 +50,11 @@
 			<countsAsClothingForNudity>true</countsAsClothingForNudity>
 			<bodyPartGroups>
 				<li>Torso</li>
-				<li>Neck</li>
 				<li>Shoulders</li>
 				<li>Arms</li>
+				<li>Hands</li>
 				<li>Legs</li>
+				<li>Feet</li>
 				<li>ChestBPG</li>
 				<li>GenitalsBPG</li>
 				<li>AnusBPG</li>
@@ -111,10 +112,10 @@
 			<MaxHitPoints>150</MaxHitPoints>
 			<WorkToMake>5000</WorkToMake>
 			<Mass>1.2</Mass>
-			<ArmorRating_Sharp>0.20</ArmorRating_Sharp>
-			<ArmorRating_Blunt>0.12</ArmorRating_Blunt>
-			<ArmorRating_Heat>0.16</ArmorRating_Heat>
-			<Insulation_Cold>12</Insulation_Cold>
+			<ArmorRating_Sharp>0.22</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.14</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.18</ArmorRating_Heat>
+			<Insulation_Cold>14</Insulation_Cold>
 			<Insulation_Heat>10</Insulation_Heat>
 			<EquipDelay>1.5</EquipDelay>
 		</statBases>
@@ -191,6 +192,11 @@
 			<MaxHitPoints>140</MaxHitPoints>
 			<WorkToMake>3500</WorkToMake>
 			<Mass>0.8</Mass>
+			<ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.06</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.08</ArmorRating_Heat>
+			<Insulation_Cold>4</Insulation_Cold>
+			<Insulation_Heat>2</Insulation_Heat>
 			<EquipDelay>1.5</EquipDelay>
 		</statBases>
 		<equippedStatOffsets>
@@ -212,11 +218,11 @@
 			<countsAsClothingForNudity>true</countsAsClothingForNudity>
 			<bodyPartGroups>
 				<li>Torso</li>
-				<li>Shoulders</li>
 			</bodyPartGroups>
 			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/BodyFluid_NanoHarness/Harness</wornGraphicPath>
 			<layers>
 				<li>OnSkin</li>
+				<li>BeltsOnSkinBondage</li>
 			</layers>
 			<tags>
 				<li>IndustrialBasic</li>
@@ -248,7 +254,7 @@
 	<ThingDef ParentName="HatMakeableBase">
 		<defName>BodyFluid_NanoHood</defName>
 		<label>latex hood</label>
-		<description>A smooth full-coverage glossy latex hood. When fitted with a hololock and locked, it seals the mouth and provides a hose port for the automatic fluid feeding machine.</description>
+		<description>A smooth full-coverage glossy latex hood that can switch between opaque and transparent appearances. When fitted with a hololock and locked, it seals the mouth and provides a hose port for the automatic fluid feeding machine.</description>
 		<techLevel>Industrial</techLevel>
 		<tradeability>All</tradeability>
 		<graphicData>
@@ -266,8 +272,11 @@
 			<MaxHitPoints>110</MaxHitPoints>
 			<WorkToMake>2500</WorkToMake>
 			<Mass>0.5</Mass>
-			<Insulation_Cold>4</Insulation_Cold>
-			<Insulation_Heat>2</Insulation_Heat>
+			<ArmorRating_Sharp>0.18</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.12</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.14</ArmorRating_Heat>
+			<Insulation_Cold>6</Insulation_Cold>
+			<Insulation_Heat>4</Insulation_Heat>
 			<EquipDelay>1.5</EquipDelay>
 		</statBases>
 		<equippedStatOffsets>
@@ -308,6 +317,12 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
+			<li Class="BodyFluid.Latex.CompProperties_NanoBodysuit">
+				<pumps>None</pumps>
+				<plugs>None</plugs>
+				<infusions>None</infusions>
+				<openings>None</openings>
+			</li>
 			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 				<blocksOralWhenLocked>true</blocksOralWhenLocked>
@@ -323,7 +338,7 @@
 	<ThingDef ParentName="HatMakeableBase">
 		<defName>BodyFluid_NanoHoodCat</defName>
 		<label>latex cat hood</label>
-		<description>A glossy latex hood styled with pointed cat ears. When fitted with a hololock and locked, it seals the mouth and provides a hose port for the automatic fluid feeding machine.</description>
+		<description>A glossy latex hood styled with pointed cat ears that can switch between opaque and transparent appearances. When fitted with a hololock and locked, it seals the mouth and provides a hose port for the automatic fluid feeding machine.</description>
 		<techLevel>Industrial</techLevel>
 		<tradeability>All</tradeability>
 		<graphicData>
@@ -341,8 +356,11 @@
 			<MaxHitPoints>110</MaxHitPoints>
 			<WorkToMake>2500</WorkToMake>
 			<Mass>0.5</Mass>
-			<Insulation_Cold>4</Insulation_Cold>
-			<Insulation_Heat>2</Insulation_Heat>
+			<ArmorRating_Sharp>0.18</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.12</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.14</ArmorRating_Heat>
+			<Insulation_Cold>6</Insulation_Cold>
+			<Insulation_Heat>4</Insulation_Heat>
 			<EquipDelay>1.5</EquipDelay>
 		</statBases>
 		<equippedStatOffsets>
@@ -383,6 +401,12 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
+			<li Class="BodyFluid.Latex.CompProperties_NanoBodysuit">
+				<pumps>None</pumps>
+				<plugs>None</plugs>
+				<infusions>None</infusions>
+				<openings>None</openings>
+			</li>
 			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
 				<blocksOralWhenLocked>true</blocksOralWhenLocked>
@@ -397,8 +421,8 @@
 
 	<ThingDef ParentName="HatMakeableBase">
 		<defName>BodyFluid_NanoGloryHoleHood</defName>
-		<label>latex open-mouth hood</label>
-		<description>A glossy latex hood with an open mouth cutout. Can be dyed at styling stations and fitted with a hololock while keeping the mouth open.</description>
+		<label>latex muzzle hood</label>
+		<description>A glossy latex muzzle hood that can switch between opaque and transparent appearances. When fitted with a hololock and locked, it seals the mouth and provides a hose port for the automatic fluid feeding machine.</description>
 		<techLevel>Industrial</techLevel>
 		<tradeability>All</tradeability>
 		<graphicData>
@@ -416,8 +440,11 @@
 			<MaxHitPoints>110</MaxHitPoints>
 			<WorkToMake>2500</WorkToMake>
 			<Mass>0.5</Mass>
-			<Insulation_Cold>3</Insulation_Cold>
-			<Insulation_Heat>3</Insulation_Heat>
+			<ArmorRating_Sharp>0.14</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.10</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.12</ArmorRating_Heat>
+			<Insulation_Cold>4</Insulation_Cold>
+			<Insulation_Heat>4</Insulation_Heat>
 			<EquipDelay>1.5</EquipDelay>
 		</statBases>
 		<equippedStatOffsets>
@@ -458,8 +485,15 @@
 			<li>
 				<compClass>CompColorable</compClass>
 			</li>
+			<li Class="BodyFluid.Latex.CompProperties_NanoBodysuit">
+				<pumps>None</pumps>
+				<plugs>None</plugs>
+				<infusions>None</infusions>
+				<openings>None</openings>
+			</li>
 			<li Class="BodyFluid.Gear.CompProperties_LockableApparel">
 				<givesBoundMoodletWhenLocked>true</givesBoundMoodletWhenLocked>
+				<blocksOralWhenLocked>true</blocksOralWhenLocked>
 			</li>
 		</comps>
 		<modExtensions>
@@ -510,13 +544,14 @@
 				<li>Neck</li>
 				<li>Shoulders</li>
 				<li>Arms</li>
+				<li>Hands</li>
 				<li>Legs</li>
+				<li>Feet</li>
 			</bodyPartGroups>
 			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/BodyFluid_CyberBitchSuit/BitchSuit</wornGraphicPath>
 			<layers>
 				<li>Middle</li>
 				<li>Shell</li>
-				<li>OnSkin</li>
 			</layers>
 			<tags>
 				<li>SpacerMilitary</li>

@@ -12,7 +12,7 @@
 				</value>
 			</li>
 			<li Class="PatchOperationAdd">
-				<xpath>Defs/ThingDef[defName="RDF_Dollsuit" or defName="BodyFluid_CyberBitchSuit"]/apparel/layers</xpath>
+				<xpath>Defs/ThingDef[defName="RDF_Dollsuit"]/apparel/layers</xpath>
 				<value>
 					<li>BeltsOnSkinBondage</li>
 					<li>VaginalInsertableBondage</li>

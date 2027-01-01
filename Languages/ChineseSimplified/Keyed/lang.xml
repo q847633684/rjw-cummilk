@@ -855,7 +855,7 @@
     <BodyFluid.NanoHoodNone>收回</BodyFluid.NanoHoodNone>
     <BodyFluid.NanoHoodPlain>全包</BodyFluid.NanoHoodPlain>
     <BodyFluid.NanoHoodCat>猫耳</BodyFluid.NanoHoodCat>
-    <BodyFluid.NanoHoodGlory>露嘴</BodyFluid.NanoHoodGlory>
+    <BodyFluid.NanoHoodGlory>狗嘴头套</BodyFluid.NanoHoodGlory>
     <BodyFluid.NanoLocked>已锁</BodyFluid.NanoLocked>
     <BodyFluid.NanoUnlocked>未锁</BodyFluid.NanoUnlocked>
     <BodyFluid.NanoBodyForm>身体：{0}</BodyFluid.NanoBodyForm>
@@ -1151,6 +1151,7 @@
   <BodyFluid.FluidAccessBuiltinAnalPlug>内置肛塞</BodyFluid.FluidAccessBuiltinAnalPlug>
   <BodyFluid.WearProducerOnly>{0} 带产主全息锁，只有产主 {1} 本人能穿戴</BodyFluid.WearProducerOnly>
   <BodyFluid.WearBlockedLockedOldGear>{0} 已上锁，没有钥匙，无法脱下换穿</BodyFluid.WearBlockedLockedOldGear>
+  <BodyFluid.WearBlockedByNanoSuit>{0} 与当前穿戴的 {1} 冲突，请先切换形态或打开对应部位开口</BodyFluid.WearBlockedByNanoSuit>
   <BodyFluid.FluidAccessExtLinkPartner>对连对象：{0}</BodyFluid.FluidAccessExtLinkPartner>
   <BodyFluid.FluidAccessExtBedside>床边站状态：{0}（通电）</BodyFluid.FluidAccessExtBedside>
   <BodyFluid.FluidAccessExtBag>无菌袋：{0}（{1}）</BodyFluid.FluidAccessExtBag>
@@ -1684,8 +1685,6 @@
   <BodyFluid.NanoMenu.CloseBlockedByLockedExternal>无法闭口：该部位穿戴了已上锁的外部设备且缺少对应钥匙。</BodyFluid.NanoMenu.CloseBlockedByLockedExternal>
   <BodyFluid.NanoMenu.ControlSelfGear>对自己的泵与导尿管控制</BodyFluid.NanoMenu.ControlSelfGear>
   <BodyFluid.NanoMenu.BagHangToggle>无菌袋：{0} → {1}</BodyFluid.NanoMenu.BagHangToggle>
-  <BodyFluid.NanoMenu.MouthOpen>口部：开口</BodyFluid.NanoMenu.MouthOpen>
-  <BodyFluid.NanoMenu.MouthClose>口部：闭口</BodyFluid.NanoMenu.MouthClose>
   <BodyFluid.NanoMenu.HoodForm>头套形态：{0}</BodyFluid.NanoMenu.HoodForm>
   <BodyFluid.NanoMenu.HoodStyle>头套外观：{0}</BodyFluid.NanoMenu.HoodStyle>
   <BodyFluid.NanoMenu.BodyForm>衣型：{0}</BodyFluid.NanoMenu.BodyForm>

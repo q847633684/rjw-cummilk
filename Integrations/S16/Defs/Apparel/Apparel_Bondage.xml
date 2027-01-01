@@ -37,7 +37,7 @@
       </bodyPartGroups>
       <wornGraphicPath>Things/Apparel/Bondage/S16_ChainHarnessA/S16_ChainHarnessA</wornGraphicPath>
       <layers>
-        <li>OnSkin</li>
+        <li>BeltsOnSkinBondage</li>
       </layers>
       <tags>
         <li>S16_Bondage</li>
@@ -110,7 +110,7 @@
       </bodyPartGroups>
       <wornGraphicPath>Things/Apparel/Bondage/S16_NippleWristCuffs/S16_NippleWristCuffs</wornGraphicPath>
       <layers>
-        <li>OnSkin</li>
+        <li>BeltsOnSkinBondage</li>
       </layers>
       <tags>
         <li>S16_Bondage</li>

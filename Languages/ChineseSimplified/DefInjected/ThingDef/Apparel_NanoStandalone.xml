@@ -3,20 +3,20 @@
 	<BodyFluid_NanoSuit.label>乳胶紧身衣（T1）</BodyFluid_NanoSuit.label>
 	<BodyFluid_NanoSuit.description>贴合身形的亮面全身乳胶紧身衣，可在造型台染色并加装全息锁。升级：可升阶至活性乳胶紧身衣（T2，穿着原地手术）；可与束带/猫耳面罩等合成为活性纳米紧身衣（T3·终阶）。</BodyFluid_NanoSuit.description>
 
-	<BodyFluid_NanoRobe.label>乳胶长袍</BodyFluid_NanoRobe.label>
-	<BodyFluid_NanoRobe.description>兼顾活动与穿脱便利的光滑乳胶长袍，可在造型台染色并加装全息锁。</BodyFluid_NanoRobe.description>
+	<BodyFluid_NanoRobe.label>乳胶长袍（T1）</BodyFluid_NanoRobe.label>
+	<BodyFluid_NanoRobe.description>兼顾活动与穿脱便利的光滑乳胶长袍，穿在中层，可在造型台染色并加装全息锁。升级：可升阶至活性乳胶长袍（T2）；终阶汇入活性纳米紧身衣（T3）。</BodyFluid_NanoRobe.description>
 
 	<BodyFluid_NanoHarness.label>乳胶束带（T1）</BodyFluid_NanoHarness.label>
-	<BodyFluid_NanoHarness.description>穿戴于躯干与双肩的亮面乳胶束带，可在造型台染色并加装全息锁。升级：可升阶至活性乳胶束带（T2）；终阶与 T2 衣身合成活性纳米紧身衣（T3）。</BodyFluid_NanoHarness.description>
+	<BodyFluid_NanoHarness.description>贴身束缚躯干的亮面乳胶束带，可在造型台染色并加装全息锁。升级：可升阶至活性乳胶束带（T2）；终阶与 T2 衣身合成活性纳米紧身衣（T3）。</BodyFluid_NanoHarness.description>
 
-	<BodyFluid_NanoHood.label>乳胶头套</BodyFluid_NanoHood.label>
-	<BodyFluid_NanoHood.description>光滑全包裹的亮面乳胶头套，支持染色。加装全息锁并上锁后会封住口部，并提供自动体液喂食机软管接口。</BodyFluid_NanoHood.description>
+	<BodyFluid_NanoHood.label>乳胶头套（T1）</BodyFluid_NanoHood.label>
+	<BodyFluid_NanoHood.description>光滑全包裹的亮面乳胶头套，支持染色与不透明/透明外观切换。加装全息锁并上锁后会封住口部，并提供自动体液喂食机软管接口。升级：可升阶至活性乳胶头套（T2）。</BodyFluid_NanoHood.description>
 
 	<BodyFluid_NanoHoodCat.label>乳胶猫耳头套（T1）</BodyFluid_NanoHoodCat.label>
-	<BodyFluid_NanoHoodCat.description>带有尖猫耳造型的亮面乳胶头套，支持染色。加装全息锁并上锁后会封住口部，并提供自动体液喂食机软管接口。升级：可升阶至活性乳胶猫耳面罩（T2）；终阶汇入活性纳米紧身衣（T3）头套形态。</BodyFluid_NanoHoodCat.description>
+	<BodyFluid_NanoHoodCat.description>带有尖猫耳造型的亮面乳胶头套，支持染色与不透明/透明外观切换。加装全息锁并上锁后会封住口部，并提供自动体液喂食机软管接口。升级：可升阶至活性乳胶猫耳面罩（T2）；终阶汇入活性纳米紧身衣（T3）头套形态。</BodyFluid_NanoHoodCat.description>
 
-	<BodyFluid_NanoGloryHoleHood.label>乳胶开口头套</BodyFluid_NanoGloryHoleHood.label>
-	<BodyFluid_NanoGloryHoleHood.description>留有口部开口的亮面乳胶头套，可在造型台染色并加装全息锁，同时保持口部畅通。</BodyFluid_NanoGloryHoleHood.description>
+	<BodyFluid_NanoGloryHoleHood.label>狗嘴头套（T1）</BodyFluid_NanoGloryHoleHood.label>
+	<BodyFluid_NanoGloryHoleHood.description>犬吻造型的亮面乳胶封嘴头套，支持染色与不透明/透明外观切换。加装全息锁并上锁后会封住口部，并提供自动体液喂食机软管接口。升级：可升阶至活性狗嘴头套（T2）。</BodyFluid_NanoGloryHoleHood.description>
 
 	<BodyFluid_CyberBitchSuit.label>活性赛博重型外骨骼（T3）</BodyFluid_CyberBitchSuit.label>
 	<BodyFluid_CyberBitchSuit.description>由玻璃钢、铀与人工智能核心强化的太空科技活性乳胶重型战斗外骨骼。穿戴时活性乳胶会缓慢衰减、在紧急情况下自动止血，并可在活性乳胶浸泡舱中维护；自带全息锁芯。升级路径：装甲乳胶真空服（T2）分支的强化外骨骼终型。</BodyFluid_CyberBitchSuit.description>

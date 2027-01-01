@@ -38,11 +38,6 @@
 						<li>RDF_LatexFaceMask</li>
 						<li>RDF_DollMask</li>
 						<li>RDF_DollCollar</li>
-				<li>RDF_Dollsuit</li>
-				<li>RDF_VacSuit</li>
-				<li>RDF_VacHelmet</li>
-				<li>RDF_ArmoredVacSuit</li>
-				<li>RDF_ArmoredVacHelmet</li>
 						<li>RDF_Dollsuit</li>
 						<li>RDF_VacSuit</li>
 						<li>RDF_VacHelmet</li>
@@ -55,6 +50,9 @@
 						<li>LL_LivingLatexCatsuit</li>
 						<li>LL_LivingLatexHarness</li>
 						<li>LL_LivingLatexKittenMask</li>
+						<li>LL_LivingLatexRobe</li>
+						<li>LL_LivingLatexHood</li>
+						<li>LL_LivingLatexGloryHoleHood</li>
 						<li>LL_LivingLatexBra</li>
 						<li>LL_LivingLatexUnderwear</li>
 					</thingDefs>
@@ -94,6 +92,9 @@
 				<li>LL_LivingLatexCatsuit</li>
 				<li>LL_LivingLatexHarness</li>
 				<li>LL_LivingLatexKittenMask</li>
+				<li>LL_LivingLatexRobe</li>
+				<li>LL_LivingLatexHood</li>
+				<li>LL_LivingLatexGloryHoleHood</li>
 				<li>LL_LivingLatexBra</li>
 				<li>LL_LivingLatexUnderwear</li>
 				<li>Hololock</li>

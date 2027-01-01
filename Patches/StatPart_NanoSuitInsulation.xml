@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/StatDef[defName="Insulation_Cold"]/parts</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/StatDef[defName="Insulation_Cold"]/parts</xpath>
+			<value>
+				<li Class="BodyFluid.Latex.StatPart_NanoSuitInsulationCold" />
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/StatDef[defName="Insulation_Cold"]</xpath>
+			<value>
+				<parts>
+					<li Class="BodyFluid.Latex.StatPart_NanoSuitInsulationCold" />
+				</parts>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/StatDef[defName="Insulation_Heat"]/parts</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/StatDef[defName="Insulation_Heat"]/parts</xpath>
+			<value>
+				<li Class="BodyFluid.Latex.StatPart_NanoSuitInsulationHeat" />
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>Defs/StatDef[defName="Insulation_Heat"]</xpath>
+			<value>
+				<parts>
+					<li Class="BodyFluid.Latex.StatPart_NanoSuitInsulationHeat" />
+				</parts>
+			</value>
+		</nomatch>
+	</Operation>
+</Patch>

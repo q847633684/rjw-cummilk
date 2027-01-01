@@ -904,7 +904,7 @@
     <BodyFluid.NanoHoodNone>retracted</BodyFluid.NanoHoodNone>
     <BodyFluid.NanoHoodPlain>full hood</BodyFluid.NanoHoodPlain>
     <BodyFluid.NanoHoodCat>cat hood</BodyFluid.NanoHoodCat>
-    <BodyFluid.NanoHoodGlory>open-mouth</BodyFluid.NanoHoodGlory>
+    <BodyFluid.NanoHoodGlory>muzzle hood</BodyFluid.NanoHoodGlory>
     <BodyFluid.NanoLocked>locked</BodyFluid.NanoLocked>
     <BodyFluid.NanoUnlocked>unlocked</BodyFluid.NanoUnlocked>
     <BodyFluid.NanoBodyForm>Body: {0}</BodyFluid.NanoBodyForm>
@@ -1151,6 +1151,7 @@
   <BodyFluid.FluidAccessBuiltinAnalPlug>Built-in anal plug</BodyFluid.FluidAccessBuiltinAnalPlug>
   <BodyFluid.WearProducerOnly>{0} is producer-hololocked; only its producer {1} may wear or dress it</BodyFluid.WearProducerOnly>
   <BodyFluid.WearBlockedLockedOldGear>{0} is locked and you have no key, so it cannot be removed to change gear</BodyFluid.WearBlockedLockedOldGear>
+  <BodyFluid.WearBlockedByNanoSuit>{0} conflicts with worn {1}; change form or open the corresponding slot first</BodyFluid.WearBlockedByNanoSuit>
   <BodyFluid.FluidAccessExtLinkPartner>Linked partner: {0}</BodyFluid.FluidAccessExtLinkPartner>
   <BodyFluid.FluidAccessExtBedside>Bedside station: {0} (powered)</BodyFluid.FluidAccessExtBedside>
   <BodyFluid.FluidAccessExtBag>Collection bag: {0} ({1})</BodyFluid.FluidAccessExtBag>
@@ -1684,8 +1685,6 @@
   <BodyFluid.NanoMenu.CloseBlockedByLockedExternal>Cannot close opening: a locked external device occupies this port and you lack its key.</BodyFluid.NanoMenu.CloseBlockedByLockedExternal>
   <BodyFluid.NanoMenu.ControlSelfGear>Own pump &amp; catheter control</BodyFluid.NanoMenu.ControlSelfGear>
   <BodyFluid.NanoMenu.BagHangToggle>Sterile bag: {0} → {1}</BodyFluid.NanoMenu.BagHangToggle>
-  <BodyFluid.NanoMenu.MouthOpen>Mouth: open</BodyFluid.NanoMenu.MouthOpen>
-  <BodyFluid.NanoMenu.MouthClose>Mouth: close</BodyFluid.NanoMenu.MouthClose>
   <BodyFluid.NanoMenu.HoodForm>Hood form: {0}</BodyFluid.NanoMenu.HoodForm>
   <BodyFluid.NanoMenu.HoodStyle>Hood style: {0}</BodyFluid.NanoMenu.HoodStyle>
     <BodyFluid.NanoMenu.BodyForm>Body form: {0}</BodyFluid.NanoMenu.BodyForm>
